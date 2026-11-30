@@ -85,9 +85,7 @@ export function getValuesHealth(
   const allFallback = Object.values(freshness).every((s) => s === 'fallback');
   const alert =
     stale ||
-    (allFallback &&
-      snapshotAgeHours !== null &&
-      snapshotAgeHours > ALL_FALLBACK_ALERT_HOURS);
+    (allFallback && snapshotAgeHours !== null && snapshotAgeHours > ALL_FALLBACK_ALERT_HOURS);
 
   return {
     snapshotAsOf: snapshotAsOf ?? null,
@@ -128,10 +126,7 @@ async function readLastLiveValues(): Promise<CurrentValues | null> {
     if (!Number.isFinite(updatedAtMs)) return null;
     if (Date.now() - updatedAtMs > LAST_LIVE_MAX_AGE_MS) return null;
     // `updatedAt` queda como la hora de origen del dato, no la del render.
-    stored.values.health = getValuesHealth(
-      stored.values.freshness,
-      FALLBACK_VALUES.asOf,
-    );
+    stored.values.health = getValuesHealth(stored.values.freshness, FALLBACK_VALUES.asOf);
     return stored;
   } catch {
     return null;
@@ -141,11 +136,9 @@ async function readLastLiveValues(): Promise<CurrentValues | null> {
 function persistLastLiveValues(current: CurrentValues): void {
   try {
     const { env, ctx } = getCloudflareContext();
-    const put = env.NEXT_INC_CACHE_R2_BUCKET?.put(
-      LAST_LIVE_KEY,
-      JSON.stringify(current),
-      { httpMetadata: { contentType: 'application/json' } },
-    );
+    const put = env.NEXT_INC_CACHE_R2_BUCKET?.put(LAST_LIVE_KEY, JSON.stringify(current), {
+      httpMetadata: { contentType: 'application/json' },
+    });
     if (put) ctx.waitUntil(put);
   } catch {
     // Fuera de contexto Cloudflare (tests, build): persistir es best-effort.
@@ -162,9 +155,7 @@ function persistLastLiveValues(current: CurrentValues): void {
  * calendario en America/Santiago. Los instantes ISO completos (ej. los de
  * Mindicador `2026-09-23T03:00:00.000Z`) se devuelven sin cambios.
  */
-export function normalizeIndicatorDate(
-  date: string | null | undefined,
-): string | undefined {
+export function normalizeIndicatorDate(date: string | null | undefined): string | undefined {
   if (!date) return undefined;
   if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return `${date}T12:00:00.000Z`;
@@ -190,9 +181,7 @@ export function fechaIndicadorSantiago(date: string | undefined): string | undef
  * El prerender solo usa el snapshot: Next espera las revalidaciones del
  * fetch-cache aunque la aplicación ya haya devuelto el respaldo.
  */
-export async function getCurrentValues(
-  opts: { live?: boolean } = {},
-): Promise<CurrentValues> {
+export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<CurrentValues> {
   // En un render estático ISR los fetch a las fuentes no corren en vivo
   // (Next los enruta al Data Cache, que en el Worker caía a respaldo):
   // las páginas prerenderizadas usan los últimos valores vivos guardados
@@ -242,15 +231,17 @@ export async function getCurrentValues(
   const euro = pick(bcentral?.euro, mindicador?.euro, FALLBACK_VALUES.euro);
 
   // Fecha del dato según la fuente ganadora por indicador. Si el valor
-  // vino del fallback estático, usamos la fecha del snapshot.
+  // vino del fallback estático, usamos su día de observación en el
+  // snapshot (no el `asOf` del job, que puede ser posterior).
   const pickDate = (
     source: ValuesSource,
     bcentralFecha: string | null | undefined,
     mindicadorFecha: string | null | undefined,
+    fallbackFecha: string | undefined,
   ): string | undefined => {
     if (source === 'bcentral') return bcentralFecha ?? undefined;
     if (source === 'mindicador') return mindicadorFecha ?? mindicador?.asOf ?? undefined;
-    return FALLBACK_VALUES.asOf;
+    return fallbackFecha ?? FALLBACK_VALUES.asOf;
   };
 
   const freshness = {
@@ -268,7 +259,12 @@ export async function getCurrentValues(
   }
 
   const ufDate = normalizeIndicatorDate(
-    pickDate(uf.source, bcentral?.fechas.uf, mindicador?.fechas.uf),
+    pickDate(
+      uf.source,
+      bcentral?.fechas.uf,
+      mindicador?.fechas.uf,
+      FALLBACK_VALUES.observedAsOf.uf,
+    ),
   );
 
   const current: CurrentValues = {
@@ -290,10 +286,20 @@ export async function getCurrentValues(
     dates: {
       uf: ufDate,
       utm: normalizeIndicatorDate(
-        pickDate(utm.source, bcentral?.fechas.utm, mindicador?.fechas.utm),
+        pickDate(
+          utm.source,
+          bcentral?.fechas.utm,
+          mindicador?.fechas.utm,
+          FALLBACK_VALUES.observedAsOf.utm,
+        ),
       ),
       dolar: normalizeIndicatorDate(
-        pickDate(dolarObs.source, bcentral?.fechas.dolar, mindicador?.fechas.dolar),
+        pickDate(
+          dolarObs.source,
+          bcentral?.fechas.dolar,
+          mindicador?.fechas.dolar,
+          FALLBACK_VALUES.observedAsOf.dolarObservado,
+        ),
       ),
     },
     indicatorSources: {

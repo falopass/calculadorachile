@@ -45,6 +45,8 @@ export const FALLBACK_VALUES = {
   pesoArgentino: (snapshot as { pesoArgentino?: number }).pesoArgentino ?? 0,
   /** ISO date del último valor (lo reportado por la fuente). */
   asOf: snapshot.asOf,
+  /** Día de observación por indicador (no el `asOf` del job). */
+  observedAsOf: (snapshot as { observedAsOf?: Partial<Record<string, string>> }).observedAsOf ?? {},
   /** Cuándo se generó el snapshot (build-time). */
   generatedAt: snapshot.generatedAt,
   /** De dónde vino cada métrica. Útil para diagnóstico. */
