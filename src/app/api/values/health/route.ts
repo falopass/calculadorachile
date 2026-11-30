@@ -10,15 +10,23 @@ export async function GET() {
   const doc = await readOfficialData();
   const generatedAt = doc?.generatedAt ?? null;
   const ageHours = generatedAt ? Math.round(((Date.now() - Date.parse(generatedAt)) / 3_600_000) * 10) / 10 : null;
+  const indicadores = doc?.indicadores ?? {};
+  const corePresent = Boolean(indicadores.uf && indicadores.utm && indicadores.dolar);
+  const anySourceOk = Boolean(doc?.health.some((h) => h.estado === 'ok'));
+  const freshPipeline = ageHours !== null && ageHours <= 36;
   return NextResponse.json(
     {
-      ok: Boolean(doc && ageHours !== null && ageHours <= 36),
+      // Salud real del pipeline: documento reciente + observaciones centrales
+      // + al menos una fuente oficial que haya respondido en la última corrida.
+      ok: Boolean(doc && freshPipeline && corePresent && anySourceOk),
       generatedAt,
       ageHours,
+      corePresent,
+      anySourceOk,
       fallbackSnapshot: { asOf: FALLBACK_VALUES.asOf, generatedAt: FALLBACK_VALUES.generatedAt },
       sources: doc?.health ?? [],
       indicadores: Object.fromEntries(
-        Object.entries(doc?.indicadores ?? {}).map(([key, value]) => [
+        Object.entries(indicadores).map(([key, value]) => [
           key,
           { fecha: value?.fecha, fuente: value?.fuente, unidad: value?.unidad },
         ]),

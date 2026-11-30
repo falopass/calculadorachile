@@ -1,24 +1,38 @@
 import Link from 'next/link';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
+import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/seo/schema';
-import { FERIADOS_2027, feriadosPublicables, fechaLarga, diaSemana, GOB_FERIADOS_2026 } from '@/lib/feriados';
-import { mesSlug } from '@/lib/meses';
+import { fechaLarga, diaSemana, GOB_FERIADOS_2026, type Feriado } from '@/lib/feriados';
+import { getMesData, mesSlug, mesesDisponibles } from '@/lib/meses';
 import { absoluteUrl } from '@/lib/site';
 
 export const revalidate = 3600;
 
 const hoyISO = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
-function proximo() {
+function proximo(): Feriado | null {
   const hoy = hoyISO();
-  return feriadosPublicables(FERIADOS_2027).filter((f) => f.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha))[0]
-    ?? feriadosPublicables(FERIADOS_2027)[0];
+  // Usa el calendario mensual ya consolidado: 2026 verificado por gob.cl y
+  // 2027 solo en sus entradas `verificado`. Nunca muestra una fecha pasada.
+  return mesesDisponibles
+    .flatMap((ref) => getMesData(ref).feriados)
+    .filter((f) => f.fecha >= hoy)
+    .sort((a, b) => a.fecha.localeCompare(b.fecha))[0] ?? null;
 }
 
 export async function generateMetadata() {
   const f = proximo();
+  if (!f) {
+    return buildPageMetadata({
+      path: '/proximo-feriado',
+      title: 'Próximo feriado en Chile',
+      description: 'Calendario oficial de feriados en actualización. Revisa las normas y la fuente primaria.',
+      keywords: ['próximo feriado', 'próximo feriado chile', 'feriados chile'],
+      noIndex: true,
+    });
+  }
   const dias = Math.max(0, Math.round((Date.parse(`${f.fecha}T00:00:00Z`) - Date.parse(`${hoyISO()}T00:00:00Z`)) / 86_400_000));
   const title = `Próximo feriado: ${f.nombre} (${dias} días)`.slice(0, 60);
   return buildPageMetadata({
@@ -33,6 +47,15 @@ export async function generateMetadata() {
 export default function ProximoFeriadoPage() {
   const f = proximo();
   const hoy = hoyISO();
+  if (!f) {
+    return (
+      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+        <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Próximo feriado' }]} />
+        <h1 className="mt-6 text-3xl font-bold text-neutral-900">Próximo feriado en Chile</h1>
+        <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950">No hay una fecha futura verificada en el calendario publicado. Revisa la fuente oficial antes de citar un feriado.</p>
+      </main>
+    );
+  }
   const dias = Math.max(0, Math.round((Date.parse(`${f.fecha}T00:00:00Z`) - Date.parse(`${hoy}T00:00:00Z`)) / 86_400_000));
   const month = Number(f.fecha.slice(5, 7));
   const year = Number(f.fecha.slice(0, 4));
@@ -54,6 +77,7 @@ export default function ProximoFeriadoPage() {
       <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-primary">Calendario oficial</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">Próximo feriado en Chile</h1>
       <p id="respuesta-directa" className="mt-4 text-lg leading-8 text-neutral-700">{answer}</p>
+      <DisclaimerYMYL organismo="la Dirección del Trabajo y las normas legales citadas" className="mt-3" />
       <section className="mt-8 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>

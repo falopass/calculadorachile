@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
+import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
 import { absoluteUrl } from '@/lib/site';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/seo/schema';
@@ -63,6 +64,7 @@ export default async function OfficialIndicatorPage({ config }: { config: Indica
         <p id="respuesta-directa" className="mt-4 max-w-2xl text-lg leading-8 text-neutral-700">
           {indicator && valor ? config.respuesta(valor, indicator.fecha) : 'Los datos oficiales están en actualización; no inventamos ni interpolamos valores.'}
         </p>
+        <DisclaimerYMYL organismo="el organismo oficial citado como fuente" className="mt-3" />
       </header>
 
       {indicator && valor ? (

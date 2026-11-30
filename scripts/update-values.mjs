@@ -150,7 +150,7 @@ async function fromBCentral() {
   };
 
   // Códigos oficiales BCentral
-  const [uf, utm, dolar, euro, ars, brl, pen, cop, mxn, bob] = await Promise.all([
+  const [uf, utm, dolar, euro, ars, brl, pen, cop, mxn, bob, ipcVar] = await Promise.all([
     fetchSeries('F073.UFF.PRE.Z.D'),
     fetchSeries('F073.UTR.PRE.Z.M'),
     fetchSeries('F073.TCO.PRE.Z.D'),
@@ -165,6 +165,8 @@ async function fromBCentral() {
     fetchSeries('F072.CLP.MXN.N.O.D'),
     // BCCh usa BOL para el boliviano (ISO BOB).
     fetchSeries('F072.CLP.BOL.N.O.D'),
+    // IPC empalmado base 2023, variación mensual (INE redistribuido por BCCh).
+    fetchSeries('F074.IPC.VAR.Z.EP23.C.M'),
   ]);
   return {
     uf: uf?.value ?? null,
@@ -177,7 +179,7 @@ async function fromBCentral() {
     pesoColombiano: cop?.value ?? null,
     pesoMexicano: mxn?.value ?? null,
     boliviano: bob?.value ?? null,
-    ipcMensual: null, // BCentral expone IPC en otro endpoint; lo dejamos a Mindicador
+    ipcMensual: ipcVar?.value ?? null,
     asOf: today.toISOString(),
     dates: {
       uf: uf?.date ?? null,
@@ -190,6 +192,7 @@ async function fromBCentral() {
       pesoColombiano: cop?.date ?? null,
       pesoMexicano: mxn?.date ?? null,
       boliviano: bob?.date ?? null,
+      ipcMensual: ipcVar?.date ?? null,
     },
   };
 }
@@ -216,25 +219,38 @@ async function fromCMFTMCAPI() {
   const data = await safeFetchJSON(url);
   const rows = Array.isArray(data?.TMCs) ? data.TMCs : [];
   const parseNum = (v) => {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
     if (typeof v !== 'string') return null;
-    const n = parseFloat(v.replace(/\./g, '').replace(',', '.'));
+    const clean = v.trim();
+    let normalized = clean;
+    if (clean.includes(',')) normalized = clean.replace(/\./g, '').replace(',', '.');
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(clean)) normalized = clean.replace(/\./g, '');
+    const n = parseFloat(normalized);
     return Number.isFinite(n) ? n : null;
   };
   const latestDate = rows.map((r) => r.Fecha).filter(Boolean).sort().at(-1);
   if (!latestDate) return null;
   const tramos = {};
-  const norm = (s) => String(s ?? '').toLowerCase();
+  const tipoATramo = {
+    45: 'no_reajustables_menor_50uf_mayor_90d',
+    44: 'no_reajustables_50_200uf_mayor_90d',
+    27: 'no_reajustables_mayor_200uf_menor_5000uf_mayor_90d',
+    35: 'no_reajustables_mayor_200uf_menor_5000uf_mayor_90d',
+    29: 'no_reajustables_mayor_5000uf_mayor_90d',
+    34: 'no_reajustables_mayor_5000uf_mayor_90d',
+    25: 'no_reajustables_mayor_5000uf_menor_90d',
+    21: 'reajustables_uf_menor_1_anio',
+    13: 'reajustables_uf_mayor_1_anio',
+    14: 'reajustables_uf_mayor_1_anio',
+    20: 'reajustables_uf_mayor_1_anio',
+    22: 'reajustables_uf_mayor_1_anio',
+    23: 'reajustables_uf_mayor_1_anio',
+    24: 'reajustables_uf_mayor_1_anio',
+  };
   for (const r of rows.filter((x) => x.Fecha === latestDate)) {
-    const text = `${norm(r.Titulo)} ${norm(r.SubTitulo)}`;
     const valor = parseNum(r.Valor);
-    if (valor == null) continue;
-    let k = null;
-    if (text.includes('reajustable')) k = text.includes('inferior') ? 'reajustables_uf_menor_1_anio' : 'reajustables_uf_mayor_1_anio';
-    else if (text.includes('200') && text.includes('5.000')) k = 'no_reajustables_mayor_200uf_menor_5000uf_mayor_90d';
-    else if (text.includes('50') && text.includes('200')) k = 'no_reajustables_50_200uf_mayor_90d';
-    else if (text.includes('50')) k = 'no_reajustables_menor_50uf_mayor_90d';
-    else if (text.includes('5.000') || text.includes('5000')) k = 'no_reajustables_mayor_5000uf_mayor_90d';
-    if (k && tramos[k] == null) tramos[k] = valor;
+    const k = tipoATramo[String(r.Tipo)] ?? null;
+    if (valor != null && k && tramos[k] == null) tramos[k] = valor;
   }
   if (!Object.keys(tramos).length) return null;
   return { asOf: latestDate, vigenteDesde: latestDate, fuente: 'CMF API Bancos v3', tramos, source: 'cmf' };

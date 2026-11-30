@@ -8,6 +8,7 @@ describe('parseCmfNumber', () => {
     expect(parseCmfNumber('39.000,50')).toBe(39000.5);
     expect(parseCmfNumber('0,5')).toBe(0.5);
     expect(parseCmfNumber('26.52')).toBe(26.52);
+    expect(parseCmfNumber('36.679')).toBe(36_679);
   });
   it('rechaza entradas no numéricas', () => {
     expect(parseCmfNumber('')).toBeNull();
@@ -18,8 +19,11 @@ describe('parseCmfNumber', () => {
 
 describe('tmcTramoKey', () => {
   it('mapea tramos CMF representativos', () => {
-    expect(tmcTramoKey({ titulo: 'No reajustables', subtitulo: 'Superior a 200 UF e inferior a 5.000 UF' })).toBe('no_reajustables_mayor_200uf_menor_5000uf_mayor_90d');
-    expect(tmcTramoKey({ titulo: 'Reajustables', subtitulo: 'Plazo inferior a un año' })).toBe('reajustables_uf_menor_1_anio');
+    expect(tmcTramoKey({ tipo: '35' })).toBe('no_reajustables_mayor_200uf_menor_5000uf_mayor_90d');
+    expect(tmcTramoKey({ tipo: '45' })).toBe('no_reajustables_menor_50uf_mayor_90d');
+    expect(tmcTramoKey({ tipo: '25' })).toBe('no_reajustables_mayor_5000uf_menor_90d');
+    expect(tmcTramoKey({ tipo: '21' })).toBe('reajustables_uf_menor_1_anio');
+    expect(tmcTramoKey({ tipo: '41' })).toBeNull();
   });
 });
 

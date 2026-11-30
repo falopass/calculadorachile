@@ -6,6 +6,7 @@ export type IndicadorOficialKey =
   | 'uf'
   | 'utm'
   | 'dolar'
+  | 'dolarVenta'
   | 'euro'
   | 'pesoArgentino'
   | 'realBrasileno'

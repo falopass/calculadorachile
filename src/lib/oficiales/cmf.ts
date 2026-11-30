@@ -30,15 +30,25 @@ export interface CmfEntry {
   hasta?: string;
 }
 
-/** Convierte números CMF: "39.000,50", "26.52" o "0,5" → number. */
+/**
+ * Convierte números CMF: "39.000,50", "36.679", "26.52" o "0,5" → number.
+ * Regla de separadores: con decimal coma, los puntos son miles; sin coma,
+ * un punto seguido de exactamente 3 dígitos es miles (UTM), mientras uno
+ * seguido de 1–2 dígitos es decimal (tasas).
+ */
 export function parseCmfNumber(input: unknown): number | null {
   if (typeof input === 'number') return Number.isFinite(input) ? input : null;
   if (typeof input !== 'string') return null;
   const clean = input.trim();
   if (!clean) return null;
-  const normalized = clean.includes(',')
-    ? clean.replace(/\./g, '').replace(',', '.')
-    : clean.replace(/,/g, '');
+  let normalized: string;
+  if (clean.includes(',')) {
+    normalized = clean.replace(/\./g, '').replace(',', '.');
+  } else if (/^-?\d{1,3}(\.\d{3})+$/.test(clean)) {
+    normalized = clean.replace(/\./g, '');
+  } else {
+    normalized = clean;
+  }
   const value = Number.parseFloat(normalized);
   return Number.isFinite(value) ? value : null;
 }
@@ -111,22 +121,41 @@ export async function fetchCmfLatest(
   return entries[0] ?? null;
 }
 
-const contains = (text: string | undefined, re: RegExp) => re.test((text ?? '').toLowerCase());
+const TIPO_TMC_A_TRAMO: Record<string, string> = {
+  // Códigos publicados por la CMF en la documentación TMC (15-03-2021).
+  '45': 'no_reajustables_menor_50uf_mayor_90d',
+  '44': 'no_reajustables_50_200uf_mayor_90d',
+  '27': 'no_reajustables_mayor_200uf_menor_5000uf_mayor_90d',
+  '35': 'no_reajustables_mayor_200uf_menor_5000uf_mayor_90d',
+  '29': 'no_reajustables_mayor_5000uf_mayor_90d',
+  '34': 'no_reajustables_mayor_5000uf_mayor_90d',
+  '25': 'no_reajustables_mayor_5000uf_menor_90d',
+  '21': 'reajustables_uf_menor_1_anio',
+  '13': 'reajustables_uf_mayor_1_anio',
+  '14': 'reajustables_uf_mayor_1_anio',
+  '20': 'reajustables_uf_mayor_1_anio',
+  '22': 'reajustables_uf_mayor_1_anio',
+  '23': 'reajustables_uf_mayor_1_anio',
+  '24': 'reajustables_uf_mayor_1_anio',
+};
 
-/** Mapea una fila TMC de la CMF al tramo interno usado por las calculadoras. */
-export function tmcTramoKey(entry: Pick<CmfEntry, 'titulo' | 'subtitulo'>): string | null {
-  const text = `${entry.titulo ?? ''} ${entry.subtitulo ?? ''}`.toLowerCase();
-  const menor90 = contains(text, /inferior a 90|menor a 90|menores a 90/);
-  const reajustable = contains(text, /reajustable/) && !contains(text, /no\s+reajustable/);
-  const uf1 = contains(text, /un añ|1 añ|un año/);
-  if (reajustable) return contains(text, /inferior|menor/) || !uf1 ? 'reajustables_uf_menor_1_anio' : 'reajustables_uf_mayor_1_anio';
-  if (menor90) return 'no_reajustables_mayor_5000uf_menor_90d';
-  if (contains(text, /5\.000|5000/) && contains(text, /200/)) return 'no_reajustables_mayor_200uf_menor_5000uf_mayor_90d';
-  if (contains(text, /5\.000|5000/)) return 'no_reajustables_mayor_5000uf_mayor_90d';
-  if (contains(text, /200/) && contains(text, /50/)) return 'no_reajustables_50_200uf_mayor_90d';
-  if (contains(text, /50/)) return 'no_reajustables_menor_50uf_mayor_90d';
-  if (contains(text, /200/)) return 'no_reajustables_mayor_200uf_menor_5000uf_mayor_90d';
-  return null;
+/**
+ * Mapea una fila TMC al tramo interno usando el código oficial `Tipo`.
+ * No se infiere por texto: los códigos cambiaron históricamente y las
+ * descripciones por sí solas mezclan moneda, plazo y monto.
+ */
+export function tmcTramoKey(entry: Pick<CmfEntry, 'tipo'>): string | null {
+  return entry.tipo ? (TIPO_TMC_A_TRAMO[entry.tipo] ?? null) : null;
+}
+
+
+/** Serie mensual de IPC de los últimos `years` años calendario, más reciente primero. */
+export async function fetchCmfIpcSerie(apiKey?: string, years = 2): Promise<CmfEntry[]> {
+  const year = new Date().getUTCFullYear();
+  const groups = await Promise.all(
+    Array.from({ length: years }, (_, i) => fetchCmfResource('ipc', { apiKey, year: year - i })),
+  );
+  return groups.flat().sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, years * 12);
 }
 
 /** TMC del mes actual como mapa de tramos; conserva la fecha de vigencia. */

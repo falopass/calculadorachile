@@ -17,6 +17,12 @@ function authorized(request: Request): boolean {
 
 export async function POST(request: Request) {
   if (!authorized(request)) return NextResponse.json({ error: 'no autorizado' }, { status: 401 });
-  const doc = await updateOfficialData();
-  return NextResponse.json({ ok: true, generatedAt: doc.generatedAt, health: doc.health });
+  const result = await updateOfficialData();
+  if (!result.written) {
+    return NextResponse.json(
+      { ok: false, error: 'no se pudo escribir official-data en R2', health: result.document.health },
+      { status: 503 },
+    );
+  }
+  return NextResponse.json({ ok: true, generatedAt: result.document.generatedAt, health: result.document.health, indicadores: result.indicadoresVigentes });
 }

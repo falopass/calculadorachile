@@ -5,7 +5,9 @@
 import { fetchBCentral, fetchLatestEntry, type BCentralCredentials } from '@/lib/api/bcentral';
 import { BCENTRAL_CODES } from '@/lib/api/codigos';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
-import { fetchCmfLatest, fetchCmfTmc } from './cmf';
+import { writeLastLiveValues } from '@/lib/api/current-values';
+import { currentValuesFromOfficialDocument } from './current-values';
+import { fetchCmfIpcSerie, fetchCmfLatest, fetchCmfTmc } from './cmf';
 import { readOfficialData, writeOfficialData } from './store';
 import type {
   FuenteHealth,
@@ -23,6 +25,7 @@ const RANGOS: Record<IndicadorOficialKey, [number, number]> = {
   uf: [10_000, 100_000],
   utm: [20_000, 150_000],
   dolar: [300, 2_500],
+  dolarVenta: [300, 2_500],
   euro: [300, 2_500],
   pesoArgentino: [0.01, 100],
   realBrasileno: [20, 1_000],
@@ -85,6 +88,7 @@ const CONFIG: SerieConfig[] = [
   { key: 'uf', cmf: 'uf', bcentral: BCENTRAL_CODES.UF_DIARIO, unidad: 'CLP', frecuencia: 'diaria' },
   { key: 'utm', cmf: 'utm', bcentral: BCENTRAL_CODES.UTM_MENSUAL, unidad: 'CLP', frecuencia: 'mensual' },
   { key: 'dolar', cmf: 'dolar', bcentral: BCENTRAL_CODES.DOLAR_OBSERVADO, unidad: 'CLP por dólar', frecuencia: 'diaria' },
+  { key: 'dolarVenta', bcentral: BCENTRAL_CODES.DOLAR_VENTA, unidad: 'CLP por dólar', frecuencia: 'diaria' },
   { key: 'euro', cmf: 'euro', bcentral: BCENTRAL_CODES.EURO_OBSERVADO, unidad: 'CLP por euro', frecuencia: 'diaria' },
   { key: 'pesoArgentino', bcentral: BCENTRAL_CODES.PESO_ARGENTINO, unidad: 'CLP por peso argentino', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal referencial BCCh F072.CLP.ARS.N.O.D' },
   { key: 'realBrasileno', bcentral: BCENTRAL_CODES.REAL_BRASILENO, unidad: 'CLP por real', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal referencial BCCh F072.CLP.BRL.N.O.D' },
@@ -170,7 +174,14 @@ async function submitChangedUrls(previous: OfficialDataDocument | null, next: Of
   }
 }
 
-export async function updateOfficialData(env: OfficialEnv = {}): Promise<OfficialDataDocument> {
+
+export interface OfficialDataUpdateResult {
+  document: OfficialDataDocument;
+  written: boolean;
+  indicadoresVigentes: number;
+}
+
+export async function updateOfficialData(env: OfficialEnv = {}): Promise<OfficialDataUpdateResult> {
   const previous = await readOfficialData(env);
   const credentials = { user: env.BCENTRAL_USER ?? process.env.BCENTRAL_USER, pass: env.BCENTRAL_PASS ?? process.env.BCENTRAL_PASS };
   const cmfKey = env.CMF_API_KEY ?? process.env.CMF_API_KEY;
@@ -183,10 +194,12 @@ export async function updateOfficialData(env: OfficialEnv = {}): Promise<Officia
     CONFIG.map(async (cfg) => {
       let next: IndicadorOficial | null = null;
       if (cfg.cmf && cmfKey) {
-        const row = await fetchCmfLatest(cfg.cmf, cmfKey);
+        const rows = cfg.key === 'ipcMensual' ? await fetchCmfIpcSerie(cmfKey, 2) : null;
+        const row = rows?.[0] ?? (rows ? null : await fetchCmfLatest(cfg.cmf, cmfKey));
         if (row) {
           cmfOk = true;
-          next = mk(cfg.key, row.valor, row.fecha, 'cmf', cfg.unidad, cfg.frecuencia, cfg.detalle);
+          const serie = rows?.slice(0, 24).map((r) => ({ fecha: r.fecha, valor: r.valor }));
+          next = mk(cfg.key, row.valor, row.fecha, 'cmf', cfg.unidad, cfg.frecuencia, cfg.detalle, serie);
         }
       }
       if (!next && cfg.bcentral) {
@@ -219,6 +232,8 @@ export async function updateOfficialData(env: OfficialEnv = {}): Promise<Officia
     }
   }
 
+  const indicadoresVigentes = Object.values(indicadores).filter(Boolean).length;
+
   health.push(
     cmfKey
       ? { fuente: 'CMF API Bancos v3', estado: cmfOk ? 'ok' : 'error',
@@ -236,7 +251,15 @@ export async function updateOfficialData(env: OfficialEnv = {}): Promise<Officia
     health,
   };
   const written = await writeOfficialData(doc, env);
-  if (written) await submitChangedUrls(previous, doc);
+  if (written) {
+    // Mantener LAST_LIVE alineado para páginas ISR que históricamente leen
+    // esa llave. Solo se publica si al menos un campo central no es respaldo.
+    const current = currentValuesFromOfficialDocument(doc);
+    if (current && !current.values.health?.allFallback) {
+      await writeLastLiveValues(current, env);
+    }
+    await submitChangedUrls(previous, doc);
+  }
   if (!written) console.error('[oficiales] no se pudo escribir official-data en R2');
-  return doc;
+  return { document: doc, written, indicadoresVigentes };
 }

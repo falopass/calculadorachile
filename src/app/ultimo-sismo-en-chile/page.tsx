@@ -1,4 +1,5 @@
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
+import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, webPageSchema } from '@/lib/seo/schema';
@@ -48,6 +49,7 @@ export default async function UltimoSismoPage() {
       <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-primary">Centro Sismológico Nacional</p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">Último sismo en Chile</h1>
       <p id="respuesta-directa" className="mt-4 text-lg leading-8 text-neutral-700">{answer}</p>
+      <DisclaimerYMYL organismo="el Centro Sismológico Nacional de la Universidad de Chile" className="mt-3" />
       <section className="mt-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
         <div className="border-b border-neutral-200 p-5">
           <h2 className="text-xl font-bold text-neutral-900">Eventos recientes</h2>
