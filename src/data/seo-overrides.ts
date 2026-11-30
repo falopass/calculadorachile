@@ -641,7 +641,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   // --- BENEFICIOS Y SEGURIDAD SOCIAL ---
   // E-022 (brief 2026-10-29): "simulador seguro de cesantía". No cambia name ni H1.
   'calculadora-seguro-cesantia': {
-    seoTitle: 'Seguro de cesantía 2026: primer giro 70%',
+    seoTitle: 'Simular seguro de cesantía 2026: pagos CIC y FCS',
     seoDescription: `Primer giro: 70% de la remuneración promedio, limitado al saldo AFC. Con Fondo Solidario queda entre ${formatCLP(FCS_PRIMER_GIRO.minimos[0])} y ${formatCLP(FCS_PRIMER_GIRO.maximos[0])}. Simula por contrato y causal.`,
   },
 

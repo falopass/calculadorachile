@@ -20,4 +20,13 @@ describe('calculateCalculadoraFechas', () => {
   it('rechaza fechas imposibles', () => {
     expect(() => calculateCalculadoraFechas({ modo: 'diferencia', fechaInicio: '2026-02-30', fechaFin: '2026-03-01' })).toThrow();
   });
+
+
+it('descompone un aniversario anual aunque el inicio sea 31 de enero', () => {
+  const r = calculateCalculadoraFechas({ modo: 'diferencia', fechaInicio: '2025-01-31', fechaFin: '2026-01-31' });
+  expect(r.anosCompletos).toBe(1);
+  expect(r.mesesCompletos).toBe(0);
+  expect(r.diasRestantesMes).toBe(0);
+});
+
 });

@@ -6780,19 +6780,19 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     faq: [
       {
         question: '¿Si tengo 5 días de licencia médica cuántos me pagan?',
-        answer: 'Con 5 días de licencia te pagan 2 días: los 3 primeros días son de carencia y el subsidio corre desde el 4.º día, salvo que la licencia total dure 11 días o más.',
+        answer: 'Si es una licencia aislada de origen común, con 5 días te pagan 2 días: los 3 primeros días son de carencia y el subsidio corre desde el 4.º día, salvo que la licencia total dure 11 días o más.',
       },
       {
         question: '¿Si tengo 7 días de licencia médica cuántos me pagan?',
-        answer: 'Con 7 días de licencia te pagan 4 días: se descuentan los 3 primeros días por carencia y el subsidio corre desde el día 4.',
+        answer: 'Si es una licencia aislada de origen común, con 7 días te pagan 4 días: se descuentan los 3 primeros días por carencia y el subsidio corre desde el día 4.',
       },
       {
         question: '¿Si tengo 8 días de licencia médica cuántos me pagan?',
-        answer: 'Con 8 días de licencia te pagan 5 días, porque los 3 primeros días no tienen subsidio y el pago comienza el día 4.',
+        answer: 'Si es una licencia aislada de origen común, con 8 días te pagan 5 días, porque los 3 primeros días no tienen subsidio y el pago comienza el día 4.',
       },
       {
         question: '¿Si tengo 10 días de licencia médica cuántos me pagan?',
-        answer: 'Con 10 días de licencia te pagan 7 días. En licencias de 10 días o menos hay 3 días de carencia; si la licencia llega a 11 días o más, se pagan todos desde el día 1.',
+        answer: 'Si es una licencia aislada de origen común, con 10 días te pagan 7 días. En licencias de 10 días o menos hay 3 días de carencia; si la licencia llega a 11 días o más, se pagan todos desde el día 1.',
       },
       {
         question: '¿Cómo se calcula el monto diario de la licencia?',
@@ -9764,7 +9764,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       { id: 'modo', label: 'Operación', type: 'select', required: true, defaultValue: 'diferencia', options: [{ value: 'diferencia', label: 'Días entre dos fechas' },{ value: 'sumar', label: 'Sumar días a una fecha' },{ value: 'restar', label: 'Restar días a una fecha' }] },
       { id: 'fechaInicio', label: 'Fecha inicial (AAAA-MM-DD)', type: 'text', required: true, placeholder: '2026-11-30' },
       { id: 'fechaFin', label: 'Fecha final (AAAA-MM-DD)', type: 'text', required: false, placeholder: '2026-12-25', visibleWhen: { inputId: 'modo', value: 'diferencia' } },
-      { id: 'dias', label: 'Cantidad de días', type: 'number', required: false, min: 0, max: 36500, placeholder: '30', visibleWhen: { inputId: 'modo', value: 'sumar' } },
+      { id: 'dias', label: 'Cantidad de días', type: 'number', required: false, min: 0, max: 36500, placeholder: '30', visibleWhen: { inputId: 'modo', value: ['sumar','restar'] } },
     ],
     faq: [
       { question: '¿La calculadora de fechas incluye el día inicial?', answer: 'No: el resultado principal cuenta días corridos sin incluir el día inicial, la convención habitual para plazos. También mostramos el total incluyendo ambas fechas para evitar ambigüedad.' },

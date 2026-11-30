@@ -1484,7 +1484,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           id: 'tabla-dias-licencia',
           title: 'Tabla de licencia médica: cuántos días te pagan de 1 a 15 días',
           caption:
-            'Con 10 días de licencia o menos, los 3 primeros días no se pagan (carencia). Con 11 días o más, se pagan todos desde el día 1. La regla no depende del sueldo; el monto diario sí.',
+            'Con 10 días de licencia o menos, los 3 primeros días no se pagan (carencia). Con 11 días o más, se pagan todos desde el día 1. La regla no depende del sueldo; el monto diario sí. Supone una licencia aislada de origen común: continuaciones inmediatas por el mismo diagnóstico se cuentan juntas.',
           links: [5, 7, 8, 10, 11].map((d) => ({
             text: `si tengo ${d} días de licencia médica, ¿cuántos me pagan?`,
             href: `#licencia-${d}-dias`,

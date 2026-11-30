@@ -48,21 +48,22 @@ function addDays(d: Date, days: number): Date {
 
 /** Descompone una diferencia positiva en años y meses calendario + días. */
 function descomponerCalendario(inicio: Date, fin: Date): { anos: number; meses: number; dias: number } {
-  let cursor = new Date(inicio);
+  const diaInicio = inicio.getUTCDate();
+  const mesInicio = inicio.getUTCFullYear() * 12 + inicio.getUTCMonth();
   let meses = 0;
+  let cursor = new Date(inicio);
   while (true) {
-    const siguiente = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, cursor.getUTCDate()));
-    // Si el mes no tiene ese día (31 → 30/28), Date avanza al mes siguiente: no cuenta como mes completo.
-    const invalido = siguiente.getUTCDate() !== cursor.getUTCDate();
-    if (invalido || siguiente.getTime() > fin.getTime()) break;
-    cursor = siguiente;
-    meses += 1;
+    const n = meses + 1;
+    const absoluto = mesInicio + n;
+    const y = Math.floor(absoluto / 12);
+    const m = absoluto % 12;
+    const ultimo = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    const candidato = new Date(Date.UTC(y, m, Math.min(diaInicio, ultimo)));
+    if (candidato.getTime() > fin.getTime()) break;
+    meses = n;
+    cursor = candidato;
   }
-  return {
-    anos: Math.floor(meses / 12),
-    meses: meses % 12,
-    dias: Math.round((fin.getTime() - cursor.getTime()) / MS_DIA),
-  };
+  return { anos: Math.floor(meses / 12), meses: meses % 12, dias: Math.round((fin.getTime() - cursor.getTime()) / MS_DIA) };
 }
 
 function contarFinDeSemana(inicioExclusive: Date, finInclusive: Date): { entreSemana: number; finDeSemana: number } {

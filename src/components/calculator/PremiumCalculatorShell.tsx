@@ -569,7 +569,7 @@ export default function PremiumCalculatorShell({
         trackEvents.calculatorCompleted(calculator.id);
       }
 
-      if (!calculated.some((r) => r.partial) &&
+      if (calculated.length > 0 && !calculated.some((r) => r.partial) &&
           (calculator.id !== 'dias-administrativos' || touchedFields.current.size > 0)) {
         const mainResult = calculated.find((r) => r.highlight);
         addEntry({
@@ -631,7 +631,9 @@ export default function PremiumCalculatorShell({
 
   const isVisible = (i: (typeof calculator.inputs)[number]) =>
     i.visibleWhen === undefined ||
-    inputValues[i.visibleWhen.inputId] === i.visibleWhen.value;
+    (Array.isArray(i.visibleWhen.value)
+      ? i.visibleWhen.value.includes(String(inputValues[i.visibleWhen.inputId]))
+      : inputValues[i.visibleWhen.inputId] === i.visibleWhen.value);
   const optionalInputs = calculator.inputs.filter(
     (i) => !i.required && i.defaultValue === undefined && isVisible(i),
   );

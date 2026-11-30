@@ -21,7 +21,7 @@ const faqs = [
 
 export default function CalculadoraCientificaPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
+    <div className="mx-auto max-w-4xl px-4 py-8">
       <JsonLd data={[
         webPageSchema({ name: 'Calculadora científica online gratis', description: String(metadata.description), url: '/calculadora-cientifica', dateModified: UPDATED, breadcrumb: [{ name: 'Inicio', path: '/' }, { name: 'Calculadora científica', path: '/calculadora-cientifica' }] }),
         breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Calculadora científica', path: '/calculadora-cientifica' }]),
@@ -49,6 +49,6 @@ export default function CalculadoraCientificaPage() {
         <h2>Preguntas frecuentes</h2>
         {faqs.map((f) => <section key={f.question}><h3>{f.question}</h3><p>{f.answer}</p></section>)}
       </section>
-    </main>
+    </div>
   );
 }

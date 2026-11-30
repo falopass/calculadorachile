@@ -4,6 +4,7 @@ import { getCurrentValues } from '@/lib/api/current-values';
 import { formatCLP } from '@/lib/formatters';
 import { getCalculatorBySlug } from '@/data/calculators';
 import EmbeddedCalculator from '@/components/calculator/EmbeddedCalculator';
+import { ValuesProvider } from '@/lib/context/ValuesContext';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/seo/schema';
@@ -37,7 +38,7 @@ export default async function DolaresPesosPage() {
   const fecha = fmtDate(v.dates.dolar ?? v.values.updatedAt);
   const quick = [1, 10, 50, 100, 500, 1000];
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
+    <div className="mx-auto max-w-4xl px-4 py-8">
       <JsonLd data={[
         webPageSchema({ name: `Dólar hoy en Chile: ${money(dolar)}`, description: 'Conversor de dólares a pesos chilenos con dólar observado actualizado.', url: '/dolares-a-pesos-chilenos', dateModified: UPDATED, breadcrumb: [{ name: 'Inicio', path: '/' }, { name: 'Dólares a pesos chilenos', path: '/dolares-a-pesos-chilenos' }] }),
         breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Dólares a pesos chilenos', path: '/dolares-a-pesos-chilenos' }]),
@@ -55,16 +56,16 @@ export default async function DolaresPesosPage() {
           {quick.map((n) => <tr key={n} className="border-b"><td className="py-2">US${n.toLocaleString('es-CL')}</td><td>{money(n*dolar)}</td></tr>)}
         </tbody></table></div>
       </section>
-      {calc ? <EmbeddedCalculator calculator={calc} /> : null}
+      {calc ? <ValuesProvider><EmbeddedCalculator calculator={calc} /></ValuesProvider> : null}
       <section className="prose prose-slate mt-8 max-w-none">
         <h2>Historial reciente del dólar observado</h2>
         <DolarHistory />
         <h2>Euro a pesos chilenos</h2>
-        <p>El euro observado de referencia es <strong>{money(v.values.euro)}</strong>. El conversor embebido también permite convertir euros a pesos chilenos y pesos a euros con el valor vigente o una tasa personalizada.</p>
+        <p>El euro observado de referencia es <strong>{money(v.values.euro)}</strong>. El conversor embebido también permite convertir euros a pesos chilenos y pesos a euros con el valor vigente.</p>
         <h2>Preguntas frecuentes</h2>
         {faqs.map((f) => <section key={f.question}><h3>{f.question}</h3><p>{f.answer}</p></section>)}
         <p>También puedes abrir la <Link href="/calculadoras/calculadora-conversor-divisas">calculadora conversor de divisas</Link> completa.</p>
       </section>
-    </main>
+    </div>
   );
 }
