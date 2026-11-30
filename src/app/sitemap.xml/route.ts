@@ -49,6 +49,7 @@ export async function GET() {
     { loc: `${SITE_URL}/sitemap-pages.xml` },
     { loc: `${SITE_URL}/sitemap-calculadoras.xml`, lastmod: calculadorasLastMod ?? undefined },
     { loc: `${SITE_URL}/sitemap-guias.xml`, lastmod: guiasLastMod ?? undefined },
+    { loc: `${SITE_URL}/sitemap-mes.xml`, lastmod: new Date('2026-11-29') },
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: blogLastMod ?? undefined },
   ]);
 
