@@ -66,6 +66,11 @@ const ORGANISMO_BY_ID: Record<string, string> = {
   'deposito-a-plazo': 'la Comisión para el Mercado Financiero (CMF) y tu entidad financiera',
   'prenatal-postnatal': 'la SUSESO o la entidad que paga tu licencia',
   porcentaje: 'el SERNAC y el precio anunciado por la tienda',
+  descuentos: 'el SERNAC y el precio anunciado por la tienda',
+  'notas-porcentajes': 'tu establecimiento según su reglamento de evaluación',
+  imc: 'un profesional de salud y las guías del MINSAL',
+  'calculadora-fechas': 'el instrumento o plazo que estés revisando',
+  'calculadora-horas': 'tu empleador y la Dirección del Trabajo',
 };
 
 /** Calculadoras cuyos resultados no son partes de un total (gráfico sin sentido). */
@@ -79,6 +84,11 @@ const SIN_GRAFICO = new Set([
   'dias-administrativos',
   'ipc',
   'prenatal-postnatal',
+  'calculadora-fechas',
+  'calculadora-horas',
+  'imc',
+  'descuentos',
+  'notas-porcentajes',
 ]);
 
 const CALC_DEBOUNCE_MS = 200;

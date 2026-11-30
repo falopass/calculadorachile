@@ -1510,6 +1510,44 @@ export async function loadCalculationFn(
       };
     }
 
+
+    case 'calculadora-fechas': {
+      const { calculateCalculadoraFechas, calculadoraFechasToResults } = await import('./calculadora-fechas');
+      return (inputs) => {
+        const modo = inputs.modo === 'sumar' || inputs.modo === 'restar' ? inputs.modo : 'diferencia';
+        if (modo === 'diferencia' && !inputs.fechaFin) return [];
+        if (modo !== 'diferencia' && inputs.dias === undefined) return [];
+        const result = calculateCalculadoraFechas({ modo, fechaInicio: String(inputs.fechaInicio ?? ''), fechaFin: typeof inputs.fechaFin === 'string' ? inputs.fechaFin : undefined, dias: inputs.dias === undefined ? undefined : coerceNumber(inputs.dias) });
+        return calculadoraFechasToResults(result);
+      };
+    }
+    case 'calculadora-horas': {
+      const { calculateCalculadoraHoras, calculadoraHorasToResults } = await import('./calculadora-horas');
+      return (inputs) => {
+        const modo = inputs.modo === 'sumar' ? 'sumar' : 'trabajadas';
+        if (modo === 'trabajadas' && (!inputs.horaInicio || !inputs.horaFin)) return [];
+        const result = calculateCalculadoraHoras({ modo, horas1: coerceNumber(inputs.horas1, 0), minutos1: coerceNumber(inputs.minutos1, 0), horas2: coerceNumber(inputs.horas2, 0), minutos2: coerceNumber(inputs.minutos2, 0), horaInicio: typeof inputs.horaInicio === 'string' ? inputs.horaInicio : undefined, horaFin: typeof inputs.horaFin === 'string' ? inputs.horaFin : undefined, descansoMinutos: coerceNumber(inputs.descansoMinutos, 0) });
+        return calculadoraHorasToResults(result);
+      };
+    }
+    case 'imc': {
+      const { calculateIMC, imcToResults } = await import('./imc');
+      return (inputs) => imcToResults(calculateIMC({ pesoKg: coerceNumber(inputs.pesoKg), estaturaCm: coerceNumber(inputs.estaturaCm) }));
+    }
+    case 'descuentos': {
+      const { calculatePorcentaje, porcentajeToResults } = await import('./porcentaje');
+      return (inputs) => porcentajeToResults(calculatePorcentaje({ tipo: 'descuento', valorA: coerceNumber(inputs.precio), porcentaje: coerceNumber(inputs.descuento), descuentoAdicional: inputs.descuentoAdicional === undefined || inputs.descuentoAdicional === '' ? undefined : coerceNumber(inputs.descuentoAdicional) }));
+    }
+    case 'notas-porcentajes': {
+      const { calculatePromedioNotas, promedioNotasToResults } = await import('./promedio-notas');
+      return (inputs) => promedioNotasToResults(calculatePromedioNotas({
+        notas: [inputs.nota1, inputs.nota2, inputs.nota3, inputs.nota4].map((v) => coerceNumber(v)),
+        pesos: [inputs.peso1, inputs.peso2, inputs.peso3, inputs.peso4].map((v) => coerceNumber(v)),
+        redondeo: inputs.redondeo === 'centesima' ? 'centesima' : 'decima',
+        notaObjetivo: coerceNumber(inputs.notaObjetivo),
+      }));
+    }
+
     default:
       return null;
   }

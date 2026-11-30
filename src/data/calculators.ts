@@ -6779,6 +6779,22 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'Calcula el subsidio de licencia médica: monto diario desde la remuneración neta con mínimo legal y pago desde el 1° o 4° día.',
     faq: [
       {
+        question: '¿Si tengo 5 días de licencia médica cuántos me pagan?',
+        answer: 'Con 5 días de licencia te pagan 2 días: los 3 primeros días son de carencia y el subsidio corre desde el 4.º día, salvo que la licencia total dure 11 días o más.',
+      },
+      {
+        question: '¿Si tengo 7 días de licencia médica cuántos me pagan?',
+        answer: 'Con 7 días de licencia te pagan 4 días: se descuentan los 3 primeros días por carencia y el subsidio corre desde el día 4.',
+      },
+      {
+        question: '¿Si tengo 8 días de licencia médica cuántos me pagan?',
+        answer: 'Con 8 días de licencia te pagan 5 días, porque los 3 primeros días no tienen subsidio y el pago comienza el día 4.',
+      },
+      {
+        question: '¿Si tengo 10 días de licencia médica cuántos me pagan?',
+        answer: 'Con 10 días de licencia te pagan 7 días. En licencias de 10 días o menos hay 3 días de carencia; si la licencia llega a 11 días o más, se pagan todos desde el día 1.',
+      },
+      {
         question: '¿Cómo se calcula el monto diario de la licencia?',
         answer:
           'La base es el promedio de la remuneración mensual neta —imponible menos cotizaciones previsionales e impuestos— de los 3 meses calendario anteriores al mes de inicio de la licencia. Ese promedio se divide por 30 para obtener el monto diario.',
@@ -9733,6 +9749,118 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         answer:
           'A los profesionales de la educación de establecimientos municipales, servicios locales (SLEP), particulares subvencionados y técnico-profesionales del DL 3.166. Si trabajas a honorarios o en JUNJI/Integra/VTF, tu régimen es distinto.',
       },
+    ],
+  },
+
+  {
+    id: 'calculadora-fechas', name: 'Calculadora de Días entre Fechas',
+    description: 'Calcula cuántos días hay entre dos fechas, su equivalencia en semanas y meses calendario, o proyecta una fecha sumando y restando días.',
+    slug: 'calculadora-fechas', category: 'hogar', featured: true, phase: 3, lastReviewed: '2026-11-30',
+    sources: [{ name: 'BCN Ley Chile — Código Civil, art. 46', url: 'https://www.bcn.cl/leychile/navegar?idNorma=172986', note: 'Regla general de cómputo de plazos' }],
+    seoTitle: 'Calculadora de días entre fechas online gratis',
+    seoDescription: 'Calcula días entre fechas, semanas y meses calendario, o suma y resta días a una fecha. Incluye lunes a viernes y fines de semana.',
+    keywords: ['calculadora de fechas','calculadora de dias','dias entre fechas','calculadora de meses','cuantos dias faltan'],
+    inputs: [
+      { id: 'modo', label: 'Operación', type: 'select', required: true, defaultValue: 'diferencia', options: [{ value: 'diferencia', label: 'Días entre dos fechas' },{ value: 'sumar', label: 'Sumar días a una fecha' },{ value: 'restar', label: 'Restar días a una fecha' }] },
+      { id: 'fechaInicio', label: 'Fecha inicial (AAAA-MM-DD)', type: 'text', required: true, placeholder: '2026-11-30' },
+      { id: 'fechaFin', label: 'Fecha final (AAAA-MM-DD)', type: 'text', required: false, placeholder: '2026-12-25', visibleWhen: { inputId: 'modo', value: 'diferencia' } },
+      { id: 'dias', label: 'Cantidad de días', type: 'number', required: false, min: 0, max: 36500, placeholder: '30', visibleWhen: { inputId: 'modo', value: 'sumar' } },
+    ],
+    faq: [
+      { question: '¿La calculadora de fechas incluye el día inicial?', answer: 'No: el resultado principal cuenta días corridos sin incluir el día inicial, la convención habitual para plazos. También mostramos el total incluyendo ambas fechas para evitar ambigüedad.' },
+      { question: '¿Cómo se transforman los días a meses?', answer: 'La equivalencia usa meses calendario reales, no un promedio fijo de 30 días. El detalle indica años, meses y días restantes.' },
+      { question: '¿Sirve para saber cuántos días faltan para una fecha?', answer: 'Sí. Ingresa hoy como fecha inicial y la fecha objetivo como final. Para feriados y plazos administrativos usa además la calculadora de días hábiles.' },
+    ],
+  },
+  {
+    id: 'calculadora-horas', name: 'Calculadora de Horas y Minutos',
+    description: 'Suma horas y minutos o calcula horas trabajadas entre entrada y salida, descontando colación y considerando turnos que cruzan medianoche.',
+    slug: 'calculadora-horas', category: 'hogar', featured: true, phase: 3, lastReviewed: '2026-11-30',
+    sources: [{ name: 'Dirección del Trabajo — Jornada de trabajo', url: 'https://www.dt.gob.cl/portal/1626/w3-propertyname-806.html', note: 'Marco laboral de jornada; la suma horaria es aritmética' }],
+    seoTitle: 'Calculadora de horas y minutos trabajadas',
+    seoDescription: 'Suma horas y minutos o calcula horas trabajadas entre entrada y salida con descanso. Compatible con turnos que cruzan medianoche.',
+    keywords: ['calculadora de horas','calculadora de horas y minutos','calculadora de horas trabajadas','sumar horas'],
+    inputs: [
+      { id: 'modo', label: 'Operación', type: 'select', required: true, defaultValue: 'trabajadas', options: [{ value: 'trabajadas', label: 'Horas trabajadas (entrada/salida)' },{ value: 'sumar', label: 'Sumar dos tiempos' }] },
+      { id: 'horaInicio', label: 'Hora de inicio', type: 'text', required: false, placeholder: '08:30', visibleWhen: { inputId: 'modo', value: 'trabajadas' } },
+      { id: 'horaFin', label: 'Hora de término', type: 'text', required: false, placeholder: '18:00', visibleWhen: { inputId: 'modo', value: 'trabajadas' } },
+      { id: 'descansoMinutos', label: 'Descanso o colación (min)', type: 'number', required: false, min: 0, max: 1440, defaultValue: 0, visibleWhen: { inputId: 'modo', value: 'trabajadas' } },
+      { id: 'horas1', label: 'Horas del primer tiempo', type: 'number', required: false, min: 0, max: 10000, visibleWhen: { inputId: 'modo', value: 'sumar' } },
+      { id: 'minutos1', label: 'Minutos del primer tiempo', type: 'number', required: false, min: 0, max: 59, visibleWhen: { inputId: 'modo', value: 'sumar' } },
+      { id: 'horas2', label: 'Horas del segundo tiempo', type: 'number', required: false, min: 0, max: 10000, visibleWhen: { inputId: 'modo', value: 'sumar' } },
+      { id: 'minutos2', label: 'Minutos del segundo tiempo', type: 'number', required: false, min: 0, max: 59, visibleWhen: { inputId: 'modo', value: 'sumar' } },
+    ],
+    faq: [
+      { question: '¿Cómo calculo horas trabajadas con colación?', answer: 'Ingresa entrada, salida y minutos de descanso. El resultado neto descuenta la colación; 08:30 a 18:00 con 60 minutos da 8 horas 30 minutos.' },
+      { question: '¿Funciona para turnos nocturnos?', answer: 'Sí. Si la hora de término es menor o igual que la de inicio, la calculadora asume que el turno termina el día siguiente.' },
+      { question: '¿Las horas calculadas son horas extra?', answer: 'No necesariamente. Esta página solo suma tiempo. Para estimar el valor legal usa la calculadora de horas extra.' },
+    ],
+  },
+
+  {
+    id: 'imc', name: 'Calculadora de IMC',
+    description: 'Calcula tu Índice de Masa Corporal dividiendo el peso por la estatura al cuadrado y compáralo con los rangos OMS para adultos.',
+    slug: 'calculadora-imc', category: 'hogar', featured: true, phase: 3, lastReviewed: '2026-11-30',
+    sources: [
+      { name: 'OMS — Obesidad y sobrepeso', url: 'https://www.who.int/es/news-room/fact-sheets/detail/obesity-and-overweight', note: 'Rangos de IMC para adultos' },
+      { name: 'MINSAL — Estrategia contra la obesidad', url: 'https://www.minsal.cl/estrategia-contra-la-obesidad/', note: 'Contexto de salud pública en Chile' },
+    ],
+    seoTitle: 'Calculadora IMC online: índice de masa corporal',
+    seoDescription: 'Calcula tu IMC gratis con peso y estatura. Rangos OMS para adultos, peso de referencia y explicación clara. No reemplaza evaluación médica.',
+    keywords: ['calculadora imc','imc mujeres','indice de masa corporal','calcular imc'],
+    inputs: [
+      { id: 'pesoKg', label: 'Peso (kg)', type: 'number', required: true, min: 20, max: 400, placeholder: '70', allowDotDecimal: true },
+      { id: 'estaturaCm', label: 'Estatura (cm)', type: 'number', required: true, min: 100, max: 230, placeholder: '170', allowDotDecimal: true },
+    ],
+    faq: [
+      { question: '¿El IMC es distinto en mujeres y hombres?', answer: 'La tabla OMS de IMC adulto es la misma para mujeres y hombres: bajo peso bajo 18,5; saludable 18,5 a 24,9; sobrepeso 25 a 29,9; obesidad desde 30. La composición corporal sí puede variar.' },
+      { question: '¿Cuál es la fórmula del IMC?', answer: 'IMC = peso en kilogramos dividido por la estatura en metros elevada al cuadrado. Con 70 kg y 1,70 m: 70 ÷ 1,70² = 24,2.' },
+      { question: '¿Sirve para niños, embarazadas o deportistas?', answer: 'No como diagnóstico. En menores se usan curvas por edad y sexo; en embarazo y personas muy musculosas puede no reflejar grasa corporal. Consulta a un profesional de salud.' },
+    ],
+  },
+  {
+    id: 'descuentos', name: 'Calculadora de Descuentos',
+    description: 'Calcula el precio final de una oferta aplicando uno o dos descuentos sucesivos, el ahorro total y el descuento efectivo real.',
+    slug: 'calculadora-descuentos', category: 'hogar', featured: true, phase: 3, lastReviewed: '2026-11-30',
+    sources: [{ name: 'SERNAC — Oferta, promoción y publicidad', url: 'https://www.sernac.cl/portal/617/w3-article-58272.html', note: 'Reglas de información de ofertas al consumidor' }],
+    seoTitle: 'Calculadora de descuentos online gratis',
+    seoDescription: 'Calcula precio final, ahorro y descuento efectivo con uno o dos descuentos sucesivos. Ideal para ofertas, CyberDay y liquidaciones.',
+    keywords: ['calculadora de descuentos','calcular descuento','descuento porcentaje','ofertas cyberday'],
+    inputs: [
+      { id: 'precio', label: 'Precio original', type: 'number', unit: 'CLP', required: true, min: 0, allowZero: true, placeholder: '$99.990' },
+      { id: 'descuento', label: 'Descuento (%)', type: 'number', unit: 'percent', required: true, min: 0, max: 100, placeholder: '30' },
+      { id: 'descuentoAdicional', label: 'Segundo descuento (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100, placeholder: '10', tooltip: 'Se aplica después del primero; dos descuentos sucesivos no se suman.' },
+    ],
+    faq: [
+      { question: '¿Cómo se calcula un descuento del 30%?', answer: 'Multiplica el precio por 0,30 para obtener el ahorro y réstalo del precio original. En $99.990, el descuento es $29.997 y el precio final $69.993.' },
+      { question: '¿Un 30% más un 10% equivale a 40%?', answer: 'No. Se aplican en cadena: queda el 70% del precio y luego el 90% de ese valor. El descuento efectivo es 37%, no 40%.' },
+      { question: '¿Dónde calculo otros porcentajes?', answer: 'Usa la calculadora de porcentaje para el X% de un monto, qué porcentaje es A de B, variaciones y aumentos; ambas páginas se complementan.' },
+    ],
+  },
+  {
+    id: 'notas-porcentajes', name: 'Calculadora de Notas con Porcentajes',
+    description: 'Calcula tu promedio ponderado de notas según el porcentaje de cada evaluación y estima qué nota necesitas en la parte pendiente.',
+    slug: 'calculadora-notas-con-porcentajes', category: 'educacion', featured: true, phase: 3, lastReviewed: '2026-11-30',
+    sources: [{ name: 'BCN Ley Chile — Decreto 67/2018 Mineduc', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1127255', note: 'Escala 1,0 a 7,0 y aprobación con 4,0' }],
+    seoTitle: 'Calculadora de notas con porcentajes',
+    seoDescription: 'Calcula promedio ponderado de notas en escala 1 a 7 según porcentajes. Descubre qué nota necesitas en la evaluación pendiente.',
+    keywords: ['calculadora de notas con porcentajes','promedio ponderado notas','que nota necesito'],
+    inputs: [
+      { id: 'nota1', label: 'Nota 1', type: 'number', unit: 'grade', required: true, min: 1, max: 7 },
+      { id: 'peso1', label: 'Porcentaje nota 1 (%)', type: 'number', unit: 'percent', required: true, min: 0, max: 100 },
+      { id: 'nota2', label: 'Nota 2', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
+      { id: 'peso2', label: 'Porcentaje nota 2 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
+      { id: 'nota3', label: 'Nota 3', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
+      { id: 'peso3', label: 'Porcentaje nota 3 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
+      { id: 'nota4', label: 'Nota 4', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
+      { id: 'peso4', label: 'Porcentaje nota 4 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
+      { id: 'notaObjetivo', label: 'Nota objetivo', type: 'number', unit: 'grade', required: false, defaultValue: 4, min: 1, max: 7 },
+      { id: 'redondeo', label: 'Redondeo', type: 'select', required: true, defaultValue: 'decima', options: [{ value: 'decima', label: 'A la décima' },{ value: 'centesima', label: 'A la centésima' }] },
+    ],
+    faq: [
+      { question: '¿Cómo se calcula un promedio con porcentajes?', answer: 'Multiplica cada nota por su porcentaje, suma los resultados y divide por la suma de porcentajes evaluados. Ejemplo: 5,0 al 40% y 6,0 al 60% dan 5,6.' },
+      { question: '¿Qué pasa si los porcentajes no suman 100%?', answer: 'Se informa el promedio en la parte evaluada y, si ingresas una nota objetivo, se estima la nota necesaria en el porcentaje pendiente.' },
+      { question: '¿En qué se diferencia del promedio de notas general?', answer: 'Esta página se enfoca en ponderaciones porcentuales. La calculadora de promedio de notas permite además promedios simples y más evaluaciones; ambas usan la misma fórmula.' },
     ],
   },
 ];
