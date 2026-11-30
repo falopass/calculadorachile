@@ -20,9 +20,7 @@ function workerEnv(): OfficialEnv & { VALUES_REFRESH_TOKEN?: string } {
 function authorized(request: Request): boolean {
   const expected = workerEnv().VALUES_REFRESH_TOKEN ?? process.env.VALUES_REFRESH_TOKEN;
   if (!expected) return false;
-  const header = request.headers.get('authorization') ?? '';
-  const url = new URL(request.url);
-  return header === `Bearer ${expected}` || url.searchParams.get('token') === expected;
+  return request.headers.get('authorization') === `Bearer ${expected}`;
 }
 
 export async function POST(request: Request) {
