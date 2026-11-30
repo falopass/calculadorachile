@@ -12,7 +12,7 @@ const embedStyles = `
   }
   main { width: 100%; max-width: 680px; margin: 0 auto; padding: 8px; }
   h1 { margin: 0 0 6px; font-size: 14px; line-height: 1.25; }
-  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+  ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
   li {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -30,6 +30,9 @@ const embedStyles = `
   .unavailable { min-width: 0; max-width: 150px; color: #7a1e1e; font-size: 11px; font-weight: 600; line-height: 1.25; text-align: right; overflow-wrap: anywhere; }
   .warning { margin: 6px 0 0; color: #6b5210; font-size: 10px; line-height: 1.3; }
   .methodology { margin: 6px 0 0; color: #4a4a48; font-size: 10px; line-height: 1.3; }
+  @media (min-width: 420px) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (min-width: 560px) {
     main { padding: 12px; }
     h1 { margin-bottom: 8px; font-size: 15px; }
