@@ -1193,3 +1193,82 @@ body {
 .prose a:hover {
   text-decoration: underline;
 }
+
+/* Calendario anual imprimible (/guias/calendario-2027-chile) */
+.print-year {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.print-month {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-month h3 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.print-calendar {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.78rem;
+}
+
+.print-calendar th,
+.print-calendar td {
+  border: 1px solid var(--border);
+  height: 1.8rem;
+  padding: 0.15rem;
+  text-align: center;
+  vertical-align: top;
+}
+
+.print-calendar__out {
+  color: var(--foreground-muted);
+  background: transparent;
+}
+
+.print-calendar__holiday {
+  background: var(--accent-muted);
+  font-weight: 700;
+}
+
+.print-calendar__feriado {
+  display: block;
+  color: var(--accent);
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .print-year {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+  }
+
+  .print-calendar {
+    font-size: 7.5pt;
+  }
+
+  .print-calendar th,
+  .print-calendar td {
+    border-color: #999;
+    height: 0.55cm;
+  }
+}

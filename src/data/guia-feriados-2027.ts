@@ -82,16 +82,17 @@ export const guiaFeriados2027: Guia = {
     'feriado 17 de septiembre 2027',
   ],
   publishedAt: '2026-11-03',
-  updatedAt: '2026-11-19',
+  updatedAt: '2026-11-29',
   readingTime: 7,
   sections: [
     {
       id: 'resumen',
       title: 'Resumen',
       level: 2,
-      html: `<p><em>Actualizado el 19 de noviembre de 2026</em></p>
+      html: `<p><em>Actualizado el 29 de noviembre de 2026</em></p>
 <p>En 2027 Chile tiene <strong>${publicados.length} feriados nacionales con fecha confirmada</strong> por ley, de los cuales <strong>${irrenunciables.length} son irrenunciables</strong> para los trabajadores del comercio, y <strong>${largos.length} fines de semana largos</strong> con esas fechas (${a(BCN_LEY_2977, 'Ley 2.977')}; ${a(DT_IRRENUNCIABLES, 'Dirección del Trabajo')}).</p>
-${notaPendientes}`,
+${notaPendientes}
+<p>Para ver cada mes con calendario visual, UF/UTM y vencimientos tributarios, usa el <a href="/guias/calendario-2027-chile">calendario Chile 2027</a> o entra directamente al <a href="/mes">índice mes a mes</a>.</p>`,
     },
     {
       id: 'calendario',

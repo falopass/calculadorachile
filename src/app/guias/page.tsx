@@ -110,6 +110,13 @@ const CATEGORY_CONFIG: CategoryConfig[] = [
     gradient: 'from-pink-500 to-rose-600',
   },
   {
+    id: 'chile2027',
+    label: '2027 en Chile',
+    description: 'Admisión, PAES, festivales, calendario electoral y eventos 2027 verificados.',
+    icon: BookOpen,
+    gradient: 'from-[var(--color-info-500)] to-[var(--color-info-600)]',
+  },
+  {
     id: 'educacion',
     label: 'Educación y créditos',
     description: 'CAE, gratuidad, becas y financiamiento educacional.',

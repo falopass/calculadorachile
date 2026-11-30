@@ -37,6 +37,7 @@ const footerLinks = {
     title: 'Recursos',
     icon: Layers,
     links: [
+      { href: '/mes/actual', label: 'Calendario del mes actual' },
       { href: '/cesantia', label: 'Me despidieron / cesantía' },
       { href: '/blog', label: 'Blog' },
       { href: '/categoria', label: 'Categorías' },
