@@ -19,6 +19,14 @@ describe('sitemap-pages', () => {
 
     expect(entry(xml, '')).not.toContain('<lastmod>');
     expect(entry(xml, '/acerca-de')).not.toContain('<lastmod>');
+    expect(entry(xml, '/widget')).not.toContain('<lastmod>');
+  });
+
+  it('incluye el widget público y excluye el embed del sitemap', async () => {
+    const xml = await (await GET()).text();
+
+    expect(entry(xml, '/widget')).toContain('<loc>https://calculadorachile.cl/widget</loc>');
+    expect(xml).not.toContain('<loc>https://calculadorachile.cl/embed/indicadores</loc>');
   });
 
   it('deriva los índices de las colecciones y prefiere updatedAt en blog', async () => {

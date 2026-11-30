@@ -1,28 +1,16 @@
 import type { NextConfig } from 'next';
 
+import { getWidgetSecurityHeaderRules } from './src/lib/widget/security-headers';
+
 /**
  * Headers de seguridad estándar.
  *
  * Notas:
- * - No agregamos CSP estricta porque el sitio carga AdSense, GA y fuentes
- *   de Google. Una CSP requeriría una lista cuidadosa de orígenes.
- * - X-Frame-Options=DENY previene clickjacking.
- * - Strict-Transport-Security activa HSTS (Vercel ya lo hace, pero
- *   redundante no hace daño y es útil en otros hostings).
+ * - No agregamos CSP estricta al sitio porque carga AdSense, GA y fuentes
+ *   de Google. La excepción de /embed solo declara frame-ancestors.
+ * - X-Frame-Options=SAMEORIGIN se conserva fuera de la familia /embed.
+ * - Strict-Transport-Security activa HSTS en todos los documentos.
  */
-const securityHeaders = [
-  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-  { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  {
-    key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
-  },
-  {
-    key: 'Strict-Transport-Security',
-    value: 'max-age=63072000; includeSubDomains; preload',
-  },
-];
 
 const nextConfig: NextConfig = {
   images: {
@@ -37,12 +25,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
 
   async headers() {
-    return [
-      {
-        source: '/:path*',
-        headers: securityHeaders,
-      },
-    ];
+    // Matchers mutuamente excluyentes; /embed nunca hereda X-Frame-Options.
+    return getWidgetSecurityHeaderRules({
+      allowLocalDevelopment: process.env.NODE_ENV === 'development',
+    });
   },
 
   async redirects() {

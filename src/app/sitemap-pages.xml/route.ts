@@ -2,7 +2,7 @@
 // Sub-sitemap: páginas estáticas + categorías
 // ----------------------------------------------
 // Incluye home, /calculadoras, /blog, /guias, /acerca-de, /metodologia,
-// /prensa, /cookies y todas las páginas de categoría con calculadoras
+// /prensa, /cookies, /widget y todas las páginas de categoría con calculadoras
 // asignadas.
 //
 // `/buscar`, `/privacidad` y `/terminos` NO se incluyen: tienen noindex
@@ -72,6 +72,11 @@ export async function GET() {
       lastModified: new Date('2026-07-10'),
       changeFrequency: 'weekly',
       priority: 0.88,
+    },
+    {
+      url: `${SITE_URL}/widget`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
     },
     {
       url: `${SITE_URL}/acerca-de`,
