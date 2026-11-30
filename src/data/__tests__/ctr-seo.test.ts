@@ -38,18 +38,18 @@ function indicatorValues(date: string): CurrentValues {
 
 describe('metadata de páginas con alta impresión y bajo CTR', () => {
   it.each([
-    ['calculadora-sueldo-part-time', /Sueldo Part Time 30 Horas/],
+    ['calculadora-sueldo-part-time', /Sueldo part time 30 horas/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
     ['calculadora-uf-clp', /UF a pesos/],
-    ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo Chile 2026/],
-    ['calculadora-iva', /Calculadora IVA Chile/],
-    ['calculadora-utm-clp', /UTM a Pesos Hoy/],
-    ['calculadora-sueldo-liquido', /sueldo líquido en Chile/],
-    ['calculadora-vacaciones-proporcionales', /días y pago/],
-    ['calculadora-gratificacion-legal', /Tope de gratificación/],
+    ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo 2026: líquido/],
+    ['calculadora-iva', /Calculadora IVA:/],
+    ['calculadora-utm-clp', /UTM de \w+ 2026: \$[\d.]+ \(SII\)/],
+    ['calculadora-sueldo-liquido', /\$750\.000 bruto a líquido/],
+    ['calculadora-vacaciones-proporcionales', /6 meses = 7,5 días/],
+    ['calculadora-gratificacion-legal', /Gratificación 2026: tope/],
     ['revision-tecnica-chile-2026-calendario-patente', /calendario por patente/],
-    ['calculadora-seguro-cesantia', /Simulador seguro de cesantía/],
-    ['calculadora-asignacion-familiar', /monto por carga/],
+    ['calculadora-seguro-cesantia', /primer giro 70%/],
+    ['calculadora-asignacion-familiar', /hasta \$22\.601\/carga/],
     ['calculadora-comparador-afp', /AFP más barata/],
   ] as const)('%s conserva su canonical e indexación', async (slug, intent) => {
     const isCalculator = slug.startsWith('calculadora-');
@@ -62,18 +62,13 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
         ? metadata.title.absolute
         : `${metadata.title} | ${SITE_NAME}`;
 
-    // Los titles restaurados por revert GSC 22-11 conservan su largo histórico
-    // (superan 60 con el sufijo de plantilla, como antes del cambio que perdió).
-    const TITULOS_LARGOS_RESTAURADOS = new Set([
-      'calculadora-sueldo-part-time',
-      'calculadora-utm-clp',
-      'calculadora-asignacion-familiar',
-    ]);
     expect(title).toMatch(intent);
-    expect(title?.length).toBeLessThanOrEqual(
-      TITULOS_LARGOS_RESTAURADOS.has(slug) ? 70 : 60,
-    );
-    expect(metadata.description).toBe(seoOverrides[slug].seoDescription);
+    expect(title?.length).toBeLessThanOrEqual(60);
+    if (slug === 'calculadora-utm-clp') {
+      expect(metadata.description).toContain('UTM de');
+    } else {
+      expect(metadata.description).toBe(seoOverrides[slug].seoDescription);
+    }
     expect(metadata.description?.length).toBeGreaterThanOrEqual(80);
     expect(metadata.description?.length).toBeLessThanOrEqual(155);
     expect(metadata.alternates?.canonical).toBe(
@@ -98,7 +93,7 @@ describe('metadata de indicadores en vivo', () => {
     expect(metadata.description).toBe(seoOverrides[slug].seoDescription);
   });
 
-  it('UTM de noviembre deja de ser fresca al entrar diciembre en Santiago', async () => {
+  it('UTM cambia de noviembre a diciembre al entrar diciembre en Santiago', async () => {
     vi.setSystemTime(new Date('2026-12-01T02:59:59Z'));
     vi.mocked(getCurrentValues).mockResolvedValue(indicatorValues('2026-11-01T12:00:00Z'));
     const slug = 'calculadora-utm-clp';
@@ -111,7 +106,8 @@ describe('metadata de indicadores en vivo', () => {
 
     vi.setSystemTime(new Date('2026-12-01T03:00:00Z'));
     const december = await calculatorMetadata({ params });
-    expect(december.title).toBe(seoOverrides[slug].seoTitle);
-    expect(december.description).toBe(seoOverrides[slug].seoDescription);
+    expect(december.title).toBe('UTM de diciembre 2026: $72.802 (SII)');
+    expect(december.description).toContain('UTM de diciembre de 2026: $72.802 (SII).');
+    expect(december.description?.length).toBeLessThanOrEqual(155);
   });
 });

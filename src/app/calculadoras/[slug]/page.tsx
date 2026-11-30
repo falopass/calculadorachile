@@ -94,6 +94,29 @@ function extractLiveIndicator(
   };
 }
 
+/**
+ * La UTM 2026 ya está publicada completa por el SII: usa el mes calendario
+ * chileno aunque la API/snapshot aún no se haya refrescado el día 1.
+ */
+function resolveLiveIndicator(
+  kind: LiveKind,
+  live: CurrentValues | null,
+  now: Date,
+): LiveIndicator | null {
+  if (kind !== 'utm') return extractLiveIndicator(kind, live);
+  const parts = toSantiagoParts(now);
+  const calendarValue = parts?.year === 2026 ? UTM_SII_2026[parts.month] : null;
+  if (parts && calendarValue != null && calendarValue > 0) {
+    const month = String(parts.month).padStart(2, '0');
+    return {
+      value: calendarValue,
+      source: 'sii',
+      date: `${parts.year}-${month}-01T12:00:00Z`,
+    };
+  }
+  return extractLiveIndicator(kind, live);
+}
+
 /** Construye el bloque SSR con el valor vigente y sus equivalencias. */
 function buildLiveValueBlock(
   kind: LiveKind,
@@ -210,7 +233,7 @@ export async function generateMetadata({ params }: CalculatorPageProps): Promise
   let liveDesc: string | null = null;
   if (kind) {
     const live = await getLiveContext(calculator.slug);
-    const indicator = extractLiveIndicator(kind, live);
+    const indicator = resolveLiveIndicator(kind, live, new Date());
     if (
       indicator &&
       indicator.date &&
@@ -301,7 +324,7 @@ export default async function CalculatorPage({ params }: CalculatorPageProps) {
   let ufFresca = false;
   if (kind) {
     live = await getLiveContext(calculator.slug);
-    const indicator = extractLiveIndicator(kind, live);
+    const indicator = resolveLiveIndicator(kind, live, new Date());
     if (indicator && isLiveValueFresh(kind, indicator, new Date())) {
       liveValue = buildLiveValueBlock(kind, indicator) ?? undefined;
       if (kind === 'utm' && indicator.date) {

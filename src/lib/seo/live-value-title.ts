@@ -171,7 +171,7 @@ export function buildLiveValueDescription(
   const mes = MESES_ES_CL[parts.month - 1];
   // Base dinámica; el aviso del mes siguiente (si el SII ya lo publicó) lo
   // agrega buildLiveValueDescriptionWithCalendar cuando hay tabla.
-  return `UTM de ${mes} de ${parts.year}: ${formatCLP(value)} (SII). Convierte UTM a pesos y revisa qué mes usar para multas y trámites.`;
+  return `UTM de ${mes} de ${parts.year}: ${formatCLP(value)} (SII). Convierte UTM a pesos y revisa qué mes usar para multas y trámites. Tabla de 1 a 100 UTM.`;
 }
 
 /**

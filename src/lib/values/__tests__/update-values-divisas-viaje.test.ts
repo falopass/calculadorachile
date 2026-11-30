@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 /**
  * Prueba el pipeline `scripts/update-values.mjs` con un `fetch` simulado
@@ -33,7 +34,7 @@ globalThis.fetch = async (url) => {
   );
   execFileSync(
     process.execPath,
-    ['--import', preload, path.join(dir, 'scripts/update-values.mjs')],
+    ['--import', pathToFileURL(preload).href, path.join(dir, 'scripts/update-values.mjs')],
     {
       env: { ...process.env, BCENTRAL_USER: 'mock', BCENTRAL_PASS: 'mock' },
       stdio: 'pipe',
