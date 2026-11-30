@@ -15,9 +15,17 @@ const DEADLINE_MS = FETCH_TIMEOUT_MS + 1_000;
 // Requests en curso por serie: una caída prolongada no acumula fetches.
 const pendingByKey = new Map<string, Promise<ValorBCentral[]>>();
 
-// Credenciales desde variables de entorno
-const BCENTRAL_USER = process.env.BCENTRAL_USER || '';
-const BCENTRAL_PASS = process.env.BCENTRAL_PASS || '';
+export interface BCentralCredentials {
+  user?: string;
+  pass?: string;
+}
+
+function resolveCredentials(credentials?: BCentralCredentials): Required<BCentralCredentials> {
+  return {
+    user: credentials?.user ?? process.env.BCENTRAL_USER ?? '',
+    pass: credentials?.pass ?? process.env.BCENTRAL_PASS ?? '',
+  };
+}
 
 /** Resumen compacto de un error de red: name + cause.code cuando existen. */
 function describeError(error: unknown): string {
@@ -38,11 +46,12 @@ export async function fetchBCentral(
   codigo: string,
   desde?: string,
   hasta?: string,
+  credentials?: BCentralCredentials,
 ): Promise<ValorBCentral[]> {
   const key = `${codigo}|${desde ?? ''}|${hasta ?? ''}`;
   let source = pendingByKey.get(key);
   if (!source) {
-    source = requestBCentral(codigo, desde, hasta).finally(() => pendingByKey.delete(key));
+    source = requestBCentral(codigo, desde, hasta, credentials).finally(() => pendingByKey.delete(key));
     pendingByKey.set(key, source);
   }
   return withDeadline(source, DEADLINE_MS, [], () =>
@@ -56,8 +65,10 @@ async function requestBCentral(
   codigo: string,
   desde?: string,
   hasta?: string,
+  credentials?: BCentralCredentials,
 ): Promise<ValorBCentral[]> {
-  if (!BCENTRAL_USER || !BCENTRAL_PASS) {
+  const { user: bcentralUser, pass: bcentralPass } = resolveCredentials(credentials);
+  if (!bcentralUser || !bcentralPass) {
     console.warn('[BCentral] Credenciales no configuradas. Devolviendo vacío.');
     return [];
   }
@@ -66,8 +77,8 @@ async function requestBCentral(
   const today = new Date();
   const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const params = new URLSearchParams({
-    user: BCENTRAL_USER,
-    pass: BCENTRAL_PASS,
+    user: bcentralUser,
+    pass: bcentralPass,
     function: 'GetSeries',
     timeseries: codigo,
     firstdate: desde ?? thirtyDaysAgo.toISOString().split('T')[0],
@@ -163,8 +174,9 @@ export async function fetchLatestValue(codigo: string): Promise<number | null> {
  */
 export async function fetchLatestEntry(
   codigo: string,
+  credentials?: BCentralCredentials,
 ): Promise<{ valor: number; fecha: string } | null> {
-  const values = await fetchBCentral(codigo);
+  const values = await fetchBCentral(codigo, undefined, undefined, credentials);
   const last = pickLatestNotFuture(values, todaySantiago(new Date()));
   return last ? { valor: last.valor, fecha: last.fecha } : null;
 }

@@ -32,7 +32,6 @@ import {
   SITEMAP_RESPONSE_HEADERS,
 } from '@/lib/seo/sitemap-helpers';
 
-export const dynamic = 'force-static';
 export const revalidate = 3600;
 
 export async function GET() {
@@ -53,6 +52,7 @@ export async function GET() {
     { loc: `${SITE_URL}/sitemap-guias.xml`, lastmod: guiasLastMod ?? undefined },
     { loc: `${SITE_URL}/sitemap-mes.xml`, lastmod: mesLastMod ?? undefined },
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: blogLastMod ?? undefined },
+    { loc: `${SITE_URL}/sitemap-datos.xml` },
   ]);
 
   return new Response(xml, {

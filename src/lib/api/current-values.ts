@@ -14,9 +14,10 @@ import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { fetchAllCurrentValues } from './bcentral';
 import { fetchMindicadorValores } from './mindicador';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
+import { fetchCmfLatest } from '@/lib/oficiales/cmf';
 
 /** Origen de cada campo en la respuesta. */
-export type ValuesSource = 'bcentral' | 'mindicador' | 'fallback';
+export type ValuesSource = 'cmf' | 'bcentral' | 'mindicador' | 'fallback';
 
 export interface ValuesResponse {
   uf: number;
@@ -193,28 +194,37 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
     const stored = await readLastLiveValues();
     if (stored) return stored;
   }
-  const bcentral = useLiveSources
-    ? await fetchAllCurrentValues().catch((error) => {
-        console.error('[/api/values] BCentral error:', error);
-        return null;
-      })
-    : null;
-  const mindicador = useLiveSources ? await fetchMindicadorValores() : null;
+  const [cmfUf, cmfUtm, cmfDolar, cmfEuro, bcentral, mindicador] = useLiveSources
+    ? await Promise.all([
+        fetchCmfLatest('uf').catch(() => null),
+        fetchCmfLatest('utm').catch(() => null),
+        fetchCmfLatest('dolar').catch(() => null),
+        fetchCmfLatest('euro').catch(() => null),
+        fetchAllCurrentValues().catch((error) => {
+          console.error('[/api/values] BCentral error:', error);
+          return null;
+        }),
+        fetchMindicadorValores(),
+      ])
+    : [null, null, null, null, null, null];
 
-  // 3. Resolver cada campo con prioridad bcentral → mindicador → fallback
+  // 3. Resolver cada campo con prioridad CMF → BCentral → Mindicador → fallback
   const pick = <T>(
+    cmfVal: T | null | undefined,
     bcentralVal: T | null | undefined,
     mindicadorVal: T | null | undefined,
     fallback: T,
   ): { value: T; source: ValuesSource } => {
+    if (cmfVal != null) return { value: cmfVal, source: 'cmf' };
     if (bcentralVal != null) return { value: bcentralVal, source: 'bcentral' };
     if (mindicadorVal != null) return { value: mindicadorVal, source: 'mindicador' };
     return { value: fallback, source: 'fallback' };
   };
 
-  const uf = pick(bcentral?.uf, mindicador?.uf, FALLBACK_VALUES.uf);
-  const utm = pick(bcentral?.utm, mindicador?.utm, FALLBACK_VALUES.utm);
+  const uf = pick(cmfUf?.valor, bcentral?.uf, mindicador?.uf, FALLBACK_VALUES.uf);
+  const utm = pick(cmfUtm?.valor, bcentral?.utm, mindicador?.utm, FALLBACK_VALUES.utm);
   const dolarObs = pick(
+    cmfDolar?.valor,
     bcentral?.dolar.observado,
     mindicador?.dolar,
     FALLBACK_VALUES.dolar.observado,
@@ -223,22 +233,25 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
   // Si BCentral falla, derivamos venta a partir del observado de
   // Mindicador con un margen conservador del 0.65% (típico spread).
   const venta = pick(
+    null,
     bcentral?.dolar.venta,
     mindicador?.dolar != null ? Math.round(mindicador.dolar * 1.0065 * 100) / 100 : null,
     FALLBACK_VALUES.dolar.venta,
   );
   // Euro: BCentral expone serie diaria oficial; Mindicador la replica.
-  const euro = pick(bcentral?.euro, mindicador?.euro, FALLBACK_VALUES.euro);
+  const euro = pick(cmfEuro?.valor, bcentral?.euro, mindicador?.euro, FALLBACK_VALUES.euro);
 
   // Fecha del dato según la fuente ganadora por indicador. Si el valor
   // vino del fallback estático, usamos su día de observación en el
   // snapshot (no el `asOf` del job, que puede ser posterior).
   const pickDate = (
     source: ValuesSource,
+    cmfFecha: string | null | undefined,
     bcentralFecha: string | null | undefined,
     mindicadorFecha: string | null | undefined,
     fallbackFecha: string | undefined,
   ): string | undefined => {
+    if (source === 'cmf') return cmfFecha ?? undefined;
     if (source === 'bcentral') return bcentralFecha ?? undefined;
     if (source === 'mindicador') return mindicadorFecha ?? mindicador?.asOf ?? undefined;
     return fallbackFecha ?? FALLBACK_VALUES.asOf;
@@ -261,6 +274,7 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
   const ufDate = normalizeIndicatorDate(
     pickDate(
       uf.source,
+      cmfUf?.fecha,
       bcentral?.fechas.uf,
       mindicador?.fechas.uf,
       FALLBACK_VALUES.observedAsOf.uf,
@@ -288,6 +302,7 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
       utm: normalizeIndicatorDate(
         pickDate(
           utm.source,
+          cmfUtm?.fecha,
           bcentral?.fechas.utm,
           mindicador?.fechas.utm,
           FALLBACK_VALUES.observedAsOf.utm,
@@ -296,6 +311,7 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
       dolar: normalizeIndicatorDate(
         pickDate(
           dolarObs.source,
+          cmfDolar?.fecha,
           bcentral?.fechas.dolar,
           mindicador?.fechas.dolar,
           FALLBACK_VALUES.observedAsOf.dolarObservado,
