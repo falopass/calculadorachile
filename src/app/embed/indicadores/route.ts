@@ -3,8 +3,10 @@ import { INGRESO_MINIMO } from '@/lib/values/constants';
 import { buildIndicatorsWidgetViewModel } from '@/lib/widget/indicators';
 import { renderIndicatorsEmbedDocument } from '@/components/widget/IndicatorsEmbed';
 
-// Mismo ciclo ISR que las páginas con indicadores en su HTML.
-export const revalidate = 3600;
+// Render dinámico: en Workers el render ISR/estático no puede llamar a las
+// fuentes y caía siempre al snapshot («valor de respaldo»). Se consulta en
+// vivo (BCentral → Mindicador → respaldo) y el CDN cachea la respuesta.
+export const dynamic = 'force-dynamic';
 
 /**
  * Un route handler evita heredar el RootLayout (Header, Footer, GA y AdSense).
@@ -13,7 +15,7 @@ export const revalidate = 3600;
 export async function GET() {
   let current: CurrentValues | null = null;
   try {
-    current = await getCurrentValues();
+    current = await getCurrentValues({ live: true });
   } catch {
     // Las tarjetas de UF/UTM degradan a no disponibles; el IMM legal sigue visible.
   }
@@ -26,6 +28,9 @@ export async function GET() {
   const document = renderIndicatorsEmbedDocument(viewModel);
 
   return new Response(`<!doctype html>${document}`, {
-    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'public, max-age=300, s-maxage=1800, stale-while-revalidate=3600',
+    },
   });
 }
