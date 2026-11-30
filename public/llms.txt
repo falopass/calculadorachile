@@ -135,6 +135,9 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 - [Feriados 2027 en Chile](https://calculadorachile.cl/guias/feriados-chile-2027): calendario, irrenunciables y fines de semana largos.
 - [IVA y boleta de honorarios](https://calculadorachile.cl/guias/iva-boleta-honorarios-chile): guía SII.
 - [Empresas y pymes](https://calculadorachile.cl/guias/empresas-pymes-chile): costo empleador, regímenes tributarios, PPM y patente comercial.
+- [Cómo pagar cotizaciones en Previred](https://calculadorachile.cl/guias/como-pagar-cotizaciones-previred): paso a paso para empresas, independientes y casa particular, con plazos oficiales.
+- [Cómo crear empresa en un día](https://calculadorachile.cl/guias/como-crear-empresa-en-un-dia): Registro de Empresas y Sociedades, ClaveÚnica, firma, RUT e inicio de actividades.
+- [Cómo vender al Estado por Mercado Público](https://calculadorachile.cl/guias/como-vender-al-estado-mercado-publico): registro, licitaciones, bases, ofertas y diferencias con ChileProveedores.
 - [AFP, pensiones y reforma previsional](https://calculadorachile.cl/guias/afp-pension-chile): cotizaciones, PGU, Ley 21.735 y comisiones.
 - [UF, UTM e indicadores](https://calculadorachile.cl/guias/uf-utm-indicadores-chile): qué son y cómo convertir.
 - [Crédito hipotecario](https://calculadorachile.cl/guias/credito-hipotecario-chile): UF, tasa y CAE, evaluación bancaria, seguros y gastos.

@@ -23,9 +23,9 @@ import { SITE_URL } from '@/lib/site';
 export const metadata: Metadata = {
   ...buildPageMetadata({
     path: '/',
-    title: 'Calculadoras Chile 2026: IVA, CAE, sueldo y más',
+    title: 'Calculadora online gratis: IVA, sueldo, UF y más',
     description:
-      'Calculadoras gratis para Chile 2026: IVA 19%, simulador CAE, patente comercial, sueldo líquido, finiquito, permiso de circulación y UF. Actualizadas y sin registro.',
+      'Calculadora online gratis para Chile: IVA 19%, sueldo líquido, finiquito, UF, permiso de circulación, CAE y operaciones básicas. Actualizadas y sin registro.',
     keywords: [
       'calculadoras chilenas 2026',
       'calculadora IVA',

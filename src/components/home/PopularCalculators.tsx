@@ -15,6 +15,10 @@ const POPULAR_SLUGS = [
   'calculadora-permiso-circulacion',
   'calculadora-multas-transito',
   'calculadora-finiquito',
+  'calculadora-imc',
+  'calculadora-fechas',
+  'calculadora-horas',
+  'calculadora-descuentos',
 ] as const;
 
 const SHORT: Record<string, string> = {
@@ -26,6 +30,10 @@ const SHORT: Record<string, string> = {
   'calculadora-permiso-circulacion': 'Permiso de circulación',
   'calculadora-multas-transito': 'Multas de tránsito',
   'calculadora-finiquito': 'Finiquito',
+  'calculadora-imc': 'IMC',
+  'calculadora-fechas': 'Días entre fechas',
+  'calculadora-horas': 'Horas trabajadas',
+  'calculadora-descuentos': 'Descuentos',
 };
 
 export default function PopularCalculators() {
@@ -85,6 +93,17 @@ export default function PopularCalculators() {
         </ul>
 
         <p className="mt-5 text-sm text-[var(--foreground-secondary)]">
+          <strong className="text-[var(--foreground)]">Herramientas nuevas:</strong>{' '}
+          <Link href="/dolares-a-pesos-chilenos" className="font-medium text-[var(--color-primary-600)] hover:underline">dólar hoy a pesos</Link>,{' '}
+          <Link href="/calculadora-cientifica" className="font-medium text-[var(--color-primary-600)] hover:underline">calculadora científica online</Link>{' '}y{' '}
+          <Link href="/calculadoras/calculadora-notas-con-porcentajes" className="font-medium text-[var(--color-primary-600)] hover:underline">notas con porcentajes</Link>.{' '}
+          <strong className="text-[var(--foreground)]">Guías de trámites:</strong>{' '}
+          <Link href="/guias/como-pagar-cotizaciones-previred" className="font-medium text-[var(--color-primary-600)] hover:underline">pagar cotizaciones en Previred</Link>,{' '}
+          <Link href="/guias/como-crear-empresa-en-un-dia" className="font-medium text-[var(--color-primary-600)] hover:underline">crear empresa en un día</Link>{' '}y{' '}
+          <Link href="/guias/como-vender-al-estado-mercado-publico" className="font-medium text-[var(--color-primary-600)] hover:underline">vender al Estado en Mercado Público</Link>.
+        </p>
+
+        <p className="mt-3 text-sm text-[var(--foreground-secondary)]">
           <strong className="text-[var(--foreground)]">¿Te despidieron?</strong> Revisa{' '}
           <Link
             href="/blog/como-cobrar-seguro-cesantia-afc-2026"

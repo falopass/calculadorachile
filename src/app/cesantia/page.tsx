@@ -31,9 +31,9 @@ import {
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl, SITE_NAME } from '@/lib/site';
 
-const PAGE_TITLE = 'Seguro de cesantía 2026: requisitos, giros y cómo cobrarlo';
+const PAGE_TITLE = 'Me despidieron en Chile: finiquito, cesantía y próximos pasos';
 const PAGE_DESC =
-  '¿Tienes derecho al seguro de cesantía? Requisitos, cuánto paga el Fondo Solidario en 2026 y cómo cobrarlo en la AFC. Fuentes ChileAtiende y SP.';
+  'Checklist claro después de un despido en Chile: finiquito, plazos, seguro de cesantía, cobertura financiera y reinserción laboral con fuentes oficiales.';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/cesantia',
@@ -87,6 +87,11 @@ const STEPS = [
 ] as const;
 
 const TOOLS = [
+  {
+    href: '/calculadoras/calculadora-seguro-cesantia',
+    title: 'Simular seguro de cesantía',
+    desc: 'Estimación orientativa de pagos CIC y Fondo Solidario.',
+  },
   {
     href: '/calculadoras/calculadora-finiquito',
     title: 'Calculadora de finiquito',
@@ -192,7 +197,7 @@ export default function CesantiaHubPage() {
               Hub · reinserción laboral
             </p>
             <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[var(--foreground)] md:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-              Seguro de cesantía 2026: requisitos, cuánto paga y cómo cobrarlo
+              Me despidieron en Chile: finiquito, cesantía y próximos pasos
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[var(--foreground-secondary)] md:text-lg">
               Ordena finiquito, plazos y cobertura. Luego prepara tu CV para postular mejor.

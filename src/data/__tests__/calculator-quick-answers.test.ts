@@ -116,6 +116,11 @@ const IDS = [
   'comparador-afp',
   'ipc',
   'validador-rut',
+  'calculadora-fechas',
+  'calculadora-horas',
+  'imc',
+  'descuentos',
+  'notas-porcentajes',
 ];
 
 describe('getQuickAnswer', () => {
@@ -186,7 +191,7 @@ describe('getQuickAnswer', () => {
     expect(plusvalia).toContain(`${PLUSVALIA_INMOBILIARIA.exencion_uf.toLocaleString('es-CL')} UF`);
     expect(plusvalia).toContain(`${PLUSVALIA_INMOBILIARIA.tasa_impuesto_unico}%`);
   });
-  it('limita las respuestas a las existentes y las ocho prioritarias', () => {
+  it('limita las respuestas a las calculadoras priorizadas', () => {
     for (const calculator of calculators.filter((calculator) => !IDS.includes(calculator.id))) {
       expect(getQuickAnswer(calculator.id, CTX), calculator.id).toBeNull();
     }
@@ -595,17 +600,17 @@ describe('getQuickAnswer', () => {
       expect(qa.example!.caption).toContain('Con 10 días te pagan 7; con 11, te pagan 11.');
     });
 
-    it('tabla superior: 3/5/7/8/10/11 días vs días pagados', () => {
+    it('tabla superior: 1 a 15 días, carencia y días pagados', () => {
       const qa = getQuickAnswer('licencia-medica', CTX)!;
-      expect(qa.topTable!.headers).toEqual(['Días de licencia', 'Días que te pagan']);
-      expect(qa.topTable!.rows).toEqual([
-        ['3 días', '0'],
-        ['5 días', '2'],
-        ['7 días', '4'],
-        ['8 días', '5'],
-        ['10 días', '7'],
-        ['11 días', '11'],
-      ]);
+      expect(qa.topTable!.headers).toEqual(['Días de licencia', 'Días de carencia', 'Días que te pagan']);
+      expect(qa.topTable!.rows).toHaveLength(15);
+      expect(qa.topTable!.rows[0]).toEqual(['1 día', '1', '0']);
+      expect(qa.topTable!.rows[2]).toEqual(['3 días', '3', '0']);
+      expect(qa.topTable!.rows[4]).toEqual(['5 días', '3', '2']);
+      expect(qa.topTable!.rows[9]).toEqual(['10 días', '3', '7']);
+      expect(qa.topTable!.rows[10]).toEqual(['11 días', '0', '11']);
+      expect(qa.topTable!.id).toBe('tabla-dias-licencia');
+      expect(qa.topTable!.links?.some((link) => link.href === '#licencia-10-dias')).toBe(true);
     });
 
     it('h1 propio y lead con fuentes DT y SUSESO', () => {

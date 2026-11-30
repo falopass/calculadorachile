@@ -345,10 +345,26 @@ export default function CalculatorPageClient({
       )}
 
       {quickAnswer?.topTable && (
-        <section className="mb-6 max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6">
+        <section
+          id={quickAnswer.topTable.id}
+          className="mb-6 max-w-3xl scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6"
+        >
           <h2 className="text-base font-semibold text-[var(--foreground)]">
             {quickAnswer.topTable.title}
           </h2>
+          {quickAnswer.topTable.links && quickAnswer.topTable.links.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              {quickAnswer.topTable.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="font-medium text-[var(--color-primary-600)] hover:underline"
+                >
+                  {link.text}
+                </a>
+              ))}
+            </div>
+          )}
           <div className="mt-3 overflow-x-auto">
             <table className="w-full text-sm">
               <caption className="caption-bottom pt-3 text-left text-xs text-[var(--foreground-muted)]">
@@ -374,8 +390,13 @@ export default function CalculatorPageClient({
                       j === 0 ? (
                         <th
                           key={j}
+                          id={
+                            quickAnswer.topTable?.rowAnchorPrefix
+                              ? `${quickAnswer.topTable.rowAnchorPrefix}-${i + 1}-dias`
+                              : undefined
+                          }
                           scope="row"
-                          className="py-2 pr-4 text-left font-medium text-[var(--foreground-secondary)]"
+                          className="scroll-mt-24 py-2 pr-4 text-left font-medium text-[var(--foreground-secondary)]"
                         >
                           {cell}
                         </th>

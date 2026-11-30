@@ -15,6 +15,7 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
   // Tributario (IVA sangra imp sin clic)
   'calculadora-iva': [
     'calculadora-porcentaje',
+    'calculadora-descuentos',
     'calculadora-boleta-honorarios',
     'calculadora-utm-clp',
     'calculadora-ppm',
@@ -63,12 +64,14 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-escala-notas',
   ],
   'calculadora-promedio-notas': [
+    'calculadora-notas-con-porcentajes',
     'calculadora-escala-notas',
     'calculadora-puntaje-nem-ranking',
     'calculadora-puntaje-ponderado-paes',
     'calculadora-becas-gratuidad',
   ],
   'calculadora-escala-notas': [
+    'calculadora-notas-con-porcentajes',
     'calculadora-promedio-notas',
     'calculadora-puntaje-nem-ranking',
     'calculadora-puntaje-ponderado-paes',
@@ -95,6 +98,7 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-credito-hipotecario',
   ],
   'calculadora-dias-habiles': [
+    'calculadora-fechas',
     'calculadora-vacaciones-proporcionales',
     'calculadora-finiquito',
     'calculadora-licencia-medica',
@@ -155,6 +159,8 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-gratificacion-legal',
   ],
   'calculadora-horas-extra': [
+    'calculadora-factor-hora-extra',
+    'calculadora-horas',
     'calculadora-valor-hora-trabajo',
     'calculadora-sueldo-liquido',
     'calculadora-finiquito',
@@ -205,6 +211,34 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-sueldo-liquido',
     'calculadora-simulador-apv',
     'calculadora-pgu',
+  ],
+
+  // Utilidades generales (ola 3): reciprocidad dentro del cluster hogar/educación
+  'calculadora-fechas': [
+    'calculadora-dias-habiles',
+    'calculadora-vacaciones-proporcionales',
+    'calculadora-licencia-medica',
+  ],
+  'calculadora-horas': [
+    'calculadora-horas-extra',
+    'calculadora-valor-hora-trabajo',
+    'calculadora-factor-hora-extra',
+  ],
+  'calculadora-imc': [
+    'calculadora-fechas',
+    'calculadora-horas',
+    'calculadora-descuentos',
+  ],
+  'calculadora-descuentos': [
+    'calculadora-porcentaje',
+    'calculadora-iva',
+    'calculadora-imc',
+  ],
+  'calculadora-notas-con-porcentajes': [
+    'calculadora-promedio-notas',
+    'calculadora-escala-notas',
+    'calculadora-puntaje-nem-ranking',
+    'calculadora-becas-gratuidad',
   ],
 
   // Vehículos

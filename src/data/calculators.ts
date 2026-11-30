@@ -6505,9 +6505,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Déjalo en 0 si no lo sabes: la calculadora estimará el primer pago o el esquema del Fondo Solidario.',
       },
     ],
-    seoTitle: 'Seguro de Cesantía 2026: calcula tus pagos CIC y FCS',
+    seoTitle: 'Simular seguro de cesantía 2026: pagos CIC y FCS',
     seoDescription:
-      'Estima los pagos del Seguro de Cesantía: CIC hasta 13 cuotas (70% inicial) y Fondo Solidario con mínimos y máximos vigentes.',
+      'Simula cuánto te paga el seguro de cesantía: CIC hasta 13 cuotas (70% inicial) y Fondo Solidario con mínimos y máximos vigentes.',
     faq: [
       {
         question: '¿Cuántos pagos entrega la Cuenta Individual de Cesantía?',
