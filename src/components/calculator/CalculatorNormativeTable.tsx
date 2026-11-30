@@ -3,7 +3,7 @@ import { RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
 import React from 'react';
 import { ASIGNACION_FAMILIAR_2026 } from '@/lib/values/constants';
 import { formatCLP } from '@/lib/formatters';
-
+import { calculateFactorHoraExtra } from '@/lib/calculations/factor-hora-extra';
 
 interface NormativeTableProps {
   calculatorId: string;
@@ -17,6 +17,14 @@ interface TableData {
   rows: (string | number)[][];
   note?: string;
   noteUrl?: string;
+}
+
+function formatFactorHoraExtra(jornadaSemanal: number): string {
+  const { factor } = calculateFactorHoraExtra({ sueldoBase: 1, jornadaSemanal });
+  return factor.toLocaleString('es-CL', {
+    minimumFractionDigits: 7,
+    maximumFractionDigits: 7,
+  });
 }
 
 const NORMATIVE_DATA: Record<string, TableData> = {
@@ -58,27 +66,31 @@ const NORMATIVE_DATA: Record<string, TableData> = {
     title: 'Retención de la boleta de honorarios por año',
     source: 'Servicio de Impuestos Internos (SII) · Ley 21.133',
     sourceUrl: 'https://www.sii.cl/destacados/boletas_honorarios/',
-    headers: ['Año Calendario', 'Tasa de Retención', 'Factor Líquido a Bruto', 'Estado'],
+    headers: ['Año Calendario', 'Tasa de Retención', 'Factor bruto a líquido', 'Estado'],
     rows: Object.entries(RETENCION_HONORARIOS_CALENDARIO).map(([year, rate]) => [
       year === '2028' ? '2028 en adelante' : year,
       formatTasa(rate),
       (1 - rate / 100).toLocaleString('es-CL', { minimumFractionDigits: 4 }),
-      Number(year) === contextoHonorarios().anio ? 'Vigente hoy' : Number(year) < contextoHonorarios().anio ? 'Histórico' : 'Próximo tramo',
+      Number(year) === contextoHonorarios().anio
+        ? 'Vigente hoy'
+        : Number(year) < contextoHonorarios().anio
+          ? 'Histórico'
+          : 'Próximo tramo',
     ]),
     note: 'Calendario de retención para financiar las obligaciones anuales de los trabajadores independientes (SII, Ley 21.133). Desde 2028 se mantiene la tasa final del calendario.',
   },
   'horas-extra': {
     title: 'Factores Oficiales de Horas Extraordinarias según Jornada Semanal',
     source: 'Dirección del Trabajo (DT) · Ley 21.561 (40 Horas)',
-    sourceUrl: 'https://www.dt.gob.cl',
-    headers: ['Jornada Semanal', 'Factor Oficial DT (Recargo 50%)', 'Normativa Vigente'],
+    sourceUrl: 'https://www.dt.gob.cl/portal/1628/w3-article-95182.html',
+    headers: ['Jornada Semanal', 'Factor con recargo de 50%', 'Normativa Vigente'],
     rows: [
-      ['42 horas semanales', '0,0079365', 'Vigente desde 26 abril 2026 (Ley 21.561)'],
-      ['44 horas semanales', '0,0075757', 'Vigente entre abril 2024 y abril 2026'],
-      ['45 horas semanales', '0,0074074', 'Jornada anterior a la reforma'],
-      ['40 horas semanales', '0,0083333', 'Implementación final (abril 2028)'],
+      ['42 horas semanales', formatFactorHoraExtra(42), 'Vigente desde 26 abril 2026 (Ley 21.561)'],
+      ['44 horas semanales', formatFactorHoraExtra(44), 'Entre 26 abril 2024 y 25 abril 2026'],
+      ['45 horas semanales', formatFactorHoraExtra(45), 'Jornada anterior a la reforma'],
+      ['40 horas semanales', formatFactorHoraExtra(40), 'Implementación final (26 abril 2028)'],
     ],
-    note: 'Fórmula legal DT: Sueldo base mensual × Factor de jornada × Número de horas extra = Monto a pagar.',
+    note: 'Fórmula DT para sueldo mensual: sueldo ÷ 30 × 28 ÷ (jornada semanal × 4) × 1,5. El factor ya incluye el recargo de 50%.',
   },
   'asignacion-familiar': {
     title: 'Tramos y Montos Oficiales de Asignación Familiar 2026',
@@ -210,7 +222,12 @@ export default function CalculatorNormativeTable({ calculatorId }: NormativeTabl
           {data.noteUrl && (
             <>
               {' '}
-              <a href={data.noteUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--color-primary-600)] hover:underline">
+              <a
+                href={data.noteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[var(--color-primary-600)] hover:underline"
+              >
                 Ver fuente ↗
               </a>
             </>

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateCreditoHipotecario, type CreditoHipotecarioInput } from '../credito-hipotecario';
+import { UF } from '@/lib/values/constants';
 
 describe('calculateCreditoHipotecario', () => {
   const inputBase: CreditoHipotecarioInput = {
@@ -14,6 +15,18 @@ describe('calculateCreditoHipotecario', () => {
       const result = calculateCreditoHipotecario(inputBase);
       expect(result.dividendoMensualUF).toBeGreaterThan(0);
       expect(result.dividendoMensualCLP).toBeGreaterThan(0);
+    });
+
+    it('reproduce el ejemplo editorial de 2.000 UF a 25 años sin seguros', () => {
+      const result = calculateCreditoHipotecario({
+        montoUF: 2000,
+        plazoAnos: 25,
+        tasaAnual: 4.5,
+        valorUF: UF.valor,
+      });
+      expect(result.dividendoMensualUF).toBe(11.12);
+      expect(result.dividendoMensualCLP).toBe(Math.round(11.12 * UF.valor));
+      expect(result.segurosMensuales).toBeUndefined();
     });
 
     it('debería calcular el monto a financiar correctamente', () => {
@@ -55,7 +68,9 @@ describe('calculateCreditoHipotecario', () => {
     it('debería manejar tasa alta', () => {
       const input = { ...inputBase, tasaAnual: 10 };
       const result = calculateCreditoHipotecario(input);
-      expect(result.dividendoMensualUF).toBeGreaterThan(inputBase.montoUF / inputBase.plazoAnos / 12);
+      expect(result.dividendoMensualUF).toBeGreaterThan(
+        inputBase.montoUF / inputBase.plazoAnos / 12,
+      );
     });
   });
 
@@ -99,10 +114,7 @@ describe('calculateCreditoHipotecario', () => {
         valorUF: artificial,
       });
       expect(result.valorUF).toBe(artificial);
-      expect(result.dividendoMensualCLP).toBeCloseTo(
-        result.dividendoMensualUF * artificial,
-        0,
-      );
+      expect(result.dividendoMensualCLP).toBeCloseTo(result.dividendoMensualUF * artificial, 0);
     });
   });
 

@@ -1,4 +1,8 @@
-import { contextoHonorarios, getRetencionHonorarios, formatTasa as tasaHonorarios } from '@/lib/values/honorarios-anio';
+import {
+  contextoHonorarios,
+  getRetencionHonorarios,
+  formatTasa as tasaHonorarios,
+} from '@/lib/values/honorarios-anio';
 import { formatCLP as clpHonorarios } from '@/lib/formatters';
 // ============================================
 // Guías profundas (pillar content) — Chile 2026
@@ -307,7 +311,7 @@ export const guias: Guia[] = [
         level: 2,
         html: `<p>Además de las cotizaciones, un líquido menor puede explicarse por descuentos personales: cuota o diferencia del plan de Isapre, crédito de caja de compensación, anticipos de sueldo, cuota sindical, ahorro previsional voluntario, pensión alimenticia ordenada judicialmente, descuentos autorizados por escrito dentro de los límites legales, y ausencias o atrasos correctamente determinados.</p>
 <p>No todos tienen la misma prioridad ni límite. El artículo 58 del Código del Trabajo regula descuentos obligatorios, autorizados y prohibidos: un empleador no puede descontar unilateralmente pérdidas, herramientas o errores de caja sin fundamento y procedimiento.</p>
-<p>Los aportes del empleador (seguro de accidentes, SIS, seguro de cesantía a su cargo y el aporte de la reforma previsional) elevan el costo de contratación, pero <strong>no se descuentan del sueldo del trabajador</strong>. Si una liquidación resta "aporte empleador" del líquido, solicita la corrección y el fundamento. Lo mismo aplica al SIS (1,62% desde abril de 2026): en trabajadores dependientes es de cargo del empleador.</p>
+<p>Los aportes del empleador (seguro de accidentes, SIS, seguro de cesantía a su cargo y el aporte de la reforma previsional) elevan el costo de contratación, pero <strong>no se descuentan del sueldo del trabajador</strong>. Si una liquidación resta "aporte empleador" del líquido, solicita la corrección y el fundamento. Lo mismo aplica al SIS: fue 1,62% entre abril y junio de 2026, 2,00% en julio y es 1,78% desde agosto, dentro de la cotización del Seguro Social. En trabajadores dependientes es de cargo del empleador, no un descuento adicional.</p>
 <p>Ojo también con las ofertas: "$1.000.000 bruto incluida gratificación" significa que el total ofrecido ya incorpora esa línea; no es $1.000.000 más gratificación. El sueldo base debe respetar por sí mismo el ingreso mínimo aplicable y la estructura debe aparecer en contrato y liquidación.</p>
 <p>Para auditar tu liquidación: compara sueldo base, jornada y gratificación con el contrato; separa haberes imponibles y no imponibles; verifica la comisión de tu AFP en la fuente oficial del mes; aplica 10%, comisión, salud y cesantía sobre la base y el tope correctos; confirma que ningún aporte del empleador reduzca tu líquido; y reclama por escrito cualquier diferencia, guardando contrato, liquidación y comprobante.</p>`,
       },
@@ -369,10 +373,7 @@ export const guias: Guia[] = [
       'calculadora-vacaciones-proporcionales',
       'calculadora-gratificacion-legal',
     ],
-    relatedArticles: [
-      'seguro-cesantia-finiquito-2026-afc',
-      'finiquito-2026-ejemplo-sueldo-minimo',
-    ],
+    relatedArticles: ['seguro-cesantia-finiquito-2026-afc', 'finiquito-2026-ejemplo-sueldo-minimo'],
     sources: [
       {
         label: 'Código del Trabajo (BCN)',
@@ -747,8 +748,7 @@ export const guias: Guia[] = [
     slug: 'iva-boleta-honorarios-chile',
     title: 'IVA y boleta de honorarios en Chile 2026: guía tributaria',
     intent: '¿Cómo funcionan el IVA y las boletas de honorarios?',
-    description:
-      `Guía completa del IVA (19%) y la boleta de honorarios en Chile 2026. Cuándo aplicar, cómo emitir, retención del ${tasaHonorarios(HON.tasa)} según año y obligaciones tributarias.`,
+    description: `Guía completa del IVA (19%) y la boleta de honorarios en Chile 2026. Cuándo aplicar, cómo emitir, retención del ${tasaHonorarios(HON.tasa)} según año y obligaciones tributarias.`,
     category: 'tributario',
     categoryLabel: 'Impuestos y tributos',
     keywords: [
@@ -865,7 +865,7 @@ export const guias: Guia[] = [
 <tr><td>2028</td><td>${tasaHonorarios(getRetencionHonorarios(2028))}</td><td>+1 punto</td></tr>
 </tbody>
 </table>
-<div class="numeric-example"><div class="numeric-example__title">Boleta bruta $1.000.000</div><ul><li>Retención: $1.000.000 × ${tasaHonorarios(HON.tasa)} = ${clpHonorarios(1_000_000 * HON.tasa / 100)}</li><li>Líquido cuando retiene el receptor: ${clpHonorarios(1_000_000 * (1 - HON.tasa / 100))}</li><li>Si no retiene: recibes $1.000.000 y reservas ${clpHonorarios(1_000_000 * HON.tasa / 100)} para PPM</li></ul><span class="total">Disponible después de retención o reserva: ${clpHonorarios(1_000_000 * (1 - HON.tasa / 100))}</span></div>
+<div class="numeric-example"><div class="numeric-example__title">Boleta bruta $1.000.000</div><ul><li>Retención: $1.000.000 × ${tasaHonorarios(HON.tasa)} = ${clpHonorarios((1_000_000 * HON.tasa) / 100)}</li><li>Líquido cuando retiene el receptor: ${clpHonorarios(1_000_000 * (1 - HON.tasa / 100))}</li><li>Si no retiene: recibes $1.000.000 y reservas ${clpHonorarios((1_000_000 * HON.tasa) / 100)} para PPM</li></ul><span class="total">Disponible después de retención o reserva: ${clpHonorarios(1_000_000 * (1 - HON.tasa / 100))}</span></div>
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>No existe una división 10% + 5,25% por boleta</strong><p>El ${tasaHonorarios(HON.tasa)} es pago provisional. En la Operación Renta se consolida con impuesto anual y cotizaciones según ingresos, gastos, topes, afiliación y modalidad de cobertura. No puedes afirmar que $100.000 de este ejemplo ya son impuesto definitivo y $52.500 cotizaciones.</p></div></aside>
 <p>Si pactaste un líquido, el bruto es <code>líquido ÷ ${(1 - HON.tasa / 100).toLocaleString('es-CL', { maximumFractionDigits: 4 })}</code>. Para recibir $500.000 líquidos debes emitir aproximadamente ${clpHonorarios(Math.round(500_000 / (1 - HON.tasa / 100)))} brutos, sujeto al redondeo del SII.</p>`,
       },
@@ -2656,14 +2656,38 @@ export const guias: Guia[] = [
     relatedCalculators: ['calculadora-vacaciones-proporcionales', 'calculadora-finiquito'],
     relatedArticles: [],
     sources: [
-      { label: 'DT, Ord. 2694/34 (arts. 67 a 70 del Código del Trabajo)', url: 'https://www.dt.gob.cl/legislacion/1624/w3-article-103605.html' },
-      { label: 'DT, ¿En qué consiste el derecho al feriado progresivo?', url: 'https://www.dt.gob.cl/portal/1628/w3-article-60194.html' },
-      { label: 'DT, Ord. 2802/145 (acumulación, fraccionamiento, sábado inhábil)', url: 'https://dt.gob.cl/legislacion/1624/w3-article-88844.html' },
-      { label: 'DT, remuneración íntegra durante el feriado (art. 71 CT, Ord. 5319)', url: 'https://www.dt.gob.cl/legislacion/1624/w3-article-113860.html' },
-      { label: 'DT, Ord. 4624 (otros beneficios pagados durante el feriado)', url: 'https://www.dt.gob.cl/legislacion/1624/w3-article-107236.html' },
-      { label: 'DT, licencia médica suspende el feriado (Dictamen 6256/279)', url: 'https://dt.gob.cl/portal/1628/w3-article-60181.html' },
-      { label: 'DT, feriado anual en cualquier jornada', url: 'https://www.dt.gob.cl/consultas/1613/w3-article-60177.html' },
-      { label: 'gob.cl, Feriados 2026', url: 'https://www.gob.cl/noticias/feriados-2026-revisa-cuantos-habra-y-cuales-son-irrenunciables/' },
+      {
+        label: 'DT, Ord. 2694/34 (arts. 67 a 70 del Código del Trabajo)',
+        url: 'https://www.dt.gob.cl/legislacion/1624/w3-article-103605.html',
+      },
+      {
+        label: 'DT, ¿En qué consiste el derecho al feriado progresivo?',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60194.html',
+      },
+      {
+        label: 'DT, Ord. 2802/145 (acumulación, fraccionamiento, sábado inhábil)',
+        url: 'https://dt.gob.cl/legislacion/1624/w3-article-88844.html',
+      },
+      {
+        label: 'DT, remuneración íntegra durante el feriado (art. 71 CT, Ord. 5319)',
+        url: 'https://www.dt.gob.cl/legislacion/1624/w3-article-113860.html',
+      },
+      {
+        label: 'DT, Ord. 4624 (otros beneficios pagados durante el feriado)',
+        url: 'https://www.dt.gob.cl/legislacion/1624/w3-article-107236.html',
+      },
+      {
+        label: 'DT, licencia médica suspende el feriado (Dictamen 6256/279)',
+        url: 'https://dt.gob.cl/portal/1628/w3-article-60181.html',
+      },
+      {
+        label: 'DT, feriado anual en cualquier jornada',
+        url: 'https://www.dt.gob.cl/consultas/1613/w3-article-60177.html',
+      },
+      {
+        label: 'gob.cl, Feriados 2026',
+        url: 'https://www.gob.cl/noticias/feriados-2026-revisa-cuantos-habra-y-cuales-son-irrenunciables/',
+      },
     ],
   },
   // E-023 + E-025: guía de licencias médicas (texto 10-11-2026)

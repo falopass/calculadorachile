@@ -77,10 +77,8 @@ function fechaLargaArticulo(iso: string): string {
 }
 
 // Enlaces editoriales a páginas profundas de CVListo (dentro del texto, no CTA).
-const cvlistoInline = (
-  page: Parameters<typeof buildCvlistoContentUrl>[0],
-  origen: string,
-) => buildCvlistoContentUrl(page, { origen, placement: 'blog_inline' });
+const cvlistoInline = (page: Parameters<typeof buildCvlistoContentUrl>[0], origen: string) =>
+  buildCvlistoContentUrl(page, { origen, placement: 'blog_inline' });
 
 const CVLISTO_BUSCAR_TRABAJO_CHECKLIST = buildCvlistoBuscarTrabajoUrl({
   origen: 'cesantia',
@@ -90,7 +88,9 @@ const CVLISTO_BUSCAR_TRABAJO_CHECKLIST = buildCvlistoBuscarTrabajoUrl({
 // Enlace del resumen de 6 pasos del checklist: mismo helper, utm_content propio
 // para medirlo aparte de la sección BNE/OMIL.
 const CVLISTO_BUSCAR_TRABAJO_RESUMEN = (() => {
-  const url = new URL(buildCvlistoBuscarTrabajoUrl({ origen: 'cesantia', placement: 'blog_inline' }));
+  const url = new URL(
+    buildCvlistoBuscarTrabajoUrl({ origen: 'cesantia', placement: 'blog_inline' }),
+  );
   url.searchParams.set('utm_content', 'cesantia_blog_resumen_buscar_trabajo');
   return url.toString();
 })();
@@ -447,7 +447,8 @@ const articleCatalog: ArticleDraft[] = [
   {
     slug: 'aguinaldo-navidad-2026-sector-publico',
     embedCalculatorId: 'aguinaldo',
-    title: 'Aguinaldo de Navidad 2026 sector público: monto vigente, quiénes lo reciben y cuándo se paga',
+    title:
+      'Aguinaldo de Navidad 2026 sector público: monto vigente, quiénes lo reciben y cuándo se paga',
     description:
       'La Ley 21.724 concede un aguinaldo de Navidad permanente al sector público: $71.206 si la remuneración líquida de noviembre es de hasta $1.060.493 y $37.666 si la supera. Requisitos, tope de $3.511.800 y qué puede cambiar con la ley de reajuste 2026.',
     date: '2026-11-16',
@@ -552,16 +553,24 @@ const articleCatalog: ArticleDraft[] = [
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los montos corresponden al texto legal vigente al 16 de noviembre de 2026 y pueden cambiar con la ley de reajuste 2026. Tu unidad de personal es la que determina el pago.</p></div></aside>
 <p>Para profundizar en cómo se calcula una remuneración líquida, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a>.</p>`,
     sources: [
-      { label: 'Ley Chile — Ley 21.724 (texto vigente)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1209939' },
-      { label: 'Ley Chile — Ley 21.806', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1221118' },
-      { label: 'BCN — Historia de la Ley 21.724', url: 'https://www.bcn.cl/historiadelaley/historia-de-la-ley/vista-expandida/8359/' },
+      {
+        label: 'Ley Chile — Ley 21.724 (texto vigente)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1209939',
+      },
+      {
+        label: 'Ley Chile — Ley 21.806',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1221118',
+      },
+      {
+        label: 'BCN — Historia de la Ley 21.724',
+        url: 'https://www.bcn.cl/historiadelaley/historia-de-la-ley/vista-expandida/8359/',
+      },
     ],
   },
   {
     slug: 'boleta-honorarios-retencion-15-25-2026',
     title: `Retención de boleta de honorarios 2027: ${tasaHonorarios(getRetencionHonorarios(2027))} y calendario hasta el ${tasaHonorarios(getRetencionHonorarios(2028))} de 2028`,
-    description:
-      `Desde enero de 2027 la retención de las boletas de honorarios es ${tasaHonorarios(getRetencionHonorarios(2027))} y sube a ${tasaHonorarios(getRetencionHonorarios(2028))} en 2028 (Ley 21.133). Qué financia, cuánto cambia tu líquido año a año y cómo ajustar tus tarifas.`,
+    description: `Desde enero de 2027 la retención de las boletas de honorarios es ${tasaHonorarios(getRetencionHonorarios(2027))} y sube a ${tasaHonorarios(getRetencionHonorarios(2028))} en 2028 (Ley 21.133). Qué financia, cuánto cambia tu líquido año a año y cómo ajustar tus tarifas.`,
     date: '2026-11-16',
     updatedAt: '2026-11-18',
     category: 'impuestos',
@@ -666,13 +675,20 @@ const articleCatalog: ArticleDraft[] = [
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan la propuesta de declaración del SII ni asesoría tributaria. Edad, afiliación, pensión, ingresos como dependiente y regímenes especiales pueden cambiar tu resultado.</p></div></aside>
 <p>Para profundizar en IVA, retenciones y el caso de los independientes, revisa la <a href="/guias/iva-boleta-honorarios-chile">guía de IVA y boleta de honorarios</a>.</p>`,
     sources: [
-      { label: `SII — Calendario de retención de honorarios, Ley 21.133`, url: 'https://www.sii.cl/destacados/boletas_honorarios/' },
-      { label: 'Subsecretaría de Previsión Social — Ley de Honorarios, preguntas frecuentes', url: 'https://previsionsocial.gob.cl/ley-honorarios/preguntas-frecuentes/' },
+      {
+        label: `SII — Calendario de retención de honorarios, Ley 21.133`,
+        url: 'https://www.sii.cl/destacados/boletas_honorarios/',
+      },
+      {
+        label: 'Subsecretaría de Previsión Social — Ley de Honorarios, preguntas frecuentes',
+        url: 'https://previsionsocial.gob.cl/ley-honorarios/preguntas-frecuentes/',
+      },
     ],
   },
   {
     slug: 'gratificacion-fin-de-ano-2026',
-    title: 'Gratificación de fin de año 2026: cómo se calcula, el tope de 4,75 IMM y qué pasa en diciembre',
+    title:
+      'Gratificación de fin de año 2026: cómo se calcula, el tope de 4,75 IMM y qué pasa en diciembre',
     description:
       'La gratificación legal del artículo 50 del Código del Trabajo es el 25 % de lo devengado en el año con tope de 4,75 ingresos mínimos. Tope 2026 con el IMM de $553.553, anticipos mensuales, reliquidación y ejemplo con sueldo mínimo.',
     date: '2026-11-16',
@@ -761,16 +777,29 @@ const articleCatalog: ArticleDraft[] = [
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan una liquidación oficial ni un pronunciamiento de la Dirección del Trabajo.</p></div></aside>
 <p>Para profundizar en descuentos e impuesto sobre tu remuneración, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a>.</p>`,
     sources: [
-      { label: 'Ley Chile — Código del Trabajo (arts. 47, 50 y 52)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=207436' },
-      { label: 'Ley Chile — Ley 21.830 (ingreso mínimo 2026)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1225354' },
-      { label: 'Dirección del Trabajo — Gratificación legal', url: 'https://www.dt.gob.cl/portal/1626/w3-article-99034.html' },
-      { label: 'Dirección del Trabajo — Ingreso mínimo mensual', url: 'https://www.dt.gob.cl/portal/1626/w3-article-60141.html' },
+      {
+        label: 'Ley Chile — Código del Trabajo (arts. 47, 50 y 52)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=207436',
+      },
+      {
+        label: 'Ley Chile — Ley 21.830 (ingreso mínimo 2026)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1225354',
+      },
+      {
+        label: 'Dirección del Trabajo — Gratificación legal',
+        url: 'https://www.dt.gob.cl/portal/1626/w3-article-99034.html',
+      },
+      {
+        label: 'Dirección del Trabajo — Ingreso mínimo mensual',
+        url: 'https://www.dt.gob.cl/portal/1626/w3-article-60141.html',
+      },
     ],
   },
   {
     slug: 'feriado-irrenunciable-25-diciembre-2026',
     embedCalculatorId: 'trabajo-en-feriado',
-    title: 'Feriado irrenunciable del 25 de diciembre de 2026: quién descansa, quién trabaja y qué pasa con el 24',
+    title:
+      'Feriado irrenunciable del 25 de diciembre de 2026: quién descansa, quién trabaja y qué pasa con el 24',
     description:
       'El viernes 25 de diciembre de 2026 es feriado irrenunciable para los trabajadores del comercio (Ley 19.973). Excepciones, multas, horario del 24 de diciembre y descanso compensatorio para quienes sí trabajan.',
     date: '2026-11-16',
@@ -879,15 +908,25 @@ const articleCatalog: ArticleDraft[] = [
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
 <p>Para profundizar en remuneraciones y descuentos, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a> y la <a href="/calculadoras/calculadora-horas-extra">calculadora de horas extra</a>.</p>`,
     sources: [
-      { label: 'Ley Chile — Ley 19.973, artículo 2', url: 'https://www.bcn.cl/leychile/navegar?idNorma=230132' },
-      { label: 'Ley Chile — Código del Trabajo (arts. 24, 35, 36 y 38)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=207436' },
-      { label: 'Dirección del Trabajo — Feriados irrenunciables del comercio', url: 'https://www.dt.gob.cl/portal/1628/w3-article-95017.html' },
+      {
+        label: 'Ley Chile — Ley 19.973, artículo 2',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=230132',
+      },
+      {
+        label: 'Ley Chile — Código del Trabajo (arts. 24, 35, 36 y 38)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=207436',
+      },
+      {
+        label: 'Dirección del Trabajo — Feriados irrenunciables del comercio',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-95017.html',
+      },
     ],
   },
   {
     slug: 'feriado-irrenunciable-1-enero-2027',
     embedCalculatorId: 'trabajo-en-feriado',
-    title: 'Feriado irrenunciable del 1 de enero de 2027: quién descansa, quién trabaja y qué pasa con el 31',
+    title:
+      'Feriado irrenunciable del 1 de enero de 2027: quién descansa, quién trabaja y qué pasa con el 31',
     description:
       'El viernes 1 de enero de 2027 es feriado irrenunciable para los trabajadores del comercio (Ley 19.973). Excepciones, multas, horario del 31 de diciembre y descanso compensatorio para quienes sí trabajan.',
     date: '2026-11-26',
@@ -986,17 +1025,33 @@ const articleCatalog: ArticleDraft[] = [
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
 <p>Para profundizar en remuneraciones y descuentos, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a> y la <a href="/calculadoras/calculadora-horas-extra">calculadora de horas extra</a>.</p>`,
     sources: [
-      { label: 'Ley Chile — Ley 19.973, artículo 2', url: 'https://www.bcn.cl/leychile/navegar?idNorma=230132' },
-      { label: 'Ley Chile — Código del Trabajo (arts. 24, 35, 36 y 38)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=207436' },
-      { label: 'Dirección del Trabajo — Feriados irrenunciables del comercio', url: 'https://www.dt.gob.cl/portal/1628/w3-article-95017.html' },
-      { label: 'Ley Chile — Ley 21.791 (feriado bancario 31 de diciembre)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1219578' },
-      { label: 'Dirección del Trabajo — Inicio y término del feriado irrenunciable del comercio', url: 'https://www.dt.gob.cl/portal/1628/w3-article-95018.html' },
+      {
+        label: 'Ley Chile — Ley 19.973, artículo 2',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=230132',
+      },
+      {
+        label: 'Ley Chile — Código del Trabajo (arts. 24, 35, 36 y 38)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=207436',
+      },
+      {
+        label: 'Dirección del Trabajo — Feriados irrenunciables del comercio',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-95017.html',
+      },
+      {
+        label: 'Ley Chile — Ley 21.791 (feriado bancario 31 de diciembre)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1219578',
+      },
+      {
+        label: 'Dirección del Trabajo — Inicio y término del feriado irrenunciable del comercio',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-95018.html',
+      },
     ],
   },
   {
     slug: 'feriado-bancario-31-diciembre-2026',
     embedCalculatorId: 'dias-habiles',
-    title: 'Feriado bancario del 31 de diciembre de 2026: los bancos no atienden y el último día hábil es el miércoles 30',
+    title:
+      'Feriado bancario del 31 de diciembre de 2026: los bancos no atienden y el último día hábil es el miércoles 30',
     description:
       'La Ley 21.791 restableció el feriado bancario: el jueves 31 de diciembre de 2026 las sucursales no atenderán al público. Último día hábil bancario: miércoles 30 de diciembre. Qué pasa con plazos, transferencias y trámites.',
     date: '2026-11-26',
@@ -1099,10 +1154,22 @@ const articleCatalog: ArticleDraft[] = [
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los horarios específicos de cada institución los confirma la propia CMF o el banco; ante una obligación con plazo legal, prevalece la norma que rija ese plazo.</p></div></aside>
 <p>Para planificar plazos sobre el calendario, revisa la <a href="/calculadoras/calculadora-dias-habiles">calculadora de días hábiles</a> y la <a href="/guias/feriados-chile-2027">guía de feriados 2027</a>.</p>`,
     sources: [
-      { label: 'Ley Chile — Ley 21.791 (feriado bancario)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1219578' },
-      { label: 'Ley Chile — Ley General de Bancos, DFL N.º 3 de 1997 (art. 38)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=83135' },
-      { label: 'Ley Chile — Ley 21.521 (Ley Fintec)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1187323' },
-      { label: 'CMF — Feriado bancario (comunicado 24-dic-2025)', url: 'https://www.cmfchile.cl/portal/prensa/615/w3-article-102258.html' },
+      {
+        label: 'Ley Chile — Ley 21.791 (feriado bancario)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1219578',
+      },
+      {
+        label: 'Ley Chile — Ley General de Bancos, DFL N.º 3 de 1997 (art. 38)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=83135',
+      },
+      {
+        label: 'Ley Chile — Ley 21.521 (Ley Fintec)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1187323',
+      },
+      {
+        label: 'CMF — Feriado bancario (comunicado 24-dic-2025)',
+        url: 'https://www.cmfchile.cl/portal/prensa/615/w3-article-102258.html',
+      },
     ],
   },
   {
@@ -2815,7 +2882,7 @@ ${DESEMPLEO_INE_HTML}
 <li><a href="/calculadoras/calculadora-sueldo-liquido">Sueldo líquido</a> — para aproximar el líquido de agosto (tramo SP).</li>
 <li><a href="/calculadoras/calculadora-asignacion-familiar">Asignación familiar</a> — contexto de cargas (no es el aguinaldo).</li>
 <li><a href="/calculadoras/calculadora-pgu">PGU</a> — si tu pensión base es PGU y quieres entender el contexto previsional.</li>
-<li><a href="/calculadoras/calculadora-gratificacion">Gratificación</a> — si lo que te pagan en la empresa privada es gratificación y no aguinaldo.</li>
+<li><a href="/calculadoras/calculadora-gratificacion-legal">Gratificación</a> — si lo que te pagan en la empresa privada es gratificación y no aguinaldo.</li>
 </ul>
 
 <h2>9. Fuentes oficiales (verificación YMYL)</h2>
@@ -2839,7 +2906,7 @@ ${DESEMPLEO_INE_HTML}
     updatedAt: '2026-09-23',
     category: 'laboral',
     readingTime: 11,
-    relatedGuia: 'horas-extra-chile',
+    relatedGuia: 'sueldo-liquido-chile',
     seoTitle: 'Horas extra Chile 2026: jornada 42 h y recargo 50%',
     seoDescription:
       'Jornada de 42 horas desde el 26-04-2026 (Ley 21.561). Cómo calcular horas extra con recargo mínimo 50%, valor hora y ejemplos. Fuente Dirección del Trabajo.',
@@ -3056,18 +3123,16 @@ ${DESEMPLEO_INE_HTML}
       'calculadora-sueldo-liquido',
       'calculadora-costo-empleado-pyme',
       'calculadora-finiquito',
-      'calculadora-gratificacion',
+      'calculadora-gratificacion-legal',
     ],
     faq: [
       {
         question: '¿Cuánto es el sueldo mínimo en Chile en 2026?',
-        answer:
-          `Desde el 1 de mayo de 2026 es ${formatCLP(INGRESO_MINIMO.mensual)} para trabajadores mayores de 18 y hasta 65 años. Es $412.938 para menores de 18 y mayores de 65. Los $356.815 corresponden a fines no remuneracionales: no son un tercer sueldo mínimo para otro grupo de trabajadores.`,
+        answer: `Desde el 1 de mayo de 2026 es ${formatCLP(INGRESO_MINIMO.mensual)} para trabajadores mayores de 18 y hasta 65 años. Es $412.938 para menores de 18 y mayores de 65. Los $356.815 corresponden a fines no remuneracionales: no son un tercer sueldo mínimo para otro grupo de trabajadores.`,
       },
       {
         question: '¿Cuánto líquido me queda con el sueldo mínimo 2026?',
-        answer:
-          `Con ${formatCLP(INGRESO_MINIMO.mensual)} imponibles, FONASA 7%, contrato indefinido y sin otros haberes o descuentos, el líquido de referencia va aproximadamente de $448.101 a $453.581 según la comisión AFP vigente. En un contrato a plazo fijo no se descuenta el 0,6% de cesantía al trabajador, por lo que el resultado sube. Gratificación, Isapre, cargas y descuentos personales cambian el depósito.`,
+        answer: `Con ${formatCLP(INGRESO_MINIMO.mensual)} imponibles, FONASA 7%, contrato indefinido y sin otros haberes o descuentos, el líquido de referencia va aproximadamente de $448.101 a $453.581 según la comisión AFP vigente. En un contrato a plazo fijo no se descuenta el 0,6% de cesantía al trabajador, por lo que el resultado sube. Gratificación, Isapre, cargas y descuentos personales cambian el depósito.`,
       },
       {
         question: `¿Desde cuándo rige el ${formatCLP(INGRESO_MINIMO.mensual)}?`,
@@ -3085,7 +3150,8 @@ ${DESEMPLEO_INE_HTML}
           'Todavía no se sabe. Será $553.553 multiplicado por (1 + la variación acumulada del IPC de mayo a diciembre de 2026). El monto oficial lo fijará un decreto de Hacienda y del Ministerio del Trabajo a más tardar el 15 de enero de 2027, cuando ya se conozca el IPC de diciembre.',
       },
       {
-        question: '¿El reajuste de enero cambia también el mínimo para menores de 18 y mayores de 65?',
+        question:
+          '¿El reajuste de enero cambia también el mínimo para menores de 18 y mayores de 65?',
         answer:
           'Sí. Según el artículo 6 de la Ley 21.830, el mínimo de $412.938 para menores de 18 y mayores de 65 años y el de $356.815 para fines no remuneracionales suben en la misma proporción. También suben los límites de los tramos de la asignación familiar, pero no los montos por carga.',
       },
@@ -3101,8 +3167,7 @@ ${DESEMPLEO_INE_HTML}
       },
       {
         question: '¿Se puede pagar un mínimo proporcional si trabajo menos de 42 horas?',
-        answer:
-          `Solo si la jornada pactada es parcial, es decir, de 30 horas semanales o menos. La DT indica multiplicar ${formatCLP(INGRESO_MINIMO.mensual)} por las horas semanales y dividir por 42. Si la jornada supera 30 horas, aunque sea menor que 42, corresponde el ingreso mínimo mensual completo.`,
+        answer: `Solo si la jornada pactada es parcial, es decir, de 30 horas semanales o menos. La DT indica multiplicar ${formatCLP(INGRESO_MINIMO.mensual)} por las horas semanales y dividir por 42. Si la jornada supera 30 horas, aunque sea menor que 42, corresponde el ingreso mínimo mensual completo.`,
       },
       {
         question: '¿La gratificación mensual puede completar el sueldo mínimo?',
@@ -3577,8 +3642,7 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'boleta-honorarios-completo',
     title: 'Guía completa de boleta de honorarios en Chile 2027',
-    description:
-      `Todo sobre la boleta de honorarios: retención ${tasaHonorarios(getRetencionHonorarios(2027))}, cómo emitirla, monto líquido y obligaciones tributarias para independientes.`,
+    description: `Todo sobre la boleta de honorarios: retención ${tasaHonorarios(getRetencionHonorarios(2027))}, cómo emitirla, monto líquido y obligaciones tributarias para independientes.`,
     date: '2026-03-30',
     updatedAt: '2026-11-18',
     category: 'impuestos',
@@ -4222,7 +4286,7 @@ ${DESEMPLEO_INE_HTML}
     updatedAt: '2026-07-13',
     category: 'previsional',
     readingTime: 15,
-    relatedGuia: 'afp-pension-chile',
+    relatedGuia: 'afp-mas-barata-comisiones-chile',
     keywords: [
       'comisión AFP 2026',
       'cambiar de AFP',
@@ -4293,7 +4357,7 @@ ${DESEMPLEO_INE_HTML}
 <p>El Seguro de Cesantía usa un tope diferente de 135,2 UF, pero no cambia la comisión AFP. Revisa la <a href="/blog/tope-imponible-2026">guía de topes imponibles</a> antes de aplicar una cifra en pesos fija durante todo el año.</p>
 
 <h2>El SIS no sirve para ordenar las AFP</h2>
-<p>Desde abril de 2026 la tasa vigente del Seguro de Invalidez y Sobrevivencia es 1,62% de la remuneración imponible. Para trabajadores dependientes es de cargo del empleador y no varía según la AFP. No debe sumarse a la comisión descontada al trabajador ni presentarse como ventaja comercial.</p>
+<p>El Seguro de Invalidez y Sobrevivencia fue 1,62% de la remuneración imponible entre abril y junio de 2026 y 2,00% en julio. Desde agosto de 2026 la tasa es 1,78%, financiada dentro de la cotización del Seguro Social de cargo del empleador. En trabajadores dependientes no es un descuento adicional, no varía según la AFP y no debe sumarse a la comisión descontada al trabajador ni presentarse como ventaja comercial.</p>
 <p>Para independientes y cotizantes voluntarios el financiamiento y período pueden diferir. No extrapoles la liquidación de un dependiente a una boleta de honorarios u Operación Renta.</p>
 
 <h2>Cómo se relaciona con la reforma previsional</h2>
@@ -4319,7 +4383,7 @@ ${DESEMPLEO_INE_HTML}
 <h2>Errores frecuentes</h2>
 <ul><li>Confundir comisión obligatoria con comisión de APV o Cuenta 2.</li><li>Decir que la diferencia de comisión entra a la cuenta individual.</li><li>Comparar rentabilidad de fondos o períodos distintos.</li><li>Prometer que la más barata siempre dará mejor pensión.</li><li>Proyectar treinta años sin inflación ni cambios de tasas.</li><li>Tramitar el cambio en una plataforma que no corresponde.</li><li>Sumar SIS al descuento del dependiente.</li><li>No verificar el primer pago después del traspaso.</li></ul>
 
-<p>Calcula la diferencia de líquido con la <a href="/calculadoras/calculadora-comparador-afp">comparadora de AFP</a> y revisa el efecto en la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</a>. La herramienta estima costos; no predice rentabilidad ni recomienda una administradora.</p>
+<p>Calcula la diferencia de líquido con la <a href="/calculadoras/calculadora-comparador-afp">comparadora de AFP</a> y revisa el efecto en la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</a>. Para contrastar comisiones, rentabilidad y servicio con una metodología de decisión, consulta la <a href="/guias/afp-mas-barata-comisiones-chile">guía para elegir AFP por comisiones</a>. La herramienta estima costos; no predice rentabilidad ni recomienda una administradora.</p>
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado al 13 de julio de 2026 con la tabla de <a href="https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html" target="_blank" rel="noopener">comisiones y SIS de la Superintendencia de Pensiones</a>, su comparador <a href="https://www.spensiones.cl/infoydec" target="_blank" rel="noopener">Infórmate y Decide</a>, las instrucciones oficiales para el <a href="https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9915.html" target="_blank" rel="noopener">traspaso a otra AFP</a> y el calendario de <a href="https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-10906.html" target="_blank" rel="noopener">cotización de cargo del empleador</a>. Las opiniones de foros se usaron para identificar dudas sobre claves, vendedores y rentabilidad reciente; ninguna se usó para recomendar una AFP.</p>`,
@@ -5263,7 +5327,8 @@ ${DESEMPLEO_INE_HTML}
           'El lunes 30 de noviembre de 2026. Las cuotas del impuesto territorial vencen el 30 de abril, 30 de junio, 30 de septiembre y 30 de noviembre. Si el vencimiento cae sábado, domingo o feriado, puedes pagar el día hábil siguiente sin recargo.',
       },
       {
-        question: '¿Cuál es la exención de contribuciones para viviendas en el segundo semestre de 2026?',
+        question:
+          '¿Cuál es la exención de contribuciones para viviendas en el segundo semestre de 2026?',
         answer:
           'Para propiedades de destino habitacional, la exención es de $61.711.570 de avalúo fiscal, vigente desde el 1 de julio de 2026. Si tu avalúo no supera ese monto, no pagas contribuciones. En el primer semestre de 2026 la exención fue de $60.030.710.',
       },
@@ -5781,7 +5846,11 @@ ${DESEMPLEO_INE_HTML}
       'beneficios estudiantiles mineduc',
       'cuándo salen los resultados del fuas',
     ],
-    relatedCalculators: ['calculadora-becas-gratuidad', 'calculadora-puntaje-ponderado-paes', 'calculadora-puntaje-nem-ranking'],
+    relatedCalculators: [
+      'calculadora-becas-gratuidad',
+      'calculadora-puntaje-ponderado-paes',
+      'calculadora-puntaje-nem-ranking',
+    ],
     faq: [
       {
         question: '¿Cuándo se llenó el FUAS para la admisión 2027?',
@@ -6054,7 +6123,8 @@ ${DESEMPLEO_INE_HTML}
           'Crea el Subsidio Unificado de Empleo, un aporte mensual del Estado administrado por el SENCE para personas trabajadoras de cuatro grupos prioritarios (jóvenes de 18 a 24 años, mujeres de 25 a 54, personas desde 55 años y personas con discapacidad inscritas en el RND) y para las empresas que las contratan. Rige desde el 1 de octubre de 2026 y reemplaza al Subsidio al Empleo Joven, al Bono al Trabajo de la Mujer y al Subsidio Previsional a los Trabajadores Jóvenes.',
       },
       {
-        question: '¿Por qué no se acoge mi postulación al BTM o al SEJ por la entrada en vigencia de la Ley 21.808?',
+        question:
+          '¿Por qué no se acoge mi postulación al BTM o al SEJ por la entrada en vigencia de la Ley 21.808?',
         answer:
           'Porque la ley dispuso que, desde su publicación el 13 de marzo de 2026, no se conceden nuevos Bonos al Trabajo de la Mujer, Subsidios al Empleo Joven ni Subsidios Previsionales a Trabajadores Jóvenes. No es una evaluación de tu caso. Si cumples los requisitos, debes postular al Subsidio Unificado de Empleo en la Ventanilla Única Social.',
       },
@@ -6366,7 +6436,11 @@ ${DESEMPLEO_INE_HTML}
       'imm proporcional 2026',
       'sueldo part time chile',
     ],
-    relatedCalculators: ['calculadora-sueldo-part-time', 'calculadora-horas-extra', 'calculadora-sueldo-liquido'],
+    relatedCalculators: [
+      'calculadora-sueldo-part-time',
+      'calculadora-horas-extra',
+      'calculadora-sueldo-liquido',
+    ],
     faq: [
       {
         question: '¿Cuánto es el sueldo mínimo por 30 horas semanales?',
@@ -6494,18 +6568,54 @@ ${DESEMPLEO_INE_HTML}
       },
     ],
     sources: [
-      { label: 'Dirección del Trabajo — Ingreso mínimo en jornada parcial', url: 'https://www.dt.gob.cl/portal/1628/w3-article-60136.html' },
-      { label: 'Dirección del Trabajo — Valor del ingreso mínimo mensual', url: 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html' },
-      { label: 'Dirección del Trabajo — Jornada parcial (art. 40 bis)', url: 'https://www.dt.gob.cl/portal/1628/w3-article-60756.html' },
-      { label: 'Dirección del Trabajo — Derechos en jornada parcial', url: 'https://www.dt.gob.cl/portal/1628/w3-article-60089.html' },
-      { label: 'Dirección del Trabajo — Jornada diaria y colación en jornada parcial', url: 'https://www.dt.gob.cl/portal/1628/w3-article-60085.html' },
-      { label: 'Dirección del Trabajo — Ord. 339/27 sobre jornada parcial', url: 'https://dt.gob.cl/legislacion/1624/w3-article-63196.html' },
-      { label: 'Dirección del Trabajo — Gratificación legal y anticipos del 25%', url: 'https://www.dt.gob.cl/portal/1628/w3-article-60162.html' },
-      { label: 'Dirección del Trabajo — Feriado anual en cualquier jornada', url: 'https://dt.gob.cl/portal/1628/w3-article-60177.html' },
-      { label: 'Dirección del Trabajo — Jornada de 42 horas', url: 'https://dt.gob.cl/portal/1626/w3-article-129225.html' },
-      { label: 'Superintendencia de Pensiones — Comisiones de las AFP', url: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9897.html' },
-      { label: 'Superintendencia de Pensiones — Seguro de cesantía', url: 'https://www.spensiones.cl/portal/institucional/594/w3-article-3590.html' },
-      { label: 'SII — Impuesto único de segunda categoría', url: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm' },
+      {
+        label: 'Dirección del Trabajo — Ingreso mínimo en jornada parcial',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60136.html',
+      },
+      {
+        label: 'Dirección del Trabajo — Valor del ingreso mínimo mensual',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html',
+      },
+      {
+        label: 'Dirección del Trabajo — Jornada parcial (art. 40 bis)',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60756.html',
+      },
+      {
+        label: 'Dirección del Trabajo — Derechos en jornada parcial',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60089.html',
+      },
+      {
+        label: 'Dirección del Trabajo — Jornada diaria y colación en jornada parcial',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60085.html',
+      },
+      {
+        label: 'Dirección del Trabajo — Ord. 339/27 sobre jornada parcial',
+        url: 'https://dt.gob.cl/legislacion/1624/w3-article-63196.html',
+      },
+      {
+        label: 'Dirección del Trabajo — Gratificación legal y anticipos del 25%',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60162.html',
+      },
+      {
+        label: 'Dirección del Trabajo — Feriado anual en cualquier jornada',
+        url: 'https://dt.gob.cl/portal/1628/w3-article-60177.html',
+      },
+      {
+        label: 'Dirección del Trabajo — Jornada de 42 horas',
+        url: 'https://dt.gob.cl/portal/1626/w3-article-129225.html',
+      },
+      {
+        label: 'Superintendencia de Pensiones — Comisiones de las AFP',
+        url: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9897.html',
+      },
+      {
+        label: 'Superintendencia de Pensiones — Seguro de cesantía',
+        url: 'https://www.spensiones.cl/portal/institucional/594/w3-article-3590.html',
+      },
+      {
+        label: 'SII — Impuesto único de segunda categoría',
+        url: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+      },
       { label: 'BCN — Ley 21.561', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1190878' },
       { label: 'BCN — Ley 21.830', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1225354' },
     ],
@@ -6844,22 +6954,47 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
     updatedAt: '2026-11-19',
     category: 'familia',
     readingTime: 9,
-    keywords: ['pensión alimenticia 2026', 'mínimo pensión alimenticia', 'calcular pensión alimenticia', 'pensión dos hijos', 'Ley 14.908'],
+    keywords: [
+      'pensión alimenticia 2026',
+      'mínimo pensión alimenticia',
+      'calcular pensión alimenticia',
+      'pensión dos hijos',
+      'Ley 14.908',
+    ],
     relatedCalculators: ['calculadora-pension-alimenticia'],
     relatedGuia: 'familia-pension-alimenticia-chile',
     embedCalculatorId: 'pension-alimenticia',
     sources: [
-      { label: 'BCN — Ley 14.908, texto refundido en DFL 1 de 2000 (artículos 3, 5, 6 y 7)', url: 'https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8720734' },
-      { label: 'BCN — Ley 19.741, artículo 1 número 3: mínimos del IMM', url: 'https://www.bcn.cl/leychile/navegar?idNorma=187930' },
-      { label: 'BCN — Ley 21.389, artículo 1: UTM y excepción al límite general', url: 'https://www.bcn.cl/leychile/Navegar?idNorma=1168463' },
-      { label: 'BCN — Ley 21.830, artículo 1: IMM desde mayo de 2026', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1225354' },
-      { label: 'Dirección del Trabajo — Valor del ingreso mínimo mensual', url: 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html' },
-      { label: 'BCN — Ley 21.751, artículo 1: IMM desde enero de 2026', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1214530' },
+      {
+        label: 'BCN — Ley 14.908, texto refundido en DFL 1 de 2000 (artículos 3, 5, 6 y 7)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8720734',
+      },
+      {
+        label: 'BCN — Ley 19.741, artículo 1 número 3: mínimos del IMM',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=187930',
+      },
+      {
+        label: 'BCN — Ley 21.389, artículo 1: UTM y excepción al límite general',
+        url: 'https://www.bcn.cl/leychile/Navegar?idNorma=1168463',
+      },
+      {
+        label: 'BCN — Ley 21.830, artículo 1: IMM desde mayo de 2026',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1225354',
+      },
+      {
+        label: 'Dirección del Trabajo — Valor del ingreso mínimo mensual',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html',
+      },
+      {
+        label: 'BCN — Ley 21.751, artículo 1: IMM desde enero de 2026',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1214530',
+      },
     ],
     faq: [
       {
         question: '¿La pensión alimenticia es el 40% del sueldo?',
-        answer: 'No. Para un menor, el artículo 3 de la Ley 14.908 establece un piso presunto del 40% del ingreso mínimo remuneracional que corresponda según la edad del alimentante, no de su sueldo. Para dos o más menores, la referencia es 30% del IMM por cada uno. El juez puede rebajar el piso si se acredita falta de medios.',
+        answer:
+          'No. Para un menor, el artículo 3 de la Ley 14.908 establece un piso presunto del 40% del ingreso mínimo remuneracional que corresponda según la edad del alimentante, no de su sueldo. Para dos o más menores, la referencia es 30% del IMM por cada uno. El juez puede rebajar el piso si se acredita falta de medios.',
       },
       {
         question: '¿Cuánto da el ejemplo para dos hijos menores en 2026?',
@@ -6867,11 +7002,13 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
       },
       {
         question: '¿El límite del 50% es absoluto?',
-        answer: 'No. El artículo 7 de la Ley 14.908 permite superarlo por razones fundadas, considerando especialmente el interés superior del niño, niña o adolescente y un reparto equitativo entre todos los alimentarios. La calculadora muestra el límite general, pero no decide si corresponde una excepción.',
+        answer:
+          'No. El artículo 7 de la Ley 14.908 permite superarlo por razones fundadas, considerando especialmente el interés superior del niño, niña o adolescente y un reparto equitativo entre todos los alimentarios. La calculadora muestra el límite general, pero no decide si corresponde una excepción.',
       },
       {
         question: '¿El piso en pesos reemplaza una pensión fijada en UTM?',
-        answer: 'No. La Ley 21.389 establece que la resolución debe expresar la pensión en UTM. Para cumplir una resolución vigente se debe atender a su monto, período y modalidad de pago; no sustituirla por el piso referencial de este ejemplo.',
+        answer:
+          'No. La Ley 21.389 establece que la resolución debe expresar la pensión en UTM. Para cumplir una resolución vigente se debe atender a su monto, período y modalidad de pago; no sustituirla por el piso referencial de este ejemplo.',
       },
     ],
     content: `
@@ -7646,11 +7783,7 @@ ${tablaFcsHtml()}
       'calcular ppm 2026',
       'tasa ppm honorarios',
     ],
-    relatedCalculators: [
-      'calculadora-ppm',
-      'calculadora-boleta-honorarios',
-      'calculadora-iva',
-    ],
+    relatedCalculators: ['calculadora-ppm', 'calculadora-boleta-honorarios', 'calculadora-iva'],
     faq: [
       {
         question: '¿Qué es el PPM en Chile?',

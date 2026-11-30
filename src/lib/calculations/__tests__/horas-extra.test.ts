@@ -20,6 +20,31 @@ describe('calculateHorasExtra', () => {
     expect(result.valorHoraExtra).toBe(8_333);
   });
 
+  it('reproduce el ejemplo editorial de $700.000 y 10 horas con jornada de 42', () => {
+    const result = calculateHorasExtra({
+      sueldoBruto: 700_000,
+      horasExtra: 10,
+      jornadaSemanal: 42,
+    });
+    expect(result.valorHoraNormal).toBe(3_889);
+    expect(result.valorHoraExtra).toBe(5_833);
+    expect(result.totalHorasExtra).toBe(58_333);
+  });
+
+  it.each([
+    { sueldo: 800_000, horas: 10, jornada: 42 as const, total: 66_667 },
+    { sueldo: 1_200_000, horas: 8, jornada: 42 as const, total: 80_000 },
+    { sueldo: 553_553, horas: 10, jornada: 42 as const, total: 46_129 },
+    { sueldo: 800_000, horas: 10, jornada: 44 as const, total: 63_636 },
+  ])('reproduce el ejemplo editorial de $sueldo con $horas horas y jornada $jornada', (caso) => {
+    const result = calculateHorasExtra({
+      sueldoBruto: caso.sueldo,
+      horasExtra: caso.horas,
+      jornadaSemanal: caso.jornada,
+    });
+    expect(result.totalHorasExtra).toBe(caso.total);
+  });
+
   it('el recargo mínimo es 50%', () => {
     const result = calculateHorasExtra({
       sueldoBruto: 800_000,

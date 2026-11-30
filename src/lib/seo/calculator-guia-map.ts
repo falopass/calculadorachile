@@ -37,7 +37,7 @@ const EXPLICIT_MAP: Record<string, string> = {
   'calculadora-indemnizacion-anos-servicio': 'finiquito-laboral-chile',
   'calculadora-vacaciones-proporcionales': 'vacaciones-feriado-legal-chile',
   'calculadora-gratificacion-legal': 'finiquito-laboral-chile',
-  'calculadora-horas-extra': 'finiquito-laboral-chile',
+  'calculadora-horas-extra': 'sueldo-liquido-chile',
 
   // Calendario de feriados
   'calculadora-dias-habiles': 'feriados-chile-2027',

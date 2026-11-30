@@ -8,15 +8,35 @@ import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { INDEMNIZACION } from '@/lib/values/constants';
 import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liquido';
+import { calculateHorasExtra } from '@/lib/calculations/horas-extra';
+import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
+import { UF } from '@/lib/values/constants';
 
 const EJ_SUELDO_INVERSO = calculateSueldoBrutoFromLiquido(1_000_000, {
-  afp: 'habitat', saludTipo: 'fonasa', contratoIndefinido: true,
+  afp: 'habitat',
+  saludTipo: 'fonasa',
+  contratoIndefinido: true,
 });
 const EJ_HON_INVERSO = calculateBoletaHonorarios({
-  montoBruto: 500_000, modo: 'liquido-a-bruto', ano: 2026,
+  montoBruto: 500_000,
+  modo: 'liquido-a-bruto',
+  ano: 2026,
 });
 
 const EJ_PPM = calculatePPM({ ingresosBrutosAnuales: 24_000_000, actividad: 'comercio' });
+
+// Ejemplos editoriales derivados con los mismos módulos que usa la calculadora.
+const EJ_HORAS_EXTRA = calculateHorasExtra({
+  sueldoBruto: 700_000,
+  horasExtra: 10,
+  jornadaSemanal: 42,
+});
+const EJ_HIPOTECARIO = calculateCreditoHipotecario({
+  montoUF: 2_000,
+  plazoAnos: 25,
+  tasaAnual: 4.5,
+  valorUF: UF.valor,
+});
 
 // E-014: cifras del tope de gratificación generadas desde las constantes.
 const TOPE_GRAT = topeGratificacion();
@@ -36,6 +56,8 @@ const EJ_IND = calculateIndemnizacion({
 });
 const fmtDias = (n: number) =>
   n.toLocaleString('es-CL', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const fmtUF = (n: number) =>
+  n.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /**
  * Metodologías editoriales por calculadora indexable.
@@ -114,7 +136,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'Cotizaciones obligatorias: $190.400',
         'Renta líquida: $1.000.000 − $190.400 = $809.600 (exenta de IUSC al estar bajo 13,5 UTM)',
       ],
-      result: 'Renta líquida imponible mensual: $809.600; proyección anual referencial: $9.715.200.',
+      result:
+        'Renta líquida imponible mensual: $809.600; proyección anual referencial: $9.715.200.',
     },
   },
   finiquito: {
@@ -209,11 +232,11 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'Horas extraordinarias: 10 horas con 50% de recargo legal',
       ],
       development: [
-        'Factor valor hora (jornada 42h DT): 0,0079365',
-        'Valor hora extraordinaria al 50%: $700.000 × 0,0079365 = $5.556 por hora',
-        'Total a pagar: 10 horas × $5.556 = $55.556',
+        'Factor con recargo de 50% para 42 horas: 28 ÷ (30 × 42 × 4) × 1,5 = 0,0083333.',
+        `Hora extraordinaria calculada por el módulo: ${formatCLP(EJ_HORAS_EXTRA.valorHoraExtra)} (redondeada al peso).`,
+        `Total de 10 horas calculado antes de redondear cada hora: ${formatCLP(EJ_HORAS_EXTRA.totalHorasExtra)}.`,
       ],
-      result: 'Monto total a percibir por 10 horas extra: $55.556 brutos imponibles.',
+      result: `Monto total a percibir por 10 horas extra: ${formatCLP(EJ_HORAS_EXTRA.totalHorasExtra)} brutos imponibles.`,
     },
   },
   'trabajo-en-feriado': {
@@ -235,13 +258,18 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: 8 horas en un festivo pagadas con recargo legal',
-      inputs: ['Sueldo bruto: $900.000', 'Jornada: 42 horas semanales', 'Horas en el festivo: 8, recargo 50%'],
+      inputs: [
+        'Sueldo bruto: $900.000',
+        'Jornada: 42 horas semanales',
+        'Horas en el festivo: 8, recargo 50%',
+      ],
       development: [
         'Valor hora: $900.000 ÷ 30 × 28 ÷ 168 = $5.000',
         'Valor hora con recargo: $5.000 × 1,5 = $7.500',
         'Total: 8 × $7.500 = $60.000',
       ],
-      result: 'Pago por el festivo trabajado: $60.000 brutos (o un día de descanso compensatorio si así corresponde).',
+      result:
+        'Pago por el festivo trabajado: $60.000 brutos (o un día de descanso compensatorio si así corresponde).',
     },
   },
   'valor-hora-trabajo': {
@@ -253,7 +281,10 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Hora extra referencial = valor hora × 1,5 (recargo mínimo art. 32).',
       'Redondea cada resultado al peso.',
     ],
-    assumptions: ['Sueldo mensual fijo bruto.', 'Jornada ordinaria semanal informada (42 h por defecto).'],
+    assumptions: [
+      'Sueldo mensual fijo bruto.',
+      'Jornada ordinaria semanal informada (42 h por defecto).',
+    ],
     limitations: [
       'No considera remuneraciones variables ni pactos de recargo mayores al 50%.',
       'Para trabajadores con sueldo semanal, diario o por hora la DT usa otras fórmulas.',
@@ -502,7 +533,11 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: ingreso de $2.000.000',
-      inputs: ['Ingreso: $2.000.000, sin otras deudas', 'Dividendo/renta: 25 %; tasa 4,5 %; 25 años', 'UF ilustrativa: $40.000; financiamiento 80 %'],
+      inputs: [
+        'Ingreso: $2.000.000, sin otras deudas',
+        'Dividendo/renta: 25 %; tasa 4,5 %; 25 años',
+        'UF ilustrativa: $40.000; financiamiento 80 %',
+      ],
       development: [
         'Dividendo máximo: $2.000.000 × 25 % = $500.000 = 12,5 UF',
         'Crédito: 12,5 × (1 − 1,00375^−300) ÷ 0,00375 = 2.248,87 UF',
@@ -528,17 +563,16 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     workedExample: {
       title: 'Ejemplo: Crédito de 2.000 UF a 25 años con tasa 4,5% anual',
       inputs: [
-        'Monto financiado: 2.000 UF (aprox. $78.000.000)',
+        `Monto financiado: 2.000 UF (${formatCLP(EJ_HIPOTECARIO.montoFinanciarCLP)} con la UF de referencia).`,
         'Plazo: 25 años (300 dividendos mensuales)',
-        'Tasa de interés anual: 4,50%',
+        'Tasa de interés anual: 4,50%; sin seguros ni otros cargos',
       ],
       development: [
-        'Dividendo mensual base (capital + interés): 11,12 UF.',
-        'Seguros obligatorios estimados (desgravamen e incendio/sismo): 0,85 UF.',
-        'Dividendo total mensual en UF: 11,97 UF.',
-        'Conversión referencial a pesos (UF $39.000): 11,97 × $39.000 = $466.830 al mes.',
+        `Dividendo mensual de capital e interés: ${fmtUF(EJ_HIPOTECARIO.dividendoMensualUF)} UF.`,
+        `Conversión referencial: ${fmtUF(EJ_HIPOTECARIO.dividendoMensualUF)} UF × ${formatCLP(EJ_HIPOTECARIO.valorUF)} = ${formatCLP(EJ_HIPOTECARIO.dividendoMensualCLP)} al mes.`,
+        'El equivalente en pesos varía con la UF; seguros, CAE y gastos operacionales quedan fuera de este ejemplo.',
       ],
-      result: 'Dividendo mensual estimado: 11,97 UF (aprox. $466.830 al mes).',
+      result: `Dividendo mensual estimado: ${fmtUF(EJ_HIPOTECARIO.dividendoMensualUF)} UF (${formatCLP(EJ_HIPOTECARIO.dividendoMensualCLP)} con la UF de referencia).`,
     },
   },
   'operacion-renta': {
@@ -637,7 +671,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'Verificación de límites: $150.000 supera 1 UTM (aprox. $68.000) y está bajo 8.000 UTM.',
         'Pago en dos cuotas semestrales: $150.000 / 2 = $75.000 cada cuota.',
       ],
-      result: 'Patente comercial anual: $150.000 (pagadera en 2 cuotas de $75.000 en julio y enero).',
+      result:
+        'Patente comercial anual: $150.000 (pagadera en 2 cuotas de $75.000 en julio y enero).',
     },
   },
   'comparador-afp': {
@@ -818,7 +853,11 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: viaje de 450 km con tres pasajeros',
-      inputs: ['Distancia: 450 km, solo ida', 'Rendimiento: 12,5 km/l', 'Precio: $1.300 por litro, peajes $12.000'],
+      inputs: [
+        'Distancia: 450 km, solo ida',
+        'Rendimiento: 12,5 km/l',
+        'Precio: $1.300 por litro, peajes $12.000',
+      ],
       development: [
         'Litros: 450 ÷ 12,5 = 36',
         'Combustible: 36 × $1.300 = $46.800',
@@ -903,7 +942,9 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Usa la tasa vigente del calendario de honorarios para profesionales, o las referencias de comercio 1%, transporte 0,3% y construcción 0,2%.',
       'Multiplica la base anual por la tasa y redondea a pesos. Divide el resultado por 12 y redondea el promedio mensual.',
     ],
-    assumptions: ['Los ingresos corresponden al período anual que se desea estimar. No se deducen gastos.'],
+    assumptions: [
+      'Los ingresos corresponden al período anual que se desea estimar. No se deducen gastos.',
+    ],
     limitations: [
       'No determina automáticamente la tasa obligatoria ni el régimen tributario. Confirma tu tasa aplicable en el SII.',
       'El promedio mensual no reemplaza la declaración de los ingresos efectivos de cada mes mediante F29.',
@@ -968,10 +1009,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: hombre con 25 años cotizados',
-      inputs: [
-        'Sexo: hombre, 68 años, pensionado en AFP',
-        'Meses cotizados: 300',
-      ],
+      inputs: ['Sexo: hombre, 68 años, pensionado en AFP', 'Meses cotizados: 300'],
       development: [
         'Años computables = 300 ÷ 12 = 25',
         'Beneficio = 25 × 0,1 UF = 2,5 UF (tope alcanzado)',
@@ -1035,13 +1073,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: 2 cargas con grupo en Seguridades y Oportunidades',
-      inputs: [
-        'Cargas al 31-12-2025: 2',
-        'Grupo en Chile Solidario/SSyOO: sí',
-      ],
-      development: [
-        'En ambos casos el aporte se paga solo por cada carga: 2 × $66.834',
-      ],
+      inputs: ['Cargas al 31-12-2025: 2', 'Grupo en Chile Solidario/SSyOO: sí'],
+      development: ['En ambos casos el aporte se paga solo por cada carga: 2 × $66.834'],
       result: 'Aporte total estimado: $133.668.',
     },
   },
@@ -1074,7 +1107,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'Pagos FCS: 700.000 / 600.000 / 450.000 / 400.000 / 350.000',
         'Pago 1 sale completo del saldo CIC; pago 2 toma $300.000 del CIC y $300.000 del Fondo; el resto es Fondo.',
       ],
-      result: 'Total estimado: $2.500.000 (de los cuales $1.500.000 los aporta el Fondo Solidario).',
+      result:
+        'Total estimado: $2.500.000 (de los cuales $1.500.000 los aporta el Fondo Solidario).',
     },
   },
   'prenatal-postnatal': {
@@ -1101,7 +1135,11 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: fecha probable de parto el 15-03-2027',
-      inputs: ['Fecha probable de parto: 15-03-2027', 'Parto de un hijo, sin prematurez', 'Postnatal parental a jornada completa'],
+      inputs: [
+        'Fecha probable de parto: 15-03-2027',
+        'Parto de un hijo, sin prematurez',
+        'Postnatal parental a jornada completa',
+      ],
       development: [
         'Prenatal: 15-03-2027 − 42 días = 01-02-2027, hasta el 14-03-2027',
         'Postnatal: 84 días desde el 15-03-2027, hasta el 06-06-2027',
@@ -1184,10 +1222,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: renta bruta $900.000, grupo prioritario y requisitos cumplidos',
-      inputs: [
-        'Renta bruta: $900.000',
-        'Grupo prioritario, desempleo previo y RSH 40%: sí',
-      ],
+      inputs: ['Renta bruta: $900.000', 'Grupo prioritario, desempleo previo y RSH 40%: sí'],
       development: [
         'Tramo 1,25–2,25 IMM: trabajador = 10% × $529.000 − 10% × ($900.000 − $661.250) = $52.900 − $23.875',
         'Empresa = 20% × $661.250 − 25% × ($900.000 − $661.250) = $132.250 − $59.688',
@@ -1215,11 +1250,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: sueldo $1.000.000, jornada 42 h y 10 horas extra',
-      inputs: [
-        'Sueldo base: $1.000.000',
-        'Jornada semanal: 42 horas',
-        'Horas extra: 10',
-      ],
+      inputs: ['Sueldo base: $1.000.000', 'Jornada semanal: 42 horas', 'Horas extra: 10'],
       development: [
         'Hora ordinaria = ($1.000.000 / 30) × 28 / 168 = $5.556',
         'Hora extra = $5.556 × 1,5 ≈ $8.333 (factor 0,0083333)',
@@ -1282,11 +1313,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: 2 cargas comunes y 1 con discapacidad',
-      inputs: [
-        'Cargas sin discapacidad: 2',
-        'Cargas con discapacidad: 1',
-        'RSH 60%: sí',
-      ],
+      inputs: ['Cargas sin discapacidad: 2', 'Cargas con discapacidad: 1', 'RSH 60%: sí'],
       development: [
         '2 × $22.601 = $45.202',
         '1 × $45.202 = $45.202',
@@ -1313,11 +1340,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: hogar de 3 integrantes con 40% RSH',
-      inputs: [
-        'Integrantes: 3',
-        'RSH 40%: sí',
-        'Al día en el pago: sí',
-      ],
+      inputs: ['Integrantes: 3', 'RSH 40%: sí', 'Al día en el pago: sí'],
       development: [
         'Tramo 2 a 3 integrantes: $22.548 semestrales',
         'Repartido en 6 cuotas de $3.758 desde septiembre de 2026',
@@ -1343,11 +1366,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: 2 niños en edad + 1 nacido en el período, hogar 80% RSH',
-      inputs: [
-        'Niños ≤13 al 01-06-2026: 2',
-        'Nacidos 02-06-2026 a 15-03-2027: 1',
-        'RSH 80%: sí',
-      ],
+      inputs: ['Niños ≤13 al 01-06-2026: 2', 'Nacidos 02-06-2026 a 15-03-2027: 1', 'RSH 80%: sí'],
       development: [
         '3 niños beneficiarios × $30.000',
         'Del total, $30.000 corresponde al nacido en el período',
@@ -1374,15 +1393,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: hogar hasta el 60%, carrera universitaria adscrita, PAES 600',
-      inputs: [
-        'Nivel socioeconómico: hasta 60%',
-        'Institución adscrita: sí',
-        'PAES: 600',
-      ],
-      development: [
-        'Gratuidad: cumple (≤60% + adscrita)',
-        'BB y BJGM: cumplen (≤70% + PAES ≥510)',
-      ],
+      inputs: ['Nivel socioeconómico: hasta 60%', 'Institución adscrita: sí', 'PAES: 600'],
+      development: ['Gratuidad: cumple (≤60% + adscrita)', 'BB y BJGM: cumplen (≤70% + PAES ≥510)'],
       result:
         'Optaría a gratuidad (100% arancel y matrícula), Bicentenario y Juan Gómez Millas (tope $1.150.000).',
     },
@@ -1446,7 +1458,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'Aporte acumulado = 4,625 × 0,80 = 3,7',
         'Nota necesaria para 4,0 = (4,0 − 3,7) ÷ 0,20 = 1,5',
       ],
-      result: 'Promedio parcial 4,6 (exacto 4,625); necesita un 1,5 en la prueba de 20% para cerrar con 4,0.',
+      result:
+        'Promedio parcial 4,6 (exacto 4,625); necesita un 1,5 en la prueba de 20% para cerrar con 4,0.',
     },
   },
   'escala-notas': {
@@ -1523,10 +1536,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: gastos $1.500.000, régimen IPS antiguo',
-      inputs: [
-        'Régimen: antiguo sistema previsional',
-        'Gastos funerarios: $1.500.000',
-      ],
+      inputs: ['Régimen: antiguo sistema previsional', 'Gastos funerarios: $1.500.000'],
       development: [
         'Tope = 3 × $356.815 (IMM no remuneracional) = $1.070.445',
         'Reembolso = min($1.500.000; $1.070.445)',
@@ -1559,7 +1569,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'AFP = 10% × $3.695.148 ≈ $369.515; salud 7% ≈ $258.660',
         'Cesantía 0,6% × $4.000.000 = $24.000 (bajo el tope de 135,2 UF)',
       ],
-      result: 'Cotizaciones topadas: AFP $369.515, salud $258.660 y cesantía $24.000; $304.852 del sueldo no cotiza.',
+      result:
+        'Cotizaciones topadas: AFP $369.515, salud $258.660 y cesantía $24.000; $304.852 del sueldo no cotiza.',
     },
   },
   'sueldo-casa-particular': {
@@ -1612,7 +1623,10 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: promedios 6,2 / 6,3 / 6,3 / 6,3 en Grupo A',
-      inputs: ['Modalidad: Grupo A (Científico-Humanista diurno)', 'Promedios 1° a 4° medio: 6,2; 6,3; 6,3; 6,3'],
+      inputs: [
+        'Modalidad: Grupo A (Científico-Humanista diurno)',
+        'Promedios 1° a 4° medio: 6,2; 6,3; 6,3; 6,3',
+      ],
       development: [
         'Promedio exacto = (6,2 + 6,3 + 6,3 + 6,3) ÷ 4 = 6,275 → 6,28',
         'Tabla NEM 2027 Grupo A para 6,28 = 793 puntos',
@@ -1637,7 +1651,11 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: $100.000 en comisiones en 5 días con 1 domingo',
-      inputs: ['Variable semanal: $100.000', 'Días que debió trabajar: 5', 'Domingos y festivos: 1'],
+      inputs: [
+        'Variable semanal: $100.000',
+        'Días que debió trabajar: 5',
+        'Domingos y festivos: 1',
+      ],
       development: [
         'Promedio diario = $100.000 ÷ 5 = $20.000',
         'Semana corrida = $20.000 × 1 = $20.000',
@@ -1645,7 +1663,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       result: 'Semana corrida: $20.000 (total variable + semana corrida: $120.000).',
     },
   },
-  'ipc': {
+  ipc: {
     summary:
       'Calcula la variación porcentual del IPC entre dos meses y reajusta un monto en pesos utilizando el cuociente entre los índices generales de la serie mensual oficial del INE (base anual 2023 = 100).',
     calculationSteps: [
@@ -1657,12 +1675,14 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     assumptions: [
       'Para incluir la variación del primer mes del período, el mes inicial seleccionado corresponde al mes inmediatamente anterior (criterio de la Calculadora IPC del INE).',
     ],
-    limitations: [
-      'Cubre los meses publicados en la serie oficial base anual 2023 = 100 del INE.',
-    ],
+    limitations: ['Cubre los meses publicados en la serie oficial base anual 2023 = 100 del INE.'],
     workedExample: {
       title: 'Ejemplo: reajustar $100.000 en 12 meses (septiembre 2025 a septiembre 2026)',
-      inputs: ['Monto: $100.000', 'Mes inicial: septiembre 2025 (109,14)', 'Mes final: septiembre 2026 (113,59)'],
+      inputs: [
+        'Monto: $100.000',
+        'Mes inicial: septiembre 2025 (109,14)',
+        'Mes final: septiembre 2026 (113,59)',
+      ],
       development: [
         'Factor = 113,59 ÷ 109,14 = 1,040773',
         'Variación = (1,040773 − 1) × 100 = 4,1% (4,08% exacta)',
@@ -1672,21 +1692,31 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     },
   },
   'dias-administrativos': {
-    summary: 'Estima el saldo de permisos por motivos particulares con goce de remuneraciones: DFL 29 (texto refundido de la Ley 18.834), arts. 108 y 109, y Ley 18.883, arts. 107 y 108, para funcionarios municipales.',
+    summary:
+      'Estima el saldo de permisos por motivos particulares con goce de remuneraciones: DFL 29 (texto refundido de la Ley 18.834), arts. 108 y 109, y Ley 18.883, arts. 107 y 108, para funcionarios municipales.',
     calculationSteps: [
       'Convierte el uso a unidades enteras de medio día: días completos × 2 + cantidad de medios días.',
       'Resta el uso al cupo anual expresado en medios días y limita el saldo mínimo a cero. Divide por 2 para mostrar días, sin redondeos.',
       'Si hay solicitud, verifica si cabe en el saldo y proyecta lo que quedaría, con mínimo cero. Si el uso ya excede el cupo, advierte la inconsistencia.',
     ],
-    assumptions: ['Todo el uso ingresado corresponde al mismo año calendario y al permiso regulado por estas normas.'],
+    assumptions: [
+      'Todo el uso ingresado corresponde al mismo año calendario y al permiso regulado por estas normas.',
+    ],
     limitations: [
       'El saldo es orientativo: la autoridad competente puede conceder o denegar el permiso. No sustituye el registro de personal.',
       'No determina qué estatuto te rige ni contempla feriado legal, permisos especiales o sin goce. No calcula prorrateos ni incorpora saldos de otros años.',
     ],
     workedExample: {
       title: 'Dos días completos y tres medios días usados',
-      inputs: ['Días completos usados: 2', 'Cantidad de medios días usados: 3', 'Solicitud: 2 días'],
-      development: ['Uso: (2 × 2 + 3) ÷ 2 = 3,5 días.', 'Saldo: 6 − 3,5 = 2,5 días. La solicitud de 2 días cabe en el saldo.'],
+      inputs: [
+        'Días completos usados: 2',
+        'Cantidad de medios días usados: 3',
+        'Solicitud: 2 días',
+      ],
+      development: [
+        'Uso: (2 × 2 + 3) ÷ 2 = 3,5 días.',
+        'Saldo: 6 − 3,5 = 2,5 días. La solicitud de 2 días cabe en el saldo.',
+      ],
       result: 'Quedarían 0,5 días si la autoridad autoriza la solicitud.',
     },
   },
@@ -1699,9 +1729,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'En modo contar entre fechas, suma los días hábiles hasta la fecha de término inclusive.',
       'En modo sumar días, avanza hasta completar los N días hábiles e informa la fecha exacta de vencimiento.',
     ],
-    assumptions: [
-      'Se consideran los feriados nacionales de Chile para 2026 y 2027.',
-    ],
+    assumptions: ['Se consideran los feriados nacionales de Chile para 2026 y 2027.'],
     limitations: [
       'No incluye feriados regionales ni suspensiones especiales decretadas por un tribunal.',
       'Los feriados móviles de 2027 marcados como pendientes en el calendario se advierten expresamente en el resultado.',
@@ -1760,7 +1788,11 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: $1.000.000 al 10% anual con capitalización anual por 2 años',
-      inputs: ['Capital inicial: $1.000.000', 'Tasa anual: 10%', 'Plazo: 2 años, capitalización anual'],
+      inputs: [
+        'Capital inicial: $1.000.000',
+        'Tasa anual: 10%',
+        'Plazo: 2 años, capitalización anual',
+      ],
       development: [
         'VF = $1.000.000 × (1 + 0,10)² = $1.000.000 × 1,21 = $1.210.000',
         'Ganancia por intereses = $1.210.000 − $1.000.000 = $210.000',
@@ -1817,9 +1849,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Multiplica el monto en ARS para obtener CLP, o lo divide para la dirección inversa.',
       'Si la fuente es de respaldo o la observación supera 3 días hábiles, etiqueta el resultado como referencial de esa fecha, no como «hoy».',
     ],
-    assumptions: [
-      'La tasa corresponde a la serie F072.CLP.ARS.N.O.D del Banco Central de Chile.',
-    ],
+    assumptions: ['La tasa corresponde a la serie F072.CLP.ARS.N.O.D del Banco Central de Chile.'],
     limitations: [
       'El valor del BCCh es referencial y puede diferir de la cotización de casas de cambio o bancos.',
       'No incluye comisiones ni spreads de la operación.',
@@ -1854,9 +1884,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Multiplica el monto en BRL para obtener CLP (redondeo al peso), o divide los CLP por la tasa para la dirección inversa (2 decimales).',
       'Si la fuente es de respaldo o la observación supera 3 días hábiles, etiqueta el resultado como referencial de esa fecha, no como «hoy».',
     ],
-    assumptions: [
-      'La tasa corresponde a la serie F072.CLP.BRL.N.O.D del Banco Central de Chile.',
-    ],
+    assumptions: ['La tasa corresponde a la serie F072.CLP.BRL.N.O.D del Banco Central de Chile.'],
     limitations: [
       'El valor del BCCh es referencial y puede diferir de la cotización de casas de cambio, bancos o tarjetas.',
       'No incluye comisiones ni spreads de la operación.',
@@ -1870,9 +1898,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Multiplica el monto en PEN para obtener CLP (redondeo al peso), o divide los CLP por la tasa para la dirección inversa (2 decimales).',
       'Si la fuente es de respaldo o la observación supera 3 días hábiles, etiqueta el resultado como referencial de esa fecha, no como «hoy».',
     ],
-    assumptions: [
-      'La tasa corresponde a la serie F072.CLP.PEN.N.O.D del Banco Central de Chile.',
-    ],
+    assumptions: ['La tasa corresponde a la serie F072.CLP.PEN.N.O.D del Banco Central de Chile.'],
     limitations: [
       'El valor del BCCh es referencial y puede diferir de la cotización de casas de cambio, bancos o tarjetas.',
       'No incluye comisiones ni spreads de la operación.',
@@ -1886,9 +1912,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Multiplica el monto en COP para obtener CLP (redondeo al peso), o divide los CLP por la tasa para la dirección inversa (2 decimales).',
       'Si la fuente es de respaldo o la observación supera 3 días hábiles, etiqueta el resultado como referencial de esa fecha, no como «hoy».',
     ],
-    assumptions: [
-      'La tasa corresponde a la serie F072.CLP.COP.N.O.D del Banco Central de Chile.',
-    ],
+    assumptions: ['La tasa corresponde a la serie F072.CLP.COP.N.O.D del Banco Central de Chile.'],
     limitations: [
       'El valor del BCCh es referencial y puede diferir de la cotización de casas de cambio, bancos o tarjetas.',
       'No incluye comisiones ni spreads de la operación.',
@@ -1902,9 +1926,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Multiplica el monto en MXN para obtener CLP (redondeo al peso), o divide los CLP por la tasa para la dirección inversa (2 decimales).',
       'Si la fuente es de respaldo o la observación supera 3 días hábiles, etiqueta el resultado como referencial de esa fecha, no como «hoy».',
     ],
-    assumptions: [
-      'La tasa corresponde a la serie F072.CLP.MXN.N.O.D del Banco Central de Chile.',
-    ],
+    assumptions: ['La tasa corresponde a la serie F072.CLP.MXN.N.O.D del Banco Central de Chile.'],
     limitations: [
       'El valor del BCCh es referencial y puede diferir de la cotización de casas de cambio, bancos o tarjetas.',
       'No incluye comisiones ni spreads de la operación.',
@@ -1918,9 +1940,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Multiplica el monto en BOB para obtener CLP (redondeo al peso), o divide los CLP por la tasa para la dirección inversa (2 decimales).',
       'Si la fuente es de respaldo o la observación supera 3 días hábiles, etiqueta el resultado como referencial de esa fecha, no como «hoy».',
     ],
-    assumptions: [
-      'La tasa corresponde a la serie F072.CLP.BOL.N.O.D del Banco Central de Chile.',
-    ],
+    assumptions: ['La tasa corresponde a la serie F072.CLP.BOL.N.O.D del Banco Central de Chile.'],
     limitations: [
       'El valor del BCCh es referencial y puede diferir de la cotización de casas de cambio, bancos o tarjetas.',
       'No incluye comisiones ni spreads de la operación.',
@@ -1992,7 +2012,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'Productos con factores 2–7 desde la derecha: 8×2 + 7×3 + 6×4 + 5×5 + 4×6 + 3×7 + 2×2 + 1×3 = 16 + 21 + 24 + 25 + 24 + 21 + 4 + 3 = 138',
         '138 dividido por 11 tiene resto 6, por lo que el dígito esperado es 11 − 6 = 5.',
       ],
-      result: 'El dígito que corresponde al cuerpo 12345678 es 5: el RUT ingresado es válido y se muestra como 12.345.678-5.',
+      result:
+        'El dígito que corresponde al cuerpo 12345678 es 5: el RUT ingresado es válido y se muestra como 12.345.678-5.',
     },
   },
   'sueldo-docente': {
@@ -2021,7 +2042,13 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: 20 h básica + 24 h media, 3 bienios, tramo Avanzado, BRP completa',
-      inputs: ['Horas básica: 20', 'Horas media: 24', 'Bienios: 3', 'Tramo: Avanzado', 'BRP: título y mención'],
+      inputs: [
+        'Horas básica: 20',
+        'Horas media: 24',
+        'Bienios: 3',
+        'Tramo: Avanzado',
+        'BRP: título y mención',
+      ],
       development: [
         'RBMN = 20 × $19.992 + 24 × $21.034 = $904.656',
         'Experiencia (asignación + tramo) = 10,04% × $904.656 = $90.827 cada una',
@@ -2029,7 +2056,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'BRP = $351.263 + $117.091 (tope 30 h alcanzado)',
         'Total haberes = $1.717.003; con Fonasa y AFP Habitat, descuentos ≈ $331.099 (sin AFC)',
       ],
-      result: 'Sueldo líquido estimado ≈ $1.385.904 (líquido depende de la UTM del mes por el impuesto).',
+      result:
+        'Sueldo líquido estimado ≈ $1.385.904 (líquido depende de la UTM del mes por el impuesto).',
     },
   },
 };
