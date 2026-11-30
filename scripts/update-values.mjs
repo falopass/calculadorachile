@@ -33,8 +33,13 @@ const UTM_MENSUAL_PATH = path.join(REPO_ROOT, 'src', 'lib', 'values', 'utm-mensu
 
 const FETCH_TIMEOUT_MS = 15_000;
 
+function redactUrlSecret(url) {
+  return String(url).replace(/([?&](?:apikey|token|ticket)=)[^&\s]+/gi, '$1[redacted]');
+}
+
 /** fetch + JSON parse defensivo, nunca lanza. */
 async function safeFetchJSON(url, init = {}) {
+  const safeUrl = redactUrlSecret(url);
   try {
     const r = await fetch(url, {
       ...init,
@@ -46,18 +51,19 @@ async function safeFetchJSON(url, init = {}) {
       },
     });
     if (!r.ok) {
-      console.error(`[fetch] ${url} -> HTTP ${r.status}`);
+      console.error(`[fetch] ${safeUrl} -> HTTP ${r.status}`);
       return null;
     }
     return await r.json();
   } catch (err) {
-    console.error(`[fetch] ${url} -> ${err.message}`);
+    console.error(`[fetch] ${safeUrl} -> ${err.message}`);
     return null;
   }
 }
 
 /** fetch text defensivo, nunca lanza. */
 async function safeFetchText(url, init = {}) {
+  const safeUrl = redactUrlSecret(url);
   try {
     const r = await fetch(url, {
       ...init,
@@ -69,12 +75,12 @@ async function safeFetchText(url, init = {}) {
       },
     });
     if (!r.ok) {
-      console.error(`[fetch-text] ${url} -> HTTP ${r.status}`);
+      console.error(`[fetch-text] ${safeUrl} -> HTTP ${r.status}`);
       return null;
     }
     return await r.text();
   } catch (err) {
-    console.error(`[fetch-text] ${url} -> ${err.message}`);
+    console.error(`[fetch-text] ${safeUrl} -> ${err.message}`);
     return null;
   }
 }

@@ -4,7 +4,6 @@ import { getCloudflareContext } from '@opennextjs/cloudflare';
 import type { IndicadorOficial, IndicadorOficialKey, OfficialDataDocument } from './types';
 
 export const OFFICIAL_DATA_KEY = 'app-values/official-data.json';
-const MAX_AGE_MS = 36 * 60 * 60 * 1000;
 
 export async function readOfficialData(env?: {
   NEXT_INC_CACHE_R2_BUCKET?: { get(key: string): Promise<{ json(): Promise<unknown> } | null> };
@@ -43,9 +42,8 @@ export async function getOfficialIndicator(
   const doc = await readOfficialData();
   const indicator = doc?.indicadores[key];
   if (!indicator || !Number.isFinite(indicator.valor) || !indicator.fecha) return null;
-  const generated = Date.parse(doc?.generatedAt ?? '');
-  // El dato mensual puede tener semanas de antigüedad; el límite aplica al pipeline,
-  // no a la fecha de observación.
-  if (Number.isFinite(generated) && Date.now() - generated > MAX_AGE_MS) return null;
+  // Persistente de verdad: si la fuente o el cron fallan, se muestra la
+  // última observación válida con su fecha real. La salud del pipeline se
+  // reporta en /api/values/health, no escondiendo el dato al usuario.
   return indicator;
 }
