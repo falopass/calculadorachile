@@ -2,7 +2,7 @@
 // Sub-sitemap: páginas estáticas + categorías
 // ----------------------------------------------
 // Incluye home, /calculadoras, /blog, /guias, /acerca-de, /metodologia,
-// /prensa, /cookies y todas las páginas de categoría con calculadoras
+// /prensa, /cookies, /widget y todas las páginas de categoría con calculadoras
 // asignadas.
 //
 // `/buscar`, `/privacidad` y `/terminos` NO se incluyen: tienen noindex
@@ -11,10 +11,12 @@
 // ============================================
 
 import { discoverableCalculators } from '@/data/calculators';
+import { articles } from '@/data/articles';
+import { guias } from '@/data/guias';
 import { CALCULATOR_CATEGORY_LIST } from '@/lib/calculatorCategories';
 import {
   SITE_URL,
-  SITE_LAST_MODIFIED,
+  latestValidDate,
   renderUrlsetXml,
   SITEMAP_RESPONSE_HEADERS,
   type SitemapEntry,
@@ -24,37 +26,44 @@ export const dynamic = 'force-static';
 export const revalidate = 3600;
 
 export async function GET() {
+  const calculatorsLastModified = latestValidDate(
+    discoverableCalculators.map((calculator) => calculator.lastReviewed),
+  );
+  const blogLastModified = latestValidDate(
+    articles.map((article) => article.updatedAt ?? article.date),
+  );
+  const guiasLastModified = latestValidDate(guias.map((guia) => guia.updatedAt));
+
   // Páginas estáticas principales
   const staticPages: SitemapEntry[] = [
     {
       url: SITE_URL,
-      lastModified: SITE_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 1.0,
       images: [`${SITE_URL}/og-image.png`],
     },
     {
       url: `${SITE_URL}/calculadoras`,
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: calculatorsLastModified ?? undefined,
       changeFrequency: 'weekly',
       priority: 0.95,
       images: [`${SITE_URL}/og-image.png`],
     },
     {
       url: `${SITE_URL}/categoria`,
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: calculatorsLastModified ?? undefined,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${SITE_URL}/blog`,
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: blogLastModified ?? undefined,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias`,
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: guiasLastModified ?? undefined,
       changeFrequency: 'weekly',
       priority: 0.85,
     },
@@ -65,8 +74,12 @@ export async function GET() {
       priority: 0.88,
     },
     {
+      url: `${SITE_URL}/widget`,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: `${SITE_URL}/acerca-de`,
-      lastModified: SITE_LAST_MODIFIED,
       changeFrequency: 'yearly',
       priority: 0.6,
     },
@@ -101,7 +114,12 @@ export async function GET() {
     (cat) => (categoryCounts[cat.id] ?? 0) > 0,
   ).map((cat) => ({
     url: `${SITE_URL}/categoria/${cat.id}`,
-    lastModified: SITE_LAST_MODIFIED,
+    lastModified:
+      latestValidDate(
+        discoverableCalculators
+          .filter((calculator) => calculator.category === cat.id)
+          .map((calculator) => calculator.lastReviewed),
+      ) ?? undefined,
     changeFrequency: 'monthly' as const,
     priority: 0.75,
   }));

@@ -2,7 +2,15 @@
 
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Copy, Download, Image, Share2, MessageCircle, Check, ChevronDown } from 'lucide-react';
+import {
+  Copy,
+  Download,
+  Image as ImageIcon,
+  Share2,
+  MessageCircle,
+  Check,
+  ChevronDown,
+} from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
 import { SITE_URL } from '@/lib/site';
 import { trackEvents } from '@/lib/analytics';
@@ -37,13 +45,6 @@ export default function ExportMenu({
   const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toast = useToast();
-
-  // Cerrar al hacer click fuera
-  const handleClickOutside = (e: React.MouseEvent) => {
-    if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-      setIsOpen(false);
-    }
-  };
 
   // Copiar resumen al portapapeles
   const handleCopy = async () => {
@@ -208,7 +209,7 @@ export default function ExportMenu({
   };
 
   return (
-    <div className="relative" ref={menuRef} onClick={handleClickOutside}>
+    <div className="relative" ref={menuRef}>
       {/* Botón principal */}
       <button
         onClick={() => setIsOpen(!isOpen)}
@@ -248,7 +249,7 @@ export default function ExportMenu({
                 onClick={handleDownloadPNG}
                 className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-[var(--foreground)] hover:bg-[var(--background-secondary)] transition-colors"
               >
-                <Image className="w-4 h-4 text-[var(--foreground-muted)]" />
+                <ImageIcon className="w-4 h-4 text-[var(--foreground-muted)]" aria-hidden="true" />
                 <span>Descargar PNG</span>
               </button>
 

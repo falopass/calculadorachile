@@ -5,7 +5,13 @@ import { getRetencionHonorarios, formatTasa as tasaHonorarios } from '@/lib/valu
 
 import type { Calculator } from '@/types/calculator';
 import { CUPO_DIAS_ADMINISTRATIVOS } from '@/lib/calculations/dias-administrativos';
-import { UTA_2026, UTM, AGUINALDO_2026, AGUINALDO_PENSIONADOS_IPS_2026, INGRESO_MINIMO } from '@/lib/values/constants';
+import {
+  UTA_2026,
+  UTM,
+  AGUINALDO_2026,
+  AGUINALDO_PENSIONADOS_IPS_2026,
+  INGRESO_MINIMO,
+} from '@/lib/values/constants';
 import { calculatorMethodologies } from '@/data/calculator-methodologies';
 import { formatCLP } from '@/lib/formatters';
 import { INDEMNIZACION, RECARGO_ART_168, RECARGO_ART_171, UF } from '@/lib/values/constants';
@@ -13,12 +19,10 @@ import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { topeGratificacion } from '@/lib/values/gratificacion-tope';
 import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liquido';
+import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
 import { RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
 import { contextoHonorarios, formatTasa, type AnioHonorarios } from '@/lib/values/honorarios-anio';
-import {
-  IPC_PERIODOS,
-  IPC_ULTIMO_MES,
-} from '@/lib/values/ipc-serie';
+import { IPC_PERIODOS, IPC_ULTIMO_MES } from '@/lib/values/ipc-serie';
 
 // E-026: cifras de indemnización generadas desde las constantes (nunca a mano).
 const IND = {
@@ -29,8 +33,11 @@ const IND = {
   topeCLP: formatCLP(Math.round(INDEMNIZACION.tope_uf_mensual * UF.valor)),
   ufFecha: UF.fecha_actualizacion.split('-').reverse().join('-'),
   ejemplo800x5: formatCLP(
-    calculateIndemnizacion({ ultimoSueldo: 800_000, añosTrabajados: 5, incluyeGratificacion: false })
-      .indemnizacionTotal,
+    calculateIndemnizacion({
+      ultimoSueldo: 800_000,
+      añosTrabajados: 5,
+      incluyeGratificacion: false,
+    }).indemnizacionTotal,
   ),
 };
 
@@ -40,6 +47,17 @@ const SUELDO_INVERSO = calculateSueldoBrutoFromLiquido(1_000_000, {
   afp: 'habitat',
   saludTipo: 'fonasa',
   contratoIndefinido: true,
+});
+// FAQ derivada con el módulo productivo, sin seguros ni CAE.
+const HIPOTECARIO_EJEMPLO = calculateCreditoHipotecario({
+  montoUF: 2_000,
+  plazoAnos: 25,
+  tasaAnual: 4.5,
+  valorUF: UF.valor,
+});
+const HIPOTECARIO_DIVIDENDO_UF = HIPOTECARIO_EJEMPLO.dividendoMensualUF.toLocaleString('es-CL', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
 });
 
 // E-028: año, tasas y ejemplos de honorarios generados desde el calendario y la fecha (Chile).
@@ -637,8 +655,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Cómo se calcula la indemnización por años de servicio?',
-        answer:
-          `Equivale a ${IND.dias} días de la última remuneración mensual por cada año de servicio y fracción superior a seis meses (art. 163 del Código del Trabajo), con un tope de ${IND.topeDias} días (${IND.anios} años) y una base máxima de ${IND.topeUF} UF. Por ley se paga cuando el despido es por necesidades de la empresa o desahucio (art. 161) y el contrato duró un año o más. Con otras causales corresponde solo si el contrato la pacta o si un juez declara el despido injustificado.`,
+        answer: `Equivale a ${IND.dias} días de la última remuneración mensual por cada año de servicio y fracción superior a seis meses (art. 163 del Código del Trabajo), con un tope de ${IND.topeDias} días (${IND.anios} años) y una base máxima de ${IND.topeUF} UF. Por ley se paga cuando el despido es por necesidades de la empresa o desahucio (art. 161) y el contrato duró un año o más. Con otras causales corresponde solo si el contrato la pacta o si un juez declara el despido injustificado.`,
       },
       {
         question: '¿Qué son las vacaciones proporcionales?',
@@ -868,8 +885,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Es lo mismo que retención de boleta de honorarios?',
-        answer:
-          `No. El IVA 19% grava ventas/servicios afectos. La retención de boleta de honorarios 2026 (${tasaHonorarios(getRetencionHonorarios(2026))}) es otro régimen (Ley 21.133). Usa la calculadora de boleta de honorarios para ese caso.`,
+        answer: `No. El IVA 19% grava ventas/servicios afectos. La retención de boleta de honorarios 2026 (${tasaHonorarios(getRetencionHonorarios(2026))}) es otro régimen (Ley 21.133). Usa la calculadora de boleta de honorarios para ese caso.`,
       },
     ],
   },
@@ -1223,7 +1239,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         min: 50,
         max: 200,
         defaultValue: 50,
-        tooltip: '50% (factor 1,5) es el mínimo del art. 32; un contrato o convenio puede pactar más.',
+        tooltip:
+          '50% (factor 1,5) es el mínimo del art. 32; un contrato o convenio puede pactar más.',
       },
       {
         id: 'compensaConDescanso',
@@ -1637,7 +1654,10 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 'bruto-a-liquido',
         options: [
           { value: 'bruto-a-liquido', label: 'De bruto a líquido (sé cuánto cobro en la boleta)' },
-          { value: 'liquido-a-bruto', label: 'De líquido a bruto (sé cuánto quiero recibir en mano)' },
+          {
+            value: 'liquido-a-bruto',
+            label: 'De líquido a bruto (sé cuánto quiero recibir en mano)',
+          },
         ],
       },
       {
@@ -1893,8 +1913,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Cuál es el tope de la gratificación?',
-        answer:
-          `El tope (art. 50) es de 4,75 ingresos mínimos mensuales al año. Con el ingreso mínimo de ${formatCLP(TOPE_GRATIFICACION.imm)}, son ${formatCLP(TOPE_GRATIFICACION.anual)} al año, o ${formatCLP(TOPE_GRATIFICACION.mensual)} al mes. Se usa el ingreso mínimo vigente al 31 de diciembre del año respectivo.`,
+        answer: `El tope (art. 50) es de 4,75 ingresos mínimos mensuales al año. Con el ingreso mínimo de ${formatCLP(TOPE_GRATIFICACION.imm)}, son ${formatCLP(TOPE_GRATIFICACION.anual)} al año, o ${formatCLP(TOPE_GRATIFICACION.mensual)} al mes. Se usa el ingreso mínimo vigente al 31 de diciembre del año respectivo.`,
       },
       {
         question: '¿Todos los trabajadores tienen derecho a gratificación?',
@@ -1926,8 +1945,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
   {
     id: 'indemnizacion-anos-servicio',
     name: 'Indemnización por Años de Servicio',
-    description:
-      `Calcula tu indemnización por años de servicio (art. 163 del Código del Trabajo): ${INDEMNIZACION.dias_por_año} días por año, tope de ${INDEMNIZACION.tope_años} años y ${INDEMNIZACION.tope_uf_mensual} UF, aviso previo y recargos del art. 168.`,
+    description: `Calcula tu indemnización por años de servicio (art. 163 del Código del Trabajo): ${INDEMNIZACION.dias_por_año} días por año, tope de ${INDEMNIZACION.tope_años} años y ${INDEMNIZACION.tope_uf_mensual} UF, aviso previo y recargos del art. 168.`,
     slug: 'calculadora-indemnizacion-anos-servicio',
     category: 'beneficios',
     featured: true,
@@ -2042,7 +2060,10 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 'art161',
         options: [
           { value: 'art161', label: 'Necesidades de la empresa o desahucio (art. 161)' },
-          { value: 'art159', label: 'Mutuo acuerdo, fin de plazo, fin de obra u otra del art. 159 (no renuncia)' },
+          {
+            value: 'art159',
+            label: 'Mutuo acuerdo, fin de plazo, fin de obra u otra del art. 159 (no renuncia)',
+          },
           { value: 'renuncia', label: 'Renuncia voluntaria (art. 159 N° 2)' },
           { value: 'art160', label: 'Causal disciplinaria del art. 160' },
           { value: 'art171', label: 'Autodespido o despido indirecto (art. 171)' },
@@ -2075,10 +2096,22 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         defaultValue: String(RECARGO_ART_168.necesidades_empresa),
         options: [
-          { value: String(RECARGO_ART_168.necesidades_empresa), label: `${RECARGO_ART_168.necesidades_empresa}%: art. 161 aplicado improcedentemente` },
-          { value: String(RECARGO_ART_168.causal_no_demostrada), label: `${RECARGO_ART_168.causal_no_demostrada}%: art. 159 injustificado o sin causal (o autodespido por art. 160 N° 7)` },
-          { value: String(RECARGO_ART_168.falta_probidad), label: `${RECARGO_ART_168.falta_probidad}%: art. 160 indebido (o autodespido por art. 160 N° 1 o 5)` },
-          { value: String(RECARGO_ART_168.aplicacion_indebida), label: `${RECARGO_ART_168.aplicacion_indebida}%: art. 160 N° 1, 5 o 6 sin motivo plausible` },
+          {
+            value: String(RECARGO_ART_168.necesidades_empresa),
+            label: `${RECARGO_ART_168.necesidades_empresa}%: art. 161 aplicado improcedentemente`,
+          },
+          {
+            value: String(RECARGO_ART_168.causal_no_demostrada),
+            label: `${RECARGO_ART_168.causal_no_demostrada}%: art. 159 injustificado o sin causal (o autodespido por art. 160 N° 7)`,
+          },
+          {
+            value: String(RECARGO_ART_168.falta_probidad),
+            label: `${RECARGO_ART_168.falta_probidad}%: art. 160 indebido (o autodespido por art. 160 N° 1 o 5)`,
+          },
+          {
+            value: String(RECARGO_ART_168.aplicacion_indebida),
+            label: `${RECARGO_ART_168.aplicacion_indebida}%: art. 160 N° 1, 5 o 6 sin motivo plausible`,
+          },
         ],
         tooltip:
           'Si eliges un recargo que no corresponde a la causal, la calculadora usa el que sí corresponde.',
@@ -2087,18 +2120,15 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     faq: [
       {
         question: '¿Qué es la indemnización por años de servicio?',
-        answer:
-          `Es el pago que debe hacer el empleador cuando pone término al contrato por necesidades de la empresa o desahucio (art. 161) y el contrato duró un año o más. Equivale a ${IND.dias} días de la última remuneración mensual por cada año de servicio y fracción superior a seis meses, con un tope de ${IND.topeDias} días (${IND.anios} años). Con otras causales no corresponde por ley, salvo que el contrato la pacte o que un juez declare el despido injustificado.`,
+        answer: `Es el pago que debe hacer el empleador cuando pone término al contrato por necesidades de la empresa o desahucio (art. 161) y el contrato duró un año o más. Equivale a ${IND.dias} días de la última remuneración mensual por cada año de servicio y fracción superior a seis meses, con un tope de ${IND.topeDias} días (${IND.anios} años). Con otras causales no corresponde por ley, salvo que el contrato la pacte o que un juez declare el despido injustificado.`,
       },
       {
         question: '¿Cómo se calcula la indemnización?',
-        answer:
-          `Se suman los pagos mensuales (sueldo, gratificación mensual, comisiones, bonos mensuales, colación y movilización), se aplica el tope de ${IND.topeUF} UF, se divide por 30 y se multiplica por ${IND.dias} días por cada año indemnizable. Por ejemplo, con una remuneración mensual de $800.000 y 5 años de servicio, la indemnización es ${IND.ejemplo800x5}.`,
+        answer: `Se suman los pagos mensuales (sueldo, gratificación mensual, comisiones, bonos mensuales, colación y movilización), se aplica el tope de ${IND.topeUF} UF, se divide por 30 y se multiplica por ${IND.dias} días por cada año indemnizable. Por ejemplo, con una remuneración mensual de $800.000 y 5 años de servicio, la indemnización es ${IND.ejemplo800x5}.`,
       },
       {
         question: '¿Cuál es el tope de la indemnización?',
-        answer:
-          `Tiene dos topes: ${IND.topeDias} días de remuneración (${IND.anios} años) para quienes fueron contratados desde el 14 de agosto de 1981, y una base mensual máxima de ${IND.topeUF} UF del último día del mes anterior al pago. Con la UF del ${IND.ufFecha}, ${IND.topeUF} UF son ${IND.topeCLP}. El tope en UF también se aplica a la indemnización sustitutiva del aviso previo.`,
+        answer: `Tiene dos topes: ${IND.topeDias} días de remuneración (${IND.anios} años) para quienes fueron contratados desde el 14 de agosto de 1981, y una base mensual máxima de ${IND.topeUF} UF del último día del mes anterior al pago. Con la UF del ${IND.ufFecha}, ${IND.topeUF} UF son ${IND.topeCLP}. El tope en UF también se aplica a la indemnización sustitutiva del aviso previo.`,
       },
       {
         question: '¿Tengo derecho a indemnización si renuncio?',
@@ -2107,8 +2137,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Qué dice el Art. 163 del Código del Trabajo?',
-        answer:
-          `El art. 163 establece que, si el contrato duró un año o más y termina por el art. 161, el empleador debe pagar ${IND.dias} días de la última remuneración mensual por cada año de servicio y fracción superior a seis meses, con tope de ${IND.topeDias} días. La base incluye todos los pagos mensuales, también la colación y la movilización; no incluye horas extra, asignación familiar ni pagos esporádicos o anuales.`,
+        answer: `El art. 163 establece que, si el contrato duró un año o más y termina por el art. 161, el empleador debe pagar ${IND.dias} días de la última remuneración mensual por cada año de servicio y fracción superior a seis meses, con tope de ${IND.topeDias} días. La base incluye todos los pagos mensuales, también la colación y la movilización; no incluye horas extra, asignación familiar ni pagos esporádicos o anuales.`,
       },
       {
         question: '¿Qué remuneraciones cuentan para la base del artículo 172?',
@@ -2117,8 +2146,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Cuánto aumenta la indemnización si el despido se declara injustificado?',
-        answer:
-          `El recargo del artículo 168 lo declara un juez y se aplica sobre la indemnización por años de servicio: ${RECARGO_ART_168.necesidades_empresa}% si el artículo 161 se aplicó improcedentemente, ${RECARGO_ART_168.causal_no_demostrada}% si se invocaron causales del artículo 159 sin justificación o se despidió sin causal legal, ${RECARGO_ART_168.falta_probidad}% si las causales del artículo 160 se aplicaron indebidamente, y ${RECARGO_ART_168.aplicacion_indebida}% en los numerales 1, 5 y 6 del artículo 160 cuando además se declara carente de motivo plausible. En el autodespido (art. 171) el recargo es ${RECARGO_ART_171.conducta_grave_o_seguridad}% por el art. 160 N° 1 o 5 y ${RECARGO_ART_171.incumplimiento_grave}% por el N° 7. Despedir sin invocar causal no lleva automáticamente el ${RECARGO_ART_168.aplicacion_indebida}%.`,
+        answer: `El recargo del artículo 168 lo declara un juez y se aplica sobre la indemnización por años de servicio: ${RECARGO_ART_168.necesidades_empresa}% si el artículo 161 se aplicó improcedentemente, ${RECARGO_ART_168.causal_no_demostrada}% si se invocaron causales del artículo 159 sin justificación o se despidió sin causal legal, ${RECARGO_ART_168.falta_probidad}% si las causales del artículo 160 se aplicaron indebidamente, y ${RECARGO_ART_168.aplicacion_indebida}% en los numerales 1, 5 y 6 del artículo 160 cuando además se declara carente de motivo plausible. En el autodespido (art. 171) el recargo es ${RECARGO_ART_171.conducta_grave_o_seguridad}% por el art. 160 N° 1 o 5 y ${RECARGO_ART_171.incumplimiento_grave}% por el N° 7. Despedir sin invocar causal no lleva automáticamente el ${RECARGO_ART_168.aplicacion_indebida}%.`,
       },
       {
         question: '¿Cuál es el plazo para reclamar un despido?',
@@ -2278,10 +2306,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'select',
         required: false,
         defaultValue: '2025-09',
-        options: [
-          { value: '', label: 'Ingresar % de IPC manualmente' },
-          ...IPC_PERIODOS,
-        ],
+        options: [{ value: '', label: 'Ingresar % de IPC manualmente' }, ...IPC_PERIODOS],
         tooltip:
           'Si eliges mes inicial y mes final, se aplica la variación exacta de la serie oficial del INE (base 2023 = 100) sin prorrateo lineal.',
       },
@@ -2291,10 +2316,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'select',
         required: false,
         defaultValue: IPC_ULTIMO_MES,
-        options: [
-          { value: '', label: 'Ingresar % de IPC manualmente' },
-          ...IPC_PERIODOS,
-        ],
+        options: [{ value: '', label: 'Ingresar % de IPC manualmente' }, ...IPC_PERIODOS],
       },
       {
         id: 'variacionIPC',
@@ -2461,7 +2483,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'Superintendencia de Pensiones — SIS',
         url: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
-        note: 'Tasa SIS 1,62% desde abril de 2026',
+        note: 'SIS: 1,62% abril–junio 2026; 2,00% julio; 1,78% desde agosto',
       },
       {
         name: 'AFC Chile',
@@ -2613,7 +2635,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: '$1.800.000',
         required: true,
         min: 0,
-        tooltip: 'Tu sueldo líquido, o la suma con tu codeudor o complemento de renta si postulan juntos.',
+        tooltip:
+          'Tu sueldo líquido, o la suma con tu codeudor o complemento de renta si postulan juntos.',
       },
       {
         id: 'otrasDeudasMensuales',
@@ -2624,7 +2647,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         min: 0,
         defaultValue: 0,
-        tooltip: 'Créditos de consumo, automotriz, tarjetas. Se descuentan del margen para el dividendo.',
+        tooltip:
+          'Créditos de consumo, automotriz, tarjetas. Se descuentan del margen para el dividendo.',
       },
       {
         id: 'porcentajeDividendo',
@@ -2636,7 +2660,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         min: 1,
         max: 60,
         defaultValue: 25,
-        tooltip: 'Política de cada banco, no una norma legal. La CMF menciona 25 % como recomendación habitual; algunos bancos aceptan más o menos.',
+        tooltip:
+          'Política de cada banco, no una norma legal. La CMF menciona 25 % como recomendación habitual; algunos bancos aceptan más o menos.',
       },
       {
         id: 'tasaAnual',
@@ -2670,7 +2695,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         min: 1,
         max: 100,
         defaultValue: 80,
-        tooltip: 'Parte del valor de la vivienda que cubre el crédito; el resto es el pie. Depende del banco y de la vivienda.',
+        tooltip:
+          'Parte del valor de la vivienda que cubre el crédito; el resto es el pie. Depende del banco y de la vivienda.',
       },
     ],
     faq: [
@@ -2780,8 +2806,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     faq: [
       {
         question: '¿Cómo se calcula el dividendo hipotecario?',
-        answer:
-          'El dividendo se calcula con la fórmula de amortización francesa: PMT = P × [r(1+r)^n] / [(1+r)^n - 1], donde P es el monto del crédito, r es la tasa mensual y n el total de cuotas. Esta fórmula asegura cuotas iguales durante todo el plazo. Por ejemplo, 2000 UF a 25 años con 4.5% anual da un dividendo de aproximadamente 10.7 UF mensuales.',
+        answer: `El dividendo se calcula con la fórmula de amortización francesa: PMT = P × [r(1+r)^n] / [(1+r)^n - 1], donde P es el monto del crédito, r es la tasa mensual y n el total de cuotas. Esta fórmula mantiene cuotas iguales en UF durante todo el plazo. Por ejemplo, 2.000 UF a 25 años con 4,5% anual da un dividendo de ${HIPOTECARIO_DIVIDENDO_UF} UF mensuales (${formatCLP(HIPOTECARIO_EJEMPLO.dividendoMensualCLP)} con una UF de referencia de ${formatCLP(UF.valor)}), sin seguros ni otros cargos.`,
       },
       {
         question: '¿Cuánto pie necesito para un crédito hipotecario?',
@@ -2826,7 +2851,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cómo funciona el prepago?',
         answer:
-          'Para operaciones reajustables de hasta 5.000 UF, la comisión legal máxima es un mes y medio de intereses sobre el capital prepagado; si el abono es inferior a 10% del saldo se requiere consentimiento del acreedor. Sobre 5.000 UF rige lo pactado. Solicita una liquidación formal: esta herramienta no simula ese cargo.',
+          'El prepago puede modificar el saldo, el plazo o el dividendo según el contrato y la liquidación que emita el acreedor. Solicita una liquidación formal con las condiciones y cualquier cargo aplicable: esta herramienta no simula comisiones de prepago.',
       },
     ],
   },
@@ -3532,26 +3557,26 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'anosPension',
-        label: 'Años hasta pensión',
+        label: 'Años de comparación',
         type: 'number',
         placeholder: '25',
         required: true,
         min: 1,
         max: 50,
         tooltip:
-          'Años que faltan para tu jubilación. A más años, mayor el impacto de la comisión en tu pensión final.',
+          'Período para sumar la diferencia nominal de comisión bajo supuestos constantes. No proyecta pensión ni rentabilidad.',
       },
     ],
     faq: [
       {
         question: '¿Cuál es la AFP más barata?',
         answer:
-          'En 2026, AFP Uno tiene la comisión más baja (0.46%), seguida de Modelo (0.58%). Las más caras son ProVida (1.45%), Cuprum y Capital (1.44%). La diferencia parece pequeña pero impacta significativamente en tu pensión final.',
+          'En 2026, AFP Uno tiene la comisión más baja (0,46%), seguida de Modelo (0,58%). Las más caras son ProVida (1,45%), Cuprum y Capital (1,44%). La diferencia cambia el descuento mensual, pero no permite anticipar la pensión final.',
       },
       {
-        question: '¿Cómo afecta la comisión a mi pensión?',
+        question: '¿Cómo afecta la comisión a mi sueldo líquido?',
         answer:
-          'La comisión se cobra mensualmente sobre tu sueldo imponible. Con sueldo de $800.000, AFP Uno cobra $3.680 mensuales y ProVida cobra $11.600. En 25 años, esa diferencia de $7.920 mensuales puede significar 5-10% más de pensión.',
+          'La comisión se cobra mensualmente sobre tu sueldo imponible. Con sueldo de $800.000, AFP Uno cobra $3.680 mensuales y ProVida cobra $11.600: la diferencia es $7.920 al mes y $95.040 al año si la remuneración y las tasas se mantienen constantes. Una comisión menor deja un líquido nominal mayor bajo esos supuestos, pero no garantiza una pensión ni rentabilidad determinada.',
       },
       {
         question: '¿Puedo cambiarme de AFP?',
@@ -3892,7 +3917,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'convivenSinSeparacion',
-        label: '¿Conviven en el mismo hogar (o en hogar de larga estadía) sin separación ni divorcio?',
+        label:
+          '¿Conviven en el mismo hogar (o en hogar de larga estadía) sin separación ni divorcio?',
         type: 'boolean',
         required: false,
         defaultValue: false,
@@ -4569,7 +4595,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: 'Ingresa el precio de tu bencinera',
         required: true,
         min: 0,
-        tooltip: 'Los precios cambian por semana y por estación de servicio: ingresa el precio que ves en tu bencinera.',
+        tooltip:
+          'Los precios cambian por semana y por estación de servicio: ingresa el precio que ves en tu bencinera.',
       },
       {
         id: 'peajes',
@@ -4771,7 +4798,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: '$100.000.000',
         required: true,
         min: 0,
-        tooltip: 'Tu parte de la herencia después de descontar deudas, gastos y bajas generales. El impuesto se calcula por cada heredero, no sobre el total.',
+        tooltip:
+          'Tu parte de la herencia después de descontar deudas, gastos y bajas generales. El impuesto se calcula por cada heredero, no sobre el total.',
       },
       {
         id: 'parentesco',
@@ -4800,7 +4828,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: 'Vacío = UTM del mes actual',
         required: false,
         min: 0,
-        tooltip: 'La ley usa la unidad tributaria vigente a la fecha del fallecimiento. Si lo dejas vacío, se usa la UTM del mes actual.',
+        tooltip:
+          'La ley usa la unidad tributaria vigente a la fecha del fallecimiento. Si lo dejas vacío, se usa la UTM del mes actual.',
       },
     ],
     faq: [
@@ -4961,7 +4990,10 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'select',
         required: true,
         options: [
-          { value: 'profesional', label: `Profesional (${tasaHonorarios(getRetencionHonorarios())})` },
+          {
+            value: 'profesional',
+            label: `Profesional (${tasaHonorarios(getRetencionHonorarios())})`,
+          },
           { value: 'comercio', label: 'Comercio (1%)' },
           { value: 'transporte', label: 'Transporte (0,3%)' },
           { value: 'construccion', label: 'Construcción (0,2%)' },
@@ -5927,18 +5959,15 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     faq: [
       {
         question: '¿Cuánto es el aguinaldo de Fiestas Patrias 2026 en el sector público?',
-        answer:
-          `Según la Ley 21.806, en septiembre 2026 el tramo 1 es $${AGUINALDO_2026.fiestas_patrias.toLocaleString('es-CL')} si la remuneración líquida de agosto es igual o inferior a $${AGUINALDO_2026.umbral_liquido.toLocaleString('es-CL')}, y el tramo 2 es $${AGUINALDO_2026.fiestas_patrias_tramo2.toLocaleString('es-CL')} si supera ese umbral (tope de elegibilidad $${AGUINALDO_2026.tope_bruto_elegibilidad.toLocaleString('es-CL')}). Esta calculadora usa el tramo 1 como base y puede prorratear por meses. En el sector privado el aguinaldo no es obligatorio por ley general.`,
+        answer: `Según la Ley 21.806, en septiembre 2026 el tramo 1 es $${AGUINALDO_2026.fiestas_patrias.toLocaleString('es-CL')} si la remuneración líquida de agosto es igual o inferior a $${AGUINALDO_2026.umbral_liquido.toLocaleString('es-CL')}, y el tramo 2 es $${AGUINALDO_2026.fiestas_patrias_tramo2.toLocaleString('es-CL')} si supera ese umbral (tope de elegibilidad $${AGUINALDO_2026.tope_bruto_elegibilidad.toLocaleString('es-CL')}). Esta calculadora usa el tramo 1 como base y puede prorratear por meses. En el sector privado el aguinaldo no es obligatorio por ley general.`,
       },
       {
         question: '¿Cuánto es el aguinaldo de Navidad 2026 del sector público?',
-        answer:
-          `El monto de Navidad 2026 del sector público lo fija la ley de reajuste del sector público, aún no publicada. Esta calculadora solo ofrece el monto de referencia Navidad 2025 (tramo 1 $${AGUINALDO_2026.navidad.toLocaleString('es-CL')} / tramo 2 $${AGUINALDO_2026.navidad_tramo2_referencia_2025.toLocaleString('es-CL')}, umbral $${AGUINALDO_2026.umbral_liquido.toLocaleString('es-CL')}), que corresponde a la modificación de la Ley 21.724 por la Ley 21.806 (año 2025). No uses esa cifra como Navidad 2026.`,
+        answer: `El monto de Navidad 2026 del sector público lo fija la ley de reajuste del sector público, aún no publicada. Esta calculadora solo ofrece el monto de referencia Navidad 2025 (tramo 1 $${AGUINALDO_2026.navidad.toLocaleString('es-CL')} / tramo 2 $${AGUINALDO_2026.navidad_tramo2_referencia_2025.toLocaleString('es-CL')}, umbral $${AGUINALDO_2026.umbral_liquido.toLocaleString('es-CL')}), que corresponde a la modificación de la Ley 21.724 por la Ley 21.806 (año 2025). No uses esa cifra como Navidad 2026.`,
       },
       {
         question: '¿Y los pensionados del IPS?',
-        answer:
-          `Es otro régimen (Ley 21.806 art. 5). Fiestas Patrias 2026: $${AGUINALDO_PENSIONADOS_IPS_2026.fiestas_patrias_base.toLocaleString('es-CL')} + $${AGUINALDO_PENSIONADOS_IPS_2026.fiestas_patrias_por_carga.toLocaleString('es-CL')} por carga. Navidad 2026: $${AGUINALDO_PENSIONADOS_IPS_2026.navidad_base.toLocaleString('es-CL')} + $${AGUINALDO_PENSIONADOS_IPS_2026.navidad_por_carga.toLocaleString('es-CL')} por carga. No mezcles estos montos con los del sector público.`,
+        answer: `Es otro régimen (Ley 21.806 art. 5). Fiestas Patrias 2026: $${AGUINALDO_PENSIONADOS_IPS_2026.fiestas_patrias_base.toLocaleString('es-CL')} + $${AGUINALDO_PENSIONADOS_IPS_2026.fiestas_patrias_por_carga.toLocaleString('es-CL')} por carga. Navidad 2026: $${AGUINALDO_PENSIONADOS_IPS_2026.navidad_base.toLocaleString('es-CL')} + $${AGUINALDO_PENSIONADOS_IPS_2026.navidad_por_carga.toLocaleString('es-CL')} por carga. No mezcles estos montos con los del sector público.`,
       },
     ],
   },
@@ -6189,7 +6218,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         max: 110,
         unit: 'years',
         defaultValue: 65,
-        tooltip: 'Edad legal de vejez: 65 hombres, 60 mujeres. A partir de 65 suman la PGU, el BAC y la CEV.',
+        tooltip:
+          'Edad legal de vejez: 65 hombres, 60 mujeres. A partir de 65 suman la PGU, el BAC y la CEV.',
       },
       {
         id: 'saldoAfp',
@@ -6199,7 +6229,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         allowZero: true,
-        tooltip: 'Lo que tienes acumulado hoy en tu cuenta de capitalización individual, incluyendo Bono de Reconocimiento si corresponde.',
+        tooltip:
+          'Lo que tienes acumulado hoy en tu cuenta de capitalización individual, incluyendo Bono de Reconocimiento si corresponde.',
       },
       {
         id: 'sueldoImponible',
@@ -6294,7 +6325,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'grupoSSyOO',
-        label: '¿Tu grupo familiar pertenecía a Chile Solidario o Seguridades y Oportunidades al 31-12-2025?',
+        label:
+          '¿Tu grupo familiar pertenecía a Chile Solidario o Seguridades y Oportunidades al 31-12-2025?',
         type: 'boolean',
         required: false,
         defaultValue: false,
@@ -6321,7 +6353,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           '$66.834 por cada carga familiar o persona que al 31 de diciembre de 2025 te daba derecho a cobrar el Subsidio Familiar o Maternal, o la Asignación Familiar o Maternal; o por tu grupo familiar si a esa fecha pertenecía a Chile Solidario o al Subsistema de Seguridades y Oportunidades.',
       },
       {
-        question: 'Si tengo cargas y además estoy en Seguridades y Oportunidades, ¿recibo el doble?',
+        question:
+          'Si tengo cargas y además estoy en Seguridades y Oportunidades, ¿recibo el doble?',
         answer:
           'No. Según la ficha oficial, si te encuentras en ambos casos recibirás $66.834 por cada una de tus cargas. La condición de grupo familiar solo genera un aporte cuando no hay cargas con derecho.',
       },
@@ -6452,7 +6485,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'causalFCS',
-        label: '¿La causal es necesidades de la empresa, quiebra, vencimiento de plazo, fin de obra o caso fortuito?',
+        label:
+          '¿La causal es necesidades de la empresa, quiebra, vencimiento de plazo, fin de obra o caso fortuito?',
         type: 'boolean',
         required: false,
         defaultValue: false,
@@ -6579,7 +6613,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'text',
         placeholder: 'Déjalo vacío si aún no nace',
         required: false,
-        tooltip: 'El postnatal se cuenta desde el día del parto: si se adelantó o se atrasó, ingrésala para ajustar las fechas.',
+        tooltip:
+          'El postnatal se cuenta desde el día del parto: si se adelantó o se atrasó, ingrésala para ajustar las fechas.',
       },
       {
         id: 'prematuroOBajoPeso',
@@ -6613,7 +6648,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         shareable: false,
         unit: 'CLP',
         placeholder: 'Ej.: 900.000',
-        tooltip: 'Promedia los 3 meses con remuneración neta y/o subsidios más próximos a la licencia, dentro de los 6 meses anteriores. Usa la remuneración sujeta a cotización (con el tope de cada mes), resta cotizaciones personales e impuestos y excluye pagos ocasionales.',
+        tooltip:
+          'Promedia los 3 meses con remuneración neta y/o subsidios más próximos a la licencia, dentro de los 6 meses anteriores. Usa la remuneración sujeta a cotización (con el tope de cada mes), resta cotizaciones personales e impuestos y excluye pagos ocasionales.',
       },
       {
         id: 'promedioHistorico',
@@ -6622,7 +6658,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         shareable: false,
         unit: 'CLP',
         placeholder: 'Ej.: 800.000',
-        tooltip: 'Usa los 3 meses con ingresos más próximos entre los 6 meses anteriores al séptimo mes previo a la licencia. Si hubo ingresos en solo 1 o 2 meses, promedia esos meses. Si no hubo, ingresa 0.',
+        tooltip:
+          'Usa los 3 meses con ingresos más próximos entre los 6 meses anteriores al séptimo mes previo a la licencia. Si hubo ingresos en solo 1 o 2 meses, promedia esos meses. Si no hubo, ingresa 0.',
       },
       {
         id: 'ipcAcumulado',
@@ -6631,7 +6668,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         shareable: false,
         unit: 'percent',
         placeholder: 'Ej.: 2,5',
-        tooltip: 'En la calculadora del IPC del INE, compara el índice del noveno mes anterior a la licencia con el del segundo mes anterior. Copia la variación del período, incluso si es negativa. Si el promedio para el tope es 0, puedes dejarlo vacío.',
+        tooltip:
+          'En la calculadora del IPC del INE, compara el índice del noveno mes anterior a la licencia con el del segundo mes anterior. Copia la variación del período, incluso si es negativa. Si el promedio para el tope es 0, puedes dejarlo vacío.',
       },
     ],
     faq: [
@@ -7068,7 +7106,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'desempleoPrevio',
-        label: '¿Tuviste 6 meses de desempleo continuos u 8 discontinuos en los 18 meses anteriores a tu postulación?',
+        label:
+          '¿Tuviste 6 meses de desempleo continuos u 8 discontinuos en los 18 meses anteriores a tu postulación?',
         type: 'boolean',
         required: false,
         defaultValue: false,
@@ -7079,8 +7118,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'boolean',
         required: false,
         defaultValue: false,
-        tooltip:
-          'Se exige el primer año, pero no aplica a personas con discapacidad.',
+        tooltip: 'Se exige el primer año, pero no aplica a personas con discapacidad.',
       },
     ],
     seoTitle: 'Subsidio Unificado de Empleo 2026: calcula el aporte mensual',
@@ -7176,8 +7214,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         defaultValue: 0,
         min: 0,
-        tooltip:
-          'Máximo legal: 2 horas extraordinarias por día y 12 por semana.',
+        tooltip: 'Máximo legal: 2 horas extraordinarias por día y 12 por semana.',
       },
     ],
     seoTitle: 'Factor Hora Extra 2026: valor legal de la hora extraordinaria',
@@ -7354,7 +7391,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'electrodependiente',
-        label: '¿En tu hogar vive una persona inscrita en el Registro de Pacientes Electrodependientes?',
+        label:
+          '¿En tu hogar vive una persona inscrita en el Registro de Pacientes Electrodependientes?',
         type: 'boolean',
         required: false,
         defaultValue: false,
@@ -7712,7 +7750,10 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 'a',
         options: [
           { value: 'a', label: 'Grupo A: Científico-Humanista diurno' },
-          { value: 'b', label: 'Grupo B: CH adultos, vespertino, nocturno, exámenes libres o extranjero' },
+          {
+            value: 'b',
+            label: 'Grupo B: CH adultos, vespertino, nocturno, exámenes libres o extranjero',
+          },
           { value: 'c', label: 'Grupo C: Técnico-Profesional o artística' },
         ],
       },
@@ -7726,19 +7767,126 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 0,
         min: 0,
         max: 7,
-        tooltip: 'Promedio de 1° a 4° medio con dos decimales. Si no lo sabes, ingresa tus promedios anuales en Opciones avanzadas.',
+        tooltip:
+          'Promedio de 1° a 4° medio con dos decimales. Si no lo sabes, ingresa tus promedios anuales en Opciones avanzadas.',
       },
-      { id: 'lectora', label: 'Puntaje Competencia Lectora', type: 'number', unit: 'count', placeholder: '700', required: false, defaultValue: 0, min: 0, max: 1000 },
-      { id: 'm1', label: 'Puntaje Matemática 1 (M1)', type: 'number', unit: 'count', placeholder: '700', required: false, defaultValue: 0, min: 0, max: 1000 },
-      { id: 'historia', label: 'Puntaje Historia y Ciencias Sociales', type: 'number', unit: 'count', placeholder: '0', required: false, defaultValue: 0, min: 0, max: 1000 },
-      { id: 'ciencias', label: 'Puntaje Ciencias', type: 'number', unit: 'count', placeholder: '0', required: false, defaultValue: 0, min: 0, max: 1000 },
-      { id: 'm2', label: 'Puntaje Matemática 2 (M2)', type: 'number', unit: 'count', placeholder: '0', required: false, defaultValue: 0, min: 0, max: 1000 },
-      { id: 'pesoNem', label: 'Ponderación NEM (%)', type: 'number', unit: 'percent', required: true, defaultValue: 15, min: 0, max: 100, tooltip: 'Las ponderaciones precargadas son las del ejemplo oficial del DEMRE: reemplázalas por las de tu carrera.' },
-      { id: 'pesoRanking', label: 'Ponderación Ranking (%)', type: 'number', unit: 'percent', required: false, defaultValue: 20, min: 0, max: 100 },
-      { id: 'pesoLectora', label: 'Ponderación Competencia Lectora (%)', type: 'number', unit: 'percent', required: false, defaultValue: 10, min: 0, max: 100 },
-      { id: 'pesoM1', label: 'Ponderación M1 (%)', type: 'number', unit: 'percent', required: false, defaultValue: 35, min: 0, max: 100 },
-      { id: 'pesoElectiva', label: 'Ponderación prueba electiva (%)', type: 'number', unit: 'percent', required: false, defaultValue: 10, min: 0, max: 100 },
-      { id: 'pesoM2', label: 'Ponderación M2 (%)', type: 'number', unit: 'percent', required: false, defaultValue: 10, min: 0, max: 100 },
+      {
+        id: 'lectora',
+        label: 'Puntaje Competencia Lectora',
+        type: 'number',
+        unit: 'count',
+        placeholder: '700',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 1000,
+      },
+      {
+        id: 'm1',
+        label: 'Puntaje Matemática 1 (M1)',
+        type: 'number',
+        unit: 'count',
+        placeholder: '700',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 1000,
+      },
+      {
+        id: 'historia',
+        label: 'Puntaje Historia y Ciencias Sociales',
+        type: 'number',
+        unit: 'count',
+        placeholder: '0',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 1000,
+      },
+      {
+        id: 'ciencias',
+        label: 'Puntaje Ciencias',
+        type: 'number',
+        unit: 'count',
+        placeholder: '0',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 1000,
+      },
+      {
+        id: 'm2',
+        label: 'Puntaje Matemática 2 (M2)',
+        type: 'number',
+        unit: 'count',
+        placeholder: '0',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 1000,
+      },
+      {
+        id: 'pesoNem',
+        label: 'Ponderación NEM (%)',
+        type: 'number',
+        unit: 'percent',
+        required: true,
+        defaultValue: 15,
+        min: 0,
+        max: 100,
+        tooltip:
+          'Las ponderaciones precargadas son las del ejemplo oficial del DEMRE: reemplázalas por las de tu carrera.',
+      },
+      {
+        id: 'pesoRanking',
+        label: 'Ponderación Ranking (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        defaultValue: 20,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'pesoLectora',
+        label: 'Ponderación Competencia Lectora (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        defaultValue: 10,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'pesoM1',
+        label: 'Ponderación M1 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        defaultValue: 35,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'pesoElectiva',
+        label: 'Ponderación prueba electiva (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        defaultValue: 10,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'pesoM2',
+        label: 'Ponderación M2 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        defaultValue: 10,
+        min: 0,
+        max: 100,
+      },
       {
         id: 'ranking',
         label: 'Puntaje ranking (si lo conoces)',
@@ -7749,10 +7897,42 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         max: 1000,
         tooltip: 'Si lo dejas vacío se usa tu puntaje NEM, que es una estimación conservadora.',
       },
-      { id: 'prom1', label: 'Promedio 1° medio', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'prom2', label: 'Promedio 2° medio', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'prom3', label: 'Promedio 3° medio', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'prom4', label: 'Promedio 4° medio', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
+      {
+        id: 'prom1',
+        label: 'Promedio 1° medio',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'prom2',
+        label: 'Promedio 2° medio',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'prom3',
+        label: 'Promedio 3° medio',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'prom4',
+        label: 'Promedio 4° medio',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
     ],
     seoTitle: 'Simulador puntaje ponderado PAES 2027',
     seoDescription:
@@ -7820,22 +8000,159 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'qué nota necesito para aprobar',
     ],
     inputs: [
-      { id: 'nota1', label: 'Nota 1', type: 'number', unit: 'grade', placeholder: '5,5', required: true, min: 1, max: 7 },
-      { id: 'peso1', label: 'Ponderación nota 1 (%)', type: 'number', unit: 'percent', required: false, defaultValue: 0, min: 0, max: 100 },
-      { id: 'nota2', label: 'Nota 2', type: 'number', unit: 'grade', placeholder: '6,0', required: false, defaultValue: 0, min: 0, max: 7 },
-      { id: 'peso2', label: 'Ponderación nota 2 (%)', type: 'number', unit: 'percent', required: false, defaultValue: 0, min: 0, max: 100 },
-      { id: 'nota3', label: 'Nota 3', type: 'number', unit: 'grade', required: false, defaultValue: 0, min: 0, max: 7 },
-      { id: 'peso3', label: 'Ponderación nota 3 (%)', type: 'number', unit: 'percent', required: false, defaultValue: 0, min: 0, max: 100 },
-      { id: 'nota4', label: 'Nota 4', type: 'number', unit: 'grade', required: false, defaultValue: 0, min: 0, max: 7 },
-      { id: 'peso4', label: 'Ponderación nota 4 (%)', type: 'number', unit: 'percent', required: false, defaultValue: 0, min: 0, max: 100 },
-      { id: 'nota5', label: 'Nota 5', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'peso5', label: 'Ponderación nota 5 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
-      { id: 'nota6', label: 'Nota 6', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'peso6', label: 'Ponderación nota 6 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
-      { id: 'nota7', label: 'Nota 7', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'peso7', label: 'Ponderación nota 7 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
-      { id: 'nota8', label: 'Nota 8', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'peso8', label: 'Ponderación nota 8 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
+      {
+        id: 'nota1',
+        label: 'Nota 1',
+        type: 'number',
+        unit: 'grade',
+        placeholder: '5,5',
+        required: true,
+        min: 1,
+        max: 7,
+      },
+      {
+        id: 'peso1',
+        label: 'Ponderación nota 1 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota2',
+        label: 'Nota 2',
+        type: 'number',
+        unit: 'grade',
+        placeholder: '6,0',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso2',
+        label: 'Ponderación nota 2 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota3',
+        label: 'Nota 3',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso3',
+        label: 'Ponderación nota 3 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota4',
+        label: 'Nota 4',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso4',
+        label: 'Ponderación nota 4 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota5',
+        label: 'Nota 5',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso5',
+        label: 'Ponderación nota 5 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota6',
+        label: 'Nota 6',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso6',
+        label: 'Ponderación nota 6 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota7',
+        label: 'Nota 7',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso7',
+        label: 'Ponderación nota 7 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota8',
+        label: 'Nota 8',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso8',
+        label: 'Ponderación nota 8 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        min: 0,
+        max: 100,
+      },
       {
         id: 'redondeo',
         label: 'Aproximación del promedio',
@@ -7846,7 +8163,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'decima', label: 'A la décima (5,45 → 5,5)' },
           { value: 'centesima', label: 'A la centésima (5,454 → 5,45)' },
         ],
-        tooltip: 'Cómo se aproxima el promedio lo define el reglamento de evaluación de tu colegio.',
+        tooltip:
+          'Cómo se aproxima el promedio lo define el reglamento de evaluación de tu colegio.',
       },
       {
         id: 'notaObjetivo',
@@ -7925,8 +8243,25 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'puntaje a nota',
     ],
     inputs: [
-      { id: 'puntajeMaximo', label: 'Puntaje máximo de la prueba', type: 'number', unit: 'count', placeholder: '60', required: true, min: 1 },
-      { id: 'puntajeObtenido', label: 'Puntaje obtenido', type: 'number', unit: 'count', placeholder: '42', required: false, defaultValue: 0, min: 0 },
+      {
+        id: 'puntajeMaximo',
+        label: 'Puntaje máximo de la prueba',
+        type: 'number',
+        unit: 'count',
+        placeholder: '60',
+        required: true,
+        min: 1,
+      },
+      {
+        id: 'puntajeObtenido',
+        label: 'Puntaje obtenido',
+        type: 'number',
+        unit: 'count',
+        placeholder: '42',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+      },
       {
         id: 'exigencia',
         label: 'Exigencia para el 4,0 (%)',
@@ -7936,11 +8271,39 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 60,
         min: 1,
         max: 100,
-        tooltip: 'Porcentaje del puntaje que equivale a la nota 4,0. El 60% es lo más usado, pero lo define tu colegio o profesor.',
+        tooltip:
+          'Porcentaje del puntaje que equivale a la nota 4,0. El 60% es lo más usado, pero lo define tu colegio o profesor.',
       },
-      { id: 'notaMinima', label: 'Nota mínima de la escala', type: 'number', unit: 'grade', required: false, defaultValue: 1, min: 1, max: 7 },
-      { id: 'notaMaxima', label: 'Nota máxima de la escala', type: 'number', unit: 'grade', required: false, defaultValue: 7, min: 1, max: 7 },
-      { id: 'notaAprobacion', label: 'Nota de aprobación', type: 'number', unit: 'grade', required: false, defaultValue: 4, min: 1, max: 7 },
+      {
+        id: 'notaMinima',
+        label: 'Nota mínima de la escala',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        defaultValue: 1,
+        min: 1,
+        max: 7,
+      },
+      {
+        id: 'notaMaxima',
+        label: 'Nota máxima de la escala',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        defaultValue: 7,
+        min: 1,
+        max: 7,
+      },
+      {
+        id: 'notaAprobacion',
+        label: 'Nota de aprobación',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        defaultValue: 4,
+        min: 1,
+        max: 7,
+      },
     ],
     seoTitle: 'Escala de notas: puntaje a nota (60%)',
     seoDescription:
@@ -8026,7 +8389,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'zonaNorteSurRM',
-        label: '¿La vivienda está en Arica y Parinacota, Antofagasta, Atacama, RM, Aysén o Magallanes?',
+        label:
+          '¿La vivienda está en Arica y Parinacota, Antofagasta, Atacama, RM, Aysén o Magallanes?',
         type: 'boolean',
         required: false,
         defaultValue: false,
@@ -8144,8 +8508,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: '$1.200.000',
         required: true,
         min: 0,
-        tooltip:
-          'Se requiere la factura original de la funeraria, entre otros documentos.',
+        tooltip: 'Se requiere la factura original de la funeraria, entre otros documentos.',
       },
     ],
     seoTitle: 'Asignación por Muerte 2026: calcula el reembolso funerario',
@@ -8287,14 +8650,56 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 'a',
         options: [
           { value: 'a', label: 'Grupo A: Científico-Humanista diurno' },
-          { value: 'b', label: 'Grupo B: CH adultos, vespertino, nocturno, exámenes libres o extranjero' },
+          {
+            value: 'b',
+            label: 'Grupo B: CH adultos, vespertino, nocturno, exámenes libres o extranjero',
+          },
           { value: 'c', label: 'Grupo C: Técnico-Profesional o artística' },
         ],
       },
-      { id: 'prom1', label: 'Promedio 1° medio', type: 'number', unit: 'grade', placeholder: '6,2', required: true, min: 4, max: 7 },
-      { id: 'prom2', label: 'Promedio 2° medio', type: 'number', unit: 'grade', placeholder: '6,3', required: false, defaultValue: 0, min: 0, max: 7 },
-      { id: 'prom3', label: 'Promedio 3° medio', type: 'number', unit: 'grade', placeholder: '6,3', required: false, defaultValue: 0, min: 0, max: 7 },
-      { id: 'prom4', label: 'Promedio 4° medio', type: 'number', unit: 'grade', placeholder: '6,3', required: false, defaultValue: 0, min: 0, max: 7 },
+      {
+        id: 'prom1',
+        label: 'Promedio 1° medio',
+        type: 'number',
+        unit: 'grade',
+        placeholder: '6,2',
+        required: true,
+        min: 4,
+        max: 7,
+      },
+      {
+        id: 'prom2',
+        label: 'Promedio 2° medio',
+        type: 'number',
+        unit: 'grade',
+        placeholder: '6,3',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'prom3',
+        label: 'Promedio 3° medio',
+        type: 'number',
+        unit: 'grade',
+        placeholder: '6,3',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'prom4',
+        label: 'Promedio 4° medio',
+        type: 'number',
+        unit: 'grade',
+        placeholder: '6,3',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 7,
+      },
       {
         id: 'promColegio',
         label: 'Promedio histórico de tu colegio (nota 4,0–7,0 o puntaje)',
@@ -8303,7 +8708,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         min: 0,
         max: 1000,
-        tooltip: 'Promedio de las 3 generaciones anteriores. Si no lo conoces, déjalo vacío y se usará ranking = NEM como estimación conservadora.',
+        tooltip:
+          'Promedio de las 3 generaciones anteriores. Si no lo conoces, déjalo vacío y se usará ranking = NEM como estimación conservadora.',
       },
       {
         id: 'maxColegio',
@@ -8380,7 +8786,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: '$100.000',
         required: true,
         min: 0,
-        tooltip: 'Solo la parte variable devengada día a día (comisiones, trato). No incluyas sueldo base, gratificación, aguinaldos ni bonos extraordinarios.',
+        tooltip:
+          'Solo la parte variable devengada día a día (comisiones, trato). No incluyas sueldo base, gratificación, aguinaldos ni bonos extraordinarios.',
       },
       {
         id: 'diasDebioTrabajar',
@@ -8403,7 +8810,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 1,
         min: 0,
         max: 7,
-        tooltip: 'En una semana sin feriados es 1 (el domingo). Si hubo un festivo hábil en tu jornada, suma ese día.',
+        tooltip:
+          'En una semana sin feriados es 1 (el domingo). Si hubo un festivo hábil en tu jornada, suma ese día.',
       },
       {
         id: 'semanasMes',
@@ -8411,7 +8819,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'number',
         unit: 'count',
         required: false,
-         min: 1,
+        min: 1,
         max: 5,
         tooltip: 'Si ingresas entre 2 y 5, estima el total mensual suponiendo semanas iguales.',
       },
@@ -8422,7 +8830,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         unit: 'CLP',
         required: false,
         min: 0,
-        tooltip: 'No entra al cálculo de la semana corrida; solo se suma para mostrarte el total semanal.',
+        tooltip:
+          'No entra al cálculo de la semana corrida; solo se suma para mostrarte el total semanal.',
       },
     ],
     seoTitle: 'Calculadora de semana corrida (art. 45)',
@@ -8493,7 +8902,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         defaultValue: '2025-09',
         options: IPC_PERIODOS,
-        tooltip: 'Para la variación de un mes, elige el mes inmediatamente anterior; para la acumulada del año, elige diciembre del año anterior (criterio INE).',
+        tooltip:
+          'Para la variación de un mes, elige el mes inmediatamente anterior; para la acumulada del año, elige diciembre del año anterior (criterio INE).',
       },
       {
         id: 'mesFinal',
@@ -8504,7 +8914,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         options: IPC_PERIODOS,
       },
     ],
-    seoTitle: 'Calculadora IPC Chile: variación entre meses y reajuste',
+    seoTitle: 'Calculadora IPC Chile: variación y reajuste',
     seoDescription:
       'Calcula la variación del IPC entre dos meses y reajusta un monto en pesos con la serie oficial del INE (base 2023 = 100).',
     faq: [
@@ -8537,41 +8947,87 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     lastReviewed: '2026-11-19',
     seoTitle: 'Calculadora de días administrativos: saldo y medios días',
     sources: [
-      { name: 'BCN — DFL 29, texto refundido Ley 18.834, arts. 108 y 109',
+      {
+        name: 'BCN — DFL 29, texto refundido Ley 18.834, arts. 108 y 109',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=236392',
-        note: 'Cupo anual, fraccionamiento y facultad de conceder o denegar el permiso.' },
-      { name: 'BCN — Ley 18.883, arts. 107 y 108', url: 'https://www.bcn.cl/leychile/navegar?idNorma=30256',
-        note: 'Permisos para funcionarios municipales y facultad del alcalde.' },
+        note: 'Cupo anual, fraccionamiento y facultad de conceder o denegar el permiso.',
+      },
+      {
+        name: 'BCN — Ley 18.883, arts. 107 y 108',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=30256',
+        note: 'Permisos para funcionarios municipales y facultad del alcalde.',
+      },
     ],
-    keywords: ['días administrativos', 'sector público', 'medios días administrativos', 'saldo días administrativos', 'permisos funcionarios municipales'],
+    keywords: [
+      'días administrativos',
+      'sector público',
+      'medios días administrativos',
+      'saldo días administrativos',
+      'permisos funcionarios municipales',
+    ],
     inputs: [
-      { id: 'diasCompletosUsados', label: 'Días completos usados este año (sin contar medios días)',
-        type: 'number', unit: 'days', min: 0, defaultValue: 0, allowDotDecimal: true, rejectInvalidNumber: true,
-        tooltip: 'Ingresa solo los días completos; registra los medios días en el siguiente campo.' },
-      { id: 'mediosDiasUsados', label: 'Cantidad de medios días usados este año (ej.: 3 = 1,5 días)',
-        type: 'number', unit: 'count', min: 0, defaultValue: 0, allowDotDecimal: true, rejectInvalidNumber: true,
-        tooltip: 'Cada medio día cuenta como 0,5 días. Por ejemplo, ingresa 3 si usaste tres medios días.' },
-      { id: 'diasSolicitados', label: 'Días que quieres solicitar ahora (opcional)',
-        type: 'select', defaultValue: 'saldo',
+      {
+        id: 'diasCompletosUsados',
+        label: 'Días completos usados este año (sin contar medios días)',
+        type: 'number',
+        unit: 'days',
+        min: 0,
+        defaultValue: 0,
+        allowDotDecimal: true,
+        rejectInvalidNumber: true,
+        tooltip: 'Ingresa solo los días completos; registra los medios días en el siguiente campo.',
+      },
+      {
+        id: 'mediosDiasUsados',
+        label: 'Cantidad de medios días usados este año (ej.: 3 = 1,5 días)',
+        type: 'number',
+        unit: 'count',
+        min: 0,
+        defaultValue: 0,
+        allowDotDecimal: true,
+        rejectInvalidNumber: true,
+        tooltip:
+          'Cada medio día cuenta como 0,5 días. Por ejemplo, ingresa 3 si usaste tres medios días.',
+      },
+      {
+        id: 'diasSolicitados',
+        label: 'Días que quieres solicitar ahora (opcional)',
+        type: 'select',
+        defaultValue: 'saldo',
         options: [
           { value: 'saldo', label: 'Solo consultar saldo' },
           ...Array.from({ length: CUPO_DIAS_ADMINISTRATIVOS * 2 + 1 }, (_, medios) => ({
             value: String(medios / 2),
             label: `${(medios / 2).toLocaleString('es-CL')} días`,
           })),
-        ] },
+        ],
+      },
     ],
     faq: [
-      { question: '¿Cuántos días administrativos puedo solicitar?',
-        answer: `Hasta ${CUPO_DIAS_ADMINISTRATIVOS} días hábiles por motivos particulares en el año calendario, con goce de remuneraciones, bajo el DFL 29 (texto refundido de la Ley 18.834), art. 109, o la Ley 18.883, art. 108, para funcionarios municipales. Verifica con personal cuál es tu estatuto aplicable.` },
-      { question: '¿Se pueden pedir medios días?',
-        answer: 'Sí. Ambas normas permiten fraccionar estos permisos por días o medios días. Ingresa la cantidad de medios días usados, no su equivalente decimal: tres medios días son 1,5 días.' },
-      { question: '¿Tener saldo significa que deben autorizar mi solicitud?',
-        answer: 'No. El DFL 29, art. 108, permite al jefe superior, Secretario Regional Ministerial o Director Regional competente conceder o denegar discrecionalmente el permiso. En municipalidades, esa facultad corresponde al alcalde (Ley 18.883, art. 107).' },
-      { question: '¿Qué año y permisos considera esta calculadora?',
-        answer: 'Considera solo el uso que declares para el mismo año calendario. No calcula feriado legal, permisos sin goce ni otros permisos especiales. No aplica prorrateos por fecha de ingreso ni suma saldos de otros años: consulta a personal para revisar tu situación.' },
-      { question: '¿Qué pasa si informo un uso mayor al cupo?',
-        answer: 'El saldo disponible se muestra en cero y aparece una advertencia para revisar los datos con la unidad de personal. No es una validación del registro oficial ni una autorización para ausentarte.' },
+      {
+        question: '¿Cuántos días administrativos puedo solicitar?',
+        answer: `Hasta ${CUPO_DIAS_ADMINISTRATIVOS} días hábiles por motivos particulares en el año calendario, con goce de remuneraciones, bajo el DFL 29 (texto refundido de la Ley 18.834), art. 109, o la Ley 18.883, art. 108, para funcionarios municipales. Verifica con personal cuál es tu estatuto aplicable.`,
+      },
+      {
+        question: '¿Se pueden pedir medios días?',
+        answer:
+          'Sí. Ambas normas permiten fraccionar estos permisos por días o medios días. Ingresa la cantidad de medios días usados, no su equivalente decimal: tres medios días son 1,5 días.',
+      },
+      {
+        question: '¿Tener saldo significa que deben autorizar mi solicitud?',
+        answer:
+          'No. El DFL 29, art. 108, permite al jefe superior, Secretario Regional Ministerial o Director Regional competente conceder o denegar discrecionalmente el permiso. En municipalidades, esa facultad corresponde al alcalde (Ley 18.883, art. 107).',
+      },
+      {
+        question: '¿Qué año y permisos considera esta calculadora?',
+        answer:
+          'Considera solo el uso que declares para el mismo año calendario. No calcula feriado legal, permisos sin goce ni otros permisos especiales. No aplica prorrateos por fecha de ingreso ni suma saldos de otros años: consulta a personal para revisar tu situación.',
+      },
+      {
+        question: '¿Qué pasa si informo un uso mayor al cupo?',
+        answer:
+          'El saldo disponible se muestra en cero y aparece una advertencia para revisar los datos con la unidad de personal. No es una validación del registro oficial ni una autorización para ausentarte.',
+      },
     ],
   },
   {
@@ -8626,7 +9082,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'text',
         placeholder: '2026-11-04',
         required: true,
-        tooltip: 'El cómputo parte desde el día siguiente a la fecha de inicio (art. 25 Ley 19.880).',
+        tooltip:
+          'El cómputo parte desde el día siguiente a la fecha de inicio (art. 25 Ley 19.880).',
       },
       {
         id: 'fechaFin',
@@ -8723,7 +9180,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         max: 100,
-        tooltip: 'Tasa mensual informada en la oferta (por ejemplo 1,8%). La tasa anual nominal lineal se obtiene multiplicándola por 12.',
+        tooltip:
+          'Tasa mensual informada en la oferta (por ejemplo 1,8%). La tasa anual nominal lineal se obtiene multiplicándola por 12.',
       },
       {
         id: 'plazoMeses',
@@ -8745,7 +9203,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         min: 0,
       },
     ],
-    seoTitle: 'Simulador de crédito de consumo: cuota y tasa máxima (TMC)',
+    seoTitle: 'Crédito de consumo: cuota y tasa máxima',
     seoDescription:
       'Calcula la cuota mensual, intereses y costo total de tu crédito de consumo y verifica que la tasa no supere la Tasa Máxima Convencional de la CMF.',
     faq: [
@@ -8842,7 +9300,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         min: 0,
       },
     ],
-    seoTitle: 'Calculadora de interés compuesto en pesos (con aportes)',
+    seoTitle: 'Interés compuesto: calculadora con aportes',
     seoDescription:
       'Simula el crecimiento de tu ahorro con interés compuesto y aportes mensuales. Calcula capital aportado, intereses ganados y monto final.',
     faq: [
@@ -8922,7 +9380,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         max: 100,
-        tooltip: 'Ingresa la tasa que te informa tu banco (por ejemplo 0,45% si es tasa mensual a 30 días, o 5,4% si es anual).',
+        tooltip:
+          'Ingresa la tasa que te informa tu banco (por ejemplo 0,45% si es tasa mensual a 30 días, o 5,4% si es anual).',
       },
       {
         id: 'tipoTasa',
@@ -8956,7 +9415,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         max: 120,
       },
     ],
-    seoTitle: 'Simulador de depósito a plazo (DAP): en pesos o UF',
+    seoTitle: 'Depósito a plazo: simulador en pesos o UF',
     seoDescription:
       'Calcula cuánto ganas en un depósito a plazo fijo o renovable en pesos o UF según los días y la tasa mensual o anual de tu banco.',
     faq: [
@@ -9119,8 +9578,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         max: 44,
         defaultValue: 44,
         allowZero: true,
-        tooltip:
-          'Horas cronológicas de contrato en niveles con VMHC $19.992 (jun-2026).',
+        tooltip: 'Horas cronológicas de contrato en niveles con VMHC $19.992 (jun-2026).',
       },
       {
         id: 'horasMedia',
@@ -9238,8 +9696,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'boolean',
         required: false,
         defaultValue: true,
-        tooltip:
-          'Indefinido: 0,6% de cesantía a tu cargo. Plazo fijo: 0% trabajador.',
+        tooltip: 'Indefinido: 0,6% de cesantía a tu cargo. Plazo fijo: 0% trabajador.',
       },
     ],
     seoTitle: 'Calculadora sueldo docente 2026: Carrera Docente',

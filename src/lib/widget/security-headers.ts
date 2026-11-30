@@ -1,0 +1,54 @@
+export const EMBED_HEADERS_SOURCE = '/embed/:path*';
+export const SITE_HEADERS_SOURCE = '/((?!embed(?:/|$)).*)';
+
+export const WIDGET_HEADER_NAMES = {
+  frame: 'X-Frame-Options',
+  csp: 'Content-Security-Policy',
+  robots: 'X-Robots-Tag',
+  contentType: 'X-Content-Type-Options',
+  referrer: 'Referrer-Policy',
+  transport: 'Strict-Transport-Security',
+  permissions: 'Permissions-Policy',
+} as const;
+
+interface HeaderRule {
+  source: string;
+  headers: { key: string; value: string }[];
+}
+
+const sharedSecurityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+  },
+  {
+    key: 'Strict-Transport-Security',
+    value: 'max-age=63072000; includeSubDomains; preload',
+  },
+];
+
+/** Reglas estructuralmente compatibles con NextConfig['headers']. */
+export function getWidgetSecurityHeaderRules({
+  allowLocalDevelopment = false,
+}: { allowLocalDevelopment?: boolean } = {}): HeaderRule[] {
+  const frameAncestors = allowLocalDevelopment
+    ? 'frame-ancestors https: http://localhost:* http://127.0.0.1:*'
+    : 'frame-ancestors https:';
+
+  return [
+    {
+      source: EMBED_HEADERS_SOURCE,
+      headers: [
+        ...sharedSecurityHeaders,
+        { key: 'Content-Security-Policy', value: frameAncestors },
+        { key: 'X-Robots-Tag', value: 'noindex, follow' },
+      ],
+    },
+    {
+      source: SITE_HEADERS_SOURCE,
+      headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }, ...sharedSecurityHeaders],
+    },
+  ];
+}

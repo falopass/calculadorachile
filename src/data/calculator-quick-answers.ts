@@ -13,7 +13,7 @@
 // catálogo o los artículos/guías del repo.
 // ============================================
 
-import { formatCLP, formatPercentage } from '@/lib/formatters';
+import { formatCLP, formatPercentage, formatUF } from '@/lib/formatters';
 import {
   formatCLP2,
   formatDDMMYYYY,
@@ -44,6 +44,9 @@ import {
   PESO_MEXICANO,
   BOLIVIANO,
   PESO_ARGENTINO,
+  AFP_OBLIGATORIA_PCT,
+  SALUD,
+  SEGURO_CESANTIA,
 } from '@/lib/values/constants';
 import { calculateSemanaCorrida, DT_SEMANA_CORRIDA_URL } from '@/lib/calculations/semana-corrida';
 import { calculateContribuciones } from '@/lib/calculations/contribuciones';
@@ -52,12 +55,16 @@ import { calculatePatenteComercial } from '@/lib/calculations/patente-comercial'
 import { calculateIVA } from '@/lib/calculations/iva';
 import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { calculateCreditoAutomotriz } from '@/lib/calculations/credito-automotriz';
+import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
 import { calculateVacaciones } from '@/lib/calculations/vacaciones';
 import { calculateFeriadoProgresivo } from '@/lib/calculations/feriado-progresivo';
 import { calculateGratificacion } from '@/lib/calculations/gratificacion';
 import { topeGratificacion } from '@/lib/values/gratificacion-tope';
 import { calculateImpuestoSegundaCategoria } from '@/lib/calculations/impuesto-segunda-categoria';
-import { calculateSueldoLiquido, calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liquido';
+import {
+  calculateSueldoLiquido,
+  calculateSueldoBrutoFromLiquido,
+} from '@/lib/calculations/sueldo-liquido';
 import { calculateHorasExtra } from '@/lib/calculations/horas-extra';
 import { calculateFiniquito } from '@/lib/calculations/finiquito';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
@@ -71,7 +78,11 @@ import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateSeguroCesantia } from '@/lib/calculations/seguro-cesantia';
 import { AFP, RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
 import { contextoHonorarios, formatTasa } from '@/lib/values/honorarios-anio';
-import { DERECHO_AD_VALOREM_GENERAL, FUENTE_ADUANAS, UMBRAL_REGIMEN_ESPECIAL_USD } from '@/lib/calculations/compras-internacionales';
+import {
+  DERECHO_AD_VALOREM_GENERAL,
+  FUENTE_ADUANAS,
+  UMBRAL_REGIMEN_ESPECIAL_USD,
+} from '@/lib/calculations/compras-internacionales';
 import { PAES } from '@/lib/values/educacion';
 import { calculatePuntajeNemRanking } from '@/lib/calculations/puntaje-nem-ranking';
 import {
@@ -94,6 +105,8 @@ export type QuickAnswerPart = string | QuickAnswerLink;
 export interface QuickAnswer {
   /** H1 de la página; si se omite se usa `calculator.name`. */
   h1?: string;
+  /** Ancla durable del bloque de respuesta directa. */
+  anchorId?: string;
   /** Párrafo con la respuesta directa, bajo el header (texto plano). */
   lead: string;
   /**
@@ -109,9 +122,13 @@ export interface QuickAnswer {
   }[];
   /** Ejemplo representativo renderizado como tabla con caption. */
   example?: {
+    title?: string;
     caption: string;
     headers: string[];
     rows: string[][];
+    /** Supuestos, procedencia, limitación y fecha de revisión visible. */
+    reviewNote?: string;
+    sources?: QuickAnswerLink[];
   };
   /**
    * Tabla corta en la parte superior (bajo el lead y las respuestas
@@ -123,6 +140,9 @@ export interface QuickAnswer {
     caption: string;
     headers: string[];
     rows: string[][];
+    /** Supuestos, limitación y fecha de revisión visible. */
+    reviewNote?: string;
+    sources?: QuickAnswerLink[];
   };
 }
 
@@ -165,7 +185,8 @@ function withLinks(parts: QuickAnswerPart[]): Pick<QuickAnswer, 'lead' | 'leadPa
 const SII_UTM_URL = 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm';
 const BCN_CODIGO_TRABAJO_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=207436';
 const DT_ORD_596_URL = 'https://dt.gob.cl/legislacion/1624/w3-article-124097.html';
-const BCCH_INDICADORES_URL = 'https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx';
+const BCCH_INDICADORES_URL =
+  'https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx';
 
 function respuestaDivisa(nombre: string, serie: string): QuickAnswer {
   return withLinks([
@@ -174,7 +195,8 @@ function respuestaDivisa(nombre: string, serie: string): QuickAnswer {
     ` (serie ${serie}); para el camino inverso, divide los pesos por esa tasa. Es un valor referencial de la fecha informada: casas de cambio y tarjetas pueden cotizar otro precio y cobrar comisión.`,
   ]);
 }
-const BCCH_UF_METODOLOGIA_URL = 'https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf';
+const BCCH_UF_METODOLOGIA_URL =
+  'https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf';
 const BCCH_UF_SERIE_URL = 'https://si3.bcentral.cl/Indicadoressiete/secure/Serie.aspx?gcode=UF';
 const SII_UF_URL = 'https://www.sii.cl/valores_y_fechas/uf/uf2026.htm';
 /** Montos de la tabla UF a pesos (E-018: búsquedas "N uf a pesos" en GSC). */
@@ -201,8 +223,10 @@ const SUSESO_QUIEN_PAGA_URL = 'https://www.suseso.gob.cl/622/w3-propertyvalue-76
 const AFC_FECHAS_PAGO_URL = 'https://www.afc.cl/mi-seguro-de-cesantia/fechas-y-medios-de-pago/';
 const AFC_SIMULE_URL = 'https://www.afc.cl/mi-seguro-de-cesantia/simule-su-cobro/';
 const CA_SEGURO_CESANTIA_URL = 'https://www.chileatiende.gob.cl/fichas/62932-seguro-de-cesantia';
-const SII_AUMENTO_GRADUAL_URL = 'https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html';
-const SII_FAQ_TASA_ANIO_URL = 'https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3611.htm';
+const SII_AUMENTO_GRADUAL_URL =
+  'https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html';
+const SII_FAQ_TASA_ANIO_URL =
+  'https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3611.htm';
 const BCN_LEY_21806_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1221118';
 const SP_FCS_URL = 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9925.html';
 
@@ -292,10 +316,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           caption: `Retención y líquido por año de emisión de la boleta (${anios
             .map((a) => `${formatTasa(RETENCION_HONORARIOS_CALENDARIO[a])} en ${a}`)
             .join(' y ')}).`,
-          headers: [
-            'Bruto',
-            ...anios.flatMap((a) => [`Retención ${a}`, `Líquido ${a}`]),
-          ],
+          headers: ['Bruto', ...anios.flatMap((a) => [`Retención ${a}`, `Líquido ${a}`])],
           rows,
         },
       };
@@ -319,6 +340,37 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         example: {
           caption: 'Ejemplos con la tasa general de IVA de 19%.',
           headers: ['Monto ingresado', 'IVA', 'Total'],
+          rows,
+        },
+      };
+    }
+
+    case 'credito-hipotecario': {
+      const escenarios = [
+        { montoUF: 2_000, pieUF: 0, plazoAnos: 25, tasaAnual: 4.5 },
+        { montoUF: 2_000, pieUF: 200, plazoAnos: 25, tasaAnual: 4.5 },
+        { montoUF: 2_000, pieUF: 200, plazoAnos: 20, tasaAnual: 4.5 },
+      ];
+      const rows = escenarios.map((input) => {
+        const r = calculateCreditoHipotecario({ ...input, valorUF: ctx.uf });
+        return [
+          `${formatNum(input.montoUF, 0)} UF`,
+          input.pieUF > 0 ? `${formatNum(input.pieUF, 0)} UF` : 'Sin pie',
+          `${input.plazoAnos} años`,
+          `${formatNum(r.dividendoMensualUF, 2)} UF`,
+          formatCLP(r.dividendoMensualCLP),
+        ];
+      });
+      return {
+        h1: 'Simulador de crédito hipotecario en UF',
+        ...withLinks([
+          'Calcula el dividendo base con amortización francesa a partir del monto, el pie, el plazo y la tasa. La cuota se mantiene en UF dentro del escenario; su equivalente en pesos cambia con la ',
+          { text: 'UF del Banco Central', href: BCCH_INDICADORES_URL },
+          '. No incluye seguros, CAE contractual ni aprobación bancaria.',
+        ]),
+        example: {
+          caption: `Escenarios hipotéticos con tasa anual de 4,5% y UF de referencia de ${formatCLP2(ctx.uf)}. Dividendos base redondeados a 2 decimales UF y al peso; no incluyen seguros ni otros cargos.`,
+          headers: ['Monto', 'Pie', 'Plazo', 'Dividendo base', 'Equivalente en pesos'],
           rows,
         },
       };
@@ -352,16 +404,34 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'comparador-afp': {
-      const orden = Object.values(AFP).sort((a, b) => a.comision - b.comision);
-      const rows = orden.map((a) => [
-        a.nombre,
-        formatPercentage(a.comision, 2),
-        formatCLP(Math.round(1_000_000 * (a.comision / 100))),
+      const resultados = (Object.keys(AFP) as (keyof typeof AFP)[])
+        .map((afp) => ({
+          afp,
+          resultado: calculateSueldoLiquido({
+            sueldoBruto: 1_000_000,
+            afp,
+            saludTipo: 'fonasa',
+            contratoIndefinido: true,
+            valorUF: ctx.uf,
+            valorUTM: ctx.utm,
+          }),
+        }))
+        .sort((a, b) => AFP[a.afp].comision - AFP[b.afp].comision);
+      const liquidoUno = resultados.find(({ afp }) => afp === 'uno')!.resultado.liquido;
+      const rows = resultados.map(({ afp, resultado }) => [
+        AFP[afp].nombre,
+        formatPercentage(AFP[afp].comision, 2),
+        formatCLP(resultado.descuentos.afp),
+        formatCLP(resultado.liquido),
+        formatCLP(resultado.liquido - liquidoUno),
       ]);
+      const iusc = resultados.every(({ resultado }) => resultado.descuentos.impuesto === 0)
+        ? `IUSC ${formatCLP(resultados[0].resultado.descuentos.impuesto)} en los siete casos`
+        : 'IUSC derivado con la UTM del contexto para cada caso';
       return {
         h1: 'Comparador de comisiones AFP 2026: ¿cuál es la más barata?',
         ...withLinks([
-          `La AFP más barata de Chile es AFP ${orden[0].nombre}, con una comisión de ${formatPercentage(orden[0].comision, 2)} del sueldo imponible, seguida de AFP ${orden[1].nombre} con ${formatPercentage(orden[1].comision, 2)}. Las más caras son ${orden.at(-1)!.nombre} (${formatPercentage(orden.at(-1)!.comision, 2)}) y ${orden.at(-2)!.nombre} junto a ${orden.at(-3)!.nombre} (${formatPercentage(orden.at(-2)!.comision, 2)}). Son las comisiones vigentes publicadas por la `,
+          `La AFP más barata de Chile es AFP ${AFP[resultados[0].afp].nombre}, con una comisión de ${formatPercentage(AFP[resultados[0].afp].comision, 2)} del sueldo imponible, seguida de AFP ${AFP[resultados[1].afp].nombre} con ${formatPercentage(AFP[resultados[1].afp].comision, 2)}. Las más caras son ${AFP[resultados.at(-1)!.afp].nombre} (${formatPercentage(AFP[resultados.at(-1)!.afp].comision, 2)}) y ${AFP[resultados.at(-2)!.afp].nombre} junto a ${AFP[resultados.at(-3)!.afp].nombre} (${formatPercentage(AFP[resultados.at(-2)!.afp].comision, 2)}). Son las comisiones vigentes publicadas por la `,
           {
             text: 'Superintendencia de Pensiones',
             href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
@@ -369,9 +439,29 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           '. La cotización obligatoria del 10% es la misma en todas las AFP: lo que varía es la comisión, que se descuenta además de ese 10%.',
         ]),
         example: {
-          caption: 'Comisión mensual de cada AFP sobre un sueldo imponible de $1.000.000.',
-          headers: ['AFP', 'Comisión', 'Costo mensual'],
+          title: 'Mismo bruto, distinta AFP',
+          caption: `Supuestos comunes: ${formatCLP(1_000_000)} imponible, Fonasa, contrato indefinido, sin bonos ni otros descuentos, con UF y UTM del contexto. ${iusc}. La comisión no es una recomendación de AFP ni una comparación de rentabilidad, servicio o pensión futura.`,
+          headers: [
+            'AFP',
+            'Comisión',
+            'Descuento AFP total',
+            'Líquido estimado',
+            'Diferencia frente a Uno',
+          ],
           rows,
+          reviewNote:
+            'Montos derivados de AFP y calculateSueldoLiquido; redondeados al peso por el módulo. Revisión editorial: 29 de noviembre de 2026.',
+          sources: [
+            {
+              text: 'Superintendencia de Pensiones — comisiones',
+              href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+            },
+            {
+              text: 'Comparador de AFP',
+              href: '/calculadoras/calculadora-comparador-afp',
+            },
+            { text: 'Metodología', href: '/metodologia' },
+          ],
         },
       };
     }
@@ -412,7 +502,10 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             question: '¿Si trabajo 6 meses, cuántos días de vacaciones me corresponden?',
             answer: `${formatDias(e6.diasHabilesTotales)} días hábiles (6 × 1,25). Al pagarlos en el finiquito se convierten en días corridos: con término el lunes 30-11-2026 son ${formatDias(e6.diasCorridosIndemnizables)} días, porque se agregan el fin de semana del 5 y 6 de diciembre y el feriado del martes 8. Con $800.000 de sueldo: $800.000 ÷ 30 = ${formatCLP(e6.valorDiaCorrida)} por día × ${formatDias(e6.diasCorridosIndemnizables)} = ${formatCLP(e6.totalVacaciones)}. Si solo se pagaran los días hábiles saldrían ${formatCLP(e6SinFecha.totalVacaciones)}: la DT exige sumar los sábados, domingos y festivos.`,
             sources: [
-              { text: 'Dirección del Trabajo, feriado proporcional', href: DT_FERIADO_PROPORCIONAL_URL },
+              {
+                text: 'Dirección del Trabajo, feriado proporcional',
+                href: DT_FERIADO_PROPORCIONAL_URL,
+              },
               { text: 'Dirección del Trabajo, ORD. 826/13', href: DT_ORD_826_URL },
             ],
           },
@@ -420,14 +513,20 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             question: '¿Cuántos días de vacaciones me tocan con 8 meses de trabajo?',
             answer: `${formatDias(e8.diasHabilesTotales)} días hábiles (8 × 1,25). Con término el 30-11-2026 equivalen a ${formatDias(e8.diasCorridosIndemnizables)} días corridos. La DT da un ejemplo oficial: 8 meses y 2 días son 10,08 días hábiles, más 4 inhábiles, o sea 14,08 días corridos.`,
             sources: [
-              { text: 'Dirección del Trabajo, feriado proporcional', href: DT_FERIADO_PROPORCIONAL_URL },
+              {
+                text: 'Dirección del Trabajo, feriado proporcional',
+                href: DT_FERIADO_PROPORCIONAL_URL,
+              },
             ],
           },
           {
             question: '¿Por qué importa la fecha de término?',
             answer: `Porque los días se cuentan desde el día siguiente al término. Si 6 meses terminan el 31-12-2026, el conteo parte el 1 de enero (feriado) y son ${formatDias(e6Dic.diasCorridosIndemnizables)} días corridos (${formatCLP(e6Dic.totalVacaciones)} con $800.000), en vez de ${formatDias(e6.diasCorridosIndemnizables)}. Además, si una fracción de día no alcanza a caber antes de un fin de semana o festivo, pasa al día hábil siguiente y esos días intermedios también se pagan.`,
             sources: [
-              { text: 'Dirección del Trabajo, feriado proporcional', href: DT_FERIADO_PROPORCIONAL_URL },
+              {
+                text: 'Dirección del Trabajo, feriado proporcional',
+                href: DT_FERIADO_PROPORCIONAL_URL,
+              },
               { text: 'Dirección del Trabajo, ORD. 826/13', href: DT_ORD_826_URL },
             ],
           },
@@ -475,7 +574,10 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             question: '¿Cuántos días de feriado progresivo me corresponden?',
             answer: `Tras los 10 años de base, cada 3 años nuevos con el empleador actual suman 1 día hábil. Sin años anteriores, con 13 años en tu empresa son ${e13.diasProgresivos} día progresivo (${e13.feriadoAnualTotal} días anuales); con 10 años anteriores y 6 en la actual, ${e.diasProgresivos} días (${e.feriadoAnualTotal} anuales). No hay tope legal de días.`,
             sources: [
-              { text: 'Dirección del Trabajo, feriado progresivo', href: DT_FERIADO_PROGRESIVO_URL },
+              {
+                text: 'Dirección del Trabajo, feriado progresivo',
+                href: DT_FERIADO_PROGRESIVO_URL,
+              },
             ],
           },
           {
@@ -483,7 +585,10 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             answer:
               'Sí, pero solo para completar los 10 años de base y hasta ese tope; se acreditan con cotizaciones previsionales. Los días progresivos se generan únicamente con períodos de 3 años nuevos en el empleador actual, según la interpretación de la Dirección del Trabajo.',
             sources: [
-              { text: 'Dirección del Trabajo, feriado progresivo', href: DT_FERIADO_PROGRESIVO_URL },
+              {
+                text: 'Dirección del Trabajo, feriado progresivo',
+                href: DT_FERIADO_PROGRESIVO_URL,
+              },
             ],
           },
         ],
@@ -626,7 +731,12 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         example: {
           caption:
             'Tabla mensual en UTM y 12 meses trabajados. Antes de aplicar la tabla se descuentan AFP Habitat (11,27%), Fonasa 7% y cesantía 0,6% (contrato indefinido), igual que en la calculadora de sueldo líquido. La UTM cambia cada mes, así que los límites en pesos también varían.',
-          headers: ['Sueldo bruto mensual', 'Base tributable en UTM', 'Impuesto mensual', 'Tasa efectiva'],
+          headers: [
+            'Sueldo bruto mensual',
+            'Base tributable en UTM',
+            'Impuesto mensual',
+            'Tasa efectiva',
+          ],
           rows,
         },
       };
@@ -657,19 +767,82 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           formatPercentage(r.factorConversion, 1),
         ];
       });
+      const fuentesCalculo: QuickAnswerLink[] = [
+        {
+          text: 'Superintendencia de Pensiones — cotizaciones y comisiones',
+          href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+        },
+        {
+          text: 'SII — Impuesto único de segunda categoría',
+          href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+        },
+        {
+          text: 'AFC — Seguro de cesantía',
+          href: 'https://www.afc.cl/que-es-el-seguro-de-cesantia/preguntas-frecuentes/seguro-de-cesantia/',
+        },
+        { text: 'Metodología', href: '/metodologia' },
+        { text: 'Reportar una corrección', href: '/metodologia#reportar-correccion' },
+      ];
       return {
         h1: 'Calcular sueldo líquido: calculadora de bruto a líquido',
-        shortAnswers: [{
-          question: '¿Cómo calcular sueldo bruto desde el líquido?',
-          answer: `Activa «Calcular sueldo bruto desde el líquido». Para ${formatCLP(1_000_000)} líquidos, con AFP Habitat, Fonasa y contrato indefinido, sin bonos ni descuentos adicionales, se estiman ${formatCLP(inverso.bruto)} brutos; la comprobación entrega ${formatCLP(inverso.liquido)} líquidos. Se consideran los topes e impuesto mediante búsqueda iterativa.`,
-          sources: [{ text: 'SII — Impuesto único de segunda categoría', href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm' }],
-        }],
-        lead: 'El sueldo líquido es el bruto menos las cotizaciones del trabajador: 10% de AFP más la comisión de tu AFP, 7% de salud, 0,6% de seguro de cesantía en contrato indefinido y el impuesto único si la renta supera el tramo exento.',
+        anchorId: 'como-calcular-sueldo-liquido-2026',
+        shortAnswers: [
+          {
+            question: '¿Cómo calcular sueldo bruto desde el líquido?',
+            answer: `Activa «Calcular sueldo bruto desde el líquido». Para ${formatCLP(1_000_000)} líquidos, con AFP Habitat, Fonasa y contrato indefinido, sin bonos ni descuentos adicionales, se estiman ${formatCLP(inverso.bruto)} brutos; la comprobación entrega ${formatCLP(inverso.liquido)} líquidos. Se consideran los topes e impuesto mediante búsqueda iterativa.`,
+            sources: [
+              {
+                text: 'SII — Impuesto único de segunda categoría',
+                href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+              },
+            ],
+          },
+        ],
+        lead: 'Para calcular tu sueldo líquido en Chile en 2026, parte del bruto imponible y descuenta 10% de AFP más su comisión, 7% de salud, 0,6% de seguro de cesantía si tu contrato es indefinido e impuesto único cuando corresponda. El resultado cambia según AFP, sistema de salud, contrato, bonos y topes. No uses un porcentaje fijo para todos.',
+        topTable: {
+          title: 'Descuentos del sueldo bruto: tasa y base',
+          caption:
+            'El impuesto único se calcula después de las cotizaciones. Los topes se expresan en UF y su equivalente en pesos cambia con el indicador.',
+          headers: ['Concepto', 'Tasa o regla', 'Base y condición'],
+          rows: [
+            [
+              'AFP',
+              `${AFP_OBLIGATORIA_PCT}% + comisión de tu AFP`,
+              `Renta imponible, hasta ${TOPE_IMPOSITIVO.afp_salud} UF`,
+            ],
+            [
+              'FONASA',
+              `${SALUD.fonasa.tasa}%`,
+              `Renta imponible, hasta ${TOPE_IMPOSITIVO.afp_salud} UF`,
+            ],
+            [
+              'Isapre',
+              `${SALUD.isapre.tasa_minima}% o el plan, lo que sea mayor`,
+              `La salud deducible del IUSC se limita a ${formatPercentage(SALUD.fonasa.tasa, 0)} de ${formatUF(TOPE_IMPOSITIVO.afp_salud, 0)}, equivalente a ${formatUF((SALUD.fonasa.tasa / 100) * TOPE_IMPOSITIVO.afp_salud, 1)}; el plan se ingresa en UF`,
+            ],
+            [
+              'Seguro de cesantía',
+              `${formatPercentage(SEGURO_CESANTIA.contrato_indefinido.trabajador, 1)} solo en contrato indefinido`,
+              `Renta imponible, hasta ${TOPE_IMPOSITIVO.seguro_cesantia} UF`,
+            ],
+            [
+              'Impuesto único',
+              'Tramos progresivos',
+              'Base después de AFP, salud y cesantía; el primer tramo está exento',
+            ],
+          ],
+          reviewNote:
+            'Supuestos y limitación: reglas para trabajador dependiente; AFP, salud, contrato, bonos y topes cambian el resultado, por lo que no existe un porcentaje fijo de descuento. Revisión: 29 de noviembre de 2026.',
+          sources: fuentesCalculo,
+        },
         example: {
           caption:
             'AFP Habitat (1,27%), Fonasa 7%, contrato indefinido, sin bonos ni otros descuentos; topes de 90 UF y 135,2 UF según corresponda.',
           headers: ['Sueldo bruto', 'Descuentos', 'Sueldo líquido', '% del bruto'],
           rows,
+          reviewNote:
+            'Procedencia: filas calculadas con calculateSueldoLiquido y las UF/UTM del contexto; los supuestos son los del caption y no representan todas las liquidaciones. Revisado el 29 de noviembre de 2026.',
+          sources: fuentesCalculo,
         },
       };
     }
@@ -713,7 +886,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         });
         return [
           formatCLP(ultimoSueldo),
-          mesesTrabajados ? `${añosTrabajados} años y ${mesesTrabajados} meses` : `${añosTrabajados} años`,
+          mesesTrabajados
+            ? `${añosTrabajados} años y ${mesesTrabajados} meses`
+            : `${añosTrabajados} años`,
           `${r.añosIndemnizables}`,
           formatCLP(r.indemnizacionTotal),
         ];
@@ -877,12 +1052,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       // E-018: todas las cifras salen de la UF del contexto; nunca a mano.
       const uf = ctx.uf;
       const fechaObj = ctx.ufFecha ? new Date(ctx.ufFecha) : null;
-      const fecha =
-        fechaObj && !Number.isNaN(fechaObj.getTime()) ? formatDDMMYYYY(fechaObj) : '';
+      const fecha = fechaObj && !Number.isNaN(fechaObj.getTime()) ? formatDDMMYYYY(fechaObj) : '';
       const aPesos = (monto: number) =>
-        Math.round(
-          calculateUFCLP({ monto, direccion: 'uf-a-clp', valorUF: uf }).montoConvertido,
-        );
+        Math.round(calculateUFCLP({ monto, direccion: 'uf-a-clp', valorUF: uf }).montoConvertido);
       const rows = UF_MONTOS_TABLA.map((monto) => [
         `${formatNum(monto, 0)} UF`,
         formatCLP(aPesos(monto)),
@@ -929,29 +1101,26 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           {
             question: '¿Cuánto son 3.000 UF en pesos?',
             answer: `${formatCLP(aPesos(3_000))} ${conLaUF}. La equivalencia completa está en la tabla de esta página y cambia cada día con el valor oficial.`,
-            sources: [
-              { text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL },
-            ],
+            sources: [{ text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL }],
           },
           {
             question: '¿Cuánto son 1.000 UF en pesos?',
             answer: `${formatCLP(aPesos(1_000))} ${conLaUF}.`,
-            sources: [
-              { text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL },
-            ],
+            sources: [{ text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL }],
           },
           {
             question: '¿Cuánto son 200 UF en pesos?',
             answer: `${formatCLP(aPesos(200))} ${conLaUF}.`,
-            sources: [
-              { text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL },
-            ],
+            sources: [{ text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL }],
           },
           {
             question: '¿Cuánto son 90 UF en pesos?',
             answer: `${formatCLP(aPesos(90))} ${conLaUF}. Si buscas el tope imponible en pesos, usa la calculadora de tope imponible.`,
             sources: [
-              { text: 'Calculadora de tope imponible', href: '/calculadoras/calculadora-tope-imponible-90-uf' },
+              {
+                text: 'Calculadora de tope imponible',
+                href: '/calculadoras/calculadora-tope-imponible-90-uf',
+              },
               { text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL },
             ],
           },
@@ -987,7 +1156,10 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       });
       const varMensual = variacionIpcEntreMeses(prev, ultimo).variacionRedondeadaPct;
       const varAcumulada = variacionIpcEntreMeses(dicAnterior, ultimo).variacionRedondeadaPct;
-      const varInteranual = variacionIpcEntreMeses(mismoMesAnioAntes, ultimo).variacionRedondeadaPct;
+      const varInteranual = variacionIpcEntreMeses(
+        mismoMesAnioAntes,
+        ultimo,
+      ).variacionRedondeadaPct;
       const fechaBoletin = fechaLargaISO(IPC_FECHA_PUBLICACION);
       const factorEjemplo = ipcIndiceMes(ultimo)! / ipcIndiceMes(dicAnterior)!;
       const montosEjemplo = [100_000, 500_000, 1_000_000];
@@ -1005,8 +1177,14 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           headers: ['Período', 'Variación del IPC'],
           rows: [
             [`Último mes (${mesLargo(prev)} → ${mesLargo(ultimo)})`, formatPercentage(varMensual)],
-            [`Acumulada ${ultY} (diciembre de ${ultY - 1} → ${mesLargo(ultimo)})`, formatPercentage(varAcumulada)],
-            [`Interanual (${mesLargo(mismoMesAnioAntes)} → ${mesLargo(ultimo)})`, formatPercentage(varInteranual)],
+            [
+              `Acumulada ${ultY} (diciembre de ${ultY - 1} → ${mesLargo(ultimo)})`,
+              formatPercentage(varAcumulada),
+            ],
+            [
+              `Interanual (${mesLargo(mismoMesAnioAntes)} → ${mesLargo(ultimo)})`,
+              formatPercentage(varInteranual),
+            ],
           ],
         },
         shortAnswers: [
@@ -1248,7 +1426,10 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     case 'prenatal-postnatal':
       return withLinks([
         'El prenatal empieza 6 semanas (42 días) antes de la fecha probable de parto y el postnatal dura 12 semanas (84 días) desde el día del parto; luego vienen 12 semanas de postnatal parental, o 18 a media jornada (',
-        { text: 'Código del Trabajo, arts. 195 a 197 bis', href: 'https://www.bcn.cl/leychile/navegar?idNorma=207436' },
+        {
+          text: 'Código del Trabajo, arts. 195 a 197 bis',
+          href: 'https://www.bcn.cl/leychile/navegar?idNorma=207436',
+        },
         '). Si el bebé nace antes de la semana 33 o pesa menos de 1.500 g, el postnatal es de 18 semanas; en partos múltiples se suman 7 días por hijo desde el segundo.',
       ]);
 
@@ -1293,10 +1474,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           caption:
             'Con 10 días de licencia o menos, los 3 primeros días no se pagan (carencia). Con 11 días o más, se pagan todos desde el día 1.',
           headers: ['Días de licencia', 'Días que te pagan'],
-          rows: [3, 5, 7, 8, 10, 11].map((d) => [
-            `${d} días`,
-            `${pagados(d)}`,
-          ]),
+          rows: [3, 5, 7, 8, 10, 11].map((d) => [`${d} días`, `${pagados(d)}`]),
         },
         example: {
           caption: `Días pagados y subsidio estimado con una remuneración neta de ${formatCLP(LICENCIA_EJEMPLO_NETA)} (${formatCLP(Math.round(base.montoDiario))} por día). Con 10 días te pagan ${pagados(10)}; con 11, te pagan ${pagados(11)}.`,
@@ -1388,7 +1566,10 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     case 'plusvalia':
       return withLinks([
         `Si vendes una vivienda habitacional como persona natural, el mayor valor está exento hasta ${PLUSVALIA_INMOBILIARIA.exencion_uf.toLocaleString('es-CL')} UF acumuladas en tu vida; sobre el exceso pagas un impuesto único sustitutivo del ${PLUSVALIA_INMOBILIARIA.tasa_impuesto_unico}% o lo declaras en el Global Complementario, según los requisitos del `,
-        { text: 'SII', href: 'https://www.sii.cl/destacados/renta/2026/personas/documents/pap_venta_bienes_raices_2026.pdf' },
+        {
+          text: 'SII',
+          href: 'https://www.sii.cl/destacados/renta/2026/personas/documents/pap_venta_bienes_raices_2026.pdf',
+        },
         '. La ganancia es el precio de venta menos el de compra y las mejoras.',
       ]);
 
@@ -1416,10 +1597,19 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       ]);
 
     case 'puntaje-nem-ranking': {
-      const r = calculatePuntajeNemRanking({ grupoNem: 'a', prom1: 6.2, prom2: 6.3, prom3: 6.3, prom4: 6.3 });
+      const r = calculatePuntajeNemRanking({
+        grupoNem: 'a',
+        prom1: 6.2,
+        prom2: 6.3,
+        prom3: 6.3,
+        prom4: 6.3,
+      });
       return withLinks([
         'El puntaje NEM se obtiene convirtiendo tu promedio de enseñanza media con la tabla oficial de tu grupo del ',
-        { text: 'DEMRE', href: 'https://demre.cl/paes/factores-seleccion/tabla-transformacion-nem' },
+        {
+          text: 'DEMRE',
+          href: 'https://demre.cl/paes/factores-seleccion/tabla-transformacion-nem',
+        },
         `: por ejemplo, notas anuales 6,2; 6,3; 6,3 y 6,3 en el grupo A dan promedio ${r.promedioNem.toLocaleString('es-CL')} y ${r.puntajeNem} puntos. El `,
         { text: 'ranking', href: 'https://demre.cl/paes/factores-seleccion/puntaje-ranking' },
         ' depende además de los antecedentes históricos de tu colegio; sin ellos se usa el NEM como estimación conservadora, no como ranking oficial.',

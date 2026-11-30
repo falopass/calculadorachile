@@ -9,12 +9,14 @@ import {
   RECARGO_ART_171,
   SEGURO_CESANTIA_BENEFICIOS,
   UF,
+  UTM_SII_2026,
   VERIFICACION_VALORES,
 } from '@/lib/values/constants';
 import { buildCvlistoUrl } from '@/lib/cvlisto';
 import { formatCLP } from '@/lib/formatters';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
+import { MESES_ES_CL } from '@/lib/seo/live-value-title';
 
 /**
  * Contenido editorial visible por calculadora (texto, tablas y preguntas
@@ -132,7 +134,8 @@ const DT_PLAZO = 'https://www.dt.gob.cl/portal/1628/w3-article-60613.html';
 const DT_FERIADO = 'https://www.dt.gob.cl/legislacion/1624/w3-propertyvalue-150384.html';
 
 const SII_CUOTAS = 'https://www.sii.cl/preguntas_frecuentes/aval_contrib_bbrr/001_165_0310.htm';
-const SII_TASAS = 'https://www.sii.cl/ayudas/ayudas_por_servicios/2242-reajustes_exenciones-2468.html';
+const SII_TASAS =
+  'https://www.sii.cl/ayudas/ayudas_por_servicios/2242-reajustes_exenciones-2468.html';
 const CVLISTO_FINIQUITO = buildCvlistoUrl({
   origen: 'finiquito',
   placement: 'guia_footer',
@@ -154,8 +157,6 @@ const LICENCIA_MINIMO_DIARIO = formatCLP(Math.round(LICENCIA_10.minimoDiario));
 const AFC_REQUISITOS = 'https://www.afc.cl/mi-seguro-de-cesantia/requisitos-y-documentos/';
 const AFC_SIMULE = 'https://www.afc.cl/mi-seguro-de-cesantia/simule-su-cobro/';
 const CA_SEGURO_CESANTIA = 'https://www.chileatiende.gob.cl/fichas/62932-seguro-de-cesantia';
-const SP_FCS_MONTOS =
-  'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9925.html';
 const FCS = SEGURO_CESANTIA_BENEFICIOS.fcs;
 const CIC = SEGURO_CESANTIA_BENEFICIOS.cic;
 const SII_RETENCION_2026 = 'https://www.sii.cl/noticias/2025/261225noti01smn.htm';
@@ -216,7 +217,26 @@ const olClass =
   'mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base';
 const h3Class = 'mt-6 text-base font-semibold text-[var(--foreground)]';
 
+const UTM_ROWS_2026 = Object.entries(UTM_SII_2026).map(([mes, valor]) => [
+  MESES_ES_CL[Number(mes) - 1],
+  formatCLP(valor),
+  formatCLP(valor * 12),
+]);
+
 const EDITORIAL: Record<string, EditorialContent> = {
+  'utm-clp': {
+    bottom: (
+      <Section title="Valores UTM y UTA 2026, mes a mes">
+        <p className={pClass}>
+          Esta tabla reúne los valores mensuales publicados por el{' '}
+          <Ext href="https://www.sii.cl/valores_y_fechas/utm/utm2026.htm">SII</Ext>. Una UTA
+          equivale a 12 UTM del mismo mes. Para convertir un monto con el valor vigente, usa el
+          conversor de esta página y revisa siempre la fecha del indicador mostrada arriba.
+        </p>
+        <SimpleTable headers={['Mes', '1 UTM', '1 UTA (12 UTM)']} rows={UTM_ROWS_2026} />
+      </Section>
+    ),
+  },
   'horas-extra': {
     bottom: (
       <Section title="Factor hora extra con jornada de 42 horas">
@@ -267,7 +287,10 @@ const EDITORIAL: Record<string, EditorialContent> = {
               indemnización por años de servicio
             </Int>
             , la de <Int href="/calculadoras/calculadora-sueldo-liquido">sueldo líquido</Int> o el{' '}
-            <Int href="/blog/checklist-despues-despido-chile-2026">checklist después del despido</Int>.
+            <Int href="/blog/checklist-despues-despido-chile-2026">
+              checklist después del despido
+            </Int>
+            .
           </p>
         </Section>
 
@@ -276,17 +299,20 @@ const EDITORIAL: Record<string, EditorialContent> = {
             <table className="w-full min-w-[36rem] text-sm">
               <thead>
                 <tr className="border-b border-[var(--border)]">
-                  {['Causal', 'Indemnización por años', 'Aviso previo', 'Vacaciones proporcionales'].map(
-                    (h) => (
-                      <th
-                        key={h}
-                        scope="col"
-                        className="py-2 pr-4 text-left font-semibold text-[var(--foreground)] last:pr-0"
-                      >
-                        {h}
-                      </th>
-                    ),
-                  )}
+                  {[
+                    'Causal',
+                    'Indemnización por años',
+                    'Aviso previo',
+                    'Vacaciones proporcionales',
+                  ].map((h) => (
+                    <th
+                      key={h}
+                      scope="col"
+                      className="py-2 pr-4 text-left font-semibold text-[var(--foreground)] last:pr-0"
+                    >
+                      {h}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -333,9 +359,9 @@ const EDITORIAL: Record<string, EditorialContent> = {
             <strong>Si el despido es injustificado:</strong> si un juez lo declara así, la
             indemnización se recarga según el art. 168: 30 % si el art. 161 se aplicó mal, 50 % si
             la causal del art. 159 fue injustificada o no se dio una causal legal, 80 % si la causal
-            del art. 160 fue improcedente, y 100 % en los casos del art. 160 N.º 1, 5 o 6 sin
-            motivo plausible. Para demandar hay 60 días hábiles, o hasta 90 si antes se reclama en
-            la Inspección del Trabajo (
+            del art. 160 fue improcedente, y 100 % en los casos del art. 160 N.º 1, 5 o 6 sin motivo
+            plausible. Para demandar hay 60 días hábiles, o hasta 90 si antes se reclama en la
+            Inspección del Trabajo (
             <Ext href="https://www.dt.gob.cl/legislacion/1624/w3-article-114437.html">DT</Ext>).{' '}
             <em>La calculadora no estima recargos judiciales.</em>
           </p>
@@ -364,35 +390,16 @@ const EDITORIAL: Record<string, EditorialContent> = {
 
         <Section title="Ejemplo con sueldo mínimo">
           <p className={pClass}>
-            Con el ingreso mínimo de $553.553, una persona despedida por necesidades de la empresa
-            con 2 años de antigüedad recibe por indemnización 2 × $553.553 = $1.107.106, a lo que se
-            suman las vacaciones proporcionales y, si no hubo aviso, $553.553 de aviso previo (por
-            debajo del tope de 90 UF). Ver el caso completo en el{' '}
+            Con el ingreso mínimo de {formatCLP(INGRESO_MINIMO.mensual)}, una persona despedida por
+            necesidades de la empresa con 2 años de antigüedad recibe por indemnización 2 ×{' '}
+            {formatCLP(INGRESO_MINIMO.mensual)} = {formatCLP(INGRESO_MINIMO.mensual * 2)}, a lo que
+            se suman las vacaciones proporcionales y, si no hubo aviso,{' '}
+            {formatCLP(INGRESO_MINIMO.mensual)} de aviso previo (por debajo del tope de 90 UF). Ver
+            el caso completo en el{' '}
             <Int href="/blog/finiquito-2026-ejemplo-sueldo-minimo">
               post de finiquito con sueldo mínimo
             </Int>
             .
-          </p>
-        </Section>
-
-        <Section title="Cómo hacer el cálculo de finiquito paso a paso">
-          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base">
-            <li>
-              Identifica la causal de término (renuncia, necesidades de la empresa, mutuo acuerdo,
-              etc.). De ella depende qué conceptos entran.
-            </li>
-            <li>Ingresa tu última remuneración mensual y tus años trabajados.</li>
-            <li>Indica los días de vacaciones pendientes.</li>
-            <li>
-              La calculadora suma la indemnización por años de servicio y el aviso previo cuando
-              corresponden, y las vacaciones proporcionales en todos los casos. Ver &quot;Cómo se
-              calcula el finiquito&quot; más arriba.
-            </li>
-          </ol>
-          <p className={pClass}>
-            El resultado es una estimación. El monto final lo fija el finiquito firmado ante un
-            ministro de fe, y ante dudas puedes consultar en la{' '}
-            <Ext href={DT_INDEMNIZACION}>Dirección del Trabajo</Ext>.
           </p>
         </Section>
 
@@ -421,8 +428,7 @@ const EDITORIAL: Record<string, EditorialContent> = {
         <section className={sectionClass}>
           <p className={pClass}>
             <strong>¿Terminó tu contrato? Arma tu CV.</strong> Mientras revisas tu finiquito,
-            prepara tu currículum en minutos en{' '}
-            <Ext href={CVLISTO_FINIQUITO}>cvlisto.cl</Ext>.
+            prepara tu currículum en minutos en <Ext href={CVLISTO_FINIQUITO}>cvlisto.cl</Ext>.
           </p>
         </section>
       </>
@@ -720,9 +726,9 @@ const EDITORIAL: Record<string, EditorialContent> = {
     top: (
       <aside className="mb-6 rounded-2xl border border-[var(--color-primary-600)] bg-[var(--surface)] p-5 md:p-6">
         <p className="text-sm leading-relaxed text-[var(--foreground)] md:text-base">
-          <strong>4.ª cuota 2026: vence el lunes 30 de noviembre.</strong> Puedes pagarla en el sitio
-          de la <Ext href={TGR}>Tesorería General de la República</Ext> con tu rol de avalúo o tu
-          RUT. <Ext href={SII_CUOTAS}>Fuente: SII</Ext>
+          <strong>4.ª cuota 2026: vence el lunes 30 de noviembre.</strong> Puedes pagarla en el
+          sitio de la <Ext href={TGR}>Tesorería General de la República</Ext> con tu rol de avalúo o
+          tu RUT. <Ext href={SII_CUOTAS}>Fuente: SII</Ext>
         </p>
       </aside>
     ),
@@ -739,15 +745,15 @@ const EDITORIAL: Record<string, EditorialContent> = {
 
         <Section title="Cómo se calcula tu cuota">
           <p className={pClass}>
-            El monto depende del avalúo fiscal de tu propiedad, que fija el SII. En las viviendas, la
-            parte del avalúo hasta $61.711.570 está exenta desde el 1 de julio de 2026. Sobre el
+            El monto depende del avalúo fiscal de tu propiedad, que fija el SII. En las viviendas,
+            la parte del avalúo hasta $61.711.570 está exenta desde el 1 de julio de 2026. Sobre el
             resto se aplica una tasa anual de 0,893 % hasta un avalúo de $220.398.431, y de 1,042 %
-            sobre lo que exceda ese monto (<Ext href={SII_TASAS}>SII</Ext>). El total anual se divide
-            en cuatro cuotas.
+            sobre lo que exceda ese monto (<Ext href={SII_TASAS}>SII</Ext>). El total anual se
+            divide en cuatro cuotas.
           </p>
           <p className={pClass}>
-            Ingresa el avalúo fiscal en la calculadora de arriba para ver tu cuota estimada. El monto
-            oficial es el que informa la TGR en tu cupón de pago.
+            Ingresa el avalúo fiscal en la calculadora de arriba para ver tu cuota estimada. El
+            monto oficial es el que informa la TGR en tu cupón de pago.
           </p>
           <p className={pClass}>
             <strong>Ejemplo:</strong> una vivienda con avalúo fiscal de $100.000.000.
@@ -775,8 +781,8 @@ const EDITORIAL: Record<string, EditorialContent> = {
           </ol>
           <p className={pClass}>
             Si no conoces tu rol, aparece en el cupón de pago o en el certificado de avalúo del SII.{' '}
-            <em>calculadorachile.cl no recibe pagos: solo te ayuda a estimar el monto.</em> Si tienes
-            deudas con la TGR, revisa también los{' '}
+            <em>calculadorachile.cl no recibe pagos: solo te ayuda a estimar el monto.</em> Si
+            tienes deudas con la TGR, revisa también los{' '}
             <Int href="/blog/embargos-cae-tgr-2026-cuentas-bienes-raices">embargos de la TGR</Int>.
           </p>
         </Section>
@@ -812,23 +818,28 @@ const EDITORIAL: Record<string, EditorialContent> = {
     top: (
       <Section title="Cómo calcular la boleta de honorarios">
         <p className={pClass}>
-          <strong>De bruto a líquido:</strong> multiplica el bruto por {factorHon} (100% − {formatTasa(HON.tasa)}) (
-          <Ext href={SII_RETENCION_2026}>SII</Ext>).
+          <strong>De bruto a líquido:</strong> multiplica el bruto por {factorHon} (100% −{' '}
+          {formatTasa(HON.tasa)}) (<Ext href={SII_RETENCION_2026}>SII</Ext>).
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base">
           <li>
-            $100.000 × {factorHon} = <strong>{formatCLP(100_000 * FACTOR_HON)}</strong> líquidos (retención {formatCLP(100_000 * HON.tasa / 100)})
+            $100.000 × {factorHon} = <strong>{formatCLP(100_000 * FACTOR_HON)}</strong> líquidos
+            (retención {formatCLP((100_000 * HON.tasa) / 100)})
           </li>
           <li>
-            $1.000.000 × {factorHon} = <strong>{formatCLP(1_000_000 * FACTOR_HON)}</strong> líquidos (retención {formatCLP(1_000_000 * HON.tasa / 100)})
+            $1.000.000 × {factorHon} = <strong>{formatCLP(1_000_000 * FACTOR_HON)}</strong> líquidos
+            (retención {formatCLP((1_000_000 * HON.tasa) / 100)})
           </li>
         </ul>
         <p className={pClass}>
-          <strong>De líquido a bruto:</strong> si acordaste un monto líquido, divídelo por {factorHon}.
+          <strong>De líquido a bruto:</strong> si acordaste un monto líquido, divídelo por{' '}
+          {factorHon}.
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base">
           <li>
-            $1.000.000 ÷ {factorHon} = <strong>{formatCLP(Math.round(1_000_000 / FACTOR_HON))}</strong> brutos (retención {formatCLP(Math.round(1_000_000 / FACTOR_HON) - 1_000_000)})
+            $1.000.000 ÷ {factorHon} ={' '}
+            <strong>{formatCLP(Math.round(1_000_000 / FACTOR_HON))}</strong> brutos (retención{' '}
+            {formatCLP(Math.round(1_000_000 / FACTOR_HON) - 1_000_000)})
           </li>
         </ul>
       </Section>
@@ -854,6 +865,14 @@ const EDITORIAL: Record<string, EditorialContent> = {
             <Ext href="https://www.sii.cl">sii.cl</Ext>. El paso a paso está en la{' '}
             <Int href="/guias/iva-boleta-honorarios-chile">guía</Int>.
           </p>
+          <p className={pClass}>
+            Para revisar los documentos autorizados o advertencias de un tercero, consulta cómo ver
+            su{' '}
+            <Int href="/blog/situacion-tributaria-terceros-consulta-rut-sii">
+              situación tributaria con RUT en el SII
+            </Int>
+            . El resultado es informativo y no reemplaza un certificado.
+          </p>
         </Section>
 
         <Section title="Más preguntas sobre la boleta de honorarios">
@@ -863,9 +882,11 @@ const EDITORIAL: Record<string, EditorialContent> = {
                 q: '¿Cómo se hace el cálculo de boleta de honorarios?',
                 a: (
                   <>
-                    Multiplica el monto bruto por {factorHon} para obtener el líquido de {HON.anio}, o divide
-                    el líquido por {factorHon} para obtener el bruto. Ejemplo: $100.000 brutos dejan
-                    {formatCLP(100_000 * FACTOR_HON)} líquidos (<Ext href={SII_RETENCION_2026}>SII</Ext>).
+                    Multiplica el monto bruto por {factorHon} para obtener el líquido de {HON.anio},
+                    o divide el líquido por {factorHon} para obtener el bruto. Ejemplo: $100.000
+                    brutos dejan
+                    {formatCLP(100_000 * FACTOR_HON)} líquidos (
+                    <Ext href={SII_RETENCION_2026}>SII</Ext>).
                   </>
                 ),
               },
@@ -947,10 +968,10 @@ const EDITORIAL: Record<string, EditorialContent> = {
           />
           <p className={pClass}>
             Fuente: <Ext href={SUSESO_QUIEN_PAGA}>SUSESO, Compendio de licencias médicas</Ext>. Para
-            la remuneración neta, usa las liquidaciones de los 3 meses calendario anteriores al
-            mes en que empieza la licencia: el imponible menos las cotizaciones y el impuesto. No uses el líquido a pago tal cual, porque suma haberes no
-            imponibles (colación, movilización) y resta descuentos personales. Para entender cada
-            descuento, revisa la{' '}
+            la remuneración neta, usa las liquidaciones de los 3 meses calendario anteriores al mes
+            en que empieza la licencia: el imponible menos las cotizaciones y el impuesto. No uses
+            el líquido a pago tal cual, porque suma haberes no imponibles (colación, movilización) y
+            resta descuentos personales. Para entender cada descuento, revisa la{' '}
             <Int href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</Int>{' '}
             o la <Int href="/guias/sueldo-liquido-chile">guía de sueldo líquido</Int>.
           </p>
@@ -1040,37 +1061,6 @@ const EDITORIAL: Record<string, EditorialContent> = {
           </p>
         </Section>
 
-        <Section title="Mínimos y máximos del Fondo Solidario 2026">
-          <h3 className="mt-4 text-base font-semibold text-[var(--foreground)]">
-            Contrato indefinido
-          </h3>
-          <SimpleTable
-            headers={['Giro', '% de la remuneración', 'Mínimo', 'Máximo']}
-            rows={FCS.indefinido.porcentajes.map((pct, i) => [
-              `${i + 1}.º`,
-              `${pct}%`,
-              formatCLP(FCS.indefinido.minimos[i]),
-              formatCLP(FCS.indefinido.maximos[i]),
-            ])}
-          />
-          <h3 className="mt-6 text-base font-semibold text-[var(--foreground)]">
-            Contrato a plazo fijo, por obra o servicio
-          </h3>
-          <SimpleTable
-            headers={['Giro', '% de la remuneración', 'Mínimo', 'Máximo']}
-            rows={FCS.plazoFijo.porcentajes.map((pct, i) => [
-              `${i + 1}.º`,
-              `${pct}%`,
-              formatCLP(FCS.plazoFijo.minimos[i]),
-              formatCLP(FCS.plazoFijo.maximos[i]),
-            ])}
-          />
-          <p className={pClass}>
-            Montos vigentes hasta el {fechaDMY(FCS.vigenteHasta)} (
-            <Ext href={SP_FCS_MONTOS}>Superintendencia de Pensiones</Ext>).
-          </p>
-        </Section>
-
         <Section title="¿Es igual al simulador de AFC?">
           <p className={pClass}>
             No. El simulador de AFC usa tu saldo real y requiere iniciar sesión; esta calculadora es
@@ -1079,100 +1069,38 @@ const EDITORIAL: Record<string, EditorialContent> = {
           </p>
         </Section>
 
-        <Section title="Requisitos para que el simulador aplique">
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base">
-            <li>
-              Cuenta individual: {CIC.minCotizaciones.indefinido} cotizaciones con contrato
-              indefinido o {CIC.minCotizaciones.plazoFijo} con contrato a plazo fijo, por obra o
-              servicio (<Ext href={CA_SEGURO_CESANTIA}>ChileAtiende</Ext>).
-            </li>
-            <li>
-              Fondo Solidario: {FCS.minCotizaciones24m} cotizaciones en los últimos 24 meses, las
-              últimas {FCS.ultimasContinuasMismoEmpleador} continuas con el mismo empleador, y un
-              despido por una causal que dé derecho al Fondo. Si renunciaste, solo usas tu cuenta
-              individual (<Ext href={AFC_REQUISITOS}>AFC</Ext>).
-            </li>
-          </ul>
+        <Section title="Requisitos, tablas oficiales y proceso de cobro">
           <p className={pClass}>
-            Para el trámite y las fechas de pago, revisa{' '}
+            La estimación de esta página no conoce tu saldo real ni verifica tus cotizaciones.
+            Revisa los requisitos, las tablas normativas y el proceso en la{' '}
+            <Int href="/cesantia">guía completa del seguro de cesantía</Int>. Para el trámite y las
+            fechas de pago, consulta también{' '}
             <Int href="/blog/como-cobrar-seguro-cesantia-afc-2026">
               cómo cobrar el seguro de cesantía
-            </Int>
-            .
-          </p>
-        </Section>
-
-        <Section title="Preguntas frecuentes sobre el simulador">
-          <Faq
-            items={[
-              {
-                q: '¿Cómo se calcula el seguro de cesantía en Chile?',
-                a: (
-                  <>
-                    Cada pago es un porcentaje de tu remuneración promedio: el primero es el{' '}
-                    {CIC.porcentajes[0]}% y luego baja, hasta donde alcance tu saldo. Se paga con tu cuenta individual y, si no
-                    alcanza y cumples los requisitos, con el Fondo Solidario (
-                    <Ext href={CA_SEGURO_CESANTIA}>ChileAtiende</Ext>).
-                  </>
-                ),
-              },
-              {
-                q: '¿Cuánto paga el seguro de cesantía?',
-                a: (
-                  <>
-                    Depende de tu remuneración y de tu saldo. Con el Fondo Solidario y contrato
-                    indefinido, el primer giro va de {formatCLP(FCS.indefinido.minimos[0])} a{' '}
-                    {formatCLP(FCS.indefinido.maximos[0])} (
-                    <Ext href={SP_FCS_MONTOS}>Superintendencia de Pensiones</Ext>).
-                  </>
-                ),
-              },
-              {
-                q: '¿Cómo se calcula el seguro de cesantía solidario?',
-                a: (
-                  <>
-                    Con un porcentaje de tu remuneración promedio por giro, sin bajar del mínimo ni
-                    pasar del máximo de cada giro. Tu cuenta individual paga primero y el Fondo pone
-                    la diferencia (<Ext href={SP_FCS_MONTOS}>Superintendencia de Pensiones</Ext>
-                    ).
-                  </>
-                ),
-              },
-              {
-                q: '¿Cuánto dinero es el seguro de cesantía?',
-                a: (
-                  <>
-                    No es un monto fijo. Usa esta calculadora para estimarlo y confirma el monto
-                    real en tu solicitud en AFC (<Ext href={AFC_SIMULE}>AFC</Ext>).
-                  </>
-                ),
-              },
-            ]}
-          />
-          <p className={pClass}>
-            <em>Contenido verificado al 29-10-2026.</em>
+            </Int>{' '}
+            y confirma el monto final en la <Ext href={AFC_SIMULE}>AFC</Ext>.
           </p>
         </Section>
 
         <Section title="Giros adicionales del Fondo de Cesantía Solidario">
-        <p className={pClass}>
-          Si la tasa de desempleo del INE supera en más de 1 punto su promedio de los 4 años
-          anteriores, quienes cobran el 5° giro del Fondo de Cesantía Solidario reciben 2 giros
-          adicionales de 30% de la remuneración promedio (mínimo $129.085, máximo $430.288).
-        </p>
-        <p className={pClass}>
-          Fuentes:{' '}
-          <Ext href="https://www.bcn.cl/leychile/navegar?idNorma=184979">Ley 19.728, art. 25</Ext>{' '}
-          ·{' '}
-          <Ext href="https://www.spensiones.cl/portal/institucional/594/w3-article-17135.html">
-            Superintendencia de Pensiones
-          </Ext>{' '}
-          ·{' '}
-          <Ext href="https://www.spensiones.gob.cl/portal/institucional/594/w3-propertyvalue-9925.html">
-            Superintendencia de Pensiones: montos
-          </Ext>
-        </p>
-      </Section>
+          <p className={pClass}>
+            Si la tasa de desempleo del INE supera en más de 1 punto su promedio de los 4 años
+            anteriores, quienes cobran el 5° giro del Fondo de Cesantía Solidario reciben 2 giros
+            adicionales de 30% de la remuneración promedio (mínimo $129.085, máximo $430.288).
+          </p>
+          <p className={pClass}>
+            Fuentes:{' '}
+            <Ext href="https://www.bcn.cl/leychile/navegar?idNorma=184979">Ley 19.728, art. 25</Ext>{' '}
+            ·{' '}
+            <Ext href="https://www.spensiones.cl/portal/institucional/594/w3-article-17135.html">
+              Superintendencia de Pensiones
+            </Ext>{' '}
+            ·{' '}
+            <Ext href="https://www.spensiones.gob.cl/portal/institucional/594/w3-propertyvalue-9925.html">
+              Superintendencia de Pensiones: montos
+            </Ext>
+          </p>
+        </Section>
       </>
     ),
   },
@@ -1216,13 +1144,12 @@ const EDITORIAL: Record<string, EditorialContent> = {
           <Int href="/calculadoras/calculadora-factor-hora-extra">
             factor hora extra con jornada de 42 horas
           </Int>
-          ), o lee la{' '}
-          <Int href="/guias/sueldo-liquido-chile">guía de sueldo líquido</Int>.
+          ), o lee la <Int href="/guias/sueldo-liquido-chile">guía de sueldo líquido</Int>.
         </p>
       </Section>
     ),
   },
-  'aguinaldo': {
+  aguinaldo: {
     bottom: (
       <Section title="Bono de vacaciones del sector público">
         <p className={pClass}>
@@ -1273,8 +1200,8 @@ const EDITORIAL: Record<string, EditorialContent> = {
         </Section>
         <Section title="Qué cambia el 1 de enero de 2027">
           <p className={pClass}>
-            La Ley 21.830, artículo 6, dispone que, a contar del 1 de enero de 2027, se elevan en
-            la misma proporción en que aumente el ingreso mínimo mensual del artículo 1 «los montos
+            La Ley 21.830, artículo 6, dispone que, a contar del 1 de enero de 2027, se elevan en la
+            misma proporción en que aumente el ingreso mínimo mensual del artículo 1 «los montos
             señalados en los artículos 2 y 3, así como los tramos de ingresos mensuales establecidos
             en los artículos 4 y 5». Un decreto supremo del Ministerio de Hacienda, suscrito también
             por el Ministro del Trabajo y Previsión Social, debe fijar los valores resultantes a más
@@ -1288,8 +1215,8 @@ const EDITORIAL: Record<string, EditorialContent> = {
             negarlo, qué hará el decreto con los montos por carga vigentes (
             {formatCLP(ASIGNACION_FAMILIAR_2026.tramoA.montoPorCargaCLP)},{' '}
             {formatCLP(ASIGNACION_FAMILIAR_2026.tramoB.montoPorCargaCLP)} y{' '}
-            {formatCLP(ASIGNACION_FAMILIAR_2026.tramoC.montoPorCargaCLP)}). Hasta que se publique, la
-            calculadora y la tabla siguen en valores 2026.
+            {formatCLP(ASIGNACION_FAMILIAR_2026.tramoC.montoPorCargaCLP)}). Hasta que se publique,
+            la calculadora y la tabla siguen en valores 2026.
           </p>
         </Section>
         <Section title="Preguntas frecuentes">
@@ -1336,7 +1263,10 @@ function VerifiedValues({ calculatorId }: { calculatorId: string }) {
     v.calculadoras.includes(calculatorId),
   );
   if (items.length === 0) return null;
-  const fecha = items.map((v) => v.verificadoAl).sort().at(-1) as string;
+  const fecha = items
+    .map((v) => v.verificadoAl)
+    .sort()
+    .at(-1) as string;
   return (
     <section className={sectionClass}>
       <h2 className={h2Class}>Valores verificados al {formatFechaISO(fecha)}</h2>

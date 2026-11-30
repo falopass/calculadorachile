@@ -26,7 +26,7 @@ import { calculators } from '@/data/calculators';
 import { guias } from '@/data/guias';
 import {
   SITE_URL,
-  SITE_LAST_MODIFIED,
+  latestValidDate,
   renderSitemapIndexXml,
   SITEMAP_RESPONSE_HEADERS,
 } from '@/lib/seo/sitemap-helpers';
@@ -34,37 +34,22 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = 3600;
 
-/**
- * Devuelve la fecha más reciente de un set de fechas en formato
- * ISO; cae al `SITE_LAST_MODIFIED` si la colección está vacía.
- */
-function maxDate(dates: string[]): Date {
-  const valid = dates
-    .map((d) => new Date(d))
-    .filter((d) => !Number.isNaN(d.getTime()));
-  if (valid.length === 0) return SITE_LAST_MODIFIED;
-  return valid.reduce((acc, d) => (d > acc ? d : acc), valid[0]);
-}
-
 export async function GET() {
-  const blogLastMod = maxDate(articles.map((a) => a.date));
-  const guiasLastMod = maxDate(guias.map((g) => g.updatedAt));
+  const blogLastMod = latestValidDate(articles.map((a) => a.updatedAt ?? a.date));
+  const guiasLastMod = latestValidDate(guias.map((g) => g.updatedAt));
   // Misma fecha real más reciente que emite el sub-sitemap: el
   // `lastReviewed` máximo de las calculadoras indexables (las
-  // `noIndex` no aparecen en /sitemap-calculadoras.xml). Si ninguna
-  // lo declara, `maxDate` cae a `SITE_LAST_MODIFIED`.
-  const calculadorasLastMod = maxDate(
-    calculators
-      .filter((c) => !c.noIndex)
-      .map((c) => c.lastReviewed)
-      .filter((d): d is string => typeof d === 'string'),
+  // `noIndex` no aparecen en /sitemap-calculadoras.xml).
+  const calculadorasLastMod = latestValidDate(
+    calculators.filter((c) => !c.noIndex).map((c) => c.lastReviewed),
   );
 
   const xml = renderSitemapIndexXml([
-    { loc: `${SITE_URL}/sitemap-pages.xml`, lastmod: SITE_LAST_MODIFIED },
-    { loc: `${SITE_URL}/sitemap-calculadoras.xml`, lastmod: calculadorasLastMod },
-    { loc: `${SITE_URL}/sitemap-guias.xml`, lastmod: guiasLastMod },
-    { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: blogLastMod },
+    // Las páginas sin fecha editorial confiable no deben heredar una fecha global.
+    { loc: `${SITE_URL}/sitemap-pages.xml` },
+    { loc: `${SITE_URL}/sitemap-calculadoras.xml`, lastmod: calculadorasLastMod ?? undefined },
+    { loc: `${SITE_URL}/sitemap-guias.xml`, lastmod: guiasLastMod ?? undefined },
+    { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: blogLastMod ?? undefined },
   ]);
 
   return new Response(xml, {

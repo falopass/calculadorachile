@@ -106,9 +106,13 @@ describe.each([
   });
 
   it('una respuesta no numérica conserva el respaldo y marca unknown', () => {
-    const snap = runPipeline({ ...BASE, [serie]: ['invalid', '18-11-2026'] }, {
-      [key]: value, observedAsOf: { [key]: '2026-11-10' },
-    });
+    const snap = runPipeline(
+      { ...BASE, [serie]: ['invalid', '18-11-2026'] },
+      {
+        [key]: value,
+        observedAsOf: { [key]: '2026-11-10' },
+      },
+    );
     expect(snap[key]).toBe(value);
     expect(snap.observedAsOf[key]).toBe('2026-11-10');
     expect(snap.sources[key]).toBe('unknown');

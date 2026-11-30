@@ -115,6 +115,60 @@ export default function CalculadorasPage() {
       </section>
 
       <CalculatorsCatalog groups={groups} />
+
+      <section
+        aria-labelledby="como-elegir-calculadora"
+        className="border-t border-[var(--border)] bg-[var(--surface)]"
+      >
+        <div className="container-base py-10 md:py-12">
+          <div className="max-w-3xl">
+            <h2 id="como-elegir-calculadora" className="text-2xl font-semibold tracking-tight">
+              Cómo elegir la calculadora adecuada
+            </h2>
+            <p className="mt-3 leading-relaxed text-[var(--foreground-secondary)]">
+              Parte por el resultado que necesitas: conoce tu sueldo bruto para estimar el líquido,
+              reúne capital, tasa y plazo para comparar un crédito, y ten a mano el período que
+              quieres reajustar para usar IPC o UF. El resultado es referencial: revisa los
+              supuestos y las fuentes antes de tomar una decisión laboral o financiera.
+            </p>
+            <ul className="mt-5 space-y-2 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+              <li>
+                <strong className="text-[var(--foreground)]">Remuneraciones:</strong> distingue
+                bruto, imponible y líquido en la{' '}
+                <Link
+                  className="font-medium text-[var(--accent)] hover:underline"
+                  href="/guias/sueldo-liquido-chile"
+                >
+                  guía de sueldo líquido
+                </Link>
+                .
+              </li>
+              <li>
+                <strong className="text-[var(--foreground)]">Vivienda:</strong> compara dividendo,
+                pie y costo total con la{' '}
+                <Link
+                  className="font-medium text-[var(--accent)] hover:underline"
+                  href="/guias/credito-hipotecario-chile"
+                >
+                  guía de crédito hipotecario
+                </Link>
+                .
+              </li>
+              <li>
+                <strong className="text-[var(--foreground)]">Confiabilidad:</strong> consulta cómo
+                seleccionamos fuentes y revisamos fórmulas en{' '}
+                <Link
+                  className="font-medium text-[var(--accent)] hover:underline"
+                  href="/metodologia"
+                >
+                  nuestra metodología
+                </Link>
+                .
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

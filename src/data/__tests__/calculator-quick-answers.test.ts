@@ -1,14 +1,38 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { getQuickAnswer } from '../calculator-quick-answers';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
-import { HORAS_EXTRA, INGRESO_MINIMO, JORNADA_LEGAL, PENSION_ALIMENTOS, PERMISO_CIRCULACION, SEGURO_CESANTIA_BENEFICIOS } from '@/lib/values/constants';
-import { formatCLP } from '@/lib/formatters';
+import {
+  AFP,
+  HORAS_EXTRA,
+  INGRESO_MINIMO,
+  JORNADA_LEGAL,
+  PENSION_ALIMENTOS,
+  PERMISO_CIRCULACION,
+  SEGURO_CESANTIA_BENEFICIOS,
+  SALUD,
+  TOPE_IMPOSITIVO,
+} from '@/lib/values/constants';
+import { formatCLP, formatUF } from '@/lib/formatters';
 import { calculators } from '../calculators';
 import { calculatePensionAlimenticia } from '@/lib/calculations/pension-alimenticia';
+import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 import { calculateTrabajoEnFeriado } from '@/lib/calculations/trabajo-en-feriado';
 import { calculatePermisoCirculacion } from '@/lib/calculations/permiso-circulacion';
-import { IVA, REAL_BRASILENO, SOL_PERUANO, PESO_COLOMBIANO, PESO_MEXICANO, BOLIVIANO, PESO_ARGENTINO, PLUSVALIA_INMOBILIARIA } from '@/lib/values/constants';
-import { DERECHO_AD_VALOREM_GENERAL, FUENTE_ADUANAS, UMBRAL_REGIMEN_ESPECIAL_USD } from '@/lib/calculations/compras-internacionales';
+import {
+  IVA,
+  REAL_BRASILENO,
+  SOL_PERUANO,
+  PESO_COLOMBIANO,
+  PESO_MEXICANO,
+  BOLIVIANO,
+  PESO_ARGENTINO,
+  PLUSVALIA_INMOBILIARIA,
+} from '@/lib/values/constants';
+import {
+  DERECHO_AD_VALOREM_GENERAL,
+  FUENTE_ADUANAS,
+  UMBRAL_REGIMEN_ESPECIAL_USD,
+} from '@/lib/calculations/compras-internacionales';
 import { calculatePuntajeNemRanking } from '@/lib/calculations/puntaje-nem-ranking';
 import { PAES } from '@/lib/values/educacion';
 import { calculateIPC } from '@/lib/calculations/ipc';
@@ -32,26 +56,66 @@ describe('ejemplos con ingreso mínimo', () => {
 
   it('mantiene el placeholder de casa particular igual al IMM', () => {
     const calculator = calculators.find((c) => c.id === 'sueldo-casa-particular')!;
-    expect(calculator.inputs.find((input) => input.id === 'sueldoBruto')!.placeholder)
-      .toBe(formatCLP(INGRESO_MINIMO.mensual));
+    expect(calculator.inputs.find((input) => input.id === 'sueldoBruto')!.placeholder).toBe(
+      formatCLP(INGRESO_MINIMO.mensual),
+    );
   });
 });
 
 const IDS = [
-  'boleta-honorarios', 'iva', 'credito-automotriz', 'vacaciones-proporcionales', 'feriado-progresivo',
-  'asignacion-familiar', 'gratificacion-legal', 'impuesto-herencia',
-  'impuesto-segunda-categoria', 'sueldo-liquido', 'horas-extra',
-  'indemnizacion-anos-servicio', 'finiquito', 'utm-clp', 'uf-clp',
-  'contribuciones', 'credito-cae', 'patente-comercial', 'sueldo-part-time',
-  'factor-hora-extra', 'tope-imponible-90-uf', 'sueldo-casa-particular',
-  'prenatal-postnatal', 'licencia-medica', 'seguro-cesantia', 'semana-corrida',
-  'aguinaldo', 'capacidad-credito-hipotecario', 'plusvalia',
-  'compras-internacionales', 'real-brasileno-clp', 'sol-peruano-clp',
-  'trabajo-en-feriado', 'valor-hora-trabajo', 'costo-viaje', 'auto-electrico-vs-bencina', 'peso-argentino-clp',
-  'operacion-renta', 'renta-liquida', 'permiso-circulacion', 'dias-habiles', 'dias-administrativos', 'pension-alimenticia',
-  'conversor-divisas', 'puntaje-ponderado-paes', 'puntaje-nem-ranking',
-  'peso-colombiano-clp', 'peso-mexicano-clp', 'boliviano-clp',
-  'comparador-afp', 'ipc', 'validador-rut',
+  'boleta-honorarios',
+  'iva',
+  'credito-automotriz',
+  'credito-hipotecario',
+  'vacaciones-proporcionales',
+  'feriado-progresivo',
+  'asignacion-familiar',
+  'gratificacion-legal',
+  'impuesto-herencia',
+  'impuesto-segunda-categoria',
+  'renta-liquida',
+  'sueldo-liquido',
+  'horas-extra',
+  'indemnizacion-anos-servicio',
+  'finiquito',
+  'utm-clp',
+  'uf-clp',
+  'contribuciones',
+  'credito-cae',
+  'patente-comercial',
+  'sueldo-part-time',
+  'factor-hora-extra',
+  'tope-imponible-90-uf',
+  'sueldo-casa-particular',
+  'prenatal-postnatal',
+  'licencia-medica',
+  'seguro-cesantia',
+  'semana-corrida',
+  'aguinaldo',
+  'capacidad-credito-hipotecario',
+  'plusvalia',
+  'compras-internacionales',
+  'real-brasileno-clp',
+  'sol-peruano-clp',
+  'trabajo-en-feriado',
+  'valor-hora-trabajo',
+  'costo-viaje',
+  'auto-electrico-vs-bencina',
+  'peso-argentino-clp',
+  'operacion-renta',
+  'permiso-circulacion',
+  'dias-habiles',
+  'dias-administrativos',
+  'pension-alimenticia',
+  'conversor-divisas',
+  'puntaje-ponderado-paes',
+  'puntaje-nem-ranking',
+  'peso-colombiano-clp',
+  'peso-mexicano-clp',
+  'boliviano-clp',
+  'comparador-afp',
+  'ipc',
+  'validador-rut',
 ];
 
 describe('getQuickAnswer', () => {
@@ -67,7 +131,10 @@ describe('getQuickAnswer', () => {
     expect(qa.lead).toContain(serie);
     expect(qa.lead).toContain('referencial');
     expect(qa.lead).toContain('comisión');
-    expect(qa.leadParts).toContainEqual({ text: 'Banco Central', href: 'https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx' });
+    expect(qa.leadParts).toContainEqual({
+      text: 'Banco Central',
+      href: 'https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx',
+    });
   });
 
   it('compras usa umbral, IVA y arancel del módulo y fuentes oficiales', () => {
@@ -77,11 +144,20 @@ describe('getQuickAnswer', () => {
     expect(qa.lead).toContain(`${DERECHO_AD_VALOREM_GENERAL} %`);
     expect(qa.lead).toContain('origen acreditado');
     expect(qa.leadParts).toContainEqual({ text: 'Aduanas', href: FUENTE_ADUANAS });
-    expect(qa.leadParts).toContainEqual({ text: 'SII', href: 'https://www.sii.cl/destacados/iva_bienes/index.html' });
+    expect(qa.leadParts).toContainEqual({
+      text: 'SII',
+      href: 'https://www.sii.cl/destacados/iva_bienes/index.html',
+    });
   });
 
   it('admisión usa las constantes y el ejemplo calculado con la tabla NEM', () => {
-    const nem = calculatePuntajeNemRanking({ grupoNem: 'a', prom1: 6.2, prom2: 6.3, prom3: 6.3, prom4: 6.3 });
+    const nem = calculatePuntajeNemRanking({
+      grupoNem: 'a',
+      prom1: 6.2,
+      prom2: 6.3,
+      prom3: 6.3,
+      prom4: 6.3,
+    });
     const qa = getQuickAnswer('puntaje-nem-ranking', CTX)!;
     expect(qa.lead).toContain(`${nem.puntajeNem} puntos`);
     expect(qa.lead).toContain(nem.promedioNem.toLocaleString('es-CL'));
@@ -89,13 +165,17 @@ describe('getQuickAnswer', () => {
     expect(getQuickAnswer('puntaje-ponderado-paes', CTX)!.lead).toContain(`${PAES.pesoMinimoM2} %`);
   });
 
-  it.each(['conversor-divisas', 'plusvalia', 'puntaje-ponderado-paes', 'puntaje-nem-ranking'])('%s conserva el texto concatenado y fuentes oficiales', (id) => {
-    const qa = getQuickAnswer(id, CTX)!;
-    expect(qa.leadParts!.map((p) => typeof p === 'string' ? p : p.text).join('')).toBe(qa.lead);
-    const links = qa.leadParts!.filter((p) => typeof p !== 'string');
-    expect(links.length).toBeGreaterThan(0);
-    for (const link of links) expect(link.href).toMatch(/^https:\/\/(si3.bcentral.cl|www.sii.cl|demre.cl)\//);
-  });
+  it.each(['conversor-divisas', 'plusvalia', 'puntaje-ponderado-paes', 'puntaje-nem-ranking'])(
+    '%s conserva el texto concatenado y fuentes oficiales',
+    (id) => {
+      const qa = getQuickAnswer(id, CTX)!;
+      expect(qa.leadParts!.map((p) => (typeof p === 'string' ? p : p.text)).join('')).toBe(qa.lead);
+      const links = qa.leadParts!.filter((p) => typeof p !== 'string');
+      expect(links.length).toBeGreaterThan(0);
+      for (const link of links)
+        expect(link.href).toMatch(/^https:\/\/(si3.bcentral.cl|www.sii.cl|demre.cl)\//);
+    },
+  );
 
   it('divisas solo anuncia las monedas soportadas y plusvalía conserva sus constantes', () => {
     const lead = getQuickAnswer('conversor-divisas', CTX)!.lead;
@@ -123,23 +203,36 @@ describe('getQuickAnswer', () => {
   });
 
   it('recargos y permiso usan las mismas constantes que los módulos', () => {
-    const feriado = calculateTrabajoEnFeriado({ sueldoBruto: INGRESO_MINIMO.mensual, horasTrabajadas: 1 });
+    const feriado = calculateTrabajoEnFeriado({
+      sueldoBruto: INGRESO_MINIMO.mensual,
+      horasTrabajadas: 1,
+    });
     expect(feriado.recargo).toBe(HORAS_EXTRA.recargo_normal);
     for (const id of ['trabajo-en-feriado', 'valor-hora-trabajo']) {
       expect(getQuickAnswer(id, CTX)!.lead).toContain(`${feriado.recargo}%`);
     }
-    const permiso = calculatePermisoCirculacion({ valorVehiculo: 0, electricoHibridoElegible: false });
+    const permiso = calculatePermisoCirculacion({
+      valorVehiculo: 0,
+      electricoHibridoElegible: false,
+    });
     expect(permiso.utmEneroCLP).toBe(PERMISO_CIRCULACION.utmEneroCLP);
-    expect(getQuickAnswer('permiso-circulacion', CTX)!.lead).toContain(formatCLP(permiso.utmEneroCLP));
+    expect(getQuickAnswer('permiso-circulacion', CTX)!.lead).toContain(
+      formatCLP(permiso.utmEneroCLP),
+    );
   });
 
   it('pisos de alimentos coinciden con constantes y módulo, no con un porcentaje del sueldo', () => {
     const lead = getQuickAnswer('pension-alimenticia', CTX)!.lead;
     for (const numeroHijos of [1, 2]) {
-      const pension = calculatePensionAlimenticia({ sueldoBruto: 0, numeroHijos, tieneOtroIngreso: false });
-      const porcentaje = numeroHijos === 1
-        ? PENSION_ALIMENTOS.minimo_imm_un_hijo
-        : PENSION_ALIMENTOS.minimo_imm_dos_o_mas_por_hijo;
+      const pension = calculatePensionAlimenticia({
+        sueldoBruto: 0,
+        numeroHijos,
+        tieneOtroIngreso: false,
+      });
+      const porcentaje =
+        numeroHijos === 1
+          ? PENSION_ALIMENTOS.minimo_imm_un_hijo
+          : PENSION_ALIMENTOS.minimo_imm_dos_o_mas_por_hijo;
       expect(pension.porcentajeMinimoPorHijo).toBe(porcentaje);
       expect(lead).toContain(`${porcentaje}%`);
     }
@@ -189,6 +282,9 @@ describe('getQuickAnswer', () => {
         // h1 es opcional (seguro-cesantia mantiene calculator.name).
         ...(qa?.h1 !== undefined ? [qa.h1] : []),
         ...(qa?.shortAnswers?.flatMap((a) => [a.question, a.answer]) ?? []),
+        ...(qa?.topTable ? [qa.topTable.title, qa.topTable.caption] : []),
+        ...(qa?.topTable?.headers ?? []),
+        ...(qa?.topTable?.rows.flat() ?? []),
         ...(qa?.example?.headers ?? []),
         ...(qa?.example?.rows.flat() ?? []),
       ];
@@ -196,6 +292,133 @@ describe('getQuickAnswer', () => {
         expect(cell, `${id} contiene NaN/undefined`).not.toMatch(/NaN|undefined/);
       }
     }
+  });
+
+  it('hipotecario: escenarios calculados y dividendos base sin cargos inventados', () => {
+    const qa = getQuickAnswer('credito-hipotecario', CTX)!;
+    expect(qa.example!.rows).toHaveLength(3);
+    expect(qa.example!.rows[0]).toEqual([
+      '2.000 UF',
+      'Sin pie',
+      '25 años',
+      '11,12 UF',
+      formatCLP(Math.round(11.12 * CTX.uf)),
+    ]);
+    expect(qa.example!.caption).toContain('no incluyen seguros');
+    expect(qa.lead).toContain('No incluye seguros, CAE contractual ni aprobación bancaria');
+  });
+
+  it('sueldo líquido: tabla de conceptos con tasas, condiciones y topes del módulo', () => {
+    const table = getQuickAnswer('sueldo-liquido', CTX)!.topTable!;
+    expect(table.rows.map((row) => row[0])).toEqual([
+      'AFP',
+      'FONASA',
+      'Isapre',
+      'Seguro de cesantía',
+      'Impuesto único',
+    ]);
+    expect(table.rows[0][1]).toContain('10% + comisión');
+    expect(table.rows[2][2]).toContain('salud deducible del IUSC');
+    expect(table.rows[2][2]).toContain(
+      `${SALUD.fonasa.tasa}% de ${formatUF(TOPE_IMPOSITIVO.afp_salud, 0)}`,
+    );
+    expect(table.rows[2][2]).toContain(
+      formatUF((SALUD.fonasa.tasa / 100) * TOPE_IMPOSITIVO.afp_salud, 1),
+    );
+    expect(table.rows[2][2]).toContain('6,3 UF');
+    expect(table.rows[3][1]).toContain('0,6%');
+    expect(table.rows[3][1]).toContain('contrato indefinido');
+    expect(table.rows[4][2]).toContain('después de AFP, salud y cesantía');
+  });
+
+  it('sueldo líquido: ancla durable, respuesta autocontenida y revisión con fuentes', () => {
+    const qa = getQuickAnswer('sueldo-liquido', CTX)!;
+    const wordCount = qa.lead.trim().split(/\s+/).length;
+
+    expect(qa.h1).toBe('Calcular sueldo líquido: calculadora de bruto a líquido');
+    expect(qa.anchorId).toBe('como-calcular-sueldo-liquido-2026');
+    expect(wordCount).toBeGreaterThanOrEqual(40);
+    expect(wordCount).toBeLessThanOrEqual(60);
+    expect(qa.lead).toContain('10% de AFP más su comisión');
+    expect(qa.lead).toContain('0,6% de seguro de cesantía');
+    expect(qa.lead).toContain('No uses un porcentaje fijo');
+    expect(qa.topTable!.reviewNote).toContain('29 de noviembre de 2026');
+    expect(qa.topTable!.reviewNote).toContain('no existe un porcentaje fijo');
+    expect(qa.topTable!.sources).toEqual(
+      expect.arrayContaining([
+        {
+          text: 'Superintendencia de Pensiones — cotizaciones y comisiones',
+          href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+        },
+        {
+          text: 'SII — Impuesto único de segunda categoría',
+          href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+        },
+        { text: 'Metodología', href: '/metodologia' },
+        { text: 'Reportar una corrección', href: '/metodologia#reportar-correccion' },
+      ]),
+    );
+    expect(qa.example!.caption).toContain('AFP Habitat (1,27%), Fonasa 7%');
+    expect(qa.example!.reviewNote).toContain('calculateSueldoLiquido');
+    expect(qa.example!.reviewNote).toContain('29 de noviembre de 2026');
+    expect(qa.example!.sources).toEqual(qa.topTable!.sources);
+  });
+
+  it('comparador AFP: siete líquidos y diferencias derivados con el mismo bruto', () => {
+    const qa = getQuickAnswer('comparador-afp', CTX)!;
+    const resultados = (Object.keys(AFP) as (keyof typeof AFP)[])
+      .map((afp) => ({
+        afp,
+        resultado: calculateSueldoLiquido({
+          sueldoBruto: 1_000_000,
+          afp,
+          saludTipo: 'fonasa',
+          contratoIndefinido: true,
+          valorUF: CTX.uf,
+          valorUTM: CTX.utm,
+        }),
+      }))
+      .sort((a, b) => AFP[a.afp].comision - AFP[b.afp].comision);
+    const liquidoUno = resultados.find(({ afp }) => afp === 'uno')!.resultado.liquido;
+
+    expect(resultados).toHaveLength(7);
+    expect(resultados.every(({ resultado }) => resultado.descuentos.impuesto === 0)).toBe(true);
+    expect(qa.example!.title).toBe('Mismo bruto, distinta AFP');
+    expect(qa.example!.headers).toEqual([
+      'AFP',
+      'Comisión',
+      'Descuento AFP total',
+      'Líquido estimado',
+      'Diferencia frente a Uno',
+    ]);
+    expect(qa.example!.rows).toEqual(
+      resultados.map(({ afp, resultado }) => [
+        AFP[afp].nombre,
+        formatPercentage(AFP[afp].comision, 2),
+        formatCLP(resultado.descuentos.afp),
+        formatCLP(resultado.liquido),
+        formatCLP(resultado.liquido - liquidoUno),
+      ]),
+    );
+    expect(qa.example!.caption).toContain('Fonasa, contrato indefinido');
+    expect(qa.example!.caption).toContain('sin bonos ni otros descuentos');
+    expect(qa.example!.caption).toContain('IUSC $0 en los siete casos');
+    expect(qa.example!.caption).toContain('no es una recomendación de AFP');
+    expect(qa.example!.caption).toContain('rentabilidad, servicio o pensión futura');
+    expect(qa.example!.reviewNote).toContain('29 de noviembre de 2026');
+    expect(qa.example!.sources).toEqual(
+      expect.arrayContaining([
+        {
+          text: 'Superintendencia de Pensiones — comisiones',
+          href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+        },
+        {
+          text: 'Comparador de AFP',
+          href: '/calculadoras/calculadora-comparador-afp',
+        },
+        { text: 'Metodología', href: '/metodologia' },
+      ]),
+    );
   });
 
   it('uf-clp (E-018): 20 montos, fila 1.000 UF generada y lead según frescura', () => {
@@ -217,7 +440,11 @@ describe('getQuickAnswer', () => {
     const fila200 = fresca.shortAnswers!.find((qa) => qa.question.includes('200 UF'))!;
     expect(fila200.answer).toContain(formatCLP(Math.round(200 * CTX.uf)));
 
-    const vieja = getQuickAnswer('uf-clp', { ...CTX, ufFecha: '2026-10-25T03:00:00.000Z', ufFresca: false })!;
+    const vieja = getQuickAnswer('uf-clp', {
+      ...CTX,
+      ufFecha: '2026-10-25T03:00:00.000Z',
+      ufFresca: false,
+    })!;
     expect(vieja.lead).not.toContain('Hoy');
     expect(vieja.lead.startsWith('Valor de referencia: la UF del 25-10-2026')).toBe(true);
     expect(vieja.example!.caption).not.toContain('Banco Central');
@@ -245,7 +472,12 @@ describe('getQuickAnswer', () => {
     });
     const r = calculateIPC({ monto: 100_000, mesInicial: dicAnterior, mesFinal: IPC_ULTIMO_MES });
     expect(qa.example!.rows[0]).toEqual(['$100.000', formatCLP(r.montoReajustado)]);
-    expect(qa.lead).toContain(ipcIndiceMes(IPC_ULTIMO_MES)!.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    expect(qa.lead).toContain(
+      ipcIndiceMes(IPC_ULTIMO_MES)!.toLocaleString('es-CL', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }),
+    );
     expect(qa.lead).toContain(formatPercentage(esperadas[2]));
   });
 
@@ -300,7 +532,9 @@ describe('getQuickAnswer', () => {
       const qa = getQuickAnswer('sueldo-part-time', CTX)!;
       const row = qa.example!.rows.find((r) => r[0] === '20 horas')!;
       expect(row[1]).toBe('Parcial: mínimo proporcional');
-      expect(row[2]).toBe(formatCLP(Math.round((INGRESO_MINIMO.mensual * 20) / JORNADA_LEGAL.actual)));
+      expect(row[2]).toBe(
+        formatCLP(Math.round((INGRESO_MINIMO.mensual * 20) / JORNADA_LEGAL.actual)),
+      );
     });
 
     it('36 h → jornada intermedia con IMM íntegro (no proporcional)', () => {
@@ -326,7 +560,12 @@ describe('getQuickAnswer', () => {
       const qa = getQuickAnswer('sueldo-part-time', CTX)!;
       const row20 = qa.example!.rows.find((r) => r[0] === '20 horas')!;
       expect(row20[2]).toBe('$263.597');
-      expect(qa.example!.rows.at(-1)).toEqual(['42 horas', 'Completa (vigente)', '$553.553', '$3.075']);
+      expect(qa.example!.rows.at(-1)).toEqual([
+        '42 horas',
+        'Completa (vigente)',
+        '$553.553',
+        '$3.075',
+      ]);
       expect(qa.example!.caption).toContain('42 horas desde el 26 de abril de 2026');
       expect(qa.example!.caption).toContain('baja a 40 horas el 26 de abril de 2028');
       expect(qa.example!.caption).toContain('hasta 41 horas');

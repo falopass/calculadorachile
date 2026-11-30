@@ -14,6 +14,7 @@ import type { Calculator } from '@/types/calculator';
 const RELATED_BY_SLUG: Record<string, string[]> = {
   // Tributario (IVA sangra imp sin clic)
   'calculadora-iva': [
+    'calculadora-porcentaje',
     'calculadora-boleta-honorarios',
     'calculadora-utm-clp',
     'calculadora-ppm',
@@ -218,6 +219,7 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-costo-tag',
   ],
   'calculadora-credito-automotriz': [
+    'calculadora-credito-consumo',
     'calculadora-permiso-circulacion',
     'calculadora-credito-hipotecario',
     'calculadora-costo-tag',
