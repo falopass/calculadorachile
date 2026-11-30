@@ -59,6 +59,7 @@ export interface MindicadorValores {
     uf: string | null;
     utm: string | null;
     dolar: string | null;
+    euro?: string | null;
   };
 }
 
@@ -162,6 +163,7 @@ async function requestMindicadorValores(): Promise<MindicadorValores> {
       uf: data.uf?.fecha ?? null,
       utm: data.utm?.fecha ?? null,
       dolar: data.dolar?.fecha ?? null,
+      euro: data.euro?.fecha ?? null,
     },
   };
 }

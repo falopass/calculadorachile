@@ -5,6 +5,7 @@
 import { fetchBCentral, fetchLatestEntry, type BCentralCredentials } from '@/lib/api/bcentral';
 import { BCENTRAL_CODES } from '@/lib/api/codigos';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
+import { fetchMindicadorValores } from '@/lib/api/mindicador';
 import { writeLastLiveValues } from '@/lib/api/current-values';
 import { currentValuesFromOfficialDocument } from './current-values';
 import { fetchCmfIpcSerie, fetchCmfLatest, fetchCmfTmc } from './cmf';
@@ -49,7 +50,7 @@ function mk(
   key: IndicadorOficialKey,
   valor: number,
   fecha: string,
-  fuente: 'cmf' | 'bcentral' | 'fallback',
+  fuente: 'cmf' | 'bcentral' | 'mindicador' | 'fallback',
   unidad: string,
   frecuencia: 'diaria' | 'mensual',
   detalle?: string,
@@ -66,8 +67,10 @@ function mk(
         ? 'Comisión para el Mercado Financiero (CMF)'
         : fuente === 'bcentral'
           ? 'Banco Central de Chile'
-          : 'snapshot local de último valor válido',
-    fuenteUrl: fuente === 'cmf' ? CMF_URL : fuente === 'bcentral' ? BCCH_URL : 'https://calculadorachile.cl/metodologia',
+          : fuente === 'mindicador'
+            ? 'mindicador.cl'
+            : 'snapshot local de último valor válido',
+    fuenteUrl: fuente === 'cmf' ? CMF_URL : fuente === 'bcentral' ? BCCH_URL : fuente === 'mindicador' ? 'https://mindicador.cl/' : 'https://calculadorachile.cl/metodologia',
     unidad,
     frecuencia,
     detalle,
@@ -82,14 +85,15 @@ interface SerieConfig {
   unidad: string;
   frecuencia: 'diaria' | 'mensual';
   detalle?: string;
+  mindicador?: 'uf' | 'utm' | 'dolar' | 'euro';
 }
 
 const CONFIG: SerieConfig[] = [
-  { key: 'uf', cmf: 'uf', bcentral: BCENTRAL_CODES.UF_DIARIO, unidad: 'CLP', frecuencia: 'diaria' },
-  { key: 'utm', cmf: 'utm', bcentral: BCENTRAL_CODES.UTM_MENSUAL, unidad: 'CLP', frecuencia: 'mensual' },
-  { key: 'dolar', cmf: 'dolar', bcentral: BCENTRAL_CODES.DOLAR_OBSERVADO, unidad: 'CLP por dólar', frecuencia: 'diaria' },
+  { key: 'uf', cmf: 'uf', bcentral: BCENTRAL_CODES.UF_DIARIO, mindicador: 'uf', unidad: 'CLP', frecuencia: 'diaria' },
+  { key: 'utm', cmf: 'utm', bcentral: BCENTRAL_CODES.UTM_MENSUAL, mindicador: 'utm', unidad: 'CLP', frecuencia: 'mensual' },
+  { key: 'dolar', cmf: 'dolar', bcentral: BCENTRAL_CODES.DOLAR_OBSERVADO, mindicador: 'dolar', unidad: 'CLP por dólar', frecuencia: 'diaria' },
   { key: 'dolarVenta', bcentral: BCENTRAL_CODES.DOLAR_VENTA, unidad: 'CLP por dólar', frecuencia: 'diaria' },
-  { key: 'euro', cmf: 'euro', bcentral: BCENTRAL_CODES.EURO_OBSERVADO, unidad: 'CLP por euro', frecuencia: 'diaria' },
+  { key: 'euro', cmf: 'euro', bcentral: BCENTRAL_CODES.EURO_OBSERVADO, mindicador: 'euro', unidad: 'CLP por euro', frecuencia: 'diaria' },
   { key: 'pesoArgentino', bcentral: BCENTRAL_CODES.PESO_ARGENTINO, unidad: 'CLP por peso argentino', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal referencial BCCh F072.CLP.ARS.N.O.D' },
   { key: 'realBrasileno', bcentral: BCENTRAL_CODES.REAL_BRASILENO, unidad: 'CLP por real', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal referencial BCCh F072.CLP.BRL.N.O.D' },
   { key: 'solPeruano', bcentral: BCENTRAL_CODES.SOL_PERUANO, unidad: 'CLP por sol', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal referencial BCCh F072.CLP.PEN.N.O.D' },
@@ -189,6 +193,13 @@ export async function updateOfficialData(env: OfficialEnv = {}): Promise<Officia
   const indicadores: OfficialDataDocument['indicadores'] = { ...(previous?.indicadores ?? {}) };
   let cmfOk = false;
   let bcentralOk = false;
+  let mindicadorOk = false;
+  let mindicadorConsultado = false;
+  let mindicadorPromise: ReturnType<typeof fetchMindicadorValores> | null = null;
+  const mindicador = () => {
+    mindicadorPromise ??= fetchMindicadorValores();
+    return mindicadorPromise;
+  };
 
   await Promise.all(
     CONFIG.map(async (cfg) => {
@@ -208,6 +219,16 @@ export async function updateOfficialData(env: OfficialEnv = {}): Promise<Officia
           bcentralOk = true;
           const serie = cfg.key === 'ipcMensual' || cfg.key === 'imacec' ? await serieRecienteBCentral(cfg.bcentral, credentials, 24) : undefined;
           next = mk(cfg.key, row.valor, row.fecha, 'bcentral', cfg.unidad, cfg.frecuencia, cfg.detalle, serie);
+        }
+      }
+      if (!next && cfg.mindicador) {
+        mindicadorConsultado = true;
+        const row = await mindicador();
+        const valor = row[cfg.mindicador];
+        if (valor != null) {
+          mindicadorOk = true;
+          const fecha = row.fechas[cfg.mindicador] ?? row.asOf;
+          if (fecha) next = mk(cfg.key, valor, fecha, 'mindicador', cfg.unidad, cfg.frecuencia, cfg.detalle);
         }
       }
       if (!next && !indicadores[cfg.key]) {
@@ -242,6 +263,7 @@ export async function updateOfficialData(env: OfficialEnv = {}): Promise<Officia
     credentials.user && credentials.pass
       ? { fuente: 'Banco Central SIETE', estado: bcentralOk ? 'ok' : 'error', ultimoExito: bcentralOk ? new Date().toISOString() : undefined, mensaje: bcentralOk ? undefined : 'sin datos válidos' }
       : { fuente: 'Banco Central SIETE', estado: 'sin_credenciales', mensaje: 'BCENTRAL_USER/BCENTRAL_PASS no configuradas' },
+    { fuente: 'mindicador.cl', estado: mindicadorOk ? 'ok' : mindicadorConsultado ? 'error' : 'sin_datos', ultimoExito: mindicadorOk ? new Date().toISOString() : undefined, mensaje: mindicadorOk ? undefined : mindicadorConsultado ? 'sin datos válidos' : 'no requerido: CMF o BCentral entregaron los valores' },
   );
 
   const doc: OfficialDataDocument = {

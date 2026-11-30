@@ -82,9 +82,14 @@ async function buildEmbedResponse(): Promise<Response> {
  */
 export async function GET(request: Request) {
   const cache = workersCache();
+  // Los iframes de terceros pueden agregar query strings de cache-busting;
+  // el documento no depende de ellas, así que no deben fragmentar la caché.
+  const cacheUrl = new URL(request.url);
+  cacheUrl.search = '';
+  const cacheKey = new Request(cacheUrl.toString(), { method: 'GET' });
   if (cache) {
     try {
-      const cached = await cache.match(request);
+      const cached = await cache.match(cacheKey);
       if (cached) return cacheableResponse(cached, true);
     } catch {
       // Cache API es optimización; nunca bloquea el widget.
@@ -95,7 +100,7 @@ export async function GET(request: Request) {
   const degraded = response.headers.get('Cache-Control')?.includes('s-maxage=120') ?? false;
   if (cache && !degraded) {
     try {
-      const put = cache.put(request, response.clone());
+      const put = cache.put(cacheKey, response.clone());
       try {
         getCloudflareContext().ctx.waitUntil(put);
       } catch {
