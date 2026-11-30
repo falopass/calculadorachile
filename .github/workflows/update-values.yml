@@ -36,7 +36,6 @@ jobs:
         env:
           BCENTRAL_USER: ${{ secrets.BCENTRAL_USER }}
           BCENTRAL_PASS: ${{ secrets.BCENTRAL_PASS }}
-          CMF_API_KEY: ${{ secrets.CMF_API_KEY }}
         run: node scripts/update-values.mjs
 
       - name: Commit si hay cambios
