@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { useLiveValues, type LiveValues } from '@/lib/hooks/useLiveValues';
 import { INGRESO_MINIMO } from '@/lib/values/constants';
+import BasicCalculator from '@/components/home/BasicCalculator';
 
 /**
  * OfficialValuesBlock — Bloque 1 de la home.
@@ -57,16 +58,30 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
 
   return (
     <section className="border-b border-[var(--border)]">
-      <div className="container-base py-8 md:py-10">
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--foreground-muted)]">
+      <div className="container-base py-6 md:py-8">
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(320px,390px)] lg:gap-10">
+          <div className="max-w-2xl lg:pt-5">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--foreground-secondary)]">
+              Operaciones básicas y cálculos chilenos
+            </p>
+
+            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.02em] text-[var(--foreground)] md:text-5xl">
+              Calculadora online para Chile 2026
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-7 text-[var(--foreground-secondary)]">
+              Suma, resta, multiplica y divide en la calculadora básica. Para sueldo líquido,
+              finiquito, UF, IVA y otros cálculos en Chile, usa el buscador o el catálogo
+              especializado.
+            </p>
+          </div>
+
+          <BasicCalculator />
+        </div>
+
+        <h2 className="mt-8 text-sm font-semibold text-[var(--foreground)]">
           Indicadores de referencia
-        </p>
-
-        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.02em] text-[var(--foreground)] md:text-5xl">
-          Calculadora online para Chile 2026
-        </h1>
-
-        <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] md:grid-cols-4">
+        </h2>
+        <div className="mt-3 grid gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <div key={item.label} className="bg-[var(--surface)] p-5 md:p-6">
               <p className="text-xs font-medium uppercase tracking-wide text-[var(--foreground-muted)]">
