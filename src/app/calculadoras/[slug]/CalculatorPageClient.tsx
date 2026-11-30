@@ -17,7 +17,7 @@ import PremiumLoadingIndicator from '@/components/calculator/PremiumLoadingIndic
 import { useCalculationFn } from '@/lib/hooks/useCalculationFn';
 import type { ClusterLink } from '@/lib/seo/category-clusters';
 import type { LiveKind } from '@/lib/seo/live-value-title';
-import type { QuickAnswer } from '@/data/calculator-quick-answers';
+import type { QuickAnswer, QuickAnswerLink } from '@/data/calculator-quick-answers';
 
 /** Valor en vivo resuelto server-side (UTM/UF/dólar) para el bloque SSR. */
 export interface LiveValueBlock {
@@ -84,10 +84,54 @@ function buildSeoIntro(calculator: import('@/types/calculator').Calculator): str
     }
   })();
   const legalContext = calculator.faq?.[0]?.answer
-    ? calculator.faq[0].answer.split(/\. (?=[A-ZÁÉÍÓÚÑ¿¡«])/).slice(0, 2).join('. ').trim()
+    ? calculator.faq[0].answer
+        .split(/\. (?=[A-ZÁÉÍÓÚÑ¿¡«])/)
+        .slice(0, 2)
+        .join('. ')
+        .trim()
     : '';
 
   return `${baseDesc} Forma parte del catálogo de ${categoryText} de CalculaChile. Revisa la metodología, los supuestos, las limitaciones y las fuentes declaradas antes de usar la estimación.${legalContext ? ` ${legalContext}.` : ''}`;
+}
+
+function QuickAnswerTextLink({ link }: { link: QuickAnswerLink }) {
+  const isExternal = /^https?:\/\//.test(link.href);
+  return (
+    <a
+      href={link.href}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener' : undefined}
+      className="font-medium text-[var(--color-primary-600)] hover:underline"
+    >
+      {link.text}
+    </a>
+  );
+}
+
+function QuickAnswerReview({
+  reviewNote,
+  sources,
+}: {
+  reviewNote?: string;
+  sources?: QuickAnswerLink[];
+}) {
+  if (!reviewNote && (!sources || sources.length === 0)) return null;
+  return (
+    <div className="mt-3 space-y-1 text-xs leading-relaxed text-[var(--foreground-muted)]">
+      {reviewNote && <p>{reviewNote}</p>}
+      {sources && sources.length > 0 && (
+        <p>
+          Fuentes y recursos:{' '}
+          {sources.map((source, index) => (
+            <span key={source.href + index}>
+              {index > 0 && ' · '}
+              <QuickAnswerTextLink link={source} />
+            </span>
+          ))}
+        </p>
+      )}
+    </div>
+  );
 }
 
 function CalculatorLoadingState({
@@ -266,22 +310,13 @@ export default function CalculatorPageClient({
       )}
 
       {quickAnswer && (
-        <p className="mb-6 max-w-3xl text-sm leading-relaxed text-[var(--foreground-secondary)] sm:text-base">
+        <p
+          id={quickAnswer.anchorId}
+          className="mb-6 max-w-3xl text-sm leading-relaxed text-[var(--foreground-secondary)] sm:text-base"
+        >
           {quickAnswer.leadParts
             ? quickAnswer.leadParts.map((part, i) =>
-                typeof part === 'string' ? (
-                  part
-                ) : (
-                  <a
-                    key={i}
-                    href={part.href}
-                    target="_blank"
-                    rel="noopener"
-                    className="font-medium text-[var(--color-primary-600)] hover:underline"
-                  >
-                    {part.text}
-                  </a>
-                ),
+                typeof part === 'string' ? part : <QuickAnswerTextLink key={i} link={part} />,
               )
             : quickAnswer.lead}
         </p>
@@ -300,14 +335,7 @@ export default function CalculatorPageClient({
                 {qa.sources.map((src, i) => (
                   <span key={src.href + i}>
                     {i > 0 && ' · '}
-                    <a
-                      href={src.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="font-medium text-[var(--color-primary-600)] hover:underline"
-                    >
-                      {src.text}
-                    </a>
+                    <QuickAnswerTextLink link={src} />
                   </span>
                 ))}
               </p>
@@ -341,10 +369,7 @@ export default function CalculatorPageClient({
               </thead>
               <tbody>
                 {quickAnswer.topTable.rows.map((row, i) => (
-                  <tr
-                    key={i}
-                    className="border-b border-[var(--border)] last:border-0"
-                  >
+                  <tr key={i} className="border-b border-[var(--border)] last:border-0">
                     {row.map((cell, j) =>
                       j === 0 ? (
                         <th
@@ -368,6 +393,10 @@ export default function CalculatorPageClient({
               </tbody>
             </table>
           </div>
+          <QuickAnswerReview
+            reviewNote={quickAnswer.topTable.reviewNote}
+            sources={quickAnswer.topTable.sources}
+          />
         </section>
       )}
 
@@ -401,10 +430,7 @@ export default function CalculatorPageClient({
             </caption>
             <tbody>
               {liveValue.rows.map((row) => (
-                <tr
-                  key={row.label}
-                  className="border-b border-[var(--border)] last:border-0"
-                >
+                <tr key={row.label} className="border-b border-[var(--border)] last:border-0">
                   <th
                     scope="row"
                     className="py-2 pr-4 text-left font-medium text-[var(--foreground-secondary)]"
@@ -434,7 +460,7 @@ export default function CalculatorPageClient({
       {quickAnswer?.example && (
         <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:mt-10 md:p-6">
           <h2 className="text-lg font-semibold text-[var(--foreground)] md:text-xl">
-            Ejemplos calculados
+            {quickAnswer.example.title ?? 'Ejemplos calculados'}
           </h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[28rem] text-sm">
@@ -456,10 +482,7 @@ export default function CalculatorPageClient({
               </thead>
               <tbody>
                 {quickAnswer.example.rows.map((row, i) => (
-                  <tr
-                    key={i}
-                    className="border-b border-[var(--border)] last:border-0"
-                  >
+                  <tr key={i} className="border-b border-[var(--border)] last:border-0">
                     {row.map((cell, j) =>
                       j === 0 ? (
                         <th
@@ -483,6 +506,10 @@ export default function CalculatorPageClient({
               </tbody>
             </table>
           </div>
+          <QuickAnswerReview
+            reviewNote={quickAnswer.example.reviewNote}
+            sources={quickAnswer.example.sources}
+          />
         </section>
       )}
 

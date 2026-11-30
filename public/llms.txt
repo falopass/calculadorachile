@@ -1,6 +1,8 @@
 # CalculaChile
 
 > CalculaChile es un sitio chileno de calculadoras laborales, tributarias, previsionales y financieras. Cada cálculo muestra sus supuestos y cita fuentes oficiales: Banco Central de Chile, SII, Dirección del Trabajo, SUSESO, IPS / ChileAtiende, MINVU y Superintendencia de Pensiones. Los indicadores (UF, UTM, dólar observado) se muestran en su valor vigente.
+>
+> Revisión editorial: 29 de noviembre de 2026.
 
 ## Calculadoras principales
 
@@ -8,7 +10,7 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 
 ### Sueldo y remuneraciones
 
-- [Sueldo líquido](https://calculadorachile.cl/calculadoras/calculadora-sueldo-liquido): de bruto a líquido con AFP, salud, seguro de cesantía e impuesto único.
+- [Sueldo líquido](https://calculadorachile.cl/calculadoras/calculadora-sueldo-liquido#como-calcular-sueldo-liquido-2026): respuesta directa y cálculo de bruto a líquido con AFP, salud, seguro de cesantía e impuesto único.
 - [Licencia médica](https://calculadorachile.cl/calculadoras/calculadora-licencia-medica): subsidio diario desde la remuneración neta, mínimo legal y días pagados según la duración.
 - [Sueldo part time](https://calculadorachile.cl/calculadoras/calculadora-sueldo-part-time): mínimo legal para jornadas de 30 horas o menos y valor hora.
 - [Sueldo trabajadora de casa particular (nana)](https://calculadorachile.cl/calculadoras/calculadora-sueldo-casa-particular): mínimo legal puertas adentro o afuera, líquido y costo del empleador (1,11% indemnización a todo evento y 3% cesantía).
@@ -110,6 +112,7 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 
 ### Servicios y trámites
 
+- [Widget de indicadores](https://calculadorachile.cl/widget): versión pública integrable de los indicadores del sitio.
 - [Días hábiles](https://calculadorachile.cl/calculadoras/calculadora-dias-habiles): días hábiles entre dos fechas o vencimiento de un plazo, descontando feriados.
 - [Crédito de consumo](https://calculadorachile.cl/calculadoras/calculadora-credito-consumo): cuota, intereses y costo total, comparando la tasa con la TMC de la CMF.
 

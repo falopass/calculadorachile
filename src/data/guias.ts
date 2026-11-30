@@ -597,7 +597,7 @@ export const guias: Guia[] = [
       'dólar observado',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-10-29',
+    updatedAt: '2026-11-29',
     readingTime: 19,
     relatedCalculators: [
       'calculadora-uf-clp',
@@ -721,6 +721,15 @@ export const guias: Guia[] = [
 <tr><td>TPM</td><td><a href="https://www.bcentral.cl/web/banco-central/areas/politica-monetaria/tasa-de-politica-monetaria" target="_blank" rel="noopener">Banco Central</a></td><td>Según Reunión de Política Monetaria</td></tr>
 <tr><td>TMC</td><td><a href="https://www.cmfchile.cl/portal/principal/613/w3-propertyvalue-19272.html" target="_blank" rel="noopener">CMF</a></td><td>Publicaciones por período y tipo de operación</td></tr>
 </tbody></table>
+
+<h3>Fecha y procedencia: qué conservar junto a cada dato</h3>
+<table><thead><tr><th>Dato</th><th>Valor que debe renderizarse</th><th>Fecha que debe mostrarse</th><th>Qué no hacer</th></tr></thead><tbody>
+<tr><td>UF</td><td>Valor entregado por la fuente ganadora, con procedencia del <a href="https://si3.bcentral.cl/indicadoressiete/secure/indicadoresdiarios.aspx" target="_blank" rel="noopener">Banco Central</a></td><td>Día de observación de esa fuente</td><td>No usar la hora del render como si fuera la observación.</td></tr>
+<tr><td>UTM</td><td>Valor del mes entregado por la fuente ganadora, contrastable con el <a href="https://www.sii.cl/valores_y_fechas/utm/utm2026.htm" target="_blank" rel="noopener">SII</a></td><td>Mes o fecha de vigencia informada</td><td>No asumir que <code>updatedAt</code> es la fecha legal.</td></tr>
+<tr><td>IMM</td><td>Tramo vigente del calendario legal publicado por la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60141.html" target="_blank" rel="noopener">Dirección del Trabajo</a></td><td>Fecha <code>vigente_desde</code> del tramo</td><td>No proyectar un reajuste todavía no publicado.</td></tr>
+<tr><td>Comisión AFP</td><td>Tabla revisada de la <a href="https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html" target="_blank" rel="noopener">Superintendencia de Pensiones</a></td><td>Fecha de revisión documentada</td><td>No copiarla a texto aislado sin actualización.</td></tr>
+</tbody></table>
+<p><strong>Revisión específica de esta tabla:</strong> 29 de noviembre de 2026. Se revisó cómo presentar la procedencia y la fecha de estos datos; esta actualización no constituye una revalidación integral del resto de la guía.</p>
 
 <h3>Cómo leer el dato mostrado por CalculaChile</h3>
 <p>El sitio intenta resolver valores con prioridad de fuente del Banco Central, luego Mindicador y finalmente un snapshot local de respaldo. La automatización del repositorio actualiza ese snapshot, pero una API puede fallar o el archivo puede tener una fecha anterior. Por eso cada resultado debe mostrar <strong>fecha de observación y origen</strong>; “en vivo” y “fallback” no tienen la misma fuerza para firmar una escritura o pagar una multa.</p>

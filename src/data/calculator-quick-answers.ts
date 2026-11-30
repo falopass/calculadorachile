@@ -13,7 +13,7 @@
 // catálogo o los artículos/guías del repo.
 // ============================================
 
-import { formatCLP, formatPercentage } from '@/lib/formatters';
+import { formatCLP, formatPercentage, formatUF } from '@/lib/formatters';
 import {
   formatCLP2,
   formatDDMMYYYY,
@@ -105,6 +105,8 @@ export type QuickAnswerPart = string | QuickAnswerLink;
 export interface QuickAnswer {
   /** H1 de la página; si se omite se usa `calculator.name`. */
   h1?: string;
+  /** Ancla durable del bloque de respuesta directa. */
+  anchorId?: string;
   /** Párrafo con la respuesta directa, bajo el header (texto plano). */
   lead: string;
   /**
@@ -120,9 +122,13 @@ export interface QuickAnswer {
   }[];
   /** Ejemplo representativo renderizado como tabla con caption. */
   example?: {
+    title?: string;
     caption: string;
     headers: string[];
     rows: string[][];
+    /** Supuestos, procedencia, limitación y fecha de revisión visible. */
+    reviewNote?: string;
+    sources?: QuickAnswerLink[];
   };
   /**
    * Tabla corta en la parte superior (bajo el lead y las respuestas
@@ -134,6 +140,9 @@ export interface QuickAnswer {
     caption: string;
     headers: string[];
     rows: string[][];
+    /** Supuestos, limitación y fecha de revisión visible. */
+    reviewNote?: string;
+    sources?: QuickAnswerLink[];
   };
 }
 
@@ -395,16 +404,34 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'comparador-afp': {
-      const orden = Object.values(AFP).sort((a, b) => a.comision - b.comision);
-      const rows = orden.map((a) => [
-        a.nombre,
-        formatPercentage(a.comision, 2),
-        formatCLP(Math.round(1_000_000 * (a.comision / 100))),
+      const resultados = (Object.keys(AFP) as (keyof typeof AFP)[])
+        .map((afp) => ({
+          afp,
+          resultado: calculateSueldoLiquido({
+            sueldoBruto: 1_000_000,
+            afp,
+            saludTipo: 'fonasa',
+            contratoIndefinido: true,
+            valorUF: ctx.uf,
+            valorUTM: ctx.utm,
+          }),
+        }))
+        .sort((a, b) => AFP[a.afp].comision - AFP[b.afp].comision);
+      const liquidoUno = resultados.find(({ afp }) => afp === 'uno')!.resultado.liquido;
+      const rows = resultados.map(({ afp, resultado }) => [
+        AFP[afp].nombre,
+        formatPercentage(AFP[afp].comision, 2),
+        formatCLP(resultado.descuentos.afp),
+        formatCLP(resultado.liquido),
+        formatCLP(resultado.liquido - liquidoUno),
       ]);
+      const iusc = resultados.every(({ resultado }) => resultado.descuentos.impuesto === 0)
+        ? `IUSC ${formatCLP(resultados[0].resultado.descuentos.impuesto)} en los siete casos`
+        : 'IUSC derivado con la UTM del contexto para cada caso';
       return {
         h1: 'Comparador de comisiones AFP 2026: ¿cuál es la más barata?',
         ...withLinks([
-          `La AFP más barata de Chile es AFP ${orden[0].nombre}, con una comisión de ${formatPercentage(orden[0].comision, 2)} del sueldo imponible, seguida de AFP ${orden[1].nombre} con ${formatPercentage(orden[1].comision, 2)}. Las más caras son ${orden.at(-1)!.nombre} (${formatPercentage(orden.at(-1)!.comision, 2)}) y ${orden.at(-2)!.nombre} junto a ${orden.at(-3)!.nombre} (${formatPercentage(orden.at(-2)!.comision, 2)}). Son las comisiones vigentes publicadas por la `,
+          `La AFP más barata de Chile es AFP ${AFP[resultados[0].afp].nombre}, con una comisión de ${formatPercentage(AFP[resultados[0].afp].comision, 2)} del sueldo imponible, seguida de AFP ${AFP[resultados[1].afp].nombre} con ${formatPercentage(AFP[resultados[1].afp].comision, 2)}. Las más caras son ${AFP[resultados.at(-1)!.afp].nombre} (${formatPercentage(AFP[resultados.at(-1)!.afp].comision, 2)}) y ${AFP[resultados.at(-2)!.afp].nombre} junto a ${AFP[resultados.at(-3)!.afp].nombre} (${formatPercentage(AFP[resultados.at(-2)!.afp].comision, 2)}). Son las comisiones vigentes publicadas por la `,
           {
             text: 'Superintendencia de Pensiones',
             href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
@@ -412,9 +439,29 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           '. La cotización obligatoria del 10% es la misma en todas las AFP: lo que varía es la comisión, que se descuenta además de ese 10%.',
         ]),
         example: {
-          caption: 'Comisión mensual de cada AFP sobre un sueldo imponible de $1.000.000.',
-          headers: ['AFP', 'Comisión', 'Costo mensual'],
+          title: 'Mismo bruto, distinta AFP',
+          caption: `Supuestos comunes: ${formatCLP(1_000_000)} imponible, Fonasa, contrato indefinido, sin bonos ni otros descuentos, con UF y UTM del contexto. ${iusc}. La comisión no es una recomendación de AFP ni una comparación de rentabilidad, servicio o pensión futura.`,
+          headers: [
+            'AFP',
+            'Comisión',
+            'Descuento AFP total',
+            'Líquido estimado',
+            'Diferencia frente a Uno',
+          ],
           rows,
+          reviewNote:
+            'Montos derivados de AFP y calculateSueldoLiquido; redondeados al peso por el módulo. Revisión editorial: 29 de noviembre de 2026.',
+          sources: [
+            {
+              text: 'Superintendencia de Pensiones — comisiones',
+              href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+            },
+            {
+              text: 'Comparador de AFP',
+              href: '/calculadoras/calculadora-comparador-afp',
+            },
+            { text: 'Metodología', href: '/metodologia' },
+          ],
         },
       };
     }
@@ -720,8 +767,25 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           formatPercentage(r.factorConversion, 1),
         ];
       });
+      const fuentesCalculo: QuickAnswerLink[] = [
+        {
+          text: 'Superintendencia de Pensiones — cotizaciones y comisiones',
+          href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+        },
+        {
+          text: 'SII — Impuesto único de segunda categoría',
+          href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+        },
+        {
+          text: 'AFC — Seguro de cesantía',
+          href: 'https://www.afc.cl/que-es-el-seguro-de-cesantia/preguntas-frecuentes/seguro-de-cesantia/',
+        },
+        { text: 'Metodología', href: '/metodologia' },
+        { text: 'Reportar una corrección', href: '/metodologia#reportar-correccion' },
+      ];
       return {
         h1: 'Calcular sueldo líquido: calculadora de bruto a líquido',
+        anchorId: 'como-calcular-sueldo-liquido-2026',
         shortAnswers: [
           {
             question: '¿Cómo calcular sueldo bruto desde el líquido?',
@@ -734,7 +798,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             ],
           },
         ],
-        lead: 'El sueldo líquido es el bruto menos las cotizaciones del trabajador: 10% de AFP más la comisión de tu AFP, 7% de salud, 0,6% de seguro de cesantía en contrato indefinido y el impuesto único si la renta supera el tramo exento.',
+        lead: 'Para calcular tu sueldo líquido en Chile en 2026, parte del bruto imponible y descuenta 10% de AFP más su comisión, 7% de salud, 0,6% de seguro de cesantía si tu contrato es indefinido e impuesto único cuando corresponda. El resultado cambia según AFP, sistema de salud, contrato, bonos y topes. No uses un porcentaje fijo para todos.',
         topTable: {
           title: 'Descuentos del sueldo bruto: tasa y base',
           caption:
@@ -754,7 +818,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             [
               'Isapre',
               `${SALUD.isapre.tasa_minima}% o el plan, lo que sea mayor`,
-              'El 7% se aplica a la renta imponible con tope; el plan se ingresa en UF',
+              `La salud deducible del IUSC se limita a ${formatPercentage(SALUD.fonasa.tasa, 0)} de ${formatUF(TOPE_IMPOSITIVO.afp_salud, 0)}, equivalente a ${formatUF((SALUD.fonasa.tasa / 100) * TOPE_IMPOSITIVO.afp_salud, 1)}; el plan se ingresa en UF`,
             ],
             [
               'Seguro de cesantía',
@@ -767,12 +831,18 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
               'Base después de AFP, salud y cesantía; el primer tramo está exento',
             ],
           ],
+          reviewNote:
+            'Supuestos y limitación: reglas para trabajador dependiente; AFP, salud, contrato, bonos y topes cambian el resultado, por lo que no existe un porcentaje fijo de descuento. Revisión: 29 de noviembre de 2026.',
+          sources: fuentesCalculo,
         },
         example: {
           caption:
             'AFP Habitat (1,27%), Fonasa 7%, contrato indefinido, sin bonos ni otros descuentos; topes de 90 UF y 135,2 UF según corresponda.',
           headers: ['Sueldo bruto', 'Descuentos', 'Sueldo líquido', '% del bruto'],
           rows,
+          reviewNote:
+            'Procedencia: filas calculadas con calculateSueldoLiquido y las UF/UTM del contexto; los supuestos son los del caption y no representan todas las liquidaciones. Revisado el 29 de noviembre de 2026.',
+          sources: fuentesCalculo,
         },
       };
     }

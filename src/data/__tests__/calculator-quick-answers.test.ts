@@ -2,16 +2,20 @@ import { afterEach, describe, it, expect, vi } from 'vitest';
 import { getQuickAnswer } from '../calculator-quick-answers';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
 import {
+  AFP,
   HORAS_EXTRA,
   INGRESO_MINIMO,
   JORNADA_LEGAL,
   PENSION_ALIMENTOS,
   PERMISO_CIRCULACION,
   SEGURO_CESANTIA_BENEFICIOS,
+  SALUD,
+  TOPE_IMPOSITIVO,
 } from '@/lib/values/constants';
-import { formatCLP } from '@/lib/formatters';
+import { formatCLP, formatUF } from '@/lib/formatters';
 import { calculators } from '../calculators';
 import { calculatePensionAlimenticia } from '@/lib/calculations/pension-alimenticia';
+import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 import { calculateTrabajoEnFeriado } from '@/lib/calculations/trabajo-en-feriado';
 import { calculatePermisoCirculacion } from '@/lib/calculations/permiso-circulacion';
 import {
@@ -314,9 +318,107 @@ describe('getQuickAnswer', () => {
       'Impuesto único',
     ]);
     expect(table.rows[0][1]).toContain('10% + comisión');
+    expect(table.rows[2][2]).toContain('salud deducible del IUSC');
+    expect(table.rows[2][2]).toContain(
+      `${SALUD.fonasa.tasa}% de ${formatUF(TOPE_IMPOSITIVO.afp_salud, 0)}`,
+    );
+    expect(table.rows[2][2]).toContain(
+      formatUF((SALUD.fonasa.tasa / 100) * TOPE_IMPOSITIVO.afp_salud, 1),
+    );
+    expect(table.rows[2][2]).toContain('6,3 UF');
     expect(table.rows[3][1]).toContain('0,6%');
     expect(table.rows[3][1]).toContain('contrato indefinido');
     expect(table.rows[4][2]).toContain('después de AFP, salud y cesantía');
+  });
+
+  it('sueldo líquido: ancla durable, respuesta autocontenida y revisión con fuentes', () => {
+    const qa = getQuickAnswer('sueldo-liquido', CTX)!;
+    const wordCount = qa.lead.trim().split(/\s+/).length;
+
+    expect(qa.h1).toBe('Calcular sueldo líquido: calculadora de bruto a líquido');
+    expect(qa.anchorId).toBe('como-calcular-sueldo-liquido-2026');
+    expect(wordCount).toBeGreaterThanOrEqual(40);
+    expect(wordCount).toBeLessThanOrEqual(60);
+    expect(qa.lead).toContain('10% de AFP más su comisión');
+    expect(qa.lead).toContain('0,6% de seguro de cesantía');
+    expect(qa.lead).toContain('No uses un porcentaje fijo');
+    expect(qa.topTable!.reviewNote).toContain('29 de noviembre de 2026');
+    expect(qa.topTable!.reviewNote).toContain('no existe un porcentaje fijo');
+    expect(qa.topTable!.sources).toEqual(
+      expect.arrayContaining([
+        {
+          text: 'Superintendencia de Pensiones — cotizaciones y comisiones',
+          href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+        },
+        {
+          text: 'SII — Impuesto único de segunda categoría',
+          href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+        },
+        { text: 'Metodología', href: '/metodologia' },
+        { text: 'Reportar una corrección', href: '/metodologia#reportar-correccion' },
+      ]),
+    );
+    expect(qa.example!.caption).toContain('AFP Habitat (1,27%), Fonasa 7%');
+    expect(qa.example!.reviewNote).toContain('calculateSueldoLiquido');
+    expect(qa.example!.reviewNote).toContain('29 de noviembre de 2026');
+    expect(qa.example!.sources).toEqual(qa.topTable!.sources);
+  });
+
+  it('comparador AFP: siete líquidos y diferencias derivados con el mismo bruto', () => {
+    const qa = getQuickAnswer('comparador-afp', CTX)!;
+    const resultados = (Object.keys(AFP) as (keyof typeof AFP)[])
+      .map((afp) => ({
+        afp,
+        resultado: calculateSueldoLiquido({
+          sueldoBruto: 1_000_000,
+          afp,
+          saludTipo: 'fonasa',
+          contratoIndefinido: true,
+          valorUF: CTX.uf,
+          valorUTM: CTX.utm,
+        }),
+      }))
+      .sort((a, b) => AFP[a.afp].comision - AFP[b.afp].comision);
+    const liquidoUno = resultados.find(({ afp }) => afp === 'uno')!.resultado.liquido;
+
+    expect(resultados).toHaveLength(7);
+    expect(resultados.every(({ resultado }) => resultado.descuentos.impuesto === 0)).toBe(true);
+    expect(qa.example!.title).toBe('Mismo bruto, distinta AFP');
+    expect(qa.example!.headers).toEqual([
+      'AFP',
+      'Comisión',
+      'Descuento AFP total',
+      'Líquido estimado',
+      'Diferencia frente a Uno',
+    ]);
+    expect(qa.example!.rows).toEqual(
+      resultados.map(({ afp, resultado }) => [
+        AFP[afp].nombre,
+        formatPercentage(AFP[afp].comision, 2),
+        formatCLP(resultado.descuentos.afp),
+        formatCLP(resultado.liquido),
+        formatCLP(resultado.liquido - liquidoUno),
+      ]),
+    );
+    expect(qa.example!.caption).toContain('Fonasa, contrato indefinido');
+    expect(qa.example!.caption).toContain('sin bonos ni otros descuentos');
+    expect(qa.example!.caption).toContain('IUSC $0 en los siete casos');
+    expect(qa.example!.caption).toContain('no es una recomendación de AFP');
+    expect(qa.example!.caption).toContain('rentabilidad, servicio o pensión futura');
+    expect(qa.example!.reviewNote).toContain('29 de noviembre de 2026');
+    expect(qa.example!.sources).toEqual(
+      expect.arrayContaining([
+        {
+          text: 'Superintendencia de Pensiones — comisiones',
+          href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+        },
+        {
+          text: 'Comparador de AFP',
+          href: '/calculadoras/calculadora-comparador-afp',
+        },
+        { text: 'Metodología', href: '/metodologia' },
+      ]),
+    );
   });
 
   it('uf-clp (E-018): 20 montos, fila 1.000 UF generada y lead según frescura', () => {
