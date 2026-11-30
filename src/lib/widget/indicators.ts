@@ -1,11 +1,6 @@
 import type { CurrentValues, ValuesSource } from '@/lib/api/current-values';
-import { formatCLP } from '@/lib/formatters';
-import {
-  MESES_ES_CL,
-  formatCLP2,
-  formatDDMMYYYY,
-  toSantiagoParts,
-} from '@/lib/seo/live-value-title';
+import { formatCLP, formatCLP2 } from '@/lib/formatters';
+import { MESES_ES_CL, formatDDMMYYYY, toSantiagoParts } from '@/lib/seo/live-value-title';
 
 export const WIDGET_METHODOLOGY =
   'Valores referenciales. Revisa fecha y fuente antes de usarlos en un documento legal o tributario.';
