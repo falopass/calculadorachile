@@ -34,6 +34,7 @@ import { guiaFeriados2027 } from './guia-feriados-2027';
 import { guiaLicenciaMedica } from './guia-licencia-medica';
 import { guiaOperacionRenta2027 } from './guia-operacion-renta-2027';
 import { guiaCreditoAutomotriz } from './guia-credito-automotriz';
+import { guias2027 } from './guias-2027';
 import { buildCvlistoContentUrl } from '@/lib/cvlisto';
 
 const HON = contextoHonorarios();
@@ -60,7 +61,8 @@ export interface Guia {
     | 'previsional'
     | 'finanzas'
     | 'familia'
-    | 'educacion';
+    | 'educacion'
+    | 'chile2027';
   /** Etiqueta legible de la categoría. */
   categoryLabel: string;
   keywords: string[];
@@ -2709,6 +2711,7 @@ export const guias: Guia[] = [
   guiaAfpComisiones,
   // Guía crédito automotriz (demanda GSC nov-2026: "simulador credito automotriz" sin top 10)
   guiaCreditoAutomotriz,
+  ...guias2027,
 ];
 
 // ============================================
