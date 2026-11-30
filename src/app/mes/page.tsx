@@ -43,7 +43,7 @@ export default function MesIndexPage() {
   return (
     <>
       <JsonLd id="mes-index" data={schemas} />
-      <main className="container-base py-8 md:py-12">
+      <div className="container-base py-8 md:py-12">
         <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Mes a mes' }]} />
         <div className="mx-auto mt-6 max-w-4xl text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent-muted)] text-[var(--accent)]">
@@ -86,7 +86,7 @@ export default function MesIndexPage() {
             </div>
           </section>
         ))}
-      </main>
+      </div>
     </>
   );
 }

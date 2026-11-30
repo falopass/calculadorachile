@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CalendarDays, ExternalLink } from 'lucide-react';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
+import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/seo/schema';
 import { absoluteUrl } from '@/lib/site';
-import { formatCLP } from '@/lib/formatters';
+import { formatCLP, formatCLP2 } from '@/lib/formatters';
 import { calculators } from '@/data/calculators';
 import {
   descripcionMes,
@@ -104,7 +105,7 @@ export default async function MesPage({ params }: Props) {
   return (
     <>
       <JsonLd id="mes-schemas" data={schemas} />
-      <main className="container-base py-8 md:py-12">
+      <div className="container-base py-8 md:py-12">
         <Breadcrumbs
           items={[
             { label: 'Inicio', href: '/' },
@@ -132,11 +133,11 @@ export default async function MesPage({ params }: Props) {
           <div className="rounded-2xl border bg-[var(--surface)] p-5">
             <p className="text-xs uppercase text-[var(--foreground-muted)]">UF del mes</p>
             <p className="mt-2 text-2xl font-bold">
-              {data.ufResumen ? formatCLP(data.ufResumen.valor) : 'Pendiente'}
+              {data.ufResumen ? formatCLP2(data.ufResumen.valor) : 'Pendiente'}
             </p>
             <p className="mt-1 text-xs text-[var(--foreground-muted)]">
               {data.ufResumen
-                ? `Publicada al ${fechaLarga(data.ufResumen.fecha)}`
+                ? `Valor para el ${fechaLarga(data.ufResumen.fecha)}`
                 : 'Sin serie oficial 2027'}
             </p>
           </div>
@@ -166,6 +167,13 @@ export default async function MesPage({ params }: Props) {
             </p>
           </div>
         </section>
+        <div className="mx-auto mt-4 max-w-5xl">
+          <DisclaimerYMYL organismo="los organismos oficiales citados en cada tarjeta" />
+          <p className="mt-1 text-sm text-[var(--foreground-muted)]">
+            Los plazos marcados como referenciales se calculan con la regla general y deben
+            confirmarse con el calendario oficial del SII o el organismo correspondiente.
+          </p>
+        </div>
 
         <div className="mx-auto mt-10 grid max-w-6xl gap-8 lg:grid-cols-12">
           <section className="lg:col-span-7">
@@ -363,7 +371,7 @@ export default async function MesPage({ params }: Props) {
                     <tr key={d.fecha} className="border-t">
                       <td className="p-3">{fechaLarga(d.fecha)}</td>
                       <td className="p-3 capitalize">{diaSemana(d.fecha)}</td>
-                      <td className="p-3 font-semibold">{formatCLP(d.valor)}</td>
+                      <td className="p-3 font-semibold">{formatCLP2(d.valor)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -396,7 +404,7 @@ export default async function MesPage({ params }: Props) {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

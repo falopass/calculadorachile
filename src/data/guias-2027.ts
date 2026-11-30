@@ -1,6 +1,7 @@
 import type { Guia } from './guias';
+import { getMesData, mesesDisponibles, tituloMes } from '@/lib/meses';
 
-const UPDATED = '2026-11-29';
+const UPDATED = '2026-11-30';
 const PUBLISHED = '2026-11-29';
 
 function section(id: string, title: string, html: string) {
@@ -20,6 +21,44 @@ function base(input: Omit<Guia, 'category' | 'categoryLabel' | 'publishedAt' | '
 const ext = (label: string, url: string) =>
   `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
 
+const meses2027 = mesesDisponibles.filter((m) => m.year === 2027);
+
+function resumenFeriados2027(month: (typeof meses2027)[number]): string {
+  const data = getMesData(month);
+  const confirmados = data.feriados.map((f) => `${f.nombre} (${Number(f.fecha.slice(8, 10))})`);
+  const pendientes = data.feriadosPendientes.map(
+    (f) => `${f.nombre} (${Number(f.fecha.slice(8, 10))}, pendiente)`,
+  );
+  return [...confirmados, ...pendientes].join('; ') || 'Sin feriados nacionales';
+}
+
+const filasCalendario2027 = meses2027
+  .map((m) => {
+    const nombre = tituloMes(m);
+    return `<tr><td><a href="/mes/${m.slug}">${nombre}</a></td><td>${resumenFeriados2027(m)}</td><td>UF/UTM según publicación oficial mensual</td></tr>`;
+  })
+  .join('');
+
+function cuadriculaMes2027(month: (typeof meses2027)[number]): string {
+  const data = getMesData(month);
+  const rows = data.calendario
+    .map(
+      (week) =>
+        `<tr>${week
+          .map((d) => {
+            const mark = d.feriado
+              ? `<span class="print-calendar__feriado">${d.feriadoPendiente ? 'P' : 'F'}</span>`
+              : '';
+            return `<td class="${d.inMonth ? '' : 'print-calendar__out'}${d.feriado ? ' print-calendar__holiday' : ''}">${d.inMonth ? d.day : ''}${mark}</td>`;
+          })
+          .join('')}</tr>`,
+    )
+    .join('');
+  return `<section class="print-month"><h3>${tituloMes(data)}</h3><table class="print-calendar"><thead><tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+}
+
+const cuadriculas2027 = meses2027.map(cuadriculaMes2027).join('');
+
 export const guias2027: Guia[] = [
   base({
     slug: 'calendario-2027-chile',
@@ -38,12 +77,12 @@ export const guias2027: Guia[] = [
       section(
         'calendario',
         'Calendario 2027 por meses',
-        `<p>Este es el índice del calendario 2027. Cada mes enlaza a su página con calendario visual, feriados, UF y UTM cuando estén publicadas, sueldo mínimo y vencimientos tributarios.</p><div class="table-responsive"><table><thead><tr><th>Mes</th><th>Feriados principales</th><th>Datos económicos</th></tr></thead><tbody>${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'].map((m) => `<tr><td><a href="/mes/${m}-2027">${m[0].toUpperCase() + m.slice(1)} 2027</a></td><td>${m === 'enero' ? 'Año Nuevo (1)' : m === 'marzo' ? 'Viernes y Sábado Santo pendientes' : m === 'mayo' ? 'Trabajo (1), Glorias Navales (21)' : m === 'julio' ? 'Virgen del Carmen (16)' : m === 'agosto' ? 'Asunción (15)' : m === 'septiembre' ? '18 y 19, irrenunciables' : m === 'octubre' ? '12 y 31' : m === 'noviembre' ? 'Todos los Santos (1)' : m === 'diciembre' ? 'Inmaculada (8), Navidad (25)' : 'Sin feriados nacionales confirmados'}</td><td>UF/UTM pendientes de publicación mensual</td></tr>`).join('')}</tbody></table></div>`,
+        `<p>Este es el índice del calendario 2027. La columna de feriados se genera desde los mismos datos que las páginas mensuales; las fechas pendientes se rotulan explícitamente y no deben tratarse como confirmadas.</p><div class="table-responsive"><table><thead><tr><th>Mes</th><th>Feriados nacionales</th><th>Datos económicos</th></tr></thead><tbody>${filasCalendario2027}</tbody></table></div>`,
       ),
       section(
         'imprimir',
         'Versión para imprimir y advertencias',
-        `<p>Para imprimir usa Ctrl+P o la opción de impresión del navegador y orientación horizontal. Las fechas de Semana Santa y Pueblos Indígenas siguen pendientes de confirmación en el calendario oficial de feriados 2027; no deben publicarse como definitivas hasta esa confirmación.</p><p>El detalle completo y las fuentes están en la <a href="/guias/feriados-chile-2027">guía de feriados Chile 2027</a>. Esta página no estima UF ni UTM: ambas se publican oficialmente de forma diaria o mensual.</p>`,
+        `<p>Para imprimir usa Ctrl+P o la opción de impresión del navegador. La hoja incluye las doce cuadrículas mensuales siguientes; <strong>F</strong> indica feriado confirmado y <strong>P</strong> una fecha legal pendiente de confirmación en el calendario oficial 2027.</p><div class="print-year">${cuadriculas2027}</div><p>El detalle completo y las fuentes están en la <a href="/guias/feriados-chile-2027">guía de feriados Chile 2027</a>. Esta página no estima UF ni UTM: ambas se publican oficialmente de forma diaria o mensual.</p>`,
       ),
     ],
     relatedCalculators: ['calculadora-uf-clp', 'calculadora-utm-clp'],

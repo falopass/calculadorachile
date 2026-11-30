@@ -33,4 +33,26 @@ describe('meses', () => {
     expect(data.sueldoMinimo).toBeUndefined();
     expect(data.pendientes.join(' ')).toContain('Sueldo mínimo 2027');
   });
+
+  it('mantiene el día 28 sin prórroga para F29 sin pago y sí prorroga pagos', () => {
+    const noviembre = mesesDisponibles.find((m) => m.slug === 'noviembre-2026');
+    const data = getMesData(noviembre!);
+    expect(data.vencimientos.find((v) => v.titulo === 'F29 sin movimiento ni pago')?.fecha).toBe(
+      '2026-11-28',
+    );
+    expect(data.vencimientos.find((v) => v.titulo === 'F29: plazo general')?.fecha).toBe(
+      '2026-11-12',
+    );
+  });
+
+  it('separa aguinaldo sector público y pensionados en diciembre 2026', () => {
+    const diciembre = mesesDisponibles.find((m) => m.slug === 'diciembre-2026');
+    const data = getMesData(diciembre!);
+    expect(
+      data.vencimientos.some((v) => v.titulo === 'Aguinaldo de Navidad del sector público'),
+    ).toBe(true);
+    expect(
+      data.vencimientos.some((v) => v.titulo === 'Aguinaldo de Navidad de pensionados IPS'),
+    ).toBe(true);
+  });
 });

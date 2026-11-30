@@ -24,6 +24,7 @@
 import { articles } from '@/data/articles';
 import { calculators } from '@/data/calculators';
 import { guias } from '@/data/guias';
+import { getMesData, mesesDisponibles } from '@/lib/meses';
 import {
   SITE_URL,
   latestValidDate,
@@ -40,6 +41,7 @@ export async function GET() {
   // Misma fecha real más reciente que emite el sub-sitemap: el
   // `lastReviewed` máximo de las calculadoras indexables (las
   // `noIndex` no aparecen en /sitemap-calculadoras.xml).
+  const mesLastMod = latestValidDate(mesesDisponibles.map((m) => getMesData(m).updatedAt));
   const calculadorasLastMod = latestValidDate(
     calculators.filter((c) => !c.noIndex).map((c) => c.lastReviewed),
   );
@@ -49,7 +51,7 @@ export async function GET() {
     { loc: `${SITE_URL}/sitemap-pages.xml` },
     { loc: `${SITE_URL}/sitemap-calculadoras.xml`, lastmod: calculadorasLastMod ?? undefined },
     { loc: `${SITE_URL}/sitemap-guias.xml`, lastmod: guiasLastMod ?? undefined },
-    { loc: `${SITE_URL}/sitemap-mes.xml`, lastmod: new Date('2026-11-29') },
+    { loc: `${SITE_URL}/sitemap-mes.xml`, lastmod: mesLastMod ?? undefined },
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: blogLastMod ?? undefined },
   ]);
 

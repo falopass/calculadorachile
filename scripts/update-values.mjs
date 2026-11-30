@@ -25,7 +25,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const SNAPSHOT_PATH = path.join(REPO_ROOT, 'src', 'lib', 'values', 'snapshot.json');
 const TMC_SNAPSHOT_PATH = path.join(REPO_ROOT, 'src', 'lib', 'values', 'tmc-snapshot.json');
-const UF_DIARIA_2026_PATH = path.join(REPO_ROOT, 'src', 'lib', 'values', 'uf-diaria-2026.json');
+const UF_DIARIA_PATHS = {
+  2026: path.join(REPO_ROOT, 'src', 'lib', 'values', 'uf-diaria-2026.json'),
+  2027: path.join(REPO_ROOT, 'src', 'lib', 'values', 'uf-diaria-2027.json'),
+};
+const UTM_MENSUAL_PATH = path.join(REPO_ROOT, 'src', 'lib', 'values', 'utm-mensual.json');
 
 const FETCH_TIMEOUT_MS = 15_000;
 
@@ -318,6 +322,74 @@ async function updateTMCSnapshot() {
   console.log('[tmc] snapshot escrito');
 }
 
+async function readJsonIfExists(filePath) {
+  try {
+    return JSON.parse(await fs.readFile(filePath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function updateUfDiarias() {
+  for (const year of [2026, 2027]) {
+    const data = await safeFetchJSON(`https://mindicador.cl/api/uf/${year}`);
+    if (!Array.isArray(data?.serie)) continue;
+    const serie = data.serie
+      .map((x) => ({ fecha: String(x.fecha).slice(0, 10), valor: x.valor }))
+      .filter((x) => typeof x.valor === 'number')
+      .sort((a, b) => a.fecha.localeCompare(b.fecha));
+    const filePath = UF_DIARIA_PATHS[year];
+    const previous = await readJsonIfExists(filePath);
+    if (JSON.stringify(previous?.serie ?? []) === JSON.stringify(serie)) continue;
+    await fs.writeFile(
+      filePath,
+      JSON.stringify(
+        {
+          fuente: `mindicador.cl/api/uf/${year}`,
+          fuenteOficialReferencia:
+            'Banco Central de Chile (serie UF); Mindicador actúa como espejo público usado por el pipeline de valores del repo',
+          unidad: 'CLP',
+          actualizadoEl: new Date().toISOString().slice(0, 10),
+          serie,
+        },
+        null,
+        2,
+      ) + '\n',
+      'utf8',
+    );
+    console.log(`[uf-diaria] ${year}: ${serie.length} observaciones escritas`);
+  }
+}
+
+async function updateUtmMensual(valor, observedDate) {
+  if (typeof valor !== 'number' || !/^\d{4}-\d{2}-\d{2}$/.test(observedDate ?? '')) return;
+  const year = observedDate.slice(0, 4);
+  const month = String(Number(observedDate.slice(5, 7)));
+  const previous = (await readJsonIfExists(UTM_MENSUAL_PATH)) ?? {
+    fuente:
+      'Pipeline diario de valores; la UTM corresponde a la serie mensual publicada por el SII',
+    series: {},
+  };
+  if (previous.series?.[year]?.[month] === valor) return;
+  const series = { ...(previous.series ?? {}) };
+  series[year] = { ...(series[year] ?? {}), [month]: valor };
+  await fs.writeFile(
+    UTM_MENSUAL_PATH,
+    JSON.stringify(
+      {
+        fuente:
+          'Pipeline diario de valores; la UTM corresponde a la serie mensual publicada por el SII',
+        actualizadoEl: new Date().toISOString().slice(0, 10),
+        series,
+      },
+      null,
+      2,
+    ) + '\n',
+    'utf8',
+  );
+  console.log(`[utm-mensual] ${year}-${month}: ${valor}`);
+}
+
 async function main() {
   console.log('[update-values] consultando fuentes...');
   const [mindicador, bcentral] = await Promise.all([fromMindicador(), fromBCentral()]);
@@ -416,34 +488,12 @@ async function main() {
   console.log('[update-values] snapshot escrito:');
   console.log(JSON.stringify(snapshot, null, 2));
 
-  // Serie diaria UF 2026 para las páginas mensuales (best-effort, no bloquea).
+  // Series mensuales usadas por /mes (best-effort, no bloquea).
   try {
-    const data = await safeFetchJSON('https://mindicador.cl/api/uf/2026');
-    if (data?.serie?.length) {
-      const serie = data.serie
-        .map((x) => ({ fecha: String(x.fecha).slice(0, 10), valor: x.valor }))
-        .filter((x) => typeof x.valor === 'number')
-        .sort((a, b) => a.fecha.localeCompare(b.fecha));
-      await fs.writeFile(
-        UF_DIARIA_2026_PATH,
-        JSON.stringify(
-          {
-            fuente: 'mindicador.cl/api/uf/2026',
-            fuenteOficialReferencia:
-              'Banco Central de Chile (serie UF); Mindicador actúa como espejo público usado por el pipeline de valores del repo',
-            unidad: 'CLP',
-            generadoEl: new Date().toISOString(),
-            serie,
-          },
-          null,
-          2,
-        ) + '\n',
-        'utf8',
-      );
-      console.log(`[uf-diaria] ${serie.length} observaciones escritas`);
-    }
+    await updateUfDiarias();
+    await updateUtmMensual(snapshot.utm, snapshot.observedAsOf?.utm);
   } catch (err) {
-    console.error('[uf-diaria] error no fatal:', err);
+    console.error('[series-mes] error no fatal:', err);
   }
 
   // TMC mensual (best-effort, no bloquea)

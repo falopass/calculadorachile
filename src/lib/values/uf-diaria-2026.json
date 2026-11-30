@@ -2,7 +2,7 @@
   "fuente": "mindicador.cl/api/uf/2026",
   "fuenteOficialReferencia": "Banco Central de Chile (serie UF); Mindicador actúa como espejo público usado por el pipeline de valores del repo",
   "unidad": "CLP",
-  "generadoEl": "2026-11-30T01:58:56.247Z",
+  "actualizadoEl": "2026-11-30",
   "serie": [
     {
       "fecha": "2026-01-01",

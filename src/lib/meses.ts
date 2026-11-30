@@ -1,8 +1,13 @@
 import ufDiaria2026 from '@/lib/values/uf-diaria-2026.json';
+import ufDiaria2027 from '@/lib/values/uf-diaria-2027.json';
+import utmMensual from '@/lib/values/utm-mensual.json';
 import {
   CALENDARIO_INGRESO_MINIMO,
   UTM_SII_2026,
   APORTE_FAMILIAR_PERMANENTE,
+  AGUINALDO_2026,
+  AGUINALDO_PENSIONADOS_IPS_2026,
+  getIngresoMinimoVigente,
 } from '@/lib/values/constants';
 import {
   FERIADOS_2026,
@@ -12,7 +17,7 @@ import {
   fechaLarga,
   type Feriado,
 } from '@/lib/feriados';
-import { formatCLP } from '@/lib/formatters';
+import { formatCLP, formatCLP2 } from '@/lib/formatters';
 
 export const MESES_NOMBRES = [
   'enero',
@@ -192,13 +197,16 @@ export function construirCalendarioMes(year: number, month: number): DiaCalendar
 }
 
 function f29Vencimientos(year: number, month: number): VencimientoMes[] {
-  const mk = (day: number, titulo: string, detalle: string): VencimientoMes => {
+  const mk = (day: number, titulo: string, detalle: string, prorroga = true): VencimientoMes => {
     const base = iso(year, month, day);
-    const fecha = siguienteDiaHabil(base);
+    const fecha = prorroga ? siguienteDiaHabil(base) : base;
+    const regla = prorroga
+      ? 'Fecha referencial calculada al día hábil siguiente si cae sábado, domingo o feriado; confirma el calendario mensual del SII.'
+      : 'El día 28 de una declaración sin pago no se prorroga aunque caiga sábado, domingo o feriado; confirma el calendario mensual del SII.';
     return {
       fecha,
       titulo,
-      detalle: `${detalle} Fecha referencial calculada al día hábil siguiente si cae sábado, domingo o feriado; confirma el calendario mensual del SII.`,
+      detalle: `${detalle} ${regla}`,
       estado: 'referencial',
       fuente: {
         label: 'SII, plazos del Formulario 29',
@@ -218,7 +226,8 @@ function f29Vencimientos(year: number, month: number): VencimientoMes[] {
     mk(
       28,
       'F29 sin movimiento ni pago',
-      'Plazo posterior para declaraciones sin movimiento según la regla del SII.',
+      'Plazo para declaraciones por internet cuyo total a pagar es cero, incluidas las declaraciones sin movimiento.',
+      false,
     ),
   ];
 }
@@ -318,29 +327,60 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
   if (month === 6) push(contribuciones('Segunda cuota de contribuciones'));
   if (month === 9) push(contribuciones('Tercera cuota de contribuciones'));
   if (month === 11) push(contribuciones('Cuarta cuota de contribuciones'));
-  if (month === 12)
+  if (year === 2026 && month === 12) {
+    push({
+      estado: 'confirmado',
+      titulo: 'Aguinaldo de Navidad del sector público',
+      detalle: `Beneficio permanente que se paga en diciembre. El texto vigente fija ${formatCLP(AGUINALDO_2026.navidad)} o ${formatCLP(AGUINALDO_2026.navidad_tramo2_referencia_2025)} según la remuneración líquida de noviembre; puede cambiar si se publica una nueva ley de reajuste 2026.`,
+      fuente: {
+        label: 'BCN, Ley 21.724 y modificación Ley 21.806',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1209939',
+      },
+      calculadoras: ['calculadora-aguinaldo'],
+      articulos: ['aguinaldo-navidad-2026-sector-publico'],
+    });
+    push({
+      estado: 'confirmado',
+      titulo: 'Aguinaldo de Navidad de pensionados IPS',
+      detalle: `Monto fijo 2026: ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_base)} por beneficiario, más ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_por_carga)} por carga acreditada al 30 de noviembre. Se paga automáticamente con la pensión de diciembre.`,
+      fuente: {
+        label: 'BCN, Ley 21.806 art. 5',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1221118',
+      },
+      calculadoras: ['calculadora-aguinaldo'],
+      articulos: ['aguinaldo-navidad-pensionados-2026'],
+    });
+  } else if (month === 12) {
     push({
       estado: 'pendiente',
       titulo: 'Aguinaldos y beneficios de fin de año',
       detalle:
-        'Los aguinaldos del sector público y pensionados dependen de la ley anual. Si el monto del año correspondiente no está publicado, esta página lo marca como pendiente y no lo estima.',
+        'Los montos del año correspondiente dependen de la legislación vigente. Si aún no están publicados, esta página los marca como pendientes y no los estima.',
       fuente: { label: 'ChileAtiende, beneficios IPS', url: 'https://www.chileatiende.gob.cl/' },
       calculadoras: ['calculadora-aguinaldo'],
-      articulos: ['aguinaldo-navidad-2026-sector-publico', 'gratificacion-fin-de-ano-2026'],
     });
+  }
   return out;
 }
 
-function pendientesDelMes(year: number, month: number): string[] {
+function pendientesDelMes(
+  year: number,
+  month: number,
+  faltan: { uf: boolean; utm: boolean; sueldoMinimo: boolean },
+): string[] {
   const out: string[] = [];
-  if (year === 2027) {
+  if (faltan.uf)
     out.push(
-      'UF y UTM: sin valores oficiales publicados para este mes. Se agregarán cuando el Banco Central/SII los publique.',
+      'UF: sin valores oficiales publicados para este mes. Se agregarán cuando la serie del Banco Central esté disponible en la fuente pública de valores.',
     );
+  if (faltan.utm)
+    out.push(
+      'UTM: sin valor oficial publicado para este mes. Se agregará cuando el SII lo publique.',
+    );
+  if (faltan.sueldoMinimo)
     out.push(
       'Sueldo mínimo 2027: pendiente del decreto de Hacienda; la Ley 21.830 exige publicarlo a más tardar el 15 de enero de 2027.',
     );
-  }
   if (year === 2027 && month === 3)
     out.push(
       'Semana Santa 2027: la ley fija la regla, pero el Gobierno aún no publica el calendario oficial de feriados 2027.',
@@ -354,10 +394,29 @@ interface UfSerieItem {
   fecha: string;
   valor: number;
 }
-const UF_SERIE_2026 = (ufDiaria2026 as { serie: UfSerieItem[] }).serie;
+interface UfSerieArchivo {
+  actualizadoEl?: string;
+  serie: UfSerieItem[];
+}
+const UF_SERIES: Record<number, UfSerieArchivo> = {
+  2026: ufDiaria2026 as UfSerieArchivo,
+  2027: ufDiaria2027 as UfSerieArchivo,
+};
+const UTM_MENSUAL_ARCHIVO = utmMensual as {
+  series?: Record<string, Record<string, number>>;
+  actualizadoEl?: string;
+};
+const UTM_MENSUALES = UTM_MENSUAL_ARCHIVO.series;
+
+function utmDelMes(year: number, month: number): number | undefined {
+  if (year === 2026) return UTM_SII_2026[month];
+  return UTM_MENSUALES?.[String(year)]?.[String(month)];
+}
 
 function sueldoMinimoMes(year: number, month: number): MesData['sueldoMinimo'] {
-  if (year === 2026 && month <= 4)
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const finMes = iso(year, month, lastDay);
+  if (year === 2026 && finMes < CALENDARIO_INGRESO_MINIMO[0].vigente_desde)
     return {
       monto: 539000,
       label: 'Vigente del 1 de enero al 30 de abril de 2026 (Ley 21.751).',
@@ -366,43 +425,60 @@ function sueldoMinimoMes(year: number, month: number): MesData['sueldoMinimo'] {
         url: 'https://www.mintrab.gob.cl/reajuste-al-ingreso-minimo-mensual/',
       },
     };
-  if (year === 2026) {
-    const tramo = CALENDARIO_INGRESO_MINIMO[0];
-    return {
-      monto: tramo.mensual,
-      label: 'Vigente desde el 1 de mayo de 2026 (Ley 21.830).',
-      fuente: {
-        label: 'Dirección del Trabajo, ingreso mínimo mensual',
-        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html',
-      },
-    };
+  if (finMes < CALENDARIO_INGRESO_MINIMO[0].vigente_desde) return undefined;
+  let tramo = CALENDARIO_INGRESO_MINIMO[0];
+  if (year >= 2027) {
+    const delAnio = CALENDARIO_INGRESO_MINIMO.filter(
+      (t) => t.vigente_desde.startsWith(String(year)) && t.vigente_desde <= finMes,
+    ).at(-1);
+    if (!delAnio) return undefined;
+    tramo = delAnio;
+  } else {
+    tramo = getIngresoMinimoVigente(new Date(`${finMes}T12:00:00-03:00`));
   }
-  return undefined;
+  return {
+    monto: tramo.mensual,
+    label: `Vigente desde el ${fechaLarga(tramo.vigente_desde)} de ${tramo.vigente_desde.slice(0, 4)} (Ley ${tramo.ley}).`,
+    fuente: {
+      label: 'Dirección del Trabajo, ingreso mínimo mensual',
+      url: 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html',
+    },
+  };
 }
 
 export function getMesData(ref: MesRef): MesData {
   const feriados = feriadosDelMes(ref.year, ref.month);
   const prefix = `${ref.year}-${String(ref.month).padStart(2, '0')}`;
-  const ufDias = ref.year === 2026 ? UF_SERIE_2026.filter((d) => d.fecha.startsWith(prefix)) : [];
-  const utm = ref.year === 2026 ? UTM_SII_2026[ref.month] : undefined;
+  const ufArchivo = UF_SERIES[ref.year];
+  const ufDias = (ufArchivo?.serie ?? []).filter((d) => d.fecha.startsWith(prefix));
+  const utm = utmDelMes(ref.year, ref.month);
+  const sueldo = sueldoMinimoMes(ref.year, ref.month);
   const lastUf = ufDias.at(-1);
+  const updatedAt = [ufArchivo?.actualizadoEl, UTM_MENSUAL_ARCHIVO.actualizadoEl, '2026-11-30']
+    .filter(Boolean)
+    .sort()
+    .at(-1)!;
   return {
     ...ref,
     ufDias,
     ufResumen: lastUf,
     utm,
     uta: utm ? utm * 12 : undefined,
-    sueldoMinimo: sueldoMinimoMes(ref.year, ref.month),
+    sueldoMinimo: sueldo,
     sueldoMinimoPendiente:
-      ref.year === 2027
+      !sueldo && ref.year === 2027
         ? 'Pendiente del decreto de Hacienda que la Ley 21.830 ordena dictar a más tardar el 15 de enero de 2027; el reajuste regirá desde el 1 de enero.'
         : undefined,
     feriados: feriados.verificados,
     feriadosPendientes: feriados.pendientes,
     calendario: construirCalendarioMes(ref.year, ref.month),
     vencimientos: vencimientosDelMes(ref.year, ref.month),
-    pendientes: pendientesDelMes(ref.year, ref.month),
-    updatedAt: lastUf?.fecha ?? '2026-11-29',
+    pendientes: pendientesDelMes(ref.year, ref.month, {
+      uf: ufDias.length === 0,
+      utm: utm === undefined,
+      sueldoMinimo: !sueldo,
+    }),
+    updatedAt,
   };
 }
 
@@ -413,7 +489,7 @@ export function tituloMes(data: MesRef): string {
 export function descripcionMes(data: MesData): string {
   const utmText = data.utm ? `UTM ${formatCLP(data.utm)}` : 'UTM pendiente';
   const ufText = data.ufResumen
-    ? `UF al ${fechaLarga(data.ufResumen.fecha)} ${formatCLP(data.ufResumen.valor)}`
+    ? `UF del ${fechaLarga(data.ufResumen.fecha)} ${formatCLP2(data.ufResumen.valor)}`
     : 'UF pendiente';
   return `${tituloMes(data)} en Chile: calendario, feriados, ${ufText}, ${utmText}, sueldo mínimo y vencimientos tributarios con fuentes oficiales.`;
 }
