@@ -74,6 +74,7 @@ const EXPLICIT_MAP: Record<string, string> = {
 
   // Empresas
   'calculadora-patente-comercial': 'empresas-pymes-chile',
+  'calculadora-costo-empleado-pyme': 'como-pagar-cotizaciones-previred',
 
   // Familia (nueva guía pillar)
   'calculadora-pension-alimenticia': 'familia-pension-alimenticia-chile',
@@ -130,6 +131,7 @@ const SIN_GUIA_PILLAR = new Set([
   'calculadora-puntaje-nem-ranking',
   'calculadora-promedio-notas',
   'calculadora-escala-notas',
+  'calculadora-notas-con-porcentajes',
 ]);
 
 export function getGuiaForCalculator(calc: Calculator): Guia | null {

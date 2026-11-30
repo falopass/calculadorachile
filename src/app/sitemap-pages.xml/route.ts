@@ -68,6 +68,18 @@ export async function GET() {
       priority: 0.85,
     },
     {
+      url: `${SITE_URL}/dolares-a-pesos-chilenos`,
+      lastModified: new Date('2026-11-30'),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/calculadora-cientifica`,
+      lastModified: new Date('2026-11-30'),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
       url: `${SITE_URL}/cesantia`,
       lastModified: new Date('2026-07-10'),
       changeFrequency: 'weekly',

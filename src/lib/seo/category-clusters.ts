@@ -69,6 +69,12 @@ const SPECIFIC_CLUSTER_MAP: Record<string, ClusterLink[]> = {
   'sueldo-liquido': [
     { href: '/guias/sueldo-liquido-chile', label: 'Guía sueldo líquido', desc: 'Descuentos previsionales e IUSC' },
     {
+      href: '/blog/total-haberes-vs-sueldo-bruto-liquidacion',
+      label: 'Total haberes vs sueldo bruto',
+      desc: 'Diferencias explicadas con liquidación de ejemplo',
+      badge: 'Artículo',
+    },
+    {
       href: '/calculadoras/calculadora-boleta-honorarios',
       label: 'Boleta de honorarios',
       desc: 'Comparar contrato vs honorarios',
@@ -127,6 +133,11 @@ const SPECIFIC_CLUSTER_MAP: Record<string, ClusterLink[]> = {
     },
   ],
   'horas-extra': [
+    {
+      href: '/calculadoras/calculadora-factor-hora-extra',
+      label: 'Factor hora extra 42 horas',
+      desc: 'Factor legal y valor por hora según sueldo',
+    },
     { href: '/guias/sueldo-liquido-chile', label: 'Guía sueldo líquido', desc: 'Conceptos de remuneración imponible' },
     { href: '/calculadoras/calculadora-sueldo-liquido', label: 'Sueldo líquido', desc: 'Calcular sueldo base' },
     { href: '/calculadoras/calculadora-finiquito', label: 'Finiquito', desc: 'Promedio de horas extraordinarias' },

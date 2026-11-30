@@ -91,7 +91,7 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
             </p>
 
             <h1 className="mt-3 text-3xl font-semibold tracking-[-0.02em] text-[var(--foreground)] md:text-5xl">
-              Calculadora online para Chile 2026
+              Calculadora online gratis para Chile
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-[var(--foreground-secondary)]">
               Suma, resta, multiplica y divide en la calculadora básica. Para sueldo líquido,

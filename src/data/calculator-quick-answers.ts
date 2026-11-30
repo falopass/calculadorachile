@@ -76,6 +76,11 @@ import { calculateTopeImponible } from '@/lib/calculations/tope-imponible-90-uf'
 import { calculateSueldoCasaParticular } from '@/lib/calculations/sueldo-casa-particular';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateSeguroCesantia } from '@/lib/calculations/seguro-cesantia';
+import { calculateCalculadoraFechas } from '@/lib/calculations/calculadora-fechas';
+import { calculateCalculadoraHoras } from '@/lib/calculations/calculadora-horas';
+import { calculateIMC } from '@/lib/calculations/imc';
+import { calculatePorcentaje } from '@/lib/calculations/porcentaje';
+import { calculatePromedioNotas } from '@/lib/calculations/promedio-notas';
 import { AFP, RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
 import { contextoHonorarios, formatTasa } from '@/lib/values/honorarios-anio';
 import {
@@ -136,8 +141,14 @@ export interface QuickAnswer {
    * Generada con las funciones puras del repo; nunca montos a mano.
    */
   topTable?: {
+    /** Ancla opcional para enlazar la tabla desde respuestas exactas. */
+    id?: string;
     title: string;
     caption: string;
+    /** Enlaces visibles a filas/anchor de la tabla. */
+    links?: QuickAnswerLink[];
+    /** Prefijo de ancla para filas correlativas (`prefix-N-dias`). */
+    rowAnchorPrefix?: string;
     headers: string[];
     rows: string[][];
     /** Supuestos, limitación y fecha de revisión visible. */
@@ -1470,11 +1481,21 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         // Consulta GSC: "si tengo 3/5/7/8/10/11 días de licencia cuántos me
         // pagan". Filas generadas con calculateLicenciaMedica.
         topTable: {
-          title: '¿Si tengo 3, 5, 7, 8, 10 u 11 días de licencia, cuántos me pagan?',
+          id: 'tabla-dias-licencia',
+          title: 'Tabla de licencia médica: cuántos días te pagan de 1 a 15 días',
           caption:
-            'Con 10 días de licencia o menos, los 3 primeros días no se pagan (carencia). Con 11 días o más, se pagan todos desde el día 1.',
-          headers: ['Días de licencia', 'Días que te pagan'],
-          rows: [3, 5, 7, 8, 10, 11].map((d) => [`${d} días`, `${pagados(d)}`]),
+            'Con 10 días de licencia o menos, los 3 primeros días no se pagan (carencia). Con 11 días o más, se pagan todos desde el día 1. La regla no depende del sueldo; el monto diario sí. Supone una licencia aislada de origen común: continuaciones inmediatas por el mismo diagnóstico se cuentan juntas.',
+          links: [5, 7, 8, 10, 11].map((d) => ({
+            text: `si tengo ${d} días de licencia médica, ¿cuántos me pagan?`,
+            href: `#licencia-${d}-dias`,
+          })),
+          rowAnchorPrefix: 'licencia',
+          headers: ['Días de licencia', 'Días de carencia', 'Días que te pagan'],
+          rows: Array.from({ length: 15 }, (_, i) => {
+            const dias = i + 1;
+            const carencia = dias <= 10 ? Math.min(3, dias) : 0;
+            return [`${dias} ${dias === 1 ? 'día' : 'días'}`, `${carencia}`, `${pagados(dias)}`];
+          }),
         },
         example: {
           caption: `Días pagados y subsidio estimado con una remuneración neta de ${formatCLP(LICENCIA_EJEMPLO_NETA)} (${formatCLP(Math.round(base.montoDiario))} por día). Con 10 días te pagan ${pagados(10)}; con 11, te pagan ${pagados(11)}.`,
@@ -1630,6 +1651,115 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
 
     case 'boliviano-clp':
       return respuestaDivisa('bolivianos', BOLIVIANO.serie);
+
+    case 'calculadora-fechas': {
+      const ejemplo = calculateCalculadoraFechas({ modo: 'diferencia', fechaInicio: '2026-01-01', fechaFin: '2027-03-02' });
+      return {
+        ...withLinks([
+          'Para contar días entre dos fechas, el día inicial queda fuera y el final sí se cuenta en el total de días corridos. La calculadora también muestra semanas completas, meses calendario, lunes a viernes y fines de semana; para proyectar una fecha, suma o resta el plazo en modo correspondiente. El cómputo legal de un plazo puede variar según la norma aplicable (',
+          { text: 'Código Civil, art. 46', href: 'https://www.bcn.cl/leychile/navegar?idNorma=172986' },
+          ').',
+        ]),
+        topTable: {
+          title: 'Ejemplos de conteo de fechas',
+          caption: 'Ejemplos aritméticos calculados en UTC, sin feriados ni plazos procesales.',
+          headers: ['Consulta', 'Resultado'],
+          rows: [
+            ['1-01-2026 al 2-03-2027', `${ejemplo.diasCorridos} días corridos`],
+            ['Equivalencia calendario', `${ejemplo.anosCompletos} año, ${ejemplo.mesesCompletos} meses y ${ejemplo.diasRestantesMes} día`],
+            ['Días lunes a viernes', `${ejemplo.diasEntreSemana}`],
+            ['Sábados y domingos', `${ejemplo.finesDeSemana}`],
+          ],
+        },
+      };
+    }
+
+    case 'calculadora-horas': {
+      const ejemplo = calculateCalculadoraHoras({ modo: 'trabajadas', horaInicio: '09:00', horaFin: '18:00', descansoMinutos: 60 });
+      return {
+        ...withLinks([
+          'Para calcular horas trabajadas, resta la hora de entrada de la hora de salida y descuenta la colación o descanso. Si el turno cruza medianoche, la calculadora suma 24 horas antes de hacer la diferencia. La jornada laboral legal tiene reglas propias en la ',
+          { text: 'Dirección del Trabajo', href: 'https://www.dt.gob.cl/portal/1626/w3-propertyname-806.html' },
+          '; esta herramienta hace la aritmética horaria.',
+        ]),
+        topTable: {
+          title: 'Ejemplo de horas trabajadas',
+          caption: 'Entrada 09:00, salida 18:00 y 60 minutos de descanso.',
+          headers: ['Concepto', 'Resultado'],
+          rows: [
+            ['Tiempo entre entrada y salida', '9 horas'],
+            ['Descanso descontado', '1 hora'],
+            ['Horas trabajadas', `${Math.floor(ejemplo.minutosTotales / 60)} horas`],
+          ],
+        },
+      };
+    }
+
+    case 'imc': {
+      const ejemplo = calculateIMC({ pesoKg: 70, estaturaCm: 170 });
+      return {
+        ...withLinks([
+          `El IMC se calcula dividiendo el peso en kilogramos por la estatura en metros al cuadrado. La OMS clasifica bajo peso bajo 18,5; normal de 18,5 a 24,9; sobrepeso de 25 a 29,9; y obesidad desde 30 en adultos (`,
+          { text: 'OMS', href: 'https://www.who.int/es/news-room/fact-sheets/detail/obesity-and-overweight' },
+          '). Es un antecedente poblacional, no un diagnóstico médico.',
+        ]),
+        topTable: {
+          title: 'Rangos OMS de IMC en adultos',
+          caption: `Ejemplo: 70 kg y 170 cm dan IMC ${ejemplo.imc.toLocaleString('es-CL')}, dentro del rango normal. No aplica igual a embarazo, menores o adultos mayores con composición corporal distinta.`,
+          headers: ['IMC', 'Clasificación OMS'],
+          rows: [
+            ['Menos de 18,5', 'Bajo peso'],
+            ['18,5 a 24,9', 'Peso normal'],
+            ['25 a 29,9', 'Sobrepeso'],
+            ['30 o más', 'Obesidad'],
+          ],
+        },
+      };
+    }
+
+    case 'descuentos': {
+      const ejemplo = calculatePorcentaje({ tipo: 'descuento', valorA: 100_000, porcentaje: 30, descuentoAdicional: 10 });
+      const precioFinal = ejemplo.principal ?? 0;
+      return {
+        ...withLinks([
+          'Para calcular un descuento, multiplica el precio por el porcentaje y resta ese ahorro. Dos descuentos sucesivos no se suman directamente: el segundo se aplica sobre el precio ya rebajado. Revisa además las reglas de información de ofertas del ',
+          { text: 'SERNAC', href: 'https://www.sernac.cl/portal/617/w3-article-58272.html' },
+          '.',
+        ]),
+        topTable: {
+          title: 'Ejemplo de descuentos sucesivos',
+          caption: 'Precio original $100.000, descuento de 30% y segundo descuento de 10% sobre el precio rebajado.',
+          headers: ['Concepto', 'Resultado'],
+          rows: [
+            ['Precio tras 30%', formatCLP(70_000)],
+            ['Precio tras 10% adicional', formatCLP(precioFinal)],
+            ['Ahorro total', formatCLP(100_000 - precioFinal)],
+            ['Descuento efectivo', '37%'],
+          ],
+        },
+      };
+    }
+
+    case 'notas-porcentajes': {
+      const ejemplo = calculatePromedioNotas({ notas: [5, 6, 4.5], pesos: [40, 30, 30], redondeo: 'decima', notaObjetivo: 0 });
+      return {
+        ...withLinks([
+          'Para promediar notas con porcentajes, multiplica cada nota por su peso, suma los resultados y divide por la suma de los porcentajes usados. Si falta una evaluación, la nota necesaria depende del peso pendiente y del promedio objetivo. La escala chilena de evaluación escolar va de 1,0 a 7,0 según el ',
+          { text: 'Decreto 67/2018 del Mineduc', href: 'https://www.bcn.cl/leychile/navegar?idNorma=1127255' },
+          '.',
+        ]),
+        topTable: {
+          title: 'Ejemplo de promedio ponderado',
+          caption: 'Notas 5,0; 6,0 y 4,5 con ponderaciones 40%, 30% y 30%.',
+          headers: ['Cálculo', 'Resultado'],
+          rows: [
+            ['Suma ponderada', '5,0×40% + 6,0×30% + 4,5×30%'],
+            ['Promedio exacto', '5,15'],
+            ['Promedio redondeado a décima', ejemplo.promedio.toFixed(1).replace('.', ',')],
+          ],
+        },
+      };
+    }
 
     default:
       return Object.prototype.hasOwnProperty.call(ADDITIONAL_QUICK_ANSWERS, calculatorId)

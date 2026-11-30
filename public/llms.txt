@@ -55,6 +55,16 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 - [Costo total de un empleado](https://calculadorachile.cl/calculadoras/calculadora-costo-empleado-pyme): costo mensual del empleador según tipo de contrato, con cotizaciones a su cargo.
 - [Patente comercial](https://calculadorachile.cl/calculadoras/calculadora-patente-comercial): cálculo municipal sobre capital propio, topes 1 y 8.000 UTM.
 
+### Utilidades generales
+
+- [Dólar hoy y dólares a pesos chilenos](https://calculadorachile.cl/dolares-a-pesos-chilenos): dólar observado actualizado, tabla rápida, conversor e historial reciente.
+- [Calculadora científica online](https://calculadorachile.cl/calculadora-cientifica): potencias, raíces, logaritmos y trigonometría gratis en el navegador.
+- [Calculadora de días entre fechas](https://calculadorachile.cl/calculadoras/calculadora-fechas): días corridos, meses calendario y proyección de fechas.
+- [Calculadora de horas y minutos](https://calculadorachile.cl/calculadoras/calculadora-horas): suma de horas y horas trabajadas con descanso.
+- [Calculadora de descuentos](https://calculadorachile.cl/calculadoras/calculadora-descuentos): precio final, ahorro y descuentos sucesivos.
+- [Calculadora IMC](https://calculadorachile.cl/calculadoras/calculadora-imc): índice de masa corporal adulto con rangos OMS.
+- [Calculadora de notas con porcentajes](https://calculadorachile.cl/calculadoras/calculadora-notas-con-porcentajes): promedio ponderado y nota necesaria.
+
 ### Conversores e indicadores
 
 - [UF a pesos](https://calculadorachile.cl/calculadoras/calculadora-uf-clp): conversión con el valor oficial del día.
@@ -125,6 +135,9 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 - [Feriados 2027 en Chile](https://calculadorachile.cl/guias/feriados-chile-2027): calendario, irrenunciables y fines de semana largos.
 - [IVA y boleta de honorarios](https://calculadorachile.cl/guias/iva-boleta-honorarios-chile): guía SII.
 - [Empresas y pymes](https://calculadorachile.cl/guias/empresas-pymes-chile): costo empleador, regímenes tributarios, PPM y patente comercial.
+- [Cómo pagar cotizaciones en Previred](https://calculadorachile.cl/guias/como-pagar-cotizaciones-previred): paso a paso para empresas, independientes y casa particular, con plazos oficiales.
+- [Cómo crear empresa en un día](https://calculadorachile.cl/guias/como-crear-empresa-en-un-dia): Registro de Empresas y Sociedades, ClaveÚnica, firma, RUT e inicio de actividades.
+- [Cómo vender al Estado por Mercado Público](https://calculadorachile.cl/guias/como-vender-al-estado-mercado-publico): registro, licitaciones, bases, ofertas y diferencias con ChileProveedores.
 - [AFP, pensiones y reforma previsional](https://calculadorachile.cl/guias/afp-pension-chile): cotizaciones, PGU, Ley 21.735 y comisiones.
 - [UF, UTM e indicadores](https://calculadorachile.cl/guias/uf-utm-indicadores-chile): qué son y cómo convertir.
 - [Crédito hipotecario](https://calculadorachile.cl/guias/credito-hipotecario-chile): UF, tasa y CAE, evaluación bancaria, seguros y gastos.

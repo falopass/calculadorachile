@@ -2060,4 +2060,40 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'Sueldo líquido estimado ≈ $1.385.904 (líquido depende de la UTM del mes por el impuesto).',
     },
   },
+  'calculadora-fechas': {
+    summary: 'Calcula diferencias de días calendario en UTC y las descompone en años, meses y días reales; también suma o resta días a una fecha.',
+    calculationSteps: ['Normaliza fechas ISO a medianoche UTC.', 'Cuenta días corridos sin incluir el día inicial y entrega además el total inclusivo.', 'Avanza meses calendario completos y luego días restantes.'],
+    assumptions: ['Calendario gregoriano; el cómputo principal excluye el día inicial.'],
+    limitations: ['No aplica feriados ni reglas especiales administrativas o judiciales.'],
+    workedExample: { title: 'Ejemplo: 1-01 a 2-03-2027', inputs: ['Inicio: 2027-01-01', 'Fin: 2027-03-02'], development: ['Diferencia directa: 60 días', 'Calendario: 2 meses y 1 día'], result: '60 días sin incluir inicio; 61 contando ambas fechas.' },
+  },
+  'calculadora-horas': {
+    summary: 'Suma duraciones y calcula tiempo trabajado neto entre entrada y salida descontando descanso; si la salida es menor asume día siguiente.',
+    calculationSteps: ['Convierte HH:MM a minutos desde medianoche.', 'Suma 1.440 minutos si cruza medianoche.', 'Resta descanso y transforma a horas decimales y HH:MM.'],
+    assumptions: ['Formato 24 horas; el descanso se descuenta según lo ingrese el usuario.'],
+    limitations: ['No determina horas extraordinarias ni su pago legal.'],
+    workedExample: { title: 'Ejemplo: 08:30 a 18:00 con 60 min', inputs: ['Entrada: 08:30', 'Salida: 18:00', 'Descanso: 60'], development: ['570 − 60 = 510 minutos'], result: '8 horas 30 minutos, equivalente a 8,5 horas.' },
+  },
+  imc: {
+    summary: 'Calcula IMC adulto como peso dividido por estatura en metros al cuadrado y clasifica con rangos OMS.',
+    calculationSteps: ['Convierte centímetros a metros.', 'IMC = peso ÷ estatura², redondeado a un decimal.', 'Clasifica <18,5; 18,5–24,9; 25–29,9; ≥30.'],
+    assumptions: ['Referencia poblacional para adultos.'],
+    limitations: ['No es diagnóstico ni aplica directamente a menores, embarazo o atletas.'],
+    workedExample: { title: 'Ejemplo: 70 kg y 170 cm', inputs: ['Peso: 70 kg', 'Estatura: 170 cm'], development: ['70 ÷ 1,70² = 24,2'], result: 'IMC 24,2, rango saludable OMS.' },
+  },
+  descuentos: {
+    summary: 'Aplica uno o dos descuentos sucesivos y calcula ahorro, precio final y descuento efectivo.',
+    calculationSteps: ['Primer descuento = precio × porcentaje ÷ 100.', 'El segundo se aplica sobre el precio ya rebajado.', 'Descuento efectivo = ahorro ÷ precio original.'],
+    assumptions: ['Porcentajes acotados a 0–100%; montos redondeados a peso entero.'],
+    limitations: ['No verifica si el precio anterior de la tienda es real.'],
+    workedExample: { title: 'Ejemplo: $99.990 con 30%', inputs: ['Precio: $99.990', 'Descuento: 30%'], development: ['Ahorro = $29.997'], result: 'Precio final $69.993.' },
+  },
+  'notas-porcentajes': {
+    summary: 'Calcula promedio ponderado multiplicando notas por porcentajes y estima la nota necesaria en la parte pendiente.',
+    calculationSteps: ['Suma nota × peso.', 'Divide por la suma de porcentajes evaluados.', 'Si falta porcentaje, estima la nota necesaria para el objetivo.'],
+    assumptions: ['Escala chilena 1,0 a 7,0 y ponderaciones del establecimiento.'],
+    limitations: ['El reglamento puede exigir mínimos o redondeos específicos.'],
+    workedExample: { title: 'Ejemplo: 5,0 al 40% y 6,0 al 60%', inputs: ['5,0 × 40%', '6,0 × 60%'], development: ['(200 + 360) ÷ 100 = 5,6'], result: 'Promedio ponderado 5,6.' },
+  },
+
 };

@@ -35,6 +35,9 @@ import { guiaLicenciaMedica } from './guia-licencia-medica';
 import { guiaOperacionRenta2027 } from './guia-operacion-renta-2027';
 import { guiaCreditoAutomotriz } from './guia-credito-automotriz';
 import { guias2027 } from './guias-2027';
+import { guiaPagarCotizacionesPrevired } from './guia-previred';
+import { guiaEmpresaEnUnDia } from './guia-empresa-en-un-dia';
+import { guiaMercadoPublico } from './guia-mercado-publico';
 import { buildCvlistoContentUrl } from '@/lib/cvlisto';
 
 const HON = contextoHonorarios();
@@ -2712,6 +2715,10 @@ export const guias: Guia[] = [
   // Guía crédito automotriz (demanda GSC nov-2026: "simulador credito automotriz" sin top 10)
   guiaCreditoAutomotriz,
   ...guias2027,
+  // Ola 3: guías navegacionales con alto volumen de búsqueda
+  guiaPagarCotizacionesPrevired,
+  guiaEmpresaEnUnDia,
+  guiaMercadoPublico,
 ];
 
 // ============================================

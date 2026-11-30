@@ -47,7 +47,7 @@ export interface CalculatorInput {
   /** Tooltip de ayuda contextual para campos complejos */
   tooltip?: string;
   /** El campo solo se muestra cuando otro input tiene este valor. */
-  visibleWhen?: { inputId: string; value: string };
+  visibleWhen?: { inputId: string; value: string | string[] };
 }
 
 /** Nota aclaratoria que se muestra bajo una fila de resultado. */

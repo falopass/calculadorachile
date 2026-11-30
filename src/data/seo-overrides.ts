@@ -641,7 +641,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   // --- BENEFICIOS Y SEGURIDAD SOCIAL ---
   // E-022 (brief 2026-10-29): "simulador seguro de cesantía". No cambia name ni H1.
   'calculadora-seguro-cesantia': {
-    seoTitle: 'Seguro de cesantía 2026: primer giro 70%',
+    seoTitle: 'Simular seguro de cesantía 2026: pagos CIC y FCS',
     seoDescription: `Primer giro: 70% de la remuneración promedio, limitado al saldo AFC. Con Fondo Solidario queda entre ${formatCLP(FCS_PRIMER_GIRO.minimos[0])} y ${formatCLP(FCS_PRIMER_GIRO.maximos[0])}. Simula por contrato y causal.`,
   },
 
@@ -763,6 +763,21 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
     seoTitle: 'Operación Renta 2027: checklist y documentos para el SII',
     seoDescription:
       'Prepara tu Operación Renta 2027 por ingresos de 2026: documentos, retenciones y declaraciones juradas. Fechas de F22 y devolución aún pendientes.',
+  },
+  'como-pagar-cotizaciones-previred': {
+    seoTitle: 'Cómo pagar cotizaciones en Previred paso a paso',
+    seoDescription:
+      'Guía clara para pagar cotizaciones en Previred: empresas, independientes y casa particular. Plazos día 10/13, medios de pago y errores frecuentes.',
+  },
+  'como-crear-empresa-en-un-dia': {
+    seoTitle: 'Cómo crear tu empresa en un día en Chile',
+    seoDescription:
+      'Paso a paso oficial para crear una empresa en un día: ClaveÚnica, firma, tipo de sociedad, RUT, inicio de actividades y próximos trámites.',
+  },
+  'como-vender-al-estado-mercado-publico': {
+    seoTitle: 'Cómo vender al Estado por Mercado Público',
+    seoDescription:
+      'Registro, búsqueda de licitaciones, lectura de bases y preparación de ofertas para vender al Estado por Mercado Público. Guía con fuentes oficiales.',
   },
   'empresas-pymes-chile': {
     seoTitle: 'Empresas y pymes en Chile 2026: costos e impuestos', // 50
