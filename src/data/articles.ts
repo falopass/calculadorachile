@@ -39,6 +39,7 @@ import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
 import { calculatePensionAlimenticia } from '@/lib/calculations/pension-alimenticia';
 import { calculatePPM } from '@/lib/calculations/ppm';
 import { articuloImpuestoSegundaCategoria } from './article-impuesto-segunda-categoria';
+import { articuloSituacionTributariaTerceros } from './article-situacion-tributaria-terceros';
 import { ARTICULOS_2027 } from './articles-2027';
 
 const ALIMENTOS_EJEMPLO = calculatePensionAlimenticia({
@@ -321,6 +322,7 @@ const PPM_EJ_CONSTRUCCION = calculatePPM({
 
 const articleCatalog: ArticleDraft[] = [
   articuloImpuestoSegundaCategoria,
+  articuloSituacionTributariaTerceros,
   {
     slug: 'indemnizacion-anos-servicio-tope-90-uf-2026',
     embedCalculatorId: 'indemnizacion-anos-servicio',

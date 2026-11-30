@@ -108,6 +108,7 @@ Contexto: [`contexto.md`](./contexto.md). Código: blog → `src/data/articles.t
 | 28 | blog | Indemnización por años de servicio: tope de 90 UF | `indemnizacion-anos-servicio-tope-90-uf-2026` | 2026-11-18 | laboral | indemnizacion-anos-servicio, finiquito |
 | 49 | blog | Cómo cambiarse de AFP en Chile 2026: pasos y plazos | `cambio-afp-2026-como-hacerlo` | 2026-11-18 | pensión | comparador-afp |
 | 38 | blog | Pensión alimenticia 2026: ejemplo de cálculo | `pension-alimenticia-2026-ejemplo-calculo` | 2026-11-19 | familia | pension-alimenticia |
+| 51 | blog | Situación tributaria de terceros: consulta con RUT | `situacion-tributaria-terceros-consulta-rut-sii` | 2026-11-29 | impuestos | validador-rut, boleta, IVA |
 
 **Notas:** #37 unificado al CAE ya en prod · #7 unifica IPS+SP · evergreen viejos en `articles.ts` no se listan aquí.  
 **Puente CVListo (2026-07-10):** CTA en calcs laborales + hub `/cesantia` + checklist despido + blogs AFC.  
@@ -115,6 +116,7 @@ Contexto: [`contexto.md`](./contexto.md). Código: blog → `src/data/articles.t
 **CAE embargos (2026-07-10):** post TGR + calculadora CAE con % ingreso y FAQ cobro fiscal.
 **#4 y #5 adelantados (2026-08-12):** se publicaron como blogs de ventana después de revalidar resultados, montos y calendario con fuentes oficiales. #4 usa $31.224 para hogares de 4 o más integrantes según ChileAtiende; el monto SUE no se presenta como cifra garantizada.
 **#8 y #9 adelantados (2026-08-12):** se publicaron antes del pico de septiembre con fuentes ChileAtiende, SUSESO y Superintendencia de Pensiones. #8 distingue el monto máximo PGU del derecho individual; #9 separa tramo, causante acreditado y modalidad de pago.
+**#51 agregado por Plan SEO fase 2 (2026-11-29):** blog evergreen documentado en `research/situacion-tributaria-terceros.md`; explica la consulta pública del SII sin pedir claves ni presentar el informe como certificación.
 
 ---
 
