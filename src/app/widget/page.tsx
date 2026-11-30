@@ -144,8 +144,11 @@ export default function WidgetPage() {
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-secondary)]">
             La UF, la UTM y el dólar pueden mostrar un valor de respaldo con su fecha real; una
-            alerta pide verificar la fuente oficial. El ingreso mínimo corresponde al tramo legal
-            configurado. Son valores referenciales, no asesoría legal ni tributaria.
+            alerta pide verificar la fuente oficial. La etiqueta «valor de respaldo» puede aparecer
+            en una tarjeta sin que se encienda esa alerta general: es una señal por indicador, así
+            que revisa la fuente oficial si el dato alimenta una cifra publicada. El ingreso mínimo
+            corresponde al tramo legal configurado. Son valores referenciales, no asesoría legal ni
+            tributaria.
           </p>
         </section>
       </div>
