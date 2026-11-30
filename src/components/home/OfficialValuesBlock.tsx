@@ -59,26 +59,7 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
   return (
     <section className="border-b border-[var(--border)]">
       <div className="container-base py-6 md:py-8">
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(320px,390px)] lg:gap-10">
-          <div className="max-w-2xl lg:pt-5">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--foreground-secondary)]">
-              Operaciones básicas y cálculos chilenos
-            </p>
-
-            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.02em] text-[var(--foreground)] md:text-5xl">
-              Calculadora online para Chile 2026
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-7 text-[var(--foreground-secondary)]">
-              Suma, resta, multiplica y divide en la calculadora básica. Para sueldo líquido,
-              finiquito, UF, IVA y otros cálculos en Chile, usa el buscador o el catálogo
-              especializado.
-            </p>
-          </div>
-
-          <BasicCalculator />
-        </div>
-
-        <h2 className="mt-8 text-sm font-semibold text-[var(--foreground)]">
+        <h2 className="text-sm font-semibold text-[var(--foreground)]">
           Indicadores de referencia
         </h2>
         <div className="mt-3 grid gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
@@ -100,6 +81,25 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
         <p className="mt-3 min-h-8 text-xs text-[var(--foreground-muted)] md:min-h-0">
           {sourceLabel} — {updatedLabel}
         </p>
+
+        <div className="mt-8 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(320px,390px)] lg:gap-10">
+          <div className="max-w-2xl lg:pt-5">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--foreground-secondary)]">
+              Operaciones básicas y cálculos chilenos
+            </p>
+
+            <h1 className="mt-3 text-3xl font-semibold tracking-[-0.02em] text-[var(--foreground)] md:text-5xl">
+              Calculadora online para Chile 2026
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-7 text-[var(--foreground-secondary)]">
+              Suma, resta, multiplica y divide en la calculadora básica. Para sueldo líquido,
+              finiquito, UF, IVA y otros cálculos en Chile, usa el buscador o el catálogo
+              especializado.
+            </p>
+          </div>
+
+          <BasicCalculator />
+        </div>
       </div>
     </section>
   );
