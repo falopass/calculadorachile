@@ -23,6 +23,22 @@ vi.mock('@opennextjs/cloudflare', () => ({
   }),
 }));
 
+const BCENTRAL_VACIO = {
+  uf: null,
+  utm: null,
+  dolar: { observado: null, venta: null },
+  euro: null,
+  fechas: { uf: null, utm: null, dolar: null },
+};
+const MINDICADOR_VACIO = {
+  uf: null,
+  utm: null,
+  dolar: null,
+  euro: null,
+  asOf: null,
+  fechas: { uf: null, utm: null, dolar: null },
+};
+
 describe('getCurrentValues', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -124,14 +140,14 @@ describe('getCurrentValues', () => {
       euro: null,
       fechas: { uf: '2026-09-23', utm: null, dolar: null },
     });
-    vi.mocked(fetchMindicadorValores).mockResolvedValueOnce(null);
+    vi.mocked(fetchMindicadorValores).mockResolvedValueOnce(MINDICADOR_VACIO);
     await getCurrentValues({ live: true });
     expect(mockBucketPut).toHaveBeenCalledTimes(1);
     expect(mockBucketPut.mock.calls[0][0]).toBe('app-values/last-live.json');
 
     // Todas las fuentes caídas → no pisa los últimos valores reales.
-    vi.mocked(fetchAllCurrentValues).mockResolvedValueOnce(null);
-    vi.mocked(fetchMindicadorValores).mockResolvedValueOnce(null);
+    vi.mocked(fetchAllCurrentValues).mockResolvedValueOnce(BCENTRAL_VACIO);
+    vi.mocked(fetchMindicadorValores).mockResolvedValueOnce(MINDICADOR_VACIO);
     const degraded = await getCurrentValues({ live: true });
     expect(degraded.values.source).toBe('fallback');
     expect(mockBucketPut).toHaveBeenCalledTimes(1);

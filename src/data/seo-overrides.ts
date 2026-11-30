@@ -30,7 +30,10 @@ import { getRetencionHonorarios, formatTasa as tasaHonorarios } from '@/lib/valu
 
 import { formatCLP } from '@/lib/formatters';
 import {
+  AFP,
   AGUINALDO_PENSIONADOS_IPS_2026,
+  ASIGNACION_FAMILIAR_2026,
+  SEGURO_CESANTIA_BENEFICIOS,
   getIngresoMinimoVigente,
 } from '@/lib/values/constants';
 import { topeGratificacion } from '@/lib/values/gratificacion-tope';
@@ -38,10 +41,38 @@ import { contextoHonorarios, formatTasa } from '@/lib/values/honorarios-anio';
 import { seoPesoArgentino } from '@/lib/calculations/peso-argentino-clp';
 import { seoDivisaViaje } from '@/lib/calculations/divisa-viaje-clp';
 import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
+import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
+import { calculateIVA } from '@/lib/calculations/iva';
 
 const TOPE_GRAT = topeGratificacion();
 const IMM_MAYO_2026_NUM = getIngresoMinimoVigente(new Date('2026-05-01T12:00:00Z')).mensual;
 const IMM_MAYO_2026 = formatCLP(IMM_MAYO_2026_NUM);
+const ANIO_IMM_VIGENTE = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
+
+/** Rango líquido con Fonasa e indefinido según la comisión de cada AFP. */
+function rangoLiquidoFonasa(bruto: number): [string, string] {
+  const liquidos = (Object.keys(AFP) as (keyof typeof AFP)[]).map(
+    (afp) =>
+      calculateSueldoLiquido({
+        sueldoBruto: bruto,
+        afp,
+        saludTipo: 'fonasa',
+        contratoIndefinido: true,
+      }).liquido,
+  );
+  return [formatCLP(Math.min(...liquidos)), formatCLP(Math.max(...liquidos))];
+}
+
+const PT18 = calculateSueldoPartTime({ horasSemanales: 18 }).minimoLegal;
+const PT20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
+const PT25 = calculateSueldoPartTime({ horasSemanales: 25 }).minimoLegal;
+const PT30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
+const IVA_100_NETO = calculateIVA({ monto: 100_000, tipo: 'agregar-iva' });
+const [LIQ_500_MIN, LIQ_500_MAX] = rangoLiquidoFonasa(500_000);
+const [LIQ_650_MIN, LIQ_650_MAX] = rangoLiquidoFonasa(650_000);
+const [LIQ_750_MIN, LIQ_750_MAX] = rangoLiquidoFonasa(750_000);
+const FCS_PRIMER_GIRO = SEGURO_CESANTIA_BENEFICIOS.fcs.indefinido;
+const ASIGNACION_FAMILIAR = ASIGNACION_FAMILIAR_2026;
 
 // Líquido de referencia del IMM con la misma función de la calculadora
 // (Fonasa, contrato indefinido, AFP extrema), nunca escrito a mano.
@@ -90,9 +121,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- SUELDO Y REMUNERACIONES ---
   'calculadora-sueldo-liquido': {
-    seoTitle: 'Calcula tu sueldo líquido en Chile 2026',
-    seoDescription:
-      '¿Cuánto recibirás en mano? Convierte tu sueldo bruto a líquido y desglosa los descuentos de AFP, salud, seguro de cesantía e impuesto único.',
+    seoTitle: `$750.000 bruto a líquido: ${LIQ_750_MIN}–${LIQ_750_MAX}`,
+    seoDescription: `En 2026, con Fonasa e indefinido: $500.000 brutos = ${LIQ_500_MIN}–${LIQ_500_MAX} líquidos; $650.000 = ${LIQ_650_MIN}–${LIQ_650_MAX}; $750.000 = ${LIQ_750_MIN}–${LIQ_750_MAX}, según AFP.`,
   },
 
   'calculadora-impuesto-herencia': {
@@ -126,15 +156,15 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-vacaciones-proporcionales': {
-    seoTitle: 'Vacaciones proporcionales: días y pago',
+    seoTitle: 'Vacaciones proporcionales: 6 meses = 7,5 días',
     seoDescription:
-      '¿Trabajaste 6 meses? Revisa cuántos días hábiles de vacaciones te corresponden por mes y calcula cuánto se paga en tu finiquito en días corridos.',
+      '1,25 días hábiles por mes trabajado. En el finiquito se pagan en días corridos desde el día siguiente al término; calcula días y pesos con tu sueldo.',
   },
 
   // título y meta generados: cambian solos cuando se actualice INGRESO_MINIMO
   'calculadora-gratificacion-legal': {
-    seoTitle: `Tope de gratificación ${TOPE_GRAT.anio}: ${formatCLP(TOPE_GRAT.anual)} al año`,
-    seoDescription: `Estima la gratificación del art. 50: 25% de tus remuneraciones, con tope anual de 4,75 ingresos mínimos. Equivalente mensual del tope: ${formatCLP(TOPE_GRAT.mensual)}.`,
+    seoTitle: `Gratificación ${TOPE_GRAT.anio}: tope ${formatCLP(TOPE_GRAT.anual)} al año`,
+    seoDescription: `Gratificación del art. 50: 25% de tus remuneraciones con tope anual de 4,75 ingresos mínimos (${formatCLP(TOPE_GRAT.anual)}). Tope mensual equivalente: ${formatCLP(TOPE_GRAT.mensual)}.`,
   },
 
   'calculadora-horas-extra': {
@@ -144,9 +174,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-asignacion-familiar': {
-    seoTitle: 'Asignación Familiar 2026: tramos y monto por carga', // 53
-    seoDescription:
-      'Calcula la asignación familiar 2026 por carga acreditada: tramos $22.601, $13.870 y $4.382 según ingreso imponible. SUSESO / DT.', // 130
+    seoTitle: `Asignación familiar 2026: hasta ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}/carga`, // 45
+    seoDescription: `Desde mayo 2026 paga ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}, ${formatCLP(ASIGNACION_FAMILIAR.tramoB.montoPorCargaCLP)} o ${formatCLP(ASIGNACION_FAMILIAR.tramoC.montoPorCargaCLP)} por carga según tramo; sobre ${formatCLP(ASIGNACION_FAMILIAR.tramoC.ingresoMaximoCLP)} no hay pago. Revisa tu tramo y estima el total mensual.`, // 142
   },
   'calculadora-aguinaldo': {
     // Ventana diciembre: monto IPS Navidad desde constantes; SP 2026 sin ley publicada.
@@ -162,9 +191,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-iva': {
-    seoTitle: 'Calculadora IVA Chile: agrega o quita el 19%', // 44
-    seoDescription:
-      'Calcula el IVA en Chile (19%, tasa del SII): pasa de neto a bruto o saca el IVA de un total. Ej.: $100.000 neto = $119.000 con IVA. Gratis.', // 141
+    seoTitle: `Calculadora IVA: ${formatCLP(100_000)} + IVA = ${formatCLP(IVA_100_NETO.montoConIVA)}`, // 42
+    seoDescription: `IVA Chile ${IVA_100_NETO.tasaPct}%: multiplica por 1,19 para agregarlo o divide por 1,19 para quitarlo. Ejemplo: ${formatCLP(100_000)} netos son ${formatCLP(IVA_100_NETO.montoConIVA)} con IVA.`, // 128
   },
 
   'calculadora-boleta-honorarios': {
@@ -222,15 +250,15 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- CONVERSIONES E INDICADORES ECONÓMICOS ---
   'calculadora-uf-clp': {
-    seoTitle: 'UF a pesos: valor UF y tabla de conversiones',
+    seoTitle: 'UF a pesos: valor vigente y tabla de montos',
     seoDescription:
-      'Convierte UF a pesos chilenos y al revés. Ve cuánto son 3.000 UF en la tabla de equivalencias y dónde consultar el valor oficial para otra fecha.',
+      'Convierte UF a pesos con el valor vigente y su fecha oficial. Tabla con 1, 90, 100, 1.000 y 3.000 UF; también calcula pesos a UF.',
   },
 
   'calculadora-utm-clp': {
-    seoTitle: 'UTM a Pesos Hoy 2026: valor oficial en CLP al mes', // 49
+    seoTitle: 'UTM del mes a pesos: valor oficial SII', // 38
     seoDescription:
-      'Convierte UTM a pesos chilenos y CLP a UTM con el valor oficial del mes. Ideal multas, contratos, aranceles y patentes. Gratis SII.', // 132
+      'Convierte UTM a pesos con el valor mensual oficial del SII. Ve el mes vigente, equivalencias de 1 a 100 UTM y cuándo cambia el valor.', // 133
   },
 
   'calculadora-compras-internacionales': {
@@ -553,8 +581,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- #3 P1: IMM mayo 2026 ---
   'sueldo-minimo-2026-calcular-liquido': {
-    seoTitle: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} bruto`,
-    seoDescription: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} brutos desde mayo (Ley 21.830). Líquido con Fonasa e indefinido: ${LIQ_IMM_PROVIDA}–${LIQ_IMM_UNO}. Tramos por edad.`,
+    seoTitle: `Sueldo mínimo 2026: líquido ${LIQ_IMM_PROVIDA}–${LIQ_IMM_UNO}`,
+    seoDescription: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} brutos desde mayo (Ley 21.830). Líquido con Fonasa e indefinido: ${LIQ_IMM_PROVIDA}–${LIQ_IMM_UNO} según AFP. Tramos y cálculo exacto.`,
   },
 
   // --- #6 P1: finiquito × IMM ---
@@ -592,9 +620,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- SUELDO Y JORNADA ---
   'calculadora-sueldo-part-time': {
-    seoTitle: 'Sueldo Part Time 30 Horas 2026: mínimo y valor hora',
-    seoDescription:
-      'Con 30 horas o menos el mínimo se paga proporcional ($553.553 × horas ÷ 42); con más de 30 corresponde íntegro. Calcula el mínimo y el valor hora. DT.',
+    seoTitle: `Sueldo part time 30 horas ${ANIO_IMM_VIGENTE}: ${formatCLP(PT30)}`,
+    seoDescription: `Mínimo legal bruto mensual ${ANIO_IMM_VIGENTE}: 18 h ${formatCLP(PT18)}; 20 h ${formatCLP(PT20)}; 25 h ${formatCLP(PT25)}; 30 h ${formatCLP(PT30)}. Sobre 30 h corresponde el mínimo íntegro.`,
   },
 
   'calculadora-factor-hora-extra': {
@@ -614,9 +641,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   // --- BENEFICIOS Y SEGURIDAD SOCIAL ---
   // E-022 (brief 2026-10-29): "simulador seguro de cesantía". No cambia name ni H1.
   'calculadora-seguro-cesantia': {
-    seoTitle: 'Simulador seguro de cesantía: giros AFC',
-    seoDescription:
-      'Estima cuánto podrías recibir por giro del seguro de cesantía según tu contrato, sueldo y cotizaciones. Compara tu cuenta AFC con el Fondo Solidario.',
+    seoTitle: 'Seguro de cesantía 2026: primer giro 70%',
+    seoDescription: `Primer giro: 70% de la remuneración promedio, limitado al saldo AFC. Con Fondo Solidario queda entre ${formatCLP(FCS_PRIMER_GIRO.minimos[0])} y ${formatCLP(FCS_PRIMER_GIRO.maximos[0])}. Simula por contrato y causal.`,
   },
 
   // E-020 (brief 2026-10-29): "si me dan 10 días de licencia cuántos me pagan".
@@ -628,7 +654,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   'calculadora-licencia-medica': {
     seoTitle: 'Licencia médica: ¿cuántos días me pagan?',
     seoDescription:
-      '¿Te dieron 3, 5, 7 u 11 días de licencia médica? Ve la tabla de días pagados y estima el subsidio según tu remuneración neta promedio.',
+      'Con 10 días o menos no se pagan los 3 primeros; con 11 o más se pagan todos. Estima tu subsidio según licencia y remuneración neta promedio.',
   },
 
   'calculadora-aporte-familiar-permanente': {

@@ -38,7 +38,7 @@ describe('ejemplos con ingreso mínimo', () => {
 });
 
 const IDS = [
-  'boleta-honorarios', 'iva', 'credito-automotriz', 'vacaciones-proporcionales',
+  'boleta-honorarios', 'iva', 'credito-automotriz', 'vacaciones-proporcionales', 'feriado-progresivo',
   'asignacion-familiar', 'gratificacion-legal', 'impuesto-herencia',
   'impuesto-segunda-categoria', 'sueldo-liquido', 'horas-extra',
   'indemnizacion-anos-servicio', 'finiquito', 'utm-clp', 'uf-clp',
@@ -48,7 +48,7 @@ const IDS = [
   'aguinaldo', 'capacidad-credito-hipotecario', 'plusvalia',
   'compras-internacionales', 'real-brasileno-clp', 'sol-peruano-clp',
   'trabajo-en-feriado', 'valor-hora-trabajo', 'costo-viaje', 'auto-electrico-vs-bencina', 'peso-argentino-clp',
-  'operacion-renta', 'permiso-circulacion', 'dias-habiles', 'dias-administrativos', 'pension-alimenticia',
+  'operacion-renta', 'renta-liquida', 'permiso-circulacion', 'dias-habiles', 'dias-administrativos', 'pension-alimenticia',
   'conversor-divisas', 'puntaje-ponderado-paes', 'puntaje-nem-ranking',
   'peso-colombiano-clp', 'peso-mexicano-clp', 'boliviano-clp',
   'comparador-afp', 'ipc', 'validador-rut',

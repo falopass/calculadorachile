@@ -2,9 +2,10 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-const parser = path.resolve('scripts/audit-ymyl-catalog.mjs');
+const parser = pathToFileURL(path.resolve('scripts/audit-ymyl-catalog.mjs')).href;
 const entry = `{
   id: 'boleta-honorarios', name: HON.enabled ? 'Boleta ' + HON.year : 'Boleta',
   slug: 'calculadora-boleta-honorarios', category: 'impuestos',
@@ -30,7 +31,7 @@ function parse(body: string) {
 describe('YMYL catalog audit parser', () => {
   it('covers every real entry including dynamic boleta metadata', () => {
     const rows = parse(fs.readFileSync('src/data/calculators.ts', 'utf8'));
-    expect(rows).toHaveLength(82);
+    expect(rows).toHaveLength(86);
     expect(rows.find((row: { id: string }) => row.id === 'boleta-honorarios').inputs).toEqual([
       'modo',
       'montoBruto',
