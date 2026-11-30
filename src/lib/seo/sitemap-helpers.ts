@@ -32,7 +32,7 @@ export type ChangeFrequency =
 
 export interface SitemapEntry {
   url: string;
-  lastModified: Date;
+  lastModified?: Date;
   changeFrequency?: ChangeFrequency;
   priority?: number;
   /** URLs absolutas de imágenes asociadas (Google Image Sitemap). */
@@ -65,10 +65,10 @@ export function toW3CDatetime(date: Date): string {
 export function renderUrlsetXml(entries: SitemapEntry[]): string {
   const urls = entries
     .map((entry) => {
-      const lines: string[] = [
-        `    <loc>${escapeXml(entry.url)}</loc>`,
-        `    <lastmod>${toW3CDatetime(entry.lastModified)}</lastmod>`,
-      ];
+      const lines: string[] = [`    <loc>${escapeXml(entry.url)}</loc>`];
+      if (entry.lastModified) {
+        lines.push(`    <lastmod>${toW3CDatetime(entry.lastModified)}</lastmod>`);
+      }
       if (entry.changeFrequency) {
         lines.push(`    <changefreq>${entry.changeFrequency}</changefreq>`);
       }
@@ -77,9 +77,7 @@ export function renderUrlsetXml(entries: SitemapEntry[]): string {
       }
       if (entry.images && entry.images.length > 0) {
         for (const img of entry.images) {
-          lines.push(
-            `    <image:image><image:loc>${escapeXml(img)}</image:loc></image:image>`,
-          );
+          lines.push(`    <image:image><image:loc>${escapeXml(img)}</image:loc></image:image>`);
         }
       }
       return `  <url>\n${lines.join('\n')}\n  </url>`;
@@ -97,9 +95,7 @@ ${urls}
  * Renderiza un sitemap-index 0.9 que referencia sub-sitemaps por
  * sección.
  */
-export function renderSitemapIndexXml(
-  sitemaps: Array<{ loc: string; lastmod: Date }>,
-): string {
+export function renderSitemapIndexXml(sitemaps: Array<{ loc: string; lastmod: Date }>): string {
   const items = sitemaps
     .map(
       (s) =>
@@ -119,12 +115,21 @@ ${items}
 export const SITEMAP_RESPONSE_HEADERS: HeadersInit = {
   'Content-Type': 'application/xml; charset=utf-8',
   // Cache 1 hora en CDN, 5 minutos en navegadores.
-  'Cache-Control':
-    'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+  'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
 };
 
-/** Fecha estable del sitio para páginas estáticas. */
+/** Fecha histórica de respaldo; no usar como lastmod de índices dinámicos. */
 export const SITE_LAST_MODIFIED = new Date('2026-05-16');
+
+/** Devuelve la fecha válida más reciente, o null si no hay una fecha confiable. */
+export function latestValidDate(values: Array<string | undefined>): Date | null {
+  const valid = values
+    .filter((value): value is string => typeof value === 'string')
+    .map((value) => new Date(value))
+    .filter((date) => !Number.isNaN(date.getTime()));
+  if (valid.length === 0) return null;
+  return valid.reduce((latest, date) => (date > latest ? date : latest));
+}
 
 /** Prioridades por categoría de calculadora (heurística por demanda). */
 export const CATEGORY_PRIORITIES: Record<string, number> = {
