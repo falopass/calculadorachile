@@ -206,8 +206,42 @@ function pickFirst(metric, sources) {
   return { value: null, source: 'unknown' };
 }
 
+
+/** CMF API Bancos v3: fuente primaria de TMC cuando existe CMF_API_KEY. */
+async function fromCMFTMCAPI() {
+  const key = process.env.CMF_API_KEY;
+  if (!key) return null;
+  const now = new Date();
+  const url = `https://api.cmfchile.cl/api-sbifv3/recursos_api/tmc/${now.getUTCFullYear()}/${String(now.getUTCMonth() + 1).padStart(2, '0')}?apikey=${encodeURIComponent(key)}&formato=json`;
+  const data = await safeFetchJSON(url);
+  const rows = Array.isArray(data?.TMCs) ? data.TMCs : [];
+  const parseNum = (v) => {
+    if (typeof v !== 'string') return null;
+    const n = parseFloat(v.replace(/\./g, '').replace(',', '.'));
+    return Number.isFinite(n) ? n : null;
+  };
+  const latestDate = rows.map((r) => r.Fecha).filter(Boolean).sort().at(-1);
+  if (!latestDate) return null;
+  const tramos = {};
+  const norm = (s) => String(s ?? '').toLowerCase();
+  for (const r of rows.filter((x) => x.Fecha === latestDate)) {
+    const text = `${norm(r.Titulo)} ${norm(r.SubTitulo)}`;
+    const valor = parseNum(r.Valor);
+    if (valor == null) continue;
+    let k = null;
+    if (text.includes('reajustable')) k = text.includes('inferior') ? 'reajustables_uf_menor_1_anio' : 'reajustables_uf_mayor_1_anio';
+    else if (text.includes('200') && text.includes('5.000')) k = 'no_reajustables_mayor_200uf_menor_5000uf_mayor_90d';
+    else if (text.includes('50') && text.includes('200')) k = 'no_reajustables_50_200uf_mayor_90d';
+    else if (text.includes('50')) k = 'no_reajustables_menor_50uf_mayor_90d';
+    else if (text.includes('5.000') || text.includes('5000')) k = 'no_reajustables_mayor_5000uf_mayor_90d';
+    if (k && tramos[k] == null) tramos[k] = valor;
+  }
+  if (!Object.keys(tramos).length) return null;
+  return { asOf: latestDate, vigenteDesde: latestDate, fuente: 'CMF API Bancos v3', tramos, source: 'cmf' };
+}
+
 // ============================================
-// Fuente TMC (CMF) — best-effort scraping mensual
+// Fuente TMC (CMF) — scraping HTML solo como respaldo legacy
 // ============================================
 
 /**
@@ -297,7 +331,7 @@ async function updateTMCSnapshot() {
     previous = null;
   }
 
-  const cmf = await fromCMFTMC();
+  const cmf = (await fromCMFTMCAPI()) ?? (await fromCMFTMC());
   if (!cmf) {
     console.log('[tmc] manteniendo snapshot previo (CMF inaccesible)');
     return;

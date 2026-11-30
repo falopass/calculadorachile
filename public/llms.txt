@@ -116,6 +116,17 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 - [Días hábiles](https://calculadorachile.cl/calculadoras/calculadora-dias-habiles): días hábiles entre dos fechas o vencimiento de un plazo, descontando feriados.
 - [Crédito de consumo](https://calculadorachile.cl/calculadoras/calculadora-credito-consumo): cuota, intereses y costo total, comparando la tasa con la TMC de la CMF.
 
+
+### Datos oficiales en vivo
+
+- [Euro hoy](https://calculadorachile.cl/euro-hoy): euro observado en pesos chilenos, fecha real y fuente oficial.
+- [IPC del mes](https://calculadorachile.cl/ipc-del-mes): variación mensual oficial del IPC con historia reciente.
+- [Tasa de Política Monetaria hoy](https://calculadorachile.cl/tasa-de-politica-monetaria-hoy): TPM vigente del Banco Central.
+- [Precio del cobre hoy](https://calculadorachile.cl/precio-del-cobre-hoy): cobre refinado BML en USD por libra.
+- [Tasa Máxima Convencional](https://calculadorachile.cl/tasa-maxima-convencional): TMC vigente publicada por la CMF.
+- [Próximo feriado en Chile](https://calculadorachile.cl/proximo-feriado): cuenta regresiva y norma legal del próximo feriado nacional.
+- [Último sismo en Chile](https://calculadorachile.cl/ultimo-sismo-en-chile): eventos recientes publicados por el Centro Sismológico Nacional.
+
 ## Guías
 
 - [Sueldo líquido en Chile](https://calculadorachile.cl/guias/sueldo-liquido-chile): cómo se calculan los descuentos legales.

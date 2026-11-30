@@ -26,7 +26,8 @@ const formatDateTime = (iso: string | null) => {
 };
 
 const SOURCE_LABEL = {
-  bcentral: 'En vivo · BCentral',
+  cmf: 'En vivo · CMF',
+    bcentral: 'En vivo · BCentral',
   mindicador: 'En vivo · Mindicador',
   fallback: 'Fuente oficial',
 } as const;

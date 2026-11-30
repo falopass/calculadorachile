@@ -31,6 +31,7 @@ export interface IndicatorsWidgetViewModel {
 }
 
 const SOURCE_LABELS: Record<ValuesSource, string> = {
+  cmf: 'Comisión para el Mercado Financiero',
   bcentral: 'Banco Central de Chile',
   mindicador: 'Mindicador',
   fallback: 'respaldo diario de CalculaChile',

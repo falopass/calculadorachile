@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
 
-export type ValuesSource = 'bcentral' | 'mindicador' | 'fallback';
+export type ValuesSource = 'cmf' | 'bcentral' | 'mindicador' | 'fallback';
 
 export interface LiveValues {
   uf: number;
