@@ -10,7 +10,7 @@ import {
 describe('WIDGET_SNIPPET', () => {
   it('reserva altura y mantiene el iframe estático y aislado', () => {
     expect(WIDGET_SNIPPET).toContain(`src="${WIDGET_EMBED_URL}"`);
-    expect(WIDGET_IFRAME_HEIGHT).toBe(320);
+    expect(WIDGET_IFRAME_HEIGHT).toBe(360);
     expect(WIDGET_SNIPPET).toContain(`height="${WIDGET_IFRAME_HEIGHT}"`);
     expect(WIDGET_SNIPPET).toContain('loading="lazy"');
     expect(WIDGET_SNIPPET).toContain('    sandbox\n');

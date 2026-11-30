@@ -30,10 +30,13 @@ const embedStyles = `
   .unavailable { min-width: 0; max-width: 150px; color: #7a1e1e; font-size: 11px; font-weight: 600; line-height: 1.25; text-align: right; overflow-wrap: anywhere; }
   .warning { margin: 6px 0 0; color: #6b5210; font-size: 10px; line-height: 1.3; }
   .methodology { margin: 6px 0 0; color: #4a4a48; font-size: 10px; line-height: 1.3; }
+  @media (min-width: 420px) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (min-width: 560px) {
     main { padding: 12px; }
     h1 { margin-bottom: 8px; font-size: 15px; }
-    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     li { padding: 10px; border-radius: 10px; }
     h2 { font-size: 12px; }
     .amount { font-size: 20px; }
@@ -73,7 +76,7 @@ export function renderIndicatorsEmbedDocument(viewModel: IndicatorsWidgetViewMod
     ? '<p class="warning"><strong>Atención:</strong> verifica la fuente oficial.</p>'
     : '';
 
-  return `<html lang="es-CL"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="light"/><meta name="robots" content="noindex, follow"/><title>UF, UTM e ingreso mínimo vigente en Chile — CalculaChile</title><style>${embedStyles}</style></head><body><main aria-labelledby="widget-title"><h1 id="widget-title">UF, UTM e ingreso mínimo</h1><section aria-label="Indicadores vigentes"><ul>${indicators}</ul></section>${warning}<p class="methodology">${escapeHtml(
+  return `<html lang="es-CL"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="light"/><meta name="robots" content="noindex, follow"/><title>UF, UTM, dólar e ingreso mínimo vigente en Chile — CalculaChile</title><style>${embedStyles}</style></head><body><main aria-labelledby="widget-title"><h1 id="widget-title">UF, UTM, dólar e ingreso mínimo</h1><section aria-label="Indicadores vigentes"><ul>${indicators}</ul></section>${warning}<p class="methodology">${escapeHtml(
     viewModel.methodology,
   )}</p></main></body></html>`;
 }

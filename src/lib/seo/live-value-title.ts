@@ -10,7 +10,7 @@
 // (UTM se reajusta por mes calendario chileno).
 // ============================================
 
-import { formatCLP } from '@/lib/formatters';
+import { formatCLP, formatCLP2 } from '@/lib/formatters';
 
 export type LiveKind = 'utm' | 'uf' | 'dolar';
 
@@ -75,11 +75,7 @@ function parseDate(date: string | undefined): Date | null {
  * - UF: `date` debe estar a menos de 48 h de `now`.
  * - Dólar: `date` debe estar a menos de 96 h de `now` (fines de semana).
  */
-export function isLiveValueFresh(
-  kind: LiveKind,
-  input: LiveValueInput,
-  now: Date,
-): boolean {
+export function isLiveValueFresh(kind: LiveKind, input: LiveValueInput, now: Date): boolean {
   if (input.source === 'fallback') return false;
   if (!(input.value > 0)) return false;
   const date = parseDate(input.date);
@@ -112,12 +108,7 @@ export const MESES_ES_CL = [
   'diciembre',
 ];
 
-export function formatCLP2(value: number): string {
-  return `$${value.toLocaleString('es-CL', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
+export { formatCLP2 };
 
 function formatDDMMYYYY(date: Date): string {
   const parts = toSantiagoParts(date);

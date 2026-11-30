@@ -21,6 +21,17 @@ export function formatCLP(value: number): string {
 }
 
 /**
+ * Formatea un número como peso chileno con 2 decimales
+ * (ej: "$41.433,25"). Usado por UF, dólar y montos con centavos.
+ */
+export function formatCLP2(value: number): string {
+  return `$${value.toLocaleString('es-CL', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+/**
  * Formatea un número como UF
  * @param value - Valor numérico a formatear
  * @param decimals - Cantidad de decimales (default: 2)
