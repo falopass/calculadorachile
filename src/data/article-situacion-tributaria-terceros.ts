@@ -18,6 +18,7 @@ export const articuloSituacionTributariaTerceros: Article = {
   date: '2026-11-29',
   updatedAt: '2026-11-29',
   category: 'impuestos',
+  disclaimerOrganismo: 'el SII',
   readingTime: 9,
   keywords: [
     'situación tributaria de terceros',
@@ -27,11 +28,7 @@ export const articuloSituacionTributariaTerceros: Article = {
     'verificar inicio de actividades',
     'documentos timbrados SII',
   ],
-  relatedCalculators: [
-    'calculadora-validador-rut',
-    'calculadora-boleta-honorarios',
-    'calculadora-iva',
-  ],
+  relatedCalculators: ['validador-rut', 'calculadora-boleta-honorarios', 'calculadora-iva'],
   relatedGuia: 'iva-boleta-honorarios-chile',
   sources: [
     { label: 'SII — Consulta pública de situación tributaria de terceros', url: SII_CONSULTA },
@@ -63,7 +60,7 @@ export const articuloSituacionTributariaTerceros: Article = {
 
 <h2>Qué necesitas antes de entrar</h2>
 <p>Solo necesitas el RUT del contribuyente que vas a revisar y acceso a internet. No necesitas su clave tributaria, un mandato ni acudir a una oficina. El <a href="${SII_TRAMITE}" target="_blank" rel="noopener">instructivo del SII</a> señala que el trámite no tiene restricción de acceso y está disponible en línea. La disponibilidad permanente no impide que el servicio pueda presentar una interrupción técnica; si ocurre, intenta después por el canal oficial en lugar de entregar el RUT a un sitio que prometa el mismo informe.</p>
-<p>Conviene confirmar el número y su dígito verificador con el documento tributario o el antecedente entregado por la contraparte. Un RUT con dígito verificador válido solo supera una comprobación aritmética. La <a href="/calculadoras/calculadora-validador-rut">calculadora validadora de RUT</a> ayuda a detectar un error de tipeo, pero no acredita inicio de actividades, identidad ni comportamiento tributario. Esa verificación corresponde al SII.</p>
+<p>Conviene confirmar el número y su dígito verificador con el documento tributario o el antecedente entregado por la contraparte. Un RUT con dígito verificador válido solo supera una comprobación aritmética. La <a href="/calculadoras/validador-rut">calculadora validadora de RUT</a> ayuda a detectar un error de tipeo, pero no acredita inicio de actividades, identidad ni comportamiento tributario. Esa verificación corresponde al SII.</p>
 
 <h2>Cómo consultar la situación tributaria de un tercero paso a paso</h2>
 <ol class="steps">

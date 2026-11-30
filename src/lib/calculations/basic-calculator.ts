@@ -47,6 +47,26 @@ function numberToDisplay(value: number): string {
   return String(normalize(value));
 }
 
+function numberToDecimalDisplay(value: number): string {
+  const display = numberToDisplay(value);
+  const match = /^(-?)(\d+(?:\.\d+)?)e([+-]?\d+)$/i.exec(display);
+  if (!match) return display;
+
+  const [, sign, coefficient, exponentText] = match;
+  const digits = coefficient.replace('.', '');
+  const integerLength =
+    coefficient.indexOf('.') === -1 ? coefficient.length : coefficient.indexOf('.');
+  const decimalPosition = integerLength + Number(exponentText);
+
+  if (decimalPosition <= 0) {
+    return `${sign}0.${'0'.repeat(-decimalPosition)}${digits}`;
+  }
+  if (decimalPosition >= digits.length) {
+    return `${sign}${digits}${'0'.repeat(decimalPosition - digits.length)}`;
+  }
+  return `${sign}${digits.slice(0, decimalPosition)}.${digits.slice(decimalPosition)}`;
+}
+
 export function calculateBasicOperation(
   left: number,
   right: number,
@@ -142,6 +162,9 @@ export function basicCalculatorReducer(
     }
 
     case 'toggle-sign':
+      if (state.waitingForOperand && state.previousValue !== null && state.operator) {
+        return { ...state, display: '-0', waitingForOperand: false };
+      }
       if (state.display === '0' || state.display === '0.') return state;
       return {
         ...state,
@@ -150,7 +173,7 @@ export function basicCalculatorReducer(
 
     case 'percent': {
       const value = normalize(currentValue(state) / 100);
-      return { ...state, display: numberToDisplay(value), waitingForOperand: false };
+      return { ...state, display: numberToDecimalDisplay(value), waitingForOperand: false };
     }
 
     case 'operator': {

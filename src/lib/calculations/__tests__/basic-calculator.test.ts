@@ -84,6 +84,43 @@ describe('basicCalculatorReducer', () => {
     expect(erased.display).toBe('12');
   });
 
+  it('conserva el signo negativo al iniciar el segundo operando con ±', () => {
+    const entero = run([
+      ...digits('8'),
+      { type: 'operator', operator: '*' },
+      { type: 'toggle-sign' },
+      ...digits('3'),
+      { type: 'equals' },
+    ]);
+    expect(entero.display).toBe('-24');
+    expect(entero.expression).toBe('8 × -3 =');
+
+    const decimal = run([
+      ...digits('8'),
+      { type: 'operator', operator: '*' },
+      { type: 'toggle-sign' },
+      { type: 'decimal' },
+      ...digits('5'),
+      { type: 'equals' },
+    ]);
+    expect(decimal.display).toBe('-4');
+    expect(decimal.expression).toBe('8 × -0.5 =');
+  });
+
+  it('mantiene editable un porcentaje pequeño sin notación científica', () => {
+    const percent = run([...digits('0.00001'), { type: 'percent' }]);
+    expect(percent.display).toBe('0.0000001');
+
+    const typed = basicCalculatorReducer(percent, { type: 'digit', digit: '2' });
+    expect(typed.display).toBe('0.00000012');
+
+    const erased = basicCalculatorReducer(percent, { type: 'backspace' });
+    expect(erased.display).toBe('0.000000');
+
+    const decimal = basicCalculatorReducer(percent, { type: 'decimal' });
+    expect(decimal.display).toBe('0.0000001');
+  });
+
   it('informa división por cero y permite recuperarse con un dígito o AC', () => {
     const error = run([
       ...digits('8'),

@@ -172,6 +172,8 @@ export interface Article {
   faq?: { question: string; answer: string }[];
   /** Referencias primarias o institucionales mostradas al lector. */
   sources: ArticleSource[];
+  /** Organismo competente para mostrar el disclaimer YMYL estándar, si aplica. */
+  disclaimerOrganismo?: string;
   /**
    * `calculator.id` del catálogo para embeber la calculadora completa
    * antes del cuerpo del artículo. Si se omite, no se embebe nada.

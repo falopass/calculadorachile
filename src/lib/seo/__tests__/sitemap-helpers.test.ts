@@ -90,6 +90,13 @@ describe('sitemap-helpers', () => {
       expect(xml).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
       expect(xml).toContain('<loc>https://example.com/sitemap-pages.xml</loc>');
     });
+
+    it('omite lastmod cuando el sub-sitemap no tiene una fecha confiable', () => {
+      const xml = renderSitemapIndexXml([{ loc: 'https://example.com/sitemap-pages.xml' }]);
+
+      expect(xml).toContain('<loc>https://example.com/sitemap-pages.xml</loc>');
+      expect(xml).not.toContain('<lastmod>');
+    });
   });
 
   describe('escapeXml', () => {

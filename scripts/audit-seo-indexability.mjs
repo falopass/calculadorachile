@@ -105,6 +105,7 @@ const expectedPagePaths = [
   '/blog',
   '/guias',
   '/cesantia',
+  '/widget',
   '/acerca-de',
   '/metodologia',
   '/prensa',
@@ -220,7 +221,7 @@ console.log(`Modo: offline, solo lectura; sin renderizado, red ni IndexNow.`);
 for (const warning of warnings) console.warn(`WARN ${warning}`);
 for (const failure of failures) console.error(`FAIL ${failure}`);
 console.log(
-  `Resumen: ${failures.length} fallos, ${warnings.length} advertencias, ${longTitles.length} titles >60 (${longTitles.filter((row) => OTHER_PR.has(row.url)).length} excluidos de otra PR).`,
+  `Resumen: ${failures.length} fallos, ${warnings.length} advertencias, ${longTitles.length} titles estáticos >60 (${longTitles.filter((row) => OTHER_PR.has(row.url)).length} excluidos de otra PR; variantes dinámicas no medidas).`,
 );
 if (failures.length) process.exitCode = 1;
 else console.log('Auditoría SEO técnica: OK');

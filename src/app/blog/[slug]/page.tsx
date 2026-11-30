@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { ArrowLeft, BookOpen, Calculator, Clock } from 'lucide-react';
 
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
+import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
 import ReadingProgress from '@/components/article/ReadingProgress';
 import { articleSchema, breadcrumbSchema, faqPageSchema } from '@/lib/seo/schema';
@@ -156,7 +157,8 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           <div className="mx-auto mt-6 max-w-3xl">
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary-100)] bg-[var(--accent-muted)] px-3 py-1.5 text-xs font-semibold capitalize text-[var(--accent)]">
-                Blog · {ARTICLE_CATEGORY_LABELS[article.category] ?? article.category.replace('-', ' ')}
+                Blog ·{' '}
+                {ARTICLE_CATEGORY_LABELS[article.category] ?? article.category.replace('-', ' ')}
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs text-[var(--foreground-muted)]">
                 <Clock className="h-3.5 w-3.5" />
@@ -210,6 +212,10 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
           </div>
+
+          {article.disclaimerOrganismo && (
+            <DisclaimerYMYL organismo={article.disclaimerOrganismo} className="mt-4" />
+          )}
 
           <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6">
             <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--foreground)]">

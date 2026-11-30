@@ -95,14 +95,15 @@ ${urls}
  * Renderiza un sitemap-index 0.9 que referencia sub-sitemaps por
  * sección.
  */
-export function renderSitemapIndexXml(sitemaps: Array<{ loc: string; lastmod: Date }>): string {
+export function renderSitemapIndexXml(sitemaps: Array<{ loc: string; lastmod?: Date }>): string {
   const items = sitemaps
-    .map(
-      (s) =>
-        `  <sitemap>\n    <loc>${escapeXml(s.loc)}</loc>\n    <lastmod>${toW3CDatetime(
-          s.lastmod,
-        )}</lastmod>\n  </sitemap>`,
-    )
+    .map((sitemap) => {
+      const lines = [`    <loc>${escapeXml(sitemap.loc)}</loc>`];
+      if (sitemap.lastmod) {
+        lines.push(`    <lastmod>${toW3CDatetime(sitemap.lastmod)}</lastmod>`);
+      }
+      return `  <sitemap>\n${lines.join('\n')}\n  </sitemap>`;
+    })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
