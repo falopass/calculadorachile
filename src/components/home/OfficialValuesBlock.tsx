@@ -44,6 +44,7 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
   }, [lastUpdated, source]);
 
   const sourceLabel = useMemo(() => {
+    if (source === 'cmf') return 'Comisión para el Mercado Financiero';
     if (source === 'bcentral') return 'Banco Central de Chile';
     if (source === 'mindicador') return 'Mindicador como referencia';
     return 'Respaldo local: confirma en la fuente oficial';

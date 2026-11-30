@@ -1,7 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "calculadorachile",
-  "main": ".open-next/worker.js",
+  "main": "cloudflare/worker.ts",
+  "triggers": {
+    "crons": ["0 11 * * *", "0 22 * * *"]
+  },
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {

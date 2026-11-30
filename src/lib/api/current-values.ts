@@ -14,9 +14,10 @@ import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { fetchAllCurrentValues } from './bcentral';
 import { fetchMindicadorValores } from './mindicador';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
+import { fetchCmfLatest } from '@/lib/oficiales/cmf';
 
 /** Origen de cada campo en la respuesta. */
-export type ValuesSource = 'bcentral' | 'mindicador' | 'fallback';
+export type ValuesSource = 'cmf' | 'bcentral' | 'mindicador' | 'fallback';
 
 export interface ValuesResponse {
   uf: number;
@@ -133,13 +134,30 @@ async function readLastLiveValues(): Promise<CurrentValues | null> {
   }
 }
 
-function persistLastLiveValues(current: CurrentValues): void {
+interface LastLiveEnv {
+  NEXT_INC_CACHE_R2_BUCKET?: {
+    put(key: string, value: string, options?: unknown): Promise<unknown>;
+  };
+}
+
+/** Escribe LAST_LIVE en R2; usable tanto desde route handlers como desde cron. */
+export async function writeLastLiveValues(current: CurrentValues, env: LastLiveEnv = {}): Promise<boolean> {
   try {
-    const { env, ctx } = getCloudflareContext();
-    const put = env.NEXT_INC_CACHE_R2_BUCKET?.put(LAST_LIVE_KEY, JSON.stringify(current), {
+    const bucket = env.NEXT_INC_CACHE_R2_BUCKET ?? getCloudflareContext().env.NEXT_INC_CACHE_R2_BUCKET;
+    if (!bucket) return false;
+    await bucket.put(LAST_LIVE_KEY, JSON.stringify(current), {
       httpMetadata: { contentType: 'application/json' },
     });
-    if (put) ctx.waitUntil(put);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function persistLastLiveValues(current: CurrentValues): void {
+  try {
+    const { ctx } = getCloudflareContext();
+    ctx.waitUntil(writeLastLiveValues(current));
   } catch {
     // Fuera de contexto Cloudflare (tests, build): persistir es best-effort.
   }
@@ -174,6 +192,14 @@ export function fechaIndicadorSantiago(date: string | undefined): string | undef
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(d);
 }
 
+
+function valorCentralValido(kind: 'uf' | 'utm' | 'dolar' | 'euro', value: number | null | undefined): value is number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return false;
+  if (kind === 'uf') return value >= 10_000 && value <= 100_000;
+  if (kind === 'utm') return value >= 20_000 && value <= 150_000;
+  return value >= 300 && value <= 2_500;
+}
+
 /**
  * Obtiene UF, UTM, dólar y euro con la misma estrategia del route
  * handler: BCentral (si hay credenciales) → Mindicador → fallback.
@@ -193,52 +219,116 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
     const stored = await readLastLiveValues();
     if (stored) return stored;
   }
-  const bcentral = useLiveSources
-    ? await fetchAllCurrentValues().catch((error) => {
-        console.error('[/api/values] BCentral error:', error);
-        return null;
-      })
-    : null;
-  const mindicador = useLiveSources ? await fetchMindicadorValores() : null;
+  const [storedEnVivo, cmfUfRaw, cmfUtmRaw, cmfDolarRaw, cmfEuroRaw, bcentralRaw, mindicador] = useLiveSources
+    ? await Promise.all([
+        readLastLiveValues(),
+        fetchCmfLatest('uf').catch(() => null),
+        fetchCmfLatest('utm').catch(() => null),
+        fetchCmfLatest('dolar').catch(() => null),
+        fetchCmfLatest('euro').catch(() => null),
+        fetchAllCurrentValues().catch((error) => {
+          console.error('[/api/values] BCentral error:', error);
+          return null;
+        }),
+        fetchMindicadorValores(),
+      ])
+    : [null, null, null, null, null, null, null];
 
-  // 3. Resolver cada campo con prioridad bcentral → mindicador → fallback
+  // Validación de cordura antes de escoger una fuente: la UTM CMF usa punto
+  // de miles y un parseo erróneo no debe llegar a las calculadoras.
+  const cmfUf = cmfUfRaw && valorCentralValido('uf', cmfUfRaw.valor) ? cmfUfRaw : null;
+  const cmfUtm = cmfUtmRaw && valorCentralValido('utm', cmfUtmRaw.valor) ? cmfUtmRaw : null;
+  const cmfDolar = cmfDolarRaw && valorCentralValido('dolar', cmfDolarRaw.valor) ? cmfDolarRaw : null;
+  const cmfEuro = cmfEuroRaw && valorCentralValido('euro', cmfEuroRaw.valor) ? cmfEuroRaw : null;
+  const bcentral = bcentralRaw
+    ? {
+        ...bcentralRaw,
+        uf: valorCentralValido('uf', bcentralRaw.uf) ? bcentralRaw.uf : null,
+        utm: valorCentralValido('utm', bcentralRaw.utm) ? bcentralRaw.utm : null,
+        dolar: {
+          observado: valorCentralValido('dolar', bcentralRaw.dolar.observado) ? bcentralRaw.dolar.observado : null,
+          venta: valorCentralValido('dolar', bcentralRaw.dolar.venta) ? bcentralRaw.dolar.venta : null,
+        },
+        euro: valorCentralValido('euro', bcentralRaw.euro) ? bcentralRaw.euro : null,
+      }
+    : null;
+
+  // 3. Resolver cada campo con prioridad CMF → BCentral → Mindicador → fallback
+  type StoredCandidate<T> = { value: T; source: Exclude<ValuesSource, 'fallback'> } | null;
+  const storedCandidate = <T>(
+    value: T | null | undefined,
+    source: ValuesSource | undefined,
+    kind?: 'uf' | 'utm' | 'dolar' | 'euro',
+  ): StoredCandidate<T> => {
+    if (value == null || !source || source === 'fallback') return null;
+    if (kind && !valorCentralValido(kind, typeof value === 'number' ? value : null)) return null;
+    return { value, source };
+  };
+
   const pick = <T>(
+    cmfVal: T | null | undefined,
     bcentralVal: T | null | undefined,
     mindicadorVal: T | null | undefined,
+    storedVal: StoredCandidate<T>,
     fallback: T,
-  ): { value: T; source: ValuesSource } => {
+  ): { value: T; source: ValuesSource; viaStored?: boolean } => {
+    if (cmfVal != null) return { value: cmfVal, source: 'cmf' };
     if (bcentralVal != null) return { value: bcentralVal, source: 'bcentral' };
     if (mindicadorVal != null) return { value: mindicadorVal, source: 'mindicador' };
+    if (storedVal) return { value: storedVal.value, source: storedVal.source, viaStored: true };
     return { value: fallback, source: 'fallback' };
   };
 
-  const uf = pick(bcentral?.uf, mindicador?.uf, FALLBACK_VALUES.uf);
-  const utm = pick(bcentral?.utm, mindicador?.utm, FALLBACK_VALUES.utm);
+  const storedUf = storedCandidate(storedEnVivo?.values.uf, storedEnVivo?.values.freshness.uf, 'uf');
+  const storedUtm = storedCandidate(storedEnVivo?.values.utm, storedEnVivo?.values.freshness.utm, 'utm');
+  const storedDolarObs = storedCandidate(
+    storedEnVivo?.values.dolar.observado,
+    storedEnVivo?.values.freshness.dolarObservado,
+    'dolar',
+  );
+  const storedDolarVenta = storedCandidate(
+    storedEnVivo?.values.dolar.venta,
+    storedEnVivo?.values.freshness.dolarVenta,
+    'dolar',
+  );
+  const storedEuro = storedCandidate(storedEnVivo?.values.euro, storedEnVivo?.values.freshness.euro, 'euro');
+
+  const uf = pick(cmfUf?.valor, bcentral?.uf, mindicador?.uf, storedUf, FALLBACK_VALUES.uf);
+  const utm = pick(cmfUtm?.valor, bcentral?.utm, mindicador?.utm, storedUtm, FALLBACK_VALUES.utm);
   const dolarObs = pick(
+    cmfDolar?.valor,
     bcentral?.dolar.observado,
     mindicador?.dolar,
+    storedDolarObs,
     FALLBACK_VALUES.dolar.observado,
   );
   // Dólar venta: BCentral lo entrega separado, Mindicador no.
   // Si BCentral falla, derivamos venta a partir del observado de
   // Mindicador con un margen conservador del 0.65% (típico spread).
   const venta = pick(
+    null,
     bcentral?.dolar.venta,
     mindicador?.dolar != null ? Math.round(mindicador.dolar * 1.0065 * 100) / 100 : null,
+    storedDolarVenta,
     FALLBACK_VALUES.dolar.venta,
   );
   // Euro: BCentral expone serie diaria oficial; Mindicador la replica.
-  const euro = pick(bcentral?.euro, mindicador?.euro, FALLBACK_VALUES.euro);
+  const euro = pick(cmfEuro?.valor, bcentral?.euro, mindicador?.euro, storedEuro, FALLBACK_VALUES.euro);
 
   // Fecha del dato según la fuente ganadora por indicador. Si el valor
   // vino del fallback estático, usamos su día de observación en el
   // snapshot (no el `asOf` del job, que puede ser posterior).
   const pickDate = (
     source: ValuesSource,
+    cmfFecha: string | null | undefined,
     bcentralFecha: string | null | undefined,
     mindicadorFecha: string | null | undefined,
     fallbackFecha: string | undefined,
+    viaStored?: boolean,
+    storedFecha?: string,
   ): string | undefined => {
+    if (viaStored) return storedFecha;
+    if (source === 'cmf') return cmfFecha ?? undefined;
     if (source === 'bcentral') return bcentralFecha ?? undefined;
     if (source === 'mindicador') return mindicadorFecha ?? mindicador?.asOf ?? undefined;
     return fallbackFecha ?? FALLBACK_VALUES.asOf;
@@ -261,9 +351,12 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
   const ufDate = normalizeIndicatorDate(
     pickDate(
       uf.source,
+      cmfUf?.fecha,
       bcentral?.fechas.uf,
       mindicador?.fechas.uf,
       FALLBACK_VALUES.observedAsOf.uf,
+      uf.viaStored,
+      storedEnVivo?.dates.uf,
     ),
   );
 
@@ -288,17 +381,23 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
       utm: normalizeIndicatorDate(
         pickDate(
           utm.source,
+          cmfUtm?.fecha,
           bcentral?.fechas.utm,
           mindicador?.fechas.utm,
           FALLBACK_VALUES.observedAsOf.utm,
+          utm.viaStored,
+          storedEnVivo?.dates.utm,
         ),
       ),
       dolar: normalizeIndicatorDate(
         pickDate(
           dolarObs.source,
+          cmfDolar?.fecha,
           bcentral?.fechas.dolar,
           mindicador?.fechas.dolar,
           FALLBACK_VALUES.observedAsOf.dolarObservado,
+          dolarObs.viaStored,
+          storedEnVivo?.dates.dolar,
         ),
       ),
     },
@@ -308,6 +407,12 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
       dolar: dolarObs.source,
     },
   };
+
+  // Si algún campo vino de LAST_LIVE, conservar la hora original de captura.
+  // Así repersistir una mezcla no convierte un dato viejo en eternamente fresco.
+  if ((uf.viaStored || utm.viaStored || dolarObs.viaStored || venta.viaStored || euro.viaStored) && storedEnVivo) {
+    current.values.updatedAt = storedEnVivo.values.updatedAt;
+  }
 
   // Persistir solo si hay al menos un campo vivo: un resultado íntegramente
   // de respaldo no debe pisar los últimos valores reales guardados.

@@ -20,10 +20,25 @@ export const BCENTRAL_CODES = {
   EURO_OBSERVADO: 'F072.CLP.EUR.N.O.D',
 
   // IPC - Índice de Precios al Consumidor base 2018=100 (mensual)
-  IPC: 'G073.IPC.IND.2018.M',
+  IPC: 'F074.IPC.VAR.Z.EP23.C.M',
   
   // TPM - Tasa de Política Monetaria (diario)
   TPM: 'F022.TPM.TIN.D001.NO.Z.D',
+
+  // Tipos de cambio nominal diarios (pesos por unidad de moneda extranjera)
+  PESO_ARGENTINO: 'F072.CLP.ARS.N.O.D',
+  REAL_BRASILENO: 'F072.CLP.BRL.N.O.D',
+  SOL_PERUANO: 'F072.CLP.PEN.N.O.D',
+  YUAN: 'F072.CLP.CNY.N.O.D',
+
+  // Cobre refinado BML diario (dólares/libra)
+  COBRE_DIARIO: 'F019.PPB.PRE.100.D',
+
+  // Imacec empalmado, serie original (índice 2018=100, mensual)
+  IMACEC: 'F032.IMC.IND.Z.Z.EP18.Z.Z.0.M',
+
+  // IPC empalmado base 2023, variación mensual (INE redistribuido por BCCh)
+  IPC_VARIACION_MENSUAL: 'F074.IPC.VAR.Z.EP23.C.M',
 } as const;
 
 export type BCentralCode = typeof BCENTRAL_CODES[keyof typeof BCENTRAL_CODES];

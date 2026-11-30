@@ -43,12 +43,12 @@ jobs:
           git config user.name "calculachile-bot"
           git config user.email "actions@github.com"
 
-          if git diff --quiet -- src/lib/values/snapshot.json src/lib/values/uf-diaria-2026.json src/lib/values/uf-diaria-2027.json src/lib/values/utm-mensual.json; then
+          if git diff --quiet -- src/lib/values/snapshot.json src/lib/values/uf-diaria-2026.json src/lib/values/uf-diaria-2027.json src/lib/values/utm-mensual.json src/lib/values/tmc-snapshot.json; then
             echo "No hay cambios en valores ni series mensuales"
             exit 0
           fi
 
-          git add src/lib/values/snapshot.json src/lib/values/uf-diaria-2026.json src/lib/values/uf-diaria-2027.json src/lib/values/utm-mensual.json
+          git add src/lib/values/snapshot.json src/lib/values/uf-diaria-2026.json src/lib/values/uf-diaria-2027.json src/lib/values/utm-mensual.json src/lib/values/tmc-snapshot.json
           git commit -m "chore(values): actualizar snapshot diario [skip ci]"
           git push
 

@@ -131,9 +131,11 @@ function buildLiveValueBlock(
   const sourceLabel =
     kind === 'utm'
       ? 'Servicio de Impuestos Internos (SII)'
-      : indicator.source === 'bcentral'
-        ? 'Banco Central de Chile'
-        : 'mindicador.cl';
+      : indicator.source === 'cmf'
+        ? 'Comisión para el Mercado Financiero (CMF)'
+        : indicator.source === 'bcentral'
+          ? 'Banco Central de Chile'
+          : 'mindicador.cl';
   const sourceUrl =
     kind === 'utm' ? `https://www.sii.cl/valores_y_fechas/utm/utm${parts.year}.htm` : undefined;
   const fecha = formatDDMMYYYY(dateObj);
@@ -334,7 +336,7 @@ export default async function CalculatorPage({ params }: CalculatorPageProps) {
       // hoy en Santiago (la frescura de 48 h no basta, ni Mindicador/snapshot).
       if (kind === 'uf' && indicator.date) {
         ufFresca =
-          indicator.source === 'bcentral' &&
+          (indicator.source === 'cmf' || indicator.source === 'bcentral') &&
           formatDDMMYYYY(new Date(indicator.date)) === formatDDMMYYYY(new Date());
       }
     }
