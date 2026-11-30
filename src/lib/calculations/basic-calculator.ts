@@ -77,6 +77,16 @@ function calculationError(expression: string): BasicCalculatorState {
   };
 }
 
+function calculationErrorFor(
+  left: number,
+  right: number,
+  operator: BasicOperator,
+): BasicCalculatorState {
+  return calculationError(
+    operator === '/' && right === 0 ? 'No se puede dividir por cero' : 'Resultado fuera de rango',
+  );
+}
+
 function currentValue(state: BasicCalculatorState): number {
   return Number.parseFloat(state.display) || 0;
 }
@@ -150,7 +160,7 @@ export function basicCalculatorReducer(
 
       if (left !== null && state.operator && !state.waitingForOperand) {
         const result = calculateBasicOperation(left, input, state.operator);
-        if (result === null) return calculationError('No se puede dividir por cero');
+        if (result === null) return calculationErrorFor(left, input, state.operator);
         left = result;
         display = numberToDisplay(result);
       }
@@ -173,7 +183,7 @@ export function basicCalculatorReducer(
       const operator = state.operator;
       const result = calculateBasicOperation(left, right, operator);
       const expression = `${numberToDisplay(left)} ${operatorSymbols[operator]} ${numberToDisplay(right)} =`;
-      if (result === null) return calculationError('No se puede dividir por cero');
+      if (result === null) return calculationErrorFor(left, right, operator);
 
       return {
         display: numberToDisplay(result),

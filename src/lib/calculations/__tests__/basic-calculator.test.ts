@@ -93,9 +93,39 @@ describe('basicCalculatorReducer', () => {
     ]);
     expect(error.error).toBe(true);
     expect(error.display).toBe('No definido');
+    expect(error.expression).toBe('No se puede dividir por cero');
 
     const recovered = basicCalculatorReducer(error, { type: 'digit', digit: '4' });
     expect(recovered).toEqual({ ...initialBasicCalculatorState, display: '4' });
     expect(basicCalculatorReducer(error, { type: 'clear' })).toEqual(initialBasicCalculatorState);
+  });
+  it('informa resultado fuera de rango al terminar una multiplicación', () => {
+    let result = run(digits('999999999999'));
+    for (let index = 0; index < 30 && !result.error; index += 1) {
+      const actions: BasicCalculatorAction[] = [
+        { type: 'operator', operator: '*' },
+        ...digits('999999999999'),
+        { type: 'equals' },
+      ];
+      for (const action of actions) result = basicCalculatorReducer(result, action);
+    }
+
+    expect(result.error).toBe(true);
+    expect(result.display).toBe('No definido');
+    expect(result.expression).toBe('Resultado fuera de rango');
+  });
+
+  it('informa resultado fuera de rango al encadenar operadores', () => {
+    let result = run(digits('999999999999'));
+    for (let index = 0; index < 30 && !result.error; index += 1) {
+      result = basicCalculatorReducer(result, { type: 'operator', operator: '*' });
+      if (result.error) break;
+      for (const action of digits('999999999999')) {
+        result = basicCalculatorReducer(result, action);
+      }
+    }
+
+    expect(result.error).toBe(true);
+    expect(result.expression).toBe('Resultado fuera de rango');
   });
 });

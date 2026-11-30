@@ -9,7 +9,8 @@ import {
 } from '@/lib/calculations/basic-calculator';
 
 const buttonBase =
-  'inline-flex h-11 min-w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-lg font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2';
+  'inline-flex h-11 min-w-11 items-center justify-center rounded-lg border border-[var(--border)] text-lg font-medium text-[var(--foreground)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2';
+const buttonDefault = `${buttonBase} bg-[var(--surface)] hover:bg-[var(--surface-muted)]`;
 
 export default function BasicCalculator() {
   const [state, dispatch] = useReducer(basicCalculatorReducer, initialBasicCalculatorState);
@@ -52,10 +53,14 @@ export default function BasicCalculator() {
         </p>
       )}
 
-      <div className="mt-3 grid grid-cols-4 gap-2" aria-label="Teclas de la calculadora">
+      <div
+        className="mt-3 grid grid-cols-4 gap-2"
+        role="group"
+        aria-label="Teclas de la calculadora"
+      >
         <button
           type="button"
-          className={buttonBase}
+          className={buttonDefault}
           onClick={() => dispatch({ type: 'clear' })}
           aria-label="Limpiar calculadora"
         >
@@ -63,7 +68,7 @@ export default function BasicCalculator() {
         </button>
         <button
           type="button"
-          className={buttonBase}
+          className={buttonDefault}
           onClick={() => dispatch({ type: 'backspace' })}
           aria-label="Borrar último dígito"
         >
@@ -71,7 +76,7 @@ export default function BasicCalculator() {
         </button>
         <button
           type="button"
-          className={buttonBase}
+          className={buttonDefault}
           onClick={() => dispatch({ type: 'percent' })}
           aria-label="Convertir a porcentaje"
         >
@@ -79,7 +84,7 @@ export default function BasicCalculator() {
         </button>
         <button
           type="button"
-          className={`${buttonBase} bg-[var(--accent-muted)]`}
+          className={`${buttonBase} bg-[var(--accent-muted)] hover:bg-[var(--surface-muted)]`}
           onClick={operator('/')}
           aria-label="Dividir"
         >
@@ -90,7 +95,7 @@ export default function BasicCalculator() {
           <button
             key={digit}
             type="button"
-            className={buttonBase}
+            className={buttonDefault}
             onClick={() => dispatch({ type: 'digit', digit })}
             aria-label={`Número ${digit}`}
           >
@@ -99,7 +104,7 @@ export default function BasicCalculator() {
         ))}
         <button
           type="button"
-          className={`${buttonBase} bg-[var(--accent-muted)]`}
+          className={`${buttonBase} bg-[var(--accent-muted)] hover:bg-[var(--surface-muted)]`}
           onClick={operator('*')}
           aria-label="Multiplicar"
         >
@@ -110,7 +115,7 @@ export default function BasicCalculator() {
           <button
             key={digit}
             type="button"
-            className={buttonBase}
+            className={buttonDefault}
             onClick={() => dispatch({ type: 'digit', digit })}
             aria-label={`Número ${digit}`}
           >
@@ -119,7 +124,7 @@ export default function BasicCalculator() {
         ))}
         <button
           type="button"
-          className={`${buttonBase} bg-[var(--accent-muted)]`}
+          className={`${buttonBase} bg-[var(--accent-muted)] hover:bg-[var(--surface-muted)]`}
           onClick={operator('-')}
           aria-label="Restar"
         >
@@ -130,7 +135,7 @@ export default function BasicCalculator() {
           <button
             key={digit}
             type="button"
-            className={buttonBase}
+            className={buttonDefault}
             onClick={() => dispatch({ type: 'digit', digit })}
             aria-label={`Número ${digit}`}
           >
@@ -139,7 +144,7 @@ export default function BasicCalculator() {
         ))}
         <button
           type="button"
-          className={`${buttonBase} bg-[var(--accent-muted)]`}
+          className={`${buttonBase} bg-[var(--accent-muted)] hover:bg-[var(--surface-muted)]`}
           onClick={operator('+')}
           aria-label="Sumar"
         >
@@ -148,7 +153,7 @@ export default function BasicCalculator() {
 
         <button
           type="button"
-          className={buttonBase}
+          className={buttonDefault}
           onClick={() => dispatch({ type: 'toggle-sign' })}
           aria-label="Cambiar signo"
         >
@@ -156,7 +161,7 @@ export default function BasicCalculator() {
         </button>
         <button
           type="button"
-          className={buttonBase}
+          className={buttonDefault}
           onClick={() => dispatch({ type: 'digit', digit: '0' })}
           aria-label="Número 0"
         >
@@ -164,7 +169,7 @@ export default function BasicCalculator() {
         </button>
         <button
           type="button"
-          className={buttonBase}
+          className={buttonDefault}
           onClick={() => dispatch({ type: 'decimal' })}
           aria-label="Separador decimal"
         >
