@@ -13,12 +13,13 @@ import {
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/widget',
-  title: 'Widget de UF, UTM e ingreso mínimo',
+  title: 'Widget de UF, UTM, dólar e ingreso mínimo',
   description:
-    'Inserta UF, UTM e ingreso mínimo con fecha y fuente en tu sitio chileno. Widget estático, sin cookies ni registro, con vista previa y snippet HTML listo para copiar.',
+    'Inserta UF, UTM, dólar e ingreso mínimo con fecha y fuente en tu sitio chileno. Widget estático, sin cookies ni registro, con vista previa y snippet HTML listo para copiar.',
   keywords: [
     'widget UF Chile',
     'widget UTM',
+    'widget dólar Chile',
     'indicadores económicos embebibles',
     'ingreso mínimo Chile',
   ],
@@ -34,7 +35,7 @@ export default function WidgetPage() {
           Recurso gratuito para sitios chilenos
         </p>
         <h1 className="heading-display mt-3 break-words text-3xl text-[var(--foreground)] md:text-4xl">
-          UF, UTM e ingreso mínimo para tu publicación
+          UF, UTM, dólar e ingreso mínimo para tu publicación
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-[var(--foreground-secondary)]">
           Un bloque de solo lectura con valores, fechas de observación y fuentes. Se actualiza en el
@@ -105,7 +106,7 @@ export default function WidgetPage() {
           <li>Copia el snippet completo, incluido el párrafo de atribución externo.</li>
           <li>Insértalo en el HTML de una página HTTPS y publica los cambios.</li>
           <li>
-            Comprueba que se lean los tres valores, sus fechas y el enlace visible a CalculaChile.
+            Comprueba que se lean los cuatro valores, sus fechas y el enlace visible a CalculaChile.
           </li>
         </ol>
         <p className="mt-5 leading-relaxed text-[var(--foreground-secondary)]">
@@ -142,9 +143,9 @@ export default function WidgetPage() {
             Limitaciones
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-secondary)]">
-            La UF y la UTM pueden mostrar un valor de respaldo con su fecha real; una alerta pide
-            verificar la fuente oficial. El ingreso mínimo corresponde al tramo legal configurado.
-            Son valores referenciales, no asesoría legal ni tributaria.
+            La UF, la UTM y el dólar pueden mostrar un valor de respaldo con su fecha real; una
+            alerta pide verificar la fuente oficial. El ingreso mínimo corresponde al tramo legal
+            configurado. Son valores referenciales, no asesoría legal ni tributaria.
           </p>
         </section>
       </div>

@@ -1,7 +1,8 @@
 export const WIDGET_EMBED_URL = 'https://calculadorachile.cl/embed/indicadores';
 export const WIDGET_GUIDE_URL = 'https://calculadorachile.cl/guias/uf-utm-indicadores-chile';
-export const WIDGET_IFRAME_TITLE = 'UF, UTM e ingreso mínimo vigente en Chile — CalculaChile';
-export const WIDGET_IFRAME_HEIGHT = 320;
+export const WIDGET_IFRAME_TITLE =
+  'UF, UTM, dólar e ingreso mínimo vigente en Chile — CalculaChile';
+export const WIDGET_IFRAME_HEIGHT = 330;
 
 /** Snippet editorial exacto: el enlace de marca vive fuera del iframe. */
 export const WIDGET_SNIPPET = `<div class="calculachile-indicadores" style="max-width: 680px; margin: 1rem 0;">

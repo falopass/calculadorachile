@@ -50,6 +50,7 @@ describe('buildIndicatorsWidgetViewModel', () => {
     expect(model.indicators.map((item) => item.valueText)).toEqual([
       '$41.433,25',
       '$72.440',
+      '$930,12',
       '$553.553',
     ]);
     expect(model.indicators[0]).toMatchObject({
@@ -59,6 +60,13 @@ describe('buildIndicatorsWidgetViewModel', () => {
     });
     expect(model.indicators[1].dateLabel).toBe('vigente para noviembre de 2026');
     expect(model.indicators[2]).toMatchObject({
+      id: 'dolar',
+      title: 'Dólar observado',
+      dateLabel: 'observado el 29-11-2026',
+      sourceLabel: 'Banco Central de Chile',
+      status: 'available',
+    });
+    expect(model.indicators[3]).toMatchObject({
       dateLabel: 'vigente desde el 01-05-2026',
       sourceLabel: 'Dirección del Trabajo · Ley 21.830',
     });
@@ -75,6 +83,23 @@ describe('buildIndicatorsWidgetViewModel', () => {
 
     expect(model.indicators[0]).toMatchObject({
       dateLabel: 'observada el 20-11-2026',
+      sourceLabel: 'respaldo diario de CalculaChile',
+      status: 'fallback',
+    });
+  });
+
+  it('declara el respaldo del dólar observado con su fecha real', () => {
+    const current = makeCurrentValues();
+    current.values.freshness.dolarObservado = 'fallback';
+    current.indicatorSources.dolar = 'fallback';
+    current.dates.dolar = '2026-11-21T12:00:00.000Z';
+
+    const model = buildIndicatorsWidgetViewModel(current, minimum);
+
+    expect(model.indicators[2]).toMatchObject({
+      id: 'dolar',
+      valueText: '$930,12',
+      dateLabel: 'observado el 21-11-2026',
       sourceLabel: 'respaldo diario de CalculaChile',
       status: 'fallback',
     });
@@ -114,7 +139,17 @@ describe('buildIndicatorsWidgetViewModel', () => {
     expect(model.indicators[0].valueText).toBeNull();
     expect(model.indicators[1].valueText).toBeNull();
     expect(JSON.stringify(model)).not.toContain('$0');
-    expect(model.indicators[2].valueText).toBe('$553.553');
+    expect(model.indicators[3].valueText).toBe('$553.553');
+  });
+
+  it('marca el dólar no disponible cuando el observado no es confiable', () => {
+    const current = makeCurrentValues();
+    current.values.dolar = { observado: 0, venta: 0 };
+
+    const model = buildIndicatorsWidgetViewModel(current, minimum);
+
+    expect(model.indicators[2].status).toBe('unavailable');
+    expect(model.indicators[2].valueText).toBeNull();
   });
 
   it('mantiene el IMM cuando toda la consulta de indicadores falla', () => {
@@ -122,7 +157,8 @@ describe('buildIndicatorsWidgetViewModel', () => {
 
     expect(model.indicators[0].status).toBe('unavailable');
     expect(model.indicators[1].status).toBe('unavailable');
-    expect(model.indicators[2]).toMatchObject({
+    expect(model.indicators[2].status).toBe('unavailable');
+    expect(model.indicators[3]).toMatchObject({
       status: 'available',
       valueText: '$553.553',
       dateLabel: 'vigente desde el 01-05-2026',
