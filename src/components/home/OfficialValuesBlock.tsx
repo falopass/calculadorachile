@@ -59,9 +59,11 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
   return (
     <section className="border-b border-[var(--border)]">
       <div className="container-base py-6 md:py-8">
-        <h2 className="text-sm font-semibold text-[var(--foreground)]">
+        {/* p (no heading): queda antes del h1 de la página; un h2 aquí
+            rompería la jerarquía de encabezados para lectores de pantalla. */}
+        <p className="text-sm font-semibold text-[var(--foreground)]">
           Indicadores de referencia
-        </h2>
+        </p>
         <div className="mt-3 grid gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <div key={item.label} className="bg-[var(--surface)] p-5 md:p-6">
