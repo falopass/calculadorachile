@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { calculators } from '@/data/calculators';
 
 const parser = pathToFileURL(path.resolve('scripts/audit-ymyl-catalog.mjs')).href;
 const entry = `{
@@ -31,7 +32,7 @@ function parse(body: string) {
 describe('YMYL catalog audit parser', () => {
   it('covers every real entry including dynamic boleta metadata', () => {
     const rows = parse(fs.readFileSync('src/data/calculators.ts', 'utf8'));
-    expect(rows).toHaveLength(86);
+    expect(rows).toHaveLength(calculators.length);
     expect(rows.find((row: { id: string }) => row.id === 'boleta-honorarios').inputs).toEqual([
       'modo',
       'montoBruto',
