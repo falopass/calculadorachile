@@ -45,6 +45,7 @@ const footerLinks = {
       { href: '/faq', label: 'Preguntas frecuentes' },
       { href: '/acerca-de', label: 'Acerca de CalculaChile' },
       { href: '/metodologia', label: 'Método y correcciones' },
+      { href: '/widget', label: 'Widget de indicadores' },
       { href: '/prensa', label: 'Prensa' },
     ],
   },

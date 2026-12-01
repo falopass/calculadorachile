@@ -274,6 +274,12 @@ export default async function PrensaPage() {
             >
               Calculadora de sueldo líquido
             </Link>
+            <Link
+              href="/widget"
+              className="text-[var(--foreground-secondary)] hover:text-[var(--foreground)] hover:underline"
+            >
+              Widget de indicadores para tu sitio
+            </Link>
           </nav>
         </article>
       </div>

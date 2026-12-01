@@ -117,15 +117,14 @@ export const CALCULATOR_CATEGORIES: Record<
   conversiones: {
     id: 'conversiones',
     label: 'Conversores',
-    pluralLabel: 'Conversores y unidades',
+    pluralLabel: 'Conversores de unidades y divisas',
     description:
-      'Convierte UF a CLP, UTM a CLP, dólar y euro a peso chileno con valores oficiales del Banco Central actualizados a diario.',
+      'Índice de conversores económicos y monedas para Chile: elige la herramienta según la unidad reajustable o divisa que necesites calcular.',
     keywords: [
-      'UF a pesos',
-      'UTM a pesos',
-      'dólar a peso chileno',
-      'euro a peso chileno',
-      'conversor UF UTM',
+      'conversores económicos chile',
+      'unidades reajustables chile',
+      'conversores de divisas chile',
+      'directorio conversores',
     ],
     icon: Repeat,
     gradient: 'from-[var(--color-success-500)] to-[var(--color-success-600)]',

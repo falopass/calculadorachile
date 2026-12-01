@@ -33,6 +33,7 @@ import {
   AFP,
   AGUINALDO_PENSIONADOS_IPS_2026,
   ASIGNACION_FAMILIAR_2026,
+  JORNADA_LEGAL,
   SEGURO_CESANTIA_BENEFICIOS,
   getIngresoMinimoVigente,
 } from '@/lib/values/constants';
@@ -42,12 +43,12 @@ import { seoPesoArgentino } from '@/lib/calculations/peso-argentino-clp';
 import { seoDivisaViaje } from '@/lib/calculations/divisa-viaje-clp';
 import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
+import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIVA } from '@/lib/calculations/iva';
 
 const TOPE_GRAT = topeGratificacion();
 const IMM_MAYO_2026_NUM = getIngresoMinimoVigente(new Date('2026-05-01T12:00:00Z')).mensual;
 const IMM_MAYO_2026 = formatCLP(IMM_MAYO_2026_NUM);
-const ANIO_IMM_VIGENTE = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
 
 /** Rango líquido con Fonasa e indefinido según la comisión de cada AFP. */
 function rangoLiquidoFonasa(bruto: number): [string, string] {
@@ -63,10 +64,14 @@ function rangoLiquidoFonasa(bruto: number): [string, string] {
   return [formatCLP(Math.min(...liquidos)), formatCLP(Math.max(...liquidos))];
 }
 
-const PT18 = calculateSueldoPartTime({ horasSemanales: 18 }).minimoLegal;
-const PT20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
-const PT25 = calculateSueldoPartTime({ horasSemanales: 25 }).minimoLegal;
-const PT30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
+const LICENCIA_5_PAGADOS = calculateLicenciaMedica({
+  remuneracionNetaPromedio: 900_000,
+  diasLicencia: 5,
+}).diasPagados;
+const LICENCIA_7_PAGADOS = calculateLicenciaMedica({
+  remuneracionNetaPromedio: 900_000,
+  diasLicencia: 7,
+}).diasPagados;
 const IVA_100_NETO = calculateIVA({ monto: 100_000, tipo: 'agregar-iva' });
 const [LIQ_500_MIN, LIQ_500_MAX] = rangoLiquidoFonasa(500_000);
 const [LIQ_650_MIN, LIQ_650_MAX] = rangoLiquidoFonasa(650_000);
@@ -250,15 +255,15 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- CONVERSIONES E INDICADORES ECONÓMICOS ---
   'calculadora-uf-clp': {
-    seoTitle: 'UF a pesos: valor vigente y tabla de montos',
+    seoTitle: '1 UF a pesos chilenos: valor vigente y conversor',
     seoDescription:
-      'Convierte UF a pesos con el valor vigente y su fecha oficial. Tabla con 1, 90, 100, 1.000 y 3.000 UF; también calcula pesos a UF.',
+      'Convierte 1 UF a pesos chilenos con el valor oficial del día. Tabla rápida de 1, 10, 90, 1.000 y 3.000 UF, y conversor inverso de pesos a UF.',
   },
 
   'calculadora-utm-clp': {
-    seoTitle: 'UTM del mes a pesos: valor oficial SII', // 38
+    seoTitle: 'UTM a pesos chilenos: valor oficial SII',
     seoDescription:
-      'Convierte UTM a pesos con el valor mensual oficial del SII. Ve el mes vigente, equivalencias de 1 a 100 UTM y cuándo cambia el valor.', // 133
+      'Convierte 1 UTM, 1,5 UTM, 10 UTM o cualquier monto a pesos chilenos con el valor mensual oficial del SII. Tabla de equivalencias y UTA.',
   },
 
   'calculadora-compras-internacionales': {
@@ -620,8 +625,17 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- SUELDO Y JORNADA ---
   'calculadora-sueldo-part-time': {
-    seoTitle: `Sueldo part time 30 horas ${ANIO_IMM_VIGENTE}: ${formatCLP(PT30)}`,
-    seoDescription: `Mínimo legal bruto mensual ${ANIO_IMM_VIGENTE}: 18 h ${formatCLP(PT18)}; 20 h ${formatCLP(PT20)}; 25 h ${formatCLP(PT25)}; 30 h ${formatCLP(PT30)}. Sobre 30 h corresponde el mínimo íntegro.`,
+    get seoTitle() {
+      const anio = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
+      return `Sueldo part time 20 y 30 horas ${anio}: mínimo`;
+    },
+    get seoDescription() {
+      const imm = getIngresoMinimoVigente();
+      const anio = imm.vigente_desde.slice(0, 4);
+      const pt20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
+      const pt30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
+      return `¿Cuánto gana un part time en Chile ${anio}? Mínimo legal: 20 h ${formatCLP(pt20)} y 30 h ${formatCLP(pt30)} (base ${formatCLP(imm.mensual)} / ${JORNADA_LEGAL.actual} h). Calcula tus horas.`;
+    },
   },
 
   'calculadora-factor-hora-extra': {
@@ -641,20 +655,19 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   // --- BENEFICIOS Y SEGURIDAD SOCIAL ---
   // E-022 (brief 2026-10-29): "simulador seguro de cesantía". No cambia name ni H1.
   'calculadora-seguro-cesantia': {
-    seoTitle: 'Seguro de cesantía 2026: primer giro 70%',
-    seoDescription: `Primer giro: 70% de la remuneración promedio, limitado al saldo AFC. Con Fondo Solidario queda entre ${formatCLP(FCS_PRIMER_GIRO.minimos[0])} y ${formatCLP(FCS_PRIMER_GIRO.maximos[0])}. Simula por contrato y causal.`,
+    seoTitle: 'Simulador seguro de cesantía: primer giro 70%',
+    seoDescription: `Simula tu seguro de cesantía AFC: primer giro hasta 70% indefinido (${formatCLP(FCS_PRIMER_GIRO.minimos[0])}–${formatCLP(FCS_PRIMER_GIRO.maximos[0])} FCS) o 60% plazo fijo en Fondo Solidario.`,
   },
 
-  // E-020 (brief 2026-10-29): "si me dan 10 días de licencia cuántos me pagan".
+  // E-020 (brief 2026-10-29): "si me dan 5/7/10 días de licencia cuántos me pagan".
   'calculadora-prenatal-postnatal': {
     seoTitle: 'Calculadora prenatal y postnatal: fechas y subsidio',
     seoDescription:
       'Calcula las fechas de tu prenatal, postnatal y postnatal parental. Estima el monto del subsidio maternal en pesos según las reglas de la SUSESO.',
   },
   'calculadora-licencia-medica': {
-    seoTitle: 'Licencia médica: ¿cuántos días me pagan?',
-    seoDescription:
-      'Con 10 días o menos no se pagan los 3 primeros; con 11 o más se pagan todos. Estima tu subsidio según licencia y remuneración neta promedio.',
+    seoTitle: 'Licencia médica 2026: ¿cuántos días me pagan?',
+    seoDescription: `Regla de carencia: 1 a 3 días no se pagan; con 5 días pagan ${LICENCIA_5_PAGADOS}, con 7 días pagan ${LICENCIA_7_PAGADOS} y con 11 o más pagan todos desde el día 1. Calcula tu monto.`,
   },
 
   'calculadora-aporte-familiar-permanente': {

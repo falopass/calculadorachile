@@ -6825,7 +6825,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'sueldo-part-time',
     name: 'Calculadora Sueldo Part-Time',
     description:
-      'Calcula el ingreso mínimo legal para jornadas parciales (30 h o menos) y verifica si el sueldo pactado lo cumple.',
+      'Calcula cuánto gana un trabajador part time en Chile (20, 30 horas u otra jornada parcial) según el sueldo mínimo legal vigente y su valor hora.',
     slug: 'calculadora-sueldo-part-time',
     category: 'sueldo',
     featured: false,
@@ -6850,10 +6850,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     keywords: [
       'sueldo part time',
+      'sueldo part time 20 horas chile',
+      'sueldo part time 30 horas chile',
+      'sueldo mínimo part time chile',
       'jornada parcial sueldo mínimo',
       'media jornada sueldo',
       'sueldo mínimo proporcional',
-      'jornada 20 horas sueldo',
       'jornada intermedia',
     ],
     inputs: [

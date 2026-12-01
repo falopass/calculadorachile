@@ -32,7 +32,10 @@ import {
   getCalculatorCategory,
   type CalculatorCategory,
 } from '@/lib/calculatorCategories';
-import InternalResourceLinks, { OFFICIAL_DATA_LINKS } from '@/components/seo/InternalResourceLinks';
+import InternalResourceLinks, {
+  OFFICIAL_DATA_LINKS,
+  WIDGET_RESOURCE_LINK,
+} from '@/components/seo/InternalResourceLinks';
 
 const CATEGORY_OFFICIAL_HREFS: Partial<Record<CalculatorCategory, string[]>> = {
   sueldo: ['/proximo-feriado', '/mes'],
@@ -168,7 +171,10 @@ export default async function CategoriaPage({ params }: PageProps) {
 
   const Icon = cat.icon;
   const officialHrefs = CATEGORY_OFFICIAL_HREFS[cat.id] ?? [];
-  const officialLinks = OFFICIAL_DATA_LINKS.filter((link) => officialHrefs.includes(link.href));
+  const officialLinks = [
+    ...OFFICIAL_DATA_LINKS.filter((link) => officialHrefs.includes(link.href)),
+    ...(cat.id === 'conversiones' ? [WIDGET_RESOURCE_LINK] : []),
+  ];
 
   return (
     <>
@@ -207,6 +213,32 @@ export default async function CategoriaPage({ params }: PageProps) {
             {CATEGORY_ANSWER[cat.id] && (
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--foreground-secondary)]">
                 {CATEGORY_ANSWER[cat.id]}
+              </p>
+            )}
+            {cat.id === 'conversiones' && (
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                ¿Necesitas convertir un monto puntual? Abre directamente el{' '}
+                <Link
+                  href="/calculadoras/calculadora-utm-clp"
+                  className="font-medium text-[var(--color-primary-600)] underline underline-offset-2 hover:text-[var(--color-primary-700)]"
+                >
+                  conversor de UTM a pesos chilenos
+                </Link>{' '}
+                (valor mensual del SII), el{' '}
+                <Link
+                  href="/calculadoras/calculadora-uf-clp"
+                  className="font-medium text-[var(--color-primary-600)] underline underline-offset-2 hover:text-[var(--color-primary-700)]"
+                >
+                  conversor de UF a pesos chilenos
+                </Link>{' '}
+                (valor diario oficial) o el{' '}
+                <Link
+                  href="/calculadoras/calculadora-conversor-divisas"
+                  className="font-medium text-[var(--color-primary-600)] underline underline-offset-2 hover:text-[var(--color-primary-700)]"
+                >
+                  conversor de dólares y euros a pesos
+                </Link>
+                .
               </p>
             )}
           </header>

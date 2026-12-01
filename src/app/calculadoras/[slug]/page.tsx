@@ -146,8 +146,8 @@ function buildLiveValueBlock(
   if (kind === 'utm') {
     const mes = MESES_ES_CL[parts.month - 1];
     heading = `Valor UTM ${mes} ${parts.year}: ${formatCLP(indicator.value)}`;
-    rows = [1, 5, 10, 12, 50].map((n) => ({
-      label: n === 12 ? '12 UTM (1 UTA)' : `${n} UTM`,
+    rows = [1, 1.5, 5, 10, 12, 50].map((n) => ({
+      label: n === 12 ? '12 UTM (1 UTA)' : `${n.toLocaleString('es-CL')} UTM`,
       value: formatCLP(
         Math.round(
           calculateUTMCLP({ monto: n, direccion: 'utm-a-clp', valorUTM: indicator.value })

@@ -135,20 +135,20 @@ export function buildLiveValueTitle(
 
   if (kind === 'utm') {
     // E-049: mes + valor desde el indicador vivo (no se queda en "noviembre"
-    // cuando el 01-12 cambie la UTM). ≤60 caracteres con valores habituales.
+    // cuando el 01-12 cambie la UTM). ≤60 caracteres con " | CalculaChile".
     const mes = MESES_ES_CL[parts.month - 1];
-    return `UTM de ${mes} ${parts.year}: ${formatCLP(value)} (SII)`;
+    return `UTM ${mes} ${parts.year}: ${formatCLP(value)} | UTM a pesos`;
   }
   const fecha = `${String(parts.day).padStart(2, '0')}-${String(parts.month).padStart(2, '0')}-${parts.year}`;
   if (kind === 'uf') {
     const label = fecha === formatDDMMYYYY(now) ? 'Valor UF hoy' : 'Valor UF';
-    return `${label}: ${formatCLP2(value)} (${fecha}) | UF a pesos`;
+    return `${label}: ${formatCLP2(value)} (${fecha}) | 1 UF a pesos`;
   }
   return `Dólar hoy ${fecha}: ${formatCLP2(value)} | Dólar a pesos`;
 }
 
 /**
- * Meta description con el valor en vivo (solo UTM por ahora).
+ * Meta description con el valor en vivo para UTM y UF.
  * Devuelve `null` para otros indicadores o si la fecha no se interpreta.
  */
 export function buildLiveValueDescription(
@@ -156,13 +156,21 @@ export function buildLiveValueDescription(
   value: number,
   date: Date,
 ): string | null {
-  if (kind !== 'utm') return null;
   const parts = toSantiagoParts(date);
   if (!parts) return null;
-  const mes = MESES_ES_CL[parts.month - 1];
-  // Base dinámica; el aviso del mes siguiente (si el SII ya lo publicó) lo
-  // agrega buildLiveValueDescriptionWithCalendar cuando hay tabla.
-  return `UTM de ${mes} de ${parts.year}: ${formatCLP(value)} (SII). Convierte UTM a pesos y revisa qué mes usar para multas y trámites. Tabla de 1 a 100 UTM.`;
+  if (kind === 'utm') {
+    const mes = MESES_ES_CL[parts.month - 1];
+    const utm15 = formatCLP(Math.round(value * 1.5));
+    const utm10 = formatCLP(Math.round(value * 10));
+    // Base dinámica; el aviso del mes siguiente (si el SII ya lo publicó) lo
+    // agrega buildLiveValueDescriptionWithCalendar cuando hay tabla.
+    return `1 UTM en ${mes} ${parts.year}: ${formatCLP(value)} (SII). 1,5 UTM = ${utm15} y 10 UTM = ${utm10}. Convierte UTM a pesos chilenos.`;
+  }
+  if (kind === 'uf') {
+    const fecha = `${String(parts.day).padStart(2, '0')}-${String(parts.month).padStart(2, '0')}-${parts.year}`;
+    return `1 UF a pesos chilenos (${fecha}): ${formatCLP2(value)}. Convierte UF a pesos o pesos a UF con valor oficial y tabla de 1 a 6.500 UF.`;
+  }
+  return null;
 }
 
 /**
