@@ -1048,7 +1048,12 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             question: '¿Cuánto es 1 UTM, 1,5 UTM y 10 UTM en pesos chilenos?',
             answer: respuestaMontosUTM,
             sources: [
-              { text: 'SII, valores UTM y UTA', href: SII_UTM_URL },
+              {
+                text: 'SII, valores UTM y UTA',
+                href: partsFresca
+                  ? `https://www.sii.cl/valores_y_fechas/utm/utm${partsFresca.year}.htm`
+                  : SII_UTM_URL,
+              },
               { text: 'Calendario UTM por mes', href: '/mes' },
             ],
           },
@@ -1531,7 +1536,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         shortAnswers: [
           {
             question: 'Si tengo 5 días de licencia médica, ¿cuántos me pagan?',
-            answer: `Te pagan ${ej5.diasPagados} días de subsidio (del 4.º al 5.º día), porque en licencias de 10 días o menos se descuentan los 3 primeros días de carencia. Con una remuneración neta de ${formatCLP(LICENCIA_EJEMPLO_NETA)}, el subsidio estimado es ${formatCLP(ej5.totalSubsidio)}.`,
+            answer: `En una licencia aislada de origen común te pagan ${ej5.diasPagados} días de subsidio (del 4.º al 5.º día), porque en licencias de 10 días o menos se descuentan los 3 primeros días de carencia. Con una remuneración neta de ${formatCLP(LICENCIA_EJEMPLO_NETA)}, el subsidio estimado es ${formatCLP(ej5.totalSubsidio)}. Si es continuación inmediata por el mismo diagnóstico y juntas suman 11 días o más, se pagan todos los días.`,
             sources: [
               { text: 'Dirección del Trabajo, días de carencia', href: DT_LICENCIA_CARENCIA_URL },
               { text: 'SUSESO, subsidio por incapacidad laboral', href: SUSESO_SIL_URL },
@@ -1539,7 +1544,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           },
           {
             question: 'Si tengo 7 días de licencia médica, ¿cuántos me pagan?',
-            answer: `Te pagan ${ej7.diasPagados} días de subsidio (del 4.º al 7.º día), ya que se aplican 3 días de carencia. Con una remuneración neta de ${formatCLP(LICENCIA_EJEMPLO_NETA)}, equivale a ${formatCLP(ej7.totalSubsidio)} estimados. Si se extiende sin interrupción por el mismo diagnóstico hasta 11 días o más, se pagan todos desde el día 1.`,
+            answer: `En una licencia aislada de origen común te pagan ${ej7.diasPagados} días de subsidio (del 4.º al 7.º día), ya que se aplican 3 días de carencia. Con una remuneración neta de ${formatCLP(LICENCIA_EJEMPLO_NETA)}, equivale a ${formatCLP(ej7.totalSubsidio)} estimados. Si continúa otra licencia consecutiva o se extiende sin interrupción por el mismo diagnóstico hasta 11 días o más, se pagan todos desde el día 1.`,
             sources: [
               { text: 'Dirección del Trabajo, días de carencia', href: DT_LICENCIA_CARENCIA_URL },
               { text: 'SUSESO, subsidio por incapacidad laboral', href: SUSESO_SIL_URL },

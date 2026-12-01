@@ -55,6 +55,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
     ['calculadora-asignacion-familiar', /hasta \$22\.601\/carga/],
     ['calculadora-comparador-afp', /AFP más barata/],
   ] as const)('%s conserva su canonical e indexación', async (slug, intent) => {
+    vi.setSystemTime(new Date('2026-11-19T12:00:00Z'));
     const isCalculator = slug.startsWith('calculadora-');
     vi.mocked(getCurrentValues).mockRejectedValue(new Error('Sin conexión a indicadores'));
     const metadata = await (isCalculator ? calculatorMetadata : blogMetadata)({

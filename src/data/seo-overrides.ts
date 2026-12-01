@@ -656,7 +656,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   // E-022 (brief 2026-10-29): "simulador seguro de cesantía". No cambia name ni H1.
   'calculadora-seguro-cesantia': {
     seoTitle: 'Simulador seguro de cesantía: primer giro 70%',
-    seoDescription: `Simula tu seguro de cesantía AFC: primer giro de 70% según saldo CIC o Fondo Solidario (${formatCLP(FCS_PRIMER_GIRO.minimos[0])} a ${formatCLP(FCS_PRIMER_GIRO.maximos[0])}) por contrato y causal.`,
+    seoDescription: `Simula tu seguro de cesantía AFC: primer giro hasta 70% indefinido (${formatCLP(FCS_PRIMER_GIRO.minimos[0])}–${formatCLP(FCS_PRIMER_GIRO.maximos[0])} FCS) o 60% plazo fijo en Fondo Solidario.`,
   },
 
   // E-020 (brief 2026-10-29): "si me dan 5/7/10 días de licencia cuántos me pagan".
