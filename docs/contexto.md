@@ -24,8 +24,8 @@ Research: [`research/`](./research/).
 
 | Pieza | Estado |
 |-------|--------|
-| Calculadoras activas | **54** |
-| Módulos + tests | **54 + 56** |
+| Calculadoras activas | **91** |
+| Módulos + tests | **91 + tests** |
 | noIndex | **9** |
 | Guías / blog | 12 / ~19 |
 | `bono-bodas-oro` | **Reactivado 26-09-2026** (ficha 5369 verificada) |

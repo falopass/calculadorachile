@@ -20,6 +20,7 @@ import {
   nombreDiaCorto,
   tituloMes,
 } from '@/lib/meses';
+import InternalResourceLinks, { OFFICIAL_DATA_LINKS } from '@/components/seo/InternalResourceLinks';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -44,13 +45,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/mes/${slug}`,
     title: `${tituloMes(data)} en Chile: UF, UTM y feriados`,
     description: descripcionMes(data),
-    keywords: [
-      `calendario ${data.nombre} ${data.year}`,
-      `feriados ${data.nombre} ${data.year}`,
-      `uf ${data.nombre} ${data.year}`,
-      `utm ${data.nombre} ${data.year}`,
-      `${data.nombre} ${data.year} chile`,
-    ],
     modifiedTime: data.updatedAt,
   });
 }
@@ -62,7 +56,13 @@ export default async function MesPage({ params }: Props) {
   const data = getMesData(ref);
   const title = `${tituloMes(data)} en Chile`;
   const url = absoluteUrl(`/mes/${slug}`);
-  const calcSlugs = [...new Set(data.vencimientos.flatMap((v) => v.calculadoras ?? []))];
+  const calcSlugs = [
+    ...new Set([
+      'calculadora-uf-clp',
+      'calculadora-utm-clp',
+      ...data.vencimientos.flatMap((v) => v.calculadoras ?? []),
+    ]),
+  ];
   const calcLinks = calcSlugs.map((s) => calculators.find((c) => c.slug === s)).filter(Boolean);
   const articleSlugs = [...new Set(data.vencimientos.flatMap((v) => v.articulos ?? []))];
   const faq = [
@@ -88,6 +88,7 @@ export default async function MesPage({ params }: Props) {
         : 'Aún está pendiente del decreto de Hacienda que debe publicarse a más tardar el 15 de enero de 2027; no se proyecta un monto.',
     },
   ];
+  const resumenMes = `${tituloMes(data)} en Chile: ${data.utm ? `UTM ${formatCLP(data.utm)}` : 'UTM pendiente'}, ${data.feriados.length} feriado(s) confirmado(s) y vencimientos tributarios en una sola página.`;
   const schemas = [
     webPageSchema({
       url,
@@ -126,6 +127,11 @@ export default async function MesPage({ params }: Props) {
           <p className="mt-3 text-sm text-[var(--foreground-muted)]">
             Actualizado con datos disponibles al {fechaLarga(data.updatedAt)} de{' '}
             {data.updatedAt.slice(0, 4)}. Lo no publicado oficialmente se marca como pendiente.
+          </p>
+          <p className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+            <strong className="text-[var(--foreground)]">Respuesta directa:</strong> {resumenMes}{' '}
+            Enlaza cada tema con su calculadora o fuente; es un índice editorial del mes, no un
+            reemplazo de las fichas oficiales.
           </p>
         </header>
 
@@ -404,6 +410,15 @@ export default async function MesPage({ params }: Props) {
             ))}
           </div>
         </section>
+
+        <InternalResourceLinks
+          links={OFFICIAL_DATA_LINKS.filter((link) =>
+            ['/proximo-feriado', '/ipc-del-mes', '/dolares-a-pesos-chilenos'].includes(link.href),
+          )}
+          title="Datos oficiales relacionados"
+          description="Indicadores vigentes que complementan el calendario de este mes."
+          className="mx-auto mt-12 max-w-6xl"
+        />
       </div>
     </>
   );

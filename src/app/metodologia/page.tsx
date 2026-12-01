@@ -16,12 +16,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/metodologia',
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
-  keywords: [
-    'metodología CalculaChile',
-    'fuentes oficiales calculadoras Chile',
-    'correcciones CalculaChile',
-    'criterio editorial finanzas Chile',
-  ],
 });
 
 const steps = [

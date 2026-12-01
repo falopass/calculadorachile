@@ -16,13 +16,6 @@ export const metadata: Metadata = buildPageMetadata({
   title: 'Widget de UF, UTM, dólar e ingreso mínimo',
   description:
     'Inserta UF, UTM, dólar e ingreso mínimo con fecha y fuente en tu sitio chileno. Widget estático, sin cookies ni registro, con vista previa y snippet HTML listo para copiar.',
-  keywords: [
-    'widget UF Chile',
-    'widget UTM',
-    'widget dólar Chile',
-    'indicadores económicos embebibles',
-    'ingreso mínimo Chile',
-  ],
 });
 
 export default function WidgetPage() {

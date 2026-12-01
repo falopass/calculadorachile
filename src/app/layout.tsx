@@ -47,43 +47,12 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    'calculadora chile',
-    'calculadora IVA',
-    'calculadora IVA chile',
-    'simulador CAE 2026',
-    'calculadora CAE',
-    'patente comercial',
-    'calculadora sueldo líquido',
-    'calculadora finiquito',
-    'calculadora UF',
-    'calculadora UTM',
-    'calculadora crédito hipotecario',
-    'calculadora boleta de honorarios',
-    'calculadora horas extra',
-    'calculadora vacaciones proporcionales',
-    'calculadora permiso de circulación',
-    'multas de tránsito',
-    'AFP Chile',
-    'tope imponible 2026',
-    'Código del Trabajo',
-    'SII',
-    'Dirección del Trabajo',
-    'pesos chilenos CLP',
-  ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   robots: { index: true, follow: true },
-  // Hreflang explícito apuntando a la versión es-CL. Aunque el sitio
-  // sólo tiene un idioma, declararlo permite a Google asociar el
-  // contenido al país y mejora el targeting geográfico para Chile.
   alternates: {
     canonical: '/',
-    languages: {
-      'es-CL': SITE_URL,
-      'x-default': SITE_URL,
-    },
   },
   // Meta geo (region/placename/ICBM): no son señales primarias de
   // ranking pero sí señales de contexto que algunos crawlers usan

@@ -32,6 +32,23 @@ import {
   getCalculatorCategory,
   type CalculatorCategory,
 } from '@/lib/calculatorCategories';
+import InternalResourceLinks, { OFFICIAL_DATA_LINKS } from '@/components/seo/InternalResourceLinks';
+
+const CATEGORY_OFFICIAL_HREFS: Partial<Record<CalculatorCategory, string[]>> = {
+  sueldo: ['/proximo-feriado', '/mes'],
+  beneficios: ['/proximo-feriado', '/mes'],
+  impuestos: ['/mes', '/ipc-del-mes', '/tasa-maxima-convencional'],
+  conversiones: ['/dolares-a-pesos-chilenos', '/euro-hoy', '/mes'],
+  vivienda: ['/ipc-del-mes', '/tasa-de-politica-monetaria-hoy', '/mes'],
+  empresas: ['/mes', '/ipc-del-mes', '/tasa-maxima-convencional'],
+  pension: ['/mes'],
+  educacion: ['/tasa-de-politica-monetaria-hoy', '/mes'],
+};
+
+const CATEGORY_ANSWER: Partial<Record<CalculatorCategory, string>> = {
+  sueldo:
+    'Si vienes desde una oferta de trabajo, parte por sueldo líquido. Si ya tienes contrato, usa horas extra, trabajo en feriado, vacaciones o finiquito según lo que necesites verificar.',
+};
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -66,7 +83,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/categoria/${cat.id}`,
     title,
     description,
-    keywords: cat.keywords,
   });
 }
 
@@ -151,6 +167,8 @@ export default async function CategoriaPage({ params }: PageProps) {
   ];
 
   const Icon = cat.icon;
+  const officialHrefs = CATEGORY_OFFICIAL_HREFS[cat.id] ?? [];
+  const officialLinks = OFFICIAL_DATA_LINKS.filter((link) => officialHrefs.includes(link.href));
 
   return (
     <>
@@ -186,6 +204,11 @@ export default async function CategoriaPage({ params }: PageProps) {
             <p className="text-base md:text-lg text-[var(--foreground-secondary)] leading-relaxed max-w-3xl">
               {cat.description}
             </p>
+            {CATEGORY_ANSWER[cat.id] && (
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                {CATEGORY_ANSWER[cat.id]}
+              </p>
+            )}
           </header>
 
           {/* Grilla de calculadoras */}
@@ -196,6 +219,15 @@ export default async function CategoriaPage({ params }: PageProps) {
               ))}
             </div>
           </section>
+
+          {officialLinks.length > 0 && (
+            <InternalResourceLinks
+              links={officialLinks}
+              title="Datos oficiales relacionados"
+              description="Indicadores y calendario verificados que complementan estas calculadoras."
+              className="mb-10"
+            />
+          )}
 
           {/* Guías relacionadas */}
           {relatedGuias.length > 0 && (

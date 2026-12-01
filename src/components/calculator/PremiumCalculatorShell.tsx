@@ -29,10 +29,11 @@ import { isCvlistoCtaCalculator } from '@/lib/cvlisto';
 import { isSitiazoCtaCalculator } from '@/lib/sitiazo';
 import { trackEvents } from '@/lib/analytics';
 import { parseNumberInput } from '@/lib/parse-number-input';
+import type { CalculateFn } from '@/lib/calculations/load-calculator';
 
 export interface PremiumCalculatorShellProps {
   calculator: Calculator;
-  calculateFn: (inputs: Record<string, unknown>) => CalculatorResult[];
+  calculateFn: CalculateFn | null;
 }
 
 /** Organismo oficial por categoría (disclaimer YMYL bajo resultados). */
@@ -290,6 +291,7 @@ function NumberField({
   return (
     <PremiumInputField
       label={input.label}
+      name={input.id}
       type="text"
       inputMode={needsDecimal ? 'decimal' : 'numeric'}
       enterKeyHint="done"
@@ -342,6 +344,7 @@ function renderInput(
         <SelectField
           key={input.id}
           label={input.label}
+          name={input.id}
           options={input.options || []}
           value={value as string}
           onChange={handleChange}
@@ -366,6 +369,7 @@ function renderInput(
         <PremiumInputField
           key={input.id}
           label={input.label}
+          name={input.id}
           type="text"
           value={typeof value === 'string' ? value : ''}
           inputMode={
@@ -531,17 +535,43 @@ export default function PremiumCalculatorShell({
     });
   }, []);
 
+  const handleSubmit = useCallback(
+    (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      calculator.inputs.forEach((input) => touchedFields.current.add(input.id));
+      const fieldErrors = collectFieldErrors(calculator.inputs, inputValues);
+      if (Object.keys(fieldErrors).length > 0) {
+        setErrors(fieldErrors);
+        setResults(null);
+        setHasCalculated(false);
+        setIsCalculating(false);
+        return;
+      }
+      setDebouncedValues({ ...inputValues });
+      if (!calculateFn && hasSignificantInputValues(calculator.inputs, inputValues)) {
+        setIsCalculating(true);
+      }
+    },
+    [calculator.inputs, inputValues, calculateFn],
+  );
+
   // Cálculo puro en efecto (sin setState dentro de useMemo).
   useEffect(() => {
+    const fieldErrors = collectFieldErrors(calculator.inputs, debouncedValues);
     if (!hasSignificantValues) {
-      // Sin datos útiles no queda un resultado anterior a la vista.
+      // Sin datos útiles no queda un resultado anterior a la vista. Los errores
+      // solo aparecen si el usuario tocó campos o envió el formulario.
+      setErrors(
+        Object.fromEntries(
+          Object.entries(fieldErrors).filter(([id]) => touchedFields.current.has(id)),
+        ),
+      );
       setResults(null);
       setHasCalculated(false);
       setIsCalculating(false);
       return;
     }
 
-    const fieldErrors = collectFieldErrors(calculator.inputs, debouncedValues);
     if (Object.keys(fieldErrors).length > 0) {
       // Se omite el cálculo igual que antes, pero solo se muestran
       // los errores de campos que el usuario ya editó.
@@ -554,6 +584,8 @@ export default function PremiumCalculatorShell({
       setIsCalculating(false);
       return;
     }
+
+    if (!calculateFn) return;
 
     setIsCalculating(true);
     try {
@@ -677,7 +709,7 @@ export default function PremiumCalculatorShell({
       </header>
 
       {/* Body */}
-      <div className="p-5 md:p-6">
+      <form className="p-5 md:p-6" method="post" onSubmit={handleSubmit} noValidate>
         {/* Inputs esenciales */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {essentialInputs.map((input) => (
@@ -729,7 +761,7 @@ export default function PremiumCalculatorShell({
         )}
 
         {/* Acciones */}
-        <div className="mt-6 flex justify-end">
+        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={handleReset}
@@ -739,8 +771,17 @@ export default function PremiumCalculatorShell({
             <RotateCcw className="h-4 w-4" />
             Limpiar todo
           </button>
+          <button type="submit" className="btn-primary min-h-11 px-5">
+            Calcular ahora
+          </button>
         </div>
-      </div>
+        <noscript>
+          <p className="mt-4 text-sm text-[var(--foreground-secondary)]">
+            Esta calculadora necesita JavaScript para ejecutar la estimación. La metodología y las
+            fuentes oficiales están disponibles más abajo en esta página.
+          </p>
+        </noscript>
+      </form>
 
       {/* Resultados / Empty / Loading */}
       {!hasCalculated && !hasSignificantValues ? (

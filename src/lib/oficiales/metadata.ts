@@ -9,7 +9,6 @@ export async function indicatorPageMetadata(config: IndicatorPageConfig): Promis
       path: config.slug,
       title: config.tituloBase,
       description: `${config.nombre}: datos oficiales en actualización, con fecha real y enlace a la fuente primaria.`,
-      keywords: config.keywords,
       noIndex: true,
     });
   }

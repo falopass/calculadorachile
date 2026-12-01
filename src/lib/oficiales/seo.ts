@@ -16,6 +16,9 @@ export interface IndicatorPageConfig {
   unidadTexto: string;
   fuenteUrl: string;
   keywords: string[];
+  contexto: string;
+  metodologia: string;
+  relatedLinks: { href: string; label: string; description: string }[];
 }
 
 const money = (v: number) => formatCLP2(v);
@@ -52,6 +55,13 @@ export const INDICATOR_PAGES: Record<string, IndicatorPageConfig> = {
     respuesta: (v, f) => `El euro observado publicado para Chile es ${v} al ${fechaCorta(f)}.`,
     unidadTexto: 'pesos chilenos por euro', fuenteUrl: 'https://www.bcentral.cl/web/banco-central/areas/estadisticas/tipos-de-cambios-y-paridades',
     keywords: ['euro hoy', 'euro hoy en chile', 'precio euro hoy', 'valor euro'],
+    contexto: 'El euro observado es una referencia estadística del tipo de cambio publicada para Chile. No corresponde necesariamente al precio de compra o venta que aplican bancos, casas de cambio o tarjetas.',
+    metodologia: 'CalculaChile toma la última observación válida publicada por la fuente, muestra su fecha real y enlaza al sitio oficial. No interpola ni proyecta valores cuando falta un dato.',
+    relatedLinks: [
+      { href: '/dolares-a-pesos-chilenos', label: 'Dólar hoy en Chile', description: 'Tipo de cambio observado y conversor a pesos.' },
+      { href: '/calculadoras/calculadora-conversor-divisas', label: 'Conversor de divisas', description: 'Convierte dólares, euros y pesos chilenos.' },
+      { href: '/mes', label: 'Calendario mes a mes', description: 'UF, UTM, feriados y vencimientos.' },
+    ],
   },
   'ipc-del-mes': {
     key: 'ipcMensual', slug: '/ipc-del-mes', nombre: 'IPC del mes en Chile', tituloBase: 'IPC del mes en Chile',
@@ -60,6 +70,13 @@ export const INDICATOR_PAGES: Record<string, IndicatorPageConfig> = {
     respuesta: (v, f) => `La variación mensual del IPC publicada es ${v}, correspondiente a ${fechaCorta(f)}.`,
     unidadTexto: 'variación mensual', fuenteUrl: 'https://www.ine.gob.cl/estadisticas/economia/indices-de-precio-e-inflacion',
     keywords: ['ipc del mes', 'ipc chile', 'inflación mensual chile', 'ipc ine'],
+    contexto: 'El IPC mide la variación de precios de una canasta representativa de bienes y servicios de los hogares. Se usa como referencia en reajustes contractuales, arriendos e indexación financiera.',
+    metodologia: 'La página reproduce la variación mensual publicada por el INE, con el período informado y su serie reciente. No mezcla variación mensual, anual ni acumulada como si fueran el mismo dato.',
+    relatedLinks: [
+      { href: '/calculadoras/calculadora-reajuste-arriendo', label: 'Reajuste de arriendo', description: 'Estima reajustes por IPC o UF según contrato.' },
+      { href: '/calculadoras/calculadora-uf-clp', label: 'Conversor UF a CLP', description: 'Convierte montos en UF con el valor vigente.' },
+      { href: '/mes', label: 'Calendario mes a mes', description: 'UF, UTM, feriados y vencimientos.' },
+    ],
   },
   'tasa-de-politica-monetaria-hoy': {
     key: 'tpm', slug: '/tasa-de-politica-monetaria-hoy', nombre: 'Tasa de Política Monetaria hoy', tituloBase: 'Tasa de Política Monetaria hoy',
@@ -68,6 +85,13 @@ export const INDICATOR_PAGES: Record<string, IndicatorPageConfig> = {
     respuesta: (v, f) => `La Tasa de Política Monetaria vigente publicada por el Banco Central es ${v} al ${fechaCorta(f)}.`,
     unidadTexto: 'tasa anual', fuenteUrl: 'https://www.bcentral.cl/web/banco-central/areas/politica-monetaria/tasa-de-politica-monetaria',
     keywords: ['tasa de política monetaria', 'tpm hoy', 'tasa banco central chile'],
+    contexto: 'La TPM es la tasa de interés de referencia definida por el Consejo del Banco Central para conducir la política monetaria. Influye en las tasas de créditos e instrumentos financieros, pero no es la tasa final que cobra cada banco.',
+    metodologia: 'Se muestra la tasa vigente informada por el Banco Central con su fecha de publicación. La serie se actualiza cuando la fuente publica una nueva observación.',
+    relatedLinks: [
+      { href: '/calculadoras/calculadora-credito-hipotecario', label: 'Simulador hipotecario', description: 'Estima dividendo, pie y plazo en UF.' },
+      { href: '/calculadoras/calculadora-capacidad-credito-hipotecario', label: 'Capacidad de crédito', description: 'Evalúa dividendo máximo según ingreso.' },
+      { href: '/mes', label: 'Calendario mes a mes', description: 'UF, UTM, feriados y vencimientos.' },
+    ],
   },
   'precio-del-cobre-hoy': {
     key: 'cobre', slug: '/precio-del-cobre-hoy', nombre: 'Precio del cobre hoy', tituloBase: 'Precio del cobre hoy',
@@ -76,6 +100,12 @@ export const INDICATOR_PAGES: Record<string, IndicatorPageConfig> = {
     respuesta: (v, f) => `El cobre refinado BML publicado por el Banco Central cotiza en ${v} por libra al ${fechaCorta(f)}.`,
     unidadTexto: 'dólares por libra', fuenteUrl: 'https://si3.bcentral.cl/Siete/ES/Siete/Cuadro/CAP_EI/MN_EI11/EI_PROD_BAS_DIARIO',
     keywords: ['precio del cobre hoy', 'cobre hoy', 'valor libra cobre'],
+    contexto: 'El precio del cobre es una referencia internacional por libra que el Banco Central publica dentro de sus series estadísticas. No representa el precio de venta de concentrado, cátodos o productos cupríferos de una empresa específica.',
+    metodologia: 'Se reproduce la última observación de la serie oficial disponible, con fecha real y sin convertir el valor a pesos salvo que el usuario use una calculadora o fuente de tipo de cambio.',
+    relatedLinks: [
+      { href: '/dolares-a-pesos-chilenos', label: 'Dólar hoy en Chile', description: 'Tipo de cambio observado para conversiones.' },
+      { href: '/mes', label: 'Calendario mes a mes', description: 'Indicadores tributarios y feriados.' },
+    ],
   },
   'tasa-maxima-convencional': {
     key: 'tmc', slug: '/tasa-maxima-convencional', nombre: 'Tasa Máxima Convencional', tituloBase: 'Tasa Máxima Convencional',
@@ -84,6 +114,13 @@ export const INDICATOR_PAGES: Record<string, IndicatorPageConfig> = {
     respuesta: (v, f) => `La TMC del tramo de operaciones no reajustables entre 200 y 5.000 UF publicada por la CMF es ${v}, vigente desde ${fechaCorta(f)}.`,
     unidadTexto: 'tasa anual', fuenteUrl: 'https://www.cmfchile.cl/institucional/estadisticas/tasas_int_g.php',
     keywords: ['tasa máxima convencional', 'tmc chile', 'tasa máxima crédito consumo'],
+    contexto: 'La TMC es un límite legal de interés para operaciones de crédito según su tipo, monto y reajustabilidad. La tasa final de un crédito puede ser menor y debe revisarse en la liquidación de la institución.',
+    metodologia: 'La página identifica el tramo de operaciones no reajustables entre 200 y 5.000 UF, muestra la tasa publicada por la CMF y conserva la vigencia informada por la fuente.',
+    relatedLinks: [
+      { href: '/calculadoras/calculadora-credito-consumo', label: 'Simulador crédito de consumo', description: 'Estima cuota e intereses del crédito.' },
+      { href: '/calculadoras/calculadora-intereses-mora', label: 'Intereses por mora', description: 'Calcula recargos según tasa y días de atraso.' },
+      { href: '/mes', label: 'Calendario mes a mes', description: 'UF, UTM y vencimientos tributarios.' },
+    ],
   },
 };
 

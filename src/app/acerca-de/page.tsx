@@ -36,15 +36,6 @@ export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESC,
   ogType: 'profile',
-  keywords: [
-    'acerca de calculachile',
-    'autor calculachile',
-    'diego sebastián',
-    'editor calculadora chile',
-    'calculadoras chilenas',
-    'independencia editorial',
-    'fuentes oficiales chile',
-  ],
 });
 
 const principles = [

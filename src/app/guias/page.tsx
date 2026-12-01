@@ -38,17 +38,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/guias',
   title: PAGE_TITLE,
   description: PAGE_DESC,
-  keywords: [
-    'guías finanzas chile',
-    'guía laboral chile',
-    'guía tributaria chile',
-    'guía crédito hipotecario',
-    'guía AFP',
-    'finiquito guía',
-    'sueldo líquido guía',
-    'IVA guía',
-    'recursos legales chile',
-  ],
 });
 
 interface CategoryConfig {

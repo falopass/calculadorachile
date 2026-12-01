@@ -31,13 +31,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/categoria',
   title: PAGE_TITLE,
   description: PAGE_DESC,
-  keywords: [
-    'categorías calculadoras chile',
-    'calculadoras por tema',
-    'herramientas finanzas chile',
-    'calculadoras laborales',
-    'calculadoras vivienda',
-  ],
 });
 
 export default function CategoriaIndexPage() {

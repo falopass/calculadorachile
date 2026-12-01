@@ -26,20 +26,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/calculadoras',
   title: PAGE_TITLE,
   description: PAGE_DESC,
-  keywords: [
-    'calculadoras chile',
-    'calculadora sueldo líquido',
-    'calculadora finiquito',
-    'calculadora UF',
-    'calculadora UTM',
-    'calculadora IVA',
-    'calculadora crédito hipotecario',
-    'calculadora AFP',
-    'calculadora permiso circulación',
-    'calculadora boleta honorarios',
-    'herramientas finanzas chile',
-    'calculadoras gratuitas chile',
-  ],
 });
 
 export default function CalculadorasPage() {

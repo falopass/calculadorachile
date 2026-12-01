@@ -168,6 +168,46 @@ const SPECIFIC_CLUSTER_MAP: Record<string, ClusterLink[]> = {
   ],
 };
 
+/** Datos oficiales y calendario que complementan calculadoras de alta intención. */
+const DATA_CLUSTER_LINKS: Record<string, ClusterLink[]> = {
+  'uf-clp': [
+    { href: '/mes', label: 'UF y UTM del mes', desc: 'Serie mensual y vencimientos tributarios', badge: 'Dato' },
+    { href: '/ipc-del-mes', label: 'IPC del mes', desc: 'Variación mensual publicada por el INE' },
+  ],
+  'utm-clp': [
+    { href: '/mes', label: 'UTM por mes', desc: 'Valores mensuales y vencimientos tributarios', badge: 'Dato' },
+  ],
+  'conversor-divisas': [
+    { href: '/dolares-a-pesos-chilenos', label: 'Dólar hoy en Chile', desc: 'Observado, tabla rápida e historial', badge: 'Dato' },
+    { href: '/euro-hoy', label: 'Euro hoy en Chile', desc: 'Valor observado con fecha y fuente' },
+  ],
+  'trabajo-en-feriado': [
+    { href: '/proximo-feriado', label: 'Próximo feriado', desc: 'Fecha verificada y norma legal', badge: 'Dato' },
+    { href: '/mes', label: 'Calendario mes a mes', desc: 'Feriados y vencimientos por mes' },
+  ],
+  'feriado-progresivo': [
+    { href: '/proximo-feriado', label: 'Próximo feriado', desc: 'Fecha verificada y norma legal', badge: 'Dato' },
+    { href: '/mes', label: 'Calendario mes a mes', desc: 'Feriados confirmados y pendientes' },
+  ],
+  'credito-hipotecario': [
+    { href: '/tasa-de-politica-monetaria-hoy', label: 'TPM hoy', desc: 'Tasa vigente del Banco Central', badge: 'Dato' },
+    { href: '/ipc-del-mes', label: 'IPC del mes', desc: 'Contexto de reajustabilidad en UF' },
+  ],
+  'capacidad-credito-hipotecario': [
+    { href: '/tasa-de-politica-monetaria-hoy', label: 'TPM hoy', desc: 'Tasa vigente del Banco Central', badge: 'Dato' },
+  ],
+  'credito-consumo': [
+    { href: '/tasa-maxima-convencional', label: 'Tasa Máxima Convencional', desc: 'Tope publicado por la CMF', badge: 'Dato' },
+  ],
+  'credito-automotriz': [
+    { href: '/tasa-maxima-convencional', label: 'Tasa Máxima Convencional', desc: 'Referencia publicada por la CMF', badge: 'Dato' },
+  ],
+  'reajuste-arriendo': [
+    { href: '/ipc-del-mes', label: 'IPC del mes', desc: 'Variación mensual publicada por el INE', badge: 'Dato' },
+    { href: '/mes', label: 'UF del mes', desc: 'Serie diaria y contexto tributario' },
+  ],
+};
+
 /**
  * Genera enlaces de clúster semántico para CUALQUIER calculadora.
  * Si tiene enlaces curados en `SPECIFIC_CLUSTER_MAP`, los usa.
@@ -175,46 +215,47 @@ const SPECIFIC_CLUSTER_MAP: Record<string, ClusterLink[]> = {
  * a la guía pillar de la categoría y al índice de la categoría.
  */
 export function getCategoryClusterLinks(calculator: Calculator): ClusterLink[] {
-  // 1. Si existe mapa curado específico, usarlo
-  if (SPECIFIC_CLUSTER_MAP[calculator.id]) {
-    return SPECIFIC_CLUSTER_MAP[calculator.id];
+  const links: ClusterLink[] = [...(SPECIFIC_CLUSTER_MAP[calculator.id] ?? [])];
+
+  if (links.length === 0) {
+    // Guía pillar asociada (si existe)
+    const guia = getGuiaForCalculator(calculator);
+    if (guia) {
+      links.push({
+        href: `/guias/${guia.slug}`,
+        label: `Guía: ${guia.title.split(':')[0]}`,
+        desc: guia.intent,
+        badge: 'Guía',
+      });
+    }
+
+    // Calculadoras hermanas de la misma categoría
+    const siblings = calculators
+      .filter((c) => c.category === calculator.category && c.id !== calculator.id)
+      .slice(0, 4);
+
+    for (const sibling of siblings) {
+      links.push({
+        href: `/calculadoras/${sibling.slug}`,
+        label: sibling.name,
+        desc: sibling.description.slice(0, 55) + '…',
+      });
+    }
+
+    // Enlace a la página de categoría
+    const categoryConfig = CALCULATOR_CATEGORIES[calculator.category];
+    if (categoryConfig) {
+      links.push({
+        href: `/categoria/${calculator.category}`,
+        label: `Ver todas en ${categoryConfig.label}`,
+        desc: categoryConfig.description.slice(0, 60) + '…',
+        badge: 'Categoría',
+      });
+    }
   }
 
-  const links: ClusterLink[] = [];
-
-  // 2. Guía pillar asociada (si existe)
-  const guia = getGuiaForCalculator(calculator);
-  if (guia) {
-    links.push({
-      href: `/guias/${guia.slug}`,
-      label: `Guía: ${guia.title.split(':')[0]}`,
-      desc: guia.intent,
-      badge: 'Guía',
-    });
-  }
-
-  // 3. Calculadoras hermanas de la misma categoría
-  const siblings = calculators
-    .filter((c) => c.category === calculator.category && c.id !== calculator.id)
-    .slice(0, 4);
-
-  for (const sibling of siblings) {
-    links.push({
-      href: `/calculadoras/${sibling.slug}`,
-      label: sibling.name,
-      desc: sibling.description.slice(0, 55) + '…',
-    });
-  }
-
-  // 4. Enlace a la página de categoría
-  const categoryConfig = CALCULATOR_CATEGORIES[calculator.category];
-  if (categoryConfig) {
-    links.push({
-      href: `/categoria/${calculator.category}`,
-      label: `Ver todas en ${categoryConfig.label}`,
-      desc: categoryConfig.description.slice(0, 60) + '…',
-      badge: 'Categoría',
-    });
+  for (const extra of DATA_CLUSTER_LINKS[calculator.id] ?? []) {
+    if (!links.some((link) => link.href === extra.href)) links.push(extra);
   }
 
   return links;

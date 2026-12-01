@@ -30,14 +30,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/prensa',
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
-  keywords: [
-    'UF hoy',
-    'UTM vigente',
-    'sueldo mínimo 2026',
-    'tope imponible en pesos',
-    'datos para prensa Chile',
-    'indicadores económicos Chile',
-  ],
 });
 
 interface DataRow {

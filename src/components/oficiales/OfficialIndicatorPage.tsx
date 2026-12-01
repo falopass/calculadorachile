@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
 import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
+import InternalResourceLinks from '@/components/seo/InternalResourceLinks';
 import { absoluteUrl } from '@/lib/site';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/seo/schema';
 import {
@@ -109,6 +110,24 @@ export default async function OfficialIndicatorPage({ config }: { config: Indica
           </div>
         </section>
       ) : null}
+
+      <section className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="rounded-2xl border border-neutral-200 bg-white p-5">
+          <h2 className="text-lg font-semibold text-neutral-900">Qué mide este indicador</h2>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">{config.contexto}</p>
+        </div>
+        <div className="rounded-2xl border border-neutral-200 bg-white p-5">
+          <h2 className="text-lg font-semibold text-neutral-900">Cómo lo publicamos</h2>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">{config.metodologia}</p>
+        </div>
+      </section>
+
+      <InternalResourceLinks
+        links={config.relatedLinks}
+        title="Calculadoras y datos relacionados"
+        description="Continúa con una herramienta o dato oficial conectado con este indicador."
+        className="mt-10"
+      />
 
       {faqs.length ? (
         <section className="mt-10" aria-labelledby="preguntas">

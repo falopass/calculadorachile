@@ -26,7 +26,6 @@ export async function generateMetadata() {
     description: first
       ? `Último evento reportado por el CSN: magnitud ${first.magnitud.toFixed(1)}, ${first.referencia}, ${fechaSismo(first.fechaUtc)}. Lista oficial de sismos recientes.`
       : 'Últimos sismos reportados por el Centro Sismológico Nacional de la Universidad de Chile, con magnitud, hora, profundidad y referencia.',
-    keywords: ['último sismo en chile', 'temblor hoy', 'sismos chile', 'csn'],
     modifiedTime: first?.fechaUtc,
     noIndex: !first,
   });

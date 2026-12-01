@@ -6,9 +6,9 @@ import { discoverableCalculators } from '@/data/calculators';
 import PopularCalculators from '@/components/home/PopularCalculators';
 import CategoryCatalog from '@/components/home/CategoryCatalog';
 import TrustMethodSection from '@/components/home/TrustMethodSection';
+import InternalResourceLinks, { OFFICIAL_DATA_LINKS } from '@/components/seo/InternalResourceLinks';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { getCurrentValues } from '@/lib/api/current-values';
-import { SITE_URL } from '@/lib/site';
 
 /**
  * Página principal — Server Component.
@@ -26,28 +26,9 @@ export const metadata: Metadata = {
     title: 'Calculadora online gratis: IVA, sueldo, UF y más',
     description:
       'Calculadora online gratis para Chile: IVA 19%, sueldo líquido, finiquito, UF, permiso de circulación, CAE y operaciones básicas. Actualizadas y sin registro.',
-    keywords: [
-      'calculadoras chilenas 2026',
-      'calculadora IVA',
-      'calculadora IVA chile',
-      'simulador CAE 2026',
-      'calculadora CAE',
-      'patente comercial',
-      'calculadora sueldo líquido',
-      'calculadora finiquito',
-      'permiso de circulación',
-      'vacaciones proporcionales',
-      'UF a pesos',
-      'calculadora boleta honorarios',
-      'calculadora crédito hipotecario',
-    ],
   }),
   alternates: {
     canonical: '/',
-    languages: {
-      'es-CL': SITE_URL,
-      'x-default': SITE_URL,
-    },
   },
 };
 
@@ -86,6 +67,11 @@ export default async function HomePage() {
         }))}
       />
       <PopularCalculators />
+      <InternalResourceLinks
+        links={OFFICIAL_DATA_LINKS}
+        description="Accede directamente a los datos oficiales vigentes y al calendario mensual con fuentes, fecha de publicación y calculadoras relacionadas."
+        className="container-base py-8 md:py-10"
+      />
       <TrustMethodSection />
       <CategoryCatalog />
     </>

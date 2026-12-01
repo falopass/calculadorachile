@@ -145,7 +145,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/guias/${guia.slug}`,
     title: override?.seoTitle ?? guia.title,
     description: override?.seoDescription ?? guia.description,
-    keywords: guia.keywords,
     ogType: 'article',
     publishedTime: guia.publishedAt,
     modifiedTime: guia.updatedAt,
