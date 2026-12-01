@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { isAdSenseBlocked } from './AdSenseLoader';
 
 /**
  * Props del componente AdBanner
@@ -27,9 +28,10 @@ export default function AdBanner({
   format = 'auto',
   className = '',
 }: AdBannerProps) {
-  // Push de AdSense: se ejecuta solo en produccion y en el navegador
+  // Push de AdSense: se ejecuta solo en produccion, dominio canonico y visitas validas
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production') return;
+    if (isAdSenseBlocked()) return;
 
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
