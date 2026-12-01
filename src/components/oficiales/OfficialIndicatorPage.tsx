@@ -114,16 +114,16 @@ export default async function OfficialIndicatorPage({ config }: { config: Indica
       <section className="mt-10 grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-neutral-200 bg-white p-5">
           <h2 className="text-lg font-semibold text-neutral-900">Qué mide este indicador</h2>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-700">{seoConfig.contexto}</p>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">{config.contexto}</p>
         </div>
         <div className="rounded-2xl border border-neutral-200 bg-white p-5">
           <h2 className="text-lg font-semibold text-neutral-900">Cómo lo publicamos</h2>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-700">{seoConfig.metodologia}</p>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">{config.metodologia}</p>
         </div>
       </section>
 
       <InternalResourceLinks
-        links={seoConfig.relatedLinks}
+        links={config.relatedLinks}
         title="Calculadoras y datos relacionados"
         description="Continúa con una herramienta o dato oficial conectado con este indicador."
         className="mt-10"

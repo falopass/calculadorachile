@@ -539,7 +539,15 @@ export default function PremiumCalculatorShell({
     (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
       calculator.inputs.forEach((input) => touchedFields.current.add(input.id));
-      setDebouncedValues(inputValues);
+      const fieldErrors = collectFieldErrors(calculator.inputs, inputValues);
+      if (Object.keys(fieldErrors).length > 0) {
+        setErrors(fieldErrors);
+        setResults(null);
+        setHasCalculated(false);
+        setIsCalculating(false);
+        return;
+      }
+      setDebouncedValues({ ...inputValues });
       if (!calculateFn && hasSignificantInputValues(calculator.inputs, inputValues)) {
         setIsCalculating(true);
       }
@@ -701,7 +709,7 @@ export default function PremiumCalculatorShell({
       </header>
 
       {/* Body */}
-      <form className="p-5 md:p-6" onSubmit={handleSubmit} noValidate>
+      <form className="p-5 md:p-6" method="post" onSubmit={handleSubmit} noValidate>
         {/* Inputs esenciales */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {essentialInputs.map((input) => (

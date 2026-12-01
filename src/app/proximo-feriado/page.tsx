@@ -113,7 +113,7 @@ export default function ProximoFeriadoPage() {
           {
             href: '/calculadoras/calculadora-feriado-progresivo',
             label: 'Feriado progresivo',
-            description: 'Estima días adicionales según años trabajados y zona.',
+            description: 'Estima días adicionales por antigüedad y el feriado base según zona.',
           },
         ]}
         title="Calculadoras y calendario relacionado"
