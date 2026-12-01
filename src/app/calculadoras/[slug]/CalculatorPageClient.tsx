@@ -13,7 +13,6 @@ import OfficialSources from '@/components/calculator/OfficialSources';
 import CalculatorMethodology from '@/components/calculator/CalculatorMethodology';
 import CalculatorNormativeTable from '@/components/calculator/CalculatorNormativeTable';
 import CalculatorEditorial from '@/components/calculator/CalculatorEditorial';
-import PremiumLoadingIndicator from '@/components/calculator/PremiumLoadingIndicator';
 import { useCalculationFn } from '@/lib/hooks/useCalculationFn';
 import type { ClusterLink } from '@/lib/seo/category-clusters';
 import type { LiveKind } from '@/lib/seo/live-value-title';
@@ -131,62 +130,6 @@ function QuickAnswerReview({
         </p>
       )}
     </div>
-  );
-}
-
-function CalculatorLoadingState({
-  calculator,
-}: {
-  calculator: import('@/types/calculator').Calculator;
-}) {
-  const essentialInputs = calculator.inputs
-    .filter((input) => input.required || input.defaultValue !== undefined)
-    .slice(0, 4);
-
-  return (
-    <section
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-5 py-8 md:px-6 md:py-10"
-      aria-label={`Preparando ${calculator.name}`}
-      aria-live="polite"
-    >
-      <PremiumLoadingIndicator
-        isLoading={true}
-        message="Preparando calculadora..."
-        variant="spinner"
-      />
-
-      <div className="mx-auto mt-2 max-w-2xl border-t border-[var(--border)] pt-6 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary-600)]">
-          Antes de calcular
-        </p>
-        <h2 className="mt-2 text-lg font-semibold text-[var(--foreground)]">
-          Datos que esta herramienta te pedirá
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-secondary)]">
-          La calculadora se habilita en esta misma página. Puedes preparar los antecedentes y
-          revisar abajo las fuentes, supuestos y limitaciones de la estimación.
-        </p>
-        {essentialInputs.length > 0 && (
-          <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Datos principales">
-            {essentialInputs.map((input) => (
-              <li
-                key={input.id}
-                className="rounded-full border border-[var(--border)] bg-[var(--background-secondary)] px-3 py-1.5 text-xs text-[var(--foreground-secondary)]"
-              >
-                {input.label}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      <noscript>
-        <p>
-          Esta herramienta necesita JavaScript para realizar el cálculo. Aun así, puedes revisar la
-          metodología y las fuentes oficiales publicadas en esta página.
-        </p>
-      </noscript>
-    </section>
   );
 }
 
@@ -470,11 +413,7 @@ export default function CalculatorPageClient({
 
       <CalculatorEditorial calculatorId={calculator.id} position="top" />
 
-      {!calculateFn ? (
-        <CalculatorLoadingState calculator={calculator} />
-      ) : (
-        <PremiumCalculatorShell calculator={calculator} calculateFn={calculateFn} />
-      )}
+      <PremiumCalculatorShell calculator={calculator} calculateFn={calculateFn} />
 
       <CalculatorReferenceContent calculator={calculator} />
 
