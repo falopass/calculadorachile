@@ -102,10 +102,6 @@ export function buildPageMetadata(args: BuildMetadataArgs): Metadata {
       : { index: true, follow: true },
   };
 
-  if (args.keywords && args.keywords.length > 0) {
-    metadata.keywords = args.keywords.join(', ');
-  }
-
   return metadata;
 }
 

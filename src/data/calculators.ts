@@ -3417,7 +3417,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         note: 'DL 3.063 y reglas de patente municipal',
       },
     ],
-    seoTitle: 'Patente Comercial 2026: ¿cuánto pagar? | Calcula',
+    seoTitle: 'Patente Comercial 2026: ¿cuánto pagar? Calcula aquí',
     seoDescription:
       'Calcula tu patente comercial 2026 con capital propio tributario y tasa de tu comuna. Desde 1 UTM hasta 8.000 UTM. Pago anual, opción 2 cuotas. Gratis.',
     keywords: [

@@ -7,6 +7,7 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, collectionPageSchema } from '@/lib/seo/schema';
 import { absoluteUrl } from '@/lib/site';
 import { mesesDisponibles, tituloMes, getMesData } from '@/lib/meses';
+import InternalResourceLinks, { OFFICIAL_DATA_LINKS } from '@/components/seo/InternalResourceLinks';
 
 const title = 'Calendario mensual Chile 2026 y 2027';
 const description =
@@ -16,14 +17,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/mes',
   title,
   description,
-  keywords: [
-    'calendario mensual chile',
-    'calendario 2026',
-    'calendario 2027',
-    'uf del mes',
-    'utm del mes',
-    'feriados por mes',
-  ],
 });
 
 export default function MesIndexPage() {
@@ -56,6 +49,20 @@ export default function MesIndexPage() {
             publicación oficial aparece como pendiente, nunca estimado.
           </p>
         </div>
+        <div className="mx-auto mt-8 max-w-4xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-left">
+          <h2 className="text-lg font-semibold">Cómo usar este calendario</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+            Cada mes funciona como un índice editorial: resume UF, UTM, feriados y vencimientos
+            publicados, marca lo pendiente y enlaza la calculadora o fuente correspondiente. No
+            reemplaza las fichas oficiales del SII, Banco Central, INE o Dirección del Trabajo.
+          </p>
+        </div>
+        <InternalResourceLinks
+          links={OFFICIAL_DATA_LINKS.filter((link) => link.href !== '/mes')}
+          title="Datos oficiales vigentes"
+          description="Complementa el calendario con indicadores publicados por organismos oficiales."
+          className="mx-auto mt-8 max-w-6xl"
+        />
         {[2026, 2027].map((year) => (
           <section key={year} className="mx-auto mt-12 max-w-6xl">
             <h2 className="mb-5 text-2xl font-bold">Calendario {year}</h2>

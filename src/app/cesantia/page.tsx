@@ -39,15 +39,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/cesantia',
   title: PAGE_TITLE,
   description: PAGE_DESC,
-  keywords: [
-    'me despidieron chile',
-    'qué hacer después de un despido',
-    'cesantía chile 2026',
-    'finiquito y seguro de cesantía',
-    'checklist despido',
-    'reinserción laboral chile',
-    'calcular finiquito chile',
-  ],
 });
 
 const STEPS = [

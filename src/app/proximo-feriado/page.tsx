@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
 import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
+import InternalResourceLinks from '@/components/seo/InternalResourceLinks';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/seo/schema';
 import { fechaLarga, diaSemana, GOB_FERIADOS_2026, type Feriado } from '@/lib/feriados';
@@ -29,7 +30,6 @@ export async function generateMetadata() {
       path: '/proximo-feriado',
       title: 'Próximo feriado en Chile',
       description: 'Calendario oficial de feriados en actualización. Revisa las normas y la fuente primaria.',
-      keywords: ['próximo feriado', 'próximo feriado chile', 'feriados chile'],
       noIndex: true,
     });
   }
@@ -39,7 +39,6 @@ export async function generateMetadata() {
     path: '/proximo-feriado',
     title,
     description: `El próximo feriado nacional es ${f.nombre}, ${fechaLarga(f.fecha)}. Cuenta regresiva, norma legal y calendario oficial de Chile.`,
-    keywords: ['próximo feriado', 'próximo feriado chile', 'feriados chile'],
     modifiedTime: new Date().toISOString(),
   });
 }
@@ -99,6 +98,28 @@ export default function ProximoFeriadoPage() {
         <Link href={mesPath} className="mt-4 inline-flex rounded-full bg-primary px-5 py-3 font-semibold text-white">Ver feriados del mes</Link>
         <a href={GOB_FERIADOS_2026} target="_blank" rel="noopener noreferrer" className="ml-4 inline-flex font-semibold text-primary underline underline-offset-4">Calendario oficial</a>
       </section>
+      <InternalResourceLinks
+        links={[
+          {
+            href: '/mes',
+            label: 'Calendario mes a mes',
+            description: 'Revisa todos los feriados, UF, UTM y vencimientos del mes.',
+          },
+          {
+            href: '/calculadoras/calculadora-trabajo-en-feriado',
+            label: 'Trabajo en feriado',
+            description: 'Calcula el pago o descanso compensatorio por trabajar un festivo.',
+          },
+          {
+            href: '/calculadoras/calculadora-feriado-progresivo',
+            label: 'Feriado progresivo',
+            description: 'Estima días adicionales según años trabajados y zona.',
+          },
+        ]}
+        title="Calculadoras y calendario relacionado"
+        description="Usa la fecha para revisar descanso, remuneraciones y planificación mensual."
+        className="mt-10"
+      />
       <section className="mt-10">
         <h2 className="text-2xl font-bold text-neutral-900">Preguntas frecuentes</h2>
         <div className="mt-4 space-y-4">{faqs.map((faq) => <details key={faq.question} className="rounded-2xl border border-neutral-200 bg-white p-5"><summary className="cursor-pointer font-semibold text-neutral-900">{faq.question}</summary><p className="mt-3 leading-7 text-neutral-700">{faq.answer}</p></details>)}</div>

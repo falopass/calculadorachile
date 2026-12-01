@@ -470,25 +470,25 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   // ══════════════════════════════════════════════════════════════════════════
 
   'comparativa-comisiones-afp-2026': {
-    seoTitle: 'AFP más barata 2026: Uno 0,46% | Compara las 7', // 46
+    seoTitle: 'AFP más barata 2026: Uno 0,46% y tabla de las 7', // 46
     seoDescription:
       'AFP Uno cobra 0,46% y ProVida 1,45% en 2026. Compara las 7 comisiones y calcula cuánto pierdes al año en la AFP equivocada. Dato oficial SP.', // 140
   },
 
   'subsidios-minvu-2026-guia': {
-    seoTitle: 'Subsidio MINVU 2026: ¿cuál me corresponde? | Simula', // 51
+    seoTitle: 'Subsidio MINVU 2026: ¿cuál me corresponde? Simula aquí', // 51
     seoDescription:
       'Descubre qué subsidio de vivienda te corresponde en 2026 según tu ahorro y RSH. DS49, DS1 y DS19 desde 10 UF de ahorro. Simula gratis.', // 140
   },
 
   'reajuste-arriendo-uf-2026': {
-    seoTitle: 'Reajuste de Arriendo 2026: ¿cuánto puede subir? | UF', // 52
+    seoTitle: 'Reajuste de Arriendo 2026: ¿cuánto puede subir según UF', // 52
     seoDescription:
       '¿Te subieron el arriendo? Calcula el reajuste 2026 por UF o IPC según tu contrato y verifica cuánto te corresponde pagar realmente. Con ejemplo.', // 144
   },
 
   'tope-imponible-2026': {
-    seoTitle: 'Tope Imponible 2026: 90 UF en AFP y Salud | Calcula', // 51
+    seoTitle: 'Tope Imponible 2026: 90 UF en AFP y Salud, calcula', // 51
     seoDescription:
       'El tope imponible 2026 es 90 UF (no 89,9) desde febrero, y 135,2 UF en cesantía. Mira cuánto cotizas si tu sueldo supera el tope, con ejemplo.', // 142
   },

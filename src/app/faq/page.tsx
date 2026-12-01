@@ -32,15 +32,6 @@ export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESC,
   noIndex: true,
-  keywords: [
-    'preguntas frecuentes calculadora chile',
-    'FAQ sueldo líquido',
-    'cómo calcular finiquito',
-    'qué es UF',
-    'cómo emitir boleta de honorarios',
-    'tope imponible 2026',
-    'AFP comisión',
-  ],
 });
 
 interface FAQGroup {

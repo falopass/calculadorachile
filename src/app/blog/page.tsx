@@ -26,15 +26,6 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/blog',
   title: PAGE_TITLE,
   description: PAGE_DESC,
-  keywords: [
-    'blog finanzas chile',
-    'blog laboral chile',
-    'derechos trabajadores chile',
-    'impuestos chile blog',
-    'sueldo líquido artículos',
-    'finiquito chile',
-    'guía laboral 2026',
-  ],
 });
 
 export default function BlogPage() {

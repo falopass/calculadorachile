@@ -8,6 +8,17 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
 
+const SEARCH_AND_AI_CRAWLERS = [
+  'Googlebot',
+  'Bingbot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'Claude-SearchBot',
+  'Claude-User',
+  'PerplexityBot',
+  'Perplexity-User',
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -18,18 +29,11 @@ export default function robots(): MetadataRoute.Robots {
         // debe quedar permitido para que Googlebot renderice el JS del sitio.
         disallow: ['/api/'],
       },
-      // OAI-SearchBot es el crawler de ChatGPT Search: lo permitimos
-      // explicitamente (ademas de la regla `*`) para que el sitio pueda
-      // aparecer como fuente citada en respuestas de ChatGPT.
-      {
-        userAgent: 'OAI-SearchBot',
+      ...SEARCH_AND_AI_CRAWLERS.map((userAgent) => ({
+        userAgent,
         allow: '/',
         disallow: ['/api/'],
-      },
-      // Nota: No agregamos reglas separadas para Googlebot/Bingbot
-      // si las reglas son idénticas a `*`. Mantener menos directivas
-      // facilita el debugging y evita conflictos cuando un crawler
-      // particular cambia de UA.
+      })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
