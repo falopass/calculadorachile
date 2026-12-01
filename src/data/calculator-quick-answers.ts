@@ -228,6 +228,8 @@ const DT_BASE_INDEMNIZACION_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-
 const DT_TOPE_UF_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60604.html';
 const DT_AVISO_PREVIO_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60531.html';
 const DT_ORD_296_URL = 'https://www.dt.gob.cl/legislacion/1624/w3-article-114437.html';
+const DT_PART_TIME_URL = 'https://www.dt.gob.cl/portal/1626/w3-article-60136.html';
+const DT_JORNADA_PARCIAL_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60756.html';
 const DT_LICENCIA_CARENCIA_URL = 'https://www.dt.gob.cl/consultas/1613/w3-article-95277.html';
 const SUSESO_SIL_URL = 'https://www.suseso.gob.cl/606/w3-article-19931.html';
 const SUSESO_QUIEN_PAGA_URL = 'https://www.suseso.gob.cl/622/w3-propertyvalue-768472.html';
@@ -1023,24 +1025,33 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       // Ejemplo con el valor fresco si existe; si no, el valor de contexto
       // (comportamiento previo). El lead nunca usa el snapshot.
       const valorUTM = ctx.utmFresca?.value ?? ctx.utm;
-      const montos = [0.5, 1, 2, 3, 5, 10, 12, 20, 50, 100];
-      const rows = montos.map((monto) => {
-        const r = calculateUTMCLP({
-          monto,
-          direccion: 'utm-a-clp',
-          valorUTM,
-        });
-        return [
-          monto === 12
-            ? '12 UTM (1 UTA)'
-            : `${formatNum(monto, Number.isInteger(monto) ? 0 : 1)} UTM`,
-          formatCLP(Math.round(r.montoConvertido)),
-        ];
-      });
+      const montos = [0.5, 1, 1.5, 2, 3, 5, 10, 12, 20, 50, 100];
+      const aPesosUTM = (monto: number, valor: number) =>
+        Math.round(calculateUTMCLP({ monto, direccion: 'utm-a-clp', valorUTM: valor }).montoConvertido);
+      const rows = montos.map((monto) => [
+        monto === 12
+          ? '12 UTM (1 UTA)'
+          : `${formatNum(monto, Number.isInteger(monto) ? 0 : 1)} UTM`,
+        formatCLP(aPesosUTM(monto, valorUTM)),
+      ]);
+      const partsFresca = ctx.utmFresca ? toSantiagoParts(new Date(ctx.utmFresca.date)) : null;
+      const respuestaMontosUTM =
+        ctx.utmFresca && partsFresca
+          ? `Con la UTM de ${MESES_ES_CL[partsFresca.month - 1]} de ${partsFresca.year} (${formatCLP(ctx.utmFresca.value)} según el SII): 1 UTM = ${formatCLP(aPesosUTM(1, ctx.utmFresca.value))}, 1,5 UTM = ${formatCLP(aPesosUTM(1.5, ctx.utmFresca.value))} y 10 UTM = ${formatCLP(aPesosUTM(10, ctx.utmFresca.value))}. Para cualquier otro valor, multiplica las UTM por el valor vigente del mes.`
+          : 'Multiplica la cantidad de UTM (como 1, 1,5 o 10 UTM) por el valor mensual vigente publicado por el SII. Usa el conversor de esta página para calcular cualquier monto en pesos chilenos y revisa la tabla de equivalencias más abajo.';
       return {
-        h1: 'Conversor UTM a pesos',
+        h1: 'Conversor UTM a pesos chilenos',
+        anchorId: 'valor-utm-pesos-chilenos',
         ...withLinks(buildUTMLeadParts(ctx.utmFresca)),
         shortAnswers: [
+          {
+            question: '¿Cuánto es 1 UTM, 1,5 UTM y 10 UTM en pesos chilenos?',
+            answer: respuestaMontosUTM,
+            sources: [
+              { text: 'SII, valores UTM y UTA', href: SII_UTM_URL },
+              { text: 'Calendario UTM por mes', href: '/mes' },
+            ],
+          },
           {
             question: '¿Y la UF?',
             answer:
@@ -1083,14 +1094,14 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       const leadParts: QuickAnswerPart[] =
         ctx.ufFresca && fecha
           ? [
-              `Hoy ${fecha} la UF vale ${formatCLP2(uf)}, según el `,
+              `Hoy ${fecha} la UF vale ${formatCLP2(uf)} pesos chilenos (1 UF a pesos, según el `,
               { text: 'Banco Central de Chile', href: BCCH_INDICADORES_URL },
-              `: 1.000 UF son ${formatCLP(aPesos(1_000))}.`,
+              `): 1.000 UF son ${formatCLP(aPesos(1_000))}.`,
               ...reajuste,
             ]
           : [
               // Puede ser Mindicador o el snapshot: no se atribuye al Banco Central.
-              `Valor de referencia: la UF${fecha ? ` del ${fecha}` : ''} es ${formatCLP2(uf)}. Para una operación, revisa el valor oficial del día en el `,
+              `Valor de referencia: la UF${fecha ? ` del ${fecha}` : ''} es ${formatCLP2(uf)} pesos chilenos (1 UF). Para una operación, revisa el valor oficial del día en el `,
               { text: 'Banco Central de Chile', href: BCCH_INDICADORES_URL },
               '.',
               ...reajuste,
@@ -1098,8 +1109,14 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       const conLaUF = fecha ? `con la UF del ${fecha}` : `con una UF de ${formatCLP2(uf)}`;
       return {
         h1: 'Conversor UF a pesos: valor de hoy y tabla de montos',
+        anchorId: 'valor-uf-pesos-chilenos',
         ...withLinks(leadParts),
         shortAnswers: [
+          {
+            question: '¿Cuánto es 1 UF en pesos chilenos?',
+            answer: `1 UF equivale a ${formatCLP2(uf)} pesos chilenos ${conLaUF}. Para pasar cualquier monto de UF a pesos, multiplica las UF por ese valor diario oficial.`,
+            sources: [{ text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL }],
+          },
           {
             question: '¿Dónde veo la UF de una fecha pasada?',
             answer:
@@ -1341,8 +1358,37 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       const r20 = calculateSueldoPartTime({ horasSemanales: 20 });
       const r30 = calculateSueldoPartTime({ horasSemanales: 30 });
       return {
-        h1: 'Sueldo part time 30 horas: mínimo legal y valor hora',
-        lead: `Un part time de 20 horas gana como mínimo ${formatCLP(r20.minimoLegal)} al mes y uno de 30 horas ${formatCLP(r30.minimoLegal)}, con el ingreso mínimo de ${formatCLP(INGRESO_MINIMO.mensual)} vigente desde el ${fechaLargaISO(INGRESO_MINIMO.vigente_desde)}. Con una jornada de 30 horas o menos, el ingreso mínimo se paga proporcional (${formatCLP(INGRESO_MINIMO.mensual)} × horas ÷ ${JORNADA_LEGAL.actual}). Con más de 30 y menos de ${JORNADA_LEGAL.actual} horas corresponde el mínimo íntegro (${formatCLP(INGRESO_MINIMO.mensual)}).`,
+        h1: 'Sueldo part time 20 y 30 horas en Chile: mínimo legal y valor hora',
+        anchorId: 'respuesta-sueldo-part-time',
+        ...withLinks([
+          `Un trabajador part time de 20 horas gana como mínimo ${formatCLP(r20.minimoLegal)} brutos al mes y uno de 30 horas ${formatCLP(r30.minimoLegal)}, con el ingreso mínimo de ${formatCLP(INGRESO_MINIMO.mensual)} vigente desde el ${fechaLargaISO(INGRESO_MINIMO.vigente_desde)}. Con una jornada parcial de 30 horas o menos, el sueldo mínimo es proporcional (${formatCLP(INGRESO_MINIMO.mensual)} × horas ÷ ${JORNADA_LEGAL.actual}); con más de 30 y menos de ${JORNADA_LEGAL.actual} horas corresponde el mínimo íntegro (${formatCLP(INGRESO_MINIMO.mensual)}, `,
+          { text: 'Dirección del Trabajo', href: DT_PART_TIME_URL },
+          ').',
+        ]),
+        shortAnswers: [
+          {
+            question: '¿Cuánto es el sueldo mínimo part time de 20 horas en Chile?',
+            answer: `Para una jornada parcial de 20 horas semanales, el mínimo legal bruto mensual es ${formatCLP(r20.minimoLegal)} (valor hora referencial ${formatCLP(r20.valorHora)}), calculado proporcionalmente sobre el ingreso mínimo de ${formatCLP(INGRESO_MINIMO.mensual)} dividido por la jornada ordinaria de ${JORNADA_LEGAL.actual} horas.`,
+            sources: [
+              { text: 'Dirección del Trabajo, jornada parcial', href: DT_PART_TIME_URL },
+              {
+                text: 'Part time 20 horas: mínimo y sueldo líquido',
+                href: '/blog/part-time-20-horas-sueldo-liquido',
+              },
+            ],
+          },
+          {
+            question: '¿Cuánto gana un part time de 30 horas en Chile?',
+            answer: `El mínimo legal bruto mensual para 30 horas semanales es ${formatCLP(r30.minimoLegal)} (valor hora referencial ${formatCLP(r30.valorHora)}). Es el límite máximo de jornada parcial (art. 40 bis): si pactas entre 31 y ${jornadaVigente.horas - 1} horas semanales, corresponde el ingreso mínimo íntegro de ${formatCLP(INGRESO_MINIMO.mensual)}.`,
+            sources: [
+              { text: 'Dirección del Trabajo, art. 40 bis', href: DT_JORNADA_PARCIAL_URL },
+              {
+                text: 'Sueldo part time 30 horas y mínimo proporcional',
+                href: '/blog/sueldo-part-time-30-horas-2026-minimo-proporcional',
+              },
+            ],
+          },
+        ],
         example: {
           caption: `Mínimo legal y valor hora con el ingreso mínimo de ${formatCLP(INGRESO_MINIMO.mensual)}, vigente desde el ${fechaLargaISO(INGRESO_MINIMO.vigente_desde)} (Ley ${INGRESO_MINIMO.ley}). La jornada completa vigente es de ${jornadaVigente.horas} horas desde el ${fechaLargaISO(jornadaVigente.vigenteDesde)}${cambio}. Hasta 30 horas el mínimo es proporcional; desde 31 y hasta ${jornadaVigente.horas - 1} horas corresponde el mínimo íntegro.`,
           headers: ['Jornada semanal', 'Tipo de jornada', 'Mínimo legal mensual', 'Valor hora'],
@@ -1462,13 +1508,17 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         remuneracionNetaPromedio: LICENCIA_EJEMPLO_NETA,
         diasLicencia: 1,
       });
-      const pagados = (dias: number) =>
+      const calcLic = (dias: number) =>
         calculateLicenciaMedica({
           remuneracionNetaPromedio: LICENCIA_EJEMPLO_NETA,
           diasLicencia: dias,
-        }).diasPagados;
+        });
+      const pagados = (dias: number) => calcLic(dias).diasPagados;
+      const ej5 = calcLic(5);
+      const ej7 = calcLic(7);
       return {
         h1: 'Calculadora de licencia médica: cuánto y cuántos días te pagan',
+        anchorId: 'cuantos-dias-pagan-licencia-medica',
         ...withLinks([
           'Si tu licencia dura 10 días o menos, los 3 primeros días no se pagan: recibes subsidio desde el 4.º día. Si dura 11 días o más, se paga desde el día 1 (',
           { text: 'Dirección del Trabajo', href: DT_LICENCIA_CARENCIA_URL },
@@ -1478,6 +1528,32 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           { text: 'SUSESO, Compendio', href: SUSESO_QUIEN_PAGA_URL },
           ').',
         ]),
+        shortAnswers: [
+          {
+            question: 'Si tengo 5 días de licencia médica, ¿cuántos me pagan?',
+            answer: `Te pagan ${ej5.diasPagados} días de subsidio (del 4.º al 5.º día), porque en licencias de 10 días o menos se descuentan los 3 primeros días de carencia. Con una remuneración neta de ${formatCLP(LICENCIA_EJEMPLO_NETA)}, el subsidio estimado es ${formatCLP(ej5.totalSubsidio)}.`,
+            sources: [
+              { text: 'Dirección del Trabajo, días de carencia', href: DT_LICENCIA_CARENCIA_URL },
+              { text: 'SUSESO, subsidio por incapacidad laboral', href: SUSESO_SIL_URL },
+            ],
+          },
+          {
+            question: 'Si tengo 7 días de licencia médica, ¿cuántos me pagan?',
+            answer: `Te pagan ${ej7.diasPagados} días de subsidio (del 4.º al 7.º día), ya que se aplican 3 días de carencia. Con una remuneración neta de ${formatCLP(LICENCIA_EJEMPLO_NETA)}, equivale a ${formatCLP(ej7.totalSubsidio)} estimados. Si se extiende sin interrupción por el mismo diagnóstico hasta 11 días o más, se pagan todos desde el día 1.`,
+            sources: [
+              { text: 'Dirección del Trabajo, días de carencia', href: DT_LICENCIA_CARENCIA_URL },
+              { text: 'SUSESO, subsidio por incapacidad laboral', href: SUSESO_SIL_URL },
+            ],
+          },
+          {
+            question: '¿Cómo funciona la carencia legal (1–3, 4–10 y 11 o más días)?',
+            answer: `De 1 a 3 días no hay subsidio (${pagados(3)} días pagados) porque todo el reposo cae en carencia. De 4 a 10 días se descuentan los 3 primeros y se paga desde el 4.º (4 días pagan ${pagados(4)}, 5 días pagan ${pagados(5)}, 7 días pagan ${pagados(7)} y 10 días pagan ${pagados(10)}). Desde 11 días o más no hay carencia y se pagan todos los días desde el día 1 (11 días pagan ${pagados(11)}), para licencias aisladas de origen común.`,
+            sources: [
+              { text: 'Dirección del Trabajo, días de carencia', href: DT_LICENCIA_CARENCIA_URL },
+              { text: 'SUSESO, subsidio por incapacidad laboral', href: SUSESO_SIL_URL },
+            ],
+          },
+        ],
         // Consulta GSC: "si tengo 3/5/7/8/10/11 días de licencia cuántos me
         // pagan". Filas generadas con calculateLicenciaMedica.
         topTable: {
@@ -1508,6 +1584,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     case 'seguro-cesantia': {
       // E-022 (brief 2026-10-29): sin h1 (se mantiene calculator.name).
       // Montos generados con calculateSeguroCesantia y SEGURO_CESANTIA_BENEFICIOS.
+      const cic = SEGURO_CESANTIA_BENEFICIOS.cic;
       const fcs = SEGURO_CESANTIA_BENEFICIOS.fcs;
       const ind = calculateSeguroCesantia({
         tipoContrato: 'indefinido',
@@ -1528,10 +1605,11 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         `${fcs.indefinido.porcentajes[i]}% · ${formatCLP(p.total)}`,
         `${fcs.plazoFijo.porcentajes[i]}% · ${formatCLP(pf.pagos[i].total)}`,
       ]);
-      const [cic1] = SEGURO_CESANTIA_BENEFICIOS.cic.porcentajes;
+      const [cic1] = cic.porcentajes;
       return {
+        anchorId: 'simular-seguro-cesantia',
         ...withLinks([
-          `Con tu cuenta individual, el primer pago del seguro de cesantía es el ${cic1}% de tu remuneración promedio y baja mes a mes, hasta donde alcance tu saldo. Si tu cuenta no alcanza y cumples los requisitos, el Fondo Solidario completa los pagos, con porcentajes, mínimos y máximos por giro (`,
+          `Para simular tu seguro de cesantía con cuenta individual (CIC), el primer pago es el ${cic1}% de tu remuneración promedio y baja mes a mes hasta donde alcance tu saldo. Si tu cuenta no alcanza y cumples los requisitos, el Fondo Solidario completa los pagos con porcentajes, mínimos y máximos por giro (`,
           { text: 'ChileAtiende', href: CA_SEGURO_CESANTIA_URL },
           ' · ',
           { text: 'Superintendencia de Pensiones', href: SP_FCS_URL },
@@ -1545,6 +1623,15 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             answer:
               'Los pagos se hacen los jueves. Si pides el seguro antes de cumplir 30 días corridos sin trabajo, el primer pago llega el jueves siguiente a ese día 30; si lo pides después, el jueves siguiente a la aprobación. En autodespido o despido indirecto (artículo 171 del Código del Trabajo), el primer pago llega al menos 60 días corridos después del término.',
             sources: [{ text: 'AFC, fechas y medios de pago', href: AFC_FECHAS_PAGO_URL }],
+          },
+          {
+            question: '¿Cómo se simula el seguro de cesantía según tipo de contrato?',
+            answer: `En contrato indefinido la cuenta individual exige al menos ${cic.minCotizaciones.indefinido} cotizaciones y el Fondo Solidario paga ${fcs.pagos} giros (${fcs.indefinido.porcentajes.join('%, ')}%, primer giro entre ${formatCLP(fcs.indefinido.minimos[0])} y ${formatCLP(fcs.indefinido.maximos[0])}). En plazo fijo, obra o servicio exige ${cic.minCotizaciones.plazoFijo} cotizaciones en cuenta individual y el Fondo Solidario paga ${fcs.plazoFijo.porcentajes.join('%, ')}% (primer giro entre ${formatCLP(fcs.plazoFijo.minimos[0])} y ${formatCLP(fcs.plazoFijo.maximos[0])}).`,
+            sources: [
+              { text: 'Superintendencia de Pensiones, montos FCS', href: SP_FCS_URL },
+              { text: 'AFC, simule su cobro', href: AFC_SIMULE_URL },
+              { text: 'Guía de cesantía', href: '/cesantia' },
+            ],
           },
         ],
         example: {

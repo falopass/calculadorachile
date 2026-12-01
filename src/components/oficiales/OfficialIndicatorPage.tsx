@@ -146,7 +146,10 @@ export default async function OfficialIndicatorPage({ config }: { config: Indica
       <section className="mt-10 rounded-3xl bg-neutral-50 p-6 text-sm leading-6 text-neutral-700">
         <h2 className="font-semibold text-neutral-900">Uso responsable del dato</h2>
         <p className="mt-2">Este valor es referencial y corresponde a la publicación oficial indicada. Para decisiones financieras, comerciales o contractuales, verifica siempre la fuente primaria y las condiciones vigentes.</p>
-        <p className="mt-3"><Link className="font-semibold text-primary underline underline-offset-4" href="/metodologia">Metodología y fuentes</Link></p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <Link className="font-semibold text-primary underline underline-offset-4" href="/metodologia">Metodología y fuentes</Link>
+          <Link className="font-semibold text-primary underline underline-offset-4" href="/widget">Widget de indicadores para tu sitio</Link>
+        </p>
       </section>
     </main>
   );

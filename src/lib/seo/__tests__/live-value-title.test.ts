@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   isLiveValueFresh,
   buildLiveValueTitle,
+  buildLiveValueDescription,
   buildLiveValueDescriptionWithCalendar,
 } from '../live-value-title';
 
@@ -146,7 +147,7 @@ describe('buildLiveValueTitle', () => {
       new Date('2026-09-01T12:00:00.000Z'),
       NOW,
     );
-    expect(title).toBe('UTM de septiembre 2026: $71.721 (SII)');
+    expect(title).toBe('UTM septiembre 2026: $71.721 | UTM a pesos');
   });
 
   it('UF: fecha dd-mm-aaaa y dos decimales es-CL', () => {
@@ -156,7 +157,7 @@ describe('buildLiveValueTitle', () => {
       new Date('2026-09-23T03:00:00.000Z'),
       NOW,
     );
-    expect(title).toBe('Valor UF hoy: $40.901,94 (23-09-2026) | UF a pesos');
+    expect(title).toBe('Valor UF hoy: $40.901,94 (23-09-2026) | 1 UF a pesos');
   });
 
   it('UF: no dice hoy si el dato fresco corresponde a otro día en Santiago', () => {
@@ -166,7 +167,7 @@ describe('buildLiveValueTitle', () => {
       new Date('2026-09-23T02:00:00.000Z'),
       NOW,
     );
-    expect(title).toBe('Valor UF: $40.901,94 (22-09-2026) | UF a pesos');
+    expect(title).toBe('Valor UF: $40.901,94 (22-09-2026) | 1 UF a pesos');
   });
 
   it('dólar: fecha dd-mm-aaaa y dos decimales es-CL', () => {
@@ -189,8 +190,14 @@ describe('buildLiveValueDescriptionWithCalendar', () => {
       { 11: 72440, 12: 72802 },
     );
     expect(desc).toContain('$72.440');
-    expect(desc).toContain('Convierte UTM a pesos y revisa qué mes usar para multas y trámites.');
+    expect(desc).toContain('1,5 UTM = $108.660 y 10 UTM = $724.400. Convierte UTM a pesos chilenos.');
     expect(desc).toContain('Diciembre: $72.802');
+    expect(desc!.length).toBeLessThanOrEqual(155);
+  });
+
+  it('UF: genera descripción en vivo con 1 UF a pesos chilenos <= 155 chars', () => {
+    const desc = buildLiveValueDescription('uf', 40901.94, new Date('2026-09-23T03:00:00.000Z'));
+    expect(desc).toContain('1 UF a pesos chilenos (23-09-2026): $40.901,94.');
     expect(desc!.length).toBeLessThanOrEqual(155);
   });
 

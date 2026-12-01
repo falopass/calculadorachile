@@ -7,7 +7,10 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, collectionPageSchema } from '@/lib/seo/schema';
 import { absoluteUrl } from '@/lib/site';
 import { mesesDisponibles, tituloMes, getMesData } from '@/lib/meses';
-import InternalResourceLinks, { OFFICIAL_DATA_LINKS } from '@/components/seo/InternalResourceLinks';
+import InternalResourceLinks, {
+  OFFICIAL_DATA_LINKS,
+  WIDGET_RESOURCE_LINK,
+} from '@/components/seo/InternalResourceLinks';
 
 const title = 'Calendario mensual Chile 2026 y 2027';
 const description =
@@ -58,7 +61,10 @@ export default function MesIndexPage() {
           </p>
         </div>
         <InternalResourceLinks
-          links={OFFICIAL_DATA_LINKS.filter((link) => link.href !== '/mes')}
+          links={[
+            ...OFFICIAL_DATA_LINKS.filter((link) => link.href !== '/mes'),
+            WIDGET_RESOURCE_LINK,
+          ]}
           title="Datos oficiales vigentes"
           description="Complementa el calendario con indicadores publicados por organismos oficiales."
           className="mx-auto mt-8 max-w-6xl"

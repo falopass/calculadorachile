@@ -4,6 +4,9 @@ import { generateMetadata as calculatorMetadata } from '@/app/calculadoras/[slug
 import { getCurrentValues, type CurrentValues } from '@/lib/api/current-values';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { seoOverrides } from '../seo-overrides';
+import { CALCULATOR_CATEGORIES } from '@/lib/calculatorCategories';
+import { getCategoryClusterLinks } from '@/lib/seo/category-clusters';
+import { calculators } from '../calculators';
 
 vi.mock('@/lib/api/current-values', () => ({ getCurrentValues: vi.fn() }));
 vi.mock('@/app/calculadoras/[slug]/CalculatorPageClient', () => ({ default: () => null }));
@@ -38,17 +41,17 @@ function indicatorValues(date: string): CurrentValues {
 
 describe('metadata de páginas con alta impresión y bajo CTR', () => {
   it.each([
-    ['calculadora-sueldo-part-time', /Sueldo part time 30 horas/],
+    ['calculadora-sueldo-part-time', /Sueldo part time 20 y 30 horas/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
-    ['calculadora-uf-clp', /UF a pesos/],
+    ['calculadora-uf-clp', /1 UF a pesos chilenos/],
     ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo 2026: líquido/],
     ['calculadora-iva', /Calculadora IVA:/],
-    ['calculadora-utm-clp', /UTM de \w+ 2026: \$[\d.]+ \(SII\)/],
+    ['calculadora-utm-clp', /UTM \w+ 2026: \$[\d.]+ \| UTM a pesos/],
     ['calculadora-sueldo-liquido', /\$750\.000 bruto a líquido/],
     ['calculadora-vacaciones-proporcionales', /6 meses = 7,5 días/],
     ['calculadora-gratificacion-legal', /Gratificación 2026: tope/],
     ['revision-tecnica-chile-2026-calendario-patente', /calendario por patente/],
-    ['calculadora-seguro-cesantia', /primer giro 70%/],
+    ['calculadora-seguro-cesantia', /Simulador seguro de cesantía: primer giro 70%/],
     ['calculadora-asignacion-familiar', /hasta \$22\.601\/carga/],
     ['calculadora-comparador-afp', /AFP más barata/],
   ] as const)('%s conserva su canonical e indexación', async (slug, intent) => {
@@ -65,7 +68,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
     expect(title).toMatch(intent);
     expect(title?.length).toBeLessThanOrEqual(60);
     if (slug === 'calculadora-utm-clp') {
-      expect(metadata.description).toContain('UTM de');
+      expect(metadata.description).toContain('1 UTM en');
     } else {
       expect(metadata.description).toBe(seoOverrides[slug].seoDescription);
     }
@@ -80,8 +83,8 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
 
 describe('metadata de indicadores en vivo', () => {
   it.each([
-    ['2026-11-19T03:00:00Z', 'Valor UF hoy: $40.901,94 (19-11-2026) | UF a pesos'],
-    ['2026-11-19T02:59:59Z', 'Valor UF: $40.901,94 (18-11-2026) | UF a pesos'],
+    ['2026-11-19T03:00:00Z', 'Valor UF hoy: $40.901,94 (19-11-2026) | 1 UF a pesos'],
+    ['2026-11-19T02:59:59Z', 'Valor UF: $40.901,94 (18-11-2026) | 1 UF a pesos'],
   ])('UF observada a las %s se etiqueta según el día de Santiago', async (date, title) => {
     vi.setSystemTime(new Date('2026-11-19T03:05:00Z'));
     vi.mocked(getCurrentValues).mockResolvedValue(indicatorValues(date));
@@ -90,7 +93,9 @@ describe('metadata de indicadores en vivo', () => {
     const metadata = await calculatorMetadata({ params: Promise.resolve({ slug }) });
 
     expect(metadata.title).toEqual({ absolute: title });
-    expect(metadata.description).toBe(seoOverrides[slug].seoDescription);
+    expect(metadata.description).toContain('1 UF a pesos chilenos');
+    expect(metadata.description).toContain('$40.901,94');
+    expect(metadata.description?.length).toBeLessThanOrEqual(155);
   });
 
   it('UTM cambia de noviembre a diciembre al entrar diciembre en Santiago', async () => {
@@ -100,14 +105,34 @@ describe('metadata de indicadores en vivo', () => {
     const params = Promise.resolve({ slug });
 
     const november = await calculatorMetadata({ params });
-    expect(november.title).toBe('UTM de noviembre 2026: $72.440 (SII)');
+    expect(november.title).toBe('UTM noviembre 2026: $72.440 | UTM a pesos');
+    expect(november.description).toContain('1 UTM en noviembre 2026: $72.440 (SII).');
+    expect(november.description).toContain('1,5 UTM = $108.660');
+    expect(november.description).toContain('10 UTM = $724.400');
     expect(november.description).toContain('Diciembre: $72.802.');
     expect(november.description?.length).toBeLessThanOrEqual(155);
 
     vi.setSystemTime(new Date('2026-12-01T03:00:00Z'));
     const december = await calculatorMetadata({ params });
-    expect(december.title).toBe('UTM de diciembre 2026: $72.802 (SII)');
-    expect(december.description).toContain('UTM de diciembre de 2026: $72.802 (SII).');
+    expect(december.title).toBe('UTM diciembre 2026: $72.802 | UTM a pesos');
+    expect(december.description).toContain('1 UTM en diciembre 2026: $72.802 (SII).');
     expect(december.description?.length).toBeLessThanOrEqual(155);
   });
+});
+
+describe('descanibalización /categoria/conversiones y visibilidad /widget', () => {
+  it('conversiones funciona como hub limpio sin competir por "UTM a pesos" ni "UF a CLP"', () => {
+    const conv = CALCULATOR_CATEGORIES.conversiones;
+    expect(conv.description).not.toMatch(/UTM a (CLP|pesos)|UF a (CLP|pesos)/i);
+    expect(conv.keywords.join(' ')).not.toMatch(/UTM a pesos|UF a pesos/i);
+  });
+
+  it.each(['uf-clp', 'utm-clp', 'conversor-divisas'])(
+    '%s incluye enlace interno al activo /widget en sus enlaces de clúster',
+    (id) => {
+      const calc = calculators.find((c) => c.id === id)!;
+      const links = getCategoryClusterLinks(calc);
+      expect(links.some((link) => link.href === '/widget')).toBe(true);
+    },
+  );
 });

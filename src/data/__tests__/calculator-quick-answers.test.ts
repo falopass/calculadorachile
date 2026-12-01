@@ -439,7 +439,9 @@ describe('getQuickAnswer', () => {
     expect(fila1000[1]).toBe(formatCLP(Math.round(1000 * CTX.uf)));
     expect(fresca.lead.startsWith('Hoy 29-10-2026 la UF vale')).toBe(true);
     expect(fresca.example!.caption).toContain('UF del 29-10-2026');
-    expect(fresca.shortAnswers).toHaveLength(6);
+    expect(fresca.shortAnswers).toHaveLength(7);
+    const fila1 = fresca.shortAnswers!.find((qa) => qa.question.includes('1 UF'))!;
+    expect(fila1.answer).toContain('pesos chilenos');
     const fila3000 = fresca.shortAnswers!.find((qa) => qa.question.includes('3.000'))!;
     expect(fila3000.answer).toContain(formatCLP(Math.round(3000 * CTX.uf)));
     const fila200 = fresca.shortAnswers!.find((qa) => qa.question.includes('200 UF'))!;
@@ -554,8 +556,12 @@ describe('getQuickAnswer', () => {
       vi.setSystemTime(new Date('2026-10-29T12:00:00-03:00'));
       if (INGRESO_MINIMO.mensual !== 553_553) return; // cambia con el IMM 2027
       const qa = getQuickAnswer('sueldo-part-time', CTX)!;
+      expect(qa.h1).toContain('20 y 30 horas');
       expect(qa.lead).toContain('$263.597');
       expect(qa.lead).toContain('$395.395');
+      expect(qa.shortAnswers).toHaveLength(2);
+      expect(qa.shortAnswers![0].answer).toContain('$263.597');
+      expect(qa.shortAnswers![1].answer).toContain('$395.395');
     });
 
     it('con IMM $553.553 al 29-10-2026: 20 h = $263.597 y caption con 42 h vigentes', () => {
@@ -620,6 +626,11 @@ describe('getQuickAnswer', () => {
       expect(hrefs.some((h) => h.includes('dt.gob.cl'))).toBe(true);
       expect(hrefs.some((h) => h.includes('suseso.gob.cl'))).toBe(true);
       expect(hrefs.join(' ')).not.toContain('95312');
+      expect(qa.shortAnswers).toHaveLength(3);
+      expect(qa.shortAnswers![0].answer).toContain('2 días');
+      expect(qa.shortAnswers![1].answer).toContain('4 días');
+      expect(qa.shortAnswers![2].answer).toContain('0 días pagados');
+      expect(qa.shortAnswers![2].answer).toContain('11 días pagan 11');
     });
   });
 
@@ -650,10 +661,13 @@ describe('getQuickAnswer', () => {
       expect(qa.example!.caption).toContain('28 de febrero de 2027');
     });
 
-    it('respuesta corta del primer pago con fuente AFC', () => {
+    it('respuesta corta del primer pago con fuente AFC y simulación por contrato', () => {
       const qa = getQuickAnswer('seguro-cesantia', CTX)!;
+      expect(qa.shortAnswers).toHaveLength(2);
       expect(qa.shortAnswers![0].answer).toContain('jueves');
       expect(qa.shortAnswers![0].sources[0].href).toContain('afc.cl');
+      expect(qa.shortAnswers![1].answer).toContain('contrato indefinido');
+      expect(qa.shortAnswers![1].answer).toContain('plazo fijo');
       expect(qa.lead).not.toMatch(/cinco días hábiles|5 días hábiles/);
     });
   });

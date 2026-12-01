@@ -54,6 +54,12 @@ export const OFFICIAL_DATA_LINKS: InternalResourceLink[] = [
   },
 ];
 
+export const WIDGET_RESOURCE_LINK: InternalResourceLink = {
+  href: '/widget',
+  label: 'Widget de indicadores para tu sitio',
+  description: 'Inserta UF, UTM, dólar e ingreso mínimo con fecha y fuente oficial sin registro.',
+};
+
 interface InternalResourceLinksProps {
   links: InternalResourceLink[];
   title?: string;

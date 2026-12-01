@@ -173,13 +173,16 @@ const DATA_CLUSTER_LINKS: Record<string, ClusterLink[]> = {
   'uf-clp': [
     { href: '/mes', label: 'UF y UTM del mes', desc: 'Serie mensual y vencimientos tributarios', badge: 'Dato' },
     { href: '/ipc-del-mes', label: 'IPC del mes', desc: 'Variación mensual publicada por el INE' },
+    { href: '/widget', label: 'Widget de indicadores', desc: 'Inserta UF, UTM y dólar en tu sitio web', badge: 'Recurso' },
   ],
   'utm-clp': [
     { href: '/mes', label: 'UTM por mes', desc: 'Valores mensuales y vencimientos tributarios', badge: 'Dato' },
+    { href: '/widget', label: 'Widget de indicadores', desc: 'Inserta UF, UTM y dólar en tu sitio web', badge: 'Recurso' },
   ],
   'conversor-divisas': [
     { href: '/dolares-a-pesos-chilenos', label: 'Dólar hoy en Chile', desc: 'Observado, tabla rápida e historial', badge: 'Dato' },
     { href: '/euro-hoy', label: 'Euro hoy en Chile', desc: 'Valor observado con fecha y fuente' },
+    { href: '/widget', label: 'Widget de indicadores', desc: 'Inserta UF, UTM y dólar en tu sitio web', badge: 'Recurso' },
   ],
   'trabajo-en-feriado': [
     { href: '/proximo-feriado', label: 'Próximo feriado', desc: 'Fecha verificada y norma legal', badge: 'Dato' },
