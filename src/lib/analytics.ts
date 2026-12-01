@@ -19,10 +19,11 @@ export const GA_MEASUREMENT_ID =
   (process.env.NODE_ENV === 'production' ? 'G-PHMWEP3S9T' : '');
 
 /**
- * Misma regla que AdSenseLoader: no medir visitas propias o de prueba
- * (?noads=1, cookie cc_noads=1, navegador automatizado o Chrome headless),
- * para que los bots que auditan el sitio no ensucien GA4. ?noads=0 vuelve
- * a medir. Solo lee; la cookie la escribe y borra AdSenseLoader.
+ * Filtro base compartido con AdSenseLoader: no medir visitas propias o de prueba
+ * (?noads=1, cookie cc_noads=1, navegador automatizado o headless), para que los
+ * bots que auditan el sitio no ensucien GA4. ?noads=0 vuelve a medir. Solo lee;
+ * la cookie la escribe y borra AdSenseLoader (que además restringe AdSense al
+ * hostname de producción y viewport distinto de 0x0).
  */
 export function analyticsBlocked(): boolean {
   if (typeof window === 'undefined') return true;
@@ -32,7 +33,9 @@ export function analyticsBlocked(): boolean {
     if (param === '0') return false;
     if (document.cookie.split('; ').includes('cc_noads=1')) return true;
     if (navigator.webdriver) return true;
-    if (/HeadlessChrome/i.test(navigator.userAgent)) return true;
+    if (/HeadlessChrome|PhantomJS|Playwright|Puppeteer|Selenium|Scrapy/i.test(navigator.userAgent)) {
+      return true;
+    }
   } catch {
     // ante cualquier error, se comporta como una visita normal
   }

@@ -59,7 +59,7 @@ export default function AdSenseLoader({ client }: { client: string }) {
     const interactionEvents: Array<keyof WindowEventMap> = [
       'pointerdown',
       'keydown',
-      'scroll',
+      'wheel',
       'touchstart',
     ];
 
@@ -92,7 +92,8 @@ export default function AdSenseLoader({ client }: { client: string }) {
       document.head.appendChild(script);
     }
 
-    function triggerLoad() {
+    function triggerLoad(event: Event) {
+      if (!event.isTrusted) return;
       if (document.visibilityState === 'visible') {
         injectScript();
       }
@@ -103,7 +104,7 @@ export default function AdSenseLoader({ client }: { client: string }) {
       if (!armed) {
         armed = true;
         for (const evt of interactionEvents) {
-          window.addEventListener(evt, triggerLoad, { passive: true, once: true });
+          window.addEventListener(evt, triggerLoad, { passive: true });
         }
       }
       if (fallbackTimer === null) {
@@ -117,6 +118,9 @@ export default function AdSenseLoader({ client }: { client: string }) {
     function onVisibilityChange() {
       if (document.visibilityState === 'visible') {
         armWhenVisible();
+      } else if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
       }
     }
 
