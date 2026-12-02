@@ -154,6 +154,7 @@ describe('calcularCalendarioCombustibles (America/Santiago)', () => {
     expect(cal.proximoCambioMepco).toBe('2026-12-03');
     expect(cal.diasParaCambioMepco).toBe(2);
     expect(cal.esSemanaDeCambioMepco).toBe(true);
+    expect(cal.proximoInformeIncluyeMepco).toBe(true);
     expect(cal.ultimoCambioMepco).toBe('2026-11-12');
     expect(cal.siguienteCambioMepco).toBe('2026-12-24');
     expect(cal.topeLey21857Vigente).toBe(true);
@@ -175,12 +176,16 @@ describe('calcularCalendarioCombustibles (America/Santiago)', () => {
     expect(wed.proximoInformeEnap).toBe('2026-12-02');
     expect(wed.proximoCambioMepco).toBe('2026-12-03');
     expect(wed.diasParaCambioMepco).toBe(1);
+    expect(wed.proximoInformeIncluyeMepco).toBe(true);
 
     const thu = calcularCalendarioCombustibles(new Date('2026-12-03T15:00:00Z'));
     expect(thu.hoyCambiaMepco).toBe(true);
     expect(thu.diasParaCambioMepco).toBe(0);
     expect(thu.proximoCambioMepco).toBe('2026-12-03');
     expect(thu.siguienteCambioMepco).toBe('2026-12-24');
+    // El jueves MEPCO el próximo informe ENAP ya apunta al miércoles de la semana intermedia siguiente.
+    expect(thu.proximoInformeEnap).toBe('2026-12-09');
+    expect(thu.proximoInformeIncluyeMepco).toBe(false);
   });
 
   it('diferencia semana intermedia (solo parafina) del ciclo de 21 días MEPCO', () => {

@@ -11,7 +11,7 @@ import { formatCLP, formatCLP2 } from '@/lib/formatters';
 import type { CalculatorResult } from '@/types/calculator';
 import { aproximar } from './promedio-notas';
 
-export const LEY_20918_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1086882';
+export const LEY_20918_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1090828';
 
 export type RedondeoCuentaCLP = 'sin-redondeo' | '100' | '500';
 
@@ -101,9 +101,10 @@ export function calculateDividirCuenta(input: DividirCuentaInput): DividirCuenta
   );
   const redondeo = parseRedondeo(input.redondeo);
 
-  const propina = Math.round(subtotal * (porcentajePropina / 100));
-  const totalConPropina = subtotal + propina;
-  const totalFinal = Math.max(0, totalConPropina + gastosExtra - descuento);
+  const consumoNeto = Math.max(0, subtotal - descuento);
+  const propina = Math.round(consumoNeto * (porcentajePropina / 100));
+  const totalConPropina = consumoNeto + propina;
+  const totalFinal = Math.max(0, totalConPropina + gastosExtra);
 
   const divisionRaw = totalFinal / personas;
   const porPersonaExacto = aproximar(divisionRaw, 2);

@@ -441,12 +441,24 @@ function buildInitialValues(
   return initial;
 }
 
+function isInputVisible(
+  input: Calculator['inputs'][number],
+  values: Record<string, string | number | boolean>,
+): boolean {
+  if (!input.visibleWhen) return true;
+  const current = String(values[input.visibleWhen.inputId] ?? '');
+  return Array.isArray(input.visibleWhen.value)
+    ? input.visibleWhen.value.includes(current)
+    : current === input.visibleWhen.value;
+}
+
 function collectFieldErrors(
   inputs: Calculator['inputs'],
   values: Record<string, string | number | boolean>,
 ): Record<string, string> {
   const newErrors: Record<string, string> = {};
   inputs.forEach((input) => {
+    if (!isInputVisible(input, values)) return;
     const value = values[input.id];
     if (input.required && input.type !== 'boolean') {
       if (value === '' || value === undefined || value === null) {
@@ -854,7 +866,10 @@ export default function PremiumCalculatorShell({
         entries={historyEntries}
         onSelectEntry={(entry) => {
           calculator.inputs.forEach((i) => touchedFields.current.add(i.id));
-          setInputValues(entry.inputs as Record<string, string | number | boolean>);
+          setInputValues({
+            ...buildInitialValues(calculator.inputs),
+            ...(entry.inputs as Record<string, string | number | boolean>),
+          });
           setIsHistoryOpen(false);
         }}
         onClearHistory={clearHistory}

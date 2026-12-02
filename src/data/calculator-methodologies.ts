@@ -854,16 +854,16 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     workedExample: {
       title: 'Ejemplo: Santiago → Viña del Mar (Ruta 68) con tres pasajeros',
       inputs: [
-        'Ruta: Santiago → Viña del Mar (120 km solo ida, peajes $5.800 horario normal)',
+        'Ruta: Santiago → Viña del Mar (120 km solo ida, peajes $5.400 horario normal)',
         'Rendimiento: 12 km/l',
         'Precio: $1.300 por litro, 3 pasajeros',
       ],
       development: [
         'Litros: 120 ÷ 12 = 10 litros',
         'Combustible: 10 × $1.300 = $13.000',
-        'Total: $13.000 + $5.800 = $18.800; por pasajero $6.267',
+        'Total: $13.000 + $5.400 = $18.400; por pasajero $6.133',
       ],
-      result: 'Costo estimado del viaje solo ida: $18.800 ($157 por km).',
+      result: 'Costo estimado del viaje solo ida: $18.400 ($153 por km).',
     },
   },
   'cuenta-luz': {
@@ -2289,8 +2289,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     workedExample: {
       title: 'Ejemplo: asado normal para 6 adultos con choripanes a $12.000/kg',
-      inputs: ['6 adultos, 0 niños', 'Apetito: normal (450 g)', 'Con embutidos', 'Carne $12.000/kg'],
-      development: ['Carne sin hueso: 2,7 kg', 'Embutidos: ~0,9 kg (6 choripanes)', 'Carbón: 4 kg (2 bolsas de 2,5 kg)'],
+      inputs: ['6 adultos, 0 niños', 'Apetito: normal con embutidos (350 g carne + 150 g embutidos)', 'Carne $12.000/kg'],
+      development: ['Carne sin hueso: 2,1 kg (equiv. ~2,73 kg con hueso)', 'Embutidos: 0,9 kg (6 choripanes)', 'Carbón: 3 kg (2 bolsas de 2,5 kg)'],
       result: 'Presupuesto referencial de carnes/embutidos y cuota estimada por adulto.',
     },
   },

@@ -4450,16 +4450,17 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'diasSinRegularizar',
-        label: 'Días calendario sin regularizar (>30 días)',
+        label: 'Días distintos en que circulaste sin TAG y no regularizaste',
         type: 'number',
         unit: 'days',
+        placeholder: 'Ej. 1 (no días de atraso)',
         required: false,
         min: 1,
         max: 31,
         defaultValue: 1,
         visibleWhen: { inputId: 'modalidad', value: 'sin_tag_sin_regularizar' },
         tooltip:
-          'La Ley de Tránsito sanciona con 1 UTM por cada día calendario circulado sin TAG ni regularización PTT.',
+          'Ingresa cuántos días distintos pasaste por pórticos sin TAG (no los días de mora): la Ley de Tránsito sanciona con 1 UTM por día calendario circulado sin regularizar.',
       },
       {
         id: 'cargoFijoMensual',
@@ -4668,11 +4669,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         options: [
           { value: 'personalizada', label: 'Ruta personalizada (ingreso distancia y peajes)' },
           { value: 'santiago-vina', label: 'Santiago → Viña del Mar (Ruta 68 · 120 km)' },
-          { value: 'santiago-la-serena', label: 'Santiago → La Serena (Ruta 5 Norte · 472 km)' },
+          { value: 'santiago-la-serena', label: 'Santiago → La Serena (Ruta 5 Norte · 470 km)' },
           { value: 'santiago-concepcion', label: 'Santiago → Concepción (Ruta 5 Sur / Itata · 500 km)' },
           { value: 'santiago-pucon', label: 'Santiago → Pucón (Ruta 5 Sur · 785 km)' },
-          { value: 'santiago-valdivia', label: 'Santiago → Valdivia (Ruta 5 Sur · 848 km)' },
-          { value: 'santiago-mendoza', label: 'Santiago → Mendoza (Ruta 60-CH · 365 km)' },
+          { value: 'santiago-valdivia', label: 'Santiago → Valdivia (Ruta 5 Sur · 840 km)' },
+          { value: 'santiago-mendoza', label: 'Santiago → Mendoza (Ruta 57 / Los Libertadores · 354 km)' },
         ],
         tooltip:
           'Precarga distancia MOP Vialidad y peajes troncales referenciales 2026. Puedes sobrescribir distancia o peajes en cualquier momento.',
@@ -4685,8 +4686,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 'normal',
         visibleWhen: { inputId: 'rutaPreset', value: 'santiago-vina' },
         options: [
-          { value: 'normal', label: 'Horario normal ($5.800 ida · Lo Prado + Zapata)' },
-          { value: 'punta', label: 'Horario punta ($8.600 ida · viernes/domingo/festivos)' },
+          { value: 'normal', label: 'Horario normal ($5.400 ida · Lo Prado + Zapata)' },
+          { value: 'punta', label: 'Horario punta ($8.000 ida · viernes/domingo/festivos)' },
         ],
         tooltip:
           'Aplica a los peajes troncales Lo Prado y Zapata de Ruta 68 (tarifario MOP 2026 categoría 1).',
@@ -5335,7 +5336,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     sources: [
       {
         name: 'BCN — Ley 20.918',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1086882',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1090828',
         note: 'Propina sugerida y derecho del trabajador',
       },
     ],
@@ -10990,7 +10991,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     sources: [
       {
         name: 'BCN Ley Chile — Ley 20.918 (Propina sugerida 10% voluntaria)',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1086882',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1090828',
         note: 'La propina del 10% es sugerida y siempre voluntaria para el cliente en Chile',
       },
     ],

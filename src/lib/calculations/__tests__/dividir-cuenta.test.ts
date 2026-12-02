@@ -71,9 +71,9 @@ describe('calculateDividirCuenta', () => {
     expect(r.diferenciaRedondeo).toBe(0);
   });
 
-  it('aplica gastos extra (delivery) sin recargar propina sobre ellos y descuenta cupones', () => {
-    // Subtotal $28.000 + propina 10% ($2.800) + despacho $2.500 - cupón $5.000 = $28.300
-    // Entre 2 = $14.150 → redondeo $100 = $14.200 (sobran $100)
+  it('aplica gastos extra (delivery) sin recargar propina sobre ellos y descuenta cupones antes de propina', () => {
+    // Consumo neto: $28.000 - $5.000 = $23.000; propina 10% = $2.300; + despacho $2.500 = $27.800
+    // Entre 2 = $13.900 → redondeo $100 = $13.900 (diferencia $0)
     const r = calculateDividirCuenta({
       montoSubtotal: 28_000,
       porcentajePropina: 10,
@@ -83,12 +83,12 @@ describe('calculateDividirCuenta', () => {
       redondeo: '100',
     });
 
-    expect(r.propina).toBe(2_800);
-    expect(r.totalConPropina).toBe(30_800);
-    expect(r.totalFinal).toBe(28_300);
-    expect(r.porPersonaExacto).toBe(14_150);
-    expect(r.porPersonaRedondeado).toBe(14_200);
-    expect(r.diferenciaRedondeo).toBe(100);
+    expect(r.propina).toBe(2_300);
+    expect(r.totalConPropina).toBe(25_300);
+    expect(r.totalFinal).toBe(27_800);
+    expect(r.porPersonaExacto).toBe(13_900);
+    expect(r.porPersonaRedondeado).toBe(13_900);
+    expect(r.diferenciaRedondeo).toBe(0);
   });
 
   it('modo sin-redondeo entrega cuota al peso más cercano', () => {

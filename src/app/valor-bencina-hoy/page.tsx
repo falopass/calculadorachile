@@ -460,9 +460,9 @@ export default async function ValorBencinaHoyPage() {
                 : `Publicación ${diasLabel(calendario.diasParaInformeEnap)}`}
             </p>
             <p className="mt-2 text-xs text-[var(--foreground-secondary)]">
-              {calendario.esSemanaDeCambioMepco
-                ? 'Esta semana incluye revisión MEPCO (bencinas y diésel) y FEPP (parafina).'
-                : 'Semana intermedia: solo puede variar parafina (FEPP); bencinas y diésel sin cambio MEPCO.'}
+              {calendario.proximoInformeIncluyeMepco
+                ? 'Este informe incluye revisión MEPCO (bencinas y diésel) y FEPP (parafina).'
+                : 'Informe de semana intermedia: solo puede variar parafina (FEPP); bencinas y diésel sin cambio MEPCO.'}
             </p>
           </div>
 

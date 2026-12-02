@@ -327,9 +327,11 @@ export function arrendarVsComprarToResults(
     result.horizonteAnos === 1 ? '1 año' : `${result.horizonteAnos} años`;
 
   const notaEquilibrio =
-    result.anioEquilibrioCostoNeto !== null
+    result.anioEquilibrioCostoNeto !== null && result.anioEquilibrioCostoNeto <= result.horizonteAnos
       ? `Punto de equilibrio en costo neto: año ${result.anioEquilibrioCostoNeto} (desde ese año el costo irrecuperable de comprar baja del arriendo acumulado). Comparación en pesos reales con UF = ${formatCLP(Math.round(result.valorUF))}, sin asumir plusvalía ni rentabilidad del pie.`
-      : `Dentro del plazo evaluado el costo irrecuperable de comprar no alcanza a bajar del arriendo acumulado. Comparación en pesos reales con UF = ${formatCLP(Math.round(result.valorUF))}, sin asumir plusvalía ni rentabilidad del pie.`;
+      : result.anioEquilibrioCostoNeto !== null
+        ? `No alcanza equilibrio dentro del horizonte de ${aniosLabel}; recién en el año ${result.anioEquilibrioCostoNeto} el costo irrecuperable de comprar baja del arriendo acumulado. Comparación en pesos reales con UF = ${formatCLP(Math.round(result.valorUF))}, sin asumir plusvalía ni rentabilidad del pie.`
+        : `Dentro del plazo evaluado el costo irrecuperable de comprar no alcanza a bajar del arriendo acumulado. Comparación en pesos reales con UF = ${formatCLP(Math.round(result.valorUF))}, sin asumir plusvalía ni rentabilidad del pie.`;
 
   return [
     {

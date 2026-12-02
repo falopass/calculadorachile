@@ -198,6 +198,8 @@ export interface CalendarioCombustibles {
   hoyCambiaMepco: boolean;
   /** True si el jueves de esta semana calendario corresponde a cambio MEPCO. */
   esSemanaDeCambioMepco: boolean;
+  /** True si el `proximoInformeEnap` (próximo miércoles) precede a un jueves con cambio MEPCO. */
+  proximoInformeIncluyeMepco: boolean;
   /** Último jueves de ciclo MEPCO anterior a `proximoCambioMepco`. */
   ultimoCambioMepco: string;
   /** Siguiente jueves MEPCO posterior a `proximoCambioMepco` (+21 días). */
@@ -555,6 +557,10 @@ export function calcularCalendarioCombustibles(now: Date = new Date()): Calendar
   const informeProximoCambioMepco = addCalendarDays(proximoCambioMepco, -1);
   const ultimoCambioMepco = addCalendarDays(proximoCambioMepco, -MEPCO_CYCLE_DAYS);
   const siguienteCambioMepco = addCalendarDays(proximoCambioMepco, MEPCO_CYCLE_DAYS);
+  const juevesDelProximoInforme = addCalendarDays(proximoInformeEnap, 1);
+  const proximoInformeIncluyeMepco =
+    juevesDelProximoInforme === proximoCambioMepco ||
+    juevesDelProximoInforme === siguienteCambioMepco;
 
   return {
     hoyIso,
@@ -568,6 +574,7 @@ export function calcularCalendarioCombustibles(now: Date = new Date()): Calendar
     diasParaCambioMepco,
     hoyCambiaMepco: diasParaCambioMepco === 0,
     esSemanaDeCambioMepco: proximoJuevesSemanal === proximoCambioMepco,
+    proximoInformeIncluyeMepco,
     ultimoCambioMepco,
     siguienteCambioMepco,
     topeLey21857Vigente: hoyIso >= LEY_21857_START_ISO && hoyIso <= LEY_21857_END_ISO,
@@ -655,7 +662,7 @@ async function requestCneExportZonal(
 ): Promise<{ csv: string; observedIso: string | null } | null> {
   try {
     const response = await fetchImpl(CNE_EXPORT_ZONAL_URL, {
-      cache: 'no-store',
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         Accept: 'text/plain, text/csv, */*',
@@ -684,7 +691,7 @@ async function requestEnapLatestReport(
 ): Promise<EnapUltimoInforme | null> {
   try {
     const response = await fetchImpl(ENAP_INFORMES_URL, {
-      cache: 'no-store',
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
         Accept: 'text/html, */*',
