@@ -836,34 +836,34 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   },
   'costo-viaje': {
     summary:
-      'Estima el gasto de un viaje en auto con datos que declara el usuario: litros según rendimiento, costo de combustible, peajes y reparto entre pasajeros.',
+      'Estima el gasto de un viaje en auto en Chile con ruta personalizada o rutas frecuentes MOP 2026 (Viña del Mar, La Serena, Concepción, Pucón, Valdivia y Mendoza), calculando litros, combustible, peajes/TAG, costo por km y reparto entre pasajeros.',
     calculationSteps: [
+      'Determina distancia y peajes desde la ruta precargada MOP 2026 (con horario normal o punta en Ruta 68) o desde los valores ingresados por el usuario.',
       'Distancia total = km del trayecto × 2 si es ida y vuelta.',
-      'Litros = distancia total ÷ rendimiento (km/l).',
-      'Costo combustible = litros × precio por litro ingresado.',
-      'Costo total = combustible + peajes/TAG (× 2 si es ida y vuelta); se divide por pasajeros y por km.',
+      'Litros = distancia total ÷ rendimiento (km/l); costo combustible = litros × precio por litro.',
+      'Costo total = combustible + peajes/TAG (× 2 en ida y vuelta); divide por pasajeros y por kilómetro.',
     ],
     assumptions: [
-      'Rendimiento constante durante todo el trayecto.',
-      'Precio por litro y peajes informados por el usuario; no se usa ningún precio oficial fijo.',
+      'Rendimiento constante durante todo el trayecto y peajes referenciales MOP 2026 para categoría 1 (auto/camioneta).',
+      'El precio del combustible lo declara el usuario; los peajes y distancia del preset son siempre sobrescribibles.',
     ],
     limitations: [
-      'No incluye desgaste, mantención, estacionamiento ni seguros.',
-      'El consumo real varía con carga, velocidad, pendiente y aire acondicionado.',
+      'No incluye desgaste, mantención, estacionamiento, seguros ni peajes del lado argentino en la ruta a Mendoza.',
+      'El consumo real varía con carga, velocidad, pendiente, viento y aire acondicionado.',
     ],
     workedExample: {
-      title: 'Ejemplo: viaje de 450 km con tres pasajeros',
+      title: 'Ejemplo: Santiago → Viña del Mar (Ruta 68) con tres pasajeros',
       inputs: [
-        'Distancia: 450 km, solo ida',
-        'Rendimiento: 12,5 km/l',
-        'Precio: $1.300 por litro, peajes $12.000',
+        'Ruta: Santiago → Viña del Mar (120 km solo ida, peajes $5.800 horario normal)',
+        'Rendimiento: 12 km/l',
+        'Precio: $1.300 por litro, 3 pasajeros',
       ],
       development: [
-        'Litros: 450 ÷ 12,5 = 36',
-        'Combustible: 36 × $1.300 = $46.800',
-        'Total: $46.800 + $12.000 = $58.800; por pasajero $19.600',
+        'Litros: 120 ÷ 12 = 10 litros',
+        'Combustible: 10 × $1.300 = $13.000',
+        'Total: $13.000 + $5.800 = $18.800; por pasajero $6.267',
       ],
-      result: 'Costo estimado del viaje: $58.800 ($131 por km).',
+      result: 'Costo estimado del viaje solo ida: $18.800 ($157 por km).',
     },
   },
   'cuenta-luz': {
@@ -1857,23 +1857,23 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   },
   'compras-internacionales': {
     summary:
-      'Calcula los impuestos de una compra a distancia en el extranjero según las reglas de Aduanas y el SII vigentes desde el 25-10-2025 (Ley 21.713): régimen especial hasta US$500 y régimen general sobre US$500.',
+      'Calcula los impuestos de una compra a distancia en el extranjero según Aduanas y el SII (Ley 21.713, vigente desde el 25-10-2025), separando lo que se paga en el checkout de plataformas inscritas (AliExpress, Temu, Shein, Amazon) versus lo que liquida Aduanas al llegar a Chile.',
     calculationSteps: [
-      'Suma producto, flete y seguro para obtener el valor CIF en US$.',
-      'Si el valor de los productos es de hasta US$500: IVA de 19 % sobre el CIF, sin arancel; si la tienda está inscrita en el SII se cobra al pagar, si no, al llegar a Chile.',
-      'Si supera US$500: derecho ad valorem de 6 % sobre el CIF (0 % con trato preferencial por TLC) y luego IVA de 19 % sobre CIF + derecho.',
-      'Redondea cada monto en US$ a 2 decimales y convierte a pesos con el dólar observado (redondeo al peso).',
+      'Suma producto, flete y seguro para obtener el valor CIF en US$ y determina la inscripción SII según tienda o selección manual.',
+      'Si el valor de los productos es hasta US$500: IVA de 19 % sobre CIF, exento de arancel (0 %). Si la tienda está inscrita en el SII se cobra en el checkout; si no, al ingresar a Chile.',
+      'Si supera US$500: derecho ad valorem de 6 % sobre el CIF (0 % con trato preferencial por TLC y origen acreditado) y luego IVA de 19 % sobre CIF + derecho.',
+      'Separa monto a pagar en checkout versus monto en Aduanas y convierte a pesos con el dólar observado del Banco Central.',
     ],
     assumptions: [
-      'El umbral de US$500 se compara contra el valor de los productos de la compra.',
-      'En el régimen hasta US$500 el IVA se calcula sobre producto + flete + seguro.',
+      'El umbral de US$500 se evalúa sobre el valor de los productos de la compra.',
+      'En compras de hasta US$500 el IVA se aplica sobre producto + flete + seguro.',
       'La conversión a pesos usa el dólar observado del Banco Central como referencia.',
     ],
     limitations: [
-      'No incluye impuestos adicionales por tipo de mercancía (alcoholes, tabaco, joyas, bebidas, pirotecnia, vehículos) ni el recargo de 50 % a mercancías usadas.',
-      'No incluye cargos de gestión de Correos o del courier, que no son impuestos y varían por empresa.',
-      'El monto en pesos puede diferir del que liquida Aduanas, que usa el tipo de cambio vigente a la fecha de aceptación de la declaración.',
-      'El trato preferencial por TLC exige acreditar el origen; la calculadora no lo verifica.',
+      'No incluye impuestos adicionales por tipo de mercancía (alcoholes, tabaco, joyas, pirotecnia, vehículos) ni el recargo de 50 % a mercancías usadas.',
+      'No incluye comisiones de desaduanamiento o gestión de Correos o couriers, que no son impuestos.',
+      'El monto en pesos puede variar respecto del día en que Aduanas acepta la declaración de ingreso.',
+      'El trato preferencial por TLC exige acreditar el origen del producto; la calculadora no lo verifica.',
     ],
   },
   'real-brasileno-clp': {
@@ -2082,11 +2082,26 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     workedExample: { title: 'Ejemplo: 70 kg y 170 cm', inputs: ['Peso: 70 kg', 'Estatura: 170 cm'], development: ['70 ÷ 1,70² = 24,2'], result: 'IMC 24,2, rango saludable OMS.' },
   },
   descuentos: {
-    summary: 'Aplica uno o dos descuentos sucesivos y calcula ahorro, precio final y descuento efectivo.',
-    calculationSteps: ['Primer descuento = precio × porcentaje ÷ 100.', 'El segundo se aplica sobre el precio ya rebajado.', 'Descuento efectivo = ahorro ÷ precio original.'],
-    assumptions: ['Porcentajes acotados a 0–100%; montos redondeados a peso entero.'],
-    limitations: ['No verifica si el precio anterior de la tienda es real.'],
-    workedExample: { title: 'Ejemplo: $99.990 con 30%', inputs: ['Precio: $99.990', 'Descuento: 30%'], development: ['Ahorro = $29.997'], result: 'Precio final $69.993.' },
+    summary:
+      'Calcula precio final, ahorro y descuento efectivo real en ofertas con porcentaje simple o sucesivo, 2x1, 3x2, segunda unidad con descuento y comparación de envases por kilo, litro o unidad (PPUM, Decreto Supremo N° 38/2024).',
+    calculationSteps: [
+      'En porcentaje: aplica primer descuento y, si existe, el segundo sobre el precio ya rebajado (no se suman).',
+      'En 2x1 (50% real), 3x2 (33,33% real) o 2ª unidad con % (mitad del % sobre el par): calcula total del pack y precio efectivo por unidad.',
+      'En PPUM: normaliza ambos envases a precio por kilo, litro o unidad y determina cuál conviene más y el ahorro porcentual.',
+    ],
+    assumptions: [
+      'Porcentajes acotados a 0–100%; montos en CLP redondeados al peso entero.',
+      'En PPUM las unidades de ambos envases comparten la misma magnitud (masa, volumen o unidades).',
+    ],
+    limitations: [
+      'No verifica si el precio de referencia informado por la tienda fue inflado antes de la oferta.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: oferta 3x2 en producto de $3.000',
+      inputs: ['Modo: 3x2', 'Precio unitario: $3.000'],
+      development: ['Total pack 3 unidades: $6.000', 'Precio efectivo por unidad: $2.000 (33,33% ahorro)'],
+      result: 'Pagas $6.000 por 3 unidades y ahorras $3.000.',
+    },
   },
   'notas-porcentajes': {
     summary: 'Calcula promedio ponderado multiplicando notas por porcentajes y estima la nota necesaria en la parte pendiente.',
@@ -2095,5 +2110,211 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     limitations: ['El reglamento puede exigir mínimos o redondeos específicos.'],
     workedExample: { title: 'Ejemplo: 5,0 al 40% y 6,0 al 60%', inputs: ['5,0 × 40%', '6,0 × 60%'], development: ['(200 + 360) ÷ 100 = 5,6'], result: 'Promedio ponderado 5,6.' },
   },
-
+  'costo-tag': {
+    summary:
+      'Calcula tu presupuesto de autopistas concesionadas con TAG según banda horaria MOP (TBFP 1x, TBP 2x, TS 3x), estima el Pago Tardío de Transacciones (PTT 2x en pasastesintag.cl, vigente desde 01-07-2025) y proyecta la multa Art. 114 de la Ley de Tránsito (1 UTM por día sin regularizar).',
+    calculationSteps: [
+      'Aplica el factor de banda horaria sobre la tarifa base del pórtico (1x normal, 2x punta o 3x saturación).',
+      'Si circulas sin TAG y regularizas en días 11 a 30 vía PTT, multiplica los tránsitos por el factor PTT (2,0 por defecto en autopistas urbanas MOP).',
+      'Si superas los 30 días sin regularizar, agrega la estimación de multa Art. 114 equivalente a 1 UTM por cada día calendario transitado.',
+      'Suma cargo fijo mensual y otros cargos para obtener el gasto mensual y la proyección anual.',
+    ],
+    assumptions: [
+      'El usuario ingresa la tarifa base vigente del pórtico según el tarifario 2026 del MOP o su concesionaria.',
+      'El factor PTT urbano estándar es 2,0 para vehículos livianos (editable para otros contratos o categorías).',
+    ],
+    limitations: [
+      'No consulta deudas por patente ni verifica horarios exactos por pórtico y sentido.',
+      'La multa efectiva la determina el Juzgado de Policía Local y puede convivir con la cobranza contractual de la autopista.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 10 pórticos de $500 base en hora punta (2x) sin TAG regularizado vía PTT',
+      inputs: ['Tarifa base: $500', 'Banda: Punta (2x)', 'Pasadas: 10', 'Modalidad: Sin TAG PTT (2x)'],
+      development: [
+        'Tarifa con banda horaria: $500 × 2 = $1.000 por pasada',
+        'Costo con TAG: 10 × $1.000 = $10.000',
+        'Pago Tardío PTT (2x): $10.000 × 2 = $20.000 (recargo $10.000)',
+      ],
+      result: 'Total PTT a regularizar en pasastesintag.cl: $20.000.',
+    },
+  },
+  'calculadora-cuotas-tarjeta-credito': {
+    summary:
+      'Simula el costo real de comprar en cuotas con tarjeta de crédito en Chile (sistema francés de cuota fija), sumando intereses, comisiones mensuales, Impuesto de Timbres y Estampillas (DL 3.475) y calculando Costo Total del Crédito (CTC) y CAE anual aproximada.',
+    calculationSteps: [
+      'Aplica fórmula de cuota fija francesa C = M × i ÷ (1 − (1 + i)^−n), o M ÷ n si es 0% (cuotas sin interés).',
+      'Calcula el Impuesto de Timbres y Estampillas (DL 3.475 art. 1° N° 3): min(0,066% × cuotas, 0,8%) para compras de 2 o más cuotas.',
+      'Suma intereses totales, comisiones mensuales imputables e Impuesto de Timbres para obtener el CTC y el sobreprecio.',
+      'Resuelve la tasa interna de retorno (TIR mensual) por bisección y la anualiza (× 12) como CAE aproximada.',
+    ],
+    assumptions: [
+      'Cuotas iguales y vencimientos mensuales regulares sin períodos de gracia ni desfase inicial.',
+      'El Impuesto de Timbres se liquida al inicio de la operación (primer estado de cuenta).',
+    ],
+    limitations: [
+      'No incluye seguros voluntarios (desgravamen o cesantía), avances en efectivo ni variación de comisiones expresadas en UF.',
+      'La CAE entregada es una aproximación referencial; contrasta siempre con tu estado de cuenta y la Tasa Máxima Convencional (TMC) de la CMF.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: $1.000.000 en 12 cuotas al 2% mensual con Impuesto de Timbres',
+      inputs: ['Monto: $1.000.000', 'Cuotas: 12', 'Tasa mensual: 2%', 'Comisión: $0', 'Timbres: Sí'],
+      development: [
+        'Cuota mensual: $94.560; intereses totales: $134.720',
+        'Impuesto de Timbres (12 × 0,066% = 0,792%): $7.920',
+        'Costo Total del Crédito (CTC): $1.142.640',
+      ],
+      result: 'Cuota mensual $94.560 y CTC $1.142.640 (sobreprecio $142.640).',
+    },
+  },
+  'calculadora-transferencia-auto-usado': {
+    summary:
+      'Calcula el costo total de transferir un vehículo usado en Chile en 2026: impuesto municipal del 1,5% sobre el mayor valor entre precio de venta y tasación fiscal SII (DL 3.063 art. 41 N° 7), inscripción RVM ($39.240) y contrato según modalidad.',
+    calculationSteps: [
+      'Determina la base imponible = máx(precio de compraventa, tasación fiscal SII).',
+      'Calcula impuesto municipal de transferencia = 1,5% × base imponible.',
+      'Suma arancel de inscripción en Registro de Vehículos Motorizados ($39.240 según D.E. N° 690/2026, editable).',
+      'Agrega declaración consensual ante Registro Civil ($9.610 oficial) o la tarifa de notaría / plataforma digital ingresada.',
+    ],
+    assumptions: [
+      'Aranceles Registro Civil vigentes conforme al Decreto Exento N° 690/2026 publicado el 25-03-2026.',
+      'El Certificado de Anotaciones Vigentes ($1.560) se muestra por separado como referencia previa recomendada.',
+    ],
+    limitations: [
+      'En modalidad notaría o digital, los honorarios comerciales son libres y deben ser ingresados por el usuario.',
+      'No incluye deudas previas del vehículo (multas de tránsito, TAG impago ni permiso de circulación atrasado).',
+    ],
+    workedExample: {
+      title: 'Ejemplo: compra de $10.000.000 con tasación SII de $8.500.000 en Registro Civil',
+      inputs: ['Precio: $10.000.000', 'Tasación SII: $8.500.000', 'Modalidad: Registro Civil'],
+      development: [
+        'Base imponible: $10.000.000 (mayor valor)',
+        'Impuesto 1,5%: $150.000',
+        'Inscripción RVM ($39.240) + Declaración consensual ($9.610) = $48.850',
+      ],
+      result: 'Costo total estimado de transferencia: $198.850.',
+    },
+  },
+  'calculadora-costo-mensual-auto': {
+    summary:
+      'Integra en un presupuesto mensual y anual el costo operativo de mantener un auto en Chile: combustible según km y rendimiento, TAG/peajes, seguro automotriz y prorrateo en 12 meses de permiso de circulación, SOAP, revisión técnica y mantenciones.',
+    calculationSteps: [
+      'Litros mensuales = km mensuales ÷ rendimiento (km/l); combustible mensual = litros × precio por litro.',
+      'Prorrateo anual a mensual = (permiso de circulación + SOAP + revisión técnica + mantenciones) ÷ 12.',
+      'Total mensual = combustible + TAG/peajes + seguro mensual + prorrateo anual; total anual = total mensual × 12.',
+      'Costo por kilómetro = total mensual ÷ km mensuales (cuando km > 0).',
+    ],
+    assumptions: [
+      'El rendimiento y el precio del combustible ingresados representan el promedio mensual del usuario.',
+      'Los pagos anuales se distribuyen linealmente en 12 cuotas iguales para presupuesto.',
+    ],
+    limitations: [
+      'No incluye cuota de crédito automotriz, depreciación del vehículo, estacionamiento ni deducibles de siniestros.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 1.000 km/mes, 12 km/l, bencina $1.350, seguro $45.000 y gastos anuales',
+      inputs: ['1.000 km/mes', '12 km/l', 'Combustible $1.350/l', 'TAG $30.000', 'Seguro $45.000', 'Anuales $566.500'],
+      development: [
+        'Combustible: 83,3 l × $1.350 = $112.500',
+        'Prorrateo anual: $566.500 ÷ 12 = $47.208',
+        'Total mensual: $112.500 + $30.000 + $45.000 + $47.208 = $234.708',
+      ],
+      result: 'Costo mensual estimado: $234.708 ($235 por km; $2.816.500 al año).',
+    },
+  },
+  'calculadora-arrendar-vs-comprar': {
+    summary:
+      'Compara en moneda real (UF constante) el costo financiero neto de arrendar versus comprar una vivienda con crédito hipotecario en Chile, considerando dividendo, intereses, gastos operacionales, contribuciones/mantención, patrimonio acumulado y año de equilibrio.',
+    calculationSteps: [
+      'Calcula pie, crédito a financiar en UF y dividendo mensual francés a la tasa anual real ingresada.',
+      'Simula mes a mes el horizonte indicado separando intereses pagados (gasto) y amortización de capital (patrimonio).',
+      'Costo neto de comprar = gastos operacionales + intereses en el horizonte + contribuciones/mantención.',
+      'Costo total de arrendar = arriendo mensual (en UF constante) × meses del horizonte; determina ventaja neta y año de punto de equilibrio.',
+    ],
+    assumptions: [
+      'Se trabaja en UF constante, lo que equivale a suponer que el arriendo se reajusta por IPC en línea con la UF.',
+      'Gastos operacionales (2% por defecto) y contribuciones/mantención (1% anual por defecto) son editables.',
+    ],
+    limitations: [
+      'No modela plusvalía futura de la propiedad ni el costo de oportunidad de invertir el pie en otros activos financieros.',
+      'No incluye seguros de desgravamen e incendio/sismo ni comisiones de corretaje al comprar o vender.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: propiedad 3.500 UF, pie 20%, 4,5% a 25 años vs arriendo $600.000 a 10 años',
+      inputs: ['Propiedad: 3.500 UF', 'Pie: 20% (700 UF)', 'Crédito: 2.800 UF al 4,5% a 25 años', 'Arriendo: $600.000/mes'],
+      development: [
+        'Dividendo base mensual: 15,56 UF',
+        'En 10 años compara arriendos acumulados contra gastos operacionales + intereses + contribuciones/mantención.',
+      ],
+      result: 'Muestra dividendo en UF y CLP, patrimonio acumulado y año de equilibrio con la UF vigente.',
+    },
+  },
+  'calculadora-nota-para-aprobar': {
+    summary:
+      'Calcula la nota exacta necesaria en el examen final en escala chilena 1,0 a 7,0 (Decreto 67/2018 Mineduc) según tu promedio de presentación, ponderación del examen y regla de redondeo (a la décima o exacto).',
+    calculationSteps: [
+      'Aporte de presentación = promedio de presentación × (1 − ponderación del examen).',
+      'Umbral efectivo = nota meta − 0,05 si se redondea a la décima (ej. 3,95 → 4,0), o nota meta exacta.',
+      'Nota necesaria = (umbral efectivo − aporte de presentación) ÷ ponderación del examen.',
+      'Calcula además las notas necesarias para cerrar con 5,0, 5,5 y 6,0 y el rango posible sacando 1,0 o 7,0.',
+    ],
+    assumptions: [
+      'Escala nacional chilena de 1,0 a 7,0 con aprobación estándar en 4,0.',
+      'El reglamento no exige nota mínima separada en el examen (salvo que tu ramo la establezca aparte).',
+    ],
+    limitations: [
+      'Algunas universidades exigen nota mínima en el examen (ej. 3,0 o 3,5) o truncamiento en lugar de redondeo.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: presentación 3,8 con examen del 30% y redondeo a la décima',
+      inputs: ['Presentación: 3,8', 'Examen: 30%', 'Meta: 4,0', 'Redondeo: a la décima'],
+      development: ['Aporte presentación: 3,8 × 0,70 = 2,66', 'Meta efectiva: 3,95', '(3,95 − 2,66) ÷ 0,30 = 4,30'],
+      result: 'Necesitas un 4,3 en el examen para aprobar con 4,0.',
+    },
+  },
+  'calculadora-asado-chileno': {
+    summary:
+      'Estima cantidades de carne (sin hueso y equivalente con hueso +30%), embutidos, marraquetas/pan, carbón (en kg y bolsas de 2,5 kg) y presupuesto total y por adulto para un asado chileno.',
+    calculationSteps: [
+      'Multiplica adultos y niños por la ración por nivel de apetito (350 g, 450 g o 600 g por adulto; 180 g a 300 g por niño).',
+      'Si incluye embutidos, suma longanizas/choripanes y marraquetas referenciales por persona.',
+      'Calcula carbón estimado a razón de 1 kg por cada kilo total de proteína, convertido a bolsas de 2,5 kg.',
+      'Estima el gasto en carne, embutidos (referencial 50% del precio/kg de carne) y extras, dividiendo por los adultos asistentes.',
+    ],
+    assumptions: [
+      'Cortes con hueso requieren aproximadamente 30% más de peso bruto.',
+      'La cuota por persona divide el costo total entre los adultos asistentes.',
+    ],
+    limitations: [
+      'Los precios de carnes y extras varían según corte, fecha y comercio; ingresa tus valores reales para mayor precisión.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: asado normal para 6 adultos con choripanes a $12.000/kg',
+      inputs: ['6 adultos, 0 niños', 'Apetito: normal (450 g)', 'Con embutidos', 'Carne $12.000/kg'],
+      development: ['Carne sin hueso: 2,7 kg', 'Embutidos: ~0,9 kg (6 choripanes)', 'Carbón: 4 kg (2 bolsas de 2,5 kg)'],
+      result: 'Presupuesto referencial de carnes/embutidos y cuota estimada por adulto.',
+    },
+  },
+  'calculadora-dividir-cuenta': {
+    summary:
+      'Calcula la propina sugerida configurable (10% voluntario conforme a la Ley 20.918), aplica descuentos y gastos extra sin propina, y divide la cuenta entre los asistentes con opción de redondeo práctico en CLP.',
+    calculationSteps: [
+      'Base de propina = máx(0, subtotal − descuento).',
+      'Propina = base de propina × porcentaje de propina ÷ 100 (0% si el usuario no deja propina).',
+      'Total cuenta = base de propina + propina + gastos extra sin propina.',
+      'Divide por personas y, si se elige redondeo a $100 o $500 hacia arriba, informa la cuota práctica y el excedente total.',
+    ],
+    assumptions: [
+      'En Chile la propina sugerida del 10% es siempre voluntaria (Ley 20.918).',
+      'Los gastos extra (despacho, estacionamiento) no llevan propina.',
+    ],
+    limitations: [
+      'No separa consumos individuales distintos ni promociones por plato; asume división en partes iguales.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: cuenta de $60.000 con 10% de propina entre 4 personas',
+      inputs: ['Subtotal: $60.000', 'Propina: 10%', 'Personas: 4', 'Redondeo: $100'],
+      development: ['Propina 10%: $6.000', 'Total con propina: $66.000', '$66.000 ÷ 4 = $16.500 por persona'],
+      result: 'Cada persona paga $16.500 (sin excedente de redondeo).',
+    },
+  },
 };

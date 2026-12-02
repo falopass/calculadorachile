@@ -79,13 +79,69 @@ import { calculateSeguroCesantia } from '@/lib/calculations/seguro-cesantia';
 import { calculateCalculadoraFechas } from '@/lib/calculations/calculadora-fechas';
 import { calculateCalculadoraHoras } from '@/lib/calculations/calculadora-horas';
 import { calculateIMC } from '@/lib/calculations/imc';
-import { calculatePorcentaje } from '@/lib/calculations/porcentaje';
+import {
+  calculatePorcentaje,
+  FUENTE_DECRETO_38_PPUM,
+  FUENTE_SERNAC_OFERTAS,
+  FUENTE_SERNAC_PPUM,
+} from '@/lib/calculations/porcentaje';
 import { calculatePromedioNotas } from '@/lib/calculations/promedio-notas';
+import {
+  calculateCostoViaje,
+  FUENTE_MOP_PEAJES,
+  RUTAS_VIAJE_PRESET,
+} from '@/lib/calculations/costo-viaje';
+import {
+  calculateCostoTag,
+  FACTOR_PTT_SIN_TAG_URBANO,
+  FUENTE_LEY_TRANSITO_ART_114,
+  FUENTE_MOP_TAG,
+  FUENTE_PASASTE_SIN_TAG,
+  MULTA_SIN_TAG_ART_114_UTM,
+  PLAZO_REGULARIZACION_SIN_TAG_DIAS,
+} from '@/lib/calculations/costo-tag';
+import {
+  calculateCuotasTarjetaCredito,
+  FUENTE_CMF_TARJETA,
+  FUENTE_DL_3475,
+  FUENTE_SERNAC_CAE,
+  TIMBRES_TASA_MENSUAL_PCT,
+  TIMBRES_TOPE_PCT,
+} from '@/lib/calculations/cuotas-tarjeta-credito';
+import {
+  ARANCEL_DECLARACION_CONSENSUAL_2026,
+  ARANCEL_INSCRIPCION_RVM_2026,
+  calculateTransferenciaAutoUsado,
+  FUENTE_DE_690_2026,
+  FUENTE_DL_3063,
+  FUENTE_SII_TASACION,
+  IMPUESTO_TRANSFERENCIA_PCT,
+} from '@/lib/calculations/transferencia-auto-usado';
+import {
+  calculateCostoMensualAuto,
+  FUENTE_CNE_COMBUSTIBLES,
+} from '@/lib/calculations/costo-mensual-auto';
+import {
+  calculateArrendarVsComprar,
+  FUENTE_CMF_GASTOS_HIPOTECARIO,
+} from '@/lib/calculations/arrendar-vs-comprar';
+import {
+  calculateNotaParaAprobar,
+  DECRETO_67_URL,
+} from '@/lib/calculations/nota-para-aprobar';
+import { calculateAsadoChileno } from '@/lib/calculations/asado-chileno';
+import {
+  calculateDividirCuenta,
+  LEY_20918_URL,
+} from '@/lib/calculations/dividir-cuenta';
 import { AFP, RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
 import { contextoHonorarios, formatTasa } from '@/lib/values/honorarios-anio';
 import {
+  calculateComprasInternacionales,
   DERECHO_AD_VALOREM_GENERAL,
   FUENTE_ADUANAS,
+  FUENTE_SII_IVA_BIENES,
+  FUENTE_SII_PLATAFORMAS_INSCRITAS,
   UMBRAL_REGIMEN_ESPECIAL_USD,
 } from '@/lib/calculations/compras-internacionales';
 import { PAES } from '@/lib/values/educacion';
@@ -1686,14 +1742,83 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         '. La ganancia es el precio de venta menos el de compra y las mejoras.',
       ]);
 
-    case 'compras-internacionales':
-      return withLinks([
-        `Una compra en el extranjero cuyos productos valen hasta US$${UMBRAL_REGIMEN_ESPECIAL_USD} paga IVA de ${IVA.tasa} % y no paga arancel: si la tienda está inscrita en el `,
-        { text: 'SII', href: 'https://www.sii.cl/destacados/iva_bienes/index.html' },
-        ` lo cobra al pagar; si no, lo pagas al llegar el envío. Sobre US$${UMBRAL_REGIMEN_ESPECIAL_USD}, el derecho general es ${DERECHO_AD_VALOREM_GENERAL} % sobre el valor CIF (producto, flete y seguro) y luego ${IVA.tasa} % de IVA sobre CIF más derecho (`,
-        { text: 'Aduanas', href: FUENTE_ADUANAS },
-        '). Un TLC con origen acreditado puede rebajar el derecho; no se incluyen cargos de gestión del courier ni impuestos adicionales por mercancía.',
-      ]);
+    case 'compras-internacionales': {
+      const fmtUSD = (n: number) => `US$${n.toFixed(2).replace('.', ',')}`;
+      const ejTemu = calculateComprasInternacionales({
+        precioUSD: 60,
+        envioUSD: 0,
+        escenarioTienda: 'aliexpress-temu-shein',
+      });
+      const ejNoInscrita = calculateComprasInternacionales({
+        precioUSD: 120,
+        envioUSD: 15,
+        escenarioTienda: 'tienda-no-inscrita',
+      });
+      const ejSobre500 = calculateComprasInternacionales({
+        precioUSD: 600,
+        envioUSD: 40,
+        escenarioTienda: 'compra-mayor-500',
+        tratamientoArancel: 'general',
+      });
+      const ejTlc = calculateComprasInternacionales({
+        precioUSD: 600,
+        envioUSD: 40,
+        escenarioTienda: 'amazon-usa',
+        tratamientoArancel: 'preferencial',
+      });
+      return {
+        ...withLinks([
+          `Una compra en el extranjero cuyos productos valen hasta US$${UMBRAL_REGIMEN_ESPECIAL_USD} paga IVA de ${IVA.tasa} % y no paga arancel: si la tienda está inscrita en el `,
+          { text: 'SII', href: FUENTE_SII_IVA_BIENES },
+          ' (revisa la ',
+          { text: 'nómina de plataformas inscritas', href: FUENTE_SII_PLATAFORMAS_INSCRITAS },
+          `), el IVA se cobra en el checkout al pagar; si no, lo pagas al llegar el envío. Sobre US$${UMBRAL_REGIMEN_ESPECIAL_USD}, el derecho general es ${DERECHO_AD_VALOREM_GENERAL} % sobre el valor CIF (producto, flete y seguro) y luego ${IVA.tasa} % de IVA sobre CIF más derecho (`,
+          { text: 'Aduanas', href: FUENTE_ADUANAS },
+          '). Un TLC con origen acreditado puede rebajar el derecho; no se incluyen cargos de gestión del courier ni impuestos adicionales por mercancía.',
+        ]),
+        example: {
+          title: 'Ejemplos por tienda y monto: pago en checkout vs al llegar a Aduanas',
+          caption:
+            'Montos calculados en dólares según la Ley 21.713 (vigente desde el 25-10-2025) y el régimen general de Aduanas. No incluye comisiones de gestión del courier.',
+          headers: ['Escenario', 'CIF', 'Impuestos en checkout', 'Impuestos en Aduanas', 'Total impuestos'],
+          rows: [
+            [
+              'AliExpress / Temu / Shein (US$60, inscrita SII)',
+              fmtUSD(ejTemu.valorCifUSD),
+              fmtUSD(ejTemu.ivaEnCompraUSD),
+              fmtUSD(ejTemu.impuestosAlLlegarUSD),
+              fmtUSD(ejTemu.totalImpuestosUSD),
+            ],
+            [
+              'Tienda no inscrita (US$120 + US$15 envío)',
+              fmtUSD(ejNoInscrita.valorCifUSD),
+              fmtUSD(ejNoInscrita.ivaEnCompraUSD),
+              fmtUSD(ejNoInscrita.impuestosAlLlegarUSD),
+              fmtUSD(ejNoInscrita.totalImpuestosUSD),
+            ],
+            [
+              'Sobre US$500 sin TLC (US$600 + US$40 envío)',
+              fmtUSD(ejSobre500.valorCifUSD),
+              fmtUSD(ejSobre500.ivaEnCompraUSD),
+              fmtUSD(ejSobre500.impuestosAlLlegarUSD),
+              fmtUSD(ejSobre500.totalImpuestosUSD),
+            ],
+            [
+              'Sobre US$500 con TLC acreditado (0% arancel)',
+              fmtUSD(ejTlc.valorCifUSD),
+              fmtUSD(ejTlc.ivaEnCompraUSD),
+              fmtUSD(ejTlc.impuestosAlLlegarUSD),
+              fmtUSD(ejTlc.totalImpuestosUSD),
+            ],
+          ],
+          sources: [
+            { text: 'SII — IVA a bienes remotos', href: FUENTE_SII_IVA_BIENES },
+            { text: 'SII — Plataformas inscritas', href: FUENTE_SII_PLATAFORMAS_INSCRITAS },
+            { text: 'Aduanas — Impuestos al importar', href: FUENTE_ADUANAS },
+          ],
+        },
+      };
+    }
 
     case 'conversor-divisas':
       return withLinks([
@@ -1810,23 +1935,71 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'descuentos': {
-      const ejemplo = calculatePorcentaje({ tipo: 'descuento', valorA: 100_000, porcentaje: 30, descuentoAdicional: 10 });
-      const precioFinal = ejemplo.principal ?? 0;
+      const sucesivo = calculatePorcentaje({
+        tipo: 'descuento',
+        modoOferta: 'porcentaje',
+        valorA: 100_000,
+        porcentaje: 30,
+        descuentoAdicional: 10,
+      });
+      const dosPorUno = calculatePorcentaje({
+        tipo: 'descuento',
+        modoOferta: '2x1',
+        valorA: 10_000,
+      });
+      const tresPorDos = calculatePorcentaje({
+        tipo: 'descuento',
+        modoOferta: '3x2',
+        valorA: 10_000,
+      });
+      const segunda50 = calculatePorcentaje({
+        tipo: 'descuento',
+        modoOferta: 'segunda_unidad_50',
+        valorA: 10_000,
+        descuentoSegundaUnidad: 50,
+      });
       return {
         ...withLinks([
-          'Para calcular un descuento, multiplica el precio por el porcentaje y resta ese ahorro. Dos descuentos sucesivos no se suman directamente: el segundo se aplica sobre el precio ya rebajado. Revisa además las reglas de información de ofertas del ',
-          { text: 'SERNAC', href: 'https://www.sernac.cl/portal/617/w3-article-58272.html' },
+          'Dos descuentos sucesivos no se suman: 30% + 10% equivalen a ',
+          `${formatPercentage(sucesivo.porcentajeResultado ?? 0, 0)}`,
+          ' efectivo. En supermercados y Cyber, un 2x1 equivale a 50% real, un 3x2 a 33,3% y la 2ª unidad al 50% a 25%. Para comparar envases de distinto tamaño usa el Precio por Unidad de Medida (PPUM) del ',
+          { text: 'SERNAC', href: FUENTE_SERNAC_PPUM },
+          ' (',
+          { text: 'D.S. N° 38/2024', href: FUENTE_DECRETO_38_PPUM },
+          ') y revisa las reglas de ',
+          { text: 'ofertas y liquidaciones', href: FUENTE_SERNAC_OFERTAS },
           '.',
         ]),
         topTable: {
-          title: 'Ejemplo de descuentos sucesivos',
-          caption: 'Precio original $100.000, descuento de 30% y segundo descuento de 10% sobre el precio rebajado.',
-          headers: ['Concepto', 'Resultado'],
+          title: 'Equivalencia real de ofertas y descuentos',
+          caption:
+            'Descuento efectivo calculado sobre precios referenciales ($100.000 en sucesivo y $10.000 por unidad en multiunidad).',
+          headers: ['Tipo de oferta', 'Precio por unidad / final', 'Total del pack', 'Descuento real'],
           rows: [
-            ['Precio tras 30%', formatCLP(70_000)],
-            ['Precio tras 10% adicional', formatCLP(precioFinal)],
-            ['Ahorro total', formatCLP(100_000 - precioFinal)],
-            ['Descuento efectivo', '37%'],
+            [
+              '30% + 10% sucesivo ($100.000)',
+              formatCLP(sucesivo.principal ?? 0),
+              formatCLP(sucesivo.principal ?? 0),
+              formatPercentage(sucesivo.porcentajeResultado ?? 0, 1),
+            ],
+            [
+              '2x1 (unidad $10.000)',
+              formatCLP(dosPorUno.principal ?? 0),
+              formatCLP(dosPorUno.totalOferta ?? 0),
+              formatPercentage(dosPorUno.porcentajeResultado ?? 0, 1),
+            ],
+            [
+              '3x2 (unidad $10.000)',
+              formatCLP(Math.round(tresPorDos.principal ?? 0)),
+              formatCLP(tresPorDos.totalOferta ?? 0),
+              formatPercentage(tresPorDos.porcentajeResultado ?? 0, 1),
+            ],
+            [
+              '2ª unidad al 50% (unidad $10.000)',
+              formatCLP(segunda50.principal ?? 0),
+              formatCLP(segunda50.totalOferta ?? 0),
+              formatPercentage(segunda50.porcentajeResultado ?? 0, 1),
+            ],
           ],
         },
       };
@@ -1853,6 +2026,420 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       };
     }
 
+    case 'costo-viaje': {
+      const rendimientoRef = 12;
+      const precioBencinaRef = 1_300;
+      const rows = Object.values(RUTAS_VIAJE_PRESET).map((ruta) => {
+        const res = calculateCostoViaje({
+          rutaPreset: ruta.id,
+          rendimientoKmL: rendimientoRef,
+          precioCombustible: precioBencinaRef,
+          pasajeros: 1,
+          idaYVuelta: false,
+          horarioPeaje: 'normal',
+        });
+        return [
+          ruta.nombre,
+          `${res.distanciaTotal} km`,
+          formatCLP(res.costoPeajes),
+          formatCLP(res.costoCombustible),
+          formatCLP(res.costoTotal),
+        ];
+      });
+      return {
+        ...withLinks([
+          'El costo de viajar en auto en Chile suma bencina (distancia ÷ rendimiento × precio por litro) más peajes troncales. Puedes elegir una ruta chilena precargada con distancias y plazas troncales referenciales 2026 del ',
+          { text: 'MOP Concesiones', href: FUENTE_MOP_PEAJES },
+          ' o ingresar tus propios kilómetros y peajes; todos los valores son editables y excluyen pórticos urbanos RM.',
+        ]),
+        example: {
+          title: 'Referencia de viajes en auto desde Santiago (solo ida)',
+          caption: `Cálculo referencial con rendimiento ${rendimientoRef} km/L, bencina a ${formatCLP(precioBencinaRef)}/L y peajes troncales MOP 2026 en horario normal (auto/camioneta).`,
+          headers: ['Ruta', 'Distancia', 'Peajes 2026', 'Combustible', 'Total solo ida'],
+          rows,
+        },
+      };
+    }
+
+    case 'costo-tag': {
+      const tarifaBase = 600;
+      const pasadas = 40;
+      const normal = calculateCostoTag({
+        tarifaPorPaso: tarifaBase,
+        pasadasMes: pasadas,
+        modalidad: 'con_tag',
+        bandaHoraria: 'normal',
+        valorUTM: ctx.utm,
+      });
+      const punta = calculateCostoTag({
+        tarifaPorPaso: tarifaBase,
+        pasadasMes: pasadas,
+        modalidad: 'con_tag',
+        bandaHoraria: 'punta',
+        valorUTM: ctx.utm,
+      });
+      const saturacion = calculateCostoTag({
+        tarifaPorPaso: tarifaBase,
+        pasadasMes: pasadas,
+        modalidad: 'con_tag',
+        bandaHoraria: 'saturacion',
+        valorUTM: ctx.utm,
+      });
+      const ptt = calculateCostoTag({
+        tarifaPorPaso: tarifaBase,
+        pasadasMes: pasadas,
+        modalidad: 'sin_tag_ptt',
+        bandaHoraria: 'normal',
+        valorUTM: ctx.utm,
+      });
+      const sinRegularizar = calculateCostoTag({
+        tarifaPorPaso: tarifaBase,
+        pasadasMes: pasadas,
+        modalidad: 'sin_tag_sin_regularizar',
+        bandaHoraria: 'normal',
+        diasSinRegularizar: 1,
+        valorUTM: ctx.utm,
+      });
+      return {
+        ...withLinks([
+          'En autopistas urbanas concesionadas de Santiago, las tarifas TAG aplican bandas horarias de referencia del ',
+          { text: 'MOP', href: FUENTE_MOP_TAG },
+          ' (1x fuera de punta, 2x punta y 3x saturación). Si circulaste sin TAG, desde julio de 2025 el Pago Tardío de Transacciones (PTT) cobra ',
+          `${FACTOR_PTT_SIN_TAG_URBANO}x`,
+          ' entre el día ',
+          `${PLAZO_REGULARIZACION_SIN_TAG_DIAS.desdeDia} y el ${PLAZO_REGULARIZACION_SIN_TAG_DIAS.hastaDia}`,
+          ' en ',
+          { text: 'pasastesintag.cl', href: FUENTE_PASASTE_SIN_TAG },
+          '; fuera de plazo arriesgas multa grave de ',
+          `${MULTA_SIN_TAG_ART_114_UTM} UTM`,
+          ' por día calendario (',
+          { text: 'Art. 114 Ley de Tránsito', href: FUENTE_LEY_TRANSITO_ART_114 },
+          ').',
+        ]),
+        example: {
+          title: 'Comparación mensual por banda horaria y tránsito sin TAG',
+          caption: `Ejemplo referencial con tarifa base ${formatCLP(tarifaBase)}/pórtico, ${pasadas} pasadas al mes y UTM de ${formatCLP(ctx.utm)}.`,
+          headers: ['Modalidad / banda', 'Tarifa efectiva', 'Mensual peajes', 'Multa Art. 114 (1 día)'],
+          rows: [
+            ['Con TAG — Normal (1x)', formatCLP(normal.tarifaEfectivaPorPaso), formatCLP(normal.costoMensual), '$0'],
+            ['Con TAG — Punta (2x)', formatCLP(punta.tarifaEfectivaPorPaso), formatCLP(punta.costoMensual), '$0'],
+            ['Con TAG — Saturación (3x)', formatCLP(saturacion.tarifaEfectivaPorPaso), formatCLP(saturacion.costoMensual), '$0'],
+            ['Sin TAG — PTT (2x, día 11–30)', formatCLP(ptt.tarifaEfectivaPorPaso), formatCLP(ptt.costoMensual), '$0'],
+            [
+              'Sin TAG — Sin regularizar (>30 días)',
+              formatCLP(sinRegularizar.tarifaEfectivaPorPaso),
+              formatCLP(sinRegularizar.costoMensual),
+              formatCLP(sinRegularizar.multaArt114CLP),
+            ],
+          ],
+        },
+      };
+    }
+
+    case 'calculadora-cuotas-tarjeta-credito': {
+      const monto = 500_000;
+      const escenarios = [
+        {
+          label: '3 cuotas sin interés (exento)',
+          res: calculateCuotasTarjetaCredito({
+            montoCompra: monto,
+            cuotas: 3,
+            tasaMensual: 0,
+            cuotasSinInteres: true,
+            incluirImpuestoTimbres: false,
+          }),
+        },
+        {
+          label: '6 cuotas (2,5% mensual)',
+          res: calculateCuotasTarjetaCredito({
+            montoCompra: monto,
+            cuotas: 6,
+            tasaMensual: 2.5,
+            incluirImpuestoTimbres: true,
+          }),
+        },
+        {
+          label: '12 cuotas (2,5% mensual)',
+          res: calculateCuotasTarjetaCredito({
+            montoCompra: monto,
+            cuotas: 12,
+            tasaMensual: 2.5,
+            incluirImpuestoTimbres: true,
+          }),
+        },
+        {
+          label: '24 cuotas (2,5% mensual)',
+          res: calculateCuotasTarjetaCredito({
+            montoCompra: monto,
+            cuotas: 24,
+            tasaMensual: 2.5,
+            incluirImpuestoTimbres: true,
+          }),
+        },
+      ];
+      return {
+        ...withLinks([
+          'Al dividir una compra en cuotas con tarjeta de crédito pagas amortización francesa según la tasa mensual informada por tu emisor, más el Impuesto de Timbres y Estampillas (',
+          `${formatPercentage(TIMBRES_TASA_MENSUAL_PCT, 3)}`,
+          ' mensual con tope ',
+          `${formatPercentage(TIMBRES_TOPE_PCT, 1)}`,
+          ', ',
+          { text: 'DL 3.475', href: FUENTE_DL_3475 },
+          ') y eventuales comisiones de mantención. Compara siempre Costo Total del Crédito (CTC) y CAE aproximada según las guías de ',
+          { text: 'CMF Educa', href: FUENTE_CMF_TARJETA },
+          ' y ',
+          { text: 'SERNAC', href: FUENTE_SERNAC_CAE },
+          '.',
+        ]),
+        example: {
+          title: `Ejemplo de compra de ${formatCLP(monto)} en cuotas`,
+          caption: 'Simulación referencial sin comisión mensual de mantención; verifica siempre tasa y CAE contractuales de tu tarjeta.',
+          headers: ['Modalidad', 'Cuota mensual', 'Timbres DL 3.475', 'Costo Total (CTC)', 'CAE aprox.'],
+          rows: escenarios.map(({ label, res }) => [
+            label,
+            formatCLP(res.cuotaMensualTotal),
+            formatCLP(res.impuestoTimbres),
+            formatCLP(res.costoTotalCredito),
+            formatPercentage(res.caeAnualAproximada, 2),
+          ]),
+        },
+      };
+    }
+
+    case 'calculadora-transferencia-auto-usado': {
+      const precios = [6_000_000, 10_000_000, 15_000_000];
+      const arancelesSrcei = ARANCEL_INSCRIPCION_RVM_2026 + ARANCEL_DECLARACION_CONSENSUAL_2026;
+      const rows = precios.map((precio) => {
+        const res = calculateTransferenciaAutoUsado({
+          precioCompraventa: precio,
+          tasacionFiscal: precio,
+          modalidad: 'registro_civil',
+        });
+        return [
+          formatCLP(res.baseImponible),
+          formatCLP(res.impuestoTransferencia),
+          formatCLP(res.arancelInscripcion + res.costoContrato),
+          formatCLP(res.totalAPagar),
+        ];
+      });
+      return {
+        ...withLinks([
+          'Transferir un auto usado en Chile paga un impuesto municipal de ',
+          `${formatPercentage(IMPUESTO_TRANSFERENCIA_PCT, 1)}`,
+          ' (',
+          { text: 'DL 3.063 art. 41 N° 7', href: FUENTE_DL_3063 },
+          ') calculado sobre el mayor valor entre el precio de venta y la ',
+          { text: 'tasación fiscal del SII', href: FUENTE_SII_TASACION },
+          ', más la inscripción en el Registro de Vehículos Motorizados (',
+          formatCLP(ARANCEL_INSCRIPCION_RVM_2026),
+          ') y la declaración consensual ante Oficial Civil (',
+          formatCLP(ARANCEL_DECLARACION_CONSENSUAL_2026),
+          ', total aranceles ',
+          formatCLP(arancelesSrcei),
+          ' vigentes según ',
+          { text: 'Decreto Exento N° 690/2026', href: FUENTE_DE_690_2026 },
+          ').',
+        ]),
+        example: {
+          title: 'Costo estimado en Registro Civil (aranceles 2026)',
+          caption: 'Asume precio de compraventa igual o superior a la tasación fiscal SII; en notaría o plataforma digital suma el arancel comercial del servicio.',
+          headers: ['Base imponible', 'Impuesto 1,5%', 'Aranceles SRCeI 2026', 'Total a pagar'],
+          rows,
+        },
+      };
+    }
+
+    case 'calculadora-costo-mensual-auto': {
+      const perfiles = [
+        { label: 'Uso bajo (800 km/mes)', km: 800 },
+        { label: 'Uso medio (1.200 km/mes)', km: 1_200 },
+        { label: 'Uso intensivo (2.000 km/mes)', km: 2_000 },
+      ];
+      const rows = perfiles.map(({ label, km }) => {
+        const res = calculateCostoMensualAuto({
+          kmMensuales: km,
+          rendimientoKmL: 12,
+          precioCombustible: 1_300,
+          tagPeajesMensual: 30_000,
+          seguroAutomotrizMensual: 45_000,
+          permisoCirculacionAnual: 180_000,
+          soapAnual: 7_000,
+          revisionTecnicaAnual: 25_000,
+          mantencionesAnual: 240_000,
+        });
+        return [
+          label,
+          formatCLP(res.combustibleMensual),
+          formatCLP(res.tagPeajesMensual + res.seguroAutomotrizMensual + res.gastosAnualesProrrateadosMensual),
+          formatCLP(res.costoMensualTotal),
+          `${formatCLP(res.costoPorKm)}/km`,
+        ];
+      });
+      return {
+        ...withLinks([
+          'El costo real mensual de mantener un auto en Chile incluye bencina, TAG/peajes, seguro automotriz y el prorrateo en 12 meses del permiso de circulación, SOAP, revisión técnica y mantenciones anuales. Usa precios locales de combustible consultables en ',
+          { text: 'CNE Estadísticas de Hidrocarburos', href: FUENTE_CNE_COMBUSTIBLES },
+          ' y ajusta cada partida a tu vehículo.',
+        ]),
+        example: {
+          title: 'Presupuesto mensual estimado por kilometraje',
+          caption: 'Referencia con rendimiento 12 km/L, bencina $1.300/L, TAG $30.000, seguro $45.000 y $452.000/año en permiso, SOAP, revisión técnica y mantenciones.',
+          headers: ['Perfil de uso', 'Combustible', 'Fijos + prorrateo', 'Total mensual', 'Costo por km'],
+          rows,
+        },
+      };
+    }
+
+    case 'calculadora-arrendar-vs-comprar': {
+      const horizontes = [5, 10, 20];
+      const escenarios = horizontes.map((horizonteAnos) =>
+        calculateArrendarVsComprar({
+          valorPropiedadUF: 3_500,
+          piePct: 20,
+          tasaAnualHipotecario: 4.8,
+          plazoHipotecarioAnos: 25,
+          arriendoMensualCLP: 650_000,
+          valorUF: ctx.uf,
+          horizonteAnos,
+        }),
+      );
+      return {
+        ...withLinks([
+          'Comparar arriendo y compra en UF constante evita distorsiones de inflación: el dividendo hipotecario incluye una fracción que amortiza capital (patrimonio) y otra irrecuperable (intereses, gastos operacionales, contribuciones y mantención). Con la UF de referencia de ',
+          formatCLP2(ctx.uf),
+          ', el punto de equilibrio depende del horizonte y de la brecha entre arriendo y dividendo. Revisa los ',
+          { text: 'gastos operacionales hipotecarios en CMF Educa', href: FUENTE_CMF_GASTOS_HIPOTECARIO },
+          '.',
+        ]),
+        example: {
+          title: 'Propiedad de 3.500 UF (20% pie, 4,8% a 25 años) vs. arriendo $650.000',
+          caption: `Valores en pesos reales al valor UF de referencia (${formatCLP2(ctx.uf)}), con 2% de gastos operacionales y 1% anual de contribuciones y mantención; sin plusvalía especulativa ni seguros bancarios.`,
+          headers: ['Horizonte', 'Desembolso comprar', 'Patrimonio acumulado', 'Costo neto comprar', 'Arriendo acumulado'],
+          rows: escenarios.map((res) => [
+            `${res.horizonteAnos} años`,
+            formatCLP(res.costoAcumuladoComprarCLP),
+            formatCLP(res.patrimonioAcumuladoHorizonteCLP),
+            formatCLP(res.costoNetoComprarCLP),
+            formatCLP(res.costoAcumuladoArrendarCLP),
+          ]),
+        },
+      };
+    }
+
+    case 'calculadora-nota-para-aprobar': {
+      const casos = [
+        { pres: 3.5, peso: 30 },
+        { pres: 3.5, peso: 40 },
+        { pres: 3.8, peso: 30 },
+        { pres: 4.2, peso: 30 },
+      ];
+      const rows = casos.map(({ pres, peso }) => {
+        const res = calculateNotaParaAprobar({
+          promedioPresentacion: pres,
+          ponderacionExamen: peso,
+          notaAprobacion: 4.0,
+          redondeo: 'decima',
+        });
+        const notaTxt =
+          res.notaExamenMinima === null
+            ? 'Sobre 7,0 (imposible)'
+            : res.notaExamenMinima.toFixed(1).replace('.', ',');
+        const estadoTxt =
+          res.estado === 'ya-aprobado'
+            ? 'Aprobado incluso con 1,0'
+            : res.estado === 'alcanzable'
+              ? 'Alcanzable'
+              : 'Requiere > 7,0';
+        return [pres.toFixed(1).replace('.', ','), `${peso}%`, notaTxt, estadoTxt];
+      });
+      return {
+        ...withLinks([
+          'La nota mínima en el examen final se despeja desde tu promedio de presentación y el porcentaje del examen en la escala chilena de 1,0 a 7,0 (aprobación 4,0 según ',
+          { text: 'Decreto 67/2018 Mineduc', href: DECRETO_67_URL },
+          '). Puedes elegir si tu institución redondea 3,95 a 4,0 o exige 4,00 exacto.',
+        ]),
+        example: {
+          title: 'Qué nota necesitas en el examen para aprobar con 4,0',
+          caption: 'Calculado con redondeo a 1 decimal (3,95 aproxima a 4,0). En universidades con promedio exacto el requisito sube levemente.',
+          headers: ['Promedio presentación', 'Peso examen', 'Nota mínima examen', 'Resultado'],
+          rows,
+        },
+      };
+    }
+
+    case 'calculadora-asado-chileno': {
+      const grupos = [
+        { label: '6 adultos', adultos: 6, ninos: 0, extras: 15_000 },
+        { label: '10 adultos + 2 niños', adultos: 10, ninos: 2, extras: 25_000 },
+        { label: '16 adultos + 4 niños', adultos: 16, ninos: 4, extras: 40_000 },
+      ];
+      const fmtKg = (n: number) =>
+        `${n.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 2 })} kg`;
+      const rows = grupos.map((g) => {
+        const res = calculateAsadoChileno({
+          adultos: g.adultos,
+          ninos: g.ninos,
+          apetito: 'normal',
+          incluirEmbutidos: true,
+          precioKgCarne: 11_000,
+          presupuestoExtras: g.extras,
+        });
+        return [
+          g.label,
+          fmtKg(res.kgCarneSinHueso),
+          fmtKg(res.kgEmbutidos),
+          `${fmtKg(res.kgCarbon)} (${res.bolsasCarbon25Kg} bolsas)`,
+          formatCLP(res.costoPorAdulto),
+        ];
+      });
+      return {
+        lead:
+          'Para un asado chileno estándar con choripanes calcula 350 g de carne sin hueso y 150 g de embutidos por adulto (la mitad para niños), 30% más de peso si compras cortes con hueso y ~1 kg de carbón por cada kilo de carne y embutidos. Ajusta el precio del kilo y el presupuesto de bebidas y ensaladas para obtener la cuota por adulto.',
+        example: {
+          title: 'Cantidades y presupuesto referencial (apetito normal con choripanes)',
+          caption: 'Referencia con carne a $11.000/kg, embutidos estimados al 50% del precio/kg y extras editables; no son precios oficiales.',
+          headers: ['Asistentes', 'Carne sin hueso', 'Embutidos', 'Carbón (2,5 kg)', 'Cuota por adulto'],
+          rows,
+        },
+      };
+    }
+
+    case 'calculadora-dividir-cuenta': {
+      const cuentas = [
+        { subtotal: 60_000, personas: 4 },
+        { subtotal: 120_000, personas: 6 },
+        { subtotal: 180_000, personas: 8 },
+      ];
+      const rows = cuentas.map(({ subtotal, personas }) => {
+        const res = calculateDividirCuenta({
+          montoSubtotal: subtotal,
+          porcentajePropina: 10,
+          personas,
+          redondeo: '100',
+        });
+        return [
+          formatCLP(res.subtotal),
+          formatCLP(res.propina),
+          formatCLP(res.totalFinal),
+          `${res.personas}`,
+          formatCLP(res.porPersonaRedondeado),
+        ];
+      });
+      return {
+        ...withLinks([
+          'Para dividir una cuenta en Chile suma la propina que acuerden (en restaurantes el 10% es sugerido y voluntario según la ',
+          { text: 'Ley 20.918', href: LEY_20918_URL },
+          '), agrega gastos extra sin propina o resta descuentos y divide por el número de personas con redondeo práctico a $100 o $500.',
+        ]),
+        example: {
+          title: 'Ejemplos de cuenta compartida con 10% de propina sugerida',
+          caption: 'Redondeo hacia arriba a $100 CLP para cubrir el total sin que falte efectivo en la mesa.',
+          headers: ['Subtotal', 'Propina 10%', 'Total final', 'Personas', 'Cuota por persona'],
+          rows,
+        },
+      };
+    }
+
     default:
       return Object.prototype.hasOwnProperty.call(ADDITIONAL_QUICK_ANSWERS, calculatorId)
         ? ADDITIONAL_QUICK_ANSWERS[calculatorId]
@@ -1875,9 +2462,6 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
   },
   'auto-electrico-vs-bencina': {
     lead: 'Compara solo energía: divide el precio de bencina por el rendimiento en km/L y compara con el consumo eléctrico en kWh/100 km dividido por 100 y multiplicado por tu tarifa por kWh. Multiplica cada costo por tus km mensuales. La diferencia es bencina menos eléctrico: negativa significa que el eléctrico cuesta más. Los precios los ingresas tú; consulta bencinaenlinea.cl (CNE) y tu boleta o tarifa eléctrica (CNE/SEC). No incluye compra ni mantención del auto.',
-  },
-  'costo-viaje': {
-    lead: 'El costo de un viaje en auto es la suma del combustible y los peajes o TAG. Para estimar el combustible, divide los kilómetros por el rendimiento en kilómetros por litro y multiplica por el precio del litro que pagarás. Si eliges ida y vuelta, se duplican distancia y peajes; el total se divide entre los pasajeros para repartir el gasto.',
   },
   'peso-argentino-clp': respuestaDivisa('pesos argentinos', PESO_ARGENTINO.serie),
   'operacion-renta': {

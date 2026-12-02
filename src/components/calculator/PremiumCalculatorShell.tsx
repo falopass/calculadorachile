@@ -72,11 +72,24 @@ const ORGANISMO_BY_ID: Record<string, string> = {
   imc: 'un profesional de salud y las guías del MINSAL',
   'calculadora-fechas': 'el instrumento o plazo que estés revisando',
   'calculadora-horas': 'tu empleador y la Dirección del Trabajo',
+  'costo-tag': 'la Dirección General de Concesiones (MOP), tu autopista y el Juzgado de Policía Local',
+  'calculadora-cuotas-tarjeta-credito':
+    'la Comisión para el Mercado Financiero (CMF), el SERNAC y tu emisor de tarjeta',
+  'calculadora-transferencia-auto-usado':
+    'el Servicio de Registro Civil e Identificación, el SII y tu notaría',
+  'calculadora-costo-mensual-auto':
+    'la CNE, tu aseguradora, la municipalidad y tu taller de mantención',
+  'calculadora-arrendar-vs-comprar':
+    'la Comisión para el Mercado Financiero (CMF), tu banco y el SII',
+  'calculadora-nota-para-aprobar': 'tu establecimiento según su reglamento de evaluación',
+  'calculadora-asado-chileno': 'ODEPA y los precios vigentes de tu carnicería o supermercado',
+  'calculadora-dividir-cuenta': 'la Ley 20.918 de propina sugerida y la boleta de tu consumo',
 };
 
 /** Calculadoras cuyos resultados no son partes de un total (gráfico sin sentido). */
 const SIN_GRAFICO = new Set([
   'auto-electrico-vs-bencina',
+  'costo-tag',
   'promedio-notas',
   'escala-notas',
   'puntaje-ponderado-paes',
@@ -90,6 +103,10 @@ const SIN_GRAFICO = new Set([
   'imc',
   'descuentos',
   'notas-porcentajes',
+  'calculadora-arrendar-vs-comprar',
+  'calculadora-nota-para-aprobar',
+  'calculadora-asado-chileno',
+  'calculadora-dividir-cuenta',
 ]);
 
 const CALC_DEBOUNCE_MS = 200;

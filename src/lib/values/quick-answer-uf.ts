@@ -13,6 +13,7 @@ import { FALLBACK_VALUES } from '@/lib/values/fallback';
 /** Slugs cuya respuesta rápida usa la UF del día (sin bloque de valor en vivo). */
 export const LIVE_UF_QUICK_ANSWER_SLUGS: ReadonlySet<string> = new Set([
   'calculadora-indemnizacion-anos-servicio',
+  'calculadora-arrendar-vs-comprar',
 ]);
 
 /**

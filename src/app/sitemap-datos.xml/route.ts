@@ -10,6 +10,7 @@ export const revalidate = 3600;
 const PAGES: { path: string; key?: IndicadorOficialKey; priority: number }[] = [
   { path: '/euro-hoy', key: 'euro', priority: 0.9 },
   { path: '/ipc-del-mes', key: 'ipcMensual', priority: 0.88 },
+  { path: '/valor-bencina-hoy', priority: 0.88 },
   { path: '/tasa-de-politica-monetaria-hoy', key: 'tpm', priority: 0.86 },
   { path: '/precio-del-cobre-hoy', key: 'cobre', priority: 0.86 },
   { path: '/tasa-maxima-convencional', key: 'tmc', priority: 0.84 },

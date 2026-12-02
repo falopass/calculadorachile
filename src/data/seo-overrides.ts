@@ -267,9 +267,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-compras-internacionales': {
-    seoTitle: 'Impuesto compras internacionales: Temu, Shein y más',
+    seoTitle: 'Impuesto compras extranjeras: Temu y Shein',
     seoDescription:
-      'Calcula el IVA y el arancel de tus compras en Temu, AliExpress, Shein o Amazon: hasta US$500 solo IVA 19 %; sobre US$500, 6 % sobre CIF + IVA.',
+      'Calcula IVA 19% y arancel 6% en Temu, AliExpress, Shein o Amazon: cuánto pagas en el checkout (inscritas SII) vs al llegar a Aduanas en Chile.',
   },
 
   'real-brasileno-a-peso-chileno': {
@@ -400,9 +400,14 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-costo-tag': {
-    seoTitle: 'Costo TAG 2026: calcula tus peajes al mes en Chile', // 51
+    seoTitle: 'Calculadora TAG y Pasaste sin TAG 2026',
     seoDescription:
-      'Estima cuánto pagas de TAG al mes según autopista y viajes. Autopista Central, Costanera Norte, Vespucio y peajes interurbanos. Gratis.', // 137
+      'Calcula tu gasto mensual en TAG por horario (1x, 2x, 3x), Pago Tardío sin TAG (PTT 2x en pasastesintag.cl) y multa de 1 UTM por día sin regularizar.',
+  },
+  'calculadora-costo-viaje': {
+    seoTitle: 'Costo de viaje en auto: bencina y peajes',
+    seoDescription:
+      'Calcula bencina y peajes de tu viaje en auto por Chile con rutas MOP 2026 (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza) y costo por pasajero.',
   },
 
   'calculadora-credito-automotriz': {
@@ -722,6 +727,48 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
     seoTitle: 'Becas y Gratuidad 2027: ¿a qué beneficios optas?',
     seoDescription:
       'Estima qué beneficios estudiantiles te corresponden (gratuidad y becas de arancel) según tu nivel socioeconómico, carrera, institución, puntaje PAES y NEM. FUAS.',
+  },
+
+  // --- CONSUMO, AUTOS, VIVIENDA Y VIDA DIARIA (OLA CONSUMO) ---
+  'calculadora-descuentos': {
+    seoTitle: 'Calculadora descuentos, 2x1, 3x2 y PPUM',
+    seoDescription:
+      'Calcula descuentos sucesivos, 2x1, 3x2, segunda unidad al 50% y compara precio por kilo o litro (PPUM) en supermercados y CyberDay Chile.',
+  },
+  'calculadora-cuotas-tarjeta-credito': {
+    seoTitle: 'Cuotas tarjeta de crédito: cuota, CTC y CAE',
+    seoDescription:
+      'Calcula cuota mensual, intereses, Impuesto de Timbres (DL 3.475), Costo Total del Crédito (CTC) y CAE aproximada de tus compras en cuotas en Chile.',
+  },
+  'calculadora-transferencia-auto-usado': {
+    seoTitle: 'Transferencia auto usado 2026: 1,5% y costo',
+    seoDescription:
+      'Calcula el impuesto de transferencia 1,5% (DL 3.063), inscripción $39.240 y declaración consensual $9.610 (D.E. 690/2026) o notaría en Chile.',
+  },
+  'calculadora-costo-mensual-auto': {
+    seoTitle: 'Costo mensual de mantener un auto en Chile',
+    seoDescription:
+      'Calcula cuánto gastas al mes y al año en mantener un auto en Chile: bencina, TAG, seguro, permiso de circulación, SOAP, revisión técnica y mantenciones.',
+  },
+  'calculadora-arrendar-vs-comprar': {
+    seoTitle: 'Arrendar vs Comprar casa en Chile (en UF)',
+    seoDescription:
+      'Compara arrendar vs comprar vivienda en Chile en UF: dividendo hipotecario, pie, gastos operacionales, contribuciones y punto de equilibrio en años.',
+  },
+  'calculadora-nota-para-aprobar': {
+    seoTitle: 'Qué nota necesito en el examen para aprobar',
+    seoDescription:
+      'Calcula qué nota necesitas en el examen final para aprobar con 4,0 o subir a 5,0, 5,5 o 6,0 en escala chilena 1,0 a 7,0 (con o sin redondeo 3,95).',
+  },
+  'calculadora-asado-chileno': {
+    seoTitle: 'Calculadora de asado chileno: carne y carbón',
+    seoDescription:
+      'Calcula kilos de carne con y sin hueso, choripanes, pan, bolsas de carbón y cuota por adulto para tu asado en Chile según asistentes y apetito.',
+  },
+  'calculadora-dividir-cuenta': {
+    seoTitle: 'Dividir la cuenta y propina 10% en Chile',
+    seoDescription:
+      'Divide la cuenta entre amigos con propina sugerida del 10% (Ley 20.918, voluntaria), gastos extra, descuentos y redondeo práctico en pesos chilenos.',
   },
 
   // ══════════════════════════════════════════════════════════════════════════

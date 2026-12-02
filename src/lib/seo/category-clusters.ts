@@ -161,10 +161,108 @@ const SPECIFIC_CLUSTER_MAP: Record<string, ClusterLink[]> = {
   ],
   'credito-hipotecario': [
     { href: '/guias/credito-hipotecario-chile', label: 'Guía hipotecaria Chile', desc: 'Tasas, dividendos y gastos operacionales' },
+    {
+      href: '/calculadoras/calculadora-arrendar-vs-comprar',
+      label: 'Arrendar vs Comprar',
+      desc: 'Compara dividendo en UF vs arriendo y punto de equilibrio',
+    },
     { href: '/calculadoras/calculadora-subsidio-habitacional', label: 'Subsidio habitacional', desc: 'DS1, DS49 y DS19 MINVU' },
     { href: '/calculadoras/calculadora-contribuciones', label: 'Contribuciones', desc: 'Avalúo fiscal SII y cuotas' },
     { href: '/calculadoras/calculadora-reajuste-arriendo', label: 'Reajuste de arriendo', desc: 'Variación por UF o IPC' },
     { href: '/calculadoras/calculadora-uf-clp', label: 'UF a Pesos hoy', desc: 'Valor oficial Banco Central' },
+  ],
+  'calculadora-arrendar-vs-comprar': [
+    { href: '/calculadoras/calculadora-credito-hipotecario', label: 'Crédito hipotecario', desc: 'Simula dividendo, tabla de amortización y CAE en UF' },
+    { href: '/calculadoras/calculadora-capacidad-credito-hipotecario', label: 'Capacidad de crédito', desc: 'Renta mínima para el dividendo según banco' },
+    { href: '/calculadoras/calculadora-reajuste-arriendo', label: 'Reajuste de arriendo', desc: 'Calcula tu próximo reajuste por IPC o UF' },
+    { href: '/calculadoras/calculadora-subsidio-arriendo', label: 'Subsidio de arriendo', desc: 'DS52 MINVU hasta 4,2 o 4,9 UF al mes' },
+    { href: '/calculadoras/calculadora-contribuciones', label: 'Contribuciones', desc: 'Avalúo fiscal SII y cuotas trimestrales' },
+    { href: '/guias/comprar-vivienda-chile', label: 'Guía comprar vivienda', desc: 'Promesa, escritura, gastos operacionales y subsidios', badge: 'Guía' },
+  ],
+  'costo-viaje': [
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio CNE 93, 95, 97, diésel y calendario ENAP/MEPCO', badge: 'Dato' },
+    { href: '/calculadoras/calculadora-costo-tag', label: 'TAG y Pasaste sin TAG', desc: 'Bandas 1x/2x/3x, Pago Tardío PTT 2x y multa Art. 114' },
+    { href: '/calculadoras/calculadora-costo-mensual-auto', label: 'Costo mensual de un auto', desc: 'Bencina, TAG, seguro, permiso y mantenciones' },
+    { href: '/calculadoras/auto-electrico-vs-bencina', label: 'Auto eléctrico vs bencina', desc: 'Compara costo por km y ahorro anual' },
+    { href: '/calculadoras/calculadora-transferencia-auto-usado', label: 'Transferencia auto usado', desc: 'Impuesto 1,5% y aranceles Registro Civil 2026' },
+    { href: '/guias/vehiculos-chile-permiso-multas', label: 'Guía vehículos Chile', desc: 'Permiso, multas, TAG y compra de auto usado', badge: 'Guía' },
+  ],
+  'costo-tag': [
+    { href: '/calculadoras/calculadora-costo-viaje', label: 'Costo de viaje en auto', desc: 'Bencina y peajes con rutas MOP 2026' },
+    { href: '/calculadoras/calculadora-costo-mensual-auto', label: 'Costo mensual de un auto', desc: 'Presupuesto completo de tu vehículo' },
+    { href: '/calculadoras/calculadora-multas-transito', label: 'Multas de tránsito', desc: 'Valores en UTM y rebaja por pronto pago' },
+    { href: '/calculadoras/calculadora-permiso-circulacion', label: 'Permiso de circulación', desc: 'Tasación SII y cuotas de marzo y agosto' },
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio CNE y calendario ENAP/MEPCO', badge: 'Dato' },
+    { href: '/guias/vehiculos-chile-permiso-multas', label: 'Guía vehículos Chile', desc: 'TAG, multas, SOAP y permiso de circulación', badge: 'Guía' },
+  ],
+  'calculadora-transferencia-auto-usado': [
+    { href: '/calculadoras/calculadora-costo-mensual-auto', label: 'Costo mensual de un auto', desc: 'Estima el presupuesto mensual antes de comprar' },
+    { href: '/calculadoras/calculadora-permiso-circulacion', label: 'Permiso de circulación', desc: 'Calcula el permiso anual según tasación SII' },
+    { href: '/calculadoras/calculadora-credito-automotriz', label: 'Crédito automotriz', desc: 'Simula pie, cuota y costo total del financiamiento' },
+    { href: '/calculadoras/calculadora-costo-tag', label: 'TAG y Pasaste sin TAG', desc: 'Presupuesto de autopistas y regularización PTT' },
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio CNE 93, 95, 97 y diésel', badge: 'Dato' },
+    { href: '/guias/vehiculos-chile-permiso-multas', label: 'Guía vehículos Chile', desc: 'Checklist de compra de auto usado y trámites', badge: 'Guía' },
+  ],
+  'calculadora-costo-mensual-auto': [
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio CNE y próxima variación ENAP/MEPCO', badge: 'Dato' },
+    { href: '/calculadoras/calculadora-costo-viaje', label: 'Costo de viaje en auto', desc: 'Calcula bencina y peajes por ruta en Chile' },
+    { href: '/calculadoras/calculadora-costo-tag', label: 'TAG y Pasaste sin TAG', desc: 'Bandas horarias 1x/2x/3x y Pago Tardío PTT' },
+    { href: '/calculadoras/auto-electrico-vs-bencina', label: 'Auto eléctrico vs bencina', desc: 'Compara costo de energía por km y al mes' },
+    { href: '/calculadoras/calculadora-transferencia-auto-usado', label: 'Transferencia auto usado', desc: 'Impuesto 1,5% y aranceles Registro Civil 2026' },
+    { href: '/calculadoras/calculadora-credito-automotriz', label: 'Crédito automotriz', desc: 'Suma la cuota del financiamiento a tu presupuesto' },
+  ],
+  'auto-electrico-vs-bencina': [
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio CNE 93, 95, 97 y diésel', badge: 'Dato' },
+    { href: '/calculadoras/calculadora-costo-mensual-auto', label: 'Costo mensual de un auto', desc: 'Combustible, TAG, seguro, permiso y mantenciones' },
+    { href: '/calculadoras/calculadora-costo-viaje', label: 'Costo de viaje en auto', desc: 'Bencina y peajes de rutas en Chile' },
+    { href: '/calculadoras/calculadora-cuenta-luz', label: 'Cuenta de la luz', desc: 'Estima tu tarifa eléctrica residencial BT1' },
+    { href: '/calculadoras/calculadora-credito-automotriz', label: 'Crédito automotriz', desc: 'Compara el financiamiento del vehículo' },
+  ],
+  'calculadora-cuotas-tarjeta-credito': [
+    {
+      href: '/tasa-maxima-convencional',
+      label: 'Tasa Máxima Convencional (TMC)',
+      desc: 'Contrasta la tasa de tus cuotas contra el tope legal vigente de la CMF',
+      badge: 'Dato',
+    },
+    { href: '/calculadoras/calculadora-credito-consumo', label: 'Crédito de consumo', desc: 'Compara financiar en tarjeta vs crédito de consumo' },
+    { href: '/calculadoras/calculadora-compras-internacionales', label: 'Compras internacionales', desc: 'IVA 19% y arancel en Temu, AliExpress, Shein y Amazon' },
+    { href: '/calculadoras/calculadora-descuentos', label: 'Descuentos y ofertas', desc: 'Descuentos sucesivos, 2x1, 3x2 y PPUM' },
+    { href: '/calculadoras/calculadora-credito-automotriz', label: 'Crédito automotriz', desc: 'Cuotas y costo total para financiar vehículo' },
+    { href: '/calculadoras/calculadora-porcentaje', label: 'Calculadora de porcentajes', desc: 'Variaciones, aumentos y proporciones' },
+  ],
+  'compras-internacionales': [
+    { href: '/dolares-a-pesos-chilenos', label: 'Dólar hoy en Chile', desc: 'Dólar observado BCCh para convertir tus compras', badge: 'Dato' },
+    { href: '/calculadoras/calculadora-cuotas-tarjeta-credito', label: 'Cuotas tarjeta de crédito', desc: 'Calcula si conviene pagar tu compra en cuotas' },
+    { href: '/calculadoras/calculadora-descuentos', label: 'Descuentos y ofertas', desc: 'Verifica el descuento efectivo en CyberDay y ofertas' },
+    { href: '/calculadoras/calculadora-iva', label: 'Calculadora IVA 19%', desc: 'Agrega o quita IVA en compras y boletas' },
+    { href: '/calculadoras/calculadora-conversor-divisas', label: 'Conversor USD / EUR', desc: 'Convierte dólares y euros a pesos chilenos' },
+  ],
+  descuentos: [
+    { href: '/calculadoras/calculadora-porcentaje', label: 'Calculadora de porcentajes', desc: 'X% de un monto, variaciones y aumentos' },
+    { href: '/calculadoras/calculadora-cuotas-tarjeta-credito', label: 'Cuotas tarjeta de crédito', desc: 'Evalúa si las cuotas borran el descuento de la oferta' },
+    { href: '/calculadoras/calculadora-compras-internacionales', label: 'Compras internacionales', desc: 'IVA 19% y arancel en compras fuera de Chile' },
+    { href: '/calculadoras/calculadora-dividir-cuenta', label: 'Dividir la cuenta y propina', desc: 'Reparte gastos con propina sugerida y descuentos' },
+    { href: '/calculadoras/calculadora-iva', label: 'Calculadora IVA 19%', desc: 'Calcula neto, IVA y total en Chile' },
+  ],
+  'calculadora-nota-para-aprobar': [
+    { href: '/calculadoras/calculadora-promedio-notas', label: 'Promedio de notas', desc: 'Promedio simple y ponderado en escala 1,0 a 7,0' },
+    { href: '/calculadoras/calculadora-notas-con-porcentajes', label: 'Notas con porcentajes', desc: 'Calcula tu promedio de presentación antes del examen' },
+    { href: '/calculadoras/calculadora-escala-notas', label: 'Escala de notas', desc: 'Convierte puntaje a nota con exigencia al 60%' },
+    { href: '/calculadoras/calculadora-puntaje-nem-ranking', label: 'Puntaje NEM y Ranking', desc: 'Convierte tus notas de enseñanza media a puntaje' },
+    { href: '/calculadoras/calculadora-puntaje-ponderado-paes', label: 'Puntaje ponderado PAES', desc: 'Simula tu ponderación universitaria' },
+  ],
+  'calculadora-asado-chileno': [
+    { href: '/calculadoras/calculadora-dividir-cuenta', label: 'Dividir la cuenta y propina', desc: 'Reparte el gasto del asado o salida entre amigos' },
+    { href: '/calculadoras/calculadora-descuentos', label: 'Descuentos y PPUM', desc: 'Compara precio por kilo de cortes y ofertas de supermercado' },
+    { href: '/calculadoras/calculadora-costo-viaje', label: 'Costo de viaje en auto', desc: 'Calcula bencina y peajes si el asado es fuera de ciudad' },
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio de combustibles en Chile', badge: 'Dato' },
+  ],
+  'calculadora-dividir-cuenta': [
+    { href: '/calculadoras/calculadora-asado-chileno', label: 'Calculadora de asado chileno', desc: 'Calcula carne, carbón y cuota por adulto' },
+    { href: '/calculadoras/calculadora-propina-legal', label: 'Propina legal 10%', desc: 'Cálculo directo de propina voluntaria Ley 20.918' },
+    { href: '/calculadoras/calculadora-descuentos', label: 'Descuentos y ofertas', desc: 'Aplica cupones, 2x1 y descuentos de mesa' },
+    { href: '/calculadoras/calculadora-porcentaje', label: 'Calculadora de porcentajes', desc: 'Porcentajes rápidos para cuentas y repartos' },
   ],
 };
 
@@ -208,6 +306,33 @@ const DATA_CLUSTER_LINKS: Record<string, ClusterLink[]> = {
   'reajuste-arriendo': [
     { href: '/ipc-del-mes', label: 'IPC del mes', desc: 'Variación mensual publicada por el INE', badge: 'Dato' },
     { href: '/mes', label: 'UF del mes', desc: 'Serie diaria y contexto tributario' },
+  ],
+  'calculadora-arrendar-vs-comprar': [
+    { href: '/tasa-de-politica-monetaria-hoy', label: 'TPM hoy', desc: 'Tasa de referencia del Banco Central', badge: 'Dato' },
+    { href: '/ipc-del-mes', label: 'IPC del mes', desc: 'Inflación mensual que mueve la UF y los arriendos', badge: 'Dato' },
+  ],
+  'calculadora-cuotas-tarjeta-credito': [
+    {
+      href: '/tasa-maxima-convencional',
+      label: 'Tasa Máxima Convencional (TMC)',
+      desc: 'Tope legal vigente publicado por la CMF',
+      badge: 'Dato',
+    },
+  ],
+  'costo-viaje': [
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio CNE 93, 95, 97, diésel y calendario ENAP/MEPCO', badge: 'Dato' },
+  ],
+  'costo-tag': [
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio CNE y calendario ENAP/MEPCO', badge: 'Dato' },
+  ],
+  'auto-electrico-vs-bencina': [
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio CNE 93, 95, 97 y diésel', badge: 'Dato' },
+  ],
+  'calculadora-costo-mensual-auto': [
+    { href: '/valor-bencina-hoy', label: 'Valor bencina hoy', desc: 'Precios promedio CNE y calendario ENAP/MEPCO', badge: 'Dato' },
+  ],
+  'compras-internacionales': [
+    { href: '/dolares-a-pesos-chilenos', label: 'Dólar hoy en Chile', desc: 'Dólar observado BCCh para estimar tus pagos', badge: 'Dato' },
   ],
 };
 

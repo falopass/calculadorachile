@@ -37,6 +37,7 @@ const footerLinks = {
     title: 'Recursos',
     icon: Layers,
     links: [
+      { href: '/valor-bencina-hoy', label: 'Valor bencina hoy' },
       { href: '/mes/actual', label: 'Calendario del mes actual' },
       { href: '/cesantia', label: 'Me despidieron / cesantía' },
       { href: '/blog', label: 'Blog' },

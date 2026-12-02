@@ -6,7 +6,10 @@ import { discoverableCalculators } from '@/data/calculators';
 import PopularCalculators from '@/components/home/PopularCalculators';
 import CategoryCatalog from '@/components/home/CategoryCatalog';
 import TrustMethodSection from '@/components/home/TrustMethodSection';
-import InternalResourceLinks, { OFFICIAL_DATA_LINKS } from '@/components/seo/InternalResourceLinks';
+import InternalResourceLinks, {
+  CONSUMO_VIDA_DIARIA_LINKS,
+  OFFICIAL_DATA_LINKS,
+} from '@/components/seo/InternalResourceLinks';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { getCurrentValues } from '@/lib/api/current-values';
 
@@ -67,6 +70,12 @@ export default async function HomePage() {
         }))}
       />
       <PopularCalculators />
+      <InternalResourceLinks
+        links={CONSUMO_VIDA_DIARIA_LINKS}
+        title="Consumo, autos, viajes y vida diaria"
+        description="Herramientas prácticas para decisiones cotidianas en Chile: cuotas con tarjeta, autos, viajes, TAG, bencina, vivienda, compras en el extranjero y salidas."
+        className="container-base pt-8 pb-2 md:pt-10"
+      />
       <InternalResourceLinks
         links={OFFICIAL_DATA_LINKS}
         description="Accede directamente a los datos oficiales vigentes y al calendario mensual con fuentes, fecha de publicación y calculadoras relacionadas."

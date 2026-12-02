@@ -606,27 +606,67 @@ export async function loadCalculationFn(
 
     case 'costo-viaje': {
       const { calculateCostoViaje, costoViajeToResults } = await import('./costo-viaje');
-      return (inputs) =>
-        costoViajeToResults(
+      return (inputs) => {
+        const rutaPreset =
+          typeof inputs.rutaPreset === 'string' && inputs.rutaPreset
+            ? (inputs.rutaPreset as import('./costo-viaje').RutaPresetId)
+            : 'personalizada';
+        const horarioPeaje = inputs.horarioPeaje === 'punta' ? 'punta' : 'normal';
+        const distanciaKm =
+          inputs.distanciaKm === '' || inputs.distanciaKm === undefined || inputs.distanciaKm === null
+            ? undefined
+            : coerceNumber(inputs.distanciaKm);
+        const peajes =
+          inputs.peajes === '' || inputs.peajes === undefined || inputs.peajes === null
+            ? undefined
+            : coerceNumber(inputs.peajes);
+        if (rutaPreset === 'personalizada' && (!distanciaKm || distanciaKm <= 0)) return [];
+        return costoViajeToResults(
           calculateCostoViaje({
-            distanciaKm: coerceNumber(inputs.distanciaKm),
+            rutaPreset,
+            horarioPeaje,
+            distanciaKm,
             rendimientoKmL: coerceNumber(inputs.rendimientoKmL),
             precioCombustible: coerceNumber(inputs.precioCombustible),
-            peajes: coerceNumber(inputs.peajes, 0),
+            peajes,
             pasajeros: coerceNumber(inputs.pasajeros, 1),
             idaYVuelta: coerceBool(inputs.idaYVuelta),
           }),
         );
+      };
     }
 
     case 'costo-tag': {
       const { calculateCostoTag, costoTagToResults } = await import('./costo-tag');
       return (inputs) => {
+        const modalidad =
+          inputs.modalidad === 'sin_tag_ptt' || inputs.modalidad === 'sin_tag_sin_regularizar'
+            ? inputs.modalidad
+            : 'con_tag';
+        const bandaHoraria =
+          inputs.bandaHoraria === 'punta' || inputs.bandaHoraria === 'saturacion'
+            ? inputs.bandaHoraria
+            : 'normal';
+        const factorSinTag =
+          inputs.factorSinTag === '' || inputs.factorSinTag === undefined || inputs.factorSinTag === null
+            ? undefined
+            : coerceNumber(inputs.factorSinTag, 2);
+        const diasSinRegularizar =
+          inputs.diasSinRegularizar === '' ||
+          inputs.diasSinRegularizar === undefined ||
+          inputs.diasSinRegularizar === null
+            ? undefined
+            : coerceNumber(inputs.diasSinRegularizar, 1);
         const result = calculateCostoTag({
+          modalidad,
+          bandaHoraria,
           tarifaPorPaso: coerceNumber(inputs.tarifaPorPaso),
           pasadasMes: coerceNumber(inputs.pasadasMes),
+          factorSinTag,
+          diasSinRegularizar,
           cargoFijoMensual: coerceNumber(inputs.cargoFijoMensual, 0),
           otrosCargosMensuales: coerceNumber(inputs.otrosCargosMensuales, 0),
+          valorUTM: live?.valorUTM,
         });
         return costoTagToResults(result);
       };
@@ -766,11 +806,20 @@ export async function loadCalculationFn(
       const { calculateComprasInternacionales, comprasInternacionalesToResults } =
         await import('./compras-internacionales');
       return (inputs) => {
+        const escenarioTienda =
+          typeof inputs.escenarioTienda === 'string' && inputs.escenarioTienda
+            ? (inputs.escenarioTienda as import('./compras-internacionales').EscenarioTienda)
+            : 'personalizado';
+        const plataformaInscrita =
+          escenarioTienda === 'personalizado' || escenarioTienda === 'compra-mayor-500'
+            ? inputs.plataformaInscrita !== 'no'
+            : undefined;
         const result = calculateComprasInternacionales({
+          escenarioTienda,
           precioUSD: coerceNumber(inputs.precioUSD),
-          envioUSD: coerceNumber(inputs.envioUSD),
-          seguroUSD: coerceNumber(inputs.seguroUSD),
-          plataformaInscrita: inputs.plataformaInscrita !== 'no',
+          envioUSD: coerceNumber(inputs.envioUSD, 0),
+          seguroUSD: coerceNumber(inputs.seguroUSD, 0),
+          plataformaInscrita,
           tratamientoArancel:
             inputs.tratamientoArancel === 'preferencial' ? 'preferencial' : 'general',
           valorDolar: live?.valorDolar,
@@ -1536,8 +1585,68 @@ export async function loadCalculationFn(
     }
     case 'descuentos': {
       const { calculatePorcentaje, porcentajeToResults } = await import('./porcentaje');
-      return (inputs) => porcentajeToResults(calculatePorcentaje({ tipo: 'descuento', valorA: coerceNumber(inputs.precio), porcentaje: coerceNumber(inputs.descuento), descuentoAdicional: inputs.descuentoAdicional === undefined || inputs.descuentoAdicional === '' ? undefined : coerceNumber(inputs.descuentoAdicional) }));
+      return (inputs) => {
+        const rawModo = inputs.modoOferta;
+        const modoOferta =
+          rawModo === '2x1' ||
+          rawModo === '3x2' ||
+          rawModo === 'segunda_unidad_50' ||
+          rawModo === 'precio_por_unidad'
+            ? rawModo
+            : 'porcentaje';
+        const rawUnidad = inputs.unidadMedida;
+        const unidadMedida =
+          rawUnidad === 'kg' ||
+          rawUnidad === 'ml' ||
+          rawUnidad === 'l' ||
+          rawUnidad === 'unidad'
+            ? rawUnidad
+            : 'g';
+        const descuentoAdicional =
+          inputs.descuentoAdicional === undefined ||
+          inputs.descuentoAdicional === '' ||
+          inputs.descuentoAdicional === null
+            ? undefined
+            : coerceNumber(inputs.descuentoAdicional);
+        const descuentoSegundaUnidad =
+          inputs.descuentoSegundaUnidad === undefined ||
+          inputs.descuentoSegundaUnidad === '' ||
+          inputs.descuentoSegundaUnidad === null
+            ? 50
+            : coerceNumber(inputs.descuentoSegundaUnidad);
+        const cantidadA =
+          inputs.cantidadA === undefined || inputs.cantidadA === '' || inputs.cantidadA === null
+            ? undefined
+            : coerceNumber(inputs.cantidadA);
+        const precioB =
+          inputs.precioB === undefined || inputs.precioB === '' || inputs.precioB === null
+            ? undefined
+            : coerceNumber(inputs.precioB);
+        const cantidadB =
+          inputs.cantidadB === undefined || inputs.cantidadB === '' || inputs.cantidadB === null
+            ? undefined
+            : coerceNumber(inputs.cantidadB);
+        if (modoOferta === 'precio_por_unidad' && (!cantidadA || cantidadA <= 0)) return [];
+        return porcentajeToResults(
+          calculatePorcentaje({
+            tipo: 'descuento',
+            modoOferta,
+            valorA: coerceNumber(inputs.precio),
+            porcentaje:
+              inputs.descuento === undefined || inputs.descuento === '' || inputs.descuento === null
+                ? 0
+                : coerceNumber(inputs.descuento),
+            descuentoAdicional,
+            descuentoSegundaUnidad,
+            unidadMedida,
+            cantidadA,
+            precioB,
+            cantidadB,
+          }),
+        );
+      };
     }
+
     case 'notas-porcentajes': {
       const { calculatePromedioNotas, promedioNotasToResults } = await import('./promedio-notas');
       return (inputs) => promedioNotasToResults(calculatePromedioNotas({
@@ -1546,6 +1655,177 @@ export async function loadCalculationFn(
         redondeo: inputs.redondeo === 'centesima' ? 'centesima' : 'decima',
         notaObjetivo: coerceNumber(inputs.notaObjetivo),
       }));
+    }
+
+    case 'calculadora-cuotas-tarjeta-credito': {
+      const { calculateCuotasTarjetaCredito, cuotasTarjetaCreditoToResults } =
+        await import('./cuotas-tarjeta-credito');
+      return (inputs) => {
+        const tasaMensual =
+          inputs.tasaMensual === '' || inputs.tasaMensual === undefined || inputs.tasaMensual === null
+            ? 0
+            : coerceNumber(inputs.tasaMensual, 0);
+        const result = calculateCuotasTarjetaCredito({
+          montoCompra: coerceNumber(inputs.montoCompra),
+          cuotas: coerceNumber(inputs.cuotas, 12),
+          tasaMensual,
+          cuotasSinInteres: coerceBool(inputs.cuotasSinInteres, false),
+          comisionMensual: coerceNumber(inputs.comisionMensual, 0),
+          incluirImpuestoTimbres: coerceBool(inputs.incluirImpuestoTimbres, true),
+        });
+        return cuotasTarjetaCreditoToResults(result);
+      };
+    }
+
+    case 'calculadora-transferencia-auto-usado': {
+      const { calculateTransferenciaAutoUsado, transferenciaAutoUsadoToResults } =
+        await import('./transferencia-auto-usado');
+      return (inputs) => {
+        const modalidad =
+          inputs.modalidad === 'notaria' || inputs.modalidad === 'digital'
+            ? inputs.modalidad
+            : 'registro_civil';
+        const arancelInscripcion =
+          inputs.arancelInscripcion === '' ||
+          inputs.arancelInscripcion === undefined ||
+          inputs.arancelInscripcion === null
+            ? undefined
+            : coerceNumber(inputs.arancelInscripcion);
+        const costoContrato =
+          inputs.costoContrato === '' ||
+          inputs.costoContrato === undefined ||
+          inputs.costoContrato === null
+            ? undefined
+            : coerceNumber(inputs.costoContrato);
+        const result = calculateTransferenciaAutoUsado({
+          precioCompraventa: coerceNumber(inputs.precioCompraventa, 0),
+          tasacionFiscal: coerceNumber(inputs.tasacionFiscal, 0),
+          modalidad,
+          arancelInscripcion,
+          costoContrato,
+        });
+        return transferenciaAutoUsadoToResults(result);
+      };
+    }
+
+    case 'calculadora-costo-mensual-auto': {
+      const { calculateCostoMensualAuto, costoMensualAutoToResults } =
+        await import('./costo-mensual-auto');
+      return (inputs) => {
+        const result = calculateCostoMensualAuto({
+          kmMensuales: coerceNumber(inputs.kmMensuales, 0),
+          rendimientoKmL: coerceNumber(inputs.rendimientoKmL, 12),
+          precioCombustible: coerceNumber(inputs.precioCombustible, 0),
+          tagPeajesMensual: coerceNumber(inputs.tagPeajesMensual, 0),
+          seguroAutomotrizMensual: coerceNumber(inputs.seguroAutomotrizMensual, 0),
+          permisoCirculacionAnual: coerceNumber(inputs.permisoCirculacionAnual, 0),
+          soapAnual: coerceNumber(inputs.soapAnual, 0),
+          revisionTecnicaAnual: coerceNumber(inputs.revisionTecnicaAnual, 0),
+          mantencionesAnual: coerceNumber(inputs.mantencionesAnual, 0),
+        });
+        return costoMensualAutoToResults(result);
+      };
+    }
+
+    case 'calculadora-arrendar-vs-comprar': {
+      const { calculateArrendarVsComprar, arrendarVsComprarToResults } =
+        await import('./arrendar-vs-comprar');
+      return (inputs) => {
+        const gastosOperacionalesPct =
+          inputs.gastosOperacionalesPct === '' ||
+          inputs.gastosOperacionalesPct === undefined ||
+          inputs.gastosOperacionalesPct === null
+            ? undefined
+            : coerceNumber(inputs.gastosOperacionalesPct);
+        const contribucionesMantencionAnualPct =
+          inputs.contribucionesMantencionAnualPct === '' ||
+          inputs.contribucionesMantencionAnualPct === undefined ||
+          inputs.contribucionesMantencionAnualPct === null
+            ? undefined
+            : coerceNumber(inputs.contribucionesMantencionAnualPct);
+        const result = calculateArrendarVsComprar({
+          valorPropiedadUF: coerceNumber(inputs.valorPropiedadUF),
+          piePct: coerceNumber(inputs.piePct, 20),
+          tasaAnualHipotecario: coerceNumber(inputs.tasaAnualHipotecario, 4.5),
+          plazoHipotecarioAnos: coerceNumber(inputs.plazoHipotecarioAnos, 25),
+          arriendoMensualCLP: coerceNumber(inputs.arriendoMensualCLP),
+          horizonteAnos: coerceNumber(inputs.horizonteAnos, 10),
+          gastosOperacionalesPct,
+          contribucionesMantencionAnualPct,
+          valorUF: live?.valorUF,
+        });
+        return arrendarVsComprarToResults(result);
+      };
+    }
+
+    case 'calculadora-nota-para-aprobar': {
+      const { calculateNotaParaAprobar, notaParaAprobarToResults } =
+        await import('./nota-para-aprobar');
+      return (inputs) => {
+        const notaAprobacion =
+          inputs.notaAprobacion === '' ||
+          inputs.notaAprobacion === undefined ||
+          inputs.notaAprobacion === null
+            ? 4.0
+            : coerceNumber(inputs.notaAprobacion, 4.0);
+        const result = calculateNotaParaAprobar({
+          promedioPresentacion: coerceNumber(inputs.promedioPresentacion),
+          ponderacionExamen: coerceNumber(inputs.ponderacionExamen, 30),
+          notaAprobacion,
+          redondeo: inputs.redondeo === 'exacto' ? 'exacto' : 'decima',
+        });
+        return notaParaAprobarToResults(result);
+      };
+    }
+
+    case 'calculadora-asado-chileno': {
+      const { calculateAsadoChileno, asadoChilenoToResults } = await import('./asado-chileno');
+      return (inputs) => {
+        const apetito =
+          inputs.apetito === 'moderado' || inputs.apetito === 'comelon'
+            ? inputs.apetito
+            : 'normal';
+        const precioKgCarne =
+          inputs.precioKgCarne === '' ||
+          inputs.precioKgCarne === undefined ||
+          inputs.precioKgCarne === null
+            ? 0
+            : coerceNumber(inputs.precioKgCarne, 0);
+        const result = calculateAsadoChileno({
+          adultos: coerceNumber(inputs.adultos, 0),
+          ninos: coerceNumber(inputs.ninos, 0),
+          apetito,
+          incluirEmbutidos: coerceBool(inputs.incluirEmbutidos, true),
+          precioKgCarne,
+          presupuestoExtras: coerceNumber(inputs.presupuestoExtras, 0),
+        });
+        return asadoChilenoToResults(result);
+      };
+    }
+
+    case 'calculadora-dividir-cuenta': {
+      const { calculateDividirCuenta, dividirCuentaToResults } = await import('./dividir-cuenta');
+      return (inputs) => {
+        const porcentajePropina =
+          inputs.porcentajePropina === '' ||
+          inputs.porcentajePropina === undefined ||
+          inputs.porcentajePropina === null
+            ? 10
+            : coerceNumber(inputs.porcentajePropina, 10);
+        const redondeo =
+          inputs.redondeo === 'sin-redondeo' || inputs.redondeo === '500'
+            ? inputs.redondeo
+            : '100';
+        const result = calculateDividirCuenta({
+          montoSubtotal: coerceNumber(inputs.montoSubtotal, 0),
+          porcentajePropina,
+          personas: coerceNumber(inputs.personas, 1),
+          gastosExtra: coerceNumber(inputs.gastosExtra, 0),
+          descuento: coerceNumber(inputs.descuento, 0),
+          redondeo,
+        });
+        return dividirCuentaToResults(result);
+      };
     }
 
     default:
