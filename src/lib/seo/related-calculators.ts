@@ -64,6 +64,7 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-escala-notas',
   ],
   'calculadora-promedio-notas': [
+    'calculadora-nota-para-aprobar',
     'calculadora-notas-con-porcentajes',
     'calculadora-escala-notas',
     'calculadora-puntaje-nem-ranking',
@@ -71,11 +72,19 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-becas-gratuidad',
   ],
   'calculadora-escala-notas': [
+    'calculadora-nota-para-aprobar',
     'calculadora-notas-con-porcentajes',
     'calculadora-promedio-notas',
     'calculadora-puntaje-nem-ranking',
     'calculadora-puntaje-ponderado-paes',
     'calculadora-becas-gratuidad',
+  ],
+  'calculadora-nota-para-aprobar': [
+    'calculadora-promedio-notas',
+    'calculadora-notas-con-porcentajes',
+    'calculadora-escala-notas',
+    'calculadora-puntaje-nem-ranking',
+    'calculadora-puntaje-ponderado-paes',
   ],
 
   // Sueldo / Laboral y Trámites (E-037 a E-043)
@@ -92,6 +101,7 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-deposito-a-plazo',
   ],
   'calculadora-reajuste-arriendo': [
+    'calculadora-arrendar-vs-comprar',
     'calculadora-ipc',
     'calculadora-uf-clp',
     'calculadora-subsidio-arriendo',
@@ -104,10 +114,18 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-licencia-medica',
   ],
   'calculadora-credito-consumo': [
+    'calculadora-cuotas-tarjeta-credito',
     'calculadora-credito-hipotecario',
     'calculadora-credito-automotriz',
     'calculadora-intereses-mora',
     'calculadora-uf-clp',
+  ],
+  'calculadora-cuotas-tarjeta-credito': [
+    'calculadora-credito-consumo',
+    'calculadora-compras-internacionales',
+    'calculadora-descuentos',
+    'calculadora-credito-automotriz',
+    'calculadora-porcentaje',
   ],
   'calculadora-interes-compuesto': [
     'calculadora-deposito-a-plazo',
@@ -231,10 +249,32 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
   ],
   'calculadora-descuentos': [
     'calculadora-porcentaje',
+    'calculadora-cuotas-tarjeta-credito',
+    'calculadora-compras-internacionales',
+    'calculadora-dividir-cuenta',
     'calculadora-iva',
-    'calculadora-imc',
+  ],
+  'calculadora-compras-internacionales': [
+    'calculadora-cuotas-tarjeta-credito',
+    'calculadora-descuentos',
+    'calculadora-conversor-divisas',
+    'calculadora-iva',
+    'calculadora-porcentaje',
+  ],
+  'calculadora-asado-chileno': [
+    'calculadora-dividir-cuenta',
+    'calculadora-descuentos',
+    'calculadora-costo-viaje',
+    'calculadora-porcentaje',
+  ],
+  'calculadora-dividir-cuenta': [
+    'calculadora-asado-chileno',
+    'calculadora-propina-legal',
+    'calculadora-descuentos',
+    'calculadora-porcentaje',
   ],
   'calculadora-notas-con-porcentajes': [
+    'calculadora-nota-para-aprobar',
     'calculadora-promedio-notas',
     'calculadora-escala-notas',
     'calculadora-puntaje-nem-ranking',
@@ -243,48 +283,80 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
 
   // Vehículos
   'calculadora-permiso-circulacion': [
+    'calculadora-transferencia-auto-usado',
+    'calculadora-costo-mensual-auto',
     'calculadora-multas-transito',
     'calculadora-costo-tag',
     'calculadora-credito-automotriz',
   ],
   'calculadora-multas-transito': [
+    'calculadora-costo-tag',
     'calculadora-permiso-circulacion',
     'calculadora-utm-clp',
-    'calculadora-costo-tag',
+    'calculadora-transferencia-auto-usado',
   ],
   'calculadora-credito-automotriz': [
+    'calculadora-transferencia-auto-usado',
+    'calculadora-costo-mensual-auto',
+    'calculadora-cuotas-tarjeta-credito',
     'calculadora-credito-consumo',
     'calculadora-permiso-circulacion',
-    'calculadora-credito-hipotecario',
-    'calculadora-costo-tag',
   ],
   'calculadora-costo-viaje': [
     'auto-electrico-vs-bencina',
     'calculadora-costo-tag',
-    'calculadora-permiso-circulacion',
-    'calculadora-multas-transito',
+    'calculadora-costo-mensual-auto',
     'peso-colombiano-a-peso-chileno',
     'peso-mexicano-a-peso-chileno',
     'boliviano-a-peso-chileno',
+    'calculadora-transferencia-auto-usado',
+    'calculadora-permiso-circulacion',
   ],
   'auto-electrico-vs-bencina': [
+    'calculadora-costo-mensual-auto',
     'calculadora-costo-viaje',
     'calculadora-cuenta-luz',
     'calculadora-credito-automotriz',
+    'calculadora-costo-tag',
   ],
   'calculadora-costo-tag': [
     'calculadora-costo-viaje',
-    'calculadora-permiso-circulacion',
+    'calculadora-costo-mensual-auto',
     'calculadora-multas-transito',
+    'calculadora-permiso-circulacion',
+    'calculadora-transferencia-auto-usado',
+  ],
+  'calculadora-transferencia-auto-usado': [
+    'calculadora-costo-mensual-auto',
+    'calculadora-permiso-circulacion',
+    'calculadora-credito-automotriz',
+    'calculadora-costo-tag',
+    'calculadora-costo-viaje',
+  ],
+  'calculadora-costo-mensual-auto': [
+    'calculadora-costo-viaje',
+    'calculadora-costo-tag',
+    'auto-electrico-vs-bencina',
+    'calculadora-transferencia-auto-usado',
+    'calculadora-permiso-circulacion',
     'calculadora-credito-automotriz',
   ],
 
   // Vivienda
   'calculadora-credito-hipotecario': [
+    'calculadora-arrendar-vs-comprar',
     'calculadora-uf-clp',
     'calculadora-subsidio-habitacional',
     'calculadora-contribuciones',
     'calculadora-costo-notaria',
+  ],
+  'calculadora-arrendar-vs-comprar': [
+    'calculadora-credito-hipotecario',
+    'calculadora-capacidad-credito-hipotecario',
+    'calculadora-reajuste-arriendo',
+    'calculadora-subsidio-arriendo',
+    'calculadora-contribuciones',
+    'calculadora-uf-clp',
   ],
   'calculadora-contribuciones': [
     'calculadora-credito-hipotecario',

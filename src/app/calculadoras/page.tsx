@@ -15,6 +15,9 @@ import type { Calculator } from '@/types/calculator';
 import { absoluteUrl } from '@/lib/site';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import CalculatorsCatalog, { type CatalogItem } from '@/components/home/CalculatorsCatalog';
+import InternalResourceLinks, {
+  CONSUMO_VIDA_DIARIA_LINKS,
+} from '@/components/seo/InternalResourceLinks';
 import JsonLd from '@/components/seo/JsonLd';
 import { collectionPageSchema, breadcrumbSchema } from '@/lib/seo/schema';
 import { CATEGORY_LABELS } from '@/lib/calculatorCategories';
@@ -101,6 +104,13 @@ export default function CalculadorasPage() {
       </section>
 
       <CalculatorsCatalog groups={groups} />
+
+      <InternalResourceLinks
+        links={CONSUMO_VIDA_DIARIA_LINKS}
+        title="Consumo, autos, viajes y vida diaria"
+        description="Acceso directo a nuestras calculadoras de consumo, autos, viajes, TAG, vivienda, estudios y salidas, más los precios de bencina en Chile."
+        className="container-base pb-10 md:pb-12"
+      />
 
       <section
         aria-labelledby="como-elegir-calculadora"

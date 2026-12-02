@@ -64,7 +64,7 @@ export default async function DolaresPesosPage() {
         <p>El euro observado de referencia es <strong>{money(v.values.euro)}</strong>. El conversor embebido también permite convertir euros a pesos chilenos y pesos a euros con el valor vigente.</p>
         <h2>Preguntas frecuentes</h2>
         {faqs.map((f) => <section key={f.question}><h3>{f.question}</h3><p>{f.answer}</p></section>)}
-        <p>También puedes abrir la <Link href="/calculadoras/calculadora-conversor-divisas">calculadora conversor de divisas</Link> completa o insertar el <Link href="/widget">widget gratuito de indicadores (UF, UTM y dólar)</Link> en tu sitio web.</p>
+        <p>También puedes abrir la <Link href="/calculadoras/calculadora-conversor-divisas">calculadora conversor de divisas</Link> completa, estimar el IVA y arancel de <Link href="/calculadoras/calculadora-compras-internacionales">compras internacionales en Temu, AliExpress, Shein o Amazon</Link>, consultar el <Link href="/valor-bencina-hoy">valor de la bencina hoy en Chile</Link> o insertar el <Link href="/widget">widget gratuito de indicadores (UF, UTM y dólar)</Link> en tu sitio web.</p>
       </section>
     </div>
   );

@@ -121,6 +121,14 @@ const IDS = [
   'imc',
   'descuentos',
   'notas-porcentajes',
+  'costo-tag',
+  'calculadora-cuotas-tarjeta-credito',
+  'calculadora-transferencia-auto-usado',
+  'calculadora-costo-mensual-auto',
+  'calculadora-arrendar-vs-comprar',
+  'calculadora-nota-para-aprobar',
+  'calculadora-asado-chileno',
+  'calculadora-dividir-cuenta',
 ];
 
 describe('getQuickAnswer', () => {

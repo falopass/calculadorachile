@@ -81,6 +81,13 @@ const idToModule = {
   'gratificacion-legal': 'gratificacion',
   'indemnizacion-anos-servicio': 'indemnizacion',
   'costo-empleado-pyme': 'costo-empleado',
+  'calculadora-cuotas-tarjeta-credito': 'cuotas-tarjeta-credito',
+  'calculadora-transferencia-auto-usado': 'transferencia-auto-usado',
+  'calculadora-costo-mensual-auto': 'costo-mensual-auto',
+  'calculadora-arrendar-vs-comprar': 'arrendar-vs-comprar',
+  'calculadora-nota-para-aprobar': 'nota-para-aprobar',
+  'calculadora-asado-chileno': 'asado-chileno',
+  'calculadora-dividir-cuenta': 'dividir-cuenta',
 };
 
 function findModuleForId(id) {

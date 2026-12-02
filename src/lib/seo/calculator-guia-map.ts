@@ -65,11 +65,14 @@ const EXPLICIT_MAP: Record<string, string> = {
   'calculadora-plusvalia': 'comprar-vivienda-chile',
   'calculadora-reajuste-arriendo': 'comprar-vivienda-chile',
   'calculadora-gastos-comunes': 'comprar-vivienda-chile',
+  'calculadora-arrendar-vs-comprar': 'comprar-vivienda-chile',
 
   // Vehículos (nueva guía pillar)
   'calculadora-permiso-circulacion': 'vehiculos-chile-permiso-multas',
   'calculadora-multas-transito': 'vehiculos-chile-permiso-multas',
   'calculadora-costo-tag': 'vehiculos-chile-permiso-multas',
+  'calculadora-transferencia-auto-usado': 'vehiculos-chile-permiso-multas',
+  'calculadora-costo-mensual-auto': 'vehiculos-chile-permiso-multas',
   'calculadora-credito-automotriz': 'credito-automotriz-chile',
 
   // Empresas
@@ -132,6 +135,7 @@ const SIN_GUIA_PILLAR = new Set([
   'calculadora-promedio-notas',
   'calculadora-escala-notas',
   'calculadora-notas-con-porcentajes',
+  'calculadora-nota-para-aprobar',
 ]);
 
 export function getGuiaForCalculator(calc: Calculator): Guia | null {
