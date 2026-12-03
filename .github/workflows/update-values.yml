@@ -1,10 +1,8 @@
 name: Actualizar valores oficiales
 
 on:
-  # 12:30 UTC ≈ 08:30/09:30 hora de Chile (depende de horario verano).
-  # La UF del día ya esta disponible para esa hora en BCentral/Mindicador.
-  schedule:
-    - cron: '30 12 * * *'
+  # Schedule desactivado por decisión del owner (dic 2026).
+  # Sigue disponible manualmente con workflow_dispatch.
   workflow_dispatch:
 
 permissions:
