@@ -34,6 +34,7 @@ import {
   AGUINALDO_PENSIONADOS_IPS_2026,
   ASIGNACION_FAMILIAR_2026,
   CONTRIBUCIONES_BIENES_RAICES,
+  JORNADA_LEGAL,
   PGU_2026,
   SEGURO_CESANTIA_BENEFICIOS,
   getIngresoMinimoVigente,
@@ -43,6 +44,7 @@ import { contextoHonorarios, formatTasa } from '@/lib/values/honorarios-anio';
 import { seoPesoArgentino } from '@/lib/calculations/peso-argentino-clp';
 import { seoDivisaViaje } from '@/lib/calculations/divisa-viaje-clp';
 import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
+import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIVA } from '@/lib/calculations/iva';
 
@@ -152,10 +154,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- BENEFICIOS LABORALES Y TÉRMINO DE CONTRATO ---
   'calculadora-finiquito': {
-    // E-026 estacional 09-11: CTR dic + puente cesantía (revert #176 preservado)
-    seoTitle: 'Calcular finiquito 2026: causal e indemnización', // 47
+    seoTitle: 'Calculadora finiquito 2026: fechas y AFC', // 40
     seoDescription:
-      'Calcula tu finiquito por causal y el seguro de cesantía antes del peak de diciembre. Indemnización, vacaciones proporcionales y simulador AFC.', // 142
+      'Calcula tu finiquito en Chile con fechas exactas, indemnización (tope 90 UF), vacaciones en zona extrema, renta variable 3 meses y descuento AFC.', // 145
   },
 
   'calculadora-indemnizacion-anos-servicio': {
@@ -177,10 +178,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-horas-extra': {
-    // Revert #176 preservado
-    seoTitle: 'Horas Extra 2026: calcula con jornada 42 horas', // 46
+    seoTitle: 'Calculadora horas extra: monto total 50%/100%', // 45
     seoDescription:
-      'Calcula tus horas extra en Chile 2026 con jornada de 42 h (Ley 40 Horas), recargo del 50% y festivos. Factor oficial DT en pesos.', // 132
+      'Calcula el monto total en pesos de tus horas extra según sueldo, cantidad de horas y recargo legal del 50% o pactado al 100% (jornada 42 h, DT).', // 144
   },
 
   'calculadora-asignacion-familiar': {
@@ -259,9 +259,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- CONVERSIONES E INDICADORES ECONÓMICOS ---
   'calculadora-uf-clp': {
-    seoTitle: 'UF a pesos hoy: conversor y tabla de montos', // 43, sin sufijo (title.absolute)
+    seoTitle: '1 UF a pesos chilenos: valor vigente y conversor',
     seoDescription:
-      'UF de hoy y tabla de UF a pesos: 1, 24, 100, 200, 1.000, 2.500, 3.000 y 6.000 UF con el valor oficial del día y dónde ver la UF de una fecha.', // 141
+      'Convierte 1 UF a pesos chilenos con el valor oficial del día. Tabla rápida de 1, 10, 90, 1.000 y 3.000 UF, y conversor inverso de pesos a UF.',
   },
 
   'calculadora-utm-clp': {
@@ -632,9 +632,17 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- SUELDO Y JORNADA ---
   'calculadora-sueldo-part-time': {
-    seoTitle: 'Sueldo part time 2026: mínimo por hora, 20 y 30 horas', // 53 (+15 sufijo plantilla = 68)
-    seoDescription:
-      'Calcula el sueldo mínimo part time 2026 según tus horas: tabla de 18 a 36 horas, valor hora y la regla de las 30 horas (DT).',
+    get seoTitle() {
+      const anio = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
+      return `Sueldo part time 20 y 30 horas ${anio}: mínimo`;
+    },
+    get seoDescription() {
+      const imm = getIngresoMinimoVigente();
+      const anio = imm.vigente_desde.slice(0, 4);
+      const pt20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
+      const pt30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
+      return `¿Cuánto gana un part time en Chile ${anio}? Mínimo legal: 20 h ${formatCLP(pt20)} y 30 h ${formatCLP(pt30)} (base ${formatCLP(imm.mensual)} / ${JORNADA_LEGAL.actual} h). Calcula tus horas.`;
+    },
   },
 
   'calculadora-factor-hora-extra': {

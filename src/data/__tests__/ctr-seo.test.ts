@@ -40,23 +40,17 @@ function indicatorValues(date: string): CurrentValues {
 }
 
 describe('metadata de páginas con alta impresión y bajo CTR', () => {
-  // Titles restaurados (revert CTR) que históricamente superan 60 con el
-  // sufijo de plantilla; el resto sigue acotado a 60.
-  const TITULOS_LARGOS_RESTAURADOS = new Set([
-    'calculadora-sueldo-part-time',
-    'calculadora-horas-extra',
-  ]);
   it.each([
-    ['calculadora-sueldo-part-time', /mínimo por hora, 20 y 30 horas/],
+    ['calculadora-sueldo-part-time', /Sueldo part time 20 y 30 horas/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
-    ['calculadora-uf-clp', /UF a pesos hoy/],
+    ['calculadora-uf-clp', /1 UF a pesos chilenos/],
     ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo 2026: \$553\.553 bruto =/],
     ['calculadora-iva', /Calculadora IVA 2026–27: agregar o quitar 19%/],
     ['calculadora-utm-clp', /UTM \w+ 2026: \$[\d.]+ \| UTM a pesos/],
     ['calculadora-sueldo-liquido', /Calculadora sueldo líquido: \$750\.000→/],
     ['calculadora-renta-liquida', /Renta Líquida Imponible vs sueldo líquido/],
     ['calculadora-ppm', /Calculadora PPM Chile 2026–2027: tasas y F29/],
-    ['calculadora-horas-extra', /Horas Extra 2026: calcula con jornada 42 horas/],
+    ['calculadora-horas-extra', /Calculadora horas extra: monto total 50%\/100%/],
     ['calculadora-factor-hora-extra', /Factor hora extra 40, 42, 44 y 45 h: tabla DT/],
     ['calculadora-contribuciones', /Contribuciones 2026–2027: avalúo SII y cuotas/],
     ['horas-extra-jornada-42-horas-chile-2026', /Ley 40 y 42 horas: normativa de horas extra/],
@@ -79,9 +73,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
         : `${metadata.title} | ${SITE_NAME}`;
 
     expect(title).toMatch(intent);
-    expect(title?.length).toBeLessThanOrEqual(
-      TITULOS_LARGOS_RESTAURADOS.has(slug) ? 70 : 60,
-    );
+    expect(title?.length).toBeLessThanOrEqual(60);
     if (slug === 'calculadora-utm-clp') {
       expect(metadata.description).toContain('1 UTM en');
     } else {

@@ -593,7 +593,7 @@ describe('getQuickAnswer', () => {
       vi.setSystemTime(new Date('2026-10-29T12:00:00-03:00'));
       if (INGRESO_MINIMO.mensual !== 553_553) return; // cambia con el IMM 2027
       const qa = getQuickAnswer('sueldo-part-time', CTX)!;
-      expect(qa.h1).toContain('30 horas');
+      expect(qa.h1).toContain('20 y 30 horas');
       expect(qa.lead).toContain('$263.597');
       expect(qa.lead).toContain('$395.395');
       expect(qa.shortAnswers).toHaveLength(2);
