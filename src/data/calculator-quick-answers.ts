@@ -1419,7 +1419,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       const r20 = calculateSueldoPartTime({ horasSemanales: 20 });
       const r30 = calculateSueldoPartTime({ horasSemanales: 30 });
       return {
-        h1: 'Sueldo part time 20 y 30 horas en Chile: mínimo legal y valor hora',
+        h1: 'Sueldo part time 30 horas: mínimo legal y valor hora',
         anchorId: 'respuesta-sueldo-part-time',
         ...withLinks([
           `Un trabajador part time de 20 horas gana como mínimo ${formatCLP(r20.minimoLegal)} brutos al mes y uno de 30 horas ${formatCLP(r30.minimoLegal)}, con el ingreso mínimo de ${formatCLP(INGRESO_MINIMO.mensual)} vigente desde el ${fechaLargaISO(INGRESO_MINIMO.vigente_desde)}. Con una jornada parcial de 30 horas o menos, el sueldo mínimo es proporcional (${formatCLP(INGRESO_MINIMO.mensual)} × horas ÷ ${JORNADA_LEGAL.actual}); con más de 30 y menos de ${JORNADA_LEGAL.actual} horas corresponde el mínimo íntegro (${formatCLP(INGRESO_MINIMO.mensual)}, `,

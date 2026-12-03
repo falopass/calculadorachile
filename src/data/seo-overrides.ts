@@ -33,7 +33,6 @@ import {
   AFP,
   AGUINALDO_PENSIONADOS_IPS_2026,
   ASIGNACION_FAMILIAR_2026,
-  JORNADA_LEGAL,
   SEGURO_CESANTIA_BENEFICIOS,
   getIngresoMinimoVigente,
 } from '@/lib/values/constants';
@@ -42,7 +41,6 @@ import { contextoHonorarios, formatTasa } from '@/lib/values/honorarios-anio';
 import { seoPesoArgentino } from '@/lib/calculations/peso-argentino-clp';
 import { seoDivisaViaje } from '@/lib/calculations/divisa-viaje-clp';
 import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
-import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIVA } from '@/lib/calculations/iva';
 
@@ -149,9 +147,10 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- BENEFICIOS LABORALES Y TÉRMINO DE CONTRATO ---
   'calculadora-finiquito': {
-    seoTitle: 'Calcular finiquito 2026: cálculo por causal en Chile', // 52
+    // E-026 estacional 09-11: CTR dic + puente cesantía
+    seoTitle: 'Calcular finiquito 2026: causal e indemnización', // 47
     seoDescription:
-      'Calcular finiquito 2026: cálculo de finiquito por causal con indemnización, vacaciones proporcionales y aviso previo. Ejemplos en pesos y fuentes DT.', // 149
+      'Calcula tu finiquito por causal y el seguro de cesantía antes del peak de diciembre. Indemnización, vacaciones proporcionales y simulador AFC.', // 142
   },
 
   'calculadora-indemnizacion-anos-servicio': {
@@ -168,14 +167,14 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // título y meta generados: cambian solos cuando se actualice INGRESO_MINIMO
   'calculadora-gratificacion-legal': {
-    seoTitle: `Gratificación ${TOPE_GRAT.anio}: tope ${formatCLP(TOPE_GRAT.anual)} al año`,
-    seoDescription: `Gratificación del art. 50: 25% de tus remuneraciones con tope anual de 4,75 ingresos mínimos (${formatCLP(TOPE_GRAT.anual)}). Tope mensual equivalente: ${formatCLP(TOPE_GRAT.mensual)}.`,
+    seoTitle: `Tope de gratificación ${TOPE_GRAT.anio}: ${formatCLP(TOPE_GRAT.mensual)} al mes`, // 43
+    seoDescription: `Tope de gratificación legal ${TOPE_GRAT.anio}: 4,75 ingresos mínimos al año, ${formatCLP(TOPE_GRAT.anual)} o ${formatCLP(TOPE_GRAT.mensual)} al mes. Calcula el 25% de tu sueldo${TOPE_GRAT.vigenteDesde === '2026-05-01' ? ' y revisa el cambio de 2027' : ''}.`, // 149 (con la frase del cambio)
   },
 
   'calculadora-horas-extra': {
-    seoTitle: 'Calcular horas extra 2026: valor hora con jornada 42 h', // 54
+    seoTitle: 'Horas Extra 2026: calcula con jornada 42 horas', // 48
     seoDescription:
-      'Cuánto te pagan por hora extra en 2026: valor hora con jornada de 42 h (Ley 21.561) y recargo mínimo del 50%, con el total en pesos. Gratis.', // 140
+      'Calcula tus horas extra en Chile 2026 con jornada de 42 h (Ley 40 Horas), recargo del 50% y festivos. Factor oficial DT en pesos.', // 132
   },
 
   'calculadora-asignacion-familiar': {
@@ -255,9 +254,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- CONVERSIONES E INDICADORES ECONÓMICOS ---
   'calculadora-uf-clp': {
-    seoTitle: '1 UF a pesos chilenos: valor vigente y conversor',
+    seoTitle: 'UF a pesos hoy: conversor y tabla de montos', // 43, sin sufijo (title.absolute)
     seoDescription:
-      'Convierte 1 UF a pesos chilenos con el valor oficial del día. Tabla rápida de 1, 10, 90, 1.000 y 3.000 UF, y conversor inverso de pesos a UF.',
+      'UF de hoy y tabla de UF a pesos: 1, 24, 100, 200, 1.000, 2.500, 3.000 y 6.000 UF con el valor oficial del día y dónde ver la UF de una fecha.', // 141
   },
 
   'calculadora-utm-clp': {
@@ -630,17 +629,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- SUELDO Y JORNADA ---
   'calculadora-sueldo-part-time': {
-    get seoTitle() {
-      const anio = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
-      return `Sueldo part time 20 y 30 horas ${anio}: mínimo`;
-    },
-    get seoDescription() {
-      const imm = getIngresoMinimoVigente();
-      const anio = imm.vigente_desde.slice(0, 4);
-      const pt20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
-      const pt30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
-      return `¿Cuánto gana un part time en Chile ${anio}? Mínimo legal: 20 h ${formatCLP(pt20)} y 30 h ${formatCLP(pt30)} (base ${formatCLP(imm.mensual)} / ${JORNADA_LEGAL.actual} h). Calcula tus horas.`;
-    },
+    seoTitle: 'Sueldo part time 2026: mínimo por hora, 20 y 30 horas', // 53 (+15 sufijo plantilla = 68)
+    seoDescription:
+      'Calcula el sueldo mínimo part time 2026 según tus horas: tabla de 18 a 36 horas, valor hora y la regla de las 30 horas (DT).',
   },
 
   'calculadora-factor-hora-extra': {
@@ -815,7 +806,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
   // E-027: guía nueva /guias/feriados-chile-2027 (H1 = guia.title).
   'feriados-chile-2027': {
-    seoTitle: 'Feriados 2027: irrenunciables y fines de semana largos',
+    seoTitle: 'Feriados 2027 en Chile: calendario e irrenunciables', // 51
     seoDescription:
       'Revisa los feriados de 2027 en Chile: fechas, día de la semana, cuáles son irrenunciables, los fines de semana largos y los feriados regionales.', // 144
   },

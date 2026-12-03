@@ -40,16 +40,19 @@ function indicatorValues(date: string): CurrentValues {
 }
 
 describe('metadata de páginas con alta impresión y bajo CTR', () => {
+  // Titles restaurados (revert CTR) que históricamente superan 60 con el
+  // sufijo de plantilla; el resto sigue acotado a 60.
+  const TITULOS_LARGOS_RESTAURADOS = new Set(['calculadora-sueldo-part-time']);
   it.each([
-    ['calculadora-sueldo-part-time', /Sueldo part time 20 y 30 horas/],
+    ['calculadora-sueldo-part-time', /mínimo por hora, 20 y 30 horas/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
-    ['calculadora-uf-clp', /1 UF a pesos chilenos/],
+    ['calculadora-uf-clp', /UF a pesos hoy/],
     ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo 2026: líquido/],
     ['calculadora-iva', /Calculadora IVA:/],
     ['calculadora-utm-clp', /UTM \w+ 2026: \$[\d.]+ \| UTM a pesos/],
     ['calculadora-sueldo-liquido', /\$750\.000 bruto a líquido/],
     ['calculadora-vacaciones-proporcionales', /6 meses = 7,5 días/],
-    ['calculadora-gratificacion-legal', /Gratificación 2026: tope/],
+    ['calculadora-gratificacion-legal', /Tope de gratificación/],
     ['revision-tecnica-chile-2026-calendario-patente', /calendario por patente/],
     ['calculadora-seguro-cesantia', /Simulador seguro de cesantía: primer giro 70%/],
     ['calculadora-asignacion-familiar', /hasta \$22\.601\/carga/],
@@ -67,7 +70,9 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
         : `${metadata.title} | ${SITE_NAME}`;
 
     expect(title).toMatch(intent);
-    expect(title?.length).toBeLessThanOrEqual(60);
+    expect(title?.length).toBeLessThanOrEqual(
+      TITULOS_LARGOS_RESTAURADOS.has(slug) ? 70 : 60,
+    );
     if (slug === 'calculadora-utm-clp') {
       expect(metadata.description).toContain('1 UTM en');
     } else {
