@@ -46,6 +46,7 @@ import {
   howToSchema,
 } from '@/lib/seo/schema';
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import { autoInterlinkGuideSections } from '@/lib/seo/auto-interlink';
 import { absoluteUrl } from '@/lib/site';
 import { AUTHOR, AUTHOR_INITIALS } from '@/lib/seo/author';
 import { guias, getGuiaBySlug, type Guia } from '@/data/guias';
@@ -261,6 +262,11 @@ export default async function GuiaPage({ params }: PageProps) {
     : null;
 
   const h2Sections = guia.sections.filter((s) => s.level === 2);
+  const { sections: linkedSections } = autoInterlinkGuideSections(guia.sections, {
+    currentPath: `/guias/${guia.slug}`,
+    maxLinksPerSection: 2,
+    maxLinksTotal: 6,
+  });
 
   return (
     <>
@@ -412,7 +418,7 @@ export default async function GuiaPage({ params }: PageProps) {
 
             {/* Secciones con iconos */}
             <div className="space-y-10 md:space-y-12">
-              {guia.sections.map((section) => {
+              {linkedSections.map((section) => {
                 const Icon = getSectionIcon(section.title);
                 const isH2 = section.level === 2;
 

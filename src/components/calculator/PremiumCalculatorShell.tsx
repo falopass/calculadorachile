@@ -25,8 +25,10 @@ import LegalNote from './LegalNote';
 import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import CrossDomainCta from './CrossDomainCta';
 import SitiazoLink from './SitiazoLink';
+import NextStepPartnerCard from './NextStepPartnerCard';
 import { isCvlistoCtaCalculator } from '@/lib/cvlisto';
 import { isSitiazoCtaCalculator } from '@/lib/sitiazo';
+import { isPartnerCalculatorId } from '@/lib/partners';
 import { trackEvents } from '@/lib/analytics';
 import { parseNumberInput } from '@/lib/parse-number-input';
 import type { CalculateFn } from '@/lib/calculations/load-calculator';
@@ -856,6 +858,9 @@ export default function PremiumCalculatorShell({
           )}
           {isSitiazoCtaCalculator(calculator.id) && (
             <SitiazoLink calculatorId={calculator.id} className="mt-5" />
+          )}
+          {isPartnerCalculatorId(calculator.id) && (
+            <NextStepPartnerCard calculatorId={calculator.id} className="mt-4" />
           )}
         </div>
       ) : null}

@@ -38,6 +38,7 @@ const footerLinks = {
     icon: Layers,
     links: [
       { href: '/valor-bencina-hoy', label: 'Valor bencina hoy' },
+      { href: '/permiso-circulacion', label: 'Permiso por comuna 2027' },
       { href: '/mes/actual', label: 'Calendario del mes actual' },
       { href: '/cesantia', label: 'Me despidieron / cesantía' },
       { href: '/blog', label: 'Blog' },

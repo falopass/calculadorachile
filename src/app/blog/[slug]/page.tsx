@@ -17,6 +17,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import ReadingProgress from '@/components/article/ReadingProgress';
 import { articleSchema, breadcrumbSchema, faqPageSchema } from '@/lib/seo/schema';
 import { buildPageMetadata, estimateWordCount, estimateReadingTime } from '@/lib/seo/metadata';
+import { injectContextualLinks } from '@/lib/seo/auto-interlink';
 import { absoluteUrl } from '@/lib/site';
 import { AUTHOR, AUTHOR_INITIALS } from '@/lib/seo/author';
 import { articles, getArticleBySlug } from '@/data/articles';
@@ -208,7 +209,12 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             {/* Estilos tipográficos: globals.css `.prose` (no hay plugin typography). */}
             <div
               className="prose min-w-0 max-w-none"
-              dangerouslySetInnerHTML={{ __html: article.content }}
+              dangerouslySetInnerHTML={{
+                __html: injectContextualLinks(article.content, {
+                  currentPath: `/blog/${article.slug}`,
+                  maxLinks: 4,
+                }).html,
+              }}
             />
           </div>
 

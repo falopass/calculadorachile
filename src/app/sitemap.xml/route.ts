@@ -53,6 +53,7 @@ export async function GET() {
     { loc: `${SITE_URL}/sitemap-mes.xml`, lastmod: mesLastMod ?? undefined },
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: blogLastMod ?? undefined },
     { loc: `${SITE_URL}/sitemap-datos.xml` },
+    { loc: `${SITE_URL}/sitemap-comunas.xml` },
   ]);
 
   return new Response(xml, {

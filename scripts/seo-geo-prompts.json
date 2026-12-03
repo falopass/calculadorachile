@@ -1,0 +1,247 @@
+[
+  {
+    "id": "uf-a-pesos-hoy",
+    "category": "indicadores",
+    "prompt": "¿Cuánto vale la UF hoy en Chile y cómo convertir UF a pesos chilenos?",
+    "targetPath": "/calculadoras/calculadora-uf-clp",
+    "mustContainFacts": ["UF", "Banco Central", "IPC"]
+  },
+  {
+    "id": "utm-valor-mes",
+    "category": "indicadores",
+    "prompt": "¿Cuál es el valor de la UTM en Chile este mes y para qué se usa en el SII?",
+    "targetPath": "/calculadoras/calculadora-utm-clp",
+    "mustContainFacts": ["UTM", "SII", "UTA"]
+  },
+  {
+    "id": "sueldo-liquido-descuentos",
+    "category": "laboral",
+    "prompt": "¿Cómo calcular el sueldo líquido desde el sueldo bruto en Chile con AFP, Fonasa y seguro de cesantía?",
+    "targetPath": "/calculadoras/calculadora-sueldo-liquido",
+    "mustContainFacts": ["10%", "7%", "AFP", "cesantía"]
+  },
+  {
+    "id": "sueldo-minimo-2026-liquido",
+    "category": "laboral",
+    "prompt": "¿Cuál es el sueldo mínimo en Chile 2026 y cuánto queda líquido después de descuentos?",
+    "targetPath": "/blog/sueldo-minimo-2026-calcular-liquido",
+    "mustContainFacts": ["Fonasa", "AFP", "bruto"]
+  },
+  {
+    "id": "sueldo-minimo-2027-reajuste",
+    "category": "laboral",
+    "prompt": "¿Cuándo sube el sueldo mínimo en Chile en 2027 y cómo queda el líquido?",
+    "targetPath": "/blog/sueldo-minimo-2027-reajuste-simular-liquido",
+    "mustContainFacts": ["2027", "sueldo mínimo", "líquido"]
+  },
+  {
+    "id": "sueldo-part-time-30-horas",
+    "category": "laboral",
+    "prompt": "¿Cuánto es el sueldo mínimo part-time de 30 horas en Chile y cuánto queda líquido?",
+    "targetPath": "/calculadoras/calculadora-sueldo-part-time",
+    "mustContainFacts": ["30", "horas", "proporcional"]
+  },
+  {
+    "id": "sueldo-part-time-20-horas",
+    "category": "laboral",
+    "prompt": "¿Cuánto pagan por trabajar part-time 20 horas semanales en Chile?",
+    "targetPath": "/blog/part-time-20-horas-sueldo-liquido",
+    "mustContainFacts": ["20 horas", "líquido", "AFP"]
+  },
+  {
+    "id": "finiquito-calculo-chile",
+    "category": "laboral",
+    "prompt": "¿Cómo calcular el finiquito laboral en Chile por necesidades de la empresa y qué incluye?",
+    "targetPath": "/calculadoras/calculadora-finiquito",
+    "mustContainFacts": ["indemnización", "vacaciones", "90 UF"]
+  },
+  {
+    "id": "finiquito-descuento-afc",
+    "category": "laboral",
+    "prompt": "¿Cuándo pueden descontar el aporte del empleador al Seguro de Cesantía (AFC) en el finiquito?",
+    "targetPath": "/blog/seguro-cesantia-finiquito-2026-afc",
+    "mustContainFacts": ["AFC", "finiquito", "artículo 161"]
+  },
+  {
+    "id": "seguro-cesantia-cuanto-paga",
+    "category": "laboral",
+    "prompt": "¿Cuánto paga el Seguro de Cesantía AFC mes a mes en Chile según tipo de contrato?",
+    "targetPath": "/calculadoras/calculadora-seguro-cesantia",
+    "mustContainFacts": ["70%", "AFC", "Solidario"]
+  },
+  {
+    "id": "licencia-medica-carencia",
+    "category": "laboral",
+    "prompt": "¿Cuántos días pagan en una licencia médica de menos de 11 días en Chile y cómo funciona la carencia?",
+    "targetPath": "/calculadoras/calculadora-licencia-medica",
+    "mustContainFacts": ["3 días", "11 días", "carencia"]
+  },
+  {
+    "id": "boleta-honorarios-retencion-2027",
+    "category": "tributario",
+    "prompt": "¿Cuál es la retención de la boleta de honorarios en Chile en 2026 y 2027 (16%) y cómo calcular el monto bruto?",
+    "targetPath": "/calculadoras/calculadora-boleta-honorarios",
+    "mustContainFacts": ["16%", "retención", "SII"]
+  },
+  {
+    "id": "iva-19-neto-bruto",
+    "category": "tributario",
+    "prompt": "¿Cómo sacar o agregar el IVA del 19% en Chile desde un precio neto o bruto?",
+    "targetPath": "/calculadoras/calculadora-iva",
+    "mustContainFacts": ["19%", "1,19", "SII"]
+  },
+  {
+    "id": "ppm-calculo-mensual",
+    "category": "tributario",
+    "prompt": "¿Cómo se calcula el PPM (Pago Provisional Mensual) en el Formulario 29 del SII?",
+    "targetPath": "/calculadoras/calculadora-ppm",
+    "mustContainFacts": ["PPM", "F29", "SII"]
+  },
+  {
+    "id": "afp-mas-barata-chile",
+    "category": "previsional",
+    "prompt": "¿Cuál es la AFP más barata de Chile según comisión mensual y cuánto se ahorra al cambiar?",
+    "targetPath": "/calculadoras/calculadora-comparador-afp",
+    "mustContainFacts": ["comisión", "AFP", "Superintendencia"]
+  },
+  {
+    "id": "horas-extra-42-horas",
+    "category": "laboral",
+    "prompt": "¿Cuál es el factor para calcular horas extra en Chile con jornada de 42 horas (Ley 40 Horas)?",
+    "targetPath": "/calculadoras/calculadora-horas-extra",
+    "mustContainFacts": ["42", "50%", "recargo"]
+  },
+  {
+    "id": "credito-cae-10-por-ciento-renta",
+    "category": "educacion",
+    "prompt": "¿Cómo calcular la cuota del Crédito CAE con el beneficio del 10% de la renta en Chile?",
+    "targetPath": "/calculadoras/calculadora-credito-cae",
+    "mustContainFacts": ["CAE", "10%", "UF"]
+  },
+  {
+    "id": "soap-2027-ley-jacinta",
+    "category": "vehiculos",
+    "prompt": "¿Qué cambia en el SOAP 2027 en Chile con la Ley Jacinta en coberturas y valores?",
+    "targetPath": "/calculadoras/calculadora-soap-2027",
+    "mustContainFacts": ["SOAP", "2027", "UF"]
+  },
+  {
+    "id": "permiso-circulacion-valor",
+    "category": "vehiculos",
+    "prompt": "¿Cómo calcular el permiso de circulación en Chile según tasación fiscal SII y plazo de pago?",
+    "targetPath": "/calculadoras/calculadora-permiso-circulacion",
+    "mustContainFacts": ["tasación", "UTM", "marzo"]
+  },
+  {
+    "id": "revision-tecnica-2027-patente",
+    "category": "vehiculos",
+    "prompt": "¿Cuándo me toca la revisión técnica 2027 en Chile según el último dígito de la patente?",
+    "targetPath": "/blog/revision-tecnica-chile-2027-calendario-patente",
+    "mustContainFacts": ["2027", "patente", "dígito"]
+  },
+  {
+    "id": "bono-mujer-trabajadora-monto",
+    "category": "beneficios",
+    "prompt": "¿Cuánto paga el Bono al Trabajo de la Mujer (BTM) en Chile y qué requisitos pide SENCE?",
+    "targetPath": "/calculadoras/calculadora-bono-mujer-trabajadora",
+    "mustContainFacts": ["SENCE", "tramo", "Bono"]
+  },
+  {
+    "id": "asignacion-familiar-tramos",
+    "category": "familia",
+    "prompt": "¿Cuáles son los tramos y montos de la Asignación Familiar en Chile por carga?",
+    "targetPath": "/calculadoras/calculadora-asignacion-familiar",
+    "mustContainFacts": ["tramo", "carga", "IPS"]
+  },
+  {
+    "id": "pgu-aumento-requisitos",
+    "category": "previsional",
+    "prompt": "¿Cuánto es el monto de la PGU en Chile y quiénes reciben el aumento de la reforma de pensiones?",
+    "targetPath": "/blog/pgu-aumento-septiembre-2026-75-anos",
+    "mustContainFacts": ["PGU", "IPS", "años"]
+  },
+  {
+    "id": "reajuste-arriendo-ipc-uf",
+    "category": "vivienda",
+    "prompt": "¿Cómo calcular el reajuste de arriendo por IPC o UF en Chile?",
+    "targetPath": "/calculadoras/calculadora-reajuste-arriendo",
+    "mustContainFacts": ["IPC", "arriendo", "INE"]
+  },
+  {
+    "id": "contribuciones-bienes-raices",
+    "category": "vivienda",
+    "prompt": "¿Cómo se calculan las contribuciones de bienes raíces en Chile y qué propiedades están exentas?",
+    "targetPath": "/calculadoras/calculadora-contribuciones",
+    "mustContainFacts": ["avalúo", "SII", "cuotas"]
+  },
+  {
+    "id": "credito-hipotecario-dividendo",
+    "category": "vivienda",
+    "prompt": "¿Cómo calcular el dividendo mensual de un crédito hipotecario en UF en Chile?",
+    "targetPath": "/calculadoras/calculadora-credito-hipotecario",
+    "mustContainFacts": ["UF", "dividendo", "tasa"]
+  },
+  {
+    "id": "patente-comercial-calculo",
+    "category": "empresas",
+    "prompt": "¿Cómo se calcula la patente comercial municipal en Chile según el capital propio tributario?",
+    "targetPath": "/calculadoras/calculadora-patente-comercial",
+    "mustContainFacts": ["capital propio", "UTM", "municipal"]
+  },
+  {
+    "id": "compras-internacionales-temu-shein",
+    "category": "tributario",
+    "prompt": "¿Cuánto impuesto pagan las compras internacionales en Temu, Shein o AliExpress al entrar a Chile?",
+    "targetPath": "/calculadoras/calculadora-compras-internacionales",
+    "mustContainFacts": ["19%", "6%", "IVA"]
+  },
+  {
+    "id": "feriados-chile-2027-calendario",
+    "category": "calendario",
+    "prompt": "¿Cuáles son todos los feriados 2027 en Chile y qué días son irrenunciables?",
+    "targetPath": "/guias/feriados-chile-2027",
+    "mustContainFacts": ["2027", "irrenunciable", "feriados"]
+  },
+  {
+    "id": "indemnizacion-anos-servicio-tope",
+    "category": "laboral",
+    "prompt": "¿Cuál es el tope legal de la indemnización por años de servicio en Chile (90 UF y 11 años)?",
+    "targetPath": "/calculadoras/calculadora-indemnizacion-anos-servicio",
+    "mustContainFacts": ["90 UF", "11", "indemnización"]
+  },
+  {
+    "id": "vacaciones-proporcionales-calculo",
+    "category": "laboral",
+    "prompt": "¿Cómo se calculan las vacaciones proporcionales en un finiquito en Chile (1,25 días por mes)?",
+    "targetPath": "/calculadoras/calculadora-vacaciones-proporcionales",
+    "mustContainFacts": ["1,25", "días hábiles", "vacaciones"]
+  },
+  {
+    "id": "gratificacion-legal-tope",
+    "category": "laboral",
+    "prompt": "¿Cómo se calcula la gratificación legal del 25% y cuál es el tope de 4,75 ingresos mínimos en Chile?",
+    "targetPath": "/calculadoras/calculadora-gratificacion-legal",
+    "mustContainFacts": ["25%", "4,75", "gratificación"]
+  },
+  {
+    "id": "impuesto-segunda-categoria-tramos",
+    "category": "tributario",
+    "prompt": "¿Desde qué sueldo se paga Impuesto Único de Segunda Categoría en Chile (13,5 UTM)?",
+    "targetPath": "/calculadoras/calculadora-impuesto-segunda-categoria",
+    "mustContainFacts": ["13,5 UTM", "SII", "tramo"]
+  },
+  {
+    "id": "pension-alimenticia-minimo-legal",
+    "category": "familia",
+    "prompt": "¿Cuál es el monto mínimo legal de la pensión de alimentos en Chile para 1 o más hijos?",
+    "targetPath": "/calculadoras/calculadora-pension-alimenticia",
+    "mustContainFacts": ["40%", "30%", "ingreso mínimo"]
+  },
+  {
+    "id": "transferencia-auto-usado-costo",
+    "category": "vehiculos",
+    "prompt": "¿Cuánto cuesta transferir un auto usado en Chile con el impuesto municipal del 1,5% y Registro Civil?",
+    "targetPath": "/calculadoras/calculadora-transferencia-auto-usado",
+    "mustContainFacts": ["1,5%", "Registro Civil", "tasación"]
+  }
+]
