@@ -44,6 +44,7 @@ describe('calculateSueldoDocente', () => {
       afp: 'habitat',
       saludTipo: 'fonasa',
       contratoIndefinido: false, // sin AFC trabajador, como el caso publicado
+      valorUTM: 72_440, // UTM nov-2026 del caso golden (evita drift al cambiar snapshot mensual)
     });
 
     expect(r.haberes.rbmn).toBe(904_656); // 20×19.992 + 24×21.034
