@@ -11,6 +11,11 @@ import { calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liqui
 import { calculateHorasExtra } from '@/lib/calculations/horas-extra';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
 import { UF } from '@/lib/values/constants';
+import { OCEANO_AZUL_METHODOLOGIES } from '@/data/oceano-azul-2027';
+import {
+  CREDITO_CAE_METHODOLOGY_V2,
+  FINIQUITO_METHODOLOGY_V2,
+} from '@/data/upgrades-bloque13-definitions';
 
 const EJ_SUELDO_INVERSO = calculateSueldoBrutoFromLiquido(1_000_000, {
   afp: 'habitat',
@@ -141,22 +146,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     },
   },
   finiquito: {
-    summary:
-      'Desglosa pagos pendientes, feriado e indemnizaciones según causal y antecedentes ingresados, sin decidir si la causal es jurídicamente correcta.',
-    calculationSteps: [
-      'Estima remuneración pendiente del último mes.',
-      'Calcula feriado legal, proporcional y acumulado declarado.',
-      'Determina aviso previo e indemnización por años cuando la causal seleccionada los contempla.',
-      'Aplica recargos o ajustes informados y suma los componentes.',
-    ],
-    assumptions: [
-      'La última remuneración y los años de servicio fueron declarados correctamente.',
-      'La causal seleccionada representa la comunicación formal del empleador.',
-    ],
-    limitations: [
-      'No valida cotizaciones, reserva de derechos ni legalidad del despido.',
-      'Bonos variables, AFC, topes y convenios pueden requerir revisión documental.',
-    ],
+    ...FINIQUITO_METHODOLOGY_V2,
     workedExample: {
       title: 'Ejemplo: Despido por Necesidades de la Empresa (3 años de servicio)',
       inputs: [
@@ -730,18 +720,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
   },
   'credito-cae': {
-    summary: 'Simula cuota y costo del CAE desde saldo, tasa, plazo y condiciones declaradas.',
-    calculationSteps: [
-      'Toma el saldo financiado y la tasa ingresada.',
-      'Calcula la cuota financiera para el plazo seleccionado.',
-      'Compara la cuota con opciones de rebaja o suspensión cuando se solicitan.',
-      'Muestra costo total estimado.',
-    ],
-    assumptions: ['Saldo, tasa y estado de pago fueron informados correctamente.'],
-    limitations: [
-      'No consulta deuda bancaria, TGR ni Comisión Ingresa.',
-      'Beneficios, mora, reprogramaciones y cobranza deben verificarse en canales oficiales.',
-    ],
+    ...CREDITO_CAE_METHODOLOGY_V2,
   },
   'credito-automotriz': {
     summary: 'Simula una cuota fija desde precio, pie, tasa y plazo, separando capital e interés.',
@@ -2316,5 +2295,11 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       development: ['Propina 10%: $6.000', 'Total con propina: $66.000', '$66.000 ÷ 4 = $16.500 por persona'],
       result: 'Cada persona paga $16.500 (sin excedente de redondeo).',
     },
+  },
+  'bono-mujer-trabajadora': {
+    ...OCEANO_AZUL_METHODOLOGIES['bono-mujer-trabajadora'],
+  },
+  'soap-2027': {
+    ...OCEANO_AZUL_METHODOLOGIES['soap-2027'],
   },
 };

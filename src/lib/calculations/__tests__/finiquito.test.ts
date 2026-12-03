@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { calculateFiniquito, type FiniquitoInput } from '../finiquito';
+import {
+  calculateFiniquito,
+  calcularAntiguedadExacta,
+  finiquitoToResults,
+  type FiniquitoInput,
+} from '../finiquito';
 import { INDEMNIZACION, UF } from '@/lib/values/constants';
 
 describe('calculateFiniquito', () => {
@@ -15,8 +20,6 @@ describe('calculateFiniquito', () => {
   describe('indemnización por años de servicio', () => {
     it('debería calcular indemnización para despido', () => {
       const result = calculateFiniquito(inputBase);
-      // 5 años * 30 días = 150 días
-      // 150 días * (1000000 / 30) = 5000000
       expect(result.indemnizacion).toBe(5000000);
     });
 
@@ -35,8 +38,6 @@ describe('calculateFiniquito', () => {
     it('debería aplicar tope de 11 años', () => {
       const input = { ...inputBase, añosTrabajados: 15 };
       const result = calculateFiniquito(input);
-      // 11 años * 30 días = 330 días
-      // 330 días * (1000000 / 30) = 11000000
       expect(result.indemnizacion).toBe(11000000);
       expect(result.desglose.añosIndemnizacion).toBe(11);
     });
@@ -45,16 +46,12 @@ describe('calculateFiniquito', () => {
   describe('vacaciones proporcionales', () => {
     it('debería calcular vacaciones proporcionales', () => {
       const result = calculateFiniquito(inputBase);
-      // 5 años * 12 meses + 6 meses = 66 meses
-      // (15 días / 12) * 66 = 82.5 días + 5 días pendientes = 87.5 días
-      // 87.5 días * (1000000 / 30) = 2916666.67 -> 2916667
       expect(result.vacacionesProporcionales).toBeGreaterThan(0);
     });
 
     it('debería manejar meses trabajados 0', () => {
       const input = { ...inputBase, añosTrabajados: 0, mesesTrabajados: 0 };
       const result = calculateFiniquito(input);
-      // Solo días pendientes: 5 días * (1000000 / 30) = 166666.67 -> 166667
       expect(result.vacacionesProporcionales).toBe(166667);
     });
 
@@ -81,8 +78,14 @@ describe('calculateFiniquito', () => {
   describe('total finiquito', () => {
     it('debería sumar todos los componentes', () => {
       const result = calculateFiniquito(inputBase);
-      const suma = result.indemnizacion + result.vacacionesProporcionales + result.gratificacionProporcional;
+      const suma =
+        result.indemnizacion +
+        result.vacacionesProporcionales +
+        result.gratificacionProporcional;
       expect(result.totalFiniquito).toBe(suma);
+      expect(result.totalFiniquitoBruto).toBe(suma);
+      expect(result.totalLiquidoARecibir).toBe(suma);
+      expect(result.descuentoAporteEmpleadorAfc).toBe(0);
     });
 
     it('debería incluir el último sueldo en el resultado', () => {
@@ -150,7 +153,6 @@ describe('calculateFiniquito', () => {
         diasVacacionesPendientes: 0,
         mesesTrabajados: 0,
       });
-      // 5 años × 30 días × (1.000.000/30) = 5.000.000
       expect(r.indemnizacion).toBe(5_000_000);
       expect(r.multaArt168).toBe(2_500_000);
       expect(r.recargoArt168Pct).toBe(50);
@@ -191,6 +193,7 @@ describe('calculateFiniquito', () => {
         incluyeAvisoPrevio: true,
       });
       expect(r.indemnizacionAvisoPrevio).toBe(Math.round(topeMensual));
+      expect(r.tope90UFAplicado).toBe(true);
     });
   });
 
@@ -256,7 +259,6 @@ describe('feriado proporcional en días corridos con fecha de término (DT w3-ar
 
   it('término el 20-10-2026 con 4 meses: 5 días hábiles = 7 días corridos = $186.667', () => {
     const r = calculateFiniquito({ ...casoVigia, fechaTermino: '2026-10-20' });
-    // 4 × 1,25 = 5 días hábiles desde el miércoles 21-10: 21, 22, 23, (sáb 24, dom 25), 26, 27.
     expect(r.desglose.diasVacaciones).toBe(7);
     expect(r.desglose.feriadoEnDiasCorridos).toBe(true);
     expect(r.vacacionesProporcionales).toBe(186_667);
@@ -281,9 +283,184 @@ describe('feriado proporcional en días corridos con fecha de término (DT w3-ar
   });
 
   it('suma también un feriado nacional: término el 30-10-2026, 4 meses', () => {
-    // 5 hábiles desde el sáb 31-10 (feriado): 31, 1 (dom, feriado), 2, 3, 4, 5, 6 = 7 corridos.
     const r = calculateFiniquito({ ...casoVigia, fechaTermino: '2026-10-30' });
     expect(r.desglose.diasVacaciones).toBe(7);
     expect(r.vacacionesProporcionales).toBe(186_667);
+  });
+});
+
+describe('Finiquito 2.0 — fechas exactas, zona extrema, renta variable 3m y descuento AFC', () => {
+  it('fechas exactas: 3 años y exactamente 6 meses (<= 6m) cuenta como 3 años', () => {
+    const ant = calcularAntiguedadExacta('2023-03-01', '2026-09-01');
+    expect(ant).toEqual({ anios: 3, meses: 6, dias: 0 });
+
+    const r = calculateFiniquito({
+      ultimoSueldo: 1_000_000,
+      fechaIngreso: '2023-03-01',
+      fechaTermino: '2026-09-01',
+      causaTermino: 'necesidades_empresa',
+      tieneGratificacion: false,
+    });
+    expect(r.desglose.calculadoPorFechasExactas).toBe(true);
+    expect(r.desglose.añosIndemnizacion).toBe(3);
+    expect(r.indemnizacion).toBe(3_000_000);
+    // 6 meses × 1,25 = 7,5 días hábiles proporcionales
+    expect(r.desglose.diasVacacionesHabiles).toBe(7.5);
+    expect(r.desglose.feriadoEnDiasCorridos).toBe(true);
+  });
+
+  it('fechas exactas: 3 años, 6 meses y 1 día (> 6m) cuenta como 4 años (Art. 163)', () => {
+    const r = calculateFiniquito({
+      ultimoSueldo: 1_000_000,
+      fechaIngreso: '2023-03-01',
+      fechaTermino: '2026-09-02',
+      causaTermino: 'necesidades_empresa',
+      tieneGratificacion: false,
+    });
+    expect(r.desglose.añosIndemnizacion).toBe(4);
+    expect(r.indemnizacion).toBe(4_000_000);
+  });
+
+  it('fechas exactas: contrato desde 14-ago-1981 aplica tope 11 años; anterior no tiene tope', () => {
+    const conTope = calculateFiniquito({
+      ultimoSueldo: 1_000_000,
+      fechaIngreso: '2010-01-01',
+      fechaTermino: '2026-06-01',
+      causaTermino: 'necesidades_empresa',
+      tieneGratificacion: false,
+    });
+    expect(conTope.desglose.tope11AniosAplicable).toBe(true);
+    expect(conTope.desglose.añosIndemnizacion).toBe(11);
+    expect(conTope.indemnizacion).toBe(11_000_000);
+
+    const sinTope = calculateFiniquito({
+      ultimoSueldo: 1_000_000,
+      fechaIngreso: '1980-06-01',
+      fechaTermino: '1996-06-01', // 16 años
+      causaTermino: 'necesidades_empresa',
+      tieneGratificacion: false,
+    });
+    expect(sinTope.desglose.tope11AniosAplicable).toBe(false);
+    expect(sinTope.desglose.añosIndemnizacion).toBe(16);
+    expect(sinTope.indemnizacion).toBe(16_000_000);
+  });
+
+  it('zona extrema (Art. 67 CdT): devenga 20 días hábiles anuales en vez de 15', () => {
+    const normal = calculateFiniquito({
+      ultimoSueldo: 900_000,
+      añosTrabajados: 2,
+      mesesTrabajados: 6,
+      causaTermino: 'renuncia',
+      tieneGratificacion: false,
+      zonaExtrema: false,
+    });
+    const extrema = calculateFiniquito({
+      ultimoSueldo: 900_000,
+      añosTrabajados: 2,
+      mesesTrabajados: 6,
+      causaTermino: 'renuncia',
+      tieneGratificacion: false,
+      zonaExtrema: true,
+    });
+    // 6 meses normal: 7,5 días × $30.000 = $225.000
+    // 6 meses zona extrema: 10 días × $30.000 = $300.000
+    expect(normal.diasFeriadoAnuales).toBe(15);
+    expect(normal.desglose.diasVacacionesHabiles).toBe(7.5);
+    expect(normal.vacacionesProporcionales).toBe(225_000);
+
+    expect(extrema.zonaExtrema).toBe(true);
+    expect(extrema.diasFeriadoAnuales).toBe(20);
+    expect(extrema.desglose.diasVacacionesHabiles).toBe(10);
+    expect(extrema.vacacionesProporcionales).toBe(300_000);
+  });
+
+  it('renta variable 3 meses (Art. 172 CdT): promedia últimas 3 remuneraciones y respeta tope 90 UF', () => {
+    // Promedio bajo tope 90 UF: ($1.000.000 + $1.400.000 + $1.200.000) / 3 = $1.200.000
+    const bajoTope = calculateFiniquito({
+      ultimoSueldo: 900_000,
+      remuneracionMes1: 1_000_000,
+      remuneracionMes2: 1_400_000,
+      remuneracionMes3: 1_200_000,
+      añosTrabajados: 4,
+      mesesTrabajados: 0,
+      causaTermino: 'necesidades_empresa',
+      tieneGratificacion: false,
+      valorUF: 40_000,
+    });
+    expect(bajoTope.promedioRentaVariable3m).toBe(1_200_000);
+    expect(bajoTope.tope90UFAplicado).toBe(false);
+    expect(bajoTope.indemnizacion).toBe(4_800_000);
+
+    // Promedio sobre tope 90 UF ($40.000 × 90 = $3.600.000): ($4.000.000 + $4.500.000 + $5.000.000)/3 = $4.500.000
+    const sobreTope = calculateFiniquito({
+      ultimoSueldo: 4_000_000,
+      remuneracionMes1: 4_000_000,
+      remuneracionMes2: 4_500_000,
+      remuneracionMes3: 5_000_000,
+      añosTrabajados: 3,
+      mesesTrabajados: 0,
+      causaTermino: 'necesidades_empresa',
+      tieneGratificacion: false,
+      valorUF: 40_000,
+    });
+    expect(sobreTope.promedioRentaVariable3m).toBe(4_500_000);
+    expect(sobreTope.tope90UFAplicado).toBe(true);
+    expect(sobreTope.baseIndemnizacionTopeada).toBe(3_600_000);
+    expect(sobreTope.indemnizacion).toBe(10_800_000);
+  });
+
+  it('descuento aporte empleador AFC (Art. 13 Ley 19.728): aplica SOLO en Art. 161 con tope indemnización', () => {
+    // Caso 1: Art. 161 (necesidades_empresa), aporte AFC menor que indemnización
+    const r161 = calculateFiniquito({
+      ultimoSueldo: 1_000_000,
+      añosTrabajados: 4,
+      mesesTrabajados: 0,
+      causaTermino: 'necesidades_empresa',
+      tieneGratificacion: false,
+      diasVacacionesPendientes: 6, // 6 × $33.333,33 = $200.000
+      aporteEmpleadorAfc: 850_000,
+    });
+    expect(r161.indemnizacion).toBe(4_000_000);
+    expect(r161.totalFiniquitoBruto).toBe(4_200_000);
+    expect(r161.descuentoAporteEmpleadorAfc).toBe(850_000);
+    expect(r161.totalLiquidoARecibir).toBe(3_350_000);
+    expect(r161.totalFiniquito).toBe(3_350_000);
+
+    const rows = finiquitoToResults(r161);
+    expect(rows[0].label).toBe('Total líquido a recibir');
+    expect(rows[0].value).toBe(3_350_000);
+    expect(rows[1].label).toContain('Finiquito bruto');
+    expect(rows[1].value).toBe(4_200_000);
+    expect(rows[2].label).toContain('Descuento aporte empleador AFC');
+    expect(rows[2].value).toBe(850_000);
+
+    // Caso 2: Aporte AFC supera la indemnización → tope = indemnización (nunca toca vacaciones ni queda negativo)
+    const rTope = calculateFiniquito({
+      ultimoSueldo: 1_000_000,
+      añosTrabajados: 1,
+      mesesTrabajados: 0,
+      causaTermino: 'necesidades_empresa',
+      tieneGratificacion: false,
+      diasVacacionesPendientes: 6, // $200.000
+      aporteEmpleadorAfc: 2_500_000,
+    });
+    expect(rTope.indemnizacion).toBe(1_000_000);
+    expect(rTope.descuentoAporteEmpleadorAfc).toBe(1_000_000);
+    expect(rTope.totalLiquidoARecibir).toBe(200_000);
+
+    // Caso 3: Renuncia, mutuo acuerdo o despido genérico → descuento AFC = 0
+    for (const causal of ['renuncia', 'mutuo_acuerdo', 'vencimiento_plazo', 'despido'] as const) {
+      const rOtro = calculateFiniquito({
+        ultimoSueldo: 1_000_000,
+        añosTrabajados: 4,
+        mesesTrabajados: 0,
+        causaTermino: causal,
+        tieneGratificacion: false,
+        diasVacacionesPendientes: 6,
+        aporteEmpleadorAfc: 850_000,
+      });
+      expect(rOtro.descuentoAporteEmpleadorAfc).toBe(0);
+      expect(rOtro.totalLiquidoARecibir).toBe(rOtro.totalFiniquitoBruto);
+    }
   });
 });

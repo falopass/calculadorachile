@@ -73,6 +73,7 @@ const IDS = [
   'gratificacion-legal',
   'impuesto-herencia',
   'impuesto-segunda-categoria',
+  'ppm',
   'renta-liquida',
   'sueldo-liquido',
   'horas-extra',
@@ -129,6 +130,8 @@ const IDS = [
   'calculadora-nota-para-aprobar',
   'calculadora-asado-chileno',
   'calculadora-dividir-cuenta',
+  'bono-mujer-trabajadora',
+  'soap-2027',
 ];
 
 describe('getQuickAnswer', () => {
@@ -263,11 +266,37 @@ describe('getQuickAnswer', () => {
     expect(getQuickAnswer('plusvalia', CTX)!.lead).toContain('8.000 UF');
   });
 
-  it('IVA: neto 100.000 → IVA 19.000 y total 119.000', () => {
+  it('IVA: neto 100.000 → IVA 19.000 y total 119.000, más 3 fórmulas y shortAnswers', () => {
     const qa = getQuickAnswer('iva', CTX);
     expect(qa).not.toBeNull();
+    expect(qa!.h1).toContain('IVA Chile 19%');
+    expect(qa!.anchorId).toBe('como-calcular-iva-chile-19');
+    expect(qa!.shortAnswers).toHaveLength(3);
+    expect(qa!.topTable!.rows).toHaveLength(3);
     const row = qa!.example!.rows.find((r) => r[0] === '$100.000');
     expect(row).toEqual(['$100.000', '$19.000', '$119.000']);
+  });
+
+  it('PPM: respuesta directa con tasas SII, F29 y tabla de ejemplos', () => {
+    const qa = getQuickAnswer('ppm', CTX);
+    expect(qa).not.toBeNull();
+    expect(qa!.anchorId).toBe('como-calcular-ppm-chile-f29');
+    expect(qa!.lead).toContain('Formulario 29');
+    expect(qa!.shortAnswers!.length).toBeGreaterThanOrEqual(2);
+    expect(qa!.topTable!.rows.length).toBeGreaterThanOrEqual(3);
+    expect(qa!.example!.rows.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('renta-liquida diferencia RLI del sueldo líquido y enlaza a calculadora-sueldo-liquido', () => {
+    const qa = getQuickAnswer('renta-liquida', CTX);
+    expect(qa).not.toBeNull();
+    expect(qa!.lead).toContain('Renta Líquida Imponible');
+    expect(
+      qa!.leadParts?.some(
+        (p) => typeof p !== 'string' && p.href === '/calculadoras/calculadora-sueldo-liquido',
+      ),
+    ).toBe(true);
+    expect(qa!.shortAnswers?.length).toBeGreaterThanOrEqual(2);
   });
 
   it('cada entrada tiene lead no vacío y filas no vacías', () => {

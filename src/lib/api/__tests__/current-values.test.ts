@@ -289,7 +289,7 @@ describe('fecha normalizada + vigencia/título', () => {
       ),
     ).toBe(true);
     expect(buildLiveValueTitle('uf', 40999.93, new Date(fecha), NOW)).toBe(
-      'Valor UF hoy: $40.999,93 (23-09-2026) | UF a pesos',
+      'Valor UF hoy: $40.999,93 (23-09-2026) | 1 UF a pesos',
     );
   });
 
@@ -303,7 +303,7 @@ describe('fecha normalizada + vigencia/título', () => {
       ),
     ).toBe(true);
     expect(buildLiveValueTitle('utm', 71721, new Date(fecha), NOW)).toBe(
-      'UTM de septiembre 2026: $71.721 (SII)',
+      'UTM septiembre 2026: $71.721 | UTM a pesos',
     );
   });
 

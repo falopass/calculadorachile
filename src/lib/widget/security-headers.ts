@@ -1,6 +1,19 @@
 export const EMBED_HEADERS_SOURCE = '/embed/:path*';
 export const SITE_HEADERS_SOURCE = '/((?!embed(?:/|$)).*)';
 
+export const EMBED_WIDGET_PATHS = [
+  '/embed/indicadores',
+  '/embed/proximo-feriado',
+  '/embed/honorarios',
+  '/embed/sueldo-minimo',
+  '/embed/reajuste-arriendo',
+  '/embed/cuenta-luz',
+] as const;
+
+export function isEmbedPath(pathname: string): boolean {
+  return /^\/embed(?:\/|$)/.test(pathname);
+}
+
 export const WIDGET_HEADER_NAMES = {
   frame: 'X-Frame-Options',
   csp: 'Content-Security-Policy',

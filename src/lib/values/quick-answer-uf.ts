@@ -14,6 +14,8 @@ import { FALLBACK_VALUES } from '@/lib/values/fallback';
 export const LIVE_UF_QUICK_ANSWER_SLUGS: ReadonlySet<string> = new Set([
   'calculadora-indemnizacion-anos-servicio',
   'calculadora-arrendar-vs-comprar',
+  'calculadora-soap-2027',
+  'calculadora-credito-cae',
 ]);
 
 /**

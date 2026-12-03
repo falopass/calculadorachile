@@ -23,16 +23,55 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Limita stale-while-revalidate emitido por Next.js 15 en rutas ISR
+  // (el default es 1 año) para evitar servir indicadores atrasados.
+  expireTime: 1800,
 
   async headers() {
     // Matchers mutuamente excluyentes; /embed nunca hereda X-Frame-Options.
-    return getWidgetSecurityHeaderRules({
-      allowLocalDevelopment: process.env.NODE_ENV === 'development',
-    });
+    return [
+      ...getWidgetSecurityHeaderRules({
+        allowLocalDevelopment: process.env.NODE_ENV === 'development',
+      }),
+      // Conversores con cambio diario (UF y divisas): acotar CDN-Cache-Control
+      // para evitar que Cloudflare retenga respuestas stale de OpenNext (30 días).
+      {
+        source: '/calculadoras/:slug(calculadora-uf-clp|calculadora-conversor-divisas)',
+        headers: [
+          {
+            key: 'CDN-Cache-Control',
+            value: 'public, s-maxage=900, stale-while-revalidate=300',
+          },
+        ],
+      },
+      // Sitemaps XML: evitar SWR de 30 días de OpenNext para que Googlebot/Bingbot
+      // lean siempre las nuevas URLs apenas se despliega e invoca IndexNow.
+      {
+        source: '/:sitemap(sitemap\\.xml|sitemap-[a-z-]+\\.xml)',
+        headers: [
+          {
+            key: 'CDN-Cache-Control',
+            value: 'public, s-maxage=1800, stale-while-revalidate=300',
+          },
+        ],
+      },
+    ];
   },
 
   async redirects() {
     return [
+      // Higiene de dominio canónico: consolidar www → apex con 301 permanente.
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.calculadorachile.cl',
+          },
+        ],
+        destination: 'https://calculadorachile.cl/:path*',
+        statusCode: 301,
+      },
       {
         source: '/blog/tope-imponible-89-9-uf-explicado',
         destination: '/blog/tope-imponible-2026',

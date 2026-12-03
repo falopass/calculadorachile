@@ -166,9 +166,10 @@ export default async function GuiaPage({ params }: PageProps) {
 
   const url = absoluteUrl(`/guias/${guia.slug}`);
 
-  const embeddedCalculator = guia.embedCalculatorId
-    ? calculators.find((c) => c.id === guia.embedCalculatorId)
-    : undefined;
+  const embeddedCalculator =
+    guia.embedCalculatorId && guia.slug !== 'sueldo-liquido-chile'
+      ? calculators.find((c) => c.id === guia.embedCalculatorId)
+      : undefined;
   const relatedCalcs = guia.relatedCalculators
     .map((s) => calculators.find((c) => c.slug === s))
     .filter((c): c is NonNullable<typeof c> => c !== undefined && !c.noIndex);
@@ -372,6 +373,40 @@ export default async function GuiaPage({ params }: PageProps) {
 
             {/* Dashboard de indicadores (solo guía de indicadores) */}
             {isIndicatorGuide(guia.slug) && <IndicatorDashboard />}
+
+            {guia.slug === 'sueldo-liquido-chile' && (
+              <div className="mb-10 rounded-2xl border border-[var(--color-primary-100)] bg-[var(--surface)] p-6 shadow-sm">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-muted)] text-[var(--accent)]">
+                      <Calculator className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--foreground)]">
+                        ¿Quieres pasar tu sueldo bruto a líquido con tus propios datos?
+                      </p>
+                      <p className="mt-1 text-sm text-[var(--foreground-secondary)]">
+                        Simula tus descuentos de AFP, Fonasa o Isapre, seguro de cesantía e
+                        impuesto único en la{' '}
+                        <Link
+                          href="/calculadoras/calculadora-sueldo-liquido"
+                          className="font-semibold text-[var(--accent)] underline underline-offset-2 hover:opacity-80"
+                        >
+                          calculadora de sueldo líquido
+                        </Link>
+                        .
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href="/calculadoras/calculadora-sueldo-liquido"
+                    className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  >
+                    Ir a la calculadora
+                  </Link>
+                </div>
+              </div>
+            )}
 
             {embeddedCalculator && <EmbeddedCalculator calculator={embeddedCalculator} />}
 

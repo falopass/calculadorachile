@@ -1,8 +1,9 @@
 // ============================================
 // Tests de boleta de honorarios (Ley 21.133 — calendario retención)
 // ----------------------------------------------
-// Verifica calendario de tasas 2025-2028, que no hay exención (E-028),
-// y que líquido = bruto - retención (sin doble descuento).
+// Verifica calendario de tasas 2025-2028, soporte explícito `anio` 2026/2027/2028
+// en ambos sentidos, comparativa 2026 vs 2027, sin exención (E-028),
+// y retrocompatibilidad completa.
 // ============================================
 
 import { describe, it, expect } from 'vitest';
@@ -43,7 +44,6 @@ describe('calculateBoletaHonorarios', () => {
   });
 
   it('E-028/E-053: default = año vigente hasta 01-01; dual + opción 2027 solo desde dic', () => {
-    // Nov-2026: título simple, selector 2026, tasa 15,25% (no adelantar 2027)
     const nov = contextoHonorarios(new Date('2026-11-15T15:00:00Z'));
     expect(nov.anio).toBe(2026);
     expect(nov.anioSelector).toBe(2026);
@@ -56,7 +56,6 @@ describe('calculateBoletaHonorarios', () => {
     expect(rNov.tasaRetencion).toBe(15.25);
     expect(rNov.retencion).toBe(152_500);
 
-    // 01-12-2026 00:30 Chile: dual title + opción 2027, default sigue 2026
     const dic = contextoHonorarios(new Date('2026-12-01T03:30:00Z'));
     expect(dic.modoCambioDeAnio).toBe(true);
     expect(dic.anioSelector).toBe(2026);
@@ -68,13 +67,11 @@ describe('calculateBoletaHonorarios', () => {
     expect(rDic.tasaRetencion).toBe(15.25);
     expect(rDic.retencion).toBe(152_500);
 
-    // 31-12-2026 22:00 Chile = 01-01-2027 01:00 UTC: sigue 2026 en Chile
     const fin = contextoHonorarios(new Date('2027-01-01T01:00:00Z'));
     expect(fin.anio).toBe(2026);
     expect(fin.anioSelector).toBe(2026);
     expect(fin.modoCambioDeAnio).toBe(true);
 
-    // Ene-2027: tasa 16%, sin dual
     const ene = contextoHonorarios(new Date('2027-01-10T15:00:00Z'));
     expect(ene.anio).toBe(2027);
     expect(ene.anioSelector).toBe(2027);
@@ -87,7 +84,6 @@ describe('calculateBoletaHonorarios', () => {
     expect(rEne.tasaRetencion).toBe(16);
     expect(rEne.retencion).toBe(160_000);
 
-    // dic-2028: no hay 2029 en el calendario → sin modo cambio de año
     const dic28 = contextoHonorarios(new Date('2028-12-10T15:00:00Z'));
     expect(dic28.modoCambioDeAnio).toBe(false);
     expect(dic28.anioSelector).toBe(2028);
@@ -97,7 +93,6 @@ describe('calculateBoletaHonorarios', () => {
   it('NO descuenta cotizaciones adicionales fuera de la retención', () => {
     const monto = 2_000_000;
     const r = calculateBoletaHonorarios({ montoBruto: monto, ano: 2026 });
-    // Líquido debe ser exactamente bruto - retención (sin más descuentos)
     expect(r.montoLiquido).toBe(monto - r.retencion);
   });
 
@@ -107,7 +102,6 @@ describe('calculateBoletaHonorarios', () => {
       ano: 2026,
       calcularPPM: true,
     });
-    // Para 2026 el componente "impuesto_renta" es 10% sobre el bruto.
     expect(r.ppmAsociado).toBe(100_000);
   });
 
@@ -198,14 +192,14 @@ describe('calculateBoletaHonorarios — modo liquido-a-bruto (E-039)', () => {
   });
 
   it('ida y vuelta: bruto calculado devuelve el líquido original ±$1', () => {
-    for (const ano of [2026, 2027] as const) {
+    for (const anio of [2026, 2027, 2028] as const) {
       for (const liquido of [50_000, 84_000, 84_750, 123_456, 500_000, 999_999, 1_234_567]) {
         const ida = calculateBoletaHonorarios({
           montoBruto: liquido,
-          ano,
+          anio,
           modo: 'liquido-a-bruto',
         });
-        const vuelta = calculateBoletaHonorarios({ montoBruto: ida.montoBruto, ano });
+        const vuelta = calculateBoletaHonorarios({ montoBruto: ida.montoBruto, anio });
         expect(Math.abs(vuelta.montoLiquido - liquido)).toBeLessThanOrEqual(1);
       }
     }
@@ -236,5 +230,99 @@ describe('calculateBoletaHonorarios — modo liquido-a-bruto (E-039)', () => {
     expect(results[1].label).toBe('Monto Líquido (a recibir)');
     expect(results[1].value).toBe(84_000);
     expect(results[2].label).toBe('Retención 2027 (16%)');
+  });
+});
+
+describe('Boleta Honorarios 2027 — parámetro explícito `anio` (2026/2027/2028) y comparativa 2026 vs 2027', () => {
+  it('bruto→líquido con `anio` 2026 (15,25%), 2027 (16,00%) y 2028 (17,00%)', () => {
+    const r2026 = calculateBoletaHonorarios({ montoBruto: 1_000_000, anio: 2026 });
+    const r2027 = calculateBoletaHonorarios({ montoBruto: 1_000_000, anio: 2027 });
+    const r2028 = calculateBoletaHonorarios({ montoBruto: 1_000_000, anio: 2028 });
+
+    expect(r2026.anio).toBe(2026);
+    expect(r2026.tasaRetencion).toBe(15.25);
+    expect(r2026.retencion).toBe(152_500);
+    expect(r2026.montoLiquido).toBe(847_500);
+
+    expect(r2027.anio).toBe(2027);
+    expect(r2027.tasaRetencion).toBe(16);
+    expect(r2027.retencion).toBe(160_000);
+    expect(r2027.montoLiquido).toBe(840_000);
+
+    expect(r2028.anio).toBe(2028);
+    expect(r2028.tasaRetencion).toBe(17);
+    expect(r2028.retencion).toBe(170_000);
+    expect(r2028.montoLiquido).toBe(830_000);
+  });
+
+  it('líquido→bruto con `anio` 2026, 2027 y 2028', () => {
+    const r2026 = calculateBoletaHonorarios({
+      montoBruto: 847_500,
+      anio: 2026,
+      modo: 'liquido-a-bruto',
+    });
+    expect(r2026.montoBruto).toBe(1_000_000);
+    expect(r2026.retencion).toBe(152_500);
+
+    const r2027 = calculateBoletaHonorarios({
+      montoBruto: 840_000,
+      anio: 2027,
+      modo: 'liquido-a-bruto',
+    });
+    expect(r2027.montoBruto).toBe(1_000_000);
+    expect(r2027.retencion).toBe(160_000);
+
+    const r2028 = calculateBoletaHonorarios({
+      montoBruto: 830_000,
+      anio: 2028,
+      modo: 'liquido-a-bruto',
+    });
+    expect(r2028.montoBruto).toBe(1_000_000);
+    expect(r2028.retencion).toBe(170_000);
+  });
+
+  it('comparativa2026vs2027 en bruto→líquido muestra +$7.500 retención / -$7.500 líquido por $1M', () => {
+    const r = calculateBoletaHonorarios({ montoBruto: 1_000_000, anio: 2026 });
+    expect(r.comparativa2026vs2027).toEqual({
+      anioBase: 2026,
+      anioComparado: 2027,
+      tasa2026: 15.25,
+      tasa2027: 16,
+      bruto2026: 1_000_000,
+      retencion2026: 152_500,
+      liquido2026: 847_500,
+      bruto2027: 1_000_000,
+      retencion2027: 160_000,
+      liquido2027: 840_000,
+      diferenciaRetencion: 7_500,
+      diferenciaLiquido: -7_500,
+      diferenciaBruto: 0,
+    });
+  });
+
+  it('comparativa2026vs2027 en líquido→bruto muestra cuánto más bruto cobrar en 2027', () => {
+    const r = calculateBoletaHonorarios({
+      montoBruto: 840_000,
+      anio: 2027,
+      modo: 'liquido-a-bruto',
+    });
+    expect(r.comparativa2026vs2027.bruto2027).toBe(1_000_000);
+    expect(r.comparativa2026vs2027.bruto2026).toBe(Math.round(840_000 / 0.8475));
+    expect(r.comparativa2026vs2027.diferenciaBruto).toBe(1_000_000 - Math.round(840_000 / 0.8475));
+    expect(r.comparativa2026vs2027.diferenciaLiquido).toBe(0);
+  });
+
+  it('boletaHonorariosToResults incluye fila comparativa 2026 vs 2027 en ambos sentidos', () => {
+    const rBL = calculateBoletaHonorarios({ montoBruto: 1_000_000, anio: 2026 });
+    const rowsBL = boletaHonorariosToResults(rBL);
+    expect(rowsBL.some((x) => x.label.includes('2027 (16%)') && x.value === 840_000)).toBe(true);
+
+    const rLB = calculateBoletaHonorarios({
+      montoBruto: 840_000,
+      anio: 2026,
+      modo: 'liquido-a-bruto',
+    });
+    const rowsLB = boletaHonorariosToResults(rLB);
+    expect(rowsLB.some((x) => x.label.includes('2027 (16%)') && x.value === 1_000_000)).toBe(true);
   });
 });

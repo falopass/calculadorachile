@@ -90,7 +90,7 @@ export async function loadCalculationFn(
 
         const result = calculateFiniquito({
           ultimoSueldo: coerceNumber(inputs.ultimoSueldo),
-          añosTrabajados: coerceNumber(inputs.añosTrabajados),
+          añosTrabajados: coerceNumber(inputs.añosTrabajados, 0),
           mesesTrabajados: coerceNumber(inputs.mesesTrabajados, 0),
           diasVacacionesPendientes: coerceNumber(inputs.diasVacacionesPendientes, 0),
           causaTermino: inputs.causaTermino as
@@ -115,7 +115,14 @@ export async function loadCalculationFn(
           vacacionesAniosAnteriores: coerceNumber(inputs.vacacionesAniosAnteriores, 0),
           sueldoPromedio: coerceNumber(inputs.sueldoPromedio, 0),
           diasAdicionalesConvenio: coerceNumber(inputs.diasAdicionalesConvenio, 0),
+          fechaIngreso: typeof inputs.fechaIngreso === 'string' ? inputs.fechaIngreso.trim() : undefined,
           fechaTermino: typeof inputs.fechaTermino === 'string' ? inputs.fechaTermino.trim() : undefined,
+          zonaExtrema: coerceBool(inputs.zonaExtrema, false),
+          remuneracionMes1: coerceNumber(inputs.remuneracionMes1, 0) || undefined,
+          remuneracionMes2: coerceNumber(inputs.remuneracionMes2, 0) || undefined,
+          remuneracionMes3: coerceNumber(inputs.remuneracionMes3, 0) || undefined,
+          aporteEmpleadorAfc: coerceNumber(inputs.aporteEmpleadorAfc, 0),
+          valorUF: live?.valorUF,
         });
         return finiquitoToResults(result);
       };
@@ -138,7 +145,7 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateIVA({
           monto: coerceNumber(inputs.monto),
-          tipo: inputs.tipo as 'agregar-iva' | 'quitar-iva',
+          tipo: inputs.tipo as 'agregar-iva' | 'quitar-iva' | 'solo-iva',
         });
         return ivaToResults(result);
       };
@@ -545,13 +552,25 @@ export async function loadCalculationFn(
     case 'credito-cae': {
       const { calculateCreditoCAE, creditoCAEToResults } = await import('./credito-cae');
       return (inputs) => {
+        const modoRaw = inputs.modo;
+        const modo =
+          modoRaw === 'deuda_vigente' || modoRaw === 'rebaja_tgr_prepago'
+            ? modoRaw
+            : 'futuro_estudiante';
         const result = calculateCreditoCAE({
-          montoCredito: coerceNumber(inputs.montoCredito),
+          modo,
+          arancelAnual: coerceNumber(inputs.arancelAnual, 0),
+          aniosCarrera: coerceNumber(inputs.aniosCarrera, 0),
+          montoCredito: coerceNumber(inputs.montoCredito, 0),
+          saldoVigenteUF: coerceNumber(inputs.saldoVigenteUF, 0) || undefined,
+          cuotasRestantes: coerceNumber(inputs.cuotasRestantes, 0) || undefined,
           tasaAnual: coerceNumber(inputs.tasaAnual, 2),
-          plazoMeses: coerceNumber(inputs.plazoMeses),
+          plazoMeses: coerceNumber(inputs.plazoMeses, 180),
           tieneGarantiaEstatal: coerceBool(inputs.tieneGarantiaEstatal, true),
           mesesGracia: coerceNumber(inputs.mesesGracia, 0),
           ingresoMensualBruto: coerceNumber(inputs.ingresoMensualBruto, 0),
+          rentaBrutaPromedio12m: coerceNumber(inputs.rentaBrutaPromedio12m, 0) || undefined,
+          montoPrepago: coerceNumber(inputs.montoPrepago, 0),
           valorUF: live?.valorUF,
         });
         return creditoCAEToResults(result);
@@ -1825,6 +1844,45 @@ export async function loadCalculationFn(
           redondeo,
         });
         return dividirCuentaToResults(result);
+      };
+    }
+
+    case 'bono-mujer-trabajadora': {
+      const { calculateBonoMujerTrabajadora, bonoMujerTrabajadoraToResults } =
+        await import('./bono-mujer-trabajadora');
+      return (inputs) => {
+        const result = calculateBonoMujerTrabajadora({
+          modalidadPago: inputs.modalidadPago === 'anual' ? 'anual' : 'mensual',
+          rentaBruta: coerceNumber(inputs.rentaBruta, 0),
+          tipoTrabajadora:
+            inputs.tipoTrabajadora === 'independiente' ? 'independiente' : 'dependiente',
+          edad:
+            inputs.edad === '' || inputs.edad === undefined || inputs.edad === null
+              ? undefined
+              : coerceNumber(inputs.edad),
+        });
+        return bonoMujerTrabajadoraToResults(result);
+      };
+    }
+
+    case 'soap-2027': {
+      const { calculateSoap2027, soap2027ToResults, SOAP_PRECIOS_REFERENCIALES_2027 } =
+        await import('./soap-2027');
+      return (inputs) => {
+        const tipoRaw = typeof inputs.tipoVehiculo === 'string' ? inputs.tipoVehiculo : '';
+        const tipoVehiculo =
+          tipoRaw in SOAP_PRECIOS_REFERENCIALES_2027
+            ? (tipoRaw as keyof typeof SOAP_PRECIOS_REFERENCIALES_2027)
+            : 'auto_station_wagon';
+        const result = calculateSoap2027({
+          tipoVehiculo,
+          regimenPoliza: inputs.regimenPoliza === 'anterior_2026' ? 'anterior_2026' : 'ley_jacinta_2026',
+          cantidadVehiculos: coerceNumber(inputs.cantidadVehiculos, 1),
+          precioCotizado: coerceNumber(inputs.precioCotizado, 0),
+          valorUF: live?.valorUF,
+          valorUTM: live?.valorUTM,
+        });
+        return soap2027ToResults(result);
       };
     }
 

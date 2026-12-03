@@ -450,7 +450,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-09',
+    lastReviewed: '2026-12-03',
     sources: [
       {
         name: 'DT — plazo y pago del finiquito',
@@ -460,7 +460,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'BCN — Código del Trabajo, art. 163',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=207436',
-        note: 'Indemnización por años de servicio: la fracción superior a 6 meses cuenta como 1 año',
+        note: 'Indemnización por años de servicio (fracción > 6 meses = 1 año), zona extrema Art. 67 y renta variable Art. 172',
+      },
+      {
+        name: 'BCN — Ley 19.728, Art. 13 (Descuento aporte empleador AFC)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=184979',
+        note: 'Imputación del aporte patronal a la CIC solo sobre indemnización por Art. 161',
       },
       {
         name: 'DT — Feriado proporcional en días corridos',
@@ -504,11 +509,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'añosTrabajados',
-        label: 'Años trabajados',
+        label: 'Años trabajados (si no ingresas fechas exactas)',
         type: 'number',
         placeholder: '5',
-        required: true,
+        required: false,
         min: 0,
+        defaultValue: 0,
       },
       {
         id: 'causaTermino',
@@ -529,6 +535,15 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         ],
       },
       {
+        id: 'fechaIngreso',
+        label: 'Fecha de ingreso al contrato (AAAA-MM-DD, opcional)',
+        type: 'text',
+        placeholder: '2022-03-01',
+        required: false,
+        tooltip:
+          'Si completas fecha de ingreso y término, calculamos automáticamente años de servicio (regla > 6 meses Art. 163) y días exactos de vacaciones proporcionales.',
+      },
+      {
         id: 'mesesTrabajados',
         label: 'Meses adicionales (fracción de año)',
         type: 'number',
@@ -545,7 +560,58 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: '2026-10-20',
         required: false,
         tooltip:
-          'Se usa para pasar el feriado proporcional a días corridos, sumando sábados, domingos y feriados nacionales. Si la dejas vacía, el feriado se muestra en días hábiles.',
+          'Se usa para pasar el feriado proporcional a días corridos, sumando sábados, domingos y feriados nacionales. Junto con fecha de ingreso, calcula antigüedad exacta.',
+      },
+      {
+        id: 'zonaExtrema',
+        label: '¿Trabajas en zona extrema? (20 días hábiles/año, Art. 67)',
+        type: 'boolean',
+        required: false,
+        defaultValue: false,
+        tooltip:
+          'Aplica en Regiones de Arica y Parinacota (XV), Aysén (XI), Magallanes (XII) y Provincia de Palena: 20 días hábiles anuales en vez de 15.',
+      },
+      {
+        id: 'aporteEmpleadorAfc',
+        label: 'Descuento aporte empleador AFC (CLP, solo Art. 161)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$0',
+        required: false,
+        min: 0,
+        defaultValue: 0,
+        visibleWhen: { inputId: 'causaTermino', value: 'necesidades_empresa' },
+        tooltip:
+          'Monto del certificado AFC (aporte empleador CIC + rentabilidad − comisiones). Solo descontable de la indemnización por años en causal Art. 161 (Art. 13 Ley 19.728).',
+      },
+      {
+        id: 'remuneracionMes1',
+        label: 'Renta variable: remuneración mes -1 (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$0',
+        required: false,
+        min: 0,
+        tooltip:
+          'Si tienes sueldo variable (comisiones/tratos), ingresa las últimas 3 remuneraciones íntegras: usamos su promedio respetando tope 90 UF (Art. 172 CdT).',
+      },
+      {
+        id: 'remuneracionMes2',
+        label: 'Renta variable: remuneración mes -2 (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$0',
+        required: false,
+        min: 0,
+      },
+      {
+        id: 'remuneracionMes3',
+        label: 'Renta variable: remuneración mes -3 (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$0',
+        required: false,
+        min: 0,
       },
       {
         id: 'diasVacacionesPendientes',
@@ -810,7 +876,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'impuestos',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-07-10',
+    lastReviewed: '2026-12-03',
     sources: [
       {
         name: 'SII',
@@ -857,8 +923,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'select',
         required: true,
         options: [
-          { value: 'agregar-iva', label: 'Agregar IVA (neto → bruto)' },
-          { value: 'quitar-iva', label: 'Quitar IVA (bruto → neto)' },
+          { value: 'agregar-iva', label: 'Agregar IVA 19% (neto → bruto)' },
+          { value: 'quitar-iva', label: 'Quitar IVA 19% (bruto → neto)' },
+          { value: 'solo-iva', label: 'Solo IVA 19% (extraer impuesto del total)' },
         ],
         defaultValue: 'agregar-iva',
       },
@@ -3973,12 +4040,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'educacion',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-10',
+    lastReviewed: '2026-12-03',
     sources: [
       {
-        name: 'Comisión Ingresa — pago del CAE',
-        url: 'https://portal.ingresa.cl/como-pagar/como-pagar-el-cae/recomendaciones-para-pagar/',
-        note: 'Pago, rebaja y alternativas operativas',
+        name: 'Comisión Ingresa — Rebaja de cuotas al 10%',
+        url: 'https://portal.ingresa.cl/como-pagar/beneficios-para-pagar/rebaja-de-cuotas-al-10-de-la-renta/',
+        note: 'Pago, rebaja al 10% de la renta y subsidio estatal',
       },
       {
         name: 'TGR — convenio de pago CAE',
@@ -3988,12 +4055,17 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'BCN — Ley 20.027',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=240080',
-        note: 'Ley del CAE',
+        note: 'Ley del CAE, garantía 90% y prepago desde 10% del capital',
+      },
+      {
+        name: 'BCN — Ley 20.634',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1044260',
+        note: 'Tasa real UF + 2% anual y tope de cuota 10% de la renta bruta',
       },
     ],
-    seoTitle: 'Simulador CAE 2026: cuota, UF y % del ingreso',
+    seoTitle: 'Simulador CAE 2026: cuota UF, 10% y prepago',
     seoDescription:
-      'Simula cuota CAE a tasa 2%: total, UF, gracia y cuota vs ingreso. Aviso cobro TGR 2026. No es FES ni embargo. Gratis.',
+      'Simula tu CAE en UF + 2%: futuro estudiante, deuda vigente con amortización, rebaja al 10% de renta (Ley 20.634), prepago y aviso TGR.',
     keywords: [
       'calculadora CAE',
       'simulador CAE 2026',
@@ -4001,6 +4073,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'crédito aval estado',
       'dividendo CAE',
       'cae tasa 2%',
+      'rebaja 10% cae',
+      'prepago cae',
       'embargo CAE TGR',
       'cae vs fes',
       'condonación CAE',
@@ -4008,37 +4082,101 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     inputs: [
       {
+        id: 'modo',
+        label: '¿Qué quieres simular?',
+        type: 'select',
+        required: true,
+        defaultValue: 'futuro_estudiante',
+        options: [
+          { value: 'futuro_estudiante', label: 'Futuro estudiante (arancel × años o monto)' },
+          { value: 'deuda_vigente', label: 'Deuda vigente (cuota UF/CLP y calendario)' },
+          { value: 'rebaja_tgr_prepago', label: 'Rebaja 10% renta, prepago y aviso TGR' },
+        ],
+        tooltip:
+          'Elige si proyectas un crédito nuevo, revisas tu saldo vigente en UF o simulas rebaja al 10% / prepago.',
+      },
+      {
+        id: 'arancelAnual',
+        label: 'Arancel anual financiado con CAE (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$3.500.000',
+        required: false,
+        min: 0,
+        visibleWhen: { inputId: 'modo', value: 'futuro_estudiante' },
+        tooltip:
+          'Si completas arancel anual y años de carrera, calculamos el capital total automáticamente.',
+      },
+      {
+        id: 'aniosCarrera',
+        label: 'Años de carrera financiados (opcional)',
+        type: 'number',
+        unit: 'years',
+        placeholder: '5',
+        required: false,
+        min: 0,
+        max: 10,
+        visibleWhen: { inputId: 'modo', value: 'futuro_estudiante' },
+      },
+      {
         id: 'montoCredito',
-        label: 'Monto del crédito (CLP o equivalente)',
+        label: 'Monto total del crédito o saldo vigente (CLP)',
         type: 'number',
         unit: 'CLP',
         placeholder: '$15.000.000',
-        required: true,
+        required: false,
         min: 0,
         tooltip:
-          'Capital que simulas en cuotas. El CAE real se administra en UF; el dividendo se expresa también en UF con el valor del sitio.',
+          'Capital en pesos si no ingresas arancel × años ni saldo en UF.',
+      },
+      {
+        id: 'saldoVigenteUF',
+        label: 'Saldo vigente adeudado (UF)',
+        type: 'number',
+        unit: 'UF',
+        allowDotDecimal: true,
+        placeholder: '300',
+        required: false,
+        min: 0,
+        visibleWhen: { inputId: 'modo', value: ['deuda_vigente', 'rebaja_tgr_prepago'] },
+        tooltip:
+          'Saldo en UF informado en tu cartola bancaria o en ingresa.cl. Si lo completas, tiene prioridad sobre el monto en CLP.',
+      },
+      {
+        id: 'cuotasRestantes',
+        label: 'Cuotas mensuales restantes',
+        type: 'number',
+        unit: 'months',
+        placeholder: '120',
+        required: false,
+        min: 1,
+        max: 240,
+        defaultValue: 120,
+        visibleWhen: { inputId: 'modo', value: ['deuda_vigente', 'rebaja_tgr_prepago'] },
       },
       {
         id: 'tasaAnual',
         label: 'Tasa anual real (%)',
         type: 'number',
+        allowDotDecimal: true,
         placeholder: '2',
         required: true,
         min: 0,
         max: 15,
         defaultValue: 2,
         tooltip:
-          'Referencia legal del CAE: 2% real anual. Solo cámbiala si tu contrato indica otra.',
+          'Referencia legal del CAE: UF + 2% real anual (Ley 20.634). Solo cámbiala si tu contrato indica otra.',
       },
       {
         id: 'plazoMeses',
         label: 'Plazo de pago (meses)',
         type: 'number',
         placeholder: '180',
-        required: true,
+        required: false,
         min: 12,
         max: 240,
         defaultValue: 180,
+        visibleWhen: { inputId: 'modo', value: 'futuro_estudiante' },
         tooltip: 'Máximo habitual 240 meses (20 años). Prueba 120, 180 o 240.',
       },
       {
@@ -4050,8 +4188,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         min: 0,
         max: 120,
         defaultValue: 18,
+        visibleWhen: { inputId: 'modo', value: 'futuro_estudiante' },
         tooltip:
-          'Educativo (p. ej. ~18 meses post-egreso). No modela subsidio de intereses real del período de estudios.',
+          'Habitualmente ~18 meses desde el egreso (Ley 20.027).',
       },
       {
         id: 'ingresoMensualBruto',
@@ -4061,8 +4200,33 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: '$1.200.000',
         required: false,
         min: 0,
+        visibleWhen: { inputId: 'modo', value: 'futuro_estudiante' },
         tooltip:
-          'Si lo completas, comparamos la cuota PMT con el 10% del ingreso (referencia Ley 21.605). Tu cuota contractual la define Ingresa, no este % automático.',
+          'Si lo completas, comparamos la cuota PMT con el 10% del ingreso (Ley 20.634).',
+      },
+      {
+        id: 'rentaBrutaPromedio12m',
+        label: 'Renta bruta promedio últimos 12 meses (CLP)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$900.000',
+        required: false,
+        min: 0,
+        visibleWhen: { inputId: 'modo', value: 'rebaja_tgr_prepago' },
+        tooltip:
+          'Promedio mensual de tu renta bruta de los últimos 12 meses para estimar la cuota tope del 10% y el subsidio estatal.',
+      },
+      {
+        id: 'montoPrepago',
+        label: 'Monto a prepagar (CLP, mínimo 10% del capital)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$2.000.000',
+        required: false,
+        min: 0,
+        visibleWhen: { inputId: 'modo', value: 'rebaja_tgr_prepago' },
+        tooltip:
+          'La Ley 20.027 permite prepagar parcialmente desde el 10% del capital adeudado o liquidar el 100%.',
       },
       {
         id: 'tieneGarantiaEstatal',
@@ -4070,8 +4234,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'boolean',
         required: false,
         defaultValue: true,
+        visibleWhen: { inputId: 'modo', value: 'futuro_estudiante' },
         tooltip:
-          'Informativo: el Estado puede garantizar hasta el 90%. No es un descuento de tu cuota. Si hay mora y se activa la garantía, el Fisco puede cobrar vía TGR.',
+          'Informativo: el Estado garantiza hasta el 90% (Ley 20.027). No es un descuento de tu cuota.',
       },
     ],
     faq: [
@@ -11089,6 +11254,263 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         question: '¿Qué muestra el excedente por redondeo?',
         answer:
           'Si eliges redondear cada cuota hacia arriba a $100 o $500 para simplificar transferencias, la calculadora te indica cuánto dinero extra se junta en total sobre la cuenta exacta.',
+      },
+    ],
+  },
+  {
+    id: 'bono-mujer-trabajadora',
+    name: 'Calculadora Bono al Trabajo de la Mujer (BTM)',
+    description:
+      'Calcula el monto del Bono al Trabajo de la Mujer (BTM) según tramos SENCE 2026 (A, B y C), modalidad mensual (anticipo 75% y reliquidación 25%) o anual, aporte trabajadora (2/3) y empleador (1/3).',
+    slug: 'calculadora-bono-mujer-trabajadora',
+    category: 'beneficios',
+    featured: true,
+    phase: 1,
+    lastReviewed: '2026-12-03',
+    seoTitle: 'Bono Mujer Trabajadora 2026: tramos y monto',
+    seoDescription:
+      'Calcula tu Bono al Trabajo de la Mujer (BTM) 2026 por tramo SENCE (A, B o C), anticipo mensual 75% y pago anual. Incluye aviso transición SUE.',
+    sources: [
+      {
+        name: 'SENCE — Bono al Trabajo de la Mujer (tramos 2026)',
+        url: 'https://sence.gob.cl/subsidio/bono-al-trabajo-de-la-mujer',
+        note: 'Tramos mensuales y anuales 2026, anticipo 75% y aviso de cierre de postulaciones por Ley SUE',
+      },
+      {
+        name: 'ChileAtiende — Pago anual Bono al Trabajo de la Mujer',
+        url: 'https://www.chileatiende.gob.cl/fichas/12725-pago-anual-bono-al-trabajo-de-la-mujer-btm',
+        note: 'Liquidación anual de agosto, modalidades de pago y requisitos generales',
+      },
+      {
+        name: 'BCN Ley Chile — Ley N° 20.338 (Fórmula subsidio al empleo)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=288479',
+        note: 'Arts. 1 a 4: curva 30% (2/3 trabajadora, 1/3 empleador) y reglas de independientes',
+      },
+      {
+        name: 'BCN Ley Chile — Ley N° 21.808 (Subsidio Unificado de Empleo)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1222281',
+        note: 'Art. cuarto transitorio: cierre de nuevas concesiones del BTM y transición al SUE',
+      },
+    ],
+    keywords: [
+      'bono mujer trabajadora',
+      'calculadora bono al trabajo de la mujer',
+      'bono mujer trabajadora 2026 tramos sence',
+      'cuanto pagan bono mujer trabajadora',
+      'pago anual bono trabajo mujer',
+      'btm sence calculo tramo a b c',
+    ],
+    inputs: [
+      {
+        id: 'modalidadPago',
+        label: 'Modalidad de cálculo',
+        type: 'select',
+        required: true,
+        defaultValue: 'mensual',
+        options: [
+          { value: 'mensual', label: 'Pago mensual (anticipo 75% + reliquidación 25%)' },
+          { value: 'anual', label: 'Pago anual único (100% en agosto)' },
+        ],
+        tooltip:
+          'En modalidad mensual recibes adelantos del 75% (50% desde el 4.° año) sujetos a reliquidación anual. Las independientes solo acceden a pago anual.',
+      },
+      {
+        id: 'rentaBruta',
+        label: 'Renta bruta del período (mensual o anual según modalidad)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$350.000',
+        required: true,
+        min: 0,
+        tooltip:
+          'Ingresa tu renta bruta mensual (tope 2026: inferior a $684.868) o la suma anual de rentas brutas (tope 2026: inferior a $8.218.418), incluidos honorarios.',
+      },
+      {
+        id: 'tipoTrabajadora',
+        label: 'Tipo de trabajadora',
+        type: 'select',
+        required: true,
+        defaultValue: 'dependiente',
+        options: [
+          { value: 'dependiente', label: 'Dependiente (con contrato de trabajo)' },
+          { value: 'independiente', label: 'Independiente (boletas de honorarios)' },
+        ],
+        tooltip:
+          'En contrato dependiente el subsidio incluye 2/3 para la trabajadora y 1/3 para el empleador. En independientes no hay aporte empleador y el pago es solo anual.',
+      },
+      {
+        id: 'edad',
+        label: 'Edad actual (años, verificación orientativa)',
+        type: 'number',
+        unit: 'years',
+        placeholder: '30',
+        required: false,
+        defaultValue: 30,
+        min: 15,
+        max: 90,
+        tooltip:
+          'El BTM aplica a mujeres trabajadoras entre 25 años y 59 años con 11 meses. Esta validación es orientativa y no consulta registros de SENCE.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuáles son los tramos oficiales del Bono al Trabajo de la Mujer 2026 en SENCE?',
+        answer:
+          'Para renta bruta mensual 2026: Tramo A igual o inferior a $304.386 (creciente al 20% trabajadora), Tramo B sobre $304.386 y hasta $380.482 (constante en el tope, anticipo 75% de $45.658 y devengado 100% de $60.877) y Tramo C sobre $380.482 e inferior a $684.868 (decreciente). En renta bruta anual 2026: Tramo A hasta $3.652.631, Tramo B hasta $4.565.789 (tope $730.526) y Tramo C inferior a $8.218.418.',
+      },
+      {
+        question: '¿Sigue abierta la postulación al Bono al Trabajo de la Mujer o cambió al SUE?',
+        answer:
+          'La Ley N° 21.808 creó el Subsidio Unificado de Empleo (SUE), vigente desde el 1 de octubre de 2026, y cerró nuevas postulaciones al BTM desde su publicación. Quienes ya eran beneficiarias mantuvieron sus pagos transitorios, el pago anual y el plazo para reclamar resoluciones ante SENCE. Si buscas postular hoy, revisa la calculadora del Subsidio Unificado de Empleo.',
+      },
+      {
+        question: '¿Por qué el pago mensual entrega solo el 75% y puede generar devolución?',
+        answer:
+          'El BTM es legalmente un beneficio anual que se liquida en agosto. Los pagos mensuales operan como anticipos provisionales de hasta el 75% (50% a partir del 4.° año) y el 25% restante queda para la reliquidación anual. Si tus rentas suben durante el año o superas el tope anual, SENCE puede determinar saldo cero o devolución de anticipos pagados en exceso.',
+      },
+      {
+        question: '¿Cómo se reparte el subsidio entre la trabajadora y el empleador?',
+        answer:
+          'Por remisión de la Ley 20.595 al artículo 3 de la Ley 20.338, el subsidio total equivale al 30% de la base de tramo: 2/3 (20%) corresponden a la trabajadora y 1/3 (10%) al empleador si existe contrato dependiente con cotizaciones pagadas dentro de plazo. En trabajadoras independientes no existe aporte empleador y el pago se realiza una sola vez al año.',
+      },
+      {
+        question: '¿Esta calculadora verifica mi Registro Social de Hogares (40%) o mis cotizaciones?',
+        answer:
+          'No. Es una estimación orientativa basada en las fórmulas legales y tramos SENCE 2026. No consulta el 40% más vulnerable del RSH, la situación de cotizaciones de pensión y salud ni las resoluciones oficiales de SENCE.',
+      },
+    ],
+  },
+  {
+    id: 'soap-2027',
+    name: 'Calculadora SOAP 2027 Chile',
+    description:
+      'Calcula coberturas legales del SOAP 2027 en UF y pesos con UF del día (Ley 18.490 y Ley Jacinta), rangos referenciales orientativos por tipo de vehículo, calendario 2027 y multa por circular sin seguro.',
+    slug: 'calculadora-soap-2027',
+    category: 'vehiculos',
+    featured: true,
+    phase: 1,
+    lastReviewed: '2026-12-03',
+    seoTitle: 'SOAP 2027 Chile: coberturas UF y precios',
+    seoDescription:
+      'Calcula coberturas legales SOAP 2027 en UF y pesos (Ley 18.490 y Ley Jacinta), rangos referenciales por vehículo, calendario y multa sin SOAP.',
+    sources: [
+      {
+        name: 'CMF Educa — Seguro Obligatorio de Accidentes Personales (SOAP)',
+        url: 'https://www.cmfchile.cl/educa/621/w3-propertyvalue-565.html',
+        note: 'Coberturas oficiales POL320260028 (Ley Jacinta) vs POL320130487 y plazos de pago',
+      },
+      {
+        name: 'BCN Ley Chile — Ley N° 18.490 (modificada por Ley N° 21.797)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=29893',
+        note: 'Art. 25: indemnizaciones legales de 600 UF muerte/incapacidad total, 400 UF parcial y 600 UF gastos médicos',
+      },
+      {
+        name: 'ChileAtiende — Permiso de Circulación y requisito SOAP',
+        url: 'https://www.chileatiende.gob.cl/fichas/9611-permiso-de-circulacion',
+        note: 'Calendario anual de renovación y exigencia de SOAP vigente al pagar el permiso',
+      },
+      {
+        name: 'BCN Ley Chile — Ley N° 18.290 de Tránsito',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=29708',
+        note: 'Arts. 200 y 201: infracción grave (1 a 1,5 UTM) y retiro del vehículo por circular sin SOAP',
+      },
+    ],
+    keywords: [
+      'soap 2027',
+      'calculadora soap chile',
+      'coberturas soap uf pesos',
+      'precio soap 2027 auto camioneta moto',
+      'ley jacinta soap 600 uf',
+      'multa circular sin soap chile',
+    ],
+    inputs: [
+      {
+        id: 'tipoVehiculo',
+        label: 'Tipo de vehículo',
+        type: 'select',
+        required: true,
+        defaultValue: 'auto_station_wagon',
+        options: [
+          { value: 'auto_station_wagon', label: 'Auto, Station Wagon o Jeep particular' },
+          { value: 'camioneta_suv', label: 'Camioneta, SUV o Furgón liviano' },
+          { value: 'motocicleta', label: 'Motocicleta / Moto' },
+          { value: 'furgon_minibus', label: 'Furgón comercial o Minibús' },
+          { value: 'carro_arrastre', label: 'Carro de arrastre / Remolque liviano' },
+          { value: 'taxi_colectivo', label: 'Taxi básico, ejecutivo o colectivo' },
+        ],
+        tooltip:
+          'Define el rango orientativo de prima en el mercado chileno y el calendario obligatorio de renovación 2027. Las coberturas legales en UF son iguales para todo vehículo.',
+      },
+      {
+        id: 'regimenPoliza',
+        label: 'Régimen de coberturas de la póliza',
+        type: 'select',
+        required: true,
+        defaultValue: 'ley_jacinta_2026',
+        options: [
+          {
+            value: 'ley_jacinta_2026',
+            label: 'SOAP 2027 / desde 9 feb 2026 — Ley Jacinta (600/600/400/600 UF)',
+          },
+          {
+            value: 'anterior_2026',
+            label: 'Póliza contratada antes del 9 feb 2026 (300/300/200/300 UF)',
+          },
+        ],
+        tooltip:
+          'La Ley N° 21.797 (Ley Jacinta) duplicó las coberturas desde el 9 de febrero de 2026 (POL320260028). Todo SOAP 2027 usa 600/600/400/600 UF.',
+      },
+      {
+        id: 'cantidadVehiculos',
+        label: 'Cantidad de vehículos del mismo tipo',
+        type: 'number',
+        unit: 'count',
+        placeholder: '1',
+        required: false,
+        defaultValue: 1,
+        min: 1,
+        max: 20,
+        tooltip: 'Multiplica el presupuesto estimado o cotizado si renuevas más de un vehículo.',
+      },
+      {
+        id: 'precioCotizado',
+        label: 'Precio cotizado en aseguradora (opcional, CLP)',
+        type: 'number',
+        unit: 'CLP',
+        allowZero: true,
+        placeholder: '$0',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        tooltip:
+          'Si ya tienes una oferta de aseguradora, ingrésala para calcular el total y compararla con el rango referencial de mercado.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuáles son las coberturas legales del SOAP 2027 en UF?',
+        answer:
+          'Conforme a la Ley N° 18.490 modificada por la Ley N° 21.797 (Ley Jacinta, póliza CMF POL320260028), todo SOAP contratado a contar del 9 de febrero de 2026 —incluido el período 2027— cubre por persona: 600 UF por fallecimiento, 600 UF por incapacidad permanente total, hasta 400 UF por incapacidad permanente parcial y hasta 600 UF en gastos médicos y hospitalarios (arancel Nivel 03 MLE FONASA). Las pólizas anteriores al 9 de febrero de 2026 mantienen 300/300/200/300 UF hasta su vencimiento.',
+      },
+      {
+        question: '¿Los precios mostrados en la calculadora son tarifas oficiales?',
+        answer:
+          'No. En Chile no existe una tarifa fija estatal para el SOAP: cada aseguradora fija libremente el precio de la prima por tipo de vehículo. Los montos de esta calculadora son rangos referenciales orientativos de mercado para presupuestar; como la póliza CMF es única y la cobertura es idéntica en todas las compañías, conviene cotizar directamente antes de comprar.',
+      },
+      {
+        question: '¿Cuándo se renueva el SOAP 2027 y cuál es su vigencia?',
+        answer:
+          'Para autos particulares, station wagons, camionetas, motos y carros de arrastre, el período obligatorio de renovación junto al Permiso de Circulación 2027 va del 1 de febrero al 31 de marzo de 2027, con vigencia desde el 1 de abril de 2027 hasta el 31 de marzo de 2028. Taxis y colectivos renuevan en mayo (vigencia junio 2027 – mayo 2028).',
+      },
+      {
+        question: '¿Qué multa arriesgo por circular sin SOAP vigente?',
+        answer:
+          'Conducir sin SOAP vigente es una infracción grave según la Ley de Tránsito (Ley N° 18.290 arts. 200 y 201), sancionada con multa de 1 a 1,5 UTM y retiro del vehículo de circulación a corrales municipales. Además, sin SOAP vigente no es posible pagar el Permiso de Circulación.',
+      },
+      {
+        question: '¿El SOAP cubre daños a mi auto o a otro vehículo?',
+        answer:
+          'No. El SOAP cubre únicamente muerte y lesiones corporales de conductor, pasajeros y terceros afectados en un accidente en que participe el vehículo asegurado. No cubre daños materiales al propio vehículo, daños a terceros, robo ni reemplaza un seguro automotriz voluntario.',
       },
     ],
   },

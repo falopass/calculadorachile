@@ -115,8 +115,8 @@ ${items}
 /** Headers comunes para todas las respuestas XML del sitemap. */
 export const SITEMAP_RESPONSE_HEADERS: HeadersInit = {
   'Content-Type': 'application/xml; charset=utf-8',
-  // Cache 1 hora en CDN, 5 minutos en navegadores.
-  'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400',
+  // Cache 30 min en CDN con SWR corto (5 min) para que Google/Bing no lean XML viejo tras deploy + IndexNow.
+  'Cache-Control': 'public, max-age=300, s-maxage=1800, stale-while-revalidate=300',
 };
 
 /** Fecha histórica de respaldo; no usar como lastmod de índices dinámicos. */

@@ -93,16 +93,18 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'sueldo-liquido-chile',
-    embedCalculatorId: 'sueldo-liquido',
-    title: 'Sueldo líquido en Chile 2026: cómo se calcula paso a paso',
-    intent: '¿Cuánto recibo de sueldo líquido si gano X bruto?',
+    title: 'Total haberes: qué es y por qué no es lo mismo que el sueldo bruto',
+    intent:
+      '¿Qué es el total haberes en tu liquidación y en qué se diferencia del sueldo bruto, el total imponible y el sueldo líquido?',
     description:
-      'Cómo se calcula el sueldo líquido 2026: AFP, 7% salud, cesantía, IUSC y topes. Ejemplos en pesos y calculadora gratis. Fuentes DT y SP.',
+      'Diferencia entre total haberes, sueldo bruto, total imponible y sueldo líquido en tu liquidación de remuneraciones en Chile, con ejemplos en pesos y base DT.',
     category: 'laboral',
     categoryLabel: 'Laboral y sueldo',
     keywords: [
-      'sueldo líquido chile 2026',
-      'cómo calcular sueldo líquido',
+      'total haberes',
+      'total haberes es lo mismo que sueldo bruto',
+      'sueldo bruto vs líquido',
+      'total imponible vs total haberes',
       'descuentos legales sueldo',
       'AFP comisión',
       'tope imponible 2026',
@@ -110,11 +112,9 @@ export const guias: Guia[] = [
       'seguro cesantía 0.6%',
       'tasa AFP obligatoria 10%',
       'gratificación legal 25%',
-      'sueldo bruto a líquido',
-      'calculadora sueldo líquido',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-10-29',
+    updatedAt: '2026-12-03',
     readingTime: 16,
     relatedCalculators: [
       'calculadora-sueldo-liquido',

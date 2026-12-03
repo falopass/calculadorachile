@@ -42,15 +42,24 @@ function indicatorValues(date: string): CurrentValues {
 describe('metadata de páginas con alta impresión y bajo CTR', () => {
   // Titles restaurados (revert CTR) que históricamente superan 60 con el
   // sufijo de plantilla; el resto sigue acotado a 60.
-  const TITULOS_LARGOS_RESTAURADOS = new Set(['calculadora-sueldo-part-time']);
+  const TITULOS_LARGOS_RESTAURADOS = new Set([
+    'calculadora-sueldo-part-time',
+    'calculadora-horas-extra',
+  ]);
   it.each([
     ['calculadora-sueldo-part-time', /mínimo por hora, 20 y 30 horas/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
     ['calculadora-uf-clp', /UF a pesos hoy/],
-    ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo 2026: líquido/],
-    ['calculadora-iva', /Calculadora IVA:/],
+    ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo 2026: \$553\.553 bruto =/],
+    ['calculadora-iva', /Calculadora IVA 2026–27: agregar o quitar 19%/],
     ['calculadora-utm-clp', /UTM \w+ 2026: \$[\d.]+ \| UTM a pesos/],
-    ['calculadora-sueldo-liquido', /\$750\.000 bruto a líquido/],
+    ['calculadora-sueldo-liquido', /Calculadora sueldo líquido: \$750\.000→/],
+    ['calculadora-renta-liquida', /Renta Líquida Imponible vs sueldo líquido/],
+    ['calculadora-ppm', /Calculadora PPM Chile 2026–2027: tasas y F29/],
+    ['calculadora-horas-extra', /Horas Extra 2026: calcula con jornada 42 horas/],
+    ['calculadora-factor-hora-extra', /Factor hora extra 40, 42, 44 y 45 h: tabla DT/],
+    ['calculadora-contribuciones', /Contribuciones 2026–2027: avalúo SII y cuotas/],
+    ['horas-extra-jornada-42-horas-chile-2026', /Ley 40 y 42 horas: normativa de horas extra/],
     ['calculadora-vacaciones-proporcionales', /6 meses = 7,5 días/],
     ['calculadora-gratificacion-legal', /Tope de gratificación/],
     ['revision-tecnica-chile-2026-calendario-patente', /calendario por patente/],
@@ -84,6 +93,30 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
       `${SITE_URL}/${isCalculator ? 'calculadoras' : 'blog'}/${slug}`,
     );
     expect(metadata.robots).toMatchObject({ index: true, follow: true });
+  });
+
+  it('seoOverrides de calculadora-pgu, sueldo-liquido-chile y afp-mas-barata-comisiones-chile están al día', () => {
+    const pgu = seoOverrides['calculadora-pgu'];
+    expect(pgu.seoTitle).toContain('$231.732');
+    expect(pgu.seoTitle).toContain('$250.275');
+    expect(pgu.seoDescription).not.toContain('214.296');
+    expect(pgu.seoDescription.length).toBeGreaterThanOrEqual(80);
+    expect(pgu.seoDescription.length).toBeLessThanOrEqual(155);
+
+    const contrib = seoOverrides['calculadora-contribuciones'];
+    expect(contrib.seoDescription).not.toMatch(/cuota de noviembre/i);
+
+    const guiaSueldo = seoOverrides['sueldo-liquido-chile'];
+    expect(guiaSueldo.seoTitle).toMatch(/Total haberes/i);
+    expect(guiaSueldo.seoTitle.length + ` | ${SITE_NAME}`.length).toBeLessThanOrEqual(60);
+    expect(guiaSueldo.seoDescription.length).toBeGreaterThanOrEqual(80);
+    expect(guiaSueldo.seoDescription.length).toBeLessThanOrEqual(155);
+
+    const guiaAfp = seoOverrides['afp-mas-barata-comisiones-chile'];
+    expect(guiaAfp.seoTitle).toMatch(/cambiarse de AFP/i);
+    expect(guiaAfp.seoTitle.length + ` | ${SITE_NAME}`.length).toBeLessThanOrEqual(60);
+    expect(guiaAfp.seoDescription.length).toBeGreaterThanOrEqual(80);
+    expect(guiaAfp.seoDescription.length).toBeLessThanOrEqual(155);
   });
 });
 

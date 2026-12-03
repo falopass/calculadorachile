@@ -1,5 +1,6 @@
 import { getRetencionHonorarios, formatTasa as tasaHonorarios } from '@/lib/values/honorarios-anio';
 import type { Calculator } from '@/types/calculator';
+import { OCEANO_AZUL_CLUSTER_LINKS } from '@/data/oceano-azul-2027';
 import { calculators } from '@/data/calculators';
 import { CALCULATOR_CATEGORIES } from '@/lib/calculatorCategories';
 import { getGuiaForCalculator } from '@/lib/seo/calculator-guia-map';
@@ -334,6 +335,7 @@ const DATA_CLUSTER_LINKS: Record<string, ClusterLink[]> = {
   'compras-internacionales': [
     { href: '/dolares-a-pesos-chilenos', label: 'Dólar hoy en Chile', desc: 'Dólar observado BCCh para estimar tus pagos', badge: 'Dato' },
   ],
+  ...OCEANO_AZUL_CLUSTER_LINKS,
 };
 
 /**

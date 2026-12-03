@@ -17,8 +17,16 @@ import { getGuiaForCalculator } from '@/lib/seo/calculator-guia-map';
 import { getRelatedCalculators } from '@/lib/seo/related-calculators';
 import { getCategoryClusterLinks } from '@/lib/seo/category-clusters';
 import { getCurrentValues, type CurrentValues } from '@/lib/api/current-values';
+import { readCurrentValuesFromOfficialStore } from '@/lib/oficiales/current-values';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
 import { LIVE_UF_QUICK_ANSWER_SLUGS, ufParaRespuestaRapida } from '@/lib/values/quick-answer-uf';
+import {
+  fechaHoySantiago,
+  getUfDiariaOficial,
+  getUfMananaOficial,
+  isStoredValuesFreshForSantiago,
+  reconciliarUfDelDia,
+} from '@/lib/values/uf-diaria';
 import { formatCLP } from '@/lib/formatters';
 import {
   buildLiveValueTitle,
@@ -35,15 +43,17 @@ import { UTM_SII_2026 } from '@/lib/values/constants';
 import { getQuickAnswer } from '@/data/calculator-quick-answers';
 import { calculateUTMCLP } from '@/lib/calculations/utm-clp';
 import { calculateUFCLP } from '@/lib/calculations/uf-clp';
+import UfConversionTable from '@/components/calculator/UfConversionTable';
 import CalculatorPageClient, { type LiveValueBlock } from './CalculatorPageClient';
 
 interface CalculatorPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Regenera las páginas de calculadoras cada hora: los conversores
-// con valor en vivo (UTM/UF/dólar) llevan el dato en el HTML.
-export const revalidate = 3600;
+// Regenera las páginas de calculadoras cada 15 min: los conversores
+// diarios (UF y divisas) llevan el dato vigente de Chile en el HTML
+// sin arrastrar desfases de 24 h al cruzar medianoche.
+export const revalidate = 900;
 
 // Generar rutas estáticas para SSG (catálogo activo: 39 calculadoras).
 export async function generateStaticParams() {
@@ -57,11 +67,24 @@ const LIVE_SLUG_KIND: Record<string, LiveKind> = {
   'calculadora-conversor-divisas': 'dolar',
 };
 
-/** Valores en vivo solo para LIVE_SLUG_KIND y LIVE_UF_QUICK_ANSWER_SLUGS; nunca lanza. */
-async function getLiveContext(slug: string): Promise<CurrentValues | null> {
+/**
+ * Valores en vivo solo para LIVE_SLUG_KIND y LIVE_UF_QUICK_ANSWER_SLUGS; nunca lanza.
+ * Prioriza el store oficial en R2 solo si corresponde al día calendario vigente en
+ * America/Santiago; si falta o corresponde a un día anterior, consulta las fuentes
+ * vivas (con `cache: 'no-store'`) y concilia UF contra la serie oficial si cayó a respaldo.
+ */
+async function getLiveContext(
+  slug: string,
+  now: Date = new Date(),
+): Promise<CurrentValues | null> {
   if (!(slug in LIVE_SLUG_KIND) && !LIVE_UF_QUICK_ANSWER_SLUGS.has(slug)) return null;
   try {
-    return await getCurrentValues();
+    const stored = await readCurrentValuesFromOfficialStore().catch(() => null);
+    if (isStoredValuesFreshForSantiago(stored, now)) {
+      return stored;
+    }
+    const live = await getCurrentValues({ live: true });
+    return reconciliarUfDelDia(live, now, { onlyIfFallback: true });
   } catch {
     return null;
   }
@@ -357,20 +380,58 @@ export default async function CalculatorPage({ params }: CalculatorPageProps) {
     ufFresca,
   });
 
+  const ufTableProps = (() => {
+    if (calculator.slug !== 'calculadora-uf-clp') return null;
+    const now = new Date();
+    const hoyISO = fechaHoySantiago(now);
+    const liveUfFechaISO =
+      live?.values.ufFecha ??
+      (live?.dates.uf ? fechaHoySantiago(new Date(live.dates.uf)) : undefined);
+    const oficialHoy = getUfDiariaOficial(hoyISO);
+    const liveUf =
+      liveValue &&
+      liveValue.kind === 'uf' &&
+      liveUfFechaISO != null &&
+      liveUfFechaISO >= hoyISO
+        ? liveValue
+        : null;
+    const ufValue = liveUf
+      ? liveUf.value
+      : (oficialHoy?.valor ?? liveValue?.value ?? ufQA.uf);
+    const ufFechaISO =
+      liveUf && liveUfFechaISO
+        ? liveUfFechaISO
+        : (oficialHoy?.fecha ?? liveUfFechaISO ?? hoyISO);
+    const sourceLabel = liveUf
+      ? liveUf.sourceLabel
+      : oficialHoy
+        ? 'Banco Central de Chile'
+        : (liveValue?.sourceLabel ?? 'Banco Central de Chile (respaldo)');
+    return {
+      ufValue,
+      ufFechaISO,
+      sourceLabel,
+      tomorrow: getUfMananaOficial(ufFechaISO, ufValue),
+    };
+  })();
+
   return (
-    <CalculatorPageClient
-      calculator={calculator}
-      canonicalUrl={canonicalUrl}
-      ogImageUrl={ogImageUrl}
-      guideUrl={guideUrl}
-      guideTitle={relatedGuia?.title}
-      guideReadingTime={relatedGuia?.readingTime}
-      liveValue={liveValue}
-      quickAnswer={quickAnswer}
-      clusterLinks={getCategoryClusterLinks(calculator)}
-      related={getRelatedCalculators(calculator, calculators, 6).map(
-        ({ id, slug, name, description, category }) => ({ id, slug, name, description, category }),
-      )}
-    />
+    <>
+      <CalculatorPageClient
+        calculator={calculator}
+        canonicalUrl={canonicalUrl}
+        ogImageUrl={ogImageUrl}
+        guideUrl={guideUrl}
+        guideTitle={relatedGuia?.title}
+        guideReadingTime={relatedGuia?.readingTime}
+        liveValue={liveValue}
+        quickAnswer={quickAnswer}
+        clusterLinks={getCategoryClusterLinks(calculator)}
+        related={getRelatedCalculators(calculator, calculators, 6).map(
+          ({ id, slug, name, description, category }) => ({ id, slug, name, description, category }),
+        )}
+      />
+      {ufTableProps && <UfConversionTable {...ufTableProps} />}
+    </>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateIVA, type IVAInput } from '../iva';
+import { calculateIVA, ivaToResults, type IVAInput } from '../iva';
 import { IVA } from '@/lib/values/constants';
 
 describe('calculateIVA', () => {
@@ -169,6 +169,24 @@ describe('calculateIVA', () => {
 
       // 1 × 0,19 = 0,19 → redondea a 0 (CLP no admite decimales).
       expect(result.iva).toBe(0);
+    });
+  });
+
+  describe('solo IVA', () => {
+    it('calcula solo el 19% de IVA desde un monto neto y destaca el IVA en resultados', () => {
+      const result = calculateIVA({ monto: 500000, tipo: 'solo-iva' });
+
+      expect(result.montoSinIVA).toBe(500000);
+      expect(result.iva).toBe(95000);
+      expect(result.montoConIVA).toBe(595000);
+
+      const rows = ivaToResults(result);
+      expect(rows[0]).toEqual({
+        label: 'IVA (19%)',
+        value: 95000,
+        format: 'CLP',
+        highlight: true,
+      });
     });
   });
 });

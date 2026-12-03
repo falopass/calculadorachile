@@ -6,6 +6,7 @@
 // ============================================
 
 import type { Calculator } from '@/types/calculator';
+import { OCEANO_AZUL_RELATED } from '@/data/oceano-azul-2027';
 
 /**
  * Relacionados explícitos por slug (orden = prioridad de link).
@@ -380,6 +381,7 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-multas-transito',
     'calculadora-patente-comercial',
   ],
+  ...OCEANO_AZUL_RELATED,
 };
 
 /** Slugs “money” para rellenar si faltan slots (GSC + monedas). */

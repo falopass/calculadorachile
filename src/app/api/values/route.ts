@@ -2,41 +2,42 @@
 // GET /api/values → UF, UTM, Dólar, Euro actualizados.
 //
 // Estrategia:
-//   1. Store consolidado por cron en R2 (camino normal de producción).
-//   2. Si falta, fuentes vivas: CMF → BCentral → Mindicador.
-//   3. Si todas fallan, LAST_LIVE en R2 y luego FALLBACK_VALUES estáticos.
+//   1. Store consolidado por cron en R2, solo si está vigente para el día
+//      calendario actual de Chile (America/Santiago).
+//   2. Si falta o corresponde a un día anterior, fuentes vivas:
+//      CMF → BCentral → Mindicador (y actualiza LAST_LIVE en R2).
+//   3. Conciliación con la serie diaria oficial de UF (BCCh) cuando el día
+//      ya está publicado y las fuentes devolvieron un valor rezagado.
+//   4. Si todas fallan, LAST_LIVE en R2 y luego FALLBACK_VALUES estáticos.
 //
 // Cache:
-//   - `force-dynamic`: la regeneración ISR no consultaba las fuentes en
-//     vivo (los fetch de contexto estático enrutan al Data Cache, que
-//     fallaba en el Worker) y la entrada salía con respaldo. La respuesta
-//     se sigue cacheando una hora en CDN vía `Cache-Control`/`CDN-Cache-Control`.
-//   - `memoGet` deduplica ráfagas a 30 s dentro del isolate.
+//   - `force-dynamic`: evita Data Cache estático en Workers.
+//   - `s-maxage` ≤ 15 min y `stale-while-revalidate` ≤ 5 min, acotados a la
+//     medianoche de America/Santiago para no arrastrar el día anterior.
 
 import { NextResponse } from 'next/server';
 import { getCurrentValues, type ValuesResponse } from '@/lib/api/current-values';
 import { readCurrentValuesFromOfficialStore } from '@/lib/oficiales/current-values';
-
-const ONE_HOUR = 60 * 60;
-const ONE_DAY = 24 * ONE_HOUR;
+import {
+  buildValuesCacheHeaders,
+  isStoredValuesFreshForSantiago,
+  reconciliarUfDelDia,
+} from '@/lib/values/uf-diaria';
 
 export const dynamic = 'force-dynamic';
 
-function buildResponse(payload: ValuesResponse) {
+function buildResponse(payload: ValuesResponse, now: Date) {
   return NextResponse.json(payload, {
-    headers: {
-      'Cache-Control': payload.health?.allFallback
-        ? 'public, max-age=30, s-maxage=120, stale-while-revalidate=300'
-        : `public, s-maxage=${ONE_HOUR}, stale-while-revalidate=${ONE_DAY}`,
-      'CDN-Cache-Control': payload.health?.allFallback
-        ? 'public, s-maxage=120'
-        : `public, s-maxage=${ONE_HOUR}`,
-    },
+    headers: buildValuesCacheHeaders(Boolean(payload.health?.allFallback), now),
   });
 }
 
 export async function GET() {
+  const now = new Date();
   const stored = await readCurrentValuesFromOfficialStore().catch(() => null);
-  const { values } = stored ?? (await getCurrentValues({ live: true }));
-  return buildResponse(values);
+  const resolved = isStoredValuesFreshForSantiago(stored, now)
+    ? stored
+    : await getCurrentValues({ live: true });
+  const current = reconciliarUfDelDia(resolved, now);
+  return buildResponse(current.values, now);
 }

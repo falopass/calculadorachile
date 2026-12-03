@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   construirCalendarioMes,
+  descripcionMes,
   getMesData,
   mesesDisponibles,
   siguienteDiaHabil,
+  tituloSeoMes,
 } from '@/lib/meses';
 
 describe('meses', () => {
@@ -54,5 +56,43 @@ describe('meses', () => {
     expect(
       data.vencimientos.some((v) => v.titulo === 'Aguinaldo de Navidad de pensionados IPS'),
     ).toBe(true);
+  });
+
+  it('genera títulos query-first y descripciones sin "pendiente" para meses 2026', () => {
+    const diciembre = mesesDisponibles.find((m) => m.slug === 'diciembre-2026')!;
+    const noviembre = mesesDisponibles.find((m) => m.slug === 'noviembre-2026')!;
+    const dicData = getMesData(diciembre);
+    const novData = getMesData(noviembre);
+
+    expect(tituloSeoMes(dicData)).toBe('UTM diciembre 2026: $72.802, UF y feriados en Chile');
+    expect(tituloSeoMes(novData)).toBe('UTM noviembre 2026: $72.440, UF y feriados en Chile');
+    expect(descripcionMes(dicData)).toContain('UTM diciembre 2026: $72.802');
+    expect(descripcionMes(dicData).toLowerCase()).not.toContain('pendiente');
+  });
+
+  it('enriquece enero 2027 y meses clave 2027 con hitos oficiales confirmados sin textos pobres', () => {
+    const enero = getMesData(mesesDisponibles.find((m) => m.slug === 'enero-2027')!);
+    expect(enero.retencionHonorarios).toBe(16);
+    expect(enero.feriados).toHaveLength(1);
+    expect(enero.feriados[0].nombre).toBe('Año Nuevo');
+    expect(
+      enero.vencimientos.some(
+        (v) => v.titulo.includes('16%') && v.estado === 'confirmado',
+      ),
+    ).toBe(true);
+    expect(
+      enero.vencimientos.some(
+        (v) => v.titulo.includes('patente comercial') && v.fecha === '2027-01-31',
+      ),
+    ).toBe(true);
+    expect(tituloSeoMes(enero)).toContain('boletas 16%');
+    expect(descripcionMes(enero)).toContain('16%');
+    expect(descripcionMes(enero).toLowerCase()).not.toContain('pendiente');
+
+    const agosto = getMesData(mesesDisponibles.find((m) => m.slug === 'agosto-2027')!);
+    expect(agosto.vencimientos.some((v) => v.titulo.includes('4,25%'))).toBe(true);
+
+    const septiembre = getMesData(mesesDisponibles.find((m) => m.slug === 'septiembre-2027')!);
+    expect(septiembre.vencimientos.some((v) => v.titulo.includes('PGU'))).toBe(true);
   });
 });

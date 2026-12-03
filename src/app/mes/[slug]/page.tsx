@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CalendarDays, ExternalLink } from 'lucide-react';
+import { ArrowRight, CalendarDays, ExternalLink } from 'lucide-react';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
 import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
@@ -19,6 +19,7 @@ import {
   mesesDisponibles,
   nombreDiaCorto,
   tituloMes,
+  tituloSeoMes,
 } from '@/lib/meses';
 import InternalResourceLinks, { OFFICIAL_DATA_LINKS } from '@/components/seo/InternalResourceLinks';
 
@@ -43,10 +44,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = getMesData(ref);
   return buildPageMetadata({
     path: `/mes/${slug}`,
-    title: `${tituloMes(data)} en Chile: UF, UTM y feriados`,
+    title: tituloSeoMes(data),
     description: descripcionMes(data),
     modifiedTime: data.updatedAt,
   });
+}
+
+function formatTasa(tasa: number): string {
+  return `${tasa.toLocaleString('es-CL', { maximumFractionDigits: 2 })}%`;
 }
 
 export default async function MesPage({ params }: Props) {
@@ -55,44 +60,61 @@ export default async function MesPage({ params }: Props) {
   if (!ref) notFound();
   const data = getMesData(ref);
   const title = `${tituloMes(data)} en Chile`;
+  const seoTitle = tituloSeoMes(data);
   const url = absoluteUrl(`/mes/${slug}`);
+  const tasaHonorariosLabel = formatTasa(data.retencionHonorarios);
+
   const calcSlugs = [
     ...new Set([
       'calculadora-uf-clp',
       'calculadora-utm-clp',
+      ...(data.year === 2027 ? ['calculadora-boleta-honorarios'] : []),
       ...data.vencimientos.flatMap((v) => v.calculadoras ?? []),
     ]),
   ];
   const calcLinks = calcSlugs.map((s) => calculators.find((c) => c.slug === s)).filter(Boolean);
   const articleSlugs = [...new Set(data.vencimientos.flatMap((v) => v.articulos ?? []))];
+
   const faq = [
     {
       question: `¿Cuántos feriados tiene ${data.nombre} de ${data.year}?`,
       answer:
         data.feriados.length > 0
-          ? `${data.feriados.length} feriados nacionales con fecha confirmada${data.feriadosPendientes.length ? `, además de ${data.feriadosPendientes.length} pendiente(s) de confirmación oficial` : ''}.`
+          ? `${data.nombre[0].toUpperCase()}${data.nombre.slice(1)} de ${data.year} tiene ${data.feriados.length} feriado(s) nacional(es) con fecha confirmada por ley (${data.feriados.map((f) => `${fechaLarga(f.fecha)}: ${f.nombre}`).join('; ')})${data.feriadosPendientes.length ? `, además de ${data.feriadosPendientes.length} fecha(s) sujeta(s) a confirmación del calendario oficial` : ''}.`
           : data.feriadosPendientes.length > 0
-            ? `No hay feriados confirmados en el calendario publicado; hay ${data.feriadosPendientes.length} fecha(s) pendiente(s) de confirmación oficial.`
-            : 'No hay feriados nacionales confirmados en este mes según los datos publicados.',
+            ? `Hay ${data.feriadosPendientes.length} fecha(s) regulada(s) por ley (${data.feriadosPendientes.map((f) => `${f.nombre}, ${fechaLarga(f.fecha)}`).join('; ')}) a la espera de confirmación en el calendario oficial de gob.cl.`
+            : `No hay feriados nacionales en ${data.nombre} de ${data.year}.`,
     },
     {
       question: `¿Cuál es la UTM de ${data.nombre} de ${data.year}?`,
       answer: data.utm
-        ? `La UTM publicada para ${data.nombre} de ${data.year} es ${formatCLP(data.utm)}.`
-        : 'Todavía no está publicada por el SII. Esta página la agregará cuando exista valor oficial.',
+        ? `La UTM publicada por el SII para ${data.nombre} de ${data.year} es ${formatCLP(data.utm)} (1 UTA = ${formatCLP(data.utm * 12)}).`
+        : `La UTM de ${data.nombre} de ${data.year} la publica el SII mensualmente según la variación del IPC. Apenas exista valor oficial se muestra en esta página; mientras tanto puedes convertir el valor vigente en la calculadora de UTM a pesos.`,
     },
+    ...(data.year === 2027
+      ? [
+          {
+            question: `¿Cuál es la retención de boletas de honorarios en ${data.nombre} de 2027?`,
+            answer: `Desde el 1 de enero de 2027 la retención legal de boletas de honorarios sube a ${tasaHonorariosLabel} sobre el monto bruto (Ley 21.133), frente al 15,25% que rigió durante 2026.`,
+          },
+        ]
+      : []),
     {
       question: `¿Cuál es el sueldo mínimo en ${data.nombre} de ${data.year}?`,
       answer: data.sueldoMinimo
         ? `El ingreso mínimo mensual general es ${formatCLP(data.sueldoMinimo.monto)}. ${data.sueldoMinimo.label}`
-        : 'Aún está pendiente del decreto de Hacienda que debe publicarse a más tardar el 15 de enero de 2027; no se proyecta un monto.',
+        : 'La Ley 21.830 fija el reajuste del ingreso mínimo (sobre la base de $553.553) desde el 1 de enero de 2027 según el IPC acumulado de mayo a diciembre de 2026, mediante decreto de Hacienda que debe dictarse a más tardar el 15 de enero de 2027.',
     },
   ];
-  const resumenMes = `${tituloMes(data)} en Chile: ${data.utm ? `UTM ${formatCLP(data.utm)}` : 'UTM pendiente'}, ${data.feriados.length} feriado(s) confirmado(s) y vencimientos tributarios en una sola página.`;
+
+  const resumenMes = data.utm
+    ? `En ${data.nombre} de ${data.year} la UTM oficial del SII es ${formatCLP(data.utm)}${data.ufResumen ? `, la UF registrada al ${fechaLarga(data.ufResumen.fecha)} es ${formatCLP2(data.ufResumen.valor)}` : ''}, hay ${data.feriados.length} feriado(s) legal(es) confirmado(s) y rige retención de boletas de ${tasaHonorariosLabel}.`
+    : `${tituloMes(data)} en Chile incluye ${data.feriados.length} feriado(s) legal(es) confirmado(s), retención de boletas de honorarios de ${tasaHonorariosLabel} (Ley 21.133) y vencimientos tributarios del SII. La UF y la UTM del mes se incorporan automáticamente al ser publicadas por el Banco Central y el SII.`;
+
   const schemas = [
     webPageSchema({
       url,
-      name: `${title}: UF, UTM y feriados`,
+      name: seoTitle,
       description: descripcionMes(data),
       dateModified: data.updatedAt,
     }),
@@ -103,6 +125,7 @@ export default async function MesPage({ params }: Props) {
     ]),
     faqPageSchema(faq),
   ];
+
   return (
     <>
       <JsonLd id="mes-schemas" data={schemas} />
@@ -116,63 +139,126 @@ export default async function MesPage({ params }: Props) {
         />
         <header className="mx-auto mt-6 max-w-4xl">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--accent-muted)] px-3 py-1.5 text-sm font-semibold text-[var(--accent)]">
-            <CalendarDays className="h-4 w-4" /> Calendario mensual verificado
+            <CalendarDays className="h-4 w-4" /> Calendario mensual oficial Chile
           </div>
           <h1 className="heading-display text-3xl md:text-5xl">
-            {title}: UF, UTM, feriados y vencimientos
+            {data.utm
+              ? `${title}: UTM ${formatCLP(data.utm)}, UF y feriados`
+              : `${title}: feriados, boletas ${tasaHonorariosLabel} y plazos SII`}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-[var(--foreground-secondary)]">
             {descripcionMes(data)}
           </p>
           <p className="mt-3 text-sm text-[var(--foreground-muted)]">
-            Actualizado con datos disponibles al {fechaLarga(data.updatedAt)} de{' '}
-            {data.updatedAt.slice(0, 4)}. Lo no publicado oficialmente se marca como pendiente.
+            Actualizado con normativa e indicadores publicados al {fechaLarga(data.updatedAt)} de{' '}
+            {data.updatedAt.slice(0, 4)}.
           </p>
           <p className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--foreground-secondary)]">
-            <strong className="text-[var(--foreground)]">Respuesta directa:</strong> {resumenMes}{' '}
-            Enlaza cada tema con su calculadora o fuente; es un índice editorial del mes, no un
-            reemplazo de las fichas oficiales.
+            <strong className="text-[var(--foreground)]">Resumen oficial:</strong> {resumenMes}
           </p>
+
+          {/* Accesos directos prominentes a los conversores de UF y UTM */}
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href="/calculadoras/calculadora-uf-clp"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95"
+            >
+              Convertir UF a pesos hoy
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/calculadoras/calculadora-utm-clp"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--foreground)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              {data.utm
+                ? `Calcular UTM ${data.nombre} (${formatCLP(data.utm)})`
+                : 'Convertir UTM a pesos hoy'}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            {data.year === 2027 && (
+              <Link
+                href="/calculadoras/calculadora-boleta-honorarios"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--foreground)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                Boleta de honorarios 16% (2027)
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            )}
+          </div>
         </header>
 
         <section className="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border bg-[var(--surface)] p-5">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <p className="text-xs uppercase text-[var(--foreground-muted)]">UF del mes</p>
-            <p className="mt-2 text-2xl font-bold">
-              {data.ufResumen ? formatCLP2(data.ufResumen.valor) : 'Pendiente'}
+            <p className="mt-2 text-2xl font-bold tabular-nums">
+              {data.ufResumen ? formatCLP2(data.ufResumen.valor) : 'Por publicar'}
             </p>
             <p className="mt-1 text-xs text-[var(--foreground-muted)]">
               {data.ufResumen
                 ? `Valor para el ${fechaLarga(data.ufResumen.fecha)}`
-                : 'Sin serie oficial 2027'}
+                : 'BCCh publica el día 9 del mes previo'}
             </p>
+            <Link
+              href="/calculadoras/calculadora-uf-clp"
+              className="mt-2 inline-block text-xs font-medium text-[var(--accent)] hover:underline"
+            >
+              {data.ufResumen ? 'Convertir UF a pesos →' : 'Ver valor UF hoy →'}
+            </Link>
           </div>
-          <div className="rounded-2xl border bg-[var(--surface)] p-5">
+
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <p className="text-xs uppercase text-[var(--foreground-muted)]">UTM</p>
-            <p className="mt-2 text-2xl font-bold">
-              {data.utm ? formatCLP(data.utm) : 'Pendiente'}
+            <p className="mt-2 text-2xl font-bold tabular-nums">
+              {data.utm ? formatCLP(data.utm) : 'Por publicar'}
             </p>
             <p className="mt-1 text-xs text-[var(--foreground-muted)]">
-              {data.utm ? 'Valor mensual SII' : 'Se publica mes a mes'}
+              {data.utm ? 'Valor mensual SII' : 'Publicación mensual SII según IPC'}
             </p>
+            <Link
+              href="/calculadoras/calculadora-utm-clp"
+              className="mt-2 inline-block text-xs font-medium text-[var(--accent)] hover:underline"
+            >
+              {data.utm ? 'Convertir UTM a pesos →' : 'Ver UTM vigente →'}
+            </Link>
           </div>
-          <div className="rounded-2xl border bg-[var(--surface)] p-5">
-            <p className="text-xs uppercase text-[var(--foreground-muted)]">UTA</p>
-            <p className="mt-2 text-2xl font-bold">
-              {data.uta ? formatCLP(data.uta) : 'Pendiente'}
-            </p>
-            <p className="mt-1 text-xs text-[var(--foreground-muted)]">12 veces la UTM</p>
-          </div>
-          <div className="rounded-2xl border bg-[var(--surface)] p-5">
+
+          {data.uta ? (
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p className="text-xs uppercase text-[var(--foreground-muted)]">UTA</p>
+              <p className="mt-2 text-2xl font-bold tabular-nums">{formatCLP(data.uta)}</p>
+              <p className="mt-1 text-xs text-[var(--foreground-muted)]">12 veces la UTM</p>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p className="text-xs uppercase text-[var(--foreground-muted)]">
+                Retención honorarios
+              </p>
+              <p className="mt-2 text-2xl font-bold tabular-nums">{tasaHonorariosLabel}</p>
+              <p className="mt-1 text-xs text-[var(--foreground-muted)]">
+                Vigente todo {data.year} (Ley 21.133)
+              </p>
+              <Link
+                href="/calculadoras/calculadora-boleta-honorarios"
+                className="mt-2 inline-block text-xs font-medium text-[var(--accent)] hover:underline"
+              >
+                Calcular boleta {tasaHonorariosLabel} →
+              </Link>
+            </div>
+          )}
+
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <p className="text-xs uppercase text-[var(--foreground-muted)]">Sueldo mínimo</p>
-            <p className="mt-2 text-2xl font-bold">
-              {data.sueldoMinimo ? formatCLP(data.sueldoMinimo.monto) : 'Pendiente'}
+            <p className="mt-2 text-2xl font-bold tabular-nums">
+              {data.sueldoMinimo ? formatCLP(data.sueldoMinimo.monto) : '$553.553 + IPC'}
             </p>
             <p className="mt-1 text-xs text-[var(--foreground-muted)]">
-              {data.sueldoMinimo ? data.sueldoMinimo.label : 'Decreto a más tardar 15-01-2027'}
+              {data.sueldoMinimo
+                ? data.sueldoMinimo.label
+                : 'Ley 21.830: decreto de Hacienda hasta 15-01-2027'}
             </p>
           </div>
         </section>
+
         <div className="mx-auto mt-4 max-w-5xl">
           <DisclaimerYMYL organismo="los organismos oficiales citados en cada tarjeta" />
           <p className="mt-1 text-sm text-[var(--foreground-muted)]">
@@ -209,7 +295,7 @@ export default async function MesPage({ params }: Props) {
                           <span className="block text-sm">{d.day}</span>
                           {d.feriado && (
                             <span className="block text-[10px] leading-tight text-[var(--accent)]">
-                              {d.feriadoPendiente ? 'pendiente' : 'feriado'}
+                              {d.feriadoPendiente ? 'por confirmar' : 'feriado'}
                             </span>
                           )}
                         </td>
@@ -220,8 +306,8 @@ export default async function MesPage({ params }: Props) {
               </table>
             </div>
             <p className="mt-2 text-xs text-[var(--foreground-muted)]">
-              Semana comenzando el lunes. Las fechas pendientes no deben tratarse como feriados
-              confirmados.
+              Semana comenzando el lunes. Las fechas móviles se ajustan al calendario oficial de
+              gob.cl apenas se publica.
             </p>
 
             <h2 className="mt-10 text-2xl font-bold">Feriados de {data.nombre}</h2>
@@ -250,16 +336,16 @@ export default async function MesPage({ params }: Props) {
               </div>
             ) : (
               <p className="mt-3 text-[var(--foreground-secondary)]">
-                No hay feriados nacionales confirmados en este mes.
+                No hay feriados nacionales fijos en este mes.
               </p>
             )}
             {data.feriadosPendientes.length > 0 && (
               <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm">
-                <strong>Fechas pendientes:</strong>{' '}
+                <strong>Fechas sujetas a confirmación oficial:</strong>{' '}
                 {data.feriadosPendientes
                   .map(
                     (f) =>
-                      `${f.nombre} (${fechaLarga(f.fecha)} según la regla legal, pendiente de confirmación)`,
+                      `${f.nombre} (${fechaLarga(f.fecha)} según regla legal ${f.norma}, por confirmar en gob.cl)`,
                   )
                   .join('; ')}
                 .
@@ -269,7 +355,7 @@ export default async function MesPage({ params }: Props) {
 
           <aside className="lg:col-span-5">
             <section className="rounded-2xl border bg-[var(--surface)] p-5">
-              <h2 className="text-xl font-bold">Vencimientos y pagos del mes</h2>
+              <h2 className="text-xl font-bold">Vencimientos, hitos y pagos del mes</h2>
               <div className="mt-4 space-y-4">
                 {data.vencimientos.map((v) => (
                   <article
@@ -303,7 +389,7 @@ export default async function MesPage({ params }: Props) {
             </section>
             {data.pendientes.length > 0 && (
               <section className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-                <h2 className="text-lg font-bold">Datos aún pendientes</h2>
+                <h2 className="text-lg font-bold">Publicaciones oficiales en curso</h2>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
                   {data.pendientes.map((p) => (
                     <li key={p}>{p}</li>
@@ -377,21 +463,32 @@ export default async function MesPage({ params }: Props) {
                     <tr key={d.fecha} className="border-t">
                       <td className="p-3">{fechaLarga(d.fecha)}</td>
                       <td className="p-3 capitalize">{diaSemana(d.fecha)}</td>
-                      <td className="p-3 font-semibold">{formatCLP2(d.valor)}</td>
+                      <td className="p-3 font-semibold tabular-nums">{formatCLP2(d.valor)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           ) : (
-            <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm">
-              La serie diaria de UF de este mes aún no está publicada en los datos del sitio. Se
-              agregará automáticamente cuando la fuente pública de valores la actualice.
-            </p>
+            <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm text-[var(--foreground-secondary)]">
+              <p>
+                El Banco Central de Chile publica la serie diaria de la UF el día 9 de cada mes para
+                el período que va del día 10 al día 9 del mes siguiente. Apenas se publique la serie
+                oficial de {data.nombre} de {data.year}, aparecerá completa en esta tabla.
+              </p>
+              <p className="mt-2">
+                <Link
+                  href="/calculadoras/calculadora-uf-clp"
+                  className="font-medium text-[var(--accent)] hover:underline"
+                >
+                  Consultar el valor de la UF hoy y convertir a pesos →
+                </Link>
+              </p>
+            </div>
           )}
           <p className="mt-2 text-xs text-[var(--foreground-muted)]">
-            Serie UF 2026 incorporada al repositorio desde mindicador.cl, espejo público utilizado
-            por el pipeline de valores; la serie oficial de referencia es el Banco Central de Chile.
+            Serie UF incorporada al repositorio desde mindicador.cl, espejo público utilizado por el
+            pipeline de valores; la serie oficial de referencia es el Banco Central de Chile.
           </p>
         </section>
 

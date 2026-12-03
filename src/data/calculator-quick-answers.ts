@@ -14,6 +14,8 @@
 // ============================================
 
 import { formatCLP, formatPercentage, formatUF } from '@/lib/formatters';
+import { getOceanoAzulQuickAnswer } from '@/data/oceano-azul-2027';
+import { buildCreditoCaeQuickAnswerV2 } from '@/data/upgrades-bloque13-definitions';
 import {
   formatCLP2,
   formatDDMMYYYY,
@@ -53,6 +55,9 @@ import { calculateContribuciones } from '@/lib/calculations/contribuciones';
 import { calculateCreditoCAE } from '@/lib/calculations/credito-cae';
 import { calculatePatenteComercial } from '@/lib/calculations/patente-comercial';
 import { calculateIVA } from '@/lib/calculations/iva';
+import { calculateComparadorAFP } from '@/lib/calculations/comparador-afp';
+import { calculatePPM } from '@/lib/calculations/ppm';
+import { calculateRentaLiquida } from '@/lib/calculations/renta-liquida';
 import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { calculateCreditoAutomotriz } from '@/lib/calculations/credito-automotriz';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
@@ -135,7 +140,11 @@ import {
   LEY_20918_URL,
 } from '@/lib/calculations/dividir-cuenta';
 import { AFP, RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
-import { contextoHonorarios, formatTasa } from '@/lib/values/honorarios-anio';
+import {
+  contextoHonorarios,
+  formatTasa,
+  getRetencionHonorarios,
+} from '@/lib/values/honorarios-anio';
 import {
   calculateComprasInternacionales,
   DERECHO_AD_VALOREM_GENERAL,
@@ -392,24 +401,291 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'iva': {
-      const netos = [10_000, 50_000, 100_000, 1_000_000];
+      const SII_IVA_URL = 'https://www.sii.cl/destacados/iva/';
+      const DL_825_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=825';
+      const fuentesIVA: QuickAnswerLink[] = [
+        { text: 'SII — Impuesto al Valor Agregado (IVA 19%)', href: SII_IVA_URL },
+        { text: 'BCN — Decreto Ley 825 (Ley sobre Impuesto a las Ventas y Servicios)', href: DL_825_URL },
+        { text: 'Metodología', href: '/metodologia' },
+      ];
+      const netos = [10_000, 50_000, 100_000, 500_000, 1_000_000];
       const rows = netos.map((neto) => {
         const r = calculateIVA({ monto: neto, tipo: 'agregar-iva' });
         return [formatCLP(neto), formatCLP(r.iva), formatCLP(r.montoConIVA)];
       });
-      const quitar = calculateIVA({ monto: 119_000, tipo: 'quitar-iva' });
+      const quitar119 = calculateIVA({ monto: 119_000, tipo: 'quitar-iva' });
       rows.push([
         `${formatCLP(119_000)} (IVA incluido)`,
-        formatCLP(quitar.iva),
-        `${formatCLP(quitar.montoSinIVA)} neto`,
+        formatCLP(quitar119.iva),
+        `${formatCLP(quitar119.montoSinIVA)} neto`,
       ]);
+      const ejAgregar = calculateIVA({ monto: 100_000, tipo: 'agregar-iva' });
+      const ejQuitar100 = calculateIVA({ monto: 100_000, tipo: 'quitar-iva' });
+      const ejSoloIva = calculateIVA({ monto: 100_000, tipo: 'solo-iva' });
       return {
-        h1: 'Calculadora de IVA Chile: agregar o quitar el 19%',
-        lead: 'El IVA general en Chile es 19%. Para agregarlo a un precio neto multiplica por 1,19; para quitarlo de un total que ya lo incluye divide por 1,19 y recuperas el neto.',
+        h1: 'Calculadora de IVA Chile 19%: agregar, quitar o calcular solo el IVA',
+        anchorId: 'como-calcular-iva-chile-19',
+        ...withLinks([
+          `En Chile la tasa general de IVA es ${IVA.tasa}% según el `,
+          { text: 'Decreto Ley 825', href: DL_825_URL },
+          ' del ',
+          { text: 'SII', href: SII_IVA_URL },
+          ': para agregar IVA a un precio neto multiplica por 1,19, para quitar IVA a un precio bruto divide por 1,19 y para calcular solo el IVA desde un neto multiplica por 0,19. Esta tasa aplica a ventas y servicios afectos, salvo exenciones legales.',
+        ]),
+        shortAnswers: [
+          {
+            question: '¿Cómo agregar el 19% de IVA a un precio neto?',
+            answer: `Multiplica el precio neto por 1,19 para obtener el total bruto con IVA (Bruto = Neto × 1,19). Por ejemplo, ${formatCLP(100_000)} netos generan ${formatCLP(ejAgregar.iva)} de IVA y un total bruto de ${formatCLP(ejAgregar.montoConIVA)}.`,
+            sources: [
+              { text: 'SII — IVA', href: SII_IVA_URL },
+              { text: 'BCN — DL 825', href: DL_825_URL },
+            ],
+          },
+          {
+            question: '¿Cómo quitar el IVA a un precio que ya lo incluye?',
+            answer: `Divide el precio bruto por 1,19 para recuperar el monto neto (Neto = Bruto ÷ 1,19) y resta el neto al bruto para conocer el IVA. Nunca restes 19% directo al total: ${formatCLP(119_000)} con IVA equivalen a ${formatCLP(quitar119.montoSinIVA)} netos y ${formatCLP(quitar119.iva)} de IVA; ${formatCLP(100_000)} con IVA equivalen a ${formatCLP(ejQuitar100.montoSinIVA)} netos y ${formatCLP(ejQuitar100.iva)} de IVA.`,
+            sources: [
+              { text: 'SII — IVA', href: SII_IVA_URL },
+              { text: 'BCN — DL 825', href: DL_825_URL },
+            ],
+          },
+          {
+            question: '¿Cómo calcular solo el IVA de un monto en Chile?',
+            answer: `Si el monto es neto, multiplica por 0,19 (IVA = Neto × 0,19): sobre ${formatCLP(100_000)} netos, solo el IVA es ${formatCLP(ejSoloIva.iva)}. Si el monto ya incluye IVA (bruto), calcula Bruto − (Bruto ÷ 1,19): en ${formatCLP(100_000)} brutos, solo el IVA es ${formatCLP(ejQuitar100.iva)}.`,
+            sources: [
+              { text: 'SII — IVA', href: SII_IVA_URL },
+              { text: 'BCN — DL 825', href: DL_825_URL },
+            ],
+          },
+        ],
+        topTable: {
+          id: 'formulas-iva-chile',
+          title: 'Fórmulas oficiales de IVA Chile (19%, DL 825 SII)',
+          caption:
+            'Los tres modos de cálculo de IVA sobre la tasa general de 19% redondeados a pesos chilenos.',
+          headers: ['Modo de cálculo', 'Fórmula DL 825', 'Ejemplo con $100.000'],
+          rows: [
+            [
+              'Agregar IVA (neto a bruto)',
+              'Bruto = Neto × 1,19',
+              `${formatCLP(100_000)} neto → ${formatCLP(ejAgregar.montoConIVA)} bruto`,
+            ],
+            [
+              'Quitar IVA (bruto a neto)',
+              'Neto = Bruto ÷ 1,19',
+              `${formatCLP(100_000)} bruto → ${formatCLP(ejQuitar100.montoSinIVA)} neto`,
+            ],
+            [
+              'Solo IVA (desde neto)',
+              'IVA = Neto × 0,19',
+              `${formatCLP(100_000)} neto → ${formatCLP(ejSoloIva.iva)} de IVA`,
+            ],
+          ],
+          reviewNote:
+            'Fórmulas derivadas de calculateIVA con IVA.tasa (19%, DL 825); no incluye exenciones ni impuestos adicionales. Revisión: 3 de diciembre de 2026.',
+          sources: fuentesIVA,
+        },
         example: {
-          caption: 'Ejemplos con la tasa general de IVA de 19%.',
+          title: 'Tabla rápida de IVA 19% en pesos chilenos',
+          caption: 'Ejemplos calculados con la tasa general de IVA de 19% (DL 825 SII), redondeados al peso.',
           headers: ['Monto ingresado', 'IVA', 'Total'],
           rows,
+          reviewNote:
+            'Montos generados con calculateIVA y IVA.tasa = 19%. Revisión editorial: 3 de diciembre de 2026.',
+          sources: fuentesIVA,
+        },
+      };
+    }
+
+    case 'ppm': {
+      const SII_PPM_BASE_URL =
+        'https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1908.htm';
+      const SII_F29_URL = 'https://www.sii.cl/pagina/iva/guia_f29.htm';
+      const SII_F29_PLAZOS_URL =
+        'https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm';
+      const BCN_LEY_21133_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1128420';
+      const tasaHon2026 = getRetencionHonorarios(2026);
+      const tasaHon2027 = getRetencionHonorarios(2027);
+      const fuentesPPM: QuickAnswerLink[] = [
+        { text: 'SII — Base imponible de PPM', href: SII_PPM_BASE_URL },
+        { text: 'SII — Guía Formulario 29', href: SII_F29_URL },
+        { text: 'SII — Plazos Formulario 29', href: SII_F29_PLAZOS_URL },
+        { text: 'Guía PPM 2026 para independientes y pymes', href: '/blog/ppm-2026-calcular-independientes' },
+        { text: 'Metodología', href: '/metodologia' },
+      ];
+      const ejProf = calculatePPM({ ingresosBrutosAnuales: 12_000_000, actividad: 'profesional' });
+      const ejComercio = calculatePPM({ ingresosBrutosAnuales: 24_000_000, actividad: 'comercio' });
+      const ejTransporte = calculatePPM({
+        ingresosBrutosAnuales: 18_000_000,
+        actividad: 'transporte',
+      });
+      const ejConstruccion = calculatePPM({
+        ingresosBrutosAnuales: 30_000_000,
+        actividad: 'construccion',
+      });
+      return {
+        h1: 'Calculadora de PPM Chile 2026–2027: tasas SII, fórmula F29 y ejemplos',
+        anchorId: 'como-calcular-ppm-chile-f29',
+        ...withLinks([
+          'El Pago Provisional Mensual (PPM) se calcula aplicando tu tasa sobre los ingresos brutos del mes sin IVA y sin deducir gastos, y se declara cada mes en el ',
+          { text: 'Formulario 29 del SII', href: SII_F29_URL },
+          ` (PPM = Ingresos brutos sin IVA × tasa). Para profesionales independientes (2ª categoría) la tasa es ${formatTasa(tasaHon2026)} en 2026 y ${formatTasa(tasaHon2027)} desde 2027 (`,
+          { text: 'Ley 21.133', href: BCN_LEY_21133_URL },
+          '); en Primera Categoría la calculadora usa tasas referenciales (1% comercio, 0,3% transporte y 0,2% construcción), pero la tasa definitiva de Pro Pyme General o Régimen General la confirma el ',
+          { text: 'SII', href: SII_PPM_BASE_URL },
+          '.',
+        ]),
+        shortAnswers: [
+          {
+            question: '¿Cuál es la fórmula del PPM en el Formulario 29 y cuándo vence?',
+            answer: `Multiplica tus ingresos brutos mensuales sin IVA por tu tasa PPM (sin descontar gastos). Por ejemplo, en comercio con ${formatCLP(24_000_000)} anuales al 1% referencial, el PPM anual es ${formatCLP(ejComercio.ppmAnual)} (${formatCLP(ejComercio.ppmMensual)} promedio mensual). El F29 vence el día 12 del mes siguiente (o el día 20 para facturadores y emisores electrónicos en sii.cl).`,
+            sources: [
+              { text: 'SII — Base imponible de PPM', href: SII_PPM_BASE_URL },
+              { text: 'SII — Plazos Formulario 29', href: SII_F29_PLAZOS_URL },
+            ],
+          },
+          {
+            question: '¿Qué tasa PPM pagan empresas Pro Pyme / Primera Categoría vs independientes?',
+            answer: `Los independientes (2ª categoría) que emiten boleta sin retención pagan ${formatTasa(tasaHon2026)} en 2026 y ${formatTasa(tasaHon2027)} en 2027 según el calendario de la Ley 21.133. En Primera Categoría (incluyendo régimen Pro Pyme General), la tasa vigente depende de los ingresos brutos y régimen del ejercicio anterior informado por el SII; esta calculadora entrega referencias de 1% (comercio), 0,3% (transporte) y 0,2% (construcción).`,
+            sources: [
+              { text: 'SII — Guía Formulario 29', href: SII_F29_URL },
+              { text: 'BCN — Ley 21.133', href: BCN_LEY_21133_URL },
+            ],
+          },
+        ],
+        topTable: {
+          id: 'tasas-ppm-sii',
+          title: 'Tasas de PPM usadas en la calculadora y regla F29',
+          caption:
+            'La base del PPM siempre es el ingreso bruto sin IVA. Para Primera Categoría / Pro Pyme General, confirma tu tasa definitiva en sii.cl antes de declarar el F29.',
+          headers: ['Actividad / categoría', 'Tasa aplicada', 'Regla y base SII'],
+          rows: [
+            [
+              'Profesional / Independiente (2ª cat.)',
+              `${formatTasa(tasaHon2026)} (2026) · ${formatTasa(tasaHon2027)} (2027)`,
+              'Calendario Ley 21.133 sobre honorarios brutos sin retención',
+            ],
+            [
+              'Comercio (1ª cat., referencial)',
+              '1%',
+              'Tasa referencial sobre ventas netas sin IVA; confirmar en SII',
+            ],
+            [
+              'Transporte (1ª cat., referencial)',
+              '0,3%',
+              'Tasa referencial sobre ingresos brutos sin IVA; confirmar en SII',
+            ],
+            [
+              'Construcción (1ª cat., referencial)',
+              '0,2%',
+              'Tasa referencial sobre ingresos brutos sin IVA; confirmar en SII',
+            ],
+          ],
+          reviewNote:
+            'Tasas alineadas con calculatePPM y RETENCION_HONORARIOS_CALENDARIO. Las tasas de 1ª categoría son referenciales y no reemplazan la tasa determinada por el SII. Revisión: 3 de diciembre de 2026.',
+          sources: fuentesPPM,
+        },
+        example: {
+          title: 'Ejemplos de PPM anual y promedio mensual en pesos',
+          caption:
+            'Cifras referenciales sobre ingresos brutos anuales sin IVA. Todo lo abonado como PPM se descuenta del impuesto anual en la Operación Renta (F22).',
+          headers: ['Actividad', 'Ingresos anuales (sin IVA)', 'Tasa', 'PPM anual', 'Promedio mensual'],
+          rows: [ejProf, ejComercio, ejTransporte, ejConstruccion].map((r, i) => [
+            r.actividad,
+            formatCLP([12_000_000, 24_000_000, 18_000_000, 30_000_000][i]),
+            formatTasa(r.tasaPPM),
+            formatCLP(r.ppmAnual),
+            formatCLP(r.ppmMensual),
+          ]),
+          reviewNote:
+            'Calculado con calculatePPM sobre base bruta sin IVA, sin deducir gastos. Revisión: 3 de diciembre de 2026.',
+          sources: fuentesPPM,
+        },
+      };
+    }
+
+    case 'renta-liquida': {
+      const SII_IUSC_URL =
+        'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm';
+      const BCN_LIR_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=5989';
+      const fuentesRLI: QuickAnswerLink[] = [
+        { text: 'SII — Impuesto único de segunda categoría', href: SII_IUSC_URL },
+        { text: 'BCN — Ley de Impuesto a la Renta, art. 42 N°1', href: BCN_LIR_URL },
+        { text: 'Calculadora de sueldo líquido', href: '/calculadoras/calculadora-sueldo-liquido' },
+        { text: 'Metodología', href: '/metodologia' },
+      ];
+      const ej1500 = calculateRentaLiquida({
+        sueldoBruto: 1_500_000,
+        afp: 'habitat',
+        saludTipo: 'fonasa',
+        contratoIndefinido: true,
+        valorUF: ctx.uf,
+        valorUTM: ctx.utm,
+      });
+      const montos = [800_000, 1_500_000, 2_500_000, 4_000_000];
+      const rows = montos.map((sueldoBruto) => {
+        const r = calculateRentaLiquida({
+          sueldoBruto,
+          afp: 'habitat',
+          saludTipo: 'fonasa',
+          contratoIndefinido: true,
+          valorUF: ctx.uf,
+          valorUTM: ctx.utm,
+        });
+        return [
+          formatCLP(r.totalImponible),
+          formatCLP(r.cotizacionesObligatorias),
+          formatCLP(r.rentaLiquidaMensual),
+          formatCLP(r.impuestoSegundaCategoria),
+          formatCLP(r.sueldoLiquidoAPagar),
+        ];
+      });
+      return {
+        h1: 'Calculadora de Renta Líquida Imponible (RLI) vs sueldo líquido',
+        anchorId: 'renta-liquida-imponible-vs-sueldo-liquido',
+        ...withLinks([
+          'Tu Renta Líquida Imponible (RLI) de segunda categoría es la remuneración imponible menos las cotizaciones obligatorias deducibles (AFP, salud hasta 6,3 UF y seguro de cesantía), y sirve como base para calcular el ',
+          { text: 'Impuesto Único de Segunda Categoría del SII', href: SII_IUSC_URL },
+          ' y la Operación Renta. No es lo mismo que el sueldo líquido a pago (que además descuenta el impuesto y suma asignaciones no imponibles): si buscas cuánto depositan en tu cuenta, usa la ',
+          { text: 'calculadora de sueldo líquido', href: '/calculadoras/calculadora-sueldo-liquido' },
+          '.',
+        ]),
+        shortAnswers: [
+          {
+            question: '¿Cuál es la diferencia entre Renta Líquida Imponible (RLI) y sueldo líquido?',
+            answer: `La RLI (base tributable) descuenta solo las cotizaciones previsionales obligatorias hasta los topes legales (${TOPE_IMPOSITIVO.afp_salud} UF AFP/salud y ${TOPE_IMPOSITIVO.seguro_cesantia} UF cesantía) y sirve para aplicar los tramos de impuesto del SII. El sueldo líquido a pago resta además el Impuesto Único y otros descuentos personales, y suma colación o movilización no imponibles.`,
+            sources: [
+              { text: 'SII — Impuesto 2ª categoría', href: SII_IUSC_URL },
+              {
+                text: 'Calculadora de sueldo líquido',
+                href: '/calculadoras/calculadora-sueldo-liquido',
+              },
+            ],
+          },
+          {
+            question: '¿Cómo se calcula la RLI paso a paso?',
+            answer: `Con ${formatCLP(1_500_000)} de remuneración imponible (AFP Habitat 1,27%, Fonasa 7%, contrato indefinido), las cotizaciones obligatorias suman ${formatCLP(ej1500.cotizacionesObligatorias)}, dejando una RLI mensual de ${formatCLP(ej1500.rentaLiquidaMensual)}. Sobre esa RLI se calcula el impuesto único (${formatCLP(ej1500.impuestoSegundaCategoria)}), resultando un sueldo líquido a pago de ${formatCLP(ej1500.sueldoLiquidoAPagar)}.`,
+            sources: [
+              { text: 'SII — Impuesto 2ª categoría', href: SII_IUSC_URL },
+              { text: 'BCN — Art. 42 N°1 LIR', href: BCN_LIR_URL },
+            ],
+          },
+        ],
+        example: {
+          title: 'Comparación: Renta Líquida Imponible (RLI) vs sueldo líquido a pago',
+          caption:
+            'Supuestos: AFP Habitat (1,27%), Fonasa 7%, contrato indefinido, sin haberes no imponibles, con UF y UTM del contexto. Nota cómo cuando aplica IUSC la RLI es mayor que el sueldo líquido a pago.',
+          headers: [
+            'Imponible',
+            'Cotizaciones',
+            'Renta Líquida Imponible (RLI)',
+            'Impuesto único',
+            'Sueldo líquido',
+          ],
+          rows,
+          reviewNote:
+            'Cifras derivadas con calculateRentaLiquida y topes vigentes (90 UF AFP/salud, 135,2 UF cesantía). Revisión: 3 de diciembre de 2026.',
+          sources: fuentesRLI,
         },
       };
     }
@@ -497,16 +773,61 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       const iusc = resultados.every(({ resultado }) => resultado.descuentos.impuesto === 0)
         ? `IUSC ${formatCLP(resultados[0].resultado.descuentos.impuesto)} en los siete casos`
         : 'IUSC derivado con la UTM del contexto para cada caso';
+      const comp1M = calculateComparadorAFP({
+        sueldoBruto: 1_000_000,
+        afpActual: resultados.at(-1)!.afp,
+        anosPension: 1,
+      });
+      const masBarata = comp1M.desgloseAFP[0];
+      const masCara = comp1M.desgloseAFP.at(-1)!;
+      const SP_COMISIONES_URL =
+        'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html';
       return {
         h1: 'Comparador de comisiones AFP 2026: ¿cuál es la más barata?',
+        anchorId: 'cual-es-la-afp-mas-barata-chile',
         ...withLinks([
           `La AFP más barata de Chile es AFP ${AFP[resultados[0].afp].nombre}, con una comisión de ${formatPercentage(AFP[resultados[0].afp].comision, 2)} del sueldo imponible, seguida de AFP ${AFP[resultados[1].afp].nombre} con ${formatPercentage(AFP[resultados[1].afp].comision, 2)}. Las más caras son ${AFP[resultados.at(-1)!.afp].nombre} (${formatPercentage(AFP[resultados.at(-1)!.afp].comision, 2)}) y ${AFP[resultados.at(-2)!.afp].nombre} junto a ${AFP[resultados.at(-3)!.afp].nombre} (${formatPercentage(AFP[resultados.at(-2)!.afp].comision, 2)}). Son las comisiones vigentes publicadas por la `,
           {
             text: 'Superintendencia de Pensiones',
-            href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+            href: SP_COMISIONES_URL,
           },
           '. La cotización obligatoria del 10% es la misma en todas las AFP: lo que varía es la comisión, que se descuenta además de ese 10%.',
         ]),
+        shortAnswers: [
+          {
+            question: '¿Cuánto cuesta la comisión de cada AFP para un sueldo de $1.000.000?',
+            answer: `Con un sueldo imponible de ${formatCLP(1_000_000)}, la comisión mensual va desde ${formatCLP(masBarata.costoMensual)} (${formatCLP(masBarata.costoAnual)} al año) en AFP ${masBarata.nombre} (${formatPercentage(masBarata.comision, 2)}) hasta ${formatCLP(masCara.costoMensual)} (${formatCLP(masCara.costoAnual)} al año) en AFP ${masCara.nombre} (${formatPercentage(masCara.comision, 2)}): una diferencia de ${formatCLP(comp1M.ahorroAnual)} al año.`,
+            sources: [
+              { text: 'Superintendencia de Pensiones — comisiones', href: SP_COMISIONES_URL },
+              {
+                text: 'Cómo cambiarse de AFP paso a paso',
+                href: '/guias/afp-mas-barata-comisiones-chile',
+              },
+            ],
+          },
+        ],
+        topTable: {
+          id: 'tabla-comisiones-7-afp',
+          title: 'Comisiones de las 7 AFP en Chile 2026 (base $1.000.000 imponible)',
+          caption: `Comisión porcentual oficial (Superintendencia de Pensiones) y costo mensual y anual sobre ${formatCLP(1_000_000)} imponibles, con tope imponible de ${TOPE_IMPOSITIVO.afp_salud} UF. La comisión es aparte del 10% obligatorio y no mide rentabilidad.`,
+          headers: ['AFP', 'Comisión (%)', 'Costo mensual', 'Costo anual'],
+          rows: comp1M.desgloseAFP.map((item) => [
+            item.nombre,
+            formatPercentage(item.comision, 2),
+            formatCLP(item.costoMensual),
+            formatCLP(item.costoAnual),
+          ]),
+          reviewNote:
+            'Valores calculados con calculateComparadorAFP y las comisiones vigentes de AFP (SP). Revisión: 3 de diciembre de 2026.',
+          sources: [
+            { text: 'Superintendencia de Pensiones — comisiones', href: SP_COMISIONES_URL },
+            {
+              text: 'Guía: cómo cambiarse de AFP paso a paso',
+              href: '/guias/afp-mas-barata-comisiones-chile',
+            },
+            { text: 'Metodología', href: '/metodologia' },
+          ],
+        },
         example: {
           title: 'Mismo bruto, distinta AFP',
           caption: `Supuestos comunes: ${formatCLP(1_000_000)} imponible, Fonasa, contrato indefinido, sin bonos ni otros descuentos, con UF y UTM del contexto. ${iusc}. La comisión no es una recomendación de AFP ni una comparación de rentabilidad, servicio o pensión futura.`,
@@ -819,6 +1140,30 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         valorUF: ctx.uf,
         valorUTM: ctx.utm,
       });
+      const immProvida = calculateSueldoLiquido({
+        sueldoBruto: INGRESO_MINIMO.mensual,
+        afp: 'provida',
+        saludTipo: 'fonasa',
+        contratoIndefinido: true,
+        valorUF: ctx.uf,
+        valorUTM: ctx.utm,
+      });
+      const immUno = calculateSueldoLiquido({
+        sueldoBruto: INGRESO_MINIMO.mensual,
+        afp: 'uno',
+        saludTipo: 'fonasa',
+        contratoIndefinido: true,
+        valorUF: ctx.uf,
+        valorUTM: ctx.utm,
+      });
+      const immHabitat = calculateSueldoLiquido({
+        sueldoBruto: INGRESO_MINIMO.mensual,
+        afp: 'habitat',
+        saludTipo: 'fonasa',
+        contratoIndefinido: true,
+        valorUF: ctx.uf,
+        valorUTM: ctx.utm,
+      });
       const brutos = [500_000, INGRESO_MINIMO.mensual, 610_000, 750_000, 800_000, 1_200_000];
       const rows = brutos.map((sueldoBruto) => {
         const r = calculateSueldoLiquido({
@@ -856,6 +1201,24 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         h1: 'Calcular sueldo líquido: calculadora de bruto a líquido',
         anchorId: 'como-calcular-sueldo-liquido-2026',
         shortAnswers: [
+          {
+            question: '¿Cuánto es el sueldo mínimo líquido en 2026?',
+            answer: `Con el ingreso mínimo vigente de ${formatCLP(INGRESO_MINIMO.mensual)} brutos (Ley ${INGRESO_MINIMO.ley}), Fonasa 7% y contrato indefinido quedan entre ${formatCLP(immProvida.liquido)} (AFP ProVida, 1,45%) y ${formatCLP(immUno.liquido)} (AFP Uno, 0,46%) líquidos — ${formatCLP(immHabitat.liquido)} con AFP Habitat (1,27%) — sin impuesto único ni otros descuentos. En contrato a plazo fijo no se descuenta el 0,6% de cesantía, por lo que el líquido sube.`,
+            sources: [
+              {
+                text: 'Dirección del Trabajo — Ingreso mínimo mensual',
+                href: 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html',
+              },
+              {
+                text: 'Superintendencia de Pensiones — comisiones AFP',
+                href: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-9893.html',
+              },
+              {
+                text: 'Sueldo mínimo 2026: tramos, valor día y hora',
+                href: '/blog/sueldo-minimo-2026-calcular-liquido',
+              },
+            ],
+          },
           {
             question: '¿Cómo calcular sueldo bruto desde el líquido?',
             answer: `Activa «Calcular sueldo bruto desde el líquido». Para ${formatCLP(1_000_000)} líquidos, con AFP Habitat, Fonasa y contrato indefinido, sin bonos ni descuentos adicionales, se estiman ${formatCLP(inverso.bruto)} brutos; la comprobación entrega ${formatCLP(inverso.liquido)} líquidos. Se consideran los topes e impuesto mediante búsqueda iterativa.`,
@@ -917,23 +1280,78 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'horas-extra': {
+      const DT_HE_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-95182.html';
+      const BCN_CDT_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=207436';
       const sueldos = [INGRESO_MINIMO.mensual, 800_000, 1_200_000];
       const rows = sueldos.map((sueldoBruto) => {
-        const r = calculateHorasExtra({
+        const r50 = calculateHorasExtra({
           sueldoBruto,
           horasExtra: 10,
           jornadaSemanal: 42,
         });
-        return [formatCLP(sueldoBruto), formatCLP(r.valorHoraExtra), formatCLP(r.totalHorasExtra)];
+        const r100 = calculateHorasExtra({
+          sueldoBruto,
+          horasExtra: 10,
+          jornadaSemanal: 42,
+          recargoPersonalizado: 100,
+        });
+        return [
+          formatCLP(sueldoBruto),
+          formatCLP(r50.valorHoraExtra),
+          formatCLP(r50.totalHorasExtra),
+          formatCLP(r100.totalHorasExtra),
+        ];
+      });
+      const ej800_50 = calculateHorasExtra({
+        sueldoBruto: 800_000,
+        horasExtra: 10,
+        jornadaSemanal: 42,
+      });
+      const ej800_100 = calculateHorasExtra({
+        sueldoBruto: 800_000,
+        horasExtra: 10,
+        jornadaSemanal: 42,
+        recargoPersonalizado: 100,
       });
       return {
-        h1: 'Calculadora de horas extra con jornada de 42 horas',
-        lead: 'Para sueldo mensual y jornada de 42 horas, el valor de cada hora extra con el recargo mínimo de 50% es sueldo × 0,0083333 (fórmula de la Dirección del Trabajo).',
+        h1: 'Calculadora de horas extra en pesos: monto total con recargo 50% o 100%',
+        anchorId: 'calcular-monto-horas-extra-clp',
+        ...withLinks([
+          'Calcula el monto total en pesos que te corresponde por tus horas extraordinarias según tu sueldo mensual, la cantidad de horas trabajadas y el recargo legal mínimo de 50% (',
+          { text: 'Código del Trabajo, art. 32', href: BCN_CDT_URL },
+          ') o un recargo contractual superior como 100%, usando el método de la ',
+          { text: 'Dirección del Trabajo', href: DT_HE_URL },
+          '. Si solo necesitas la tabla de multiplicadores por jornada, revisa el ',
+          { text: 'factor hora extra (40, 42, 44 y 45 h)', href: '/calculadoras/calculadora-factor-hora-extra' },
+          '.',
+        ]),
+        shortAnswers: [
+          {
+            question: '¿Cuánto pagan por 10 horas extra con recargo del 50% vs 100%?',
+            answer: `Con un sueldo base mensual de ${formatCLP(800_000)} y jornada de 42 horas, 10 horas extra con el recargo legal mínimo del 50% suman ${formatCLP(ej800_50.totalHorasExtra)} brutos (${formatCLP(ej800_50.valorHoraExtra)}/hora). Si tu contrato o convenio pacta un recargo del 100%, esas mismas 10 horas suman ${formatCLP(ej800_100.totalHorasExtra)} brutos (${formatCLP(ej800_100.valorHoraExtra)}/hora). La ley no fija un 100% automático por domingo o festivo.`,
+            sources: [
+              { text: 'Dirección del Trabajo — cálculo horas extra', href: DT_HE_URL },
+              { text: 'Normativa Ley 40 y 42 horas', href: '/blog/horas-extra-jornada-42-horas-chile-2026' },
+            ],
+          },
+        ],
         example: {
+          title: 'Total a pagar por 10 horas extra (recargo 50% legal vs 100% pactado)',
           caption:
-            'Jornada de 42 horas semanales vigente desde el 26 de abril de 2026, recargo mínimo legal de 50%, 10 horas extra.',
-          headers: ['Sueldo bruto', 'Valor hora extra', 'Total 10 horas extra'],
+            'Montos brutos imponibles con jornada de 42 horas semanales (vigente desde el 26 de abril de 2026, Ley 21.561). El 100% aplica solo si está pactado por contrato o convenio.',
+          headers: [
+            'Sueldo bruto',
+            'Valor hora extra (50%)',
+            'Total 10 h (50%)',
+            'Total 10 h (100% pactado)',
+          ],
           rows,
+          reviewNote:
+            'Cifras calculadas con calculateHorasExtra según fórmula oficial DT. Revisión: 3 de diciembre de 2026.',
+          sources: [
+            { text: 'Dirección del Trabajo — cálculo horas extra', href: DT_HE_URL },
+            { text: 'Tabla de factores 40/42/44/45 h', href: '/calculadoras/calculadora-factor-hora-extra' },
+          ],
         },
       };
     }
@@ -1345,31 +1763,11 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'credito-cae': {
-      const plazos = [120, 180, 240];
-      const rows = plazos.map((p) => {
-        const r = calculateCreditoCAE({
-          montoCredito: 10_000_000,
-          plazoMeses: p,
-          tieneGarantiaEstatal: true,
-          valorUF: ctx.uf,
-        });
-        return [
-          formatCLP(10_000_000),
-          `${p / 12} años`,
-          formatCLP(r.dividendoMensual),
-          formatCLP(r.totalPago),
-        ];
+      return buildCreditoCaeQuickAnswerV2({
+        uf: ctx.uf,
+        utm: ctx.utm,
+        ufFecha: ctx.ufFecha,
       });
-      return {
-        h1: 'Simulador CAE: calcula la cuota mensual de tu crédito',
-        lead: 'El Crédito con Aval del Estado (CAE) cobra una tasa de interés de 2% anual. Este simulador estima la cuota con amortización francesa a tasa fija; tu cuota real y los beneficios de rebaja (como el tope de 10% de la renta, sujeto a requisitos) se revisan en ingresa.cl.',
-        example: {
-          caption:
-            'Tasa 2% anual fija, sin período de gracia ni reajuste de la UF. Referencial: no es tu estado de cuenta.',
-          headers: ['Crédito', 'Plazo', 'Cuota mensual', 'Total pagado'],
-          rows,
-        },
-      };
     }
 
     case 'patente-comercial': {
@@ -1459,6 +1857,12 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'factor-hora-extra': {
+      const DT_FACTOR_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-95182.html';
+      const fmtFactor = (f: number) =>
+        f.toLocaleString('es-CL', {
+          minimumFractionDigits: 7,
+          maximumFractionDigits: 7,
+        });
       const sueldos = [INGRESO_MINIMO.mensual, 800_000, 1_200_000, 2_000_000];
       const rows = sueldos.map((sueldoBase) => {
         const r = calculateFactorHoraExtra({ sueldoBase });
@@ -1468,17 +1872,49 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           formatCLP(r.valorHoraExtra),
         ];
       });
-      const factorTxt = calculateFactorHoraExtra({ sueldoBase: 1_000_000 }).factor.toLocaleString(
-        'es-CL',
-        {
-          minimumFractionDigits: 7,
-          maximumFractionDigits: 7,
-        },
-      );
+      const jornadas = [40, 42, 44, 45] as const;
+      const factorRows = jornadas.map((j) => {
+        const r = calculateFactorHoraExtra({ sueldoBase: 1_000_000, jornadaSemanal: j });
+        return [
+          `${j} horas`,
+          `${j * 4} h (${j} × 4)`,
+          fmtFactor(r.factor),
+          formatCLP(r.valorHoraExtra),
+        ];
+      });
+      const factorTxt = fmtFactor(calculateFactorHoraExtra({ sueldoBase: 1_000_000 }).factor);
       return {
-        h1: `Factor hora extra ${JORNADA_LEGAL.actual} horas: sueldo × ${factorTxt}`,
-        lead: `Con la jornada de ${JORNADA_LEGAL.actual} horas, cada hora extra con recargo mínimo de 50% equivale a sueldo × ${factorTxt} (fórmula de la Dirección del Trabajo). Si tu jornada pactada es distinta, el factor cambia.`,
+        h1: `Factor hora extra 40, 42, 44 y 45 horas: tabla oficial DT y divisor`,
+        anchorId: 'tabla-factor-hora-extra-dt',
+        ...withLinks([
+          `Con la jornada legal vigente de ${JORNADA_LEGAL.actual} horas, el factor de hora extra con recargo del 50% es sueldo × ${factorTxt} (divisor ${JORNADA_LEGAL.actual * 4} horas en 4 semanas), según la fórmula de la `,
+          { text: 'Dirección del Trabajo', href: DT_FACTOR_URL },
+          ': (sueldo ÷ 30 × 28) ÷ (jornada × 4) × 1,5. Para calcular el monto total en pesos por cantidad de horas y recargo 50% o 100%, usa la ',
+          { text: 'calculadora de horas extra', href: '/calculadoras/calculadora-horas-extra' },
+          '.',
+        ]),
+        topTable: {
+          id: 'factores-jornadas-dt',
+          title: 'Tabla oficial de factores hora extra y divisores (40, 42, 44 y 45 h)',
+          caption:
+            'Factores directos sobre sueldo mensual con recargo mínimo de 50% (DT). Cada factor ya incluye el ×1,5: no vuelvas a multiplicar por 1,5.',
+          headers: [
+            'Jornada semanal',
+            'Divisor (4 semanas)',
+            'Factor hora extra (50%)',
+            'Valor 1 h extra ($1.000.000)',
+          ],
+          rows: factorRows,
+          reviewNote:
+            'Factores derivados con calculateFactorHoraExtra (fórmula DT ficha 95182). Revisión: 3 de diciembre de 2026.',
+          sources: [
+            { text: 'Dirección del Trabajo — fórmula sueldo mensual', href: DT_FACTOR_URL },
+            { text: 'Calculadora de horas extra en CLP', href: '/calculadoras/calculadora-horas-extra' },
+            { text: 'Normativa Ley 40 y 42 horas', href: '/blog/horas-extra-jornada-42-horas-chile-2026' },
+          ],
+        },
         example: {
+          title: `Valor de 1 hora extra por sueldo mensual (jornada ${JORNADA_LEGAL.actual} h)`,
           caption: `Valor hora ordinaria y hora extra con jornada de ${JORNADA_LEGAL.actual} horas, vigente desde el 26 de abril de 2026 (Ley 21.561).`,
           headers: ['Sueldo mensual', 'Valor hora ordinaria', 'Valor hora extra'],
           rows,
@@ -2440,6 +2876,14 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       };
     }
 
+    case 'bono-mujer-trabajadora':
+    case 'soap-2027':
+      return getOceanoAzulQuickAnswer(calculatorId, {
+        uf: ctx.uf,
+        utm: ctx.utm,
+        ufFecha: ctx.ufFecha,
+      });
+
     default:
       return Object.prototype.hasOwnProperty.call(ADDITIONAL_QUICK_ANSWERS, calculatorId)
         ? ADDITIONAL_QUICK_ANSWERS[calculatorId]
@@ -2466,9 +2910,6 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
   'peso-argentino-clp': respuestaDivisa('pesos argentinos', PESO_ARGENTINO.serie),
   'operacion-renta': {
     lead: 'El impuesto anual estimado se calcula sobre los ingresos menos los gastos, las cotizaciones obligatorias y el ahorro previsional ingresados. A esa renta tributable se aplica la tabla progresiva anual en UTA. La retención sugerida se muestra por separado: no es una devolución calculada ni reemplaza tu declaración ante el SII o la revisión de las deducciones permitidas.',
-  },
-  'renta-liquida': {
-    lead: 'Tu renta líquida imponible es la remuneración imponible menos las cotizaciones obligatorias deducibles del trabajador: AFP (10% más la comisión de tu AFP), salud (7% en FONASA; en Isapre lo efectivamente cotizado con tope de 6,3 UF) y seguro de cesantía (0,6% en contrato indefinido). Las cotizaciones se calculan con tope de 90 UF para AFP y salud, y de 135,2 UF para cesantía. Es la base del impuesto único de segunda categoría y de la declaración de Operación Renta; no es lo mismo que el sueldo líquido a pagar, que además descuenta el impuesto y otros descuentos.',
   },
   'dias-administrativos': {
     lead: 'Para consultar tu saldo de días administrativos, descuenta del cupo anual los días completos y medios días ya usados en el mismo año calendario. El DFL 29, art. 109, y la Ley 18.883, art. 108, permiten solicitar hasta seis días hábiles con goce de remuneraciones, fraccionables por días o medios días. Que una solicitud quepa en el saldo no implica autorización: la autoridad competente puede concederla o denegarla.',

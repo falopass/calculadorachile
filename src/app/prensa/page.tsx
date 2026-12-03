@@ -278,7 +278,13 @@ export default async function PrensaPage() {
               href="/widget"
               className="text-[var(--foreground-secondary)] hover:text-[var(--foreground)] hover:underline"
             >
-              Widget de indicadores para tu sitio
+              Widgets embebibles para tu sitio
+            </Link>
+            <Link
+              href="/api-publica"
+              className="text-[var(--foreground-secondary)] hover:text-[var(--foreground)] hover:underline"
+            >
+              API Pública JSON (Parámetros Chile)
             </Link>
           </nav>
         </article>

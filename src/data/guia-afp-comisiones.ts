@@ -46,35 +46,35 @@ const AHORRO_10_ANOS = AHORRO_ANO * 10;
 
 export const guiaAfpComisiones: Guia = {
   slug: 'afp-mas-barata-comisiones-chile',
-  title: 'AFP más barata en Chile 2026: comisiones, comparación y cómo cambiarse',
-  intent: '¿Cuál es la AFP más barata en Chile y cuánto ahorro si me cambio?',
+  title: 'Cómo cambiarse de AFP en Chile paso a paso y comparar comisiones',
+  intent:
+    '¿Cómo cambiarse de AFP en Chile paso a paso, qué plazos rigen y cómo comparar comisiones antes de firmar la orden de traspaso?',
   description:
-    'Qué AFP cobra menos comisión en 2026 (Uno 0,46% y Modelo 0,58% lideran), cuánto pagas por sueldo y cómo cambiarte paso a paso. Fuente: SP.',
+    'Cómo cambiarse de AFP en Chile paso a paso: orden de traspaso irrevocable, plazos de 30 días, regla de 24 meses y cómo comparar comisiones. Fuente: SP.',
   category: 'previsional',
   categoryLabel: 'Previsional y pensiones',
   keywords: [
-    'afp más barata',
-    'cuál es la afp más barata',
+    'cómo cambiarse de afp en chile',
+    'cambio de afp paso a paso',
+    'orden de traspaso afp',
+    'comparar comisiones afp',
     'comisiones afp 2026',
-    'afp con menos comisión',
-    'afp que menos descuenta',
-    'comparar afp chile',
-    'cambio de afp',
+    'plazo cambio afp',
+    'regla 24 meses afp',
     'comisión administradora fondos pensiones',
   ],
   publishedAt: '2026-11-23',
-  updatedAt: '2026-11-23',
+  updatedAt: '2026-12-03',
   readingTime: 11,
-  embedCalculatorId: 'comparador-afp',
   sections: [
     {
       id: 'resumen',
-      title: 'Resumen',
+      title: 'Resumen: cambiar de AFP y comparar comisiones',
       level: 2,
-      html: `<p><em>Publicado el 23 de noviembre de 2026.</em></p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Alcance YMYL</strong><p>Las comisiones de esta guía son las publicadas por la Superintendencia de Pensiones en su documento informativo vigente a noviembre de 2026. Es información de orientación: la comisión es solo uno de los factores para elegir AFP, junto a la rentabilidad de tu multifondo y el servicio. No es una recomendación financiera individual.</p></div></aside>
-<p>La AFP más barata de Chile a noviembre de 2026 es <strong>AFP Uno, con 0,46%</strong> de comisión mensual sobre la remuneración o renta imponible. Le sigue <strong>AFP Modelo con 0,58%</strong>. La más cara es ProVida, con 1,45% (${ext(SP_DOCUMENTO_TRASPASOS, 'Superintendencia de Pensiones, documento informativo de traspasos, noviembre 2026')}).</p>
-<p>En un sueldo imponible de ${formatCLP(SUELDO_EJEMPLO)}, estar en ProVida cuesta ${formatCLP(PROVIDA_MES)} al mes contra ${formatCLP(UNO_MES)} en Uno: una diferencia de <strong>${formatCLP(AHORRO_MES)} mensuales o ${formatCLP(AHORRO_ANO)} al año</strong> en tu sueldo líquido. Ojo: bajar la comisión reduce el descuento, no aumenta la cotización obligatoria; el ahorro solo crece en tu cuenta si decides ahorrarlo (por ejemplo, como APV). Compara tu caso con el ${int('/calculadoras/calculadora-comparador-afp', 'comparador de comisiones AFP')}.</p>`,
+      html: `<aside class="callout callout--tip"><span class="callout__icon" aria-hidden="true">🧮</span><div class="callout__body"><strong>¿Solo buscas saber cuánto ahorras según tu sueldo?</strong><p>Revisa en segundos cuál es la ${int('/calculadoras/calculadora-comparador-afp', 'AFP más barata')} para tu renta imponible con la tabla comparativa actualizada de las 7 administradoras.</p></div></aside>
+<p><em>Actualizado el 3 de diciembre de 2026.</em></p>
+<p>Cambiarse de AFP en Chile es un trámite gratuito que haces directamente en la administradora de destino firmando la <strong>Orden de Traspaso Irrevocable</strong> (en línea o en sucursal), sin pedir autorización a tu empleador ni a tu AFP actual. Antes de firmar conviene comparar comisiones, rentabilidad del multifondo y servicio: hoy la diferencia entre la comisión más baja (<strong>AFP Uno, 0,46%</strong>; seguida de <strong>AFP Modelo, 0,58%</strong>) y la más alta (<strong>ProVida, 1,45%</strong>) llega a <strong>${formatCLP(AHORRO_MES)} al mes o ${formatCLP(AHORRO_ANO)} al año</strong> en un sueldo imponible de ${formatCLP(SUELDO_EJEMPLO)} (${ext(SP_DOCUMENTO_TRASPASOS, 'Superintendencia de Pensiones, documento informativo de traspasos')}).</p>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Alcance YMYL</strong><p>Las comisiones y reglas de traspaso de esta guía provienen de la Superintendencia de Pensiones y del Decreto Ley 3.500. Es información orientativa y no constituye una recomendación financiera individual: bajar la comisión reduce tu descuento mensual, pero no reemplaza evaluar rentabilidad ni multifondo.</p></div></aside>`,
     },
     {
       id: 'comisiones-2026',

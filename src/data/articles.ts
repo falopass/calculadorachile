@@ -193,7 +193,7 @@ function formatFechaLarga(iso: string): string {
   return `${day} de ${MESES_ES_CL[month - 1]} de ${year}`;
 }
 
-function liquidoSueldoMinimo(afp: 'uno' | 'provida'): string {
+function liquidoSueldoMinimo(afp: 'uno' | 'provida' | 'habitat'): string {
   return formatCLP(
     calculateSueldoLiquido({
       sueldoBruto: INGRESO_MINIMO.mensual,
@@ -2901,17 +2901,17 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'horas-extra-jornada-42-horas-chile-2026',
     embedCalculatorId: 'horas-extra',
-    title: 'Horas extra con jornada de 42 horas: cómo calcularlas en Chile 2026',
+    title: 'Ley 40 y 42 horas en Chile: normativa de horas extra, topes y pacto (2026)',
     description:
-      'Desde el 26 de abril de 2026 la jornada ordinaria máxima es 42 horas semanales (Ley 21.561). Cómo se calcula la hora ordinaria, el recargo legal del 50% y ejemplos en CLP con la calculadora de horas extra.',
+      'Normativa vigente de la Ley 21.561 (44, 42 y 40 horas): qué cuenta como hora extraordinaria, tope diario de 2 horas, pacto escrito, compensación por feriado y base legal de la DT.',
     date: '2026-07-11',
-    updatedAt: '2026-09-23',
+    updatedAt: '2026-12-03',
     category: 'laboral',
     readingTime: 11,
     relatedGuia: 'sueldo-liquido-chile',
-    seoTitle: 'Horas extra Chile 2026: jornada 42 h y recargo 50%',
+    seoTitle: 'Ley 40 y 42 horas: normativa de horas extra',
     seoDescription:
-      'Jornada de 42 horas desde el 26-04-2026 (Ley 21.561). Cómo calcular horas extra con recargo mínimo 50%, valor hora y ejemplos. Fuente Dirección del Trabajo.',
+      'Normativa Ley 21.561 (44, 42 y 40 horas): tope de 2 horas diarias, pacto escrito, compensación por feriado y qué entra en la base según la DT.',
     keywords: [
       'horas extra 42 horas 2026',
       'horas extraordinarias Chile',
@@ -2968,7 +2968,7 @@ ${DESEMPLEO_INE_HTML}
 
 <p>El 26 de abril de 2026 la jornada ordinaria máxima general bajó de 44 a 42 horas semanales. El cambio no solo acortó dos horas: elevó el valor de cada hora extraordinaria para quienes mantuvieron su sueldo mensual y obliga a revisar pactos, turnos y sistemas de asistencia. Una planilla que conserva el factor de 44 o 45 horas puede pagar menos aun cuando aplique correctamente el recargo de 50%.</p>
 
-<p>Esta guía se concentra en la transición 2026. Para un conflicto real no basta multiplicar una cantidad: primero se debe establecer si existieron horas extraordinarias, cuál era la jornada pactada, qué sueldo integra la base y qué mostró el registro semanal.</p>
+<p>Esta guía se concentra en la <strong>normativa de la Ley 40 y 42 horas (Ley 21.561)</strong>: cuándo existe hora extraordinaria, qué sueldo integra la base, límites diarios y pacto escrito. Si necesitas calcular el pago en pesos según cantidad de horas y recargo del 50% o 100%, usa la <a href="/calculadoras/calculadora-horas-extra">calculadora de horas extra</a>; si buscas solo la tabla de multiplicadores por jornada, revisa el <a href="/calculadoras/calculadora-factor-hora-extra">factor hora extra 40, 42, 44 y 45 horas</a>.</p>
 
 <h2>Calendario de reducción de la jornada</h2>
 <table>
@@ -3102,16 +3102,16 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'sueldo-minimo-2026-calcular-liquido',
     embedCalculatorId: 'sueldo-liquido',
-    title: 'Sueldo mínimo en Chile 2026: cuánto es y cuánto queda líquido',
+    title: `Sueldo mínimo Chile 2026: ${formatCLP(INGRESO_MINIMO.mensual)} bruto y ${liquidoSueldoMinimo('provida')}–${liquidoSueldoMinimo('uno')} líquido`,
     description:
-      'Desde el 1 de mayo de 2026 el ingreso mínimo mensual es $553.553 (18–65 años, Ley 21.830). Tramos por edad, descuentos legales y cómo estimar el sueldo líquido con la calculadora.',
+      'Desde el 1 de mayo de 2026 el ingreso mínimo mensual es $553.553 bruto ($448.101–$453.581 líquido con Fonasa e indefinido, Ley 21.830). Valor día, valor hora y descuentos.',
     date: '2026-07-11',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-03',
     category: 'laboral',
     readingTime: 14,
     relatedGuia: 'sueldo-liquido-chile',
-    seoTitle: `Sueldo mínimo Chile 2026: ${formatCLP(INGRESO_MINIMO.mensual)} bruto`,
-    seoDescription: `Sueldo mínimo Chile 2026: ${formatCLP(INGRESO_MINIMO.mensual)} brutos desde mayo (Ley 21.830). Líquido con Fonasa e indefinido: ${liquidoSueldoMinimo('provida')}–${liquidoSueldoMinimo('uno')}. Tramos por edad.`,
+    seoTitle: `Sueldo mínimo 2026: ${formatCLP(INGRESO_MINIMO.mensual)} bruto = ${liquidoSueldoMinimo('habitat')}`,
+    seoDescription: `Sueldo mínimo Chile 2026: ${formatCLP(INGRESO_MINIMO.mensual)} brutos desde mayo (Ley 21.830). Líquido con Fonasa e indefinido: ${liquidoSueldoMinimo('provida')}–${liquidoSueldoMinimo('uno')} según AFP. Valor día y hora.`,
     keywords: [
       'sueldo mínimo 2026',
       'ingreso mínimo mensual 2026',
@@ -3194,6 +3194,19 @@ ${DESEMPLEO_INE_HTML}
 <tr><td><strong>Fines no remuneracionales</strong></td><td><strong>$356.815</strong></td><td>Unidad de referencia legal; no es el sueldo de una tercera categoría de trabajadores</td></tr>
 </tbody>
 </table>
+
+<h2>Valor día y valor hora del sueldo mínimo 2026</h2>
+<table>
+<thead><tr><th>Referencia</th><th>Monto bruto 2026</th><th>Base de cálculo</th></tr></thead>
+<tbody>
+<tr><td><strong>Sueldo mínimo mensual</strong></td><td><strong>${formatCLP(INGRESO_MINIMO.mensual)}</strong></td><td>Ley ${INGRESO_MINIMO.ley} (18 a 65 años, jornada completa de ${JORNADA_LEGAL.actual} h)</td></tr>
+<tr><td><strong>Valor día (base 30 días)</strong></td><td><strong>${formatCLP(Math.round(INGRESO_MINIMO.mensual / 30))}</strong></td><td>${formatCLP(INGRESO_MINIMO.mensual)} ÷ 30 días calendario (referencia mensual DT)</td></tr>
+<tr><td><strong>Jornal referencial (20 días hábiles)</strong></td><td><strong>${formatCLP(INGRESO_MINIMO.jornal)}</strong></td><td>${formatCLP(INGRESO_MINIMO.mensual)} ÷ 20 jornadas laborales</td></tr>
+<tr><td><strong>Valor hora ordinaria (${JORNADA_LEGAL.actual} h)</strong></td><td><strong>${formatCLP(Math.round(INGRESO_MINIMO.hora))}</strong></td><td>Fórmula DT: ÷ 30 × 28 ÷ ${JORNADA_LEGAL.actual * 4} ($${INGRESO_MINIMO.hora.toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} exactos)</td></tr>
+<tr><td><strong>Valor hora extra (+50%)</strong></td><td><strong>${formatCLP(Math.round(INGRESO_MINIMO.hora * 1.5))}</strong></td><td>Hora ordinaria × 1,5 (recargo mínimo legal art. 32 CdT)</td></tr>
+</tbody>
+</table>
+<p>Para simular tu liquidación con tu AFP, Fonasa o Isapre, contrato indefinido o plazo fijo y bonos, usa la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</a>.</p>
 
 <p>La redacción exacta importa. La ley dice <strong>mayores de 18 años</strong>, no “desde los 18” sin matiz, y <strong>hasta 65 años</strong>. Si el caso está justo en el cumpleaños 18 o 65 y afecta una liquidación, conviene confirmar la aplicación con la Dirección del Trabajo en lugar de inferirla desde una tabla abreviada.</p>
 
@@ -3308,7 +3321,7 @@ ${DESEMPLEO_INE_HTML}
 
 <p>Así, un rango más realista para este caso simple es <strong>$448.101 a $453.581</strong>, no $553.553 y tampoco un “82% universal”. Si el contrato es a plazo fijo, elimina el 0,6% personal de cesantía: el rango sube aproximadamente a $451.422–$456.903.</p>
 
-<p>Para otro sueldo, usa la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora para calcular sueldo líquido</a>.</p>
+<p>Para otro sueldo, usa la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</a>.</p>
 
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>El aporte patronal no baja el líquido</strong><p>El SIS vigente hasta julio y la cotización total de 3,5% que rige desde remuneraciones de agosto de 2026 son de cargo del empleador. No deben aparecer como descuento personal. Revisa el detalle en la guía de <a href="/blog/cotizacion-empleador-3-5-agosto-2026-costo-pyme">cotización patronal 3,5%</a>.</p></div></aside>
 
@@ -3568,7 +3581,9 @@ ${DESEMPLEO_INE_HTML}
       'calculadora-reajuste-arriendo',
       'calculadora-credito-hipotecario',
     ],
-    content: `<p class="article-lead">La Unidad de Fomento no es una moneda, una tasa de interés ni un cobro adicional: es una unidad de cuenta expresada en pesos que cambia con la inflación. Entender esa diferencia permite revisar correctamente un dividendo, un arriendo o una póliza y evita comparar montos de fechas distintas como si valieran lo mismo. Para ver el <a href="/calculadoras/calculadora-uf-clp">valor UF hoy</a> en pesos y convertir un monto, usa la calculadora de UF.</p>
+    content: `<aside class="callout callout--tip"><span class="callout__icon" aria-hidden="true">🧮</span><div class="callout__body"><strong>¿Necesitas convertir UF a pesos ahora?</strong><p>Usa la <a href="/calculadoras/calculadora-uf-clp">calculadora de UF a pesos chilenos</a> con el valor oficial del día publicado por el Banco Central de Chile.</p></div></aside>
+
+<p class="article-lead">La Unidad de Fomento no es una moneda, una tasa de interés ni un cobro adicional: es una unidad de cuenta expresada en pesos que cambia con la inflación. Entender esa diferencia permite revisar correctamente un dividendo, un arriendo o una póliza y evita comparar montos de fechas distintas como si valieran lo mismo. Para convertir un monto al instante con el valor oficial de hoy, abre la <a href="/calculadoras/calculadora-uf-clp">calculadora de UF a pesos chilenos</a>.</p>
 
 <h2>Qué es la UF y por qué existe</h2>
 <p>La <strong>Unidad de Fomento (UF)</strong> permite expresar una obligación en un valor que se reajusta con el Índice de Precios al Consumidor (IPC). El contrato conserva una cantidad fija de UF, mientras el equivalente en pesos cambia. Si una deuda es de 100 UF, seguirá siendo de 100 UF; lo que varía es cuántos pesos se necesitan para pagarla en una fecha determinada.</p>

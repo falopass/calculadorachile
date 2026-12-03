@@ -91,6 +91,11 @@ export async function GET() {
       priority: 0.6,
     },
     {
+      url: `${SITE_URL}/api-publica`,
+      changeFrequency: 'daily',
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/acerca-de`,
       changeFrequency: 'yearly',
       priority: 0.6,

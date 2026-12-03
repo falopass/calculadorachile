@@ -28,11 +28,13 @@ import { getRetencionHonorarios, formatTasa as tasaHonorarios } from '@/lib/valu
  * ============================================================================
  */
 
-import { formatCLP } from '@/lib/formatters';
+import { formatCLP, formatPercentage } from '@/lib/formatters';
 import {
   AFP,
   AGUINALDO_PENSIONADOS_IPS_2026,
   ASIGNACION_FAMILIAR_2026,
+  CONTRIBUCIONES_BIENES_RAICES,
+  PGU_2026,
   SEGURO_CESANTIA_BENEFICIOS,
   getIngresoMinimoVigente,
 } from '@/lib/values/constants';
@@ -48,20 +50,6 @@ const TOPE_GRAT = topeGratificacion();
 const IMM_MAYO_2026_NUM = getIngresoMinimoVigente(new Date('2026-05-01T12:00:00Z')).mensual;
 const IMM_MAYO_2026 = formatCLP(IMM_MAYO_2026_NUM);
 
-/** Rango líquido con Fonasa e indefinido según la comisión de cada AFP. */
-function rangoLiquidoFonasa(bruto: number): [string, string] {
-  const liquidos = (Object.keys(AFP) as (keyof typeof AFP)[]).map(
-    (afp) =>
-      calculateSueldoLiquido({
-        sueldoBruto: bruto,
-        afp,
-        saludTipo: 'fonasa',
-        contratoIndefinido: true,
-      }).liquido,
-  );
-  return [formatCLP(Math.min(...liquidos)), formatCLP(Math.max(...liquidos))];
-}
-
 const LICENCIA_5_PAGADOS = calculateLicenciaMedica({
   remuneracionNetaPromedio: 900_000,
   diasLicencia: 5,
@@ -71,15 +59,25 @@ const LICENCIA_7_PAGADOS = calculateLicenciaMedica({
   diasLicencia: 7,
 }).diasPagados;
 const IVA_100_NETO = calculateIVA({ monto: 100_000, tipo: 'agregar-iva' });
-const [LIQ_500_MIN, LIQ_500_MAX] = rangoLiquidoFonasa(500_000);
-const [LIQ_650_MIN, LIQ_650_MAX] = rangoLiquidoFonasa(650_000);
-const [LIQ_750_MIN, LIQ_750_MAX] = rangoLiquidoFonasa(750_000);
+const LIQ_750_HABITAT = formatCLP(
+  calculateSueldoLiquido({
+    sueldoBruto: 750_000,
+    afp: 'habitat',
+    saludTipo: 'fonasa',
+    contratoIndefinido: true,
+  }).liquido,
+);
+const AFP_ORDENADAS = (Object.keys(AFP) as (keyof typeof AFP)[]).sort(
+  (a, b) => AFP[a].comision - AFP[b].comision,
+);
+const AFP_MIN = AFP[AFP_ORDENADAS[0]];
+const AFP_2DA = AFP[AFP_ORDENADAS[1]];
 const FCS_PRIMER_GIRO = SEGURO_CESANTIA_BENEFICIOS.fcs.indefinido;
 const ASIGNACION_FAMILIAR = ASIGNACION_FAMILIAR_2026;
 
 // Líquido de referencia del IMM con la misma función de la calculadora
-// (Fonasa, contrato indefinido, AFP extrema), nunca escrito a mano.
-const liquidoInm2026 = (afp: 'uno' | 'provida'): string =>
+// (Fonasa, contrato indefinido), nunca escrito a mano.
+const liquidoInm2026 = (afp: 'uno' | 'provida' | 'habitat'): string =>
   formatCLP(
     calculateSueldoLiquido({
       sueldoBruto: IMM_MAYO_2026_NUM,
@@ -90,6 +88,7 @@ const liquidoInm2026 = (afp: 'uno' | 'provida'): string =>
   );
 const LIQ_IMM_PROVIDA = liquidoInm2026('provida');
 const LIQ_IMM_UNO = liquidoInm2026('uno');
+const LIQ_IMM_HABITAT = liquidoInm2026('habitat');
 
 /**
  * E-028 + E-053: title/meta honorarios según fecha en Chile.
@@ -124,8 +123,15 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- SUELDO Y REMUNERACIONES ---
   'calculadora-sueldo-liquido': {
-    seoTitle: `$750.000 bruto a líquido: ${LIQ_750_MIN}–${LIQ_750_MAX}`,
-    seoDescription: `En 2026, con Fonasa e indefinido: $500.000 brutos = ${LIQ_500_MIN}–${LIQ_500_MAX} líquidos; $650.000 = ${LIQ_650_MIN}–${LIQ_650_MAX}; $750.000 = ${LIQ_750_MIN}–${LIQ_750_MAX}, según AFP.`,
+    seoTitle: `Calculadora sueldo líquido: $750.000→${LIQ_750_HABITAT}`,
+    seoDescription:
+      'Calculadora de sueldo líquido 2026: de bruto a líquido y al revés con AFP, Fonasa o Isapre, cesantía e impuesto único.',
+  },
+
+  'calculadora-renta-liquida': {
+    seoTitle: 'Renta Líquida Imponible vs sueldo líquido',
+    seoDescription:
+      'Calcula tu Renta Líquida Imponible (RLI) en Chile 2026: base del impuesto único (IUSC) y Operación Renta SII, distinta del sueldo líquido a pago.',
   },
 
   'calculadora-impuesto-herencia': {
@@ -140,14 +146,13 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-comparador-afp': {
-    seoTitle: '¿Cuál es la AFP más barata? Compara las 7',
-    seoDescription:
-      'Compara las comisiones de las 7 AFP en Chile. Ingresa tu sueldo bruto para ver cuánto te descuentan al mes y cuánto podrías ahorrar si te cambias.',
+    seoTitle: `AFP más barata 2026: ${AFP_MIN.nombre} (${formatPercentage(AFP_MIN.comision, 2)}) | 7 AFP`,
+    seoDescription: `La AFP más barata en Chile es AFP ${AFP_MIN.nombre} (${formatPercentage(AFP_MIN.comision, 2)}), seguida de ${AFP_2DA.nombre} (${formatPercentage(AFP_2DA.comision, 2)}). Compara las 7 AFP (SP) y calcula tu ahorro mensual y anual.`,
   },
 
   // --- BENEFICIOS LABORALES Y TÉRMINO DE CONTRATO ---
   'calculadora-finiquito': {
-    // E-026 estacional 09-11: CTR dic + puente cesantía
+    // E-026 estacional 09-11: CTR dic + puente cesantía (revert #176 preservado)
     seoTitle: 'Calcular finiquito 2026: causal e indemnización', // 47
     seoDescription:
       'Calcula tu finiquito por causal y el seguro de cesantía antes del peak de diciembre. Indemnización, vacaciones proporcionales y simulador AFC.', // 142
@@ -172,7 +177,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-horas-extra': {
-    seoTitle: 'Horas Extra 2026: calcula con jornada 42 horas', // 48
+    // Revert #176 preservado
+    seoTitle: 'Horas Extra 2026: calcula con jornada 42 horas', // 46
     seoDescription:
       'Calcula tus horas extra en Chile 2026 con jornada de 42 h (Ley 40 Horas), recargo del 50% y festivos. Factor oficial DT en pesos.', // 132
   },
@@ -195,8 +201,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-iva': {
-    seoTitle: `Calculadora IVA: ${formatCLP(100_000)} + IVA = ${formatCLP(IVA_100_NETO.montoConIVA)}`, // 42
-    seoDescription: `IVA Chile ${IVA_100_NETO.tasaPct}%: multiplica por 1,19 para agregarlo o divide por 1,19 para quitarlo. Ejemplo: ${formatCLP(100_000)} netos son ${formatCLP(IVA_100_NETO.montoConIVA)} con IVA.`, // 128
+    seoTitle: 'Calculadora IVA 2026–27: agregar o quitar 19%', // 45
+    seoDescription: `IVA Chile ${IVA_100_NETO.tasaPct}% (DL 825): agrega IVA (neto × 1,19), quita IVA (bruto ÷ 1,19) o calcula solo el IVA (× 0,19). Ej: ${formatCLP(100_000)} + IVA = ${formatCLP(IVA_100_NETO.montoConIVA)}.`, // 137
   },
 
   'calculadora-boleta-honorarios': {
@@ -228,9 +234,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-ppm': {
-    seoTitle: 'Calculadora de PPM: estimación anual y mensual',
-    seoDescription:
-      'Estima tu PPM anual y promedio mensual sobre ingresos brutos sin IVA, según actividad. Tasas de referencia y plazos del Formulario 29 del SII.',
+    seoTitle: 'Calculadora PPM Chile 2026–2027: tasas y F29', // 44
+    seoDescription: `Calcula tu PPM mensual y anual en Chile (F29 SII): honorarios ${tasaHonorarios(getRetencionHonorarios(2026))} en 2026 (${tasaHonorarios(getRetencionHonorarios(2027))} en 2027) y tasas referenciales de Primera Categoría.`, // 134
   },
 
   // --- EMPRESAS Y PYMES ---
@@ -356,9 +361,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-contribuciones': {
-    seoTitle: 'Calculadora de contribuciones 2026: cuota de noviembre', // 54
-    seoDescription:
-      'Calcula tu cuota de contribuciones con el avalúo fiscal del SII. Fecha de la cuota de noviembre 2026, exención vigente y cómo pagar por rol o RUT en la TGR.', // 151
+    seoTitle: 'Contribuciones 2026–2027: avalúo SII y cuotas', // 45
+    seoDescription: `Calcula tus contribuciones con el avalúo fiscal del SII: exención habitacional (${formatCLP(CONTRIBUCIONES_BIENES_RAICES.exencionHabitacional)}), tasas vigentes y 4 cuotas anuales en TGR.`, // 135
   },
 
   'calculadora-reajuste-arriendo': {
@@ -436,9 +440,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-pgu': {
-    seoTitle: 'Pensión PGU 2026: monto $214.296 y requisitos Chile', // 51
-    seoDescription:
-      'Conoce el monto de la Pensión Garantizada Universal 2026 ($214.296), requisitos del 90% RSH, pensión base y cómo postular en IPS.', // 131
+    seoTitle: `PGU 2026: ${formatCLP(PGU_2026.montoMaximo65a81CLP)} a ${formatCLP(PGU_2026.montoMaximo82MasCLP)} | Requisitos`, // 42
+    seoDescription: `Estima tu PGU 2026: monto base ${formatCLP(PGU_2026.montoMaximo65a81CLP)} y máximo ${formatCLP(PGU_2026.montoMaximo82MasCLP)} según edad (Ley 21.735), tramos de pensión base y requisitos IPS/ChileAtiende.`, // 136
   },
 
   'calculadora-cotizacion-independientes': {
@@ -449,9 +452,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- EDUCACIÓN ---
   'calculadora-credito-cae': {
-    seoTitle: 'Simulador CAE 2026: calcula tu cuota mensual', // 44
+    seoTitle: 'Simulador CAE 2026: cuota UF, 10% y prepago', // 43
     seoDescription:
-      'Simula tu cuota CAE con tasa 2% anual: monto, plazo y meses de gracia. Compara la cuota con el 10% de tu ingreso. Gratis y sin registro.', // 136
+      'Simula tu CAE en UF + 2%: futuro estudiante, deuda vigente con amortización, rebaja al 10% de renta (Ley 20.634), prepago y aviso TGR.', // 135
   },
 
   // --- HOGAR Y SERVICIOS ---
@@ -541,9 +544,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- #2 P1: jornada 42 h desde 26-04-2026 ---
   'horas-extra-jornada-42-horas-chile-2026': {
-    seoTitle: 'Factor horas extras 42 horas 2026: cómo se calcula', // 50
+    seoTitle: 'Ley 40 y 42 horas: normativa de horas extra', // 43
     seoDescription:
-      'Desde el 26-04-2026 la jornada es 42 h/semana (Ley 21.561). Calcula horas extra con recargo 50%, valor hora y ejemplos. Dirección del Trabajo.', // 142
+      'Normativa Ley 21.561 (44, 42 y 40 horas): tope de 2 horas diarias, pacto escrito, compensación por feriado y qué entra en la base según la DT.', // 142
   },
 
   // --- Nuevos artículos 2026-09-23 ---
@@ -590,8 +593,8 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- #3 P1: IMM mayo 2026 ---
   'sueldo-minimo-2026-calcular-liquido': {
-    seoTitle: `Sueldo mínimo 2026: líquido ${LIQ_IMM_PROVIDA}–${LIQ_IMM_UNO}`,
-    seoDescription: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} brutos desde mayo (Ley 21.830). Líquido con Fonasa e indefinido: ${LIQ_IMM_PROVIDA}–${LIQ_IMM_UNO} según AFP. Tramos y cálculo exacto.`,
+    seoTitle: `Sueldo mínimo 2026: ${IMM_MAYO_2026} bruto = ${LIQ_IMM_HABITAT}`,
+    seoDescription: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} brutos desde mayo (Ley 21.830). Líquido con Fonasa e indefinido: ${LIQ_IMM_PROVIDA}–${LIQ_IMM_UNO} según AFP. Valor día y hora.`,
   },
 
   // --- #6 P1: finiquito × IMM ---
@@ -635,9 +638,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-factor-hora-extra': {
-    seoTitle: 'Factor Hora Extra 42 Horas 2026: sueldo × 0,0083333',
+    seoTitle: 'Factor hora extra 40, 42, 44 y 45 h: tabla DT', // 45
     seoDescription:
-      'Con la jornada de 42 horas, cada hora extra vale sueldo × 0,0083333 (recargo 50%, fórmula Dirección del Trabajo). Calcula el factor y el valor hora.',
+      'Tabla oficial DT de factores y divisores para jornada de 40, 42, 44 y 45 horas (42 h = sueldo × 0,0083333 con recargo 50%). Calcula tu factor exacto.', // 149
   },
 
   // GSC/autocomplete 2026-10-08: "calculadora sueldo nana", "cuánto gana una nana";
@@ -772,9 +775,15 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
       'Quién paga tu licencia (Compin, Caja o Isapre), desde qué día, plazos para entregarla, cuándo pagan y cómo reclamar si la rechazan. SUSESO y DT.', // 144
   },
   'sueldo-liquido-chile': {
-    seoTitle: 'Sueldo bruto vs líquido y total haberes', // 42 (+ | CalculaChile = 56)
+    seoTitle: 'Total haberes vs sueldo bruto e imponible', // 41 (+ | CalculaChile = 56)
     seoDescription:
-      '¿Total haberes es lo mismo que sueldo bruto? Diferencia entre bruto, imponible y líquido en tu liquidación, con ejemplo en pesos y base en la DT.', // 145
+      'Qué es el total haberes en tu liquidación y en qué se diferencia del sueldo bruto, imponible y líquido en Chile. Ejemplos en pesos y base DT.', // 141
+  },
+
+  'afp-mas-barata-comisiones-chile': {
+    seoTitle: 'Cómo cambiarse de AFP paso a paso en Chile', // 42 (+ | CalculaChile = 57)
+    seoDescription:
+      'Paso a paso para cambiarte de AFP en Chile: orden de traspaso irrevocable, plazos de 30 días, regla de 24 meses y cómo comparar comisiones. Fuente: SP.', // 151
   },
 
   'finiquito-laboral-chile': {
@@ -839,6 +848,16 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
     seoTitle: 'Comprar vivienda en Chile 2026: subsidios y escritura', // 53
     seoDescription:
       'Guía verificada para comprar vivienda en Chile: promesa, estudio de títulos, subsidios 2026, contribuciones, gastos comunes, escritura e inscripción.',
+  },
+  'calculadora-bono-mujer-trabajadora': {
+    seoTitle: 'Bono Mujer Trabajadora 2026: tramos y monto', // 43
+    seoDescription:
+      'Calcula tu Bono al Trabajo de la Mujer (BTM) 2026 por tramo SENCE (A, B o C), anticipo mensual 75% y pago anual. Incluye aviso transición SUE.', // 142
+  },
+  'calculadora-soap-2027': {
+    seoTitle: 'SOAP 2027 Chile: coberturas UF y precios', // 40
+    seoDescription:
+      'Calcula coberturas legales SOAP 2027 en UF y pesos (Ley 18.490 y Ley Jacinta), rangos referenciales por vehículo, calendario y multa sin SOAP.', // 142
   },
 };
 

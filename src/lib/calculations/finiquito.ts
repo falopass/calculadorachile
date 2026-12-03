@@ -1,5 +1,15 @@
 // ============================================
-// Cálculo de Finiquito Chile
+// Cálculo de Finiquito Chile (v2.0)
+// --------------------------------------------
+// Base legal:
+// - Código del Trabajo Arts. 67 (15 días hábiles/año; 20 días en zona extrema:
+//   regiones XV, XI, XII y Provincia de Palena), 73 (feriado proporcional),
+//   159, 161 (necesidades de la empresa), 162 (aviso previo), 163 (indemnización
+//   por años de servicio, fracción > 6 meses = 1 año, tope 11 años desde 14-ago-1981),
+//   168 (recargos judiciales), 172 (tope 90 UF y promedio últimas 3 remuneraciones
+//   íntegras en renta variable).
+// - Ley 19.728 Art. 13 (imputación/descuento del aporte del empleador a la CIC
+//   de AFC sobre la indemnización por años de servicio solo en causal Art. 161).
 // ============================================
 
 import {
@@ -22,9 +32,15 @@ import { calculateVacaciones } from './vacaciones';
  */
 export type RecargoArt168 = 0 | 30 | 50 | 80 | 100;
 
+/** Art. 67 inc. 2 CdT: 20 días hábiles anuales en XV, XI, XII y provincia de Palena. */
+export const DIAS_FERIADO_ZONA_EXTREMA = 20;
+
+/** Art. 7° transitorio CdT: tope de 11 años aplica a contratos desde el 14-ago-1981. */
+export const FECHA_CORTE_TOPE_11_ANIOS = '1981-08-14';
+
 export interface FiniquitoInput {
   ultimoSueldo: number;
-  añosTrabajados: number;
+  añosTrabajados?: number;
   mesesTrabajados?: number;
   diasVacacionesPendientes?: number;
   causaTermino:
@@ -43,9 +59,28 @@ export interface FiniquitoInput {
   bonosHabituales?: number;
   diasTrabajadosUltimoMes?: number;
   sueldoBase?: number;
+  /** Alias histórico de fecha de ingreso (AAAA-MM-DD). */
   fechaInicio?: string;
+  /** Fecha exacta de ingreso al contrato (AAAA-MM-DD). Prioritaria sobre `fechaInicio`. */
+  fechaIngreso?: string;
+  /** Fecha exacta de término del contrato (AAAA-MM-DD). */
   fechaTermino?: string;
+  /** true para regiones XV, XI, XII y Provincia de Palena (20 días hábiles/año, Art. 67 CdT). */
+  zonaExtrema?: boolean;
+  /** Promedio mensual de renta variable (compatibilidad). */
   sueldoVariablePromedio?: number;
+  /** Últimas 3 remuneraciones íntegras mensuales para renta variable (Art. 172 CdT). */
+  remuneracionMes1?: number;
+  remuneracionMes2?: number;
+  remuneracionMes3?: number;
+  /**
+   * Saldo aportado por el empleador a la CIC (AFC Chile, certificado de saldo).
+   * Solo se descuenta si `causaTermino === 'necesidades_empresa'` (Art. 13 Ley 19.728),
+   * con tope igual a la indemnización por años de servicio (nunca negativo).
+   */
+  aporteEmpleadorAfc?: number;
+  /** UF vigente (opcional; default snapshot `UF.valor`). Usada para el tope legal de 90 UF. */
+  valorUF?: number;
   /**
    * Si el despido fue sin aviso previo de 30 días, se debe pagar la
    * indemnización sustitutiva (1 mes de sueldo). Por defecto FALSE
@@ -67,6 +102,18 @@ export interface FiniquitoInput {
 
 export interface FiniquitoResult {
   ultimoSueldo: number;
+  /** Promedio calculado de últimas 3 remuneraciones variables (0 si no se ingresaron). */
+  promedioRentaVariable3m: number;
+  /** Base mensual efectivamente usada para indemnizaciones (topeada a 90 UF). */
+  baseIndemnizacionTopeada: number;
+  /** true si la remuneración base superó el tope legal de 90 UF (Art. 172 CdT). */
+  tope90UFAplicado: boolean;
+  /** UF usada para calcular el tope legal de 90 UF. */
+  valorUF: number;
+  /** true si se aplicó feriado de zona extrema (20 días hábiles/año, Art. 67 CdT). */
+  zonaExtrema: boolean;
+  /** Días hábiles anuales de feriado legal aplicados (15 o 20). */
+  diasFeriadoAnuales: number;
   /** Indemnización por años de servicio (Art. 163 CdT). */
   indemnizacion: number;
   /** Compatibilidad con el campo histórico. */
@@ -82,10 +129,23 @@ export interface FiniquitoResult {
   multaArt168: number;
   recargoArt168Pct: number;
   diasTrabajados: number;
+  /** Suma bruta de todos los haberes del finiquito antes del descuento AFC. */
+  totalFiniquitoBruto: number;
+  /** Descuento efectivo por aporte empleador AFC (Art. 13 Ley 19.728, solo Art. 161). */
+  descuentoAporteEmpleadorAfc: number;
+  /** Total líquido final a recibir (totalFiniquitoBruto - descuentoAporteEmpleadorAfc, nunca < 0). */
+  totalLiquidoARecibir: number;
+  /** Alias del total final a recibir (idéntico al bruto si no hay descuento AFC). */
   totalFiniquito: number;
   desglose: {
     añosIndemnizacion: number;
+    /** true si el contrato está sujeto al tope de 11 años (desde 14-ago-1981). */
+    tope11AniosAplicable: boolean;
+    /** true si la antigüedad se derivó automáticamente de fechaIngreso + fechaTermino. */
+    calculadoPorFechasExactas: boolean;
     diasVacaciones: number;
+    /** Días hábiles devengados (antes de proyectar a corridos). */
+    diasVacacionesHabiles: number;
     /** true si el feriado se proyectó a días corridos con la fecha de término. */
     feriadoEnDiasCorridos: boolean;
     diasVacacionesAniosAnteriores: number;
@@ -95,57 +155,110 @@ export interface FiniquitoResult {
     bonosPendientes: number;
     diasTrabajados: number;
     fechaInicio: string;
+    fechaIngreso: string;
     fechaTermino: string;
     antiguedadExacta: string;
+    diasFraccionAntiguedad: number;
   };
 }
 
+/** Acepta solo fechas AAAA-MM-DD que existen en el calendario (rechaza 2026-02-30). */
+function fechaValida(fecha?: string): string | undefined {
+  if (!fecha || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return undefined;
+  const d = new Date(`${fecha}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === fecha ? fecha : undefined;
+}
+
+interface AntiguedadCalendario {
+  anios: number;
+  meses: number;
+  dias: number;
+}
+
 /**
- * Indemnización por años de servicio (Art. 163 CdT). Aplica solo en
- * caso de despido por necesidades de la empresa (causal Art. 161 N°1).
- * Algunas calculadoras también aceptan 'despido' genérico.
- *
- * Aplica el tope de 90 UF mensuales (Art. 172 CdT) sobre la base de
- * cálculo antes de multiplicar por años.
+ * Calcula antigüedad exacta en años, meses y días calendario entre dos fechas ISO válidas.
+ * Devuelve null si `fechaTermino < fechaIngreso`.
  */
+export function calcularAntiguedadExacta(
+  fechaIngresoIso: string,
+  fechaTerminoIso: string,
+): AntiguedadCalendario | null {
+  const f1 = fechaValida(fechaIngresoIso);
+  const f2 = fechaValida(fechaTerminoIso);
+  if (!f1 || !f2 || f2 < f1) return null;
+
+  const [y1, m1, d1] = f1.split('-').map(Number);
+  const [y2, m2, d2] = f2.split('-').map(Number);
+
+  let anios = y2 - y1;
+  let meses = m2 - m1;
+  let dias = d2 - d1;
+
+  if (dias < 0) {
+    meses -= 1;
+    // Último día del mes inmediatamente anterior al mes de término.
+    const diasMesAnterior = new Date(Date.UTC(y2, m2 - 1, 0)).getUTCDate();
+    dias += diasMesAnterior;
+  }
+
+  if (meses < 0) {
+    anios -= 1;
+    meses += 12;
+  }
+
+  return { anios, meses, dias };
+}
+
 /**
  * Años que cuentan para la indemnización (Art. 163 inc. 2 CdT), antes del
  * tope: con menos de 1 año no hay indemnización; desde 1 año, la fracción
  * superior a 6 meses cuenta como 1 año adicional.
- *  - Años enteros + meses: se suma 1 si los meses son más de 6.
+ *  - Años enteros + meses (+ días calendario opcionales): se suma 1 si
+ *    `meses > 6` o `meses === 6 && diasFraccion > 0`.
  *  - Años con decimales (la fracción ya viene incluida y no se suman los
  *    meses otra vez): parte entera + 1 si la fracción es mayor a 0,5.
  *    Ej.: 1,5 → 1; 1,8 → 2; 0,9 → 0.
  * Fuente: https://www.bcn.cl/leychile/navegar?idNorma=207436
  */
-export function añosArt163SinTope(añosTrabajados: number, mesesTrabajados = 0): number {
+export function añosArt163SinTope(
+  añosTrabajados: number,
+  mesesTrabajados = 0,
+  diasFraccion = 0,
+): number {
   if (!(añosTrabajados >= 1)) return 0;
   if (Number.isInteger(añosTrabajados)) {
-    return mesesTrabajados > 6 ? añosTrabajados + 1 : añosTrabajados;
+    const fraccionSuperiorA6Meses =
+      mesesTrabajados > 6 || (mesesTrabajados === 6 && diasFraccion > 0);
+    return fraccionSuperiorA6Meses ? añosTrabajados + 1 : añosTrabajados;
   }
   const enteros = Math.floor(añosTrabajados);
   return añosTrabajados - enteros > 0.5 ? enteros + 1 : enteros;
 }
 
-/** Años indemnizables (Art. 163) con el tope de 11 años aplicado después. */
-export function calcularAñosIndemnizacion(añosTrabajados: number, mesesTrabajados: number): number {
-  return Math.min(añosArt163SinTope(añosTrabajados, mesesTrabajados), INDEMNIZACION.tope_años);
+/**
+ * Años indemnizables (Art. 163) con el tope de 11 años aplicado después
+ * (para contratos celebrados desde el 14-ago-1981; antes rige sin tope,
+ * Art. 7° transitorio CdT).
+ */
+export function calcularAñosIndemnizacion(
+  añosTrabajados: number,
+  mesesTrabajados: number,
+  diasFraccion = 0,
+  aplicarTope11Anios = true,
+): number {
+  const sinTope = añosArt163SinTope(añosTrabajados, mesesTrabajados, diasFraccion);
+  return aplicarTope11Anios ? Math.min(sinTope, INDEMNIZACION.tope_años) : sinTope;
 }
 
 function calcularIndemnizacionAniosServicio(
-  ultimoSueldo: number,
-  añosTrabajados: number,
-  mesesTrabajados: number,
+  baseTopeada: number,
+  añosIndemnizables: number,
   causaTermino: FiniquitoInput['causaTermino'],
 ): number {
   if (causaTermino !== 'necesidades_empresa' && causaTermino !== 'despido') {
     return 0;
   }
-  // Tope 90 UF mensual (Art. 172 CdT)
-  const topeMensual = INDEMNIZACION.tope_uf_mensual * UF.valor;
-  const baseTopeada = Math.min(ultimoSueldo, topeMensual);
-  const añosTopeados = calcularAñosIndemnizacion(añosTrabajados, mesesTrabajados);
-  const diasIndemnizacion = añosTopeados * INDEMNIZACION.dias_por_año;
+  const diasIndemnizacion = añosIndemnizables * INDEMNIZACION.dias_por_año;
   const sueldoDiario = baseTopeada / 30;
   return diasIndemnizacion * sueldoDiario;
 }
@@ -157,44 +270,47 @@ function calcularIndemnizacionAniosServicio(
  * genérica de "despido". Tope de 90 UF (Art. 172 inciso final CdT).
  */
 function calcularIndemnizacionAvisoPrevio(
-  ultimoSueldo: number,
+  baseTopeada: number,
   causaTermino: FiniquitoInput['causaTermino'],
 ): number {
   if (causaTermino === 'necesidades_empresa' || causaTermino === 'despido') {
-    // Tope 90 UF (Art. 172 inciso final CdT)
-    const topeMensual = INDEMNIZACION.tope_uf_mensual * UF.valor;
-    return Math.min(ultimoSueldo, topeMensual);
+    return baseTopeada;
   }
   return 0;
 }
 
 /**
- * Feriado proporcional (Art. 73 CdT). Reutiliza el cálculo de la
- * calculadora de vacaciones proporcionales: con fecha de término, los días
- * hábiles se proyectan desde el día siguiente al término y se suman los
- * sábados, domingos y feriados nacionales que caen en el período
- * (DT: https://www.dt.gob.cl/portal/1628/w3-article-60200.html). Sin fecha
- * válida, se pagan los días hábiles sin proyectar.
+ * Feriado proporcional (Art. 67 y Art. 73 CdT).
+ * - Normal: 15 días hábiles anuales (1,25 días/mes).
+ * - Zona extrema (XV, XI, XII y provincia de Palena): 20 días hábiles anuales (20/12 días/mes).
+ * Proyecta los días hábiles desde el día siguiente al término sumando sábados,
+ * domingos y feriados nacionales (DT: w3-article-60200, ORD. 826/13) usando `calculateVacaciones`.
  */
-/** Acepta solo fechas AAAA-MM-DD que existen en el calendario (rechaza 2026-02-30). */
-function fechaTerminoValida(fecha?: string): string | undefined {
-  if (!fecha || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return undefined;
-  const d = new Date(`${fecha}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === fecha ? fecha : undefined;
-}
-
 function calcularVacacionesProporcionales(
   ultimoSueldo: number,
   mesesTrabajados: number,
+  diasFraccion: number,
   diasPendientes: number,
+  diasFeriadoAnuales: number,
   fechaTermino?: string,
 ) {
-  return calculateVacaciones({
+  const factorMensual = diasFeriadoAnuales / 12;
+  const diasHabilesProporcionales =
+    Math.max(0, mesesTrabajados) * factorMensual +
+    Math.max(0, diasFraccion) * (factorMensual / 30);
+  const diasHabilesTotales = diasHabilesProporcionales + Math.max(0, diasPendientes);
+
+  const feriado = calculateVacaciones({
     sueldoBruto: ultimoSueldo,
-    mesesTrabajados,
-    diasVacacionesPendientes: diasPendientes,
-    fechaTermino: fechaTerminoValida(fechaTermino),
+    mesesTrabajados: 0,
+    diasVacacionesPendientes: diasHabilesTotales,
+    fechaTermino: fechaValida(fechaTermino),
   });
+
+  return {
+    ...feriado,
+    diasHabilesCalculados: Math.round(diasHabilesTotales * 100) / 100,
+  };
 }
 
 /**
@@ -234,21 +350,15 @@ function clampRecargo(pct: number): RecargoArt168 {
 }
 
 /**
- * Calcula el finiquito completo.
+ * Calcula el finiquito completo (v2.0).
  *
- * Bugs históricos corregidos:
- *  - `multaArt168` era `sueldo × 50%` constante, lo que no corresponde
- *    al Art. 168 CdT. Ahora es un recargo (30/50/80/100%) opcional
- *    sobre la indemnización por años de servicio, opt-in vía
- *    `recargoArt168Pct`.
- *  - `incluyeAvisoPrevio` venía con default `true`, sobreestimando el
- *    finiquito en 1 mes para todos los casos en que el empleador sí
- *    avisó. Ahora el default es `false` (opt-in).
+ * Retrocompatibilidad 100%: todos los campos nuevos (`fechaIngreso`, `zonaExtrema`,
+ * `remuneracionMes1..3`, `aporteEmpleadorAfc`, `valorUF`) son opcionales con defaults seguros.
  */
 export function calculateFiniquito(input: FiniquitoInput): FiniquitoResult {
   const {
     ultimoSueldo,
-    añosTrabajados,
+    añosTrabajados = 0,
     mesesTrabajados = 0,
     diasVacacionesPendientes = 0,
     causaTermino,
@@ -257,7 +367,15 @@ export function calculateFiniquito(input: FiniquitoInput): FiniquitoResult {
     bonosHabituales = 0,
     diasTrabajadosUltimoMes = 0,
     fechaInicio,
+    fechaIngreso,
     fechaTermino,
+    zonaExtrema = false,
+    sueldoVariablePromedio = 0,
+    remuneracionMes1,
+    remuneracionMes2,
+    remuneracionMes3,
+    aporteEmpleadorAfc = 0,
+    valorUF = UF.valor,
     incluyeAvisoPrevio = false,
     recargoArt168Pct = 0,
     vacacionesAniosAnteriores = 0,
@@ -265,33 +383,78 @@ export function calculateFiniquito(input: FiniquitoInput): FiniquitoResult {
     diasAdicionalesConvenio = 0,
   } = input;
 
-  const sueldoBaseCalculo = sueldoPromedio > 0 ? sueldoPromedio : ultimoSueldo;
+  const uf = valorUF > 0 ? valorUF : UF.valor;
 
-  // Indemnización por años de servicio (Art. 163).
+  // 1. Fechas exactas (si se entregan fechaIngreso/fechaInicio y fechaTermino válidas)
+  const ingresoIso = fechaValida(fechaIngreso) ?? fechaValida(fechaInicio);
+  const terminoIso = fechaValida(fechaTermino);
+  const antiguedadFechas =
+    ingresoIso && terminoIso ? calcularAntiguedadExacta(ingresoIso, terminoIso) : null;
+  const calculadoPorFechasExactas = antiguedadFechas !== null;
+
+  const aniosEfectivos = calculadoPorFechasExactas ? antiguedadFechas.anios : añosTrabajados;
+  const mesesEfectivos = calculadoPorFechasExactas ? antiguedadFechas.meses : mesesTrabajados;
+  const diasFraccion = calculadoPorFechasExactas ? antiguedadFechas.dias : 0;
+
+  // Tope 11 años aplica a contratos celebrados desde el 14-ago-1981 (Art. 7° transitorio CdT).
+  const tope11AniosAplicable = !ingresoIso || ingresoIso >= FECHA_CORTE_TOPE_11_ANIOS;
+  const añosIndemnizacion = calcularAñosIndemnizacion(
+    aniosEfectivos,
+    mesesEfectivos,
+    diasFraccion,
+    tope11AniosAplicable,
+  );
+
+  // 2. Base de remuneración (renta variable 3 meses Art. 172 CdT → sueldoPromedio → ultimoSueldo)
+  const mesesVariables = [remuneracionMes1, remuneracionMes2, remuneracionMes3].filter(
+    (v): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0,
+  );
+  const promedioRentaVariable3m =
+    mesesVariables.length > 0
+      ? mesesVariables.reduce((acc, v) => acc + v, 0) / mesesVariables.length
+      : sueldoVariablePromedio > 0
+        ? sueldoVariablePromedio
+        : 0;
+
+  const sueldoBaseCalculo =
+    promedioRentaVariable3m > 0
+      ? promedioRentaVariable3m
+      : sueldoPromedio > 0
+        ? sueldoPromedio
+        : ultimoSueldo;
+
+  // Tope legal de 90 UF para indemnizaciones (Art. 172 CdT)
+  const tope90UFCLP = INDEMNIZACION.tope_uf_mensual * uf;
+  const baseIndemnizacionTopeada = Math.min(Math.max(0, sueldoBaseCalculo), tope90UFCLP);
+  const tope90UFAplicado = sueldoBaseCalculo > tope90UFCLP;
+
+  // 3. Indemnización por años de servicio (Art. 163)
   const indemnizacion = calcularIndemnizacionAniosServicio(
-    sueldoBaseCalculo,
-    añosTrabajados,
-    mesesTrabajados,
+    baseIndemnizacionTopeada,
+    añosIndemnizacion,
     causaTermino,
   );
 
-  // Aviso previo opt-in (Art. 162).
+  // 4. Aviso previo opt-in (Art. 162, también topeado a 90 UF por Art. 172 inc. final)
   const indemnizacionAvisoPrevio = incluyeAvisoPrevio
-    ? calcularIndemnizacionAvisoPrevio(sueldoBaseCalculo, causaTermino)
+    ? calcularIndemnizacionAvisoPrevio(baseIndemnizacionTopeada, causaTermino)
     : 0;
 
-  // Vacaciones (Art. 67) + posibles días adicionales por convenio.
+  // 5. Vacaciones proporcionales (Art. 67: 15 días/año o 20 días/año en zona extrema)
+  const diasFeriadoAnuales = zonaExtrema ? DIAS_FERIADO_ZONA_EXTREMA : VACACIONES.dias_anuales;
   const feriado = calcularVacacionesProporcionales(
     sueldoBaseCalculo,
-    mesesTrabajados,
+    mesesEfectivos,
+    diasFraccion,
     diasVacacionesPendientes + diasAdicionalesConvenio,
-    fechaTermino,
+    diasFeriadoAnuales,
+    terminoIso,
   );
   const vacacionesProporcionales = feriado.totalVacaciones;
 
   const gratificacionProporcional = calcularGratificacionProporcional(
     sueldoBaseCalculo,
-    mesesTrabajados,
+    mesesEfectivos,
     tieneGratificacion,
   );
 
@@ -303,14 +466,14 @@ export function calculateFiniquito(input: FiniquitoInput): FiniquitoResult {
   const horasExtraPendientes = horasExtraPromedio || 0;
   const bonosPendientes = bonosHabituales || 0;
 
-  // Recargo Art. 168 sobre la indemnización por años (no sobre el sueldo).
+  // 6. Recargo Art. 168 sobre la indemnización por años (no sobre el sueldo)
   const recargoPct = clampRecargo(recargoArt168Pct);
   const multaArt168 = indemnizacion * (recargoPct / 100);
 
   const vacacionesPendientesAniosAnteriores =
     (vacacionesAniosAnteriores || 0) * (sueldoBaseCalculo / 30);
 
-  const totalFiniquito =
+  const totalFiniquitoBrutoRaw =
     indemnizacion +
     indemnizacionAvisoPrevio +
     vacacionesProporcionales +
@@ -321,15 +484,35 @@ export function calculateFiniquito(input: FiniquitoInput): FiniquitoResult {
     multaArt168 +
     vacacionesPendientesAniosAnteriores;
 
-  let antiguedadExacta = `${añosTrabajados} años`;
-  if (mesesTrabajados > 0) {
-    antiguedadExacta += ` y ${mesesTrabajados} meses`;
+  const indemnizacionRedondeada = Math.round(indemnizacion);
+  const totalFiniquitoBruto = Math.round(totalFiniquitoBrutoRaw);
+
+  // 7. Descuento aporte empleador AFC (Art. 13 Ley 19.728)
+  // Aplicable SOLO cuando la causal es Art. 161 (necesidades_empresa),
+  // con tope igual a la indemnización por años de servicio y nunca negativo.
+  const aporteAfcValido = Math.max(0, Math.round(aporteEmpleadorAfc || 0));
+  const descuentoAporteEmpleadorAfc =
+    causaTermino === 'necesidades_empresa'
+      ? Math.min(aporteAfcValido, indemnizacionRedondeada)
+      : 0;
+  const totalLiquidoARecibir = Math.max(0, totalFiniquitoBruto - descuentoAporteEmpleadorAfc);
+
+  let antiguedadExacta = `${aniosEfectivos} años`;
+  if (mesesEfectivos > 0) {
+    antiguedadExacta += ` y ${mesesEfectivos} meses`;
+  }
+  if (diasFraccion > 0) {
+    antiguedadExacta += ` y ${diasFraccion} días`;
   }
 
-  const indemnizacionRedondeada = Math.round(indemnizacion);
-
   return {
-    ultimoSueldo: sueldoBaseCalculo,
+    ultimoSueldo: Math.round(sueldoBaseCalculo),
+    promedioRentaVariable3m: Math.round(promedioRentaVariable3m),
+    baseIndemnizacionTopeada: Math.round(baseIndemnizacionTopeada),
+    tope90UFAplicado,
+    valorUF: uf,
+    zonaExtrema,
+    diasFeriadoAnuales,
     indemnizacion: indemnizacionRedondeada,
     indemnizacionAniosServicio: indemnizacionRedondeada,
     indemnizacionAvisoPrevio: Math.round(indemnizacionAvisoPrevio),
@@ -342,26 +525,30 @@ export function calculateFiniquito(input: FiniquitoInput): FiniquitoResult {
     multaArt168: Math.round(multaArt168),
     recargoArt168Pct: recargoPct,
     diasTrabajados: diasTrabajadosUltimoMes,
-    totalFiniquito: Math.round(totalFiniquito),
+    totalFiniquitoBruto,
+    descuentoAporteEmpleadorAfc,
+    totalLiquidoARecibir,
+    totalFiniquito: totalLiquidoARecibir,
     desglose: {
-      añosIndemnizacion: calcularAñosIndemnizacion(añosTrabajados, mesesTrabajados),
+      añosIndemnizacion,
+      tope11AniosAplicable,
+      calculadoPorFechasExactas,
       diasVacaciones: feriado.calendarioAplicado
         ? feriado.diasCorridosIndemnizables
-        : Math.round(
-            (VACACIONES.dias_anuales / 12) * mesesTrabajados +
-              diasVacacionesPendientes +
-              diasAdicionalesConvenio,
-          ),
+        : feriado.diasHabilesCalculados,
+      diasVacacionesHabiles: feriado.diasHabilesCalculados,
       feriadoEnDiasCorridos: feriado.calendarioAplicado,
       diasVacacionesAniosAnteriores: vacacionesAniosAnteriores || 0,
-      mesesGratificacion: mesesTrabajados,
+      mesesGratificacion: mesesEfectivos,
       diasSueldoPendiente: diasTrabajadosUltimoMes,
       horasExtraPendientes: horasExtraPromedio,
       bonosPendientes: bonosHabituales,
       diasTrabajados: diasTrabajadosUltimoMes,
-      fechaInicio: fechaInicio || '',
-      fechaTermino: fechaTermino || '',
+      fechaInicio: ingresoIso || fechaInicio || '',
+      fechaIngreso: ingresoIso || '',
+      fechaTermino: terminoIso || fechaTermino || '',
       antiguedadExacta,
+      diasFraccionAntiguedad: diasFraccion,
     },
   };
 }
@@ -382,24 +569,64 @@ export const NOTA_FERIADO_DIAS_HABILES: CalculatorResultNote = {
   },
 };
 
+export const NOTA_DESCUENTO_AFC_ART13: CalculatorResultNote = {
+  text:
+    'Imputable exclusivamente sobre la indemnización por años de servicio cuando la causal es Art. 161 (Necesidades de la Empresa), según Art. 13 de la Ley 19.728. El monto exacto se obtiene del certificado de saldo de aporte del empleador en AFC Chile.',
+  source: {
+    name: 'BCN — Ley 19.728 (Art. 13)',
+    url: 'https://www.bcn.cl/leychile/navegar?idNorma=184979',
+  },
+};
+
 /**
  * Convierte el resultado a formato de CalculatorResult[]
  */
 export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] {
   const results: CalculatorResult[] = [];
 
-  results.push({
-    label: 'Total Finiquito',
-    value: result.totalFiniquito,
-    format: 'CLP',
-    highlight: true,
-  });
+  if (result.descuentoAporteEmpleadorAfc > 0) {
+    results.push({
+      label: 'Total líquido a recibir',
+      value: result.totalLiquidoARecibir,
+      format: 'CLP',
+      highlight: true,
+    });
+    results.push({
+      label: 'Finiquito bruto (antes de descuento AFC)',
+      value: result.totalFiniquitoBruto,
+      format: 'CLP',
+    });
+    results.push({
+      label: 'Descuento aporte empleador AFC (Art. 13 Ley 19.728)',
+      value: result.descuentoAporteEmpleadorAfc,
+      format: 'CLP',
+      note: NOTA_DESCUENTO_AFC_ART13,
+    });
+  } else {
+    results.push({
+      label: 'Total Finiquito',
+      value: result.totalFiniquito,
+      format: 'CLP',
+      highlight: true,
+    });
+  }
 
   if (result.indemnizacion > 0) {
     results.push({
       label: `Indemnización por años de servicio (${result.desglose.añosIndemnizacion} años)`,
       value: result.indemnizacion,
       format: 'CLP',
+      ...(result.tope90UFAplicado
+        ? {
+            note: {
+              text: `Base mensual topeada en ${INDEMNIZACION.tope_uf_mensual} UF ($${result.baseIndemnizacionTopeada.toLocaleString('es-CL')}) conforme al Art. 172 del Código del Trabajo.`,
+              source: {
+                name: 'DT — Tope 90 UF (Art. 172)',
+                url: 'https://www.dt.gob.cl/portal/1628/w3-article-60604.html',
+              },
+            },
+          }
+        : {}),
     });
   }
 
@@ -411,10 +638,11 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
     });
   }
 
+  const etiquetaZona = result.zonaExtrema ? ' · zona extrema 20 d/año' : '';
   results.push({
     label: `Vacaciones proporcionales (${String(result.desglose.diasVacaciones).replace('.', ',')} días${
       result.desglose.feriadoEnDiasCorridos ? ' corridos' : ''
-    })`,
+    }${etiquetaZona})`,
     value: result.vacacionesProporcionales,
     format: 'CLP',
     ...(result.desglose.feriadoEnDiasCorridos ? {} : { note: NOTA_FERIADO_DIAS_HABILES }),
@@ -469,7 +697,10 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
   }
 
   results.push({
-    label: 'Último Sueldo Bruto',
+    label:
+      result.promedioRentaVariable3m > 0
+        ? 'Remuneración base (promedio renta variable 3m)'
+        : 'Último Sueldo Bruto',
     value: result.ultimoSueldo,
     format: 'CLP',
   });

@@ -87,8 +87,11 @@ export default function MesIndexPage() {
                         {tituloMes(data)}
                       </h3>
                       <p className="mt-2 text-sm text-[var(--foreground-secondary)]">
-                        {data.utm ? `UTM ${data.utm.toLocaleString('es-CL')}` : 'UTM pendiente'} ·{' '}
-                        {data.feriados.length} feriados confirmados
+                        {data.utm
+                          ? `UTM $${data.utm.toLocaleString('es-CL')}`
+                          : `Boletas ${data.retencionHonorarios.toLocaleString('es-CL', { maximumFractionDigits: 2 })}% (Ley 21.133)`}{' '}
+                        · {data.feriados.length}{' '}
+                        {data.feriados.length === 1 ? 'feriado confirmado' : 'feriados confirmados'}
                       </p>
                       <p className="mt-3 text-sm font-medium text-[var(--accent)]">
                         Ver calendario, UF y vencimientos →

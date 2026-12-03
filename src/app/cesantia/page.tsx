@@ -221,8 +221,14 @@ export default function CesantiaHubPage() {
               Recorrido recomendado (4 pasos)
             </h2>
             <p className="mt-2 text-sm text-[var(--foreground-secondary)]">
-              No necesitas hacerlo todo el mismo día. Prioriza dinero y formalidades; después la
-              búsqueda de empleo.
+              No necesitas hacerlo todo el mismo día. Prioriza dinero y formalidades con nuestra{' '}
+              <Link
+                href="/calculadoras/calculadora-finiquito"
+                className="font-medium text-[var(--color-primary-600)] hover:underline"
+              >
+                calculadora de finiquito Chile
+              </Link>
+              ; después enfócate en la búsqueda de empleo.
             </p>
             <ol className="mt-6 space-y-4">
               {STEPS.map((step) => {

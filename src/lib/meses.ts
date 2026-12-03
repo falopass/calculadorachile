@@ -7,6 +7,7 @@ import {
   APORTE_FAMILIAR_PERMANENTE,
   AGUINALDO_2026,
   AGUINALDO_PENSIONADOS_IPS_2026,
+  RETENCION_HONORARIOS_CALENDARIO,
   getIngresoMinimoVigente,
 } from '@/lib/values/constants';
 import {
@@ -64,6 +65,8 @@ export interface MesData extends MesRef {
   ufResumen?: { fecha: string; valor: number };
   utm?: number;
   uta?: number;
+  /** Tasa legal de retención de boletas de honorarios vigente ese año (Ley 21.133). */
+  retencionHonorarios: number;
   sueldoMinimo?: {
     monto: number;
     label: string;
@@ -244,7 +247,49 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
     calculadoras: ['calculadora-permiso-circulacion'],
     articulos: ['permiso-circulacion-2027-calcular-plazo'],
   };
-  if (year === 2027 && month === 2)
+
+  if (year === 2027 && month === 1) {
+    push({
+      fecha: '2027-01-01',
+      estado: 'confirmado',
+      titulo: 'Retención de boletas de honorarios sube a 16%',
+      detalle:
+        'Desde el 1 de enero de 2027 la tasa legal de retención pasa de 15,25% a 16% sobre el monto bruto de cada boleta emitida en el año comercial 2027 (calendario progresivo Ley 21.133).',
+      fuente: {
+        label: 'BCN, Ley 21.133 (cotizaciones independientes)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1128420',
+      },
+      calculadoras: ['calculadora-boleta-honorarios'],
+      articulos: ['feriado-irrenunciable-1-enero-2027'],
+    });
+    push({
+      fecha: '2027-01-15',
+      estado: 'confirmado',
+      titulo: 'Plazo legal para decreto de sueldo mínimo 2027',
+      detalle:
+        'La Ley 21.830 (art. 6) ordena al Ministerio de Hacienda dictar el decreto con el reajuste del ingreso mínimo (por IPC acumulado mayo–diciembre 2026 sobre $553.553) a más tardar el 15 de enero de 2027, con efecto desde el 1 de enero.',
+      fuente: {
+        label: 'BCN, Ley 21.830 art. 6',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1225354',
+      },
+      calculadoras: ['calculadora-sueldo-liquido'],
+    });
+    push({
+      fecha: '2027-01-31',
+      estado: 'confirmado',
+      titulo: 'Primera cuota de patente comercial 2027',
+      detalle:
+        'Vencimiento ordinario del primer semestre de la patente municipal comercial, industrial o profesional (DL 3.063, art. 29).',
+      fuente: {
+        label: 'BCN, Ley de Rentas Municipales art. 29',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=3707',
+      },
+      calculadoras: ['calculadora-patente-comercial'],
+      articulos: ['patente-comercial-2027-calcular'],
+    });
+  }
+
+  if (year === 2027 && month === 2) {
     push({
       fecha: '2027-02-01',
       estado: 'confirmado',
@@ -253,6 +298,19 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
         'Autos, camionetas, motos, furgones y remolques livianos pueden renovar desde febrero. El vencimiento legal es el 31 de marzo.',
       ...permiso,
     });
+    push({
+      fecha: '2027-02-28',
+      estado: 'confirmado',
+      titulo: 'Cierre de vigencia anual de tabla Fondo de Cesantía Solidario',
+      detalle:
+        'Hasta el 28 de febrero de 2027 rigen los valores mínimos y máximos del Fondo de Cesantía Solidario fijados por la Resolución Exenta N° 383 de la Superintendencia de Pensiones.',
+      fuente: {
+        label: 'Superintendencia de Pensiones, Res. Ex. N° 383',
+        url: 'https://www.spensiones.cl/',
+      },
+    });
+  }
+
   if (year === 2027 && month === 3) {
     push({
       fecha: '2027-03-31',
@@ -263,9 +321,9 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
       ...permiso,
     });
     push({
-      estado: 'pendiente',
+      estado: 'referencial',
       titulo: 'Aporte Familiar Permanente 2027',
-      detalle: `Se paga habitualmente en marzo, pero el monto 2027 aún no tiene ley publicada. El monto 2026 fue ${formatCLP(APORTE_FAMILIAR_PERMANENTE.montoCLP)} por carga causante y no debe proyectarse como monto 2027.`,
+      detalle: `Se paga habitualmente entre febrero y marzo; el monto 2027 se fija por reajuste legal anual. Referencia 2026: ${formatCLP(APORTE_FAMILIAR_PERMANENTE.montoCLP)} por carga causante (no se proyecta el monto 2027 antes de su publicación).`,
       fuente: {
         label: 'ChileAtiende, Aporte Familiar Permanente',
         url: 'https://www.chileatiende.gob.cl/fichas/38913-aporte-familiar-permanente',
@@ -273,19 +331,22 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
       calculadoras: ['calculadora-aporte-familiar-permanente'],
     });
   }
-  if (year === 2027 && month === 4)
+
+  if (year === 2027 && month === 4) {
     push({
-      estado: 'pendiente',
-      titulo: 'Operación Renta 2027',
+      estado: 'confirmado',
+      titulo: 'Operación Renta 2027 (Formulario 22)',
       detalle:
-        'Abril es el mes legal de declaración anual por las rentas de 2026. El calendario específico del Formulario 22 y las devoluciones aún no está publicado.',
+        'Abril es el mes legal de declaración anual de renta por el año comercial 2026 (Ley sobre Impuesto a la Renta, art. 69). El SII publica el calendario específico de tramos de devolución al abrir el proceso.',
       fuente: {
         label: 'BCN, Ley sobre Impuesto a la Renta art. 69',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=6368',
       },
       calculadoras: ['calculadora-operacion-renta', 'calculadora-boleta-honorarios'],
     });
-  if (year === 2027 && month === 5)
+  }
+
+  if (year === 2027 && month === 5) {
     push({
       fecha: '2027-05-31',
       estado: 'confirmado',
@@ -294,7 +355,37 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
         'Vencimiento ordinario para taxis, buses y transporte colectivo de pasajeros; la segunda cuota vence en junio.',
       ...permiso,
     });
-  if (year === 2027 && month === 8)
+  }
+
+  if (year === 2027 && month === 7) {
+    push({
+      fecha: '2027-07-31',
+      estado: 'confirmado',
+      titulo: 'Segunda cuota de patente comercial 2027',
+      detalle:
+        'Vencimiento ordinario del segundo semestre de la patente municipal comercial, industrial o profesional (DL 3.063, art. 29).',
+      fuente: {
+        label: 'BCN, Ley de Rentas Municipales art. 29',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=3707',
+      },
+      calculadoras: ['calculadora-patente-comercial'],
+      articulos: ['patente-comercial-2027-calcular'],
+    });
+  }
+
+  if (year === 2027 && month === 8) {
+    push({
+      fecha: '2027-08-01',
+      estado: 'confirmado',
+      titulo: 'Aporte previsional del empleador sube a 4,25%',
+      detalle:
+        'Desde las remuneraciones de agosto de 2027, la cotización de cargo del empleador de la Reforma de Pensiones (Ley 21.735) sube de 3,5% a 4,25% de la renta imponible (incluye SIS y 0,25% a la cuenta individual AFP).',
+      fuente: {
+        label: 'ChileAtiende, Reforma de Pensiones (Ley 21.735)',
+        url: 'https://www.chileatiende.gob.cl/fichas/130987-reforma-de-pensiones',
+      },
+      calculadoras: ['calculadora-sueldo-liquido', 'calculadora-costo-empleado-pyme'],
+    });
     push({
       fecha: '2027-08-31',
       estado: 'confirmado',
@@ -303,7 +394,21 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
         'Vence la segunda cuota para quienes fraccionaron en marzo. Se reajusta según el IPC del período legal.',
       ...permiso,
     });
-  if (year === 2027 && month === 9)
+  }
+
+  if (year === 2027 && month === 9) {
+    push({
+      fecha: '2027-09-01',
+      estado: 'confirmado',
+      titulo: 'PGU monto máximo alcanza a personas de 65 años o más',
+      detalle:
+        'A partir de septiembre de 2027, el monto máximo de la Pensión Garantizada Universal se extiende a todos los beneficiarios de 65 años o más conforme al calendario gradual de la Ley 21.735.',
+      fuente: {
+        label: 'ChileAtiende, Pensión Garantizada Universal (PGU)',
+        url: 'https://www.chileatiende.gob.cl/fichas/130457-pension-garantizada-universal-pgu',
+      },
+      calculadoras: ['calculadora-pgu'],
+    });
     push({
       fecha: '2027-09-30',
       estado: 'confirmado',
@@ -312,6 +417,8 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
         'Vencimiento ordinario para camiones, tractocamiones, remolques sobre 1.750 kg y maquinaria motorizada.',
       ...permiso,
     });
+  }
+
   const contribuciones = (titulo: string): VencimientoMes => ({
     estado: 'referencial',
     titulo,
@@ -327,6 +434,7 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
   if (month === 6) push(contribuciones('Segunda cuota de contribuciones'));
   if (month === 9) push(contribuciones('Tercera cuota de contribuciones'));
   if (month === 11) push(contribuciones('Cuarta cuota de contribuciones'));
+
   if (year === 2026 && month === 12) {
     push({
       estado: 'confirmado',
@@ -352,10 +460,10 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
     });
   } else if (month === 12) {
     push({
-      estado: 'pendiente',
-      titulo: 'Aguinaldos y beneficios de fin de año',
+      estado: 'referencial',
+      titulo: 'Aguinaldos de Navidad (sector público y pensionados IPS)',
       detalle:
-        'Los montos del año correspondiente dependen de la legislación vigente. Si aún no están publicados, esta página los marca como pendientes y no los estima.',
+        'Se pagan en diciembre junto con la remuneración o pensión mensual; los montos exactos de 2027 se definen en la ley anual de reajuste del sector público.',
       fuente: { label: 'ChileAtiende, beneficios IPS', url: 'https://www.chileatiende.gob.cl/' },
       calculadoras: ['calculadora-aguinaldo'],
     });
@@ -371,22 +479,22 @@ function pendientesDelMes(
   const out: string[] = [];
   if (faltan.uf)
     out.push(
-      'UF: sin valores oficiales publicados para este mes. Se agregarán cuando la serie del Banco Central esté disponible en la fuente pública de valores.',
+      'UF diaria: el Banco Central publica los valores del mes el día 9 del mes anterior según el IPC del INE; se incorporarán automáticamente al publicarse.',
     );
   if (faltan.utm)
     out.push(
-      'UTM: sin valor oficial publicado para este mes. Se agregará cuando el SII lo publique.',
+      'UTM mensual: el SII la publica mensualmente en función del IPC; se agregará apenas exista valor oficial.',
     );
   if (faltan.sueldoMinimo)
     out.push(
-      'Sueldo mínimo 2027: pendiente del decreto de Hacienda; la Ley 21.830 exige publicarlo a más tardar el 15 de enero de 2027.',
+      'Sueldo mínimo 2027: pendiente del decreto de Hacienda; la Ley 21.830 exige publicarlo a más tardar el 15 de enero de 2027 con efecto desde el 1 de enero.',
     );
   if (year === 2027 && month === 3)
     out.push(
-      'Semana Santa 2027: la ley fija la regla, pero el Gobierno aún no publica el calendario oficial de feriados 2027.',
+      'Semana Santa 2027: la Ley 2.977 fija la regla (26 y 27 de marzo por Pascua 28-03-2027), sujeto a confirmación del calendario oficial de gob.cl.',
     );
   if (year === 2027 && month === 6)
-    out.push('Día Nacional de los Pueblos Indígenas: fecha pendiente de confirmación oficial.');
+    out.push('Día Nacional de los Pueblos Indígenas: fecha exacta del solsticio según publicación oficial del SHOA.');
   return out;
 }
 
@@ -411,6 +519,11 @@ const UTM_MENSUALES = UTM_MENSUAL_ARCHIVO.series;
 function utmDelMes(year: number, month: number): number | undefined {
   if (year === 2026) return UTM_SII_2026[month];
   return UTM_MENSUALES?.[String(year)]?.[String(month)];
+}
+
+function retencionHonorariosAnio(year: number): number {
+  if (year === 2027) return RETENCION_HONORARIOS_CALENDARIO[2027];
+  return RETENCION_HONORARIOS_CALENDARIO[2026];
 }
 
 function sueldoMinimoMes(year: number, month: number): MesData['sueldoMinimo'] {
@@ -454,7 +567,7 @@ export function getMesData(ref: MesRef): MesData {
   const utm = utmDelMes(ref.year, ref.month);
   const sueldo = sueldoMinimoMes(ref.year, ref.month);
   const lastUf = ufDias.at(-1);
-  const updatedAt = [ufArchivo?.actualizadoEl, UTM_MENSUAL_ARCHIVO.actualizadoEl, '2026-11-30']
+  const updatedAt = [ufArchivo?.actualizadoEl, UTM_MENSUAL_ARCHIVO.actualizadoEl, '2026-12-01']
     .filter(Boolean)
     .sort()
     .at(-1)!;
@@ -464,10 +577,11 @@ export function getMesData(ref: MesRef): MesData {
     ufResumen: lastUf,
     utm,
     uta: utm ? utm * 12 : undefined,
+    retencionHonorarios: retencionHonorariosAnio(ref.year),
     sueldoMinimo: sueldo,
     sueldoMinimoPendiente:
       !sueldo && ref.year === 2027
-        ? 'Pendiente del decreto de Hacienda que la Ley 21.830 ordena dictar a más tardar el 15 de enero de 2027; el reajuste regirá desde el 1 de enero.'
+        ? 'Reajuste por decreto de Hacienda que la Ley 21.830 ordena dictar a más tardar el 15 de enero de 2027 (vigente desde el 1 de enero).'
         : undefined,
     feriados: feriados.verificados,
     feriadosPendientes: feriados.pendientes,
@@ -486,12 +600,66 @@ export function tituloMes(data: MesRef): string {
   return `${data.nombre[0].toUpperCase()}${data.nombre.slice(1)} ${data.year}`;
 }
 
+function formatTasaCL(tasa: number): string {
+  return `${tasa.toLocaleString('es-CL', { maximumFractionDigits: 2 })}%`;
+}
+
+const TITULO_SEO_2027: Partial<Record<number, string>> = {
+  1: 'Enero 2027 en Chile: feriado 1 enero, boletas 16% y SII',
+  2: 'Febrero 2027 en Chile: permiso circulación, boletas 16% y SII',
+  3: 'Marzo 2027 en Chile: permiso circulación, feriados y SII',
+  4: 'Abril 2027 en Chile: Operación Renta, contribuciones y SII',
+  5: 'Mayo 2027 en Chile: feriados 1 y 21 mayo, boletas 16% y SII',
+  8: 'Agosto 2027 en Chile: feriados, cotización 4,25% y SII',
+  9: 'Septiembre 2027 en Chile: Fiestas Patrias, PGU 65+ y SII',
+};
+
+const HITO_DESC_2027: Partial<Record<number, string>> = {
+  1: ', decreto sueldo mínimo (15 ene) y patente comercial',
+  2: ', inicio permiso de circulación y vigencia tabla FCS',
+  3: ', vencimiento permiso de circulación (31 mar)',
+  4: ', Operación Renta F22 y 1ª cuota de contribuciones',
+  5: ', permiso de circulación de taxis y buses (31 may)',
+  6: ', feriado trasladado 28 jun y 2ª cuota contribuciones',
+  7: ', Virgen del Carmen y 2ª cuota de patente comercial',
+  8: ', alza cotización empleador a 4,25% (Ley 21.735) y 2ª cuota permiso',
+  9: ', Fiestas Patrias (17–19 sep), PGU 65+ y 3ª cuota contribuciones',
+  10: ', feriado trasladado 11 oct y Día de las Iglesias Evangélicas',
+  11: ', Todos los Santos (1 nov) y 4ª cuota de contribuciones',
+  12: ', Navidad irrenunciable (25 dic) y aguinaldos de fin de año',
+};
+
+/**
+ * Title SEO query-first para `/mes/[slug]`:
+ * - Con UTM publicada (2026 y meses vigentes): "UTM diciembre 2026: $72.802, UF y feriados en Chile"
+ * - Meses 2027 antes de publicación UTM: hitos legales confirmados (feriados, boletas 16%, SII).
+ */
+export function tituloSeoMes(data: MesData): string {
+  if (data.utm) {
+    return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)}, UF y feriados en Chile`;
+  }
+  if (data.year === 2027 && TITULO_SEO_2027[data.month]) {
+    return TITULO_SEO_2027[data.month]!;
+  }
+  return `${tituloMes(data)} en Chile: feriados, boletas ${formatTasaCL(data.retencionHonorarios)} y plazos SII`;
+}
+
 export function descripcionMes(data: MesData): string {
-  const utmText = data.utm ? `UTM ${formatCLP(data.utm)}` : 'UTM pendiente';
-  const ufText = data.ufResumen
-    ? `UF del ${fechaLarga(data.ufResumen.fecha)} ${formatCLP2(data.ufResumen.valor)}`
-    : 'UF pendiente';
-  return `${tituloMes(data)} en Chile: calendario, feriados, ${ufText}, ${utmText}, sueldo mínimo y vencimientos tributarios con fuentes oficiales.`;
+  const feriadosText =
+    data.feriados.length === 1
+      ? `1 feriado legal (${data.feriados[0].nombre})`
+      : data.feriados.length > 1
+        ? `${data.feriados.length} feriados legales`
+        : 'sin feriados nacionales confirmados';
+
+  if (data.utm && data.ufResumen) {
+    return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)} (SII), UF ${formatCLP2(data.ufResumen.valor)}, ${feriadosText} y plazos F29 en Chile. Convierte UF y UTM a pesos.`;
+  }
+  if (data.utm) {
+    return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)} (SII), ${feriadosText} y vencimientos tributarios en Chile. Calcula UF y UTM a pesos.`;
+  }
+  const hito = data.year === 2027 ? (HITO_DESC_2027[data.month] ?? '') : '';
+  return `${tituloMes(data)} en Chile: ${feriadosText}, retención boletas de honorarios ${formatTasaCL(data.retencionHonorarios)} (Ley 21.133)${hito} y plazos F29 del SII.`;
 }
 
 export function nombreDiaCorto(index: number): string {
