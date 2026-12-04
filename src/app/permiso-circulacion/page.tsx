@@ -37,22 +37,26 @@ const FEATURED_TOOLS = [
   {
     href: '/calculadoras/calculadora-permiso-circulacion',
     title: 'Calculadora de Permiso de Circulación',
-    description: 'Estima el valor según tasación fiscal SII, escala progresiva y beneficio eléctrico.',
+    description:
+      'Estima el valor según tasación fiscal SII, escala progresiva y beneficio eléctrico.',
   },
   {
     href: '/calculadoras/calculadora-soap-2027',
     title: 'Calculadora SOAP 2027 (Ley Jacinta)',
-    description: 'Revisa coberturas legales de 600 UF en pesos, calendario y multa por circular sin SOAP.',
+    description:
+      'Revisa coberturas legales de 600 UF en pesos, calendario y multa por circular sin SOAP.',
   },
   {
     href: '/blog/revision-tecnica-chile-2027-calendario-patente',
     title: 'Revisión Técnica 2027 por dígito',
-    description: 'Consulta qué mes te corresponde según el último dígito de tu patente y cuándo adelantar.',
+    description:
+      'Consulta qué mes te corresponde según el último dígito de tu patente y cuándo adelantar.',
   },
   {
     href: '/calculadoras/calculadora-multas-transito',
     title: 'Calculadora de Multas de Tránsito',
-    description: 'Convierte multas en UTM a pesos y calcula descuentos por pronto pago antes de renovar.',
+    description:
+      'Convierte multas en UTM a pesos y calcula descuentos por pronto pago antes de renovar.',
   },
 ] as const;
 
@@ -304,7 +308,10 @@ export default function PermisoCirculacionHubPage() {
             Preguntas frecuentes sobre el Permiso de Circulación 2027
           </h2>
           <div className="mt-4 space-y-3">
-            <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5" open>
+            <details
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+              open
+            >
               <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
                 ¿Cuándo se paga el permiso de circulación 2027?
               </summary>
@@ -316,20 +323,24 @@ export default function PermisoCirculacionHubPage() {
               </p>
             </details>
 
-            <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5" open>
+            <details
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+              open
+            >
               <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
                 ¿Cuánto cuesta el permiso de circulación 2027?
               </summary>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
                 El precio depende de la <strong>tasación fiscal oficial del SII</strong> según
                 marca, modelo y año de tu vehículo, no del municipio donde pagues. Se aplica una
-                escala progresiva en UTM (con un piso mínimo legal). Puedes estimar el monto exacto
-                en nuestra{' '}
+                escala progresiva en UTM (con un piso mínimo legal). Puedes obtener una estimación
+                referencial con la tabla y UTM de 2026 (mientras el SII publica la nómina oficial de
+                2027) en nuestra{' '}
                 <Link
                   href="/calculadoras/calculadora-permiso-circulacion"
                   className="font-semibold text-[var(--accent)] underline underline-offset-4"
                 >
-                  calculadora de permiso de circulación 2027
+                  calculadora de permiso de circulación
                 </Link>
                 .
               </p>
@@ -341,8 +352,11 @@ export default function PermisoCirculacionHubPage() {
               </summary>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
                 Si venció el plazo del 31 de marzo, pierdes la opción de pagar en 2 cuotas y debes
-                saldar el total con <strong>reajuste por IPC más un interés penal de 1,5% por cada
-                mes o fracción de atraso</strong> (DL 3.063). Además, circular sin permiso vigente
+                saldar el total con{' '}
+                <strong>reajuste por IPC más el interés penal diario vigente</strong> establecido en
+                el art. 48 del DL 3.063 y el art. 53 del Código Tributario (tasa variable modificada
+                por la Ley 21.713, que reemplazó el antiguo 1,5% mensual fijo). El recargo exacto lo
+                liquida tu municipalidad al momento del pago. Además, circular sin permiso vigente
                 expone a una multa de 1 a 1,5 UTM y retiro del vehículo. Para regularizar años
                 anteriores, consulta en la Dirección de Tránsito de tu municipalidad con SOAP y
                 Revisión Técnica al día.

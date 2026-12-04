@@ -216,9 +216,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-operacion-renta': {
-    seoTitle: 'Operación Renta 2027: simula devolución SII', // 43
+    seoTitle: 'Operación Renta 2027: estima el impuesto anual',
     seoDescription:
-      'Simula tu Operación Renta 2027 (ingresos 2026): Global Complementario, rebaja por intereses hipotecarios y devolución o pago al SII. Gratis.', // 140
+      'Estima el Impuesto Global Complementario por tus ingresos de 2026. La retención sugerida no calcula una devolución ni un saldo a pagar al SII.',
   },
 
   'calculadora-dias-habiles': {
@@ -391,9 +391,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- VEHÍCULOS Y TRANSPORTE ---
   'calculadora-permiso-circulacion': {
-    seoTitle: 'Permiso de Circulación 2027: tasación y valor', // 45
+    seoTitle: 'Permiso de Circulación: tasación SII y valor', // 44
     seoDescription:
-      'Calcula cuánto cuesta el permiso de circulación 2027 según tasación fiscal SII, plazo 31 de marzo, 2 cuotas y atraso. Confirma en tu municipio.', // 143
+      'Estima cuánto cuesta el permiso de circulación con la tabla y UTM de referencia 2026 hasta la nómina oficial 2027 del SII. Confirma en tu municipio.', // 148
   },
 
   'calculadora-multas-transito': {
@@ -572,8 +572,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
   'boleta-honorarios-retencion-15-25-2026': {
     seoTitle: `Boleta de honorarios 2027: retención ${tasaHonorarios(getRetencionHonorarios(2027))} y alza a ${tasaHonorarios(getRetencionHonorarios(2028))}`, // 56
-    seoDescription:
-      `Desde enero de 2027 la retención de honorarios es ${tasaHonorarios(getRetencionHonorarios(2027))}; llega a ${tasaHonorarios(getRetencionHonorarios(2028))} en 2028 (Ley 21.133). Cuánto cambia tu líquido y cuánto bruto emitir.`, // 140
+    seoDescription: `Desde enero de 2027 la retención de honorarios es ${tasaHonorarios(getRetencionHonorarios(2027))}; llega a ${tasaHonorarios(getRetencionHonorarios(2028))} en 2028 (Ley 21.133). Cuánto cambia tu líquido y cuánto bruto emitir.`, // 140
   },
   'aguinaldo-navidad-2026-sector-publico': {
     seoTitle: 'Aguinaldo Navidad 2026 sector público: monto y requisitos', // 57
@@ -808,8 +807,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   'iva-boleta-honorarios-chile': {
     seoTitle: 'IVA y Boleta de Honorarios Chile 2026: guía SII', // 48
-    seoDescription:
-      `IVA 19% y boleta de honorarios con retención ${tasaHonorarios(getRetencionHonorarios())} según año de emisión. Ejemplos y calculadoras gratis. Bases SII y Ley 21.133.`, // 124
+    seoDescription: `IVA 19% y boleta de honorarios con retención ${tasaHonorarios(getRetencionHonorarios())} según año de emisión. Ejemplos y calculadoras gratis. Bases SII y Ley 21.133.`, // 124
   },
 
   'uf-utm-indicadores-chile': {

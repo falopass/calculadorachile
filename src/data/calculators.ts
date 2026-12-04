@@ -4126,8 +4126,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: '$15.000.000',
         required: false,
         min: 0,
-        tooltip:
-          'Capital en pesos si no ingresas arancel × años ni saldo en UF.',
+        tooltip: 'Capital en pesos si no ingresas arancel × años ni saldo en UF.',
       },
       {
         id: 'saldoVigenteUF',
@@ -4189,8 +4188,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         max: 120,
         defaultValue: 18,
         visibleWhen: { inputId: 'modo', value: 'futuro_estudiante' },
-        tooltip:
-          'Habitualmente ~18 meses desde el egreso (Ley 20.027).',
+        tooltip: 'Habitualmente ~18 meses desde el egreso (Ley 20.027).',
       },
       {
         id: 'ingresoMensualBruto',
@@ -4201,8 +4199,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         min: 0,
         visibleWhen: { inputId: 'modo', value: 'futuro_estudiante' },
-        tooltip:
-          'Si lo completas, comparamos la cuota PMT con el 10% del ingreso (Ley 20.634).',
+        tooltip: 'Si lo completas, comparamos la cuota PMT con el 10% del ingreso (Ley 20.634).',
       },
       {
         id: 'rentaBrutaPromedio12m',
@@ -4587,8 +4584,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'punta', label: 'Tarifa Base Punta (TBP · 2x)' },
           { value: 'saturacion', label: 'Tarifa de Saturación (TS · 3x)' },
         ],
-        tooltip:
-          'Si ya ingresaste la tarifa final de tu horario, deja 1x (Base Fuera de Punta).',
+        tooltip: 'Si ya ingresaste la tarifa final de tu horario, deja 1x (Base Fuera de Punta).',
       },
       {
         id: 'pasadasMes',
@@ -4835,10 +4831,16 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'personalizada', label: 'Ruta personalizada (ingreso distancia y peajes)' },
           { value: 'santiago-vina', label: 'Santiago → Viña del Mar (Ruta 68 · 120 km)' },
           { value: 'santiago-la-serena', label: 'Santiago → La Serena (Ruta 5 Norte · 470 km)' },
-          { value: 'santiago-concepcion', label: 'Santiago → Concepción (Ruta 5 Sur / Itata · 500 km)' },
+          {
+            value: 'santiago-concepcion',
+            label: 'Santiago → Concepción (Ruta 5 Sur / Itata · 500 km)',
+          },
           { value: 'santiago-pucon', label: 'Santiago → Pucón (Ruta 5 Sur · 785 km)' },
           { value: 'santiago-valdivia', label: 'Santiago → Valdivia (Ruta 5 Sur · 840 km)' },
-          { value: 'santiago-mendoza', label: 'Santiago → Mendoza (Ruta 57 / Los Libertadores · 354 km)' },
+          {
+            value: 'santiago-mendoza',
+            label: 'Santiago → Mendoza (Ruta 57 / Los Libertadores · 354 km)',
+          },
         ],
         tooltip:
           'Precarga distancia MOP Vialidad y peajes troncales referenciales 2026. Puedes sobrescribir distancia o peajes en cualquier momento.',
@@ -5789,9 +5791,15 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 'personalizado',
         options: [
           { value: 'personalizado', label: 'Personalizado (elijo si está inscrita en SII)' },
-          { value: 'aliexpress-temu-shein', label: 'AliExpress, Temu o Shein (inscrita SII · IVA en checkout)' },
+          {
+            value: 'aliexpress-temu-shein',
+            label: 'AliExpress, Temu o Shein (inscrita SII · IVA en checkout)',
+          },
           { value: 'amazon-usa', label: 'Amazon USA (inscrita SII · Import Fees / TLC)' },
-          { value: 'tienda-no-inscrita', label: 'Tienda no inscrita en SII (pago al llegar a Chile)' },
+          {
+            value: 'tienda-no-inscrita',
+            label: 'Tienda no inscrita en SII (pago al llegar a Chile)',
+          },
           { value: 'compra-mayor-500', label: 'Importación > US$500 (6 % arancel + 19 % IVA)' },
         ],
         tooltip:
@@ -7102,19 +7110,23 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     faq: [
       {
         question: '¿Si tengo 5 días de licencia médica cuántos me pagan?',
-        answer: 'Si es una licencia aislada de origen común, con 5 días te pagan 2 días: los 3 primeros días son de carencia y el subsidio corre desde el 4.º día, salvo que la licencia total dure 11 días o más.',
+        answer:
+          'Si es una licencia aislada de origen común, con 5 días te pagan 2 días: los 3 primeros días son de carencia y el subsidio corre desde el 4.º día, salvo que la licencia total dure 11 días o más.',
       },
       {
         question: '¿Si tengo 7 días de licencia médica cuántos me pagan?',
-        answer: 'Si es una licencia aislada de origen común, con 7 días te pagan 4 días: se descuentan los 3 primeros días por carencia y el subsidio corre desde el día 4.',
+        answer:
+          'Si es una licencia aislada de origen común, con 7 días te pagan 4 días: se descuentan los 3 primeros días por carencia y el subsidio corre desde el día 4.',
       },
       {
         question: '¿Si tengo 8 días de licencia médica cuántos me pagan?',
-        answer: 'Si es una licencia aislada de origen común, con 8 días te pagan 5 días, porque los 3 primeros días no tienen subsidio y el pago comienza el día 4.',
+        answer:
+          'Si es una licencia aislada de origen común, con 8 días te pagan 5 días, porque los 3 primeros días no tienen subsidio y el pago comienza el día 4.',
       },
       {
         question: '¿Si tengo 10 días de licencia médica cuántos me pagan?',
-        answer: 'Si es una licencia aislada de origen común, con 10 días te pagan 7 días. En licencias de 10 días o menos hay 3 días de carencia; si la licencia llega a 11 días o más, se pagan todos desde el día 1.',
+        answer:
+          'Si es una licencia aislada de origen común, con 10 días te pagan 7 días. En licencias de 10 días o menos hay 3 días de carencia; si la licencia llega a 11 días o más, se pagan todos desde el día 1.',
       },
       {
         question: '¿Cómo se calcula el monto diario de la licencia?',
@@ -7756,7 +7768,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Habrá Subsidio Eléctrico 2027 y cómo postular?',
         answer:
-          'La Ley 21.667 creó el Subsidio Eléctrico como beneficio transitorio para 2024, 2025 y 2026. A diciembre de 2026 no hay una nueva convocatoria 2027 abierta ni fechas oficiales de postulación confirmadas por el Ministerio de Energía; cualquier extensión o nuevo llamado requiere ley o decreto y se publicará en subsidioelectrico.cl y ChileAtiende.',
+          'La sexta convocatoria del Subsidio Eléctrico cubre el primer semestre de 2027. Puedes postular del 7 de diciembre de 2026 a las 10:00 al 23 de diciembre de 2026 a las 18:00 en subsidioelectrico.cl. ChileAtiende también informa los requisitos y canales de postulación. Esta calculadora estima el descuento de la quinta convocatoria, no el de la sexta.',
       },
       {
         question: '¿Cuánto descuenta la 5ª convocatoria?',
@@ -10082,69 +10094,273 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
   },
 
   {
-    id: 'calculadora-fechas', name: 'Calculadora de Días entre Fechas',
-    description: 'Calcula cuántos días hay entre dos fechas, su equivalencia en semanas y meses calendario, o proyecta una fecha sumando y restando días.',
-    slug: 'calculadora-fechas', category: 'hogar', featured: true, phase: 3, lastReviewed: '2026-11-30',
-    sources: [{ name: 'BCN Ley Chile — Código Civil, art. 46', url: 'https://www.bcn.cl/leychile/navegar?idNorma=172986', note: 'Regla general de cómputo de plazos' }],
+    id: 'calculadora-fechas',
+    name: 'Calculadora de Días entre Fechas',
+    description:
+      'Calcula cuántos días hay entre dos fechas, su equivalencia en semanas y meses calendario, o proyecta una fecha sumando y restando días.',
+    slug: 'calculadora-fechas',
+    category: 'hogar',
+    featured: true,
+    phase: 3,
+    lastReviewed: '2026-11-30',
+    sources: [
+      {
+        name: 'BCN Ley Chile — Código Civil, art. 46',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=172986',
+        note: 'Regla general de cómputo de plazos',
+      },
+    ],
     seoTitle: 'Calculadora de días entre fechas online gratis',
-    seoDescription: 'Calcula días entre fechas, semanas y meses calendario, o suma y resta días a una fecha. Incluye lunes a viernes y fines de semana.',
-    keywords: ['calculadora de fechas','calculadora de dias','dias entre fechas','calculadora de meses','cuantos dias faltan'],
+    seoDescription:
+      'Calcula días entre fechas, semanas y meses calendario, o suma y resta días a una fecha. Incluye lunes a viernes y fines de semana.',
+    keywords: [
+      'calculadora de fechas',
+      'calculadora de dias',
+      'dias entre fechas',
+      'calculadora de meses',
+      'cuantos dias faltan',
+    ],
     inputs: [
-      { id: 'modo', label: 'Operación', type: 'select', required: true, defaultValue: 'diferencia', options: [{ value: 'diferencia', label: 'Días entre dos fechas' },{ value: 'sumar', label: 'Sumar días a una fecha' },{ value: 'restar', label: 'Restar días a una fecha' }] },
-      { id: 'fechaInicio', label: 'Fecha inicial (AAAA-MM-DD)', type: 'text', required: true, placeholder: '2026-11-30' },
-      { id: 'fechaFin', label: 'Fecha final (AAAA-MM-DD)', type: 'text', required: false, placeholder: '2026-12-25', visibleWhen: { inputId: 'modo', value: 'diferencia' } },
-      { id: 'dias', label: 'Cantidad de días', type: 'number', required: false, min: 0, max: 36500, placeholder: '30', visibleWhen: { inputId: 'modo', value: ['sumar','restar'] } },
+      {
+        id: 'modo',
+        label: 'Operación',
+        type: 'select',
+        required: true,
+        defaultValue: 'diferencia',
+        options: [
+          { value: 'diferencia', label: 'Días entre dos fechas' },
+          { value: 'sumar', label: 'Sumar días a una fecha' },
+          { value: 'restar', label: 'Restar días a una fecha' },
+        ],
+      },
+      {
+        id: 'fechaInicio',
+        label: 'Fecha inicial (AAAA-MM-DD)',
+        type: 'text',
+        required: true,
+        placeholder: '2026-11-30',
+      },
+      {
+        id: 'fechaFin',
+        label: 'Fecha final (AAAA-MM-DD)',
+        type: 'text',
+        required: false,
+        placeholder: '2026-12-25',
+        visibleWhen: { inputId: 'modo', value: 'diferencia' },
+      },
+      {
+        id: 'dias',
+        label: 'Cantidad de días',
+        type: 'number',
+        required: false,
+        min: 0,
+        max: 36500,
+        placeholder: '30',
+        visibleWhen: { inputId: 'modo', value: ['sumar', 'restar'] },
+      },
     ],
     faq: [
-      { question: '¿La calculadora de fechas incluye el día inicial?', answer: 'No: el resultado principal cuenta días corridos sin incluir el día inicial, la convención habitual para plazos. También mostramos el total incluyendo ambas fechas para evitar ambigüedad.' },
-      { question: '¿Cómo se transforman los días a meses?', answer: 'La equivalencia usa meses calendario reales, no un promedio fijo de 30 días. El detalle indica años, meses y días restantes.' },
-      { question: '¿Sirve para saber cuántos días faltan para una fecha?', answer: 'Sí. Ingresa hoy como fecha inicial y la fecha objetivo como final. Para feriados y plazos administrativos usa además la calculadora de días hábiles.' },
+      {
+        question: '¿La calculadora de fechas incluye el día inicial?',
+        answer:
+          'No: el resultado principal cuenta días corridos sin incluir el día inicial, la convención habitual para plazos. También mostramos el total incluyendo ambas fechas para evitar ambigüedad.',
+      },
+      {
+        question: '¿Cómo se transforman los días a meses?',
+        answer:
+          'La equivalencia usa meses calendario reales, no un promedio fijo de 30 días. El detalle indica años, meses y días restantes.',
+      },
+      {
+        question: '¿Sirve para saber cuántos días faltan para una fecha?',
+        answer:
+          'Sí. Ingresa hoy como fecha inicial y la fecha objetivo como final. Para feriados y plazos administrativos usa además la calculadora de días hábiles.',
+      },
     ],
   },
   {
-    id: 'calculadora-horas', name: 'Calculadora de Horas y Minutos',
-    description: 'Suma horas y minutos o calcula horas trabajadas entre entrada y salida, descontando colación y considerando turnos que cruzan medianoche.',
-    slug: 'calculadora-horas', category: 'hogar', featured: true, phase: 3, lastReviewed: '2026-11-30',
-    sources: [{ name: 'Dirección del Trabajo — Jornada de trabajo', url: 'https://www.dt.gob.cl/portal/1626/w3-propertyname-806.html', note: 'Marco laboral de jornada; la suma horaria es aritmética' }],
+    id: 'calculadora-horas',
+    name: 'Calculadora de Horas y Minutos',
+    description:
+      'Suma horas y minutos o calcula horas trabajadas entre entrada y salida, descontando colación y considerando turnos que cruzan medianoche.',
+    slug: 'calculadora-horas',
+    category: 'hogar',
+    featured: true,
+    phase: 3,
+    lastReviewed: '2026-11-30',
+    sources: [
+      {
+        name: 'Dirección del Trabajo — Jornada de trabajo',
+        url: 'https://www.dt.gob.cl/portal/1626/w3-propertyname-806.html',
+        note: 'Marco laboral de jornada; la suma horaria es aritmética',
+      },
+    ],
     seoTitle: 'Calculadora de horas y minutos trabajadas',
-    seoDescription: 'Suma horas y minutos o calcula horas trabajadas entre entrada y salida con descanso. Compatible con turnos que cruzan medianoche.',
-    keywords: ['calculadora de horas','calculadora de horas y minutos','calculadora de horas trabajadas','sumar horas'],
+    seoDescription:
+      'Suma horas y minutos o calcula horas trabajadas entre entrada y salida con descanso. Compatible con turnos que cruzan medianoche.',
+    keywords: [
+      'calculadora de horas',
+      'calculadora de horas y minutos',
+      'calculadora de horas trabajadas',
+      'sumar horas',
+    ],
     inputs: [
-      { id: 'modo', label: 'Operación', type: 'select', required: true, defaultValue: 'trabajadas', options: [{ value: 'trabajadas', label: 'Horas trabajadas (entrada/salida)' },{ value: 'sumar', label: 'Sumar dos tiempos' }] },
-      { id: 'horaInicio', label: 'Hora de inicio', type: 'text', required: false, placeholder: '08:30', visibleWhen: { inputId: 'modo', value: 'trabajadas' } },
-      { id: 'horaFin', label: 'Hora de término', type: 'text', required: false, placeholder: '18:00', visibleWhen: { inputId: 'modo', value: 'trabajadas' } },
-      { id: 'descansoMinutos', label: 'Descanso o colación (min)', type: 'number', required: false, min: 0, max: 1440, defaultValue: 0, visibleWhen: { inputId: 'modo', value: 'trabajadas' } },
-      { id: 'horas1', label: 'Horas del primer tiempo', type: 'number', required: false, min: 0, max: 10000, visibleWhen: { inputId: 'modo', value: 'sumar' } },
-      { id: 'minutos1', label: 'Minutos del primer tiempo', type: 'number', required: false, min: 0, max: 59, visibleWhen: { inputId: 'modo', value: 'sumar' } },
-      { id: 'horas2', label: 'Horas del segundo tiempo', type: 'number', required: false, min: 0, max: 10000, visibleWhen: { inputId: 'modo', value: 'sumar' } },
-      { id: 'minutos2', label: 'Minutos del segundo tiempo', type: 'number', required: false, min: 0, max: 59, visibleWhen: { inputId: 'modo', value: 'sumar' } },
+      {
+        id: 'modo',
+        label: 'Operación',
+        type: 'select',
+        required: true,
+        defaultValue: 'trabajadas',
+        options: [
+          { value: 'trabajadas', label: 'Horas trabajadas (entrada/salida)' },
+          { value: 'sumar', label: 'Sumar dos tiempos' },
+        ],
+      },
+      {
+        id: 'horaInicio',
+        label: 'Hora de inicio',
+        type: 'text',
+        required: false,
+        placeholder: '08:30',
+        visibleWhen: { inputId: 'modo', value: 'trabajadas' },
+      },
+      {
+        id: 'horaFin',
+        label: 'Hora de término',
+        type: 'text',
+        required: false,
+        placeholder: '18:00',
+        visibleWhen: { inputId: 'modo', value: 'trabajadas' },
+      },
+      {
+        id: 'descansoMinutos',
+        label: 'Descanso o colación (min)',
+        type: 'number',
+        required: false,
+        min: 0,
+        max: 1440,
+        defaultValue: 0,
+        visibleWhen: { inputId: 'modo', value: 'trabajadas' },
+      },
+      {
+        id: 'horas1',
+        label: 'Horas del primer tiempo',
+        type: 'number',
+        required: false,
+        min: 0,
+        max: 10000,
+        visibleWhen: { inputId: 'modo', value: 'sumar' },
+      },
+      {
+        id: 'minutos1',
+        label: 'Minutos del primer tiempo',
+        type: 'number',
+        required: false,
+        min: 0,
+        max: 59,
+        visibleWhen: { inputId: 'modo', value: 'sumar' },
+      },
+      {
+        id: 'horas2',
+        label: 'Horas del segundo tiempo',
+        type: 'number',
+        required: false,
+        min: 0,
+        max: 10000,
+        visibleWhen: { inputId: 'modo', value: 'sumar' },
+      },
+      {
+        id: 'minutos2',
+        label: 'Minutos del segundo tiempo',
+        type: 'number',
+        required: false,
+        min: 0,
+        max: 59,
+        visibleWhen: { inputId: 'modo', value: 'sumar' },
+      },
     ],
     faq: [
-      { question: '¿Cómo calculo horas trabajadas con colación?', answer: 'Ingresa entrada, salida y minutos de descanso. El resultado neto descuenta la colación; 08:30 a 18:00 con 60 minutos da 8 horas 30 minutos.' },
-      { question: '¿Funciona para turnos nocturnos?', answer: 'Sí. Si la hora de término es menor o igual que la de inicio, la calculadora asume que el turno termina el día siguiente.' },
-      { question: '¿Las horas calculadas son horas extra?', answer: 'No necesariamente. Esta página solo suma tiempo. Para estimar el valor legal usa la calculadora de horas extra.' },
+      {
+        question: '¿Cómo calculo horas trabajadas con colación?',
+        answer:
+          'Ingresa entrada, salida y minutos de descanso. El resultado neto descuenta la colación; 08:30 a 18:00 con 60 minutos da 8 horas 30 minutos.',
+      },
+      {
+        question: '¿Funciona para turnos nocturnos?',
+        answer:
+          'Sí. Si la hora de término es menor o igual que la de inicio, la calculadora asume que el turno termina el día siguiente.',
+      },
+      {
+        question: '¿Las horas calculadas son horas extra?',
+        answer:
+          'No necesariamente. Esta página solo suma tiempo. Para estimar el valor legal usa la calculadora de horas extra.',
+      },
     ],
   },
 
   {
-    id: 'imc', name: 'Calculadora de IMC',
-    description: 'Calcula tu Índice de Masa Corporal dividiendo el peso por la estatura al cuadrado y compáralo con los rangos OMS para adultos.',
-    slug: 'calculadora-imc', category: 'hogar', featured: true, phase: 3, lastReviewed: '2026-11-30',
+    id: 'imc',
+    name: 'Calculadora de IMC',
+    description:
+      'Calcula tu Índice de Masa Corporal dividiendo el peso por la estatura al cuadrado y compáralo con los rangos OMS para adultos.',
+    slug: 'calculadora-imc',
+    category: 'hogar',
+    featured: true,
+    phase: 3,
+    lastReviewed: '2026-11-30',
     sources: [
-      { name: 'OMS — Obesidad y sobrepeso', url: 'https://www.who.int/es/news-room/fact-sheets/detail/obesity-and-overweight', note: 'Rangos de IMC para adultos' },
-      { name: 'MINSAL — Estrategia contra la obesidad', url: 'https://www.minsal.cl/estrategia-contra-la-obesidad/', note: 'Contexto de salud pública en Chile' },
+      {
+        name: 'OMS — Obesidad y sobrepeso',
+        url: 'https://www.who.int/es/news-room/fact-sheets/detail/obesity-and-overweight',
+        note: 'Rangos de IMC para adultos',
+      },
+      {
+        name: 'MINSAL — Estrategia contra la obesidad',
+        url: 'https://www.minsal.cl/estrategia-contra-la-obesidad/',
+        note: 'Contexto de salud pública en Chile',
+      },
     ],
     seoTitle: 'Calculadora IMC online: índice de masa corporal',
-    seoDescription: 'Calcula tu IMC gratis con peso y estatura. Rangos OMS para adultos, peso de referencia y explicación clara. No reemplaza evaluación médica.',
-    keywords: ['calculadora imc','imc mujeres','indice de masa corporal','calcular imc'],
+    seoDescription:
+      'Calcula tu IMC gratis con peso y estatura. Rangos OMS para adultos, peso de referencia y explicación clara. No reemplaza evaluación médica.',
+    keywords: ['calculadora imc', 'imc mujeres', 'indice de masa corporal', 'calcular imc'],
     inputs: [
-      { id: 'pesoKg', label: 'Peso (kg)', type: 'number', required: true, min: 20, max: 400, placeholder: '70', allowDotDecimal: true },
-      { id: 'estaturaCm', label: 'Estatura (cm)', type: 'number', required: true, min: 100, max: 230, placeholder: '170', allowDotDecimal: true },
+      {
+        id: 'pesoKg',
+        label: 'Peso (kg)',
+        type: 'number',
+        required: true,
+        min: 20,
+        max: 400,
+        placeholder: '70',
+        allowDotDecimal: true,
+      },
+      {
+        id: 'estaturaCm',
+        label: 'Estatura (cm)',
+        type: 'number',
+        required: true,
+        min: 100,
+        max: 230,
+        placeholder: '170',
+        allowDotDecimal: true,
+      },
     ],
     faq: [
-      { question: '¿El IMC es distinto en mujeres y hombres?', answer: 'La tabla OMS de IMC adulto es la misma para mujeres y hombres: bajo peso bajo 18,5; saludable 18,5 a 24,9; sobrepeso 25 a 29,9; obesidad desde 30. La composición corporal sí puede variar.' },
-      { question: '¿Cuál es la fórmula del IMC?', answer: 'IMC = peso en kilogramos dividido por la estatura en metros elevada al cuadrado. Con 70 kg y 1,70 m: 70 ÷ 1,70² = 24,2.' },
-      { question: '¿Sirve para niños, embarazadas o deportistas?', answer: 'No como diagnóstico. En menores se usan curvas por edad y sexo; en embarazo y personas muy musculosas puede no reflejar grasa corporal. Consulta a un profesional de salud.' },
+      {
+        question: '¿El IMC es distinto en mujeres y hombres?',
+        answer:
+          'La tabla OMS de IMC adulto es la misma para mujeres y hombres: bajo peso bajo 18,5; saludable 18,5 a 24,9; sobrepeso 25 a 29,9; obesidad desde 30. La composición corporal sí puede variar.',
+      },
+      {
+        question: '¿Cuál es la fórmula del IMC?',
+        answer:
+          'IMC = peso en kilogramos dividido por la estatura en metros elevada al cuadrado. Con 70 kg y 1,70 m: 70 ÷ 1,70² = 24,2.',
+      },
+      {
+        question: '¿Sirve para niños, embarazadas o deportistas?',
+        answer:
+          'No como diagnóstico. En menores se usan curvas por edad y sexo; en embarazo y personas muy musculosas puede no reflejar grasa corporal. Consulta a un profesional de salud.',
+      },
     ],
   },
   {
@@ -10195,7 +10411,10 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'porcentaje', label: 'Descuento % (simple o sucesivo)' },
           { value: '2x1', label: 'Oferta 2x1 (50% de descuento efectivo)' },
           { value: '3x2', label: 'Oferta 3x2 (33,33% de descuento efectivo)' },
-          { value: 'segunda_unidad_50', label: 'Segunda unidad con % de descuento (ej. 50% o 70%)' },
+          {
+            value: 'segunda_unidad_50',
+            label: 'Segunda unidad con % de descuento (ej. 50% o 70%)',
+          },
           { value: 'precio_por_unidad', label: 'Comparar envases por kilo, litro o unidad (PPUM)' },
         ],
         tooltip:
@@ -10250,7 +10469,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         max: 100,
         placeholder: '50',
         visibleWhen: { inputId: 'modoOferta', value: 'segunda_unidad_50' },
-        tooltip: 'Ej.: 50% en la 2ª unidad equivale a 25% de descuento efectivo; 70% equivale a 35%.',
+        tooltip:
+          'Ej.: 50% en la 2ª unidad equivale a 25% de descuento efectivo; 70% equivale a 35%.',
       },
       {
         id: 'unidadMedida',
@@ -10328,29 +10548,141 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
   },
   {
-    id: 'notas-porcentajes', name: 'Calculadora de Notas con Porcentajes',
-    description: 'Calcula tu promedio ponderado de notas según el porcentaje de cada evaluación y estima qué nota necesitas en la parte pendiente.',
-    slug: 'calculadora-notas-con-porcentajes', category: 'educacion', featured: true, phase: 3, lastReviewed: '2026-11-30',
-    sources: [{ name: 'BCN Ley Chile — Decreto 67/2018 Mineduc', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1127255', note: 'Escala 1,0 a 7,0 y aprobación con 4,0' }],
+    id: 'notas-porcentajes',
+    name: 'Calculadora de Notas con Porcentajes',
+    description:
+      'Calcula tu promedio ponderado de notas según el porcentaje de cada evaluación y estima qué nota necesitas en la parte pendiente.',
+    slug: 'calculadora-notas-con-porcentajes',
+    category: 'educacion',
+    featured: true,
+    phase: 3,
+    lastReviewed: '2026-11-30',
+    sources: [
+      {
+        name: 'BCN Ley Chile — Decreto 67/2018 Mineduc',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1127255',
+        note: 'Escala 1,0 a 7,0 y aprobación con 4,0',
+      },
+    ],
     seoTitle: 'Calculadora de notas con porcentajes',
-    seoDescription: 'Calcula promedio ponderado de notas en escala 1 a 7 según porcentajes. Descubre qué nota necesitas en la evaluación pendiente.',
-    keywords: ['calculadora de notas con porcentajes','promedio ponderado notas','que nota necesito'],
+    seoDescription:
+      'Calcula promedio ponderado de notas en escala 1 a 7 según porcentajes. Descubre qué nota necesitas en la evaluación pendiente.',
+    keywords: [
+      'calculadora de notas con porcentajes',
+      'promedio ponderado notas',
+      'que nota necesito',
+    ],
     inputs: [
-      { id: 'nota1', label: 'Nota 1', type: 'number', unit: 'grade', required: true, min: 1, max: 7 },
-      { id: 'peso1', label: 'Porcentaje nota 1 (%)', type: 'number', unit: 'percent', required: true, min: 0, max: 100 },
-      { id: 'nota2', label: 'Nota 2', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'peso2', label: 'Porcentaje nota 2 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
-      { id: 'nota3', label: 'Nota 3', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'peso3', label: 'Porcentaje nota 3 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
-      { id: 'nota4', label: 'Nota 4', type: 'number', unit: 'grade', required: false, min: 0, max: 7 },
-      { id: 'peso4', label: 'Porcentaje nota 4 (%)', type: 'number', unit: 'percent', required: false, min: 0, max: 100 },
-      { id: 'notaObjetivo', label: 'Nota objetivo', type: 'number', unit: 'grade', required: false, defaultValue: 4, min: 1, max: 7 },
-      { id: 'redondeo', label: 'Redondeo', type: 'select', required: true, defaultValue: 'decima', options: [{ value: 'decima', label: 'A la décima' },{ value: 'centesima', label: 'A la centésima' }] },
+      {
+        id: 'nota1',
+        label: 'Nota 1',
+        type: 'number',
+        unit: 'grade',
+        required: true,
+        min: 1,
+        max: 7,
+      },
+      {
+        id: 'peso1',
+        label: 'Porcentaje nota 1 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: true,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota2',
+        label: 'Nota 2',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso2',
+        label: 'Porcentaje nota 2 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota3',
+        label: 'Nota 3',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso3',
+        label: 'Porcentaje nota 3 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'nota4',
+        label: 'Nota 4',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        min: 0,
+        max: 7,
+      },
+      {
+        id: 'peso4',
+        label: 'Porcentaje nota 4 (%)',
+        type: 'number',
+        unit: 'percent',
+        required: false,
+        min: 0,
+        max: 100,
+      },
+      {
+        id: 'notaObjetivo',
+        label: 'Nota objetivo',
+        type: 'number',
+        unit: 'grade',
+        required: false,
+        defaultValue: 4,
+        min: 1,
+        max: 7,
+      },
+      {
+        id: 'redondeo',
+        label: 'Redondeo',
+        type: 'select',
+        required: true,
+        defaultValue: 'decima',
+        options: [
+          { value: 'decima', label: 'A la décima' },
+          { value: 'centesima', label: 'A la centésima' },
+        ],
+      },
     ],
     faq: [
-      { question: '¿Cómo se calcula un promedio con porcentajes?', answer: 'Multiplica cada nota por su porcentaje, suma los resultados y divide por la suma de porcentajes evaluados. Ejemplo: 5,0 al 40% y 6,0 al 60% dan 5,6.' },
-      { question: '¿Qué pasa si los porcentajes no suman 100%?', answer: 'Se informa el promedio en la parte evaluada y, si ingresas una nota objetivo, se estima la nota necesaria en el porcentaje pendiente.' },
-      { question: '¿En qué se diferencia del promedio de notas general?', answer: 'Esta página se enfoca en ponderaciones porcentuales. La calculadora de promedio de notas permite además promedios simples y más evaluaciones; ambas usan la misma fórmula.' },
+      {
+        question: '¿Cómo se calcula un promedio con porcentajes?',
+        answer:
+          'Multiplica cada nota por su porcentaje, suma los resultados y divide por la suma de porcentajes evaluados. Ejemplo: 5,0 al 40% y 6,0 al 60% dan 5,6.',
+      },
+      {
+        question: '¿Qué pasa si los porcentajes no suman 100%?',
+        answer:
+          'Se informa el promedio en la parte evaluada y, si ingresas una nota objetivo, se estima la nota necesaria en el porcentaje pendiente.',
+      },
+      {
+        question: '¿En qué se diferencia del promedio de notas general?',
+        answer:
+          'Esta página se enfoca en ponderaciones porcentuales. La calculadora de promedio de notas permite además promedios simples y más evaluaciones; ambas usan la misma fórmula.',
+      },
     ],
   },
   {
@@ -10466,7 +10798,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     faq: [
       {
-        question: '¿Por qué una compra en "cuotas sin interés" puede costar más que el precio contado?',
+        question:
+          '¿Por qué una compra en "cuotas sin interés" puede costar más que el precio contado?',
         answer:
           'Aunque la tasa sea 0%, si la operación es un crédito en cuotas de 2 o más meses puede devengar Impuesto de Timbres y Estampillas (0,066% por mes, tope 0,8% según DL 3.475) y la comisión mensual de mantención de la tarjeta. Por eso conviene revisar el Costo Total del Crédito (CTC) y la CAE.',
       },
@@ -10575,7 +10908,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         allowZero: true,
         defaultValue: 39240,
         min: 0,
-        tooltip: 'Arancel oficial vigente $39.240 (D.E. N° 690/2026, publicado 25-03-2026). Editable.',
+        tooltip:
+          'Arancel oficial vigente $39.240 (D.E. N° 690/2026, publicado 25-03-2026). Editable.',
       },
       {
         id: 'costoContrato',
@@ -10687,7 +11021,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 1350,
         min: 0,
         allowZero: true,
-        tooltip: 'Consulta precios promedio en /valor-bencina-hoy o ingresa el valor de tu estación.',
+        tooltip:
+          'Consulta precios promedio en /valor-bencina-hoy o ingresa el valor de tu estación.',
       },
       {
         id: 'tagPeajesMensual',
@@ -10721,7 +11056,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         allowZero: true,
         defaultValue: 0,
         min: 0,
-        tooltip: 'Se divide en 12 meses. Si no lo conoces, estímalo en la calculadora de Permiso de Circulación.',
+        tooltip:
+          'Se divide en 12 meses. Si no lo conoces, estímalo en la calculadora de Permiso de Circulación.',
       },
       {
         id: 'soapAnual',
@@ -10755,7 +11091,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         allowZero: true,
         defaultValue: 0,
         min: 0,
-        tooltip: 'Incluye cambios de aceite, filtros, pastillas de freno o neumáticos prorrateados en 12 meses.',
+        tooltip:
+          'Incluye cambios de aceite, filtros, pastillas de freno o neumáticos prorrateados en 12 meses.',
       },
     ],
     faq: [
@@ -10902,7 +11239,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 2,
         min: 0,
         max: 20,
-        tooltip: 'Tasación, estudio de títulos, escritura, notaría, Conservador e Impuesto de Timbres (~2% referencial).',
+        tooltip:
+          'Tasación, estudio de títulos, escritura, notaría, Conservador e Impuesto de Timbres (~2% referencial).',
       },
       {
         id: 'contribucionesMantencionAnualPct',
@@ -10916,7 +11254,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 1,
         min: 0,
         max: 10,
-        tooltip: 'Estimación anual sobre el valor de la propiedad para contribuciones y reparaciones (~1% referencial).',
+        tooltip:
+          'Estimación anual sobre el valor de la propiedad para contribuciones y reparaciones (~1% referencial).',
       },
     ],
     faq: [
@@ -11113,7 +11452,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         allowZero: true,
         defaultValue: 12000,
         min: 0,
-        tooltip: 'Ajusta según el corte (sobrecostilla, abastero, lomo vetado, punta picana, etc.).',
+        tooltip:
+          'Ajusta según el corte (sobrecostilla, abastero, lomo vetado, punta picana, etc.).',
       },
       {
         id: 'presupuestoExtras',
@@ -11195,7 +11535,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 10,
         min: 0,
         max: 100,
-        tooltip: 'En Chile la propina del 10% es voluntaria (Ley 20.918); puedes poner 0% o el porcentaje que decidas.',
+        tooltip:
+          'En Chile la propina del 10% es voluntaria (Ley 20.918); puedes poner 0% o el porcentaje que decidas.',
       },
       {
         id: 'personas',
@@ -11241,7 +11582,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: '500', label: 'A los $500 hacia arriba' },
           { value: 'sin-redondeo', label: 'Monto exacto al peso' },
         ],
-        tooltip: 'Facilita transferencias o efectivo; muestra si queda un excedente a favor de la mesa.',
+        tooltip:
+          'Facilita transferencias o efectivo; muestra si queda un excedente a favor de la mesa.',
       },
     ],
     faq: [
@@ -11379,7 +11721,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Por remisión de la Ley 20.595 al artículo 3 de la Ley 20.338, el subsidio total equivale al 30% de la base de tramo: 2/3 (20%) corresponden a la trabajadora y 1/3 (10%) al empleador si existe contrato dependiente con cotizaciones pagadas dentro de plazo. En trabajadoras independientes no existe aporte empleador y el pago se realiza una sola vez al año.',
       },
       {
-        question: '¿Esta calculadora verifica mi Registro Social de Hogares (40%) o mis cotizaciones?',
+        question:
+          '¿Esta calculadora verifica mi Registro Social de Hogares (40%) o mis cotizaciones?',
         answer:
           'No. Es una estimación orientativa basada en las fórmulas legales y tramos SENCE 2026. No consulta el 40% más vulnerable del RSH, la situación de cotizaciones de pensión y salud ni las resoluciones oficiales de SENCE.',
       },
