@@ -22,9 +22,9 @@ import {
   getComunasAgrupadasPorRegion,
 } from '@/data/comunas-permiso-circulacion';
 
-const PAGE_TITLE = 'Permiso de Circulación por Comuna 2027';
+const PAGE_TITLE = 'Permiso de Circulación 2027: pagar online por comuna';
 const PAGE_DESCRIPTION =
-  'Directorio oficial del Permiso de Circulación 2027 en 30 comunas de Chile: portales municipales, plazo 31 de marzo, 2 cuotas, SOAP y multas.';
+  'Paga y verifica tu Permiso de Circulación 2027 en 36 comunas de Chile: portales municipales, precios SII, plazo 31 de marzo y pago atrasado.';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/permiso-circulacion',
@@ -297,6 +297,79 @@ export default function PermisoCirculacionHubPage() {
             </section>
           ))}
         </div>
+
+        {/* Bloque AEO visible: preguntas frecuentes P0 permiso de circulación 2027 */}
+        <section aria-labelledby="faq-permiso-hub" className="mx-auto mt-12 max-w-4xl">
+          <h2 id="faq-permiso-hub" className="text-2xl font-bold">
+            Preguntas frecuentes sobre el Permiso de Circulación 2027
+          </h2>
+          <div className="mt-4 space-y-3">
+            <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5" open>
+              <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
+                ¿Cuándo se paga el permiso de circulación 2027?
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                Para automóviles particulares, camionetas, SUV, motos y furgones, el plazo legal va
+                del <strong>1 de febrero al 31 de marzo de 2027</strong>. Puedes pagarlo al contado
+                o en <strong>2 cuotas</strong>: la primera (50%) hasta el 31 de marzo y la segunda
+                entre el 1 y el 31 de agosto de 2027 con reajuste por IPC.
+              </p>
+            </details>
+
+            <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5" open>
+              <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
+                ¿Cuánto cuesta el permiso de circulación 2027?
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                El precio depende de la <strong>tasación fiscal oficial del SII</strong> según
+                marca, modelo y año de tu vehículo, no del municipio donde pagues. Se aplica una
+                escala progresiva en UTM (con un piso mínimo legal). Puedes estimar el monto exacto
+                en nuestra{' '}
+                <Link
+                  href="/calculadoras/calculadora-permiso-circulacion"
+                  className="font-semibold text-[var(--accent)] underline underline-offset-4"
+                >
+                  calculadora de permiso de circulación 2027
+                </Link>
+                .
+              </p>
+            </details>
+
+            <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
+                ¿Cómo pagar el permiso de circulación atrasado?
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                Si venció el plazo del 31 de marzo, pierdes la opción de pagar en 2 cuotas y debes
+                saldar el total con <strong>reajuste por IPC más un interés penal de 1,5% por cada
+                mes o fracción de atraso</strong> (DL 3.063). Además, circular sin permiso vigente
+                expone a una multa de 1 a 1,5 UTM y retiro del vehículo. Para regularizar años
+                anteriores, consulta en la Dirección de Tránsito de tu municipalidad con SOAP y
+                Revisión Técnica al día.
+              </p>
+            </details>
+
+            <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
+                ¿Cómo verificar si mi permiso de circulación está pagado o vigente?
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                Ingresa la patente en el portal oficial de la municipalidad donde renovaste para
+                descargar o validar el comprobante digital (código QR). También puedes verificar
+                multas anotadas que bloquean la renovación en el{' '}
+                <a
+                  href={OFICIAL_URLS_PERMISO.srceiMultas}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[var(--accent)] underline underline-offset-4"
+                >
+                  Registro de Multas del Registro Civil
+                </a>{' '}
+                y revisar el historial de la patente en el Certificado de Anotaciones Vigentes.
+              </p>
+            </details>
+          </div>
+        </section>
 
         <div className="mx-auto mt-12 max-w-4xl">
           <DisclaimerYMYL organismo="cada municipalidad, el SII y el Registro Civil" />

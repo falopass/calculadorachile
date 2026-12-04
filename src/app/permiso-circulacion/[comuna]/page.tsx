@@ -90,6 +90,14 @@ export default async function ComunaPermisoCirculacionPage({ params }: Props) {
         ? `Sí. ${comuna.nombre} forma parte de la zona afecta a restricción vehicular de la Región Metropolitana (habitualmente de mayo a agosto según calendario MTT) y conecta con autopistas urbanas concesionadas con TAG. Las multas TAG anotadas en el Registro Civil bloquean la renovación del permiso hasta ser regularizadas.`
         : `Aunque en ${comuna.nombre} no rige la restricción vehicular permanente de la Región Metropolitana, cualquier multa de tránsito o multa TAG impaga que esté anotada en el Registro Civil al 30 de noviembre del año anterior impide pagar el Permiso de Circulación 2027 hasta saldarla.`,
     },
+    {
+      question: `¿Cómo pagar el Permiso de Circulación atrasado en ${comuna.nombre}?`,
+      answer: `Si pagas después del 31 de marzo pierdes la opción de 2 cuotas y debes pagar el total en una sola cuota con reajuste IPC e interés de 1,5% mensual por atraso (DL 3.063). Para regularizar en ${comuna.nombre}, verifica tus requisitos en ${comuna.portalMunicipalUrl} o en la Dirección de Tránsito municipal con SOAP y Revisión Técnica vigentes.`,
+    },
+    {
+      question: `¿Cómo verificar si mi Permiso de Circulación de ${comuna.nombre} está vigente?`,
+      answer: `Puedes verificar y descargar tu comprobante digital con la patente en el portal oficial de ${comuna.nombre} (${comuna.portalMunicipalUrl}). Antes de renovar, confirma también en consultamultas.srcei.cl que no existan multas anotadas que bloqueen el pago.`,
+    },
   ];
 
   const schemas = [

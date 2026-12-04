@@ -7702,6 +7702,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     keywords: [
       'subsidio eléctrico',
+      'subsidio electrico 2027',
+      'subsidio electrico 2027 postular',
       'calculadora subsidio eléctrico',
       'descuento cuenta de luz',
       'subsidio luz 2026',
@@ -7752,9 +7754,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'Calcula el descuento del Subsidio Eléctrico 5ª convocatoria: hasta $31.224 repartidos en 6 cuotas según los integrantes del hogar.',
     faq: [
       {
-        question: '¿El Subsidio Eléctrico es un beneficio permanente?',
+        question: '¿Habrá Subsidio Eléctrico 2027 y cómo postular?',
         answer:
-          'No. Es un beneficio transitorio que aplica durante 2024, 2025 y 2026. Los resultados de la 5ª convocatoria (2º semestre 2026) ya están publicados; aún no hay fechas oficiales de nuevas convocatorias.',
+          'La Ley 21.667 creó el Subsidio Eléctrico como beneficio transitorio para 2024, 2025 y 2026. A diciembre de 2026 no hay una nueva convocatoria 2027 abierta ni fechas oficiales de postulación confirmadas por el Ministerio de Energía; cualquier extensión o nuevo llamado requiere ley o decreto y se publicará en subsidioelectrico.cl y ChileAtiende.',
       },
       {
         question: '¿Cuánto descuenta la 5ª convocatoria?',
@@ -8577,6 +8579,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     keywords: [
       'escala de notas',
+      'generar escala de notas',
+      'escala de notas del 60',
+      'generador de escala de notas',
       'calculadora escala de notas',
       'nota mínima para aprobar',
       'escala 60%',
@@ -8645,9 +8650,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         max: 7,
       },
     ],
-    seoTitle: 'Escala de notas: puntaje a nota (60%)',
+    seoTitle: 'Generar escala de notas al 60%: puntaje a nota',
     seoDescription:
-      'Convierte tu puntaje a nota de 1,0 a 7,0 con exigencia del 60% o la que elijas, y calcula cuántos puntos necesitas para el 4,0. Gratis y al instante.',
+      'Genera tu escala de notas del 60% (o la exigencia que elijas) de 1,0 a 7,0 en Chile: convierte puntaje a nota y calcula el mínimo para el 4,0.',
     faq: [
       {
         question: '¿Qué significa una escala al 60%?',

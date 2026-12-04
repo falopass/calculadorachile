@@ -35,6 +35,7 @@ import { guiaLicenciaMedica } from './guia-licencia-medica';
 import { guiaOperacionRenta2027 } from './guia-operacion-renta-2027';
 import { guiaCreditoAutomotriz } from './guia-credito-automotriz';
 import { guias2027 } from './guias-2027';
+import { guiasWave2BonosSueldo } from './guias-wave2-bonos-sueldo';
 import { guiaPagarCotizacionesPrevired } from './guia-previred';
 import { guiaEmpresaEnUnDia } from './guia-empresa-en-un-dia';
 import { guiaMercadoPublico } from './guia-mercado-publico';
@@ -2719,6 +2720,8 @@ export const guias: Guia[] = [
   guiaPagarCotizacionesPrevired,
   guiaEmpresaEnUnDia,
   guiaMercadoPublico,
+  // Wave 2: bonos P0 y guía pillar sueldo mínimo 2026–2027
+  ...guiasWave2BonosSueldo,
 ];
 
 // ============================================

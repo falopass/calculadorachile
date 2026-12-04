@@ -13,23 +13,23 @@ import {
 const TITLE_SUFFIX = ' | CalculaChile';
 
 describe('comunas-permiso-circulacion', () => {
-  it('contiene exactamente 30 comunas principales con slugs y nombres únicos', () => {
-    expect(COMUNAS_PERMISO_CIRCULACION).toHaveLength(30);
+  it('contiene exactamente 36 comunas principales con slugs y nombres únicos', () => {
+    expect(COMUNAS_PERMISO_CIRCULACION).toHaveLength(36);
 
     const slugs = new Set(COMUNAS_PERMISO_CIRCULACION.map((c) => c.slug));
     const nombres = new Set(COMUNAS_PERMISO_CIRCULACION.map((c) => c.nombre));
 
-    expect(slugs.size).toBe(30);
-    expect(nombres.size).toBe(30);
+    expect(slugs.size).toBe(36);
+    expect(nombres.size).toBe(36);
   });
 
-  it('incluye las 14 comunas de RM con restricción vehicular y 16 de regiones sin restricción RM', () => {
+  it('incluye las 15 comunas de RM (14 con restricción vehicular RM) y 21 de regiones sin restricción RM', () => {
     const rm = COMUNAS_PERMISO_CIRCULACION.filter((c) => c.regionNumero === 'RM');
     const regiones = COMUNAS_PERMISO_CIRCULACION.filter((c) => c.regionNumero !== 'RM');
 
-    expect(rm).toHaveLength(14);
-    expect(regiones).toHaveLength(16);
-    expect(rm.every((c) => c.tieneRestriccionVehicularRM)).toBe(true);
+    expect(rm).toHaveLength(15);
+    expect(regiones).toHaveLength(21);
+    expect(rm.filter((c) => c.tieneRestriccionVehicularRM)).toHaveLength(14);
     expect(regiones.every((c) => !c.tieneRestriccionVehicularRM)).toBe(true);
   });
 
@@ -61,7 +61,7 @@ describe('comunas-permiso-circulacion', () => {
       urls.add(comuna.portalMunicipalUrl);
     }
 
-    expect(urls.size).toBe(30);
+    expect(urls.size).toBe(36);
 
     for (const req of REQUISITOS_PERMISO_2027) {
       expect(req.fuenteUrl.startsWith('https://')).toBe(true);
@@ -80,7 +80,7 @@ describe('comunas-permiso-circulacion', () => {
       titles.add(title);
     }
 
-    expect(titles.size).toBe(30);
+    expect(titles.size).toBe(36);
   });
 
   it('todas las descripciones SEO tienen entre 110 y 155 caracteres (y dentro de 80–155) sin duplicados', () => {
@@ -93,7 +93,7 @@ describe('comunas-permiso-circulacion', () => {
       descriptions.add(desc);
     }
 
-    expect(descriptions.size).toBe(30);
+    expect(descriptions.size).toBe(36);
   });
 
   it('resuelve correctamente búsqueda por slug, agrupación por región y calendario de Revisión Técnica 2027', () => {
@@ -102,7 +102,7 @@ describe('comunas-permiso-circulacion', () => {
 
     const groups = getComunasAgrupadasPorRegion();
     const totalGrouped = groups.reduce((acc, g) => acc + g.comunas.length, 0);
-    expect(totalGrouped).toBe(30);
+    expect(totalGrouped).toBe(36);
     expect(groups[0].regionNumero).toBe('RM');
 
     expect(REVISION_TECNICA_2027_CALENDARIO).toHaveLength(12);

@@ -157,7 +157,7 @@ export const COMUNAS_PERMISO_CIRCULACION: readonly ComunaPermisoCirculacion[] = 
     zonaExtrema: false,
     comunasVecinas: ['pudahuel', 'san-bernardo', 'santiago', 'san-miguel'],
     notaLocal:
-      'Los vehículos de Maipú circulan frecuentemente por Autopista del Sol (Ruta 78) y Vespucio Sur, donde las deudas TAG pueden derivar en multas anotadas en el Registro Civil que bloquean el permiso. Aplica restricción vehicular RM, puedes pagar en 2 cuotas (marzo y agosto) y solicitar traslado de comuna si antes renovaste en otro municipio.',
+      'Para pagar el permiso de circulación 2027 en Maipú online, recuerda que los vehículos que usan Autopista del Sol (Ruta 78) y Vespucio Sur deben revisar primero multas TAG anotadas en el Registro Civil. En la Municipalidad de Maipú aplica restricción vehicular RM, pago en 1 o 2 cuotas (marzo y agosto) y traslado gratuito desde otra comuna.',
   },
   {
     slug: 'puente-alto',
@@ -399,7 +399,7 @@ export const COMUNAS_PERMISO_CIRCULACION: readonly ComunaPermisoCirculacion[] = 
     zonaExtrema: false,
     comunasVecinas: ['iquique', 'la-serena', 'coquimbo', 'arica'],
     notaLocal:
-      'Antofagasta no tiene restricción vehicular RM ni sistema TAG urbano. Antes de renovar tu permiso 2027, consulta en el Registro Civil si el vehículo tiene multas de tránsito anotadas; puedes pagar en 2 cuotas (marzo y agosto con reajuste IPC) y solicitar traslado de comuna si tu permiso anterior corresponde a otro municipio.',
+      'En Antofagasta puedes pagar tu permiso de circulación 2027 online en el portal de la Municipalidad de Antofagasta; la comuna no tiene restricción vehicular RM ni TAG urbano. Antes de renovar, consulta multas anotadas en el Registro Civil y elige 1 o 2 cuotas (marzo y agosto con reajuste IPC) o solicita traslado de comuna.',
   },
   {
     slug: 'la-serena',
@@ -526,6 +526,90 @@ export const COMUNAS_PERMISO_CIRCULACION: readonly ComunaPermisoCirculacion[] = 
     comunasVecinas: ['concepcion', 'talcahuano', 'talca', 'rancagua'],
     notaLocal:
       'Chillán no forma parte de la restricción vehicular RM ni cuenta con pórticos TAG urbanos. Antes de pagar tu permiso 2027 en 1 o 2 cuotas (primera hasta el 31 de marzo y segunda hasta el 31 de agosto), revisa el estado de multas en el Registro Civil y, si el año pasado pagaste en otro municipio, solicita el traslado en línea.',
+  },
+  {
+    slug: 'calera-de-tango',
+    nombre: 'Calera de Tango',
+    region: 'Región Metropolitana',
+    regionNumero: 'RM',
+    portalMunicipalUrl: 'https://www.caleradetango.cl/',
+    portalMunicipalLabel: 'Portal oficial Ilustre Municipalidad de Calera de Tango',
+    tieneRestriccionVehicularRM: false,
+    tieneAutopistasTag: true,
+    zonaExtrema: false,
+    comunasVecinas: ['san-bernardo', 'maipu', 'puente-alto', 'santiago'],
+    notaLocal:
+      'Calera de Tango pertenece a la Provincia de Maipo en la Región Metropolitana (fuera del perímetro de restricción vehicular permanente de Santiago, San Bernardo y Puente Alto), con conexión directa a Ruta 5 Sur y Autopista del Sol con TAG. Puedes pagar el permiso de circulación 2027 online en 1 o 2 cuotas (marzo y agosto) o pedir traslado desde otra comuna.',
+  },
+  {
+    slug: 'limache',
+    nombre: 'Limache',
+    region: 'Región de Valparaíso',
+    regionNumero: 'V',
+    portalMunicipalUrl: 'https://limache.cl/',
+    portalMunicipalLabel: 'Portal oficial Ilustre Municipalidad de Limache',
+    tieneRestriccionVehicularRM: false,
+    tieneAutopistasTag: false,
+    zonaExtrema: false,
+    comunasVecinas: ['quilpue', 'vina-del-mar', 'valparaiso', 'santiago'],
+    notaLocal:
+      'En Limache no rige restricción vehicular RM ni red TAG urbana, aunque quienes viajan por Ruta 68 o Troncal Sur deben verificar en el Registro Civil que no existan multas anotadas. El pago del permiso de circulación 2027 en la Municipalidad de Limache se realiza online o presencial hasta el 31 de marzo, en 1 o 2 cuotas, con opción de traslado de comuna.',
+  },
+  {
+    slug: 'machali',
+    nombre: 'Machalí',
+    region: "Región de O'Higgins",
+    regionNumero: 'VI',
+    portalMunicipalUrl: 'https://machali.cl/',
+    portalMunicipalLabel: 'Portal oficial Ilustre Municipalidad de Machalí',
+    tieneRestriccionVehicularRM: false,
+    tieneAutopistasTag: false,
+    zonaExtrema: false,
+    comunasVecinas: ['rancagua', 'talca', 'san-bernardo', 'santiago'],
+    notaLocal:
+      'Machalí no aplica restricción vehicular RM ni pórticos TAG urbanos; si circulas hacia Santiago por Ruta 5 Sur o Acceso Sur, revisa antes en el Registro Civil que tu patente no registre multas TAG impagas. El permiso de circulación 2027 puede pagarse online en la Municipalidad de Machalí en 1 o 2 cuotas (marzo y agosto) y acepta traslado de comuna.',
+  },
+  {
+    slug: 'angol',
+    nombre: 'Angol',
+    region: 'Región de La Araucanía',
+    regionNumero: 'IX',
+    portalMunicipalUrl: 'https://www.angol.cl/',
+    portalMunicipalLabel: 'Portal oficial Ilustre Municipalidad de Angol',
+    tieneRestriccionVehicularRM: false,
+    tieneAutopistasTag: false,
+    zonaExtrema: false,
+    comunasVecinas: ['temuco', 'lautaro', 'concepcion', 'talcahuano'],
+    notaLocal:
+      'Angol no tiene restricción vehicular RM ni pórticos TAG urbanos. Antes de pagar tu permiso de circulación 2027 en el portal oficial de la Municipalidad de Angol (hasta el 31 de marzo, en 1 o 2 cuotas con saldo en agosto), verifica Revisión Técnica vigente, SOAP 2027 y certificado de multas impagas en el Registro Civil.',
+  },
+  {
+    slug: 'lautaro',
+    nombre: 'Lautaro',
+    region: 'Región de La Araucanía',
+    regionNumero: 'IX',
+    portalMunicipalUrl: 'https://munilautaro.cl/',
+    portalMunicipalLabel: 'Portal oficial Ilustre Municipalidad de Lautaro',
+    tieneRestriccionVehicularRM: false,
+    tieneAutopistasTag: false,
+    zonaExtrema: false,
+    comunasVecinas: ['temuco', 'angol', 'valdivia', 'concepcion'],
+    notaLocal:
+      'En Lautaro no rige la restricción vehicular RM ni autopistas urbanas con TAG. El pago del permiso de circulación 2027 en la Municipalidad de Lautaro está habilitado online y presencial entre el 1 de febrero y el 31 de marzo, en 1 o 2 cuotas (marzo y agosto), con traslado gratuito si el año anterior pagaste en otro municipio.',
+  },
+  {
+    slug: 'coyhaique',
+    nombre: 'Coyhaique',
+    region: 'Región de Aysén',
+    regionNumero: 'XI',
+    portalMunicipalUrl: 'https://www.coyhaique.cl/',
+    portalMunicipalLabel: 'Portal oficial Ilustre Municipalidad de Coyhaique',
+    tieneRestriccionVehicularRM: false,
+    tieneAutopistasTag: false,
+    zonaExtrema: true,
+    comunasVecinas: ['puerto-montt', 'valdivia', 'temuco'],
+    notaLocal:
+      'Coyhaique es capital regional en zona extrema y no tiene restricción vehicular RM ni pórticos TAG. Al renovar el permiso de circulación 2027 en la Municipalidad de Coyhaique (plazo 31 de marzo, 1 o 2 cuotas en marzo y agosto), verifica SOAP 2027 vigente, Revisión Técnica al día y ausencia de multas anotadas en el Registro Civil.',
   },
 ];
 

@@ -59,9 +59,31 @@ export default function ProximoFeriadoPage() {
   const month = Number(f.fecha.slice(5, 7));
   const year = Number(f.fecha.slice(0, 4));
   const mesPath = `/mes/${mesSlug(year, month)}`;
+  const todosFeriados = mesesDisponibles.flatMap((ref) => getMesData(ref).feriados);
+  const feriadoHoy = todosFeriados.find((x) => x.fecha === hoy) ?? null;
+  const hoyDate = new Date(`${hoy}T12:00:00Z`);
+  const dayOfWeek = hoyDate.getUTCDay(); // 0=dom, 1=lun
+  const daysToNextMonday = dayOfWeek === 1 ? 0 : (8 - dayOfWeek) % 7;
+  const lunesISO = new Date(hoyDate.getTime() + daysToNextMonday * 86_400_000).toISOString().slice(0, 10);
+  const feriadoLunes = todosFeriados.find((x) => x.fecha === lunesISO) ?? null;
+
   const answer = `El próximo feriado nacional en Chile es ${f.nombre}, el ${diaSemana(f.fecha)} ${fechaLarga(f.fecha)}; faltan ${dias} días.`;
+  const respuestaHoy = feriadoHoy
+    ? `Sí: hoy (${fechaLarga(hoy)}) es feriado nacional en Chile (${feriadoHoy.nombre}, ${feriadoHoy.norma}). ${feriadoHoy.irrenunciable ? 'Es feriado irrenunciable para el comercio (Ley 19.973).' : 'No es feriado irrenunciable para el comercio.'}`
+    : `No: hoy (${fechaLarga(hoy)}) no es feriado nacional ni feriado irrenunciable en Chile. El próximo feriado es ${f.nombre} (${diaSemana(f.fecha)} ${fechaLarga(f.fecha)}).`;
+  const respuestaLunes = feriadoLunes
+    ? `Sí: el lunes ${fechaLarga(lunesISO)} es feriado nacional en Chile (${feriadoLunes.nombre}). ${feriadoLunes.irrenunciable ? 'Es irrenunciable para el comercio.' : 'No es irrenunciable.'}`
+    : `No: el lunes ${fechaLarga(lunesISO)} no es feriado nacional en Chile. El próximo feriado oficial es ${f.nombre}, el ${diaSemana(f.fecha)} ${fechaLarga(f.fecha)}.`;
+
   const faqs = [
     { question: '¿Cuál es el próximo feriado en Chile?', answer },
+    { question: '¿Hoy es feriado o feriado irrenunciable en Chile?', answer: respuestaHoy },
+    { question: '¿El lunes es feriado en Chile?', answer: respuestaLunes },
+    {
+      question: '¿Cómo se pagan los feriados en Chile?',
+      answer:
+        'Si tu jornada incluye domingos y festivos (art. 38 del Código del Trabajo), trabajar un feriado genera un día de descanso compensatorio en la semana; las horas extraordinarias trabajadas en festivo se pagan con al menos 50% de recargo (y el comercio en días domingo tiene recargo legal de 30% sobre el valor hora base). En feriados irrenunciables el comercio no puede operar salvo excepciones legales.',
+    },
     { question: '¿De dónde sale esta fecha?', answer: `La fecha se construye desde la normativa citada (${f.norma}) y el calendario oficial disponible; no es una fecha estimada.` },
     { question: '¿Es irrenunciable para el comercio?', answer: f.irrenunciable ? 'Sí. La Ley 19.973 lo señala como feriado irrenunciable para trabajadores del comercio.' : 'No aparece como irrenunciable para trabajadores del comercio según la Ley 19.973.' },
   ];
@@ -100,6 +122,16 @@ export default function ProximoFeriadoPage() {
       </section>
       <InternalResourceLinks
         links={[
+          {
+            href: '/guias/feriados-chile-2027',
+            label: 'Feriados 2027 en Chile (calendario e irrenunciables)',
+            description: 'Lista completa de feriados 2027, fines de semana largos, julio, agosto y normas legales.',
+          },
+          {
+            href: '/guias/calendario-2027-chile',
+            label: 'Calendario 2027 Chile para imprimir',
+            description: 'Vista de los 12 meses con feriados y enlace a cada página mensual.',
+          },
           {
             href: '/mes',
             label: 'Calendario mes a mes',

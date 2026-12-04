@@ -76,13 +76,18 @@ export const guiaFeriados2027: Guia = {
   categoryLabel: 'Laboral y sueldo',
   keywords: [
     'feriados 2027 chile',
-    'feriados irrenunciables 2027',
+    'feriados chile 2027 calendario',
+    'feriados chile 2027 irrenunciables',
+    'feriados agosto chile',
+    'feriados julio chile',
+    'por que es feriado el 16 de julio en chile',
+    'como se pagan los feriados en chile',
     'fines de semana largos 2027',
     'calendario feriados 2027',
     'feriado 17 de septiembre 2027',
   ],
   publishedAt: '2026-11-03',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   readingTime: 7,
   sections: [
     {
@@ -125,6 +130,17 @@ ${filasCalendario}
 <li>El descanso compensatorio se origina por el <strong>solo hecho de prestar servicios</strong> ese día, cualquiera sea el número de horas; en jornadas inferiores a la semana completa no procede ese régimen (${a(DT_DESCANSO_SEMANAL, 'DT')}).</li>
 </ul>
 <p>Los feriados <strong>irrenunciables</strong> son la excepción: quienes tienen derecho a ellos no pueden trabajar esos días aunque se les ofrezca un recargo (ver <a href="#irrenunciables">feriados irrenunciables</a>). Para estimar el pago o el descanso de un festivo trabajado, usa la <a href="/calculadoras/calculadora-trabajo-en-feriado">calculadora de trabajo en feriado</a>.</p>`,
+    },
+    {
+      id: 'feriados-julio-agosto',
+      title: 'Feriados de julio y agosto en Chile: 16 de julio y 15 de agosto',
+      level: 2,
+      html: `<p>Dos de los feriados más consultados en el segundo semestre son los de julio y agosto:</p>
+<ul>
+<li><strong>16 de julio — Día de la Virgen del Carmen:</strong> es feriado religioso nacional en Chile desde 2007 en virtud de la ${a('https://www.bcn.cl/leychile/navegar?idNorma=257363', 'Ley 20.148')} (que reemplazó al feriado de Corpus Christi). Es fecha fija inamovible (no se traslada a lunes) y <strong>no es irrenunciable</strong>. Revisa el detalle mensual en <a href="/mes/julio-2027">julio 2027 en Chile</a>.</li>
+<li><strong>15 de agosto — Asunción de la Virgen:</strong> es feriado religioso nacional establecido en la ${a(BCN_LEY_2977, 'Ley 2.977')}. Tampoco se traslada a lunes ni tiene carácter de irrenunciable. Revisa el calendario completo de ese mes en <a href="/mes/agosto-2027">agosto 2027 en Chile</a>.</li>
+</ul>
+<p>Si quieres saber en tiempo real si hoy o el próximo lunes es festivo y cuántos días faltan para el siguiente descanso legal, revisa nuestra página en vivo de <a href="/proximo-feriado">próximo feriado en Chile</a>.</p>`,
     },
     {
       id: 'fines-de-semana-largos',

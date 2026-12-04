@@ -127,7 +127,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   'calculadora-sueldo-liquido': {
     seoTitle: `Calculadora sueldo líquido: $750.000→${LIQ_750_HABITAT}`,
     seoDescription:
-      'Calculadora de sueldo líquido 2026: de bruto a líquido y al revés con AFP, Fonasa o Isapre, cesantía e impuesto único.',
+      'Calcula tu liquidación de sueldo en Chile 2026–2027: sueldo imponible, bruto a líquido con AFP, Fonasa o Isapre, cesantía e impuesto único.',
   },
 
   'calculadora-renta-liquida': {
@@ -216,9 +216,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-operacion-renta': {
-    seoTitle: 'Operación Renta 2026: simula devolución e impuesto', // 50
+    seoTitle: 'Operación Renta 2027: simula devolución SII', // 43
     seoDescription:
-      'Simula tu Operación Renta 2026: Global Complementario, rebaja por intereses hipotecarios y devolución o pago al SII. Guía gratis.', // 131
+      'Simula tu Operación Renta 2027 (ingresos 2026): Global Complementario, rebaja por intereses hipotecarios y devolución o pago al SII. Gratis.', // 140
   },
 
   'calculadora-dias-habiles': {
@@ -259,15 +259,15 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- CONVERSIONES E INDICADORES ECONÓMICOS ---
   'calculadora-uf-clp': {
-    seoTitle: '1 UF a pesos chilenos: valor vigente y conversor',
+    seoTitle: 'Convertidor UF a pesos: valor UF Chile hoy',
     seoDescription:
-      'Convierte 1 UF a pesos chilenos con el valor oficial del día. Tabla rápida de 1, 10, 90, 1.000 y 3.000 UF, y conversor inverso de pesos a UF.',
+      '¿Cuál es el valor de la UF hoy en Chile? Conversor de UF a pesos y de pesos a UF con valor oficial del día (BCCh) y tabla de 1 a 3.000 UF.',
   },
 
   'calculadora-utm-clp': {
-    seoTitle: 'UTM a pesos chilenos: valor oficial SII',
+    seoTitle: 'Valor UTM hoy en Chile: conversor UTM a pesos',
     seoDescription:
-      'Convierte 1 UTM, 1,5 UTM, 10 UTM o cualquier monto a pesos chilenos con el valor mensual oficial del SII. Tabla de equivalencias y UTA.',
+      'Consulta el valor de la UTM hoy en Chile (SII) y convierte 1 UTM, 1,5 UTM, 10 UTM o cualquier monto a pesos chilenos y UTA al instante.',
   },
 
   'calculadora-compras-internacionales': {
@@ -391,9 +391,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- VEHÍCULOS Y TRANSPORTE ---
   'calculadora-permiso-circulacion': {
-    seoTitle: 'Permiso de Circulación 2026: tasación y valor auto', // 51
+    seoTitle: 'Permiso de Circulación 2027: tasación y valor', // 45
     seoDescription:
-      'Estima tu permiso de circulación 2026 según tasación fiscal del SII, antigüedad y opción 1ª/2ª cuota. Confirma con tu municipalidad.', // 135
+      'Calcula cuánto cuesta el permiso de circulación 2027 según tasación fiscal SII, plazo 31 de marzo, 2 cuotas y atraso. Confirma en tu municipio.', // 143
   },
 
   'calculadora-multas-transito': {
@@ -690,9 +690,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-subsidio-electrico': {
-    seoTitle: 'Subsidio Eléctrico 2026: $17.346 a $31.224 por hogar',
+    seoTitle: 'Subsidio Eléctrico 2026–2027: tramos y descuento',
     seoDescription:
-      'El subsidio eléctrico 2026 paga por tramos según el hogar: $17.346 (1 integrante), $22.548 (2 a 3) y $31.224 (4 o más), en cuotas. Simula tu descuento.',
+      'Simula el Subsidio Eléctrico: tramos vigentes 2026 ($17.346 a $31.224), requisitos RSH 40% y estado oficial de convocatorias 2027 en Chile.',
   },
 
   'calculadora-bono-30-mil-por-hijo': {
@@ -720,9 +720,15 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-tope-imponible-90-uf': {
-    seoTitle: 'Tope Imponible 2026: 90 UF en AFP, salud y cesantía',
+    seoTitle: 'Tope Imponible 2026–2027: 90 UF AFP y salud',
     seoDescription:
-      'Si tu sueldo supera las 90 UF, el exceso no paga AFP ni salud: calcula tu base topada y tus descuentos reales. El seguro de cesantía topa en 135,2 UF.',
+      'Calcula tu base topada con el tope imponible vigente (90 UF AFP/salud y 135,2 UF cesantía) y revisa cuándo la SP publica el ajuste 2027.',
+  },
+
+  'calculadora-escala-notas': {
+    seoTitle: 'Generar escala de notas al 60%: puntaje a nota',
+    seoDescription:
+      'Genera tu escala de notas del 60% (o cualquier exigencia) de 1,0 a 7,0 en Chile: convierte puntaje a nota y calcula el mínimo para el 4,0.',
   },
 
   'calculadora-becas-gratuidad': {
@@ -866,6 +872,36 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
     seoTitle: 'SOAP 2027 Chile: coberturas UF y precios', // 40
     seoDescription:
       'Calcula coberturas legales SOAP 2027 en UF y pesos (Ley 18.490 y Ley Jacinta), rangos referenciales por vehículo, calendario y multa sin SOAP.', // 142
+  },
+  // --- GUÍAS PILLAR WAVE 2 (BONOS Y SUELDO MÍNIMO 2026–2027) ---
+  'bonos-pendientes-por-cobrar-chile': {
+    seoTitle: 'Bonos pendientes por cobrar Chile: consulta RUT',
+    seoDescription:
+      'Revisa bonos pendientes por cobrar con tu RUT en BancoEstado (No lo Cobraste) e IPS/ChileAtiende, y verifica si perteneces a Chile Seguridades y Oportunidades.',
+  },
+  'bono-post-laboral-chile': {
+    seoTitle: 'Bono Post Laboral 2026–2027: $102.123 y requisitos',
+    seoDescription:
+      'Bono Post Laboral (Ley 20.305): monto vigente 2026 de $102.123 mensuales (DIPRES/TGR), requisitos para funcionarios públicos y reajuste 2027.',
+  },
+  'bono-calefaccion-invierno-chile': {
+    seoTitle: 'Bono de Invierno y Bono Calefacción 2026–2027',
+    seoDescription:
+      'Bono de Invierno IPS ($81.257 en 2026) y Subsidio de Calefacción Aysén / ex Bono Leña ($100.000): requisitos, fechas de pago y vigencia 2027.',
+  },
+  'bono-por-hijo-chile': {
+    seoTitle: 'Bono por Hijo en Chile: monto, requisitos y consulta',
+    seoDescription:
+      'Cómo funciona el Bono por Hijo (Ley 20.255): 10% de 18 ingresos mínimos + rentabilidad desde el nacimiento, requisitos 65+ años y consulta IPS.',
+  },
+  'bono-de-reconocimiento-chile': {
+    seoTitle: 'Bono de Reconocimiento Chile: requisitos y cálculo',
+    seoDescription:
+      'Qué es el Bono de Reconocimiento (DL 3.500), requisitos por cotizaciones en ex cajas INP, reajuste IPC + 4% anual y cómo consultarlo en tu AFP o IPS.',
+  },
+  'sueldo-minimo-chile-2026-2027': {
+    seoTitle: `Sueldo mínimo Chile 2026–2027: ${IMM_MAYO_2026} bruto`,
+    seoDescription: `¿Cuánto es el sueldo mínimo en Chile? ${IMM_MAYO_2026} bruto vigente (Ley 21.830), sueldo líquido según AFP, reajuste enero 2027 por IPC y proyecto 2027.`,
   },
 };
 
