@@ -2,11 +2,8 @@
 // Cálculo de Operación Renta para Independientes Chile 2026
 // ============================================
 
-import {
-  IMPUESTO_SEGUNDA_CATEGORIA_2026,
-  UTM,
-} from '@/lib/values/constants';
-import { contextoHonorarios } from '@/lib/values/honorarios-anio';
+import { IMPUESTO_SEGUNDA_CATEGORIA_2026, UTM } from '@/lib/values/constants';
+import { contextoHonorarios, getRetencionHonorarios } from '@/lib/values/honorarios-anio';
 import type { CalculatorResult } from '@/types/calculator';
 
 export interface OperacionRentaInput {
@@ -14,6 +11,8 @@ export interface OperacionRentaInput {
   gastosAnuales: number;
   cotizacionesObligatorias: number;
   ahorroPrevisional?: number;
+  /** Año comercial de las rentas declaradas (ej. 2026 para Operación Renta AT 2027). */
+  anioComercial?: number;
 }
 
 export interface OperacionRentaResult {
@@ -54,6 +53,7 @@ export function calculateOperacionRenta(input: OperacionRentaInput): OperacionRe
     gastosAnuales,
     cotizacionesObligatorias,
     ahorroPrevisional = 0,
+    anioComercial,
   } = input;
 
   const ingresos = Math.max(0, ingresosAnuales);
@@ -91,7 +91,10 @@ export function calculateOperacionRenta(input: OperacionRentaInput): OperacionRe
   const impuesto = Math.max(0, Math.round(impuestoUTA * valorUTA));
   const tasaEfectiva = rentaBruta > 0 ? (impuesto / rentaBruta) * 100 : 0;
 
-  const { anio: anioVigente, tasa: tasaRetencion } = contextoHonorarios();
+  const { anio: anioVigente, tasa: tasaRetencion } =
+    anioComercial !== undefined
+      ? { anio: anioComercial, tasa: getRetencionHonorarios(anioComercial) }
+      : contextoHonorarios();
   const retencionSugerida = Math.round(rentaBruta * (tasaRetencion / 100));
 
   return {

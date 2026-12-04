@@ -90,6 +90,14 @@ export default async function ComunaPermisoCirculacionPage({ params }: Props) {
         ? `Sí. ${comuna.nombre} forma parte de la zona afecta a restricción vehicular de la Región Metropolitana (habitualmente de mayo a agosto según calendario MTT) y conecta con autopistas urbanas concesionadas con TAG. Las multas TAG anotadas en el Registro Civil bloquean la renovación del permiso hasta ser regularizadas.`
         : `Aunque en ${comuna.nombre} no rige la restricción vehicular permanente de la Región Metropolitana, cualquier multa de tránsito o multa TAG impaga que esté anotada en el Registro Civil al 30 de noviembre del año anterior impide pagar el Permiso de Circulación 2027 hasta saldarla.`,
     },
+    {
+      question: `¿Cómo pagar el Permiso de Circulación atrasado en ${comuna.nombre}?`,
+      answer: `Si pagas después del 31 de marzo pierdes la opción de 2 cuotas y debes pagar el total en una sola cuota con reajuste IPC y el interés penal diario vigente (art. 48 del DL 3.063 y art. 53 del Código Tributario, tasa variable según Ley 21.713), liquidado directamente por el municipio. Para regularizar en ${comuna.nombre}, verifica tu liquidación en ${comuna.portalMunicipalUrl} o en la Dirección de Tránsito municipal con SOAP y Revisión Técnica vigentes.`,
+    },
+    {
+      question: `¿Cómo verificar si mi Permiso de Circulación de ${comuna.nombre} está vigente?`,
+      answer: `Puedes verificar y descargar tu comprobante digital con la patente en el portal oficial de ${comuna.nombre} (${comuna.portalMunicipalUrl}). Antes de renovar, confirma también en consultamultas.srcei.cl que no existan multas anotadas que bloqueen el pago.`,
+    },
   ];
 
   const schemas = [
@@ -116,7 +124,8 @@ export default async function ComunaPermisoCirculacionPage({ params }: Props) {
     {
       href: '/calculadoras/calculadora-soap-2027',
       title: 'Calculadora SOAP 2027',
-      description: 'Coberturas Ley Jacinta (600 UF) en pesos, rangos orientativos y multa sin SOAP.',
+      description:
+        'Coberturas Ley Jacinta (600 UF) en pesos, rangos orientativos y multa sin SOAP.',
     },
     {
       href: '/calculadoras/calculadora-multas-transito',
@@ -178,7 +187,9 @@ export default async function ComunaPermisoCirculacionPage({ params }: Props) {
             <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-secondary)]">
               El plazo legal para vehículos particulares en{' '}
               <strong className="text-[var(--foreground)]">{comuna.nombre}</strong> va del{' '}
-              <strong className="text-[var(--foreground)]">1 de febrero al 31 de marzo de 2027</strong>
+              <strong className="text-[var(--foreground)]">
+                1 de febrero al 31 de marzo de 2027
+              </strong>
               . Puedes pagar en <strong className="text-[var(--foreground)]">1 cuota</strong> o en{' '}
               <strong className="text-[var(--foreground)]">2 cuotas</strong> (50% hasta el 31 de
               marzo y el saldo hasta el 31 de agosto con reajuste por IPC). Si el año pasado pagaste
@@ -325,8 +336,8 @@ export default async function ComunaPermisoCirculacionPage({ params }: Props) {
             </Link>
           </div>
           <p className="mt-2 text-sm text-[var(--foreground-secondary)]">
-            Regla del Decreto Supremo 156 (art. 7) para vehículos livianos de revisión anual.
-            Puedes adelantar el trámite un mes sin perder vigencia.
+            Regla del Decreto Supremo 156 (art. 7) para vehículos livianos de revisión anual. Puedes
+            adelantar el trámite un mes sin perder vigencia.
           </p>
           <div className="mt-4 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
             <table className="w-full text-left text-sm">

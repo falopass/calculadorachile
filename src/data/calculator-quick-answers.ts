@@ -1229,6 +1229,26 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
               },
             ],
           },
+          {
+            question: '¿Qué es el sueldo imponible y cómo se diferencia del líquido?',
+            answer:
+              'El sueldo imponible es la suma de remuneraciones sobre las que se calculan tus cotizaciones (sueldo base, gratificación legal, horas extra, comisiones y bonos imponibles), excluyendo asignaciones no imponibles como colación, movilización o asignación familiar. El sueldo líquido es el monto final que recibes en tu cuenta tras restar AFP, salud, seguro de cesantía e impuesto único.',
+            sources: [
+              { text: 'Guía: total haberes, imponible y líquido', href: '/guias/sueldo-liquido-chile' },
+              { text: 'Guía: sueldo mínimo Chile 2026–2027', href: '/guias/sueldo-minimo-chile-2026-2027' },
+            ],
+          },
+          {
+            question: '¿Cómo ver o hacer una liquidación de sueldo (formato Chile)?',
+            answer:
+              'El empleador está obligado por el artículo 54 del Código del Trabajo a entregar un comprobante (liquidación de sueldo) junto con cada pago, en formato papel o digital (portal de RR.HH. o correo). Un formato estándar de liquidación de sueldo incluye: datos del trabajador y empleador, haberes imponibles, haberes no imponibles, total haberes, descuentos legales (AFP, salud, cesantía, IUSC), otros descuentos y alcance líquido a pagar.',
+            sources: [
+              {
+                text: 'Dirección del Trabajo — Liquidación de remuneraciones',
+                href: 'https://www.dt.gob.cl/portal/1628/w3-article-60198.html',
+              },
+            ],
+          },
         ],
         lead: 'Para calcular tu sueldo líquido en Chile en 2026, parte del bruto imponible y descuenta 10% de AFP más su comisión, 7% de salud, 0,6% de seguro de cesantía si tu contrato es indefinido e impuesto único cuando corresponda. El resultado cambia según AFP, sistema de salud, contrato, bonos y topes. No uses un porcentaje fijo para todos.',
         topTable: {
@@ -1514,10 +1534,26 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           ? `Con la UTM de ${MESES_ES_CL[partsFresca.month - 1]} de ${partsFresca.year} (${formatCLP(ctx.utmFresca.value)} según el SII): 1 UTM = ${formatCLP(aPesosUTM(1, ctx.utmFresca.value))}, 1,5 UTM = ${formatCLP(aPesosUTM(1.5, ctx.utmFresca.value))} y 10 UTM = ${formatCLP(aPesosUTM(10, ctx.utmFresca.value))}. Para cualquier otro valor, multiplica las UTM por el valor vigente del mes.`
           : 'Multiplica la cantidad de UTM (como 1, 1,5 o 10 UTM) por el valor mensual vigente publicado por el SII. Usa el conversor de esta página para calcular cualquier monto en pesos chilenos y revisa la tabla de equivalencias más abajo.';
       return {
-        h1: 'Conversor UTM a pesos chilenos',
+        h1: 'Valor UTM hoy en Chile: conversor UTM a pesos chilenos',
         anchorId: 'valor-utm-pesos-chilenos',
         ...withLinks(buildUTMLeadParts(ctx.utmFresca)),
         shortAnswers: [
+          {
+            question: '¿Cuál es el valor de la UTM hoy en Chile?',
+            answer:
+              ctx.utmFresca && partsFresca
+                ? `El valor de la UTM vigente en ${MESES_ES_CL[partsFresca.month - 1]} de ${partsFresca.year} es ${formatCLP(ctx.utmFresca.value)} pesos chilenos, según la publicación mensual oficial del SII. La UTM se mantiene fija durante todo el mes calendario y cambia el día 1 de cada mes según la variación del IPC.`
+                : 'El valor de la UTM en Chile cambia el día 1 de cada mes según la variación del IPC informada por el INE y es publicado oficialmente por el Servicio de Impuestos Internos (SII). Usa la calculadora de arriba para convertir cualquier monto en UTM a pesos.',
+            sources: [
+              {
+                text: 'SII, tabla oficial UTM y UTA',
+                href: partsFresca
+                  ? `https://www.sii.cl/valores_y_fechas/utm/utm${partsFresca.year}.htm`
+                  : SII_UTM_URL,
+              },
+              { text: 'Guía UF y UTM en Chile', href: '/guias/uf-utm-indicadores-chile' },
+            ],
+          },
           {
             question: '¿Cuánto es 1 UTM, 1,5 UTM y 10 UTM en pesos chilenos?',
             answer: respuestaMontosUTM,
@@ -1587,10 +1623,21 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             ];
       const conLaUF = fecha ? `con la UF del ${fecha}` : `con una UF de ${formatCLP2(uf)}`;
       return {
-        h1: 'Conversor UF a pesos: valor de hoy y tabla de montos',
+        h1: 'Convertidor UF a pesos hoy: valor UF Chile y tabla',
         anchorId: 'valor-uf-pesos-chilenos',
         ...withLinks(leadParts),
         shortAnswers: [
+          {
+            question: '¿Cuál es el valor de la UF hoy en Chile?',
+            answer:
+              ctx.ufFresca && fecha
+                ? `El valor de la UF hoy (${fecha}) en Chile es ${formatCLP2(uf)} pesos chilenos, según el Banco Central de Chile. Usa este convertidor de UF para pasar de UF a pesos o de pesos a UF al instante.`
+                : `El valor de referencia disponible de la UF${fecha ? ` (${fecha})` : ''} es ${formatCLP2(uf)} pesos chilenos. Para operaciones oficiales, confirma el valor diario en el Banco Central de Chile o el SII.`,
+            sources: [
+              { text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL },
+              { text: 'Guía UF y UTM en Chile', href: '/guias/uf-utm-indicadores-chile' },
+            ],
+          },
           {
             question: '¿Cuánto es 1 UF en pesos chilenos?',
             answer: `1 UF equivale a ${formatCLP2(uf)} pesos chilenos ${conLaUF}. Para pasar cualquier monto de UF a pesos, multiplica las UF por ese valor diario oficial.`,
@@ -1934,8 +1981,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       });
       const tope = calculateTopeImponible({ sueldoImponible: 0, valorUF: ctx.uf });
       return {
-        h1: 'Tope imponible 2026: 90 UF en AFP, salud y cesantía',
-        lead: `AFP y salud cotizan solo hasta el tope de ${TOPE_IMPOSITIVO.afp_salud.toLocaleString('es-CL')} UF (${formatCLP(tope.topeAfpSaludCLP)} con la UF de referencia); el exceso no paga cotizaciones. El seguro de cesantía topa más arriba: ${TOPE_IMPOSITIVO.seguro_cesantia.toLocaleString('es-CL')} UF (${formatCLP(tope.topeCesantiaCLP)}).`,
+        h1: 'Tope imponible 2026–2027: 90 UF en AFP, salud y cesantía',
+        lead: `El tope imponible vigente en 2026 es de ${TOPE_IMPOSITIVO.afp_salud.toLocaleString('es-CL')} UF para AFP y salud (${formatCLP(tope.topeAfpSaludCLP)} con la UF de referencia) y ${TOPE_IMPOSITIVO.seguro_cesantia.toLocaleString('es-CL')} UF para seguro de cesantía (${formatCLP(tope.topeCesantiaCLP)}). Para 2027, la Superintendencia de Pensiones reajusta estos topes en enero–febrero según la variación del Índice de Remuneraciones Reales (IRR) del INE; mientras no se publique la resolución 2027, rigen los topes vigentes.`,
         example: {
           caption: `Topes y bases calculados con UF de ${formatCLP2(ctx.uf)}. Sobre el exceso del tope no se descuentan AFP ni salud.`,
           headers: ['Sueldo imponible', 'Base de cotización', 'Exceso sin cotizar'],
@@ -2441,6 +2488,44 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       };
     }
 
+    case 'escala-notas': {
+      const puntajesMax = [20, 30, 40, 50, 60, 80, 100];
+      const rows = puntajesMax.map((max) => [
+        `${max} puntos`,
+        `${Math.round(max * 0.6 * 10) / 10} pts (4,0)`,
+        `${Math.round(max * 0.7 * 10) / 10} pts (4,0)`,
+        `${max} pts (7,0)`,
+      ]);
+      return {
+        h1: 'Generar escala de notas al 60%: puntaje a nota (1,0 a 7,0)',
+        anchorId: 'generar-escala-notas-60',
+        lead: 'Para generar una escala de notas del 60% en Chile (escala de 1,0 a 7,0 con nota mínima de aprobación 4,0, Decreto 67/2018 Mineduc), el 60% del puntaje máximo equivale al 4,0. Bajo ese umbral la nota sube linealmente de 1,0 a 4,0; sobre ese puntaje sube de 4,0 a 7,0. También puedes cambiar la exigencia a 50%, 65% o 70% según tu colegio o universidad.',
+        shortAnswers: [
+          {
+            question: '¿Cómo funciona la escala de notas del 60%?',
+            answer:
+              'En una escala al 60% necesitas obtener al menos el 60% del puntaje total para aprobar con nota 4,0. Por ejemplo, en una prueba de 50 puntos el 4,0 se logra con 30 puntos, y en una de 60 puntos con 36 puntos.',
+            sources: [
+              {
+                text: 'BCN — Decreto 67/2018 Mineduc (evaluación escolar)',
+                href: 'https://www.bcn.cl/leychile/navegar?idNorma=1127255',
+              },
+              {
+                text: '¿Qué nota necesito en el examen para aprobar?',
+                href: '/calculadoras/calculadora-nota-para-aprobar',
+              },
+            ],
+          },
+        ],
+        example: {
+          caption:
+            'Puntaje mínimo para obtener nota 4,0 con exigencia del 60% y del 70% en la escala chilena de 1,0 a 7,0.',
+          headers: ['Puntaje máximo', 'Nota 4,0 al 60%', 'Nota 4,0 al 70%', 'Nota 7,0'],
+          rows,
+        },
+      };
+    }
+
     case 'notas-porcentajes': {
       const ejemplo = calculatePromedioNotas({ notas: [5, 6, 4.5], pesos: [40, 30, 30], redondeo: 'decima', notaObjetivo: 0 });
       return {
@@ -2909,7 +2994,8 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
   },
   'peso-argentino-clp': respuestaDivisa('pesos argentinos', PESO_ARGENTINO.serie),
   'operacion-renta': {
-    lead: 'El impuesto anual estimado se calcula sobre los ingresos menos los gastos, las cotizaciones obligatorias y el ahorro previsional ingresados. A esa renta tributable se aplica la tabla progresiva anual en UTA. La retención sugerida se muestra por separado: no es una devolución calculada ni reemplaza tu declaración ante el SII o la revisión de las deducciones permitidas.',
+    h1: 'Simulador Operación Renta 2027 (ingresos 2026): SII',
+    lead: 'En la Operación Renta 2027 (que se declara en abril de 2027 por las rentas percibidas durante 2026), el impuesto anual se calcula sobre los ingresos menos gastos, cotizaciones obligatorias y ahorro previsional, aplicando la tabla progresiva del Impuesto Global Complementario en UTA. La retención estimada se muestra por separado y no reemplaza tu propuesta oficial de Formulario 22 en el SII.',
   },
   'dias-administrativos': {
     lead: 'Para consultar tu saldo de días administrativos, descuenta del cupo anual los días completos y medios días ya usados en el mismo año calendario. El DFL 29, art. 109, y la Ley 18.883, art. 108, permiten solicitar hasta seis días hábiles con goce de remuneraciones, fraccionables por días o medios días. Que una solicitud quepa en el saldo no implica autorización: la autoridad competente puede concederla o denegarla.',

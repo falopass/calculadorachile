@@ -633,7 +633,7 @@ export function buildBencinaSeoCopy(snapshot: BencinaChileSnapshot): {
     if (rm97 != null) parts.push(`97 a ${formatPrecioLitro(rm97)}`);
     if (rmDiesel != null) parts.push(`diésel a ${formatPrecioLitro(rmDiesel)}`);
 
-    const fullDesc = `Precio promedio en RM (CNE): ${parts.join(', ')}. Revisa zonas de Chile y el próximo cambio ENAP/MEPCO.`;
+    const fullDesc = `Bencinas hoy en RM (CNE): ${parts.join(', ')}. Revisa valor 93 por zona, descuentos y próximo cambio ENAP/MEPCO.`;
     const description =
       fullDesc.length <= 155
         ? fullDesc

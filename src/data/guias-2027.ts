@@ -69,6 +69,9 @@ export const guias2027: Guia[] = [
     keywords: [
       'calendario 2027',
       'calendario 2027 chile',
+      'feriados 2027 chile',
+      'feriados 2027 chile calendario',
+      'feriados chile 2027 irrenunciables',
       'calendario 2027 con feriados chile',
       'calendario 2027 para imprimir',
     ],
@@ -82,7 +85,7 @@ export const guias2027: Guia[] = [
       section(
         'imprimir',
         'Versión para imprimir y advertencias',
-        `<p>Para imprimir usa Ctrl+P o la opción de impresión del navegador. La hoja incluye las doce cuadrículas mensuales siguientes; <strong>F</strong> indica feriado confirmado y <strong>P</strong> una fecha legal pendiente de confirmación en el calendario oficial 2027.</p><div class="print-year">${cuadriculas2027}</div><p>El detalle completo y las fuentes están en la <a href="/guias/feriados-chile-2027">guía de feriados Chile 2027</a>. Esta página no estima UF ni UTM: ambas se publican oficialmente de forma diaria o mensual.</p>`,
+        `<p>Para imprimir usa Ctrl+P o la opción de impresión del navegador. La hoja incluye las doce cuadrículas mensuales siguientes; <strong>F</strong> indica feriado confirmado y <strong>P</strong> una fecha legal pendiente de confirmación en el calendario oficial 2027.</p><div class="print-year">${cuadriculas2027}</div><p>El detalle completo de irrenunciables, fines de semana largos y fuentes está en la <a href="/guias/feriados-chile-2027">guía de feriados Chile 2027</a>, y la cuenta regresiva en vivo en <a href="/proximo-feriado">próximo feriado en Chile</a>. Esta página no estima UF ni UTM: ambas se publican oficialmente de forma diaria o mensual.</p>`,
       ),
     ],
     relatedCalculators: ['calculadora-uf-clp', 'calculadora-utm-clp'],

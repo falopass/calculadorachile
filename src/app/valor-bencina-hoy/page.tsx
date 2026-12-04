@@ -652,6 +652,64 @@ export default async function ValorBencinaHoyPage() {
         </div>
       </section>
 
+      {/* Bloque 5B: Preguntas frecuentes AEO (bencinas hoy, Shell/Copec/Petrobras, descuentos y alzas) */}
+      <section className="mt-8" aria-labelledby="faq-bencina-hoy">
+        <h2 id="faq-bencina-hoy" className="text-2xl font-bold text-[var(--foreground)]">
+          Preguntas frecuentes sobre bencinas hoy y descuentos en Chile
+        </h2>
+        <div className="mt-4 space-y-3">
+          <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5" open>
+            <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
+              ¿Cuánto sube o baja la bencina hoy en Chile?
+            </summary>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+              Las gasolinas 93, 95, 97 y el diésel ajustan cada <strong>21 días</strong> bajo el
+              mecanismo MEPCO: ENAP publica su informe los miércoles por la tarde y los cambios
+              entran en vigencia el jueves siguiente (próximo ajuste MEPCO:{' '}
+              <strong>{capitalize(formatFechaLargaChile(calendario.proximoCambioMepco))}</strong>).
+              Además, hasta el 7 de abril de 2027 rige el techo transitorio de la Ley N° 21.857 para
+              evitar alzas sobre la referencia del 5 de noviembre de 2026. La parafina (FEPP) se
+              revisa semanalmente cada jueves.
+            </p>
+          </details>
+
+          <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5" open>
+            <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
+              ¿Dónde ver el valor de la bencina 93 hoy en Shell, Copec o Petrobras?
+            </summary>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+              Cada estación de servicio (Shell, Copec, Petrobras/Aramco u otra distribuidora) define
+              su propio precio en surtidor según comuna y modalidad (asistido o autoservicio). Los
+              promedios por zona de esta página provienen de la CNE; para comparar el precio exacto
+              de bencina 93 hoy en estaciones Shell, Copec o Petrobras cerca de tu dirección, usa el
+              mapa oficial de{' '}
+              <a
+                href={CNE_BENCINA_WEB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[var(--accent)] underline underline-offset-4"
+              >
+                Bencina en Línea (CNE)
+              </a>
+              .
+            </p>
+          </details>
+
+          <details className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+            <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
+              ¿Cómo obtener descuento en bencina hoy en Chile?
+            </summary>
+            <p className="mt-2.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+              Los descuentos por litro en Chile cambian mes a mes y dependen de convenios entre
+              bancos, tarjetas de crédito/prepago, cajas de compensación y las apps oficiales de
+              cada red (como Micopiloto en Shell, App Copec o Aramco/Petrobras). Antes de cargar,
+              verifica el día de la semana vigente, el tope mensual de devolución y si el descuento
+              se aplica al instante en surtidor o como abono en tu estado de cuenta.
+            </p>
+          </details>
+        </div>
+      </section>
+
       {/* Bloque 6: Calculadoras y herramientas relacionadas */}
       <InternalResourceLinks
         links={RELATED_LINKS}

@@ -39,10 +39,18 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateSueldoLiquido({
           sueldoBruto: coerceNumber(inputs.sueldoBruto),
-          afp: inputs.afp as 'capital' | 'cuprum' | 'habitat' | 'modelo' | 'planvital' | 'provida' | 'uno',
+          afp: inputs.afp as
+            | 'capital'
+            | 'cuprum'
+            | 'habitat'
+            | 'modelo'
+            | 'planvital'
+            | 'provida'
+            | 'uno',
           saludTipo: inputs.saludTipo as 'fonasa' | 'isapre',
           isapreMonto: coerceNumber(inputs.isapreMonto, 0),
-          contratoIndefinido: inputs.contratoIndefinido !== false && inputs.contratoIndefinido !== 'false',
+          contratoIndefinido:
+            inputs.contratoIndefinido !== false && inputs.contratoIndefinido !== 'false',
           bonoMovilizacion: coerceNumber(inputs.bonoMovilizacion, 0),
           bonoColacion: coerceNumber(inputs.bonoColacion, 0),
           bonoPerdidaCaja: coerceNumber(inputs.bonoPerdidaCaja, 0),
@@ -65,10 +73,18 @@ export async function loadCalculationFn(
         const result = calculateRentaLiquida({
           sueldoBruto: coerceNumber(inputs.sueldoBruto),
           comisiones: coerceNumber(inputs.comisiones, 0),
-          afp: inputs.afp as 'capital' | 'cuprum' | 'habitat' | 'modelo' | 'planvital' | 'provida' | 'uno',
+          afp: inputs.afp as
+            | 'capital'
+            | 'cuprum'
+            | 'habitat'
+            | 'modelo'
+            | 'planvital'
+            | 'provida'
+            | 'uno',
           saludTipo: inputs.saludTipo as 'fonasa' | 'isapre',
           isapreMonto: coerceNumber(inputs.isapreMonto, 0),
-          contratoIndefinido: inputs.contratoIndefinido !== false && inputs.contratoIndefinido !== 'false',
+          contratoIndefinido:
+            inputs.contratoIndefinido !== false && inputs.contratoIndefinido !== 'false',
           valorUF: live?.valorUF,
           valorUTM: live?.valorUTM,
         });
@@ -115,8 +131,10 @@ export async function loadCalculationFn(
           vacacionesAniosAnteriores: coerceNumber(inputs.vacacionesAniosAnteriores, 0),
           sueldoPromedio: coerceNumber(inputs.sueldoPromedio, 0),
           diasAdicionalesConvenio: coerceNumber(inputs.diasAdicionalesConvenio, 0),
-          fechaIngreso: typeof inputs.fechaIngreso === 'string' ? inputs.fechaIngreso.trim() : undefined,
-          fechaTermino: typeof inputs.fechaTermino === 'string' ? inputs.fechaTermino.trim() : undefined,
+          fechaIngreso:
+            typeof inputs.fechaIngreso === 'string' ? inputs.fechaIngreso.trim() : undefined,
+          fechaTermino:
+            typeof inputs.fechaTermino === 'string' ? inputs.fechaTermino.trim() : undefined,
           zonaExtrema: coerceBool(inputs.zonaExtrema, false),
           remuneracionMes1: coerceNumber(inputs.remuneracionMes1, 0) || undefined,
           remuneracionMes2: coerceNumber(inputs.remuneracionMes2, 0) || undefined,
@@ -293,7 +311,8 @@ export async function loadCalculationFn(
     }
 
     case 'trabajo-en-feriado': {
-      const { calculateTrabajoEnFeriado, trabajoEnFeriadoToResults } = await import('./trabajo-en-feriado');
+      const { calculateTrabajoEnFeriado, trabajoEnFeriadoToResults } =
+        await import('./trabajo-en-feriado');
       return (inputs) => {
         const result = calculateTrabajoEnFeriado({
           sueldoBruto: coerceNumber(inputs.sueldoBruto),
@@ -307,7 +326,8 @@ export async function loadCalculationFn(
     }
 
     case 'valor-hora-trabajo': {
-      const { calculateValorHoraTrabajo, valorHoraTrabajoToResults } = await import('./valor-hora-trabajo');
+      const { calculateValorHoraTrabajo, valorHoraTrabajoToResults } =
+        await import('./valor-hora-trabajo');
       return (inputs) =>
         valorHoraTrabajoToResults(
           calculateValorHoraTrabajo({
@@ -337,10 +357,7 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateFeriadoProgresivo({
           aniosEmpleadorActual: coerceNumber(inputs.aniosEmpleadorActual),
-          aniosEmpleadoresAnteriores: coerceNumber(
-            inputs.aniosEmpleadoresAnteriores,
-            0,
-          ),
+          aniosEmpleadoresAnteriores: coerceNumber(inputs.aniosEmpleadoresAnteriores, 0),
           sueldoBruto: coerceNumber(inputs.sueldoBruto) || undefined,
           regionAustral: coerceBool(inputs.regionAustral),
         });
@@ -371,9 +388,8 @@ export async function loadCalculationFn(
     }
 
     case 'capacidad-credito-hipotecario': {
-      const { calculateCapacidadCreditoHipotecario, capacidadCreditoHipotecarioToResults } = await import(
-        './capacidad-credito-hipotecario'
-      );
+      const { calculateCapacidadCreditoHipotecario, capacidadCreditoHipotecarioToResults } =
+        await import('./capacidad-credito-hipotecario');
       return (inputs) =>
         capacidadCreditoHipotecarioToResults(
           calculateCapacidadCreditoHipotecario({
@@ -405,13 +421,15 @@ export async function loadCalculationFn(
     }
 
     case 'operacion-renta': {
-      const { calculateOperacionRenta, operacionRentaToResults } = await import('./operacion-renta');
+      const { calculateOperacionRenta, operacionRentaToResults } =
+        await import('./operacion-renta');
       return (inputs) => {
         const result = calculateOperacionRenta({
           ingresosAnuales: coerceNumber(inputs.ingresosAnuales),
           gastosAnuales: coerceNumber(inputs.gastosAnuales),
           cotizacionesObligatorias: coerceNumber(inputs.cotizacionesObligatorias),
           ahorroPrevisional: coerceNumber(inputs.ahorroPrevisional, 0) || undefined,
+          anioComercial: 2026,
         });
         return operacionRentaToResults(result);
       };
@@ -422,11 +440,7 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateContribuciones({
           avaluoFiscal: coerceNumber(inputs.avaluoFiscal),
-          destino: inputs.destino as
-            | 'habitacional'
-            | 'comercial'
-            | 'industrial'
-            | 'sitio_eriado',
+          destino: inputs.destino as 'habitacional' | 'comercial' | 'industrial' | 'sitio_eriado',
         });
         return contribucionesToResults(result);
       };
@@ -458,14 +472,15 @@ export async function loadCalculationFn(
               : coerceBool(inputs.aplicaBeneficio),
           // En UF el punto es separador de miles en formato chileno
           // ('6.500' = 6500); sin coma presente se elimina antes de parsear.
-          cupoExentoUsadoUF: coerceNumber(
-            typeof inputs.cupoExentoUsadoUF === 'string' &&
-              inputs.cupoExentoUsadoUF.includes('.') &&
-              !inputs.cupoExentoUsadoUF.includes(',')
-              ? inputs.cupoExentoUsadoUF.replace(/\./g, '')
-              : inputs.cupoExentoUsadoUF,
-            0,
-          ) || undefined,
+          cupoExentoUsadoUF:
+            coerceNumber(
+              typeof inputs.cupoExentoUsadoUF === 'string' &&
+                inputs.cupoExentoUsadoUF.includes('.') &&
+                !inputs.cupoExentoUsadoUF.includes(',')
+                ? inputs.cupoExentoUsadoUF.replace(/\./g, '')
+                : inputs.cupoExentoUsadoUF,
+              0,
+            ) || undefined,
         });
         return plusvaliaToResults(result);
       };
@@ -597,7 +612,8 @@ export async function loadCalculationFn(
     }
 
     case 'multas-transito': {
-      const { calculateMultasTransito, multasTransitoToResults } = await import('./multas-transito');
+      const { calculateMultasTransito, multasTransitoToResults } =
+        await import('./multas-transito');
       return (inputs) => {
         const result = calculateMultasTransito({
           tipoMulta: inputs.tipoMulta as import('./multas-transito').TipoMulta,
@@ -632,7 +648,9 @@ export async function loadCalculationFn(
             : 'personalizada';
         const horarioPeaje = inputs.horarioPeaje === 'punta' ? 'punta' : 'normal';
         const distanciaKm =
-          inputs.distanciaKm === '' || inputs.distanciaKm === undefined || inputs.distanciaKm === null
+          inputs.distanciaKm === '' ||
+          inputs.distanciaKm === undefined ||
+          inputs.distanciaKm === null
             ? undefined
             : coerceNumber(inputs.distanciaKm);
         const peajes =
@@ -667,7 +685,9 @@ export async function loadCalculationFn(
             ? inputs.bandaHoraria
             : 'normal';
         const factorSinTag =
-          inputs.factorSinTag === '' || inputs.factorSinTag === undefined || inputs.factorSinTag === null
+          inputs.factorSinTag === '' ||
+          inputs.factorSinTag === undefined ||
+          inputs.factorSinTag === null
             ? undefined
             : coerceNumber(inputs.factorSinTag, 2);
         const diasSinRegularizar =
@@ -708,7 +728,8 @@ export async function loadCalculationFn(
     }
 
     case 'impuesto-herencia': {
-      const { calculateImpuestoHerencia, impuestoHerenciaToResults } = await import('./impuesto-herencia');
+      const { calculateImpuestoHerencia, impuestoHerenciaToResults } =
+        await import('./impuesto-herencia');
       return (inputs) =>
         impuestoHerenciaToResults(
           calculateImpuestoHerencia({
@@ -741,11 +762,7 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculatePPM({
           ingresosBrutosAnuales: coerceNumber(inputs.ingresosBrutosAnuales),
-          actividad: inputs.actividad as
-            | 'profesional'
-            | 'comercio'
-            | 'transporte'
-            | 'construccion',
+          actividad: inputs.actividad as 'profesional' | 'comercio' | 'transporte' | 'construccion',
         });
         return ppmToResults(result);
       };
@@ -847,7 +864,8 @@ export async function loadCalculationFn(
       };
     }
     case 'real-brasileno-clp': {
-      const { calculateDivisaViajeClp, divisaViajeClpToResults } = await import('./divisa-viaje-clp');
+      const { calculateDivisaViajeClp, divisaViajeClpToResults } =
+        await import('./divisa-viaje-clp');
       return (inputs) => {
         const result = calculateDivisaViajeClp({
           codigo: 'BRL',
@@ -862,7 +880,8 @@ export async function loadCalculationFn(
       };
     }
     case 'sol-peruano-clp': {
-      const { calculateDivisaViajeClp, divisaViajeClpToResults } = await import('./divisa-viaje-clp');
+      const { calculateDivisaViajeClp, divisaViajeClpToResults } =
+        await import('./divisa-viaje-clp');
       return (inputs) => {
         const result = calculateDivisaViajeClp({
           codigo: 'PEN',
@@ -877,7 +896,8 @@ export async function loadCalculationFn(
       };
     }
     case 'peso-colombiano-clp': {
-      const { calculateDivisaViajeClp, divisaViajeClpToResults } = await import('./divisa-viaje-clp');
+      const { calculateDivisaViajeClp, divisaViajeClpToResults } =
+        await import('./divisa-viaje-clp');
       return (inputs) => {
         const result = calculateDivisaViajeClp({
           codigo: 'COP',
@@ -892,7 +912,8 @@ export async function loadCalculationFn(
       };
     }
     case 'peso-mexicano-clp': {
-      const { calculateDivisaViajeClp, divisaViajeClpToResults } = await import('./divisa-viaje-clp');
+      const { calculateDivisaViajeClp, divisaViajeClpToResults } =
+        await import('./divisa-viaje-clp');
       return (inputs) => {
         const result = calculateDivisaViajeClp({
           codigo: 'MXN',
@@ -907,7 +928,8 @@ export async function loadCalculationFn(
       };
     }
     case 'boliviano-clp': {
-      const { calculateDivisaViajeClp, divisaViajeClpToResults } = await import('./divisa-viaje-clp');
+      const { calculateDivisaViajeClp, divisaViajeClpToResults } =
+        await import('./divisa-viaje-clp');
       return (inputs) => {
         const result = calculateDivisaViajeClp({
           codigo: 'BOB',
@@ -964,8 +986,7 @@ export async function loadCalculationFn(
     }
 
     case 'bono-bodas-oro': {
-      const { calculateBonoBodasOro, bonoBodasOroToResults } =
-        await import('./bono-bodas-oro');
+      const { calculateBonoBodasOro, bonoBodasOroToResults } = await import('./bono-bodas-oro');
       return (inputs) => {
         const situacion = inputs.situacionConyuges;
         const result = calculateBonoBodasOro({
@@ -1033,8 +1054,7 @@ export async function loadCalculationFn(
         await import('./seguro-cesantia');
       return (inputs) => {
         const result = calculateSeguroCesantia({
-          tipoContrato:
-            inputs.tipoContrato === 'plazo-fijo' ? 'plazo-fijo' : 'indefinido',
+          tipoContrato: inputs.tipoContrato === 'plazo-fijo' ? 'plazo-fijo' : 'indefinido',
           remuneracionPromedio: coerceNumber(inputs.remuneracionPromedio),
           remuneracionPromedioFCS: coerceNumber(inputs.remuneracionPromedioFCS),
           cotizaciones: coerceNumber(inputs.cotizaciones),
@@ -1047,7 +1067,8 @@ export async function loadCalculationFn(
     }
 
     case 'prenatal-postnatal': {
-      const { calculatePrenatalPostnatal, prenatalPostnatalToResults } = await import('./prenatal-postnatal');
+      const { calculatePrenatalPostnatal, prenatalPostnatalToResults } =
+        await import('./prenatal-postnatal');
       const pesos = (valor: string) => {
         if (/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?$/.test(valor)) {
           return Number(valor.replace(/\./g, '').replace(',', '.'));
@@ -1067,13 +1088,14 @@ export async function loadCalculationFn(
             prematuroOBajoPeso: coerceBool(inputs.prematuroOBajoPeso),
             numeroHijos: coerceNumber(inputs.numeroHijos, 1),
             mediaJornada: coerceBool(inputs.mediaJornada),
-            subsidio: reciente || historico || ipc
-              ? {
-                  promedioReciente: pesos(reciente),
-                  promedioHistorico,
-                  ipcAcumulado: !ipc && promedioHistorico === 0 ? 0 : coerceNumber(ipc, NaN),
-                }
-              : undefined,
+            subsidio:
+              reciente || historico || ipc
+                ? {
+                    promedioReciente: pesos(reciente),
+                    promedioHistorico,
+                    ipcAcumulado: !ipc && promedioHistorico === 0 ? 0 : coerceNumber(ipc, NaN),
+                  }
+                : undefined,
           }),
         );
       };
@@ -1111,7 +1133,14 @@ export async function loadCalculationFn(
           modalidad: inputs.modalidad === 'puertas-adentro' ? 'puertas-adentro' : 'puertas-afuera',
           horasSemanales: coerceNumber(inputs.horasSemanales, 0),
           sueldoBruto: coerceNumber(inputs.sueldoBruto, 0),
-          afp: inputs.afp as 'capital' | 'cuprum' | 'habitat' | 'modelo' | 'planvital' | 'provida' | 'uno',
+          afp: inputs.afp as
+            | 'capital'
+            | 'cuprum'
+            | 'habitat'
+            | 'modelo'
+            | 'planvital'
+            | 'provida'
+            | 'uno',
           valorUF: live?.valorUF,
           valorUTM: live?.valorUTM,
         });
@@ -1120,19 +1149,15 @@ export async function loadCalculationFn(
     }
 
     case 'subsidio-unificado-empleo': {
-      const {
-        calculateSubsidioUnificadoEmpleo,
-        subsidioUnificadoEmpleoToResults,
-      } = await import('./subsidio-unificado-empleo');
+      const { calculateSubsidioUnificadoEmpleo, subsidioUnificadoEmpleoToResults } =
+        await import('./subsidio-unificado-empleo');
       return (inputs) => {
         const grupo = inputs.grupoPrioritario;
         const vinculo = inputs.tipoVinculo;
         const result = calculateSubsidioUnificadoEmpleo({
           rentaBruta: coerceNumber(inputs.rentaBruta),
           tipoVinculo:
-            vinculo === 'independiente' ||
-            vinculo === 'sector-publico' ||
-            vinculo === 'pensionado'
+            vinculo === 'independiente' || vinculo === 'sector-publico' || vinculo === 'pensionado'
               ? vinculo
               : 'dependiente',
           grupoPrioritario:
@@ -1155,8 +1180,7 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateFactorHoraExtra({
           sueldoBase: coerceNumber(inputs.sueldoBase),
-          jornadaSemanal:
-            coerceNumber(inputs.jornadaSemanal) || undefined,
+          jornadaSemanal: coerceNumber(inputs.jornadaSemanal) || undefined,
           horasExtra: coerceNumber(inputs.horasExtra),
         });
         return factorHoraExtraToResults(result);
@@ -1211,14 +1235,8 @@ export async function loadCalculationFn(
         const nivel = inputs.nivelSocioeconomico;
         const result = calculateBecasGratuidad({
           nivelSocioeconomico:
-            nivel === '50' ||
-            nivel === '60' ||
-            nivel === '70' ||
-            nivel === '80'
-              ? nivel
-              : '90',
-          tipoCarrera:
-            inputs.tipoCarrera === 'tecnica' ? 'tecnica' : 'universitaria',
+            nivel === '50' || nivel === '60' || nivel === '70' || nivel === '80' ? nivel : '90',
+          tipoCarrera: inputs.tipoCarrera === 'tecnica' ? 'tecnica' : 'universitaria',
           institucionGratuidad: coerceBool(inputs.institucionGratuidad),
           puntajePaes: coerceNumber(inputs.puntajePaes),
           nem: coerceNumber(inputs.nem),
@@ -1237,11 +1255,18 @@ export async function loadCalculationFn(
           coerceNumber(v),
         );
         const promedioNem = coerceNumber(inputs.promedioNem);
-        const puntajes = [inputs.lectora, inputs.m1, inputs.m2, inputs.historia, inputs.ciencias].map(
-          (v) => coerceNumber(v),
-        );
+        const puntajes = [
+          inputs.lectora,
+          inputs.m1,
+          inputs.m2,
+          inputs.historia,
+          inputs.ciencias,
+        ].map((v) => coerceNumber(v));
         // Sin NEM o sin ningún puntaje todavía: no mostrar error al cargar.
-        if ((promedioNem === 0 && anuales.every((n) => n === 0)) || puntajes.every((n) => n === 0)) {
+        if (
+          (promedioNem === 0 && anuales.every((n) => n === 0)) ||
+          puntajes.every((n) => n === 0)
+        ) {
           return [];
         }
         const grupo = inputs.grupoNem === 'b' || inputs.grupoNem === 'c' ? inputs.grupoNem : 'a';
@@ -1273,12 +1298,24 @@ export async function loadCalculationFn(
       return (inputs) => {
         // Acceso explícito por id: lo exige scripts/audit-ymyl-matrix.mjs.
         const notas = [
-          inputs.nota1, inputs.nota2, inputs.nota3, inputs.nota4,
-          inputs.nota5, inputs.nota6, inputs.nota7, inputs.nota8,
+          inputs.nota1,
+          inputs.nota2,
+          inputs.nota3,
+          inputs.nota4,
+          inputs.nota5,
+          inputs.nota6,
+          inputs.nota7,
+          inputs.nota8,
         ];
         const pesos = [
-          inputs.peso1, inputs.peso2, inputs.peso3, inputs.peso4,
-          inputs.peso5, inputs.peso6, inputs.peso7, inputs.peso8,
+          inputs.peso1,
+          inputs.peso2,
+          inputs.peso3,
+          inputs.peso4,
+          inputs.peso5,
+          inputs.peso6,
+          inputs.peso7,
+          inputs.peso8,
         ];
         const result = calculatePromedioNotas({
           notas: notas.map((v) => coerceNumber(v)),
@@ -1367,8 +1404,12 @@ export async function loadCalculationFn(
         const result = calculateDiasAdministrativos({
           diasCompletosUsados: coerceNumber(inputs.diasCompletosUsados, NaN),
           mediosDiasUsados: coerceNumber(inputs.mediosDiasUsados, NaN),
-          diasSolicitados: inputs.diasSolicitados === 'saldo' || inputs.diasSolicitados === '' || inputs.diasSolicitados === undefined
-            ? undefined : coerceNumber(inputs.diasSolicitados, NaN),
+          diasSolicitados:
+            inputs.diasSolicitados === 'saldo' ||
+            inputs.diasSolicitados === '' ||
+            inputs.diasSolicitados === undefined
+              ? undefined
+              : coerceNumber(inputs.diasSolicitados, NaN),
         });
         return diasAdministrativosToResults(result);
       };
@@ -1450,10 +1491,7 @@ export async function loadCalculationFn(
         await import('./subsidio-arriendo');
       return (inputs) => {
         const result = calculateSubsidioArriendo({
-          modalidad:
-            inputs.modalidad === 'especial-pm-pcd'
-              ? 'especial-pm-pcd'
-              : 'regular',
+          modalidad: inputs.modalidad === 'especial-pm-pcd' ? 'especial-pm-pcd' : 'regular',
           arriendoMensual: coerceNumber(inputs.arriendoMensual),
           zonaNorteSurRM: coerceBool(inputs.zonaNorteSurRM),
           ingresoFamiliar: coerceNumber(inputs.ingresoFamiliar),
@@ -1471,8 +1509,7 @@ export async function loadCalculationFn(
       return (inputs) => {
         const regimen = inputs.regimen;
         const result = calculateAsignacionPorMuerte({
-          regimen:
-            regimen === 'afp' || regimen === 'pgu' ? regimen : 'ips-antiguo',
+          regimen: regimen === 'afp' || regimen === 'pgu' ? regimen : 'ips-antiguo',
           gastosFunerarios: coerceNumber(inputs.gastosFunerarios),
           valorUF: live?.valorUF,
         });
@@ -1512,8 +1549,7 @@ export async function loadCalculationFn(
             ? undefined
             : coerceNumber(inputs.porcentaje);
         // Operandos requeridos por modo: sin ellos aún no se calcula.
-        if ((modo === 'que-porcentaje' || modo === 'variacion') && valorB === undefined)
-          return [];
+        if ((modo === 'que-porcentaje' || modo === 'variacion') && valorB === undefined) return [];
         if (
           (modo === 'porcentaje-de' || modo === 'descuento' || modo === 'aumento') &&
           porcentaje === undefined
@@ -1566,7 +1602,14 @@ export async function loadCalculationFn(
             | 'rural45'
             | 'urbana60'
             | 'avanzada80',
-          afp: inputs.afp as 'capital' | 'cuprum' | 'habitat' | 'modelo' | 'planvital' | 'provida' | 'uno',
+          afp: inputs.afp as
+            | 'capital'
+            | 'cuprum'
+            | 'habitat'
+            | 'modelo'
+            | 'planvital'
+            | 'provida'
+            | 'uno',
           saludTipo: inputs.saludTipo as 'fonasa' | 'isapre',
           isapreMonto: coerceNumber(inputs.isapreMonto, 0),
           contratoIndefinido:
@@ -1578,29 +1621,51 @@ export async function loadCalculationFn(
       };
     }
 
-
     case 'calculadora-fechas': {
-      const { calculateCalculadoraFechas, calculadoraFechasToResults } = await import('./calculadora-fechas');
+      const { calculateCalculadoraFechas, calculadoraFechasToResults } =
+        await import('./calculadora-fechas');
       return (inputs) => {
-        const modo = inputs.modo === 'sumar' || inputs.modo === 'restar' ? inputs.modo : 'diferencia';
+        const modo =
+          inputs.modo === 'sumar' || inputs.modo === 'restar' ? inputs.modo : 'diferencia';
         if (modo === 'diferencia' && !inputs.fechaFin) return [];
         if (modo !== 'diferencia' && inputs.dias === undefined) return [];
-        const result = calculateCalculadoraFechas({ modo, fechaInicio: String(inputs.fechaInicio ?? ''), fechaFin: typeof inputs.fechaFin === 'string' ? inputs.fechaFin : undefined, dias: inputs.dias === undefined ? undefined : coerceNumber(inputs.dias) });
+        const result = calculateCalculadoraFechas({
+          modo,
+          fechaInicio: String(inputs.fechaInicio ?? ''),
+          fechaFin: typeof inputs.fechaFin === 'string' ? inputs.fechaFin : undefined,
+          dias: inputs.dias === undefined ? undefined : coerceNumber(inputs.dias),
+        });
         return calculadoraFechasToResults(result);
       };
     }
     case 'calculadora-horas': {
-      const { calculateCalculadoraHoras, calculadoraHorasToResults } = await import('./calculadora-horas');
+      const { calculateCalculadoraHoras, calculadoraHorasToResults } =
+        await import('./calculadora-horas');
       return (inputs) => {
         const modo = inputs.modo === 'sumar' ? 'sumar' : 'trabajadas';
         if (modo === 'trabajadas' && (!inputs.horaInicio || !inputs.horaFin)) return [];
-        const result = calculateCalculadoraHoras({ modo, horas1: coerceNumber(inputs.horas1, 0), minutos1: coerceNumber(inputs.minutos1, 0), horas2: coerceNumber(inputs.horas2, 0), minutos2: coerceNumber(inputs.minutos2, 0), horaInicio: typeof inputs.horaInicio === 'string' ? inputs.horaInicio : undefined, horaFin: typeof inputs.horaFin === 'string' ? inputs.horaFin : undefined, descansoMinutos: coerceNumber(inputs.descansoMinutos, 0) });
+        const result = calculateCalculadoraHoras({
+          modo,
+          horas1: coerceNumber(inputs.horas1, 0),
+          minutos1: coerceNumber(inputs.minutos1, 0),
+          horas2: coerceNumber(inputs.horas2, 0),
+          minutos2: coerceNumber(inputs.minutos2, 0),
+          horaInicio: typeof inputs.horaInicio === 'string' ? inputs.horaInicio : undefined,
+          horaFin: typeof inputs.horaFin === 'string' ? inputs.horaFin : undefined,
+          descansoMinutos: coerceNumber(inputs.descansoMinutos, 0),
+        });
         return calculadoraHorasToResults(result);
       };
     }
     case 'imc': {
       const { calculateIMC, imcToResults } = await import('./imc');
-      return (inputs) => imcToResults(calculateIMC({ pesoKg: coerceNumber(inputs.pesoKg), estaturaCm: coerceNumber(inputs.estaturaCm) }));
+      return (inputs) =>
+        imcToResults(
+          calculateIMC({
+            pesoKg: coerceNumber(inputs.pesoKg),
+            estaturaCm: coerceNumber(inputs.estaturaCm),
+          }),
+        );
     }
     case 'descuentos': {
       const { calculatePorcentaje, porcentajeToResults } = await import('./porcentaje');
@@ -1615,10 +1680,7 @@ export async function loadCalculationFn(
             : 'porcentaje';
         const rawUnidad = inputs.unidadMedida;
         const unidadMedida =
-          rawUnidad === 'kg' ||
-          rawUnidad === 'ml' ||
-          rawUnidad === 'l' ||
-          rawUnidad === 'unidad'
+          rawUnidad === 'kg' || rawUnidad === 'ml' || rawUnidad === 'l' || rawUnidad === 'unidad'
             ? rawUnidad
             : 'g';
         const descuentoAdicional =
@@ -1668,12 +1730,19 @@ export async function loadCalculationFn(
 
     case 'notas-porcentajes': {
       const { calculatePromedioNotas, promedioNotasToResults } = await import('./promedio-notas');
-      return (inputs) => promedioNotasToResults(calculatePromedioNotas({
-        notas: [inputs.nota1, inputs.nota2, inputs.nota3, inputs.nota4].map((v) => coerceNumber(v)),
-        pesos: [inputs.peso1, inputs.peso2, inputs.peso3, inputs.peso4].map((v) => coerceNumber(v)),
-        redondeo: inputs.redondeo === 'centesima' ? 'centesima' : 'decima',
-        notaObjetivo: coerceNumber(inputs.notaObjetivo),
-      }));
+      return (inputs) =>
+        promedioNotasToResults(
+          calculatePromedioNotas({
+            notas: [inputs.nota1, inputs.nota2, inputs.nota3, inputs.nota4].map((v) =>
+              coerceNumber(v),
+            ),
+            pesos: [inputs.peso1, inputs.peso2, inputs.peso3, inputs.peso4].map((v) =>
+              coerceNumber(v),
+            ),
+            redondeo: inputs.redondeo === 'centesima' ? 'centesima' : 'decima',
+            notaObjetivo: coerceNumber(inputs.notaObjetivo),
+          }),
+        );
     }
 
     case 'calculadora-cuotas-tarjeta-credito': {
@@ -1681,7 +1750,9 @@ export async function loadCalculationFn(
         await import('./cuotas-tarjeta-credito');
       return (inputs) => {
         const tasaMensual =
-          inputs.tasaMensual === '' || inputs.tasaMensual === undefined || inputs.tasaMensual === null
+          inputs.tasaMensual === '' ||
+          inputs.tasaMensual === undefined ||
+          inputs.tasaMensual === null
             ? 0
             : coerceNumber(inputs.tasaMensual, 0);
         const result = calculateCuotasTarjetaCredito({
@@ -1801,9 +1872,7 @@ export async function loadCalculationFn(
       const { calculateAsadoChileno, asadoChilenoToResults } = await import('./asado-chileno');
       return (inputs) => {
         const apetito =
-          inputs.apetito === 'moderado' || inputs.apetito === 'comelon'
-            ? inputs.apetito
-            : 'normal';
+          inputs.apetito === 'moderado' || inputs.apetito === 'comelon' ? inputs.apetito : 'normal';
         const precioKgCarne =
           inputs.precioKgCarne === '' ||
           inputs.precioKgCarne === undefined ||
@@ -1832,9 +1901,7 @@ export async function loadCalculationFn(
             ? 10
             : coerceNumber(inputs.porcentajePropina, 10);
         const redondeo =
-          inputs.redondeo === 'sin-redondeo' || inputs.redondeo === '500'
-            ? inputs.redondeo
-            : '100';
+          inputs.redondeo === 'sin-redondeo' || inputs.redondeo === '500' ? inputs.redondeo : '100';
         const result = calculateDividirCuenta({
           montoSubtotal: coerceNumber(inputs.montoSubtotal, 0),
           porcentajePropina,
@@ -1876,7 +1943,8 @@ export async function loadCalculationFn(
             : 'auto_station_wagon';
         const result = calculateSoap2027({
           tipoVehiculo,
-          regimenPoliza: inputs.regimenPoliza === 'anterior_2026' ? 'anterior_2026' : 'ley_jacinta_2026',
+          regimenPoliza:
+            inputs.regimenPoliza === 'anterior_2026' ? 'anterior_2026' : 'ley_jacinta_2026',
           cantidadVehiculos: coerceNumber(inputs.cantidadVehiculos, 1),
           precioCotizado: coerceNumber(inputs.precioCotizado, 0),
           valorUF: live?.valorUF,
