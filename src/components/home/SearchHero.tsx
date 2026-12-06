@@ -44,10 +44,11 @@ export default function SearchHero({
     const q = query.trim().toLowerCase();
     if (!q) return [];
 
+    const tokens = q.split(/\s+/).filter(Boolean);
     return (index ?? [])
       .filter((c) => {
         const haystack = `${c.name} ${c.description} ${c.keywords?.join(' ') ?? ''}`.toLowerCase();
-        return haystack.includes(q);
+        return tokens.every((tok) => haystack.includes(tok));
       })
       .slice(0, 6);
   }, [query, index]);

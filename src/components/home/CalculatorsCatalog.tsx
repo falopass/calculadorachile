@@ -53,9 +53,10 @@ export default function CalculatorsCatalog({ groups }: CalculatorsCatalogProps) 
           return { ...g, items: [] };
         }
         if (!normalizedQuery) return g;
+        const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
         const items = g.items.filter((c) => {
           const haystack = `${c.name} ${c.description} ${c.keywords?.join(' ') ?? ''}`.toLowerCase();
-          return haystack.includes(normalizedQuery);
+          return tokens.every((tok) => haystack.includes(tok));
         });
         return { ...g, items };
       })
