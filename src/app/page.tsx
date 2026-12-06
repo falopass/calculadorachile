@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import OfficialValuesBlock from '@/components/home/OfficialValuesBlock';
 import SearchHero from '@/components/home/SearchHero';
+import { HOME_QUICK_LINKS } from '@/components/home/search-hero-links';
 import { discoverableCalculators } from '@/data/calculators';
 import PopularCalculators from '@/components/home/PopularCalculators';
 import CategoryCatalog from '@/components/home/CategoryCatalog';
@@ -17,7 +18,7 @@ import { getCurrentValues } from '@/lib/api/current-values';
  * Página principal — Server Component.
  *
  *   1. OfficialValuesBlock — valores oficiales (client island)
- *   2. SearchHero — buscador + chips top (client island)
+ *   2. SearchHero — buscador + enlaces rápidos (client island; índice lazy vía /api/search-index)
  *   3. PopularCalculators — grid de alto tráfico (server, GSC-driven)
  *   4. CategoryCatalog — catálogo por categoría (server)
  *
@@ -61,13 +62,9 @@ export default async function HomePage() {
         }}
       />
       <SearchHero
-        calculators={discoverableCalculators.map(({ id, slug, name, description, keywords }) => ({
-          id,
-          slug,
-          name,
-          description,
-          keywords,
-        }))}
+        quickLinks={HOME_QUICK_LINKS.filter((l) =>
+          discoverableCalculators.some((c) => c.slug === l.slug),
+        )}
       />
       <PopularCalculators />
       <InternalResourceLinks

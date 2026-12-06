@@ -14,6 +14,7 @@ import { discoverableCalculators } from '@/data/calculators';
 import type { Calculator } from '@/types/calculator';
 import { absoluteUrl } from '@/lib/site';
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import { toSearchItem } from '@/lib/search-items';
 import CalculatorsCatalog, { type CatalogItem } from '@/components/home/CalculatorsCatalog';
 import InternalResourceLinks, {
   CONSUMO_VIDA_DIARIA_LINKS,
@@ -23,7 +24,7 @@ import { collectionPageSchema, breadcrumbSchema } from '@/lib/seo/schema';
 import { CATEGORY_LABELS } from '@/lib/calculatorCategories';
 
 const PAGE_TITLE = 'Catálogo de calculadoras de Chile 2026';
-const PAGE_DESC = `Catálogo de ${discoverableCalculators.length} calculadoras laborales, tributarias y financieras de Chile: sueldo líquido, finiquito, UF, IVA, crédito hipotecario, AFP, permiso de circulación y más. Gratis y sin registro.`;
+const PAGE_DESC = `${discoverableCalculators.length} calculadoras laborales, tributarias y financieras de Chile: sueldo líquido, finiquito, UF, IVA, crédito hipotecario y AFP. Gratis y sin registro.`;
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/calculadoras',
@@ -36,8 +37,8 @@ export default function CalculadorasPage() {
 
   // Build-time: agrupo por categoría
   const grouped = discoverableCalculators.reduce<Record<Calculator['category'], CatalogItem[]>>(
-    (acc, { id, slug, name, description, category, keywords }) => {
-      (acc[category] ??= []).push({ id, slug, name, description, category, keywords });
+    (acc, c) => {
+      (acc[c.category] ??= []).push(toSearchItem(c));
       return acc;
     },
     {} as Record<Calculator['category'], CatalogItem[]>,

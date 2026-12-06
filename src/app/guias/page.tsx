@@ -32,7 +32,7 @@ import { guias, type Guia } from '@/data/guias';
 
 const PAGE_TITLE = 'Guías de finanzas personales y legislación chilena';
 const PAGE_DESC =
-  'Guías profundas y actualizadas a 2026 sobre sueldo líquido, finiquito, IVA, créditos hipotecarios, AFP y más. Escritas con ejemplos en pesos chilenos y bases legales citadas.';
+  'Guías actualizadas a 2026 sobre sueldo líquido, finiquito, IVA, crédito hipotecario, AFP y feriados 2027, con ejemplos en pesos y bases legales citadas.';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/guias',

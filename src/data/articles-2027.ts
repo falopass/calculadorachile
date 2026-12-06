@@ -169,6 +169,7 @@ export const ARTICULOS_2027: Article[] = [
     slug: 'cotizacion-independientes-2026-boleta',
     embedCalculatorId: 'cotizacion-independientes',
     title: 'Cotización de independientes: Operación Renta 2027 y retención del 16%',
+    seoTitle: 'Cotización de independientes: Renta 2027 y retención 16%',
     description:
       'Las boletas de 2026 financian cotizaciones en la Operación Renta 2027. Base del 80%, cobertura parcial del 90%, seguros, exenciones y diferencias con la retención del 16% de 2027.',
     date: '2026-11-19',
@@ -1114,6 +1115,7 @@ export const ARTICULOS_2027: Article[] = [
     slug: 'permisos-con-goce-de-sueldo-chile',
     embedCalculatorId: 'dias-habiles',
     title: 'Permisos con goce de sueldo en Chile: matrimonio, nacimiento, duelo y exámenes médicos',
+    seoTitle: 'Permisos con goce de sueldo en Chile: matrimonio y duelo',
     description:
       'Qué permisos pagados obliga la ley chilena: 5 días hábiles por matrimonio o unión civil, 5 días por nacimiento, 10 días por muerte de un hijo y medio día anual para exámenes preventivos. Texto vigente del Código del Trabajo y cómo pedirlos.',
     date: '2026-11-26',
@@ -1408,7 +1410,7 @@ export const ARTICULOS_2027: Article[] = [
     category: 'laboral',
     readingTime: 8,
     relatedGuia: 'feriados-chile-2027',
-    seoTitle: 'Feriado judicial febrero 2027: fue suprimido, los plazos corren',
+    seoTitle: 'Feriado judicial febrero 2027: suprimido, los plazos corren',
     seoDescription:
       'No hay feriado judicial en febrero de 2027: la Ley 20.774 lo eliminó en 2014. Los tribunales funcionan y los plazos procesales corren todo el mes. Qué cambió y qué revisar si tienes causa.',
     keywords: [
@@ -1737,7 +1739,7 @@ export const ARTICULOS_2027: Article[] = [
     category: 'previsional',
     readingTime: 10,
     relatedGuia: 'afp-pension-chile',
-    seoTitle: 'Reforma de pensiones 2027: licitación de stock AFP y PGU para 65+',
+    seoTitle: 'Reforma de pensiones 2027: licitación AFP y PGU para 65+',
     seoDescription:
       'Qué pasa con la reforma previsional en 2027: licitación del 10% del stock de afiliados AFP (llamado hasta agosto), PGU al monto máximo para 65+ desde septiembre y solicitud anticipada en junio.',
     keywords: [
@@ -2036,7 +2038,7 @@ export const ARTICULOS_2027: Article[] = [
     category: 'vivienda',
     readingTime: 8,
     relatedGuia: 'comprar-vivienda-chile',
-    seoTitle: 'Costo notaría y escrituración de compraventa 2027: guía de gastos',
+    seoTitle: 'Costo de notaría en compraventa 2027: gastos de escritura',
     seoDescription:
       'Escritura pública + inscripción CBR + impuesto timbres (0,066% mensual, tope 0,8%) en compraventa de inmueble. Qué paga comprador y vendedor, en qué orden y con qué respaldos.',
     keywords: [

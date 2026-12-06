@@ -604,35 +604,37 @@ function formatTasaCL(tasa: number): string {
   return `${tasa.toLocaleString('es-CL', { maximumFractionDigits: 2 })}%`;
 }
 
+// Query-first ("utm enero 2027", "uf enero 2027") y ≤ 60 caracteres.
 const TITULO_SEO_2027: Partial<Record<number, string>> = {
-  1: 'Enero 2027 en Chile: feriado 1 enero, boletas 16% y SII',
-  2: 'Febrero 2027 en Chile: permiso circulación, boletas 16% y SII',
-  3: 'Marzo 2027 en Chile: permiso circulación, feriados y SII',
-  4: 'Abril 2027 en Chile: Operación Renta, contribuciones y SII',
-  5: 'Mayo 2027 en Chile: feriados 1 y 21 mayo, boletas 16% y SII',
-  8: 'Agosto 2027 en Chile: feriados, cotización 4,25% y SII',
-  9: 'Septiembre 2027 en Chile: Fiestas Patrias, PGU 65+ y SII',
+  1: 'UTM y UF enero 2027: feriado 1 enero, boletas 16% y SII',
+  2: 'UTM y UF febrero 2027: permiso de circulación y SII',
+  3: 'UTM y UF marzo 2027: permiso de circulación y feriados',
+  4: 'UTM y UF abril 2027: Operación Renta y contribuciones',
+  5: 'UTM y UF mayo 2027: feriados 1 y 21 de mayo y SII',
+  8: 'UTM y UF agosto 2027: feriados y cotización 4,25%',
+  9: 'UTM y UF septiembre 2027: Fiestas Patrias y PGU 65+',
 };
 
+// Cortos para que la description sin UTM quede entre ~135 y 160 caracteres.
 const HITO_DESC_2027: Partial<Record<number, string>> = {
-  1: ', decreto sueldo mínimo (15 ene) y patente comercial',
-  2: ', inicio permiso de circulación y vigencia tabla FCS',
-  3: ', vencimiento permiso de circulación (31 mar)',
-  4: ', Operación Renta F22 y 1ª cuota de contribuciones',
-  5: ', permiso de circulación de taxis y buses (31 may)',
-  6: ', feriado trasladado 28 jun y 2ª cuota contribuciones',
-  7: ', Virgen del Carmen y 2ª cuota de patente comercial',
-  8: ', alza cotización empleador a 4,25% (Ley 21.735) y 2ª cuota permiso',
-  9: ', Fiestas Patrias (17–19 sep), PGU 65+ y 3ª cuota contribuciones',
-  10: ', feriado trasladado 11 oct y Día de las Iglesias Evangélicas',
-  11: ', Todos los Santos (1 nov) y 4ª cuota de contribuciones',
-  12: ', Navidad irrenunciable (25 dic) y aguinaldos de fin de año',
+  1: ', sueldo mínimo y patente comercial',
+  2: ', inicio del permiso de circulación',
+  3: ', vence el permiso de circulación',
+  4: ', Operación Renta F22 y contribuciones',
+  5: ', permiso de taxis y buses (31 may)',
+  6: ', feriado trasladado y 2ª cuota contribuciones',
+  7: ', 2ª cuota de patente comercial',
+  8: ', alza cotización empleador a 4,25% (Ley 21.735)',
+  9: ', Fiestas Patrias y 3ª cuota contribuciones',
+  10: ', feriado trasladado 11 oct',
+  11: ', 4ª cuota de contribuciones',
+  12: ', Navidad irrenunciable (25 dic) y aguinaldos',
 };
 
 /**
  * Title SEO query-first para `/mes/[slug]`:
  * - Con UTM publicada (2026 y meses vigentes): "UTM diciembre 2026: $72.802, UF y feriados en Chile"
- * - Meses 2027 antes de publicación UTM: hitos legales confirmados (feriados, boletas 16%, SII).
+ * - Meses sin UTM publicada: "UTM y UF <mes> <año>: …" con hitos legales confirmados.
  */
 export function tituloSeoMes(data: MesData): string {
   if (data.utm) {
@@ -641,7 +643,7 @@ export function tituloSeoMes(data: MesData): string {
   if (data.year === 2027 && TITULO_SEO_2027[data.month]) {
     return TITULO_SEO_2027[data.month]!;
   }
-  return `${tituloMes(data)} en Chile: feriados, boletas ${formatTasaCL(data.retencionHonorarios)} y plazos SII`;
+  return `UTM y UF ${data.nombre} ${data.year}: feriados, boletas ${formatTasaCL(data.retencionHonorarios)} y SII`;
 }
 
 export function descripcionMes(data: MesData): string {
@@ -659,7 +661,13 @@ export function descripcionMes(data: MesData): string {
     return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)} (SII), ${feriadosText} y vencimientos tributarios en Chile. Calcula UF y UTM a pesos.`;
   }
   const hito = data.year === 2027 ? (HITO_DESC_2027[data.month] ?? '') : '';
-  return `${tituloMes(data)} en Chile: ${feriadosText}, retención boletas de honorarios ${formatTasaCL(data.retencionHonorarios)} (Ley 21.133)${hito} y plazos F29 del SII.`;
+  const feriadosCorto =
+    data.feriados.length === 0
+      ? 'sin feriados confirmados'
+      : data.feriados.length === 1 && data.feriados[0].nombre.length > 20
+        ? '1 feriado legal'
+        : feriadosText;
+  return `UTM y UF ${data.nombre} ${data.year} (${data.ufResumen ? 'UTM por publicar' : 'por publicar'}), ${feriadosCorto}, boletas de honorarios al ${formatTasaCL(data.retencionHonorarios)}${hito} y plazos F29 del SII.`;
 }
 
 export function nombreDiaCorto(index: number): string {

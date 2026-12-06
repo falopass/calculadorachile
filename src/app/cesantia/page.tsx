@@ -31,7 +31,7 @@ import {
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl, SITE_NAME } from '@/lib/site';
 
-const PAGE_TITLE = 'Me despidieron en Chile: finiquito, cesantía y próximos pasos';
+const PAGE_TITLE = 'Me despidieron en Chile: finiquito, cesantía y qué hacer';
 const PAGE_DESC =
   'Checklist claro después de un despido en Chile: finiquito, plazos, seguro de cesantía, cobertura financiera y reinserción laboral con fuentes oficiales.';
 

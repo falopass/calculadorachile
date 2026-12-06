@@ -51,9 +51,6 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   robots: { index: true, follow: true },
-  alternates: {
-    canonical: '/',
-  },
   // Meta geo (region/placename/ICBM): no son señales primarias de
   // ranking pero sí señales de contexto que algunos crawlers usan
   // (Bing, DuckDuckGo, agregadores locales) para SEO local.
