@@ -329,6 +329,7 @@ const articleCatalog: ArticleDraft[] = [
     slug: 'indemnizacion-anos-servicio-tope-90-uf-2026',
     embedCalculatorId: 'indemnizacion-anos-servicio',
     title: 'Indemnización por años de servicio: cómo se aplica el tope de 90 UF',
+    seoTitle: 'Indemnización por años de servicio: tope de 90 UF',
     description:
       'Calcula la indemnización por años de servicio en Chile: qué sueldo se usa, cuándo se aplica el tope de 90 UF y cómo contar la antigüedad. Ejemplos en pesos.',
     date: '2026-11-18',
@@ -1060,7 +1061,7 @@ const articleCatalog: ArticleDraft[] = [
     category: 'finanzas',
     readingTime: 8,
     relatedGuia: 'feriados-chile-2027',
-    seoTitle: 'Feriado bancario 31 de diciembre 2026: último día hábil es el 30',
+    seoTitle: 'Feriado bancario 31 de diciembre 2026: último hábil es el 30',
     seoDescription:
       'El jueves 31 de diciembre de 2026 los bancos no atienden presencialmente (Ley 21.791). Último día hábil: miércoles 30-dic. Qué pasa con transferencias, cheques y trámites.',
     keywords: [
@@ -7080,6 +7081,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
   {
     slug: 'vacaciones-proporcionales-2026-calcular',
     title: 'Vacaciones proporcionales 2026: cómo calcular los días y el pago',
+    seoTitle: 'Vacaciones proporcionales 2026: cómo calcular días y pago',
     description:
       'Cómo calcular el feriado proporcional al terminar tu contrato en Chile: 1,25 días hábiles por mes, días corridos, remuneración íntegra y ejemplo paso a paso.',
     date: '2026-11-19',
@@ -7364,7 +7366,7 @@ ${APV_FILAS_TRAMOS}
     category: 'laboral',
     readingTime: 6,
     relatedGuia: 'sueldo-liquido-chile',
-    seoTitle: '¿Total haberes es lo mismo que sueldo bruto? Liquidación explicada',
+    seoTitle: 'Total haberes vs sueldo bruto: tu liquidación explicada',
     seoDescription:
       'Total haberes suma todo lo que ganaste; el sueldo bruto imponible es la base de descuentos. Diferencias con haberes no imponibles, ejemplo de liquidación y cómo llegar al líquido.',
     keywords: [

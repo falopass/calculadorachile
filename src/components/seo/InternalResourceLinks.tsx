@@ -18,6 +18,11 @@ export const OFFICIAL_DATA_LINKS: InternalResourceLink[] = [
     description: 'Fecha verificada, cuenta regresiva y norma legal.',
   },
   {
+    href: '/guias/feriados-chile-2027',
+    label: 'Feriados 2027 en Chile',
+    description: 'Calendario 2027, irrenunciables y fines de semana largos.',
+  },
+  {
     href: '/dolares-a-pesos-chilenos',
     label: 'Dólar hoy en Chile',
     description: 'Dólar observado, tabla rápida y conversor a pesos.',

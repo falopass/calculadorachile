@@ -130,7 +130,7 @@ export function websiteSchema(): Record<string, unknown> {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${SITE_URL}/calculadoras?q={search_term_string}`,
+        urlTemplate: `${SITE_URL}/buscar?q={search_term_string}`,
       },
       'query-input': 'required name=search_term_string',
     },

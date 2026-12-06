@@ -1,13 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Calculator as CalculatorIcon, ArrowRight } from 'lucide-react';
-import type { Calculator } from '@/types/calculator';
-
-// Llega desde el servidor: importar el catálogo aquí lo mete entero en el JS de la home.
-export type SearchHeroItem = Pick<Calculator, 'id' | 'slug' | 'name' | 'description' | 'keywords'>;
+import type { SearchItem } from '@/lib/search-items';
 
 /**
  * SearchHero - Bloque 2 de la home.
@@ -17,59 +14,43 @@ export type SearchHeroItem = Pick<Calculator, 'id' | 'slug' | 'name' | 'descript
  * sugerencias posicionado absoluto bajo el input y una frase de enlaces
  * directos a las calculadoras más buscadas.
  *
- * Client island: maneja query, foco y navegación.
+ * Client island: maneja query, foco y navegación. El índice de
+ * sugerencias se carga lazy desde /api/search-index para no inflar
+ * el payload RSC de la portada con todas las fichas.
  */
-
-/** Destacados home: prioriza URLs con impresiones GSC / intención de cobro AdSense. */
-const quickSlugs = [
-  'calculadora-iva',
-  'calculadora-credito-cae',
-  'calculadora-patente-comercial',
-  'calculadora-sueldo-liquido',
-  'calculadora-vacaciones-proporcionales',
-  'calculadora-permiso-circulacion',
-  'calculadora-finiquito',
-  'calculadora-seguro-cesantia',
-  'calculadora-multas-transito',
-];
-
-/** Frase en lenguaje natural para la línea de enlaces, por slug. */
-const quickPhrases: Record<string, string> = {
-  'calculadora-iva': 'el IVA de un monto',
-  'calculadora-credito-cae': 'la cuota del CAE',
-  'calculadora-patente-comercial': 'la patente comercial',
-  'calculadora-sueldo-liquido': 'cuánto te queda líquido',
-  'calculadora-vacaciones-proporcionales': 'tus vacaciones proporcionales',
-  'calculadora-permiso-circulacion': 'el permiso de circulación',
-  'calculadora-finiquito': 'tu finiquito',
-  'calculadora-seguro-cesantia': 'tu seguro de cesantía',
-  'calculadora-multas-transito': 'una multa de tránsito',
-};
-
-export default function SearchHero({ calculators }: { calculators: SearchHeroItem[] }) {
+export default function SearchHero({
+  quickLinks,
+}: {
+  quickLinks: ReadonlyArray<{ slug: string; phrase: string }>;
+}) {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [focused, setFocused] = useState(false);
+  const [index, setIndex] = useState<SearchItem[] | null>(null);
+  const requested = useRef(false);
 
-  const quickLinks = useMemo(
-    () =>
-      quickSlugs
-        .map((slug) => calculators.find((c) => c.slug === slug))
-        .filter((c): c is SearchHeroItem => Boolean(c)),
-    [calculators],
-  );
+  const loadIndex = () => {
+    if (requested.current) return;
+    requested.current = true;
+    fetch('/api/search-index')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(setIndex)
+      .catch(() => {
+        requested.current = false;
+      });
+  };
 
   const suggestions = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
 
-    return calculators
+    return (index ?? [])
       .filter((c) => {
         const haystack = `${c.name} ${c.description} ${c.keywords?.join(' ') ?? ''}`.toLowerCase();
         return haystack.includes(q);
       })
       .slice(0, 6);
-  }, [query, calculators]);
+  }, [query, index]);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,8 +87,15 @@ export default function SearchHero({ calculators }: { calculators: SearchHeroIte
               <input
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onFocus={() => setFocused(true)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  loadIndex();
+                }}
+                onFocus={() => {
+                  setFocused(true);
+                  loadIndex();
+                }}
+                onPointerEnter={loadIndex}
                 onBlur={() => setTimeout(() => setFocused(false), 160)}
                 placeholder="Ej.: sueldo líquido"
                 aria-labelledby="home-search-heading"
@@ -115,12 +103,12 @@ export default function SearchHero({ calculators }: { calculators: SearchHeroIte
               />
 
               {/* Dropdown de sugerencias: absoluto bajo el input */}
-              {focused && (suggestions.length > 0 || query.trim().length >= 2) && (
+              {focused && (suggestions.length > 0 || (index !== null && query.trim().length >= 2)) && (
                 <div className="absolute left-0 right-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-lg">
                   {suggestions.length > 0 ? (
                     <ul className="max-h-80 overflow-y-auto py-2">
                       {suggestions.map((calc) => (
-                        <li key={calc.id}>
+                        <li key={calc.slug}>
                           <Link
                             href={`/calculadoras/${calc.slug}`}
                             className="group flex items-start gap-3 px-5 py-3 transition-colors hover:bg-[var(--surface-muted)]"
@@ -164,14 +152,14 @@ export default function SearchHero({ calculators }: { calculators: SearchHeroIte
           {/* Enlaces directos en lenguaje natural */}
           <p className="mt-4 text-sm leading-7 text-[var(--foreground-secondary)]">
             También puedes calcular{' '}
-            {quickLinks.map((calc, i) => (
-              <span key={calc.id}>
+            {quickLinks.map((link, i) => (
+              <span key={link.slug}>
                 {i > 0 && (i === quickLinks.length - 1 ? ' o ' : ', ')}
                 <Link
-                  href={`/calculadoras/${calc.slug}`}
+                  href={`/calculadoras/${link.slug}`}
                   className="rounded-sm font-medium text-[var(--foreground)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 >
-                  {quickPhrases[calc.slug]}
+                  {link.phrase}
                 </Link>
               </span>
             ))}

@@ -6,7 +6,9 @@
 // Reglas de diseño:
 //  1. **No double-branding**: el `template` del root layout ya añade
 //     "| CalculaChile" al título. Las páginas pasan el título PURO
-//     (sin sufijo) a través de `buildPageMetadata`.
+//     (sin sufijo) a través de `buildPageMetadata`. Excepción: si el
+//     título con sufijo supera los 60 caracteres, se emite como
+//     `absolute` (sin el sufijo) para que no se trunque en SERP.
 //  2. Toda página tiene canonical. Si no se pasa, se calcula desde
 //     el `path`.
 //  3. Toda página tiene `openGraph` y `twitter` derivados del título
@@ -65,7 +67,10 @@ export function buildPageMetadata(args: BuildMetadataArgs): Metadata {
   };
 
   const metadata: Metadata = {
-    title: args.title,
+    // Si el título con el sufijo del template supera 60 caracteres, se emite
+    // absolute (sin sufijo): Google trunca cerca de los 60 y la marca corta el mensaje.
+    title:
+      `${args.title} | ${SITE_NAME}`.length > 60 ? { absolute: args.title } : args.title,
     description,
     alternates: { canonical: url },
     openGraph: {

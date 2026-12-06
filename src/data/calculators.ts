@@ -6443,7 +6443,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Ser titular de pensión de retiro en esos regímenes excluye el beneficio. Las pensiones de montepío de Dipreca o Capredena no descartan.',
       },
     ],
-    seoTitle: 'Calculadora BAC 2026: Beneficio por Años Cotizados en UF y pesos',
+    seoTitle: 'Beneficio por Años Cotizados (BAC) 2026: monto en UF',
     seoDescription:
       'Beneficio por Años Cotizados (BAC): 0,1 UF por cada 12 meses cotizados, tope 2,5 UF. Calcula tu aporte mensual según sexo, edad y meses cotizados.',
     faq: [
@@ -6585,7 +6585,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Total de meses cotizados al Fondo Autónomo de Protección Previsional (AFP, seguro social y sistema antiguo reconocido en el Bono de Reconocimiento). Se usa para el Beneficio por Años Cotizados (BAC).',
       },
     ],
-    seoTitle: 'Simulador de Pensión AFP 2026: retiro programado + PGU + BAC + CEV',
+    seoTitle: 'Simulador de pensión AFP 2026: PGU, BAC y retiro programado',
     seoDescription:
       'Estima tu pensión mensual con la reforma: retiro programado con CNU y TITRP oficiales, más PGU, Beneficio por Años Cotizados y CEV para mujeres.',
     faq: [
@@ -9303,6 +9303,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     phase: 2,
     lastReviewed: '2026-11-19',
     seoTitle: 'Calculadora de días administrativos: saldo y medios días',
+    seoDescription:
+      'Consulta tus días administrativos usados y disponibles en el año y simula un permiso con goce de remuneraciones en el sector público y municipal.',
     sources: [
       {
         name: 'BCN — DFL 29, texto refundido Ley 18.834, arts. 108 y 109',

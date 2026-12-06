@@ -7,9 +7,9 @@ import WidgetShowcase from '@/lib/widget/WidgetShowcase';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/widget',
-  title: 'Widgets embebibles gratis para sitios chilenos (UF, feriados, honorarios)',
+  title: 'Widgets gratis para tu sitio: UF, feriados y honorarios',
   description:
-    'Suite de 6 widgets embebibles gratuitos para medios, contadores, abogados y corredoras en Chile: UF/UTM/dólar, próximo feriado, boleta de honorarios, sueldo mínimo, arriendo en UF y cuenta de luz. Sin cookies ni registro.',
+    'Seis widgets embebibles gratis para sitios chilenos: UF/UTM/dólar, próximo feriado, honorarios, sueldo mínimo, arriendo en UF y cuenta de luz. Sin cookies.',
 });
 
 export default function WidgetPage() {

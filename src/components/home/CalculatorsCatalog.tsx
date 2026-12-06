@@ -3,13 +3,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Calculator } from '@/types/calculator';
+import type { SearchItem } from '@/lib/search-items';
 import CalculatorCard from './CalculatorCard';
 
 // Solo lo que el catálogo pinta o filtra: el objeto completo (inputs, FAQ) infla el payload RSC.
-export type CatalogItem = Pick<
-  Calculator,
-  'id' | 'slug' | 'name' | 'description' | 'category' | 'keywords'
->;
+// La categoría viene del grupo, no del item, para no repetirla en cada ficha.
+export type CatalogItem = SearchItem;
 
 interface Group {
   category: Calculator['category'];
@@ -174,7 +173,7 @@ export default function CalculatorsCatalog({ groups }: CalculatorsCatalogProps) 
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
                 {g.items.map((calc, i) => (
-                  <CalculatorCard key={calc.id} calculator={calc} index={i} />
+                  <CalculatorCard key={calc.slug} calculator={{ ...calc, category: g.category }} index={i} />
                 ))}
               </div>
             </div>

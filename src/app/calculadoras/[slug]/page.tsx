@@ -308,7 +308,6 @@ export async function generateMetadata({ params }: CalculatorPageProps): Promise
     path: `/calculadoras/${calculator.slug}`,
     title: titleClean,
     description: enrichedDesc,
-    publishedTime: '2026-01-01',
     modifiedTime: calculator.lastReviewed,
     ogImage: {
       url: ogImageUrl,

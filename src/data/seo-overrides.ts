@@ -715,7 +715,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   'calculadora-subsidio-arriendo': {
     seoTitle: 'Subsidio de Arriendo 2026: hasta 4,2 UF al mes',
     seoDescription:
-      'El subsidio de arriendo DS52 cubre hasta 4,2 UF mensuales del arriendo (4,9 UF en zonas norte/sur/RM) y 170 UF en total; 213 UF para personas mayores o con discapacidad. MINVU.',
+      'Subsidio de arriendo DS52: hasta 4,2 UF al mes (4,9 UF en zonas norte/sur/RM) y 170 UF en total; 213 UF para mayores o con discapacidad. MINVU.',
   },
 
   'calculadora-tope-imponible-90-uf': {
@@ -733,7 +733,7 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   'calculadora-becas-gratuidad': {
     seoTitle: 'Becas y Gratuidad 2027: ¿a qué beneficios optas?',
     seoDescription:
-      'Estima qué beneficios estudiantiles te corresponden (gratuidad y becas de arancel) según tu nivel socioeconómico, carrera, institución, puntaje PAES y NEM. FUAS.',
+      'Estima tu gratuidad y becas de arancel 2027 según nivel socioeconómico, carrera, institución, puntaje PAES y NEM. Postulación vía FUAS.',
   },
 
   // --- CONSUMO, AUTOS, VIVIENDA Y VIDA DIARIA (OLA CONSUMO) ---
@@ -823,11 +823,11 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   'hogar-servicios-basicos-chile': {
     seoTitle: 'Servicios básicos en Chile 2026: luz, agua y gas', // 48
     seoDescription:
-      'Guía de costos del hogar en Chile 2026: cuenta de la luz BT1, agua potable, subsidios, gas, internet, gastos comunes Ley 21.442, contribuciones y reajuste de arriendo (Ley 21.461).',
+      'Costos del hogar en Chile 2026: cuenta de la luz BT1, agua, gas, internet, subsidios, gastos comunes, contribuciones y reajuste de arriendo.',
   },
   // E-027: guía nueva /guias/feriados-chile-2027 (H1 = guia.title).
   'feriados-chile-2027': {
-    seoTitle: 'Feriados 2027 en Chile: calendario e irrenunciables', // 51
+    seoTitle: 'Feriados Chile 2027: calendario e irrenunciables', // 48
     seoDescription:
       'Revisa los feriados de 2027 en Chile: fechas, día de la semana, cuáles son irrenunciables, los fines de semana largos y los feriados regionales.', // 144
   },
@@ -854,7 +854,12 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   'empresas-pymes-chile': {
     seoTitle: 'Empresas y pymes en Chile 2026: costos e impuestos', // 50
     seoDescription:
-      'Guía completa para empresas y PYMEs en Chile 2026: costo empleador, régimen 14D / 14A, IVA, PPM, patente comercial, contribuciones, retención de honorarios y boletas. Con fórmulas y ejemplos.',
+      'Guía 2026 para empresas y pymes en Chile: costo empleador, régimen 14D/14A, IVA, PPM, patente comercial, contribuciones y boletas de honorarios.',
+  },
+  'credito-automotriz-chile': {
+    seoTitle: 'Crédito automotriz en Chile 2026: CAE, pie y costo total', // 56
+    seoDescription:
+      'Guía del crédito automotriz en Chile: cuota, pie, tasa vs CAE, impuesto de timbres, seguros y cómo comparar ofertas con la hoja de resumen.',
   },
   'comprar-vivienda-chile': {
     seoTitle: 'Comprar vivienda en Chile 2026: subsidios y escritura', // 53
