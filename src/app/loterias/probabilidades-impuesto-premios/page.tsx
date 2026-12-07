@@ -37,7 +37,7 @@ export default function ProbabilidadesPremiosPage() {
         </details>
         <details className="border-b border-neutral-200 py-3">
           <summary className="min-h-6 cursor-pointer font-medium">¿Cuánto plazo existe para cobrar un premio en Chile?</summary>
-          <p className="mt-2 text-sm leading-6 text-neutral-700">Según los reglamentos habituales de Polla Chilena de Beneficencia y Lotería de Concepción, el plazo general para cobrar premios caduca a los 60 días corridos desde la fecha del sorteo. Confirma siempre las bases vigentes y conserva tu boleto físico en buen estado o el respaldo digital en tu cuenta oficial.</p>
+          <p className="mt-2 text-sm leading-6 text-neutral-700">El plazo depende del operador. <a href="https://www.pollachilena.cl/preguntas-frecuentes/" className="font-semibold text-primary underline underline-offset-4">Loto (Polla Chilena)</a>: 60 días desde la publicación de los resultados. <a href="https://mc.loteria.cl/absolutenm/templates/PyR.aspx?articleid=868&amp;zoneid=47" className="font-semibold text-primary underline underline-offset-4">Kino (Lotería de Concepción)</a>: 60 días corridos desde el día del sorteo. Confirma siempre las bases vigentes y conserva tu boleto físico en buen estado o el respaldo digital en tu cuenta oficial.</p>
         </details>
       </section>
     </LoteriasPage>

@@ -4,7 +4,7 @@ import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, webPageSchema } from '@/lib/seo/schema';
-import { fechaSismo, fetchUltimosSismos, MERCALLI_REFERENCIAL } from '@/lib/oficiales/sismos';
+import { fechaSismo, fetchUltimosSismos, MERCALLI_REFERENCIAL, seleccionarSismoDestacado } from '@/lib/oficiales/sismos';
 import { absoluteUrl } from '@/lib/site';
 import SismosInteractiveList from './SismosInteractiveList';
 
@@ -13,27 +13,42 @@ export const revalidate = 300;
 const path = '/ultimo-sismo-en-chile';
 const title = 'Último sismo en Chile';
 const description = 'Consulta la magnitud, profundidad y hora del último sismo en Chile. Datos del CSN con respaldo del USGS y filtros por zona.';
+const tituloCoberturaUsgs = 'Último sismo registrado en el área de cobertura Chile y zona fronteriza (respaldo USGS)';
+const descripcionCoberturaUsgs = 'Consulta la magnitud, profundidad y hora del último sismo registrado en el área de cobertura Chile y zona fronteriza. Datos del respaldo regional del USGS.';
 const breadcrumbs = [{ name: 'Inicio', path: '/' }, { name: title }];
 const eventos = cache(() => fetchUltimosSismos());
 
 export async function generateMetadata() {
-  const [first] = await eventos();
-  return buildPageMetadata({ path, title, description, modifiedTime: first?.fechaUtc });
+  const list = await eventos();
+  const seleccion = seleccionarSismoDestacado(list);
+  const metadataTitle = seleccion.coberturaUsgs ? tituloCoberturaUsgs : title;
+  const metadataDescription = seleccion.coberturaUsgs ? descripcionCoberturaUsgs : description;
+  return buildPageMetadata({ path, title: metadataTitle, description: metadataDescription, modifiedTime: list[0]?.fechaUtc });
 }
 
 export default async function UltimoSismoPage() {
   const list = await eventos();
-  const [first] = list;
+  const seleccion = seleccionarSismoDestacado(list);
+  const first = seleccion.evento;
+  const pageTitle = seleccion.coberturaUsgs ? tituloCoberturaUsgs : title;
+  const pageDescription = seleccion.coberturaUsgs ? descripcionCoberturaUsgs : description;
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <JsonLd data={[
-        webPageSchema({ url: absoluteUrl(path), name: title, description, dateModified: first?.fechaUtc, speakableSelectors: ['#respuesta-directa', '#mediciones-sismo'] }),
+        webPageSchema({ url: absoluteUrl(path), name: pageTitle, description: pageDescription, dateModified: list[0]?.fechaUtc, speakableSelectors: ['#respuesta-directa', '#mediciones-sismo'] }),
         breadcrumbSchema(breadcrumbs),
       ]} />
       <Breadcrumbs items={breadcrumbs.map(({ name, path }) => ({ label: name, href: path }))} />
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{pageTitle}</h1>
       {first ? (
-        <section className="mt-5 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 sm:p-7" aria-label="Último evento publicado">
+        <section className="mt-5 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 sm:p-7" aria-label={seleccion.coberturaUsgs ? tituloCoberturaUsgs : 'Último evento publicado'}>
+          {(seleccion.coberturaUsgs || seleccion.usaEventoChilenoPosterior) && (
+            <p className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm leading-6 text-amber-900">
+              {seleccion.coberturaUsgs
+                ? 'La lista del respaldo USGS no contiene un evento con referencia claramente chilena; este destacado corresponde al último sismo registrado en el área de cobertura Chile y zona fronteriza.'
+                : 'El catálogo USGS reporta primero un evento fuera de Chile o sin referencia claramente chilena; este destacado muestra el evento más reciente con referencia claramente chilena dentro de la lista regional.'}
+            </p>
+          )}
           <p id="respuesta-directa" className="text-lg font-semibold">{first.referencia} · {first.zona}</p>
           <dl id="mediciones-sismo" className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div><dt className="text-sm text-neutral-600">Magnitud</dt><dd className="text-2xl font-bold tabular-nums">{first.magnitud.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} {first.tipoMagnitud}</dd></div>
@@ -66,7 +81,7 @@ export default async function UltimoSismoPage() {
         </details>
         <details className="border-b border-neutral-200 py-3">
           <summary className="min-h-6 cursor-pointer font-medium">¿Cuándo debo evacuar por riesgo de tsunami en la costa?</summary>
-          <p className="mt-2 text-sm leading-6 text-neutral-700">Si estás en el borde costero y un sismo te impide mantenerte en pie, evacúa de inmediato a una zona segura (sobre cota 30 metros) sin esperar confirmación oficial ni mensajes en el teléfono. Sigue luego los avisos del SHOA y de SENAPRED.</p>
+          <p className="mt-2 text-sm leading-6 text-neutral-700">Si estás en un área de evacuación por tsunami y el sismo te dificulta mantenerte en pie, evacúa de inmediato, sin esperar una alerta. Dirígete a terrenos elevados, a un punto de encuentro o a un área de seguridad. Consulta las <a href="https://www.senapred.cl/tsunami/" className="font-semibold text-primary underline underline-offset-4">recomendaciones de SENAPRED</a>.</p>
         </details>
       </section>
       <section className="mt-8 rounded-xl bg-neutral-50 p-5">

@@ -27,6 +27,35 @@ export function zonaSismica(latitud: number): ZonaSismica {
   return 'Zona Austral';
 }
 
+export function esReferenciaClaramenteChilena(referencia: string): boolean {
+  const texto = referencia
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (/\b(argentina|peru|bolivia)\b/.test(texto)) return false;
+  return /\bchile\b/.test(texto);
+}
+
+export function seleccionarSismoDestacado(eventos: SismoEvento[]): {
+  evento: SismoEvento | undefined;
+  coberturaUsgs: boolean;
+  usaEventoChilenoPosterior: boolean;
+} {
+  const [first] = eventos;
+  if (!first) {
+    return { evento: undefined, coberturaUsgs: false, usaEventoChilenoPosterior: false };
+  }
+  if (first.fuente !== 'USGS' || esReferenciaClaramenteChilena(first.referencia)) {
+    return { evento: first, coberturaUsgs: false, usaEventoChilenoPosterior: false };
+  }
+  const chileno = eventos.find((evento) => esReferenciaClaramenteChilena(evento.referencia));
+  return {
+    evento: chileno ?? first,
+    coberturaUsgs: !chileno,
+    usaEventoChilenoPosterior: Boolean(chileno),
+  };
+}
+
 export const MERCALLI_REFERENCIAL = [
   { magnitud: '1,0–2,9', intensidad: 'I', efecto: 'Generalmente imperceptible.' },
   { magnitud: '3,0–3,9', intensidad: 'III', efecto: 'Puede sentirse en interiores.' },

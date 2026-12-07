@@ -36,24 +36,27 @@ export default function SismosInteractiveList({ eventos, ahora }: { eventos: Sis
       </div>
       <p role="status" className="mb-2 text-sm text-neutral-600">{visibles.length ? 'Eventos mostrados: ' + visibles.length : 'Sin eventos para estos filtros.'}</p>
       {visibles.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-neutral-200" role="region" aria-label="Tabla de eventos recientes">
-          <table className="w-full divide-y divide-neutral-200 text-left text-sm">
-            <thead className="bg-neutral-50">
-              <tr>{['Hora de Santiago', 'Magnitud', 'Referencia y zona', 'Profundidad', 'Fuente'].map((label) => <th scope="col" key={label} className="px-3 py-3">{label}</th>)}</tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-100">
-              {visibles.map((evento) => (
-                <tr key={evento.fuente + evento.id}>
-                  <td className="px-3 py-3"><time dateTime={evento.fechaUtc}>{fechaSismo(evento.fechaUtc)}</time></td>
-                  <td className="whitespace-nowrap px-3 py-3 font-semibold">{evento.magnitud.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} {evento.tipoMagnitud}</td>
-                  <td className="px-3 py-3">{evento.referencia}<span className="block text-neutral-600">{evento.zona}</span></td>
-                  <td className="whitespace-nowrap px-3 py-3">{evento.profundidadKm.toLocaleString('es-CL')} km</td>
-                  <td className="px-3 py-3">{evento.fuente}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <>
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Región desplazable horizontalmente que requiere foco de teclado en Safari */}
+          <div className="overflow-x-auto rounded-xl border border-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900" tabIndex={0} role="region" aria-label="Tabla de eventos recientes">
+            <table className="w-full divide-y divide-neutral-200 text-left text-sm">
+              <thead className="bg-neutral-50">
+                <tr>{['Hora de Santiago', 'Magnitud', 'Referencia y zona', 'Profundidad', 'Fuente'].map((label) => <th scope="col" key={label} className="px-3 py-3">{label}</th>)}</tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-100">
+                {visibles.map((evento) => (
+                  <tr key={evento.fuente + evento.id}>
+                    <td className="px-3 py-3"><time dateTime={evento.fechaUtc}>{fechaSismo(evento.fechaUtc)}</time></td>
+                    <td className="whitespace-nowrap px-3 py-3 font-semibold">{evento.magnitud.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} {evento.tipoMagnitud}</td>
+                    <td className="px-3 py-3">{evento.referencia}<span className="block text-neutral-600">{evento.zona}</span></td>
+                    <td className="whitespace-nowrap px-3 py-3">{evento.profundidadKm.toLocaleString('es-CL')} km</td>
+                    <td className="px-3 py-3">{evento.fuente}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   );
