@@ -37,6 +37,11 @@ const footerLinks = {
     title: 'Recursos',
     icon: Layers,
     links: [
+      { href: '/bono-pad', label: 'Bonos PAD Fonasa' },
+      { href: '/tramites', label: 'Trámites y bonos Chile' },
+      { href: '/deposito-a-plazo', label: 'Depósitos a plazo' },
+      { href: '/peajes-chile', label: 'Peajes y TAG Chile' },
+      { href: '/salud', label: 'Salud y embarazo' },
       { href: '/valor-bencina-hoy', label: 'Valor bencina hoy' },
       { href: '/permiso-circulacion', label: 'Permiso por comuna 2027' },
       { href: '/mes/actual', label: 'Calendario del mes actual' },

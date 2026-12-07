@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import { bonoControlNino, bonoLogro, subsidioVivienda } from '../beneficios';
+import { plazosLeyKarin } from '../ley-karin';
+import { estimarTramo } from '../rsh';
+
+describe('Trámites', () => {
+  it('excluye fines de semana y feriados al derivar a la DT', () => {
+    expect(plazosLeyKarin('2026-05-19', ['2026-05-21']).derivacion).toBe('2026-05-25');
+    expect(plazosLeyKarin('2026-05-19', []).resguardo).toBe('2026-05-19');
+    expect(plazosLeyKarin('2026-05-19', [], '2026-05-22').remisionInforme).toBe('2026-05-26');
+    expect(() => plazosLeyKarin('2026-05-19', [], '2026-05-18')).toThrow();
+  });
+
+  it('distingue ingreso per cápita de equivalente y clasifica límites del escenario', () => {
+    expect(
+      estimarTramo(600000, 3, 2, [250000, 300000, 400000, 500000, 600000, 800000]),
+    ).toMatchObject({ perCapita: 200000, equivalente: 300000, tramo: 50 });
+    expect(estimarTramo(900000, 1, 1, [250000, 300000, 400000, 500000, 600000, 800000]).tramo).toBe(
+      100,
+    );
+  });
+
+  it('aplica requisitos y bordes de los beneficios de niñez', () => {
+    expect(bonoLogro(23, 5, 15, true, true)).toBe(85057);
+    expect(bonoLogro(23, 12, 30, true, true)).toBe(51036);
+    expect(bonoLogro(24, 5, 15, true, true)).toBe(0);
+    expect(bonoControlNino(5, true, true, true)).toBe(10000);
+    expect(bonoControlNino(6, true, true, true)).toBe(0);
+  });
+
+  it('separa ahorro DS1, DS19 y Topes RSH', () => {
+    expect(subsidioVivienda('ds1-2', 39, 80, false)).toMatchObject({ faltante: 1, rsh: true });
+    expect(subsidioVivienda('ds19-2', 40, 100, false)).toMatchObject({ faltante: 0, rsh: false });
+    expect(subsidioVivienda('ds1-3', 80, 100, false)).toMatchObject({
+      rsh: true,
+      requiereRevisionIngreso: true,
+    });
+    expect(subsidioVivienda('ds1-3', 80, 90, false)).toMatchObject({
+      rsh: true,
+      requiereRevisionIngreso: false,
+    });
+  });
+});

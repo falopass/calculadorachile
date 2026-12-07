@@ -59,18 +59,31 @@ function pathOf(url) {
   return parsed.pathname.replace(/\/$/, '') || '/';
 }
 
-const [{ calculators }, { articles, RETIRED_ARTICLE_REDIRECTS }, { guias }, { seoOverrides }] =
-  await Promise.all([
-    loadModule('src/data/calculators.ts'),
-    loadModule('src/data/articles.ts'),
-    loadModule('src/data/guias.ts'),
-    loadModule('src/data/seo-overrides.ts'),
-  ]);
+const [
+  { calculators },
+  { articles, RETIRED_ARTICLE_REDIRECTS },
+  { guias },
+  { seoOverrides },
+  { BONOS_PAD },
+  { BANCOS_DAP },
+  { RUTAS_PEAJES },
+  { SEMANAS_EMBARAZO },
+] = await Promise.all([
+  loadModule('src/data/calculators.ts'),
+  loadModule('src/data/articles.ts'),
+  loadModule('src/data/guias.ts'),
+  loadModule('src/data/seo-overrides.ts'),
+  loadModule('src/data/bonos-pad-fonasa.ts'),
+  loadModule('src/data/bancos-dap.ts'),
+  loadModule('src/data/peajes-chile.ts'),
+  loadModule('src/data/semanas-embarazo.ts'),
+]);
 const sitemapFiles = [
   'src/app/sitemap-pages.xml/route.ts',
   'src/app/sitemap-calculadoras.xml/route.ts',
   'src/app/sitemap-blog.xml/route.ts',
   'src/app/sitemap-guias.xml/route.ts',
+  'src/app/sitemap-salud-tramites.xml/route.ts',
 ];
 const entries = [];
 for (const file of sitemapFiles) {
@@ -115,11 +128,47 @@ const expectedPagePaths = [
   '/cookies',
   ...[...categories].map((category) => `/categoria/${category}`),
 ];
+const expectedSaludTramitesPaths = [
+  '/bono-pad',
+  '/deposito-a-plazo',
+  '/peajes-chile',
+  '/pase-tardio-tag',
+  '/restriccion-vehicular-santiago',
+  '/ley-karin-chile',
+  '/salud',
+  '/salud/calculadora-embarazo',
+  '/salud/calculadora-fecha-parto',
+  '/salud/calculadora-dias-fertiles',
+  '/salud/calculadora-deficit-calorico',
+  '/salud/calculadora-calorias-macros',
+  '/salud/calculadora-peso-ideal',
+  '/salud/calculadora-ciclos-sueno',
+  '/salud/calculadora-alcoholemia-chile',
+  '/salud/edad-perro-gato',
+  '/tramites',
+  '/tramites/simulador-tramo-rsh',
+  '/tramites/bono-logro-escolar',
+  '/tramites/bono-control-nino-sano',
+  '/tramites/subsidio-ds1-ds19',
+  '/finanzas',
+  '/finanzas/global-complementario',
+  '/finanzas/comisiones-mercadolibre',
+  '/finanzas/comisiones-transbank',
+  '/finanzas/comisiones-paypal-chile',
+  '/finanzas/impuesto-aduana-chile',
+  '/movilidad',
+  '/movilidad/tarifa-metro-bip',
+  ...BONOS_PAD.map(({ slug }) => `/bono-pad/${slug}`),
+  ...BANCOS_DAP.map(({ slug }) => `/deposito-a-plazo/${slug}`),
+  ...RUTAS_PEAJES.map(({ slug }) => `/peajes-chile/${slug}`),
+  ...SEMANAS_EMBARAZO.map(({ semana }) => `/salud/semanas-de-embarazo/${semana}`),
+];
 const expected = new Set([
   ...expectedPagePaths,
   ...expectedCalculatorPaths,
   ...expectedBlogPaths,
   ...expectedGuiaPaths,
+  ...expectedSaludTramitesPaths,
 ]);
 const missing = [...expected].filter((url) => !paths.has(url));
 const unexpected = [...paths].filter((url) => !expected.has(url));
