@@ -125,6 +125,7 @@ const expectedPagePaths = [
   ...[...categories].map((category) => `/categoria/${category}`),
 ];
 const expectedMasasPaths = [
+  '/ultimo-sismo-en-chile',
   '/astrologia',
   '/astrologia/carta-astral',
   '/astrologia/calculadora-ascendente',

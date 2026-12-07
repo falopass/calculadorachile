@@ -36,7 +36,7 @@ export default function SismosInteractiveList({ eventos, ahora }: { eventos: Sis
       </div>
       <p role="status" className="mb-2 text-sm text-neutral-600">{visibles.length ? 'Eventos mostrados: ' + visibles.length : 'Sin eventos para estos filtros.'}</p>
       {visibles.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-neutral-200" tabIndex={0} role="region" aria-label="Tabla de eventos recientes">
+        <div className="overflow-x-auto rounded-xl border border-neutral-200" role="region" aria-label="Tabla de eventos recientes">
           <table className="w-full divide-y divide-neutral-200 text-left text-sm">
             <thead className="bg-neutral-50">
               <tr>{['Hora de Santiago', 'Magnitud', 'Referencia y zona', 'Profundidad', 'Fuente'].map((label) => <th scope="col" key={label} className="px-3 py-3">{label}</th>)}</tr>

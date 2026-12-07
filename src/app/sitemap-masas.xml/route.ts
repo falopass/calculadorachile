@@ -5,6 +5,7 @@ import { renderUrlsetXml, SITEMAP_RESPONSE_HEADERS, SITE_URL } from '@/lib/seo/s
 export const revalidate = 3600;
 
 const rutas = [
+  '/ultimo-sismo-en-chile',
   '/astrologia',
   '/astrologia/carta-astral',
   '/astrologia/calculadora-ascendente',
