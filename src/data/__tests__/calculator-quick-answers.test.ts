@@ -477,7 +477,7 @@ describe('getQuickAnswer', () => {
     expect(fila1000[1]).toBe(formatCLP(Math.round(1000 * CTX.uf)));
     expect(fresca.lead.startsWith('Hoy 29-10-2026 la UF vale')).toBe(true);
     expect(fresca.example!.caption).toContain('UF del 29-10-2026');
-    expect(fresca.shortAnswers).toHaveLength(7);
+    expect(fresca.shortAnswers).toHaveLength(8);
     const fila1 = fresca.shortAnswers!.find((qa) => qa.question.includes('1 UF'))!;
     expect(fila1.answer).toContain('pesos chilenos');
     const fila3000 = fresca.shortAnswers!.find((qa) => qa.question.includes('3.000'))!;

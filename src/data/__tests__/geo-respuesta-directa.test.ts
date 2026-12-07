@@ -19,14 +19,16 @@ describe('E-016 respuesta directa: UTM', () => {
       href: 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm',
     });
     expect(qa!.h1).toBe('Valor UTM hoy en Chile: conversor UTM a pesos chilenos');
-    expect(qa!.shortAnswers![0].answer).toContain('1,5 UTM = $108.227');
-    expect(qa!.shortAnswers![0].answer).toContain('10 UTM = $721.510');
+    expect(qa!.shortAnswers![0].answer).toContain('$72.151');
+    expect(qa!.shortAnswers![1].answer).toContain('1,5 UTM = $108.227');
+    expect(qa!.shortAnswers![1].answer).toContain('10 UTM = $721.510');
   });
 
   it('sin UTM fresca el H1 ni el bloque 1/1,5/10 UTM muestran monto', () => {
     const qa = getQuickAnswer('utm-clp', { ...CTX, utmFresca: null });
     expect(qa!.h1).toBe('Valor UTM hoy en Chile: conversor UTM a pesos chilenos');
     expect(qa!.shortAnswers![0].answer).not.toMatch(/\$\s?\d/);
+    expect(qa!.shortAnswers![1].answer).not.toMatch(/\$\s?\d/);
   });
 
   it('noviembre 2026: rige del 1 al 30 y UTA $869.280', () => {
