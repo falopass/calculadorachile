@@ -2138,7 +2138,12 @@ export async function loadCalculationFn(
           precioVenta: coerceNumber(inputs.precioVenta, 0),
           rendimientoUrbano: coerceNumber(inputs.rendimientoUrbano, 0),
           emisionNox: coerceNumber(inputs.emisionNox, 0),
-          condicion: condicion === 'electrico' || condicion === 'exento' ? condicion : 'afecto',
+          condicion:
+            condicion === 'electrico' ||
+            condicion === 'exento' ||
+            condicion === 'taxi-devolucion'
+              ? condicion
+              : 'afecto',
           valorUTM: live?.valorUTM,
         });
         return calculadoraImpuestoVerdeAutosToResults(result);

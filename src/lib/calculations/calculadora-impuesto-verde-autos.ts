@@ -3,10 +3,11 @@
 // --------------------------------------------
 // Impuesto (UTM) = [(35 ÷ rendimiento urbano km/l) + (120 × g/km NOx)]
 //                  × (precio de venta con IVA × 0,00000006)
-// Fórmula publicada por el SII. Exentos: eléctricos, más de 9 asientos,
-// taxis (con devolución), camiones y camionetas de 2.000 kg o más de
-// carga útil, y camionetas menores que ingresan al activo inmovilizado
-// de un contribuyente de IVA.
+// Fórmula publicada por el SII. Exentos sin pago inicial: eléctricos,
+// más de 9 asientos, camiones y camionetas de 2.000 kg o más de carga
+// útil, y camionetas menores que ingresan al activo inmovilizado de un
+// contribuyente de IVA. Los taxis pagan al inscribir y luego solicitan
+// la devolución ante el SII.
 // ============================================
 
 import type { CalculatorResult } from '@/types/calculator';
@@ -16,7 +17,11 @@ export const SII_IMPUESTO_VERDE_FAQ_URL =
 export const SII_IMPUESTO_VERDE_URL = 'https://www.sii.cl/portales/reforma_tributaria/impuestoverde.html';
 export const UTM_REFERENCIA_DIC_2026 = 72802;
 
-export type CondicionImpuestoVerde = 'afecto' | 'electrico' | 'exento';
+export type CondicionImpuestoVerde =
+  | 'afecto'
+  | 'taxi-devolucion'
+  | 'electrico'
+  | 'exento';
 
 export interface CalculadoraImpuestoVerdeAutosInput {
   precioVenta: number;
@@ -42,14 +47,18 @@ export function calculateCalculadoraImpuestoVerdeAutos(
 ): CalculadoraImpuestoVerdeAutosResult {
   const valorUTM = input.valorUTM && input.valorUTM > 0 ? input.valorUTM : UTM_REFERENCIA_DIC_2026;
   const condicion: CondicionImpuestoVerde =
-    input.condicion === 'electrico' || input.condicion === 'exento' ? input.condicion : 'afecto';
+    input.condicion === 'electrico' ||
+    input.condicion === 'exento' ||
+    input.condicion === 'taxi-devolucion'
+      ? input.condicion
+      : 'afecto';
   const base = {
     condicion,
     valorUTM,
     componenteRendimiento: 0,
     componenteNox: 0,
   };
-  if (condicion !== 'afecto') {
+  if (condicion === 'electrico' || condicion === 'exento') {
     return { ...base, exento: true, impuestoUTM: 0, impuestoCLP: 0, porcentajePrecio: 0 };
   }
   if (!(input.precioVenta > 0)) throw new Error('Ingresa el precio de venta del vehículo con IVA.');
@@ -84,14 +93,28 @@ export function calculadoraImpuestoVerdeAutosToResults(
           text:
             r.condicion === 'electrico'
               ? 'Los vehículos eléctricos no pagan impuesto verde.'
-              : 'Exento según el art. 3 de la Ley 20.780 (más de 9 asientos, carga útil de 2.000 kg o más, taxis con devolución o activo inmovilizado de un contribuyente de IVA).',
+              : 'Exento sin pago inicial según el art. 3 de la Ley 20.780 (más de 9 asientos, carga útil de 2.000 kg o más, o activo inmovilizado de un contribuyente de IVA).',
           source: { name: 'SII — impuesto verde', url: SII_IMPUESTO_VERDE_URL },
         },
       },
     ];
   }
+  const esTaxiDevolucion = r.condicion === 'taxi-devolucion';
   return [
-    { label: 'Impuesto verde', value: r.impuestoCLP, format: 'CLP', highlight: true },
+    {
+      label: esTaxiDevolucion ? 'Impuesto verde inicial' : 'Impuesto verde',
+      value: r.impuestoCLP,
+      format: 'CLP',
+      highlight: true,
+      ...(esTaxiDevolucion
+        ? {
+            note: {
+              text: 'Los taxis pagan el impuesto verde en la primera inscripción y luego solicitan su devolución ante el SII conforme al art. 3 de la Ley 20.780.',
+              source: { name: 'SII — impuesto verde', url: SII_IMPUESTO_VERDE_URL },
+            },
+          }
+        : {}),
+    },
     {
       label: 'Impuesto verde en UTM',
       value: r.impuestoUTM,

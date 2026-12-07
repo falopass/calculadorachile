@@ -13042,6 +13042,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: '$15.000.000',
         required: true,
         min: 0,
+        visibleWhen: { inputId: 'condicion', value: ['afecto', 'taxi-devolucion'] },
       },
       {
         id: 'rendimientoUrbano',
@@ -13052,6 +13053,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         tooltip: 'Dato de homologación del 3CV; figura en la etiqueta de eficiencia energética.',
+        visibleWhen: { inputId: 'condicion', value: ['afecto', 'taxi-devolucion'] },
       },
       {
         id: 'emisionNox',
@@ -13063,6 +13065,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         max: 2,
+        visibleWhen: { inputId: 'condicion', value: ['afecto', 'taxi-devolucion'] },
       },
       {
         id: 'condicion',
@@ -13072,8 +13075,15 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 'afecto',
         options: [
           { value: 'afecto', label: 'Afecto (auto, SUV o camioneta liviana particular)' },
-          { value: 'electrico', label: 'Eléctrico (exento)' },
-          { value: 'exento', label: 'Otra exención legal (más de 9 asientos, carga ≥ 2.000 kg, taxi)' },
+          {
+            value: 'taxi-devolucion',
+            label: 'Taxi (paga al inscribir y luego solicita devolución al SII)',
+          },
+          { value: 'electrico', label: 'Eléctrico (exento sin pago inicial)' },
+          {
+            value: 'exento',
+            label: 'Otra exención legal directa (más de 9 asientos, carga ≥ 2.000 kg o activo inmovilizado IVA)',
+          },
         ],
       },
     ],
@@ -13096,7 +13106,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué vehículos están exentos de impuesto verde?',
         answer:
-          'Los 100 % eléctricos, los de más de 9 asientos, los camiones y camionetas con carga útil igual o superior a 2.000 kg, los taxis (vía devolución) y ciertas camionetas que ingresan al activo inmovilizado de contribuyentes de IVA.',
+          'Tienen exención sin pago inicial los 100 % eléctricos, los de más de 9 asientos, los camiones y camionetas con carga útil igual o superior a 2.000 kg y ciertas camionetas que ingresan al activo inmovilizado de contribuyentes de IVA. Los taxis pagan al inscribir y luego solicitan la devolución ante el SII.',
       },
     ],
   },
