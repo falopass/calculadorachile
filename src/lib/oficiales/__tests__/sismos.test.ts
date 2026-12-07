@@ -67,6 +67,16 @@ describe('sismos recientes', () => {
       usaEventoChilenoPosterior: false,
     });
 
+    const [sinLocalidad] = parseSismosGeoJson({
+      features: [{ ...usgs.features[0], properties: { ...usgs.features[0].properties, place: '' } }],
+    });
+    expect(esReferenciaClaramenteChilena(sinLocalidad.referencia)).toBe(false);
+    expect(seleccionarSismoDestacado([sinLocalidad])).toEqual({
+      evento: sinLocalidad,
+      coberturaUsgs: true,
+      usaEventoChilenoPosterior: false,
+    });
+
     const [eventoCsn] = parseSismosText(csn);
     expect(seleccionarSismoDestacado([eventoCsn])).toEqual({
       evento: eventoCsn,

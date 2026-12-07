@@ -23,7 +23,8 @@ export async function generateMetadata() {
   const seleccion = seleccionarSismoDestacado(list);
   const metadataTitle = seleccion.coberturaUsgs ? tituloCoberturaUsgs : title;
   const metadataDescription = seleccion.coberturaUsgs ? descripcionCoberturaUsgs : description;
-  return buildPageMetadata({ path, title: metadataTitle, description: metadataDescription, modifiedTime: list[0]?.fechaUtc });
+  const modifiedTime = seleccion.evento?.fechaUtc ?? list[0]?.fechaUtc;
+  return buildPageMetadata({ path, title: metadataTitle, description: metadataDescription, modifiedTime });
 }
 
 export default async function UltimoSismoPage() {
@@ -32,13 +33,17 @@ export default async function UltimoSismoPage() {
   const first = seleccion.evento;
   const pageTitle = seleccion.coberturaUsgs ? tituloCoberturaUsgs : title;
   const pageDescription = seleccion.coberturaUsgs ? descripcionCoberturaUsgs : description;
+  const dateModified = seleccion.evento?.fechaUtc ?? list[0]?.fechaUtc;
+  const pageBreadcrumbs = seleccion.coberturaUsgs
+    ? [{ name: 'Inicio', path: '/' }, { name: pageTitle }]
+    : breadcrumbs;
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <JsonLd data={[
-        webPageSchema({ url: absoluteUrl(path), name: pageTitle, description: pageDescription, dateModified: list[0]?.fechaUtc, speakableSelectors: ['#respuesta-directa', '#mediciones-sismo'] }),
-        breadcrumbSchema(breadcrumbs),
+        webPageSchema({ url: absoluteUrl(path), name: pageTitle, description: pageDescription, dateModified, speakableSelectors: ['#respuesta-directa', '#mediciones-sismo'] }),
+        breadcrumbSchema(pageBreadcrumbs),
       ]} />
-      <Breadcrumbs items={breadcrumbs.map(({ name, path }) => ({ label: name, href: path }))} />
+      <Breadcrumbs items={pageBreadcrumbs.map(({ name, path }) => ({ label: name, href: path }))} />
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{pageTitle}</h1>
       {first ? (
         <section className="mt-5 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 sm:p-7" aria-label={seleccion.coberturaUsgs ? tituloCoberturaUsgs : 'Último evento publicado'}>

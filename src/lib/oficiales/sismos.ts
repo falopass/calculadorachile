@@ -32,7 +32,7 @@ export function esReferenciaClaramenteChilena(referencia: string): boolean {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
-  if (/\b(argentina|peru|bolivia)\b/.test(texto)) return false;
+  if (/\b(argentina|peru|bolivia|frontera|border)\b/.test(texto)) return false;
   return /\bchile\b/.test(texto);
 }
 
@@ -118,7 +118,7 @@ export function parseSismosGeoJson(payload: unknown): SismoEvento[] {
     out.push({
       id, fechaUtc: fecha.toISOString(), magnitud: mag, profundidadKm, latitud, longitud,
       tipoMagnitud: typeof magType === 'string' ? magType : undefined,
-      referencia: typeof place === 'string' && place.trim() ? place : 'Área de consulta de Chile',
+      referencia: typeof place === 'string' && place.trim() ? place : 'Área de consulta regional (sin localidad informada)',
       fuente: 'USGS', zona: zonaSismica(latitud),
     });
   }
