@@ -23,9 +23,9 @@ const faq = [
       'Con Gratuidad en una institución adscrita no pagas brecha ni matrícula durante la duración nominal de la carrera. En cambio, el CAE (hasta 100 % del arancel de referencia), el Fondo Solidario (50 % a 100 % del arancel de referencia) y becas como la Bicentenario dejan la brecha y la matrícula como copago —salvo que la institución otorgue una beca interna o complementes con otro beneficio. Becas como Juan Gómez Millas o Nuevo Milenio cubren montos anuales fijos con tope.',
   },
   {
-    question: '¿Se puede cubrir la brecha con CAE más una beca del Mineduc?',
+    question: '¿Se puede cubrir la brecha combinando CAE con una beca o Fondo Solidario?',
     answer:
-      'No para superar el arancel de referencia con fondos fiscales: la suma de becas Mineduc y CAE tiene como tope el arancel de referencia de la carrera. La brecha sobre ese monto suele financiarse con recursos propios, becas internas de la universidad o créditos privados.',
+      'Sí. El CAE por sí solo financia hasta el arancel de referencia, pero la ficha oficial señala que puede complementar una beca de arancel o el Fondo Solidario hasta cubrir el valor real de la carrera. En la práctica, primero considera el saldo del arancel real que quede después de esos beneficios: el CAE puede financiarlo dentro de su propio tope; si el saldo supera ese tope, la diferencia restante sigue siendo copago. Este simulador calcula cada beneficio por separado; confirma la combinación final en la ficha oficial del CAE y en tu institución.',
   },
 ];
 
@@ -59,6 +59,14 @@ export default function ArancelReferenciaPage() {
           <li>
             <a className={textLinkClass} href="https://portal.beneficiosestudiantiles.cl/gratuidad">
               Requisitos de Gratuidad
+            </a>
+          </li>
+          <li>
+            <a
+              className={textLinkClass}
+              href="https://portal.beneficiosestudiantiles.cl/becas-y-creditos/credito-con-garantia-estatal-cae"
+            >
+              Ficha oficial del CAE en Beneficios Estudiantiles
             </a>
           </li>
           <li>

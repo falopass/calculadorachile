@@ -4,7 +4,9 @@ import {
   CURATED_CONVERSIONS,
   PREBUILT_CONVERSIONS,
   convert,
+  formatConversion,
   getConversionPair,
+  parseConversionRouteValue,
   parseConversionValue,
   type ConversionOptions,
 } from '../units';
@@ -70,6 +72,29 @@ describe('conversores universales', () => {
     expect(convert(eu, 26, { group: 'ninos' })).toBe(25);
     expect(convert(getConversionPair(usa.inverse)!, 42, { group: 'hombre' })).toBe(10);
     expect(convert(usa, 100)).toBeNull();
+  });
+
+  it('interpreta miles en formato chileno sin perder decimales ordinarios', () => {
+    expect(parseConversionValue('10.000')).toBe(10000);
+    expect(parseConversionValue('1.250.000')).toBe(1250000);
+    expect(parseConversionValue('10.000,5')).toBe(10000.5);
+    expect(parseConversionValue('0.001')).toBe(0.001);
+    expect(parseConversionValue('12.5')).toBe(12.5);
+    expect(parseConversionValue('12,5')).toBe(12.5);
+  });
+
+  it('conserva el punto decimal machine-readable de las rutas curadas', () => {
+    expect(parseConversionRouteValue('42.195')).toBe(42.195);
+  });
+
+  it('completa el flujo redondo entre metros y centímetros con formato chileno', () => {
+    const meters = getConversionPair('metros-a-cm')!;
+    const centimeters = getConversionPair(meters.inverse)!;
+    const result = convert(meters, 100)!;
+    expect(formatConversion(result)).toBe('10.000');
+    const pasted = parseConversionValue(formatConversion(result));
+    expect(pasted).toBe(10000);
+    expect(convert(centimeters, pasted!)).toBeCloseTo(100, 10);
   });
 
   it('valida valores y genera rutas curadas positivas y únicas', () => {

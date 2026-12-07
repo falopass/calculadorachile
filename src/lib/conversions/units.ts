@@ -180,10 +180,23 @@ export interface ConversionOptions {
   group?: ShoeGroup;
 }
 
-export function parseConversionValue(raw: string): number | null {
+function parsePlainConversionValue(raw: string): number | null {
   if (!/^\+?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(raw)) return null;
   const number = Number(raw.replace(',', '.'));
   return Number.isFinite(number) && number > 0 ? number : null;
+}
+
+export function parseConversionValue(raw: string): number | null {
+  const chileanThousands = /^[+-]?(\d{1,3})(?:\.\d{3})+(?:,\d+)?$/.exec(raw);
+  if (chileanThousands && Number(chileanThousands[1]) !== 0) {
+    const number = Number(raw.replace(/\./g, '').replace(',', '.'));
+    return Number.isFinite(number) && number > 0 ? number : null;
+  }
+  return parsePlainConversionValue(raw);
+}
+
+export function parseConversionRouteValue(raw: string): number | null {
+  return parsePlainConversionValue(raw);
 }
 
 export function getShoeMatches(pair: ConversionPair, value: number, group: ShoeGroup) {

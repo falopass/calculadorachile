@@ -6,7 +6,7 @@ import {
   formatConversion,
   getConversionPair,
   lowercaseFirstLetter,
-  parseConversionValue,
+  parseConversionRouteValue,
   PREBUILT_CONVERSIONS,
 } from '@/lib/conversions/units';
 import { buildPageMetadata } from '@/lib/seo/metadata';
@@ -26,7 +26,7 @@ export function generateStaticParams() {
 async function getPage(params: Props['params']) {
   const { par, valor } = await params;
   const pair = getConversionPair(par);
-  const value = parseConversionValue(valor);
+  const value = parseConversionRouteValue(valor);
   if (!pair || value === null) notFound();
   const parent = '/conversor/' + pair.slug;
   const path = parent + '/' + encodeURIComponent(valor);

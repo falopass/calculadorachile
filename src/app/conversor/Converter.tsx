@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import {
   conversionFactor,
   convert,
@@ -43,6 +43,14 @@ export default function Converter({
     }
     return 'hombre';
   });
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const copyTimeout = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeout.current !== null) window.clearTimeout(copyTimeout.current);
+    };
+  }, []);
 
   const trimmed = rawValue.trim();
   const zero = /^\+?(?:0+(?:[.,]0*)?|[.,]0+)$/.test(trimmed);
@@ -55,6 +63,19 @@ export default function Converter({
   function swap() {
     setRawValue(result === null ? '' : String(result).replace('.', ','));
     setReverse(!reverse);
+  }
+
+  async function copyResult() {
+    if (result === null) return;
+    if (copyTimeout.current !== null) window.clearTimeout(copyTimeout.current);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Copia no disponible');
+      await navigator.clipboard.writeText(String(result).replace('.', ','));
+      setCopyStatus('success');
+      copyTimeout.current = window.setTimeout(() => setCopyStatus('idle'), 2000);
+    } catch {
+      setCopyStatus('error');
+    }
   }
 
   return (
@@ -80,11 +101,12 @@ export default function Converter({
             Invertir a {lowercaseFirstLetter(active.to[0])} → {lowercaseFirstLetter(active.from[0])}
           </button>
         </div>
-        <div aria-live="polite" className="min-w-0 rounded-xl bg-[var(--accent-muted)] p-4">
+        <div className="min-w-0 rounded-xl bg-[var(--accent-muted)] p-4">
           <p className="text-sm font-semibold">
             {active.to[0]} ({active.to[1]})
           </p>
           <output
+            aria-live="polite"
             htmlFor={id + '-value'}
             className="mt-1 block break-words font-mono text-xl font-semibold tabular-nums sm:text-2xl"
           >
@@ -115,6 +137,31 @@ export default function Converter({
                       ? 'Talla fuera de la tabla.'
                       : 'Resultado fuera de rango.'}
           </output>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              className="btn-secondary min-h-11 px-4"
+              disabled={result === null}
+              aria-describedby={id + '-copy-status'}
+              onClick={copyResult}
+            >
+              Copiar número
+            </button>
+            <p
+              id={id + '-copy-status'}
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              className={`min-h-5 text-sm ${
+                copyStatus === 'error'
+                  ? 'text-[var(--error)]'
+                  : 'text-[var(--foreground-secondary)]'
+              }`}
+            >
+              {copyStatus === 'success' && 'Copiado'}
+              {copyStatus === 'error' && 'No se pudo copiar.'}
+            </p>
+          </div>
         </div>
         {active.kind === 'dpi' && (
           <label className="text-sm font-semibold">

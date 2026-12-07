@@ -23,7 +23,7 @@ const faq = [
   {
     question: '¿Tengo que postular a la BAES?',
     answer:
-      'No se postula por separado: Junaeb asigna automáticamente la BAES a estudiantes que obtienen Gratuidad, becas de arancel del Mineduc o CAE y pertenecen a los deciles socioeconómicos elegibles (1 al 6, acreditados mediante FUAS y Registro Social de Hogares).',
+      'No se postula por separado: Junaeb asigna automáticamente la BAES a estudiantes que obtienen Gratuidad, becas de arancel del Mineduc, Fondo Solidario de Crédito Universitario o CAE y pertenecen a los deciles socioeconómicos elegibles (1 al 6, acreditados mediante FUAS y Registro Social de Hogares).',
   },
   {
     question: '¿Dónde se puede usar la BAES y qué productos restringe?',

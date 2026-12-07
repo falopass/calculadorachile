@@ -13,8 +13,8 @@ export default function RequisitosRevision() {
           ruta.
         </li>
         <li>
-          <strong>Permiso de circulación anterior:</strong> exigido para verificar antecedentes del
-          vehículo, salvo que sea un auto nuevo en su primera revisión.
+          <strong>Permiso de circulación anterior:</strong> se solicita solo si hace falta
+          información que no figura en los demás documentos; no se exige a vehículos nuevos.
         </li>
         <li>
           <strong>Certificado de revisión técnica y de emisiones anteriores:</strong> si extraviaste
