@@ -37,6 +37,10 @@ const footerLinks = {
     title: 'Recursos',
     icon: Layers,
     links: [
+      { href: '/codigo-postal', label: 'Códigos postales' },
+      { href: '/revision-tecnica', label: 'Revisión técnica PRT' },
+      { href: '/conversor', label: 'Conversor de unidades' },
+      { href: '/puntajes-de-corte', label: 'Puntajes de corte PAES' },
       { href: '/valor-bencina-hoy', label: 'Valor bencina hoy' },
       { href: '/permiso-circulacion', label: 'Permiso por comuna 2027' },
       { href: '/mes/actual', label: 'Calendario del mes actual' },
