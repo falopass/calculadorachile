@@ -65,6 +65,8 @@ const [
   { guias },
   { seoOverrides },
   { UTILIDADES_PATHS },
+  { ANIMALES_CHINOS },
+  { MESES_ZODIACO },
   { COMUNAS_POSTALES },
   { PLANTAS_REVISION_TECNICA },
   { CONVERSION_PAIRS, CURATED_CONVERSIONS },
@@ -75,6 +77,8 @@ const [
   loadModule('src/data/guias.ts'),
   loadModule('src/data/seo-overrides.ts'),
   loadModule('src/app/sitemap-utilidades.xml/paths.ts'),
+  loadModule('src/lib/astrologia/horoscopo-chino.ts'),
+  loadModule('src/lib/astrologia/zodiaco.ts'),
   loadModule('src/data/codigos-postales-chile.ts'),
   loadModule('src/data/plantas-revision-tecnica.ts'),
   loadModule('src/lib/conversions/units.ts'),
@@ -88,6 +92,7 @@ const sitemapFiles = [
   'src/app/sitemap-utilidades.xml/route.ts',
   'src/app/sitemap-territorio.xml/route.ts',
   'src/app/sitemap-conversores.xml/route.ts',
+  'src/app/sitemap-masas.xml/route.ts',
 ];
 const entries = [];
 for (const file of sitemapFiles) {
@@ -145,6 +150,19 @@ const expectedTerritorioConversoresPaths = [
   '/educacion/beca-baes',
   '/educacion/arancel-referencia',
 ];
+const expectedMasasPaths = [
+  '/ultimo-sismo-en-chile',
+  '/astrologia',
+  '/astrologia/carta-astral',
+  '/astrologia/calculadora-ascendente',
+  '/astrologia/numerologia',
+  ...MESES_ZODIACO.map((mes) => `/astrologia/signo-zodiacal/${mes}`),
+  ...ANIMALES_CHINOS.map(({ slug }) => `/astrologia/horoscopo-chino/${slug}`),
+  '/loterias',
+  '/loterias/loto',
+  '/loterias/kino',
+  '/loterias/probabilidades-impuesto-premios',
+];
 const expected = new Set([
   ...expectedPagePaths,
   ...expectedCalculatorPaths,
@@ -152,6 +170,7 @@ const expected = new Set([
   ...expectedGuiaPaths,
   ...UTILIDADES_PATHS,
   ...expectedTerritorioConversoresPaths,
+  ...expectedMasasPaths,
 ]);
 const missing = [...expected].filter((url) => !paths.has(url));
 const unexpected = [...paths].filter((url) => !expected.has(url));

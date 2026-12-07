@@ -57,6 +57,7 @@ export async function GET() {
     { loc: `${SITE_URL}/sitemap-utilidades.xml` },
     { loc: `${SITE_URL}/sitemap-territorio.xml` },
     { loc: `${SITE_URL}/sitemap-conversores.xml` },
+    { loc: `${SITE_URL}/sitemap-masas.xml` },
   ]);
 
   return new Response(xml, {
