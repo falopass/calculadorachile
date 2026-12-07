@@ -58,6 +58,7 @@ export async function GET() {
     { loc: `${SITE_URL}/sitemap-territorio.xml` },
     { loc: `${SITE_URL}/sitemap-conversores.xml` },
     { loc: `${SITE_URL}/sitemap-masas.xml` },
+    { loc: `${SITE_URL}/sitemap-salud-tramites.xml` },
   ]);
 
   return new Response(xml, {
