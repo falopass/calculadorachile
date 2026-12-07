@@ -43,7 +43,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
   it.each([
     ['calculadora-sueldo-part-time', /Sueldo part time 20 y 30 horas/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
-    ['calculadora-uf-clp', /1 UF a pesos chilenos/],
+    ['calculadora-uf-clp', /Convertidor UF a pesos: valor UF Chile hoy/],
     ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo 2026: \$553\.553 bruto =/],
     ['calculadora-iva', /Calculadora IVA 2026–27: agregar o quitar 19%/],
     ['calculadora-utm-clp', /UTM \w+ 2026: \$[\d.]+ \| UTM a pesos/],
