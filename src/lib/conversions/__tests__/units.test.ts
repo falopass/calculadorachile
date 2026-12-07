@@ -77,7 +77,9 @@ describe('conversores universales', () => {
 
   it('interpreta miles inequívocos en formato chileno sin perder decimales ordinarios', () => {
     expect(parseConversionValue('1.250.000')).toBe(1250000);
+    expect(parseConversionValue('01.250.000')).toBe(1250000);
     expect(parseConversionValue('10.000,5')).toBe(10000.5);
+    expect(parseConversionValue('01.250,5')).toBe(1250.5);
     expect(parseConversionValue('0.001')).toBe(0.001);
     expect(parseConversionValue('12.5')).toBe(12.5);
     expect(parseConversionValue('12,5')).toBe(12.5);
@@ -100,7 +102,15 @@ describe('conversores universales', () => {
       decimalInput: '10,000',
       thousandsInput: '10000',
     });
+    expect(parseConversionValue('01.250')).toBeNull();
+    expect(getAmbiguousDotValue('01.250')).toEqual({
+      decimal: 1.25,
+      thousands: 1250,
+      decimalInput: '1,250',
+      thousandsInput: '1250',
+    });
     expect(getAmbiguousDotValue('0.001')).toBeNull();
+    expect(getAmbiguousDotValue('00.001')).toBeNull();
     expect(getAmbiguousDotValue('1.250.000')).toBeNull();
   });
 

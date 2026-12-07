@@ -180,8 +180,8 @@ export interface ConversionOptions {
   group?: ShoeGroup;
 }
 
-const UNAMBIGUOUS_CHILEAN_THOUSANDS = /^\+?[1-9]\d{0,2}(?:(?:\.\d{3}){2,}(?:,\d+)?|\.\d{3},\d+)$/;
-const AMBIGUOUS_DOT_VALUE = /^\+?([1-9]\d{0,2})\.(\d{3})$/;
+const UNAMBIGUOUS_CHILEAN_THOUSANDS = /^\+?(?!0+\.)\d{1,3}(?:(?:\.\d{3}){2,}(?:,\d+)?|\.\d{3},\d+)$/;
+const AMBIGUOUS_DOT_VALUE = /^\+?(?!0+\.)(\d{1,3})\.(\d{3})$/;
 
 export interface AmbiguousDotValue {
   decimal: number;
@@ -206,8 +206,8 @@ export function getAmbiguousDotValue(raw: string): AmbiguousDotValue | null {
   return {
     decimal,
     thousands,
-    decimalInput: `${left},${right}`,
-    thousandsInput: `${left}${right}`,
+    decimalInput: `${Number(left)},${right}`,
+    thousandsInput: String(thousands),
   };
 }
 
