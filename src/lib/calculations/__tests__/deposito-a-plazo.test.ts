@@ -88,6 +88,19 @@ describe('calculateDepositoAPlazo', () => {
     expect(r.interesesGanadosUF).toBeCloseTo(0.5, 2);
   });
 
+  it('conserva la precisión exacta de intereses pequeños en UF sin cambiar los campos históricos', () => {
+    const r = calculateDepositoAPlazo({
+      monto: 0.25,
+      moneda: 'UF',
+      tasaPeriodo: 1.5,
+      tipoTasa: 'anual',
+      plazoDias: 90,
+      valorUF: UF_TEST,
+    });
+    expect(r.interesExacto).toBeCloseTo(0.0009375, 8);
+    expect(r.montoFinalExacto).toBeCloseTo(0.2509375, 8);
+  });
+
   it('depósito en CLP también reporta los equivalentes en UF', () => {
     const r = calculateDepositoAPlazo({
       monto: 3_900_000,
@@ -148,11 +161,7 @@ describe('calculateDepositoAPlazo', () => {
       tipoTasa: 'mensual' as const,
       plazoDias: 30,
     };
-    expect(() =>
-      calculateDepositoAPlazo({ ...base, renovaciones: -1 }),
-    ).toThrow(/renovaciones/i);
-    expect(() =>
-      calculateDepositoAPlazo({ ...base, renovaciones: 0.5 }),
-    ).toThrow(/renovaciones/i);
+    expect(() => calculateDepositoAPlazo({ ...base, renovaciones: -1 })).toThrow(/renovaciones/i);
+    expect(() => calculateDepositoAPlazo({ ...base, renovaciones: 0.5 })).toThrow(/renovaciones/i);
   });
 });

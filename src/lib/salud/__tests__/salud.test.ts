@@ -7,6 +7,7 @@ import {
   fertilidad,
   horasSueno,
   pesoReferencia,
+  bordeUmbralAlcohol,
   umbralAlcohol,
 } from '../salud';
 
@@ -53,6 +54,20 @@ describe('Herramientas de salud', () => {
     expect(umbralAlcohol(0.3)).toBe('Hasta 0,3 g/L en la estimación');
     expect(umbralAlcohol(0.3001)).toContain('influencia');
     expect(umbralAlcohol(0.8)).toContain('ebriedad');
+  });
+
+  it('explicita los bordes que el redondeo visual cruzaría sin cambiar la clasificación exacta', () => {
+    expect(umbralAlcohol(0.7995)).toContain('influencia');
+    expect(bordeUmbralAlcohol(0.7995)).toEqual({
+      umbral: 0.8,
+      texto: 'Estimación justo por debajo de 0,8 g/L',
+    });
+    expect(umbralAlcohol(0.30001)).toContain('influencia');
+    expect(bordeUmbralAlcohol(0.30001)).toEqual({
+      umbral: 0.3,
+      texto: 'Estimación justo sobre 0,3 g/L',
+    });
+    expect(bordeUmbralAlcohol(0.8)).toBeNull();
   });
 
   it('distingue el modelo canino de la equivalencia felina', () => {

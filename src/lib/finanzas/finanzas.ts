@@ -71,15 +71,18 @@ export function aduana(
   tipoCambio: number,
   ivaPagado: boolean,
   arancel = 6,
+  fleteSeguroEnMismaOperacion = true,
 ) {
-  const baseUSD = valor + envio + seguro;
-  const cif = baseUSD * tipoCambio;
-  const ventaRemotaBajoValor = Math.round(baseUSD * 100) <= 50000;
+  const valorOperacion = fleteSeguroEnMismaOperacion ? valor + envio + seguro : valor;
+  const cifUSD = valor + envio + seguro;
+  const cif = cifUSD * tipoCambio;
+  const ventaRemotaBajoValor = Math.round(valorOperacion * 100) <= 50000;
   const exencion = ventaRemotaBajoValor && ivaPagado;
   const derecho = ventaRemotaBajoValor ? 0 : (cif * arancel) / 100;
   const iva = exencion ? 0 : (cif + derecho) * (IVA.tasa / 100);
-  const ivaCompra = exencion ? cif * (IVA.tasa / 100) : 0;
+  const ivaCompra = exencion ? valorOperacion * tipoCambio * (IVA.tasa / 100) : 0;
   return {
+    valorOperacion,
     cif,
     derecho,
     iva,

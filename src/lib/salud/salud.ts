@@ -115,6 +115,17 @@ export function umbralAlcohol(gramosLitro: number) {
   return 'Hasta 0,3 g/L en la estimación';
 }
 
+export function bordeUmbralAlcohol(
+  gramosLitro: number,
+): { umbral: 0.3 | 0.8; texto: string } | null {
+  const redondeado = Number(gramosLitro.toFixed(1));
+  if (umbralAlcohol(redondeado) === umbralAlcohol(gramosLitro)) return null;
+  const umbral = redondeado >= 0.8 ? 0.8 : 0.3;
+  const etiqueta = umbral === 0.8 ? '0,8' : '0,3';
+  const posicion = gramosLitro < umbral ? 'por debajo' : 'sobre';
+  return { umbral, texto: `Estimación justo ${posicion} de ${etiqueta} g/L` };
+}
+
 export function edadMascota(
   edad: number,
   especie: 'gato' | 'perro',

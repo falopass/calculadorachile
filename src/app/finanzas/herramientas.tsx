@@ -11,7 +11,7 @@ import {
   valor,
 } from '@/app/tramites/_components/formulario';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
-import { UF } from '@/lib/values/constants';
+import { useLiveUFInput } from '@/lib/hooks/useLiveUFInput';
 import {
   aduana,
   globalComplementario,
@@ -144,6 +144,7 @@ function MercadoLibre() {
 function Transbank() {
   const [canal, setCanal] = useState<'webpay' | 'pos'>('webpay');
   const [medio, setMedio] = useState<'credito' | 'debito' | 'prepago'>('credito');
+  const ufInput = useLiveUFInput();
   return (
     <Formulario
       resolver={(datos) => {
@@ -209,11 +210,12 @@ function Transbank() {
       />
       <Numero
         nombre="uf"
-        label="Valor UF usado (CLP)"
-        inicial={UF.valor}
+        label={ufInput.etiquetaUF}
         min={1}
         max={200000}
         paso="any"
+        valor={ufInput.valorUF}
+        alCambiar={ufInput.alCambiarUF}
       />
     </Formulario>
   );
@@ -318,10 +320,18 @@ export function HerramientasFinanzas({ tipo }: { tipo: HerramientaFinanzas }) {
           cifra(datos, 'cambio'),
           datos.has('pagado'),
           cifra(datos, 'arancel'),
+          datos.has('mismaOperacion'),
         );
         return (
           <Resultado
             filas={[
+              [
+                'Valor de la operación evaluada en el tope de USD 500',
+                `USD ${r.valorOperacion.toLocaleString('es-CL', {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}`,
+              ],
               ['Valor CIF (producto + envío + seguro)', formatCLP(r.cif)],
               ['Derecho ad valorem (arancel 6% sobre USD 500)', formatCLP(r.derecho)],
               ['IVA 19% pagado en la plataforma', formatCLP(r.ivaCompra)],
@@ -361,6 +371,11 @@ export function HerramientasFinanzas({ tipo }: { tipo: HerramientaFinanzas }) {
         inicial={6}
         max={100}
         paso="any"
+      />
+      <Casilla
+        nombre="mismaOperacion"
+        label="Flete y seguro cobrados por la misma plataforma en la compra"
+        inicial
       />
       <Casilla
         nombre="pagado"

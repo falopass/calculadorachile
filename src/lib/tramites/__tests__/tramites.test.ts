@@ -5,10 +5,46 @@ import { estimarTramo } from '../rsh';
 
 describe('Trámites', () => {
   it('excluye fines de semana y feriados al derivar a la DT', () => {
-    expect(plazosLeyKarin('2026-05-19', ['2026-05-21']).derivacion).toBe('2026-05-25');
-    expect(plazosLeyKarin('2026-05-19', []).resguardo).toBe('2026-05-19');
-    expect(plazosLeyKarin('2026-05-19', [], '2026-05-22').remisionInforme).toBe('2026-05-26');
-    expect(() => plazosLeyKarin('2026-05-19', [], '2026-05-18')).toThrow();
+    expect(
+      plazosLeyKarin({
+        denuncia: '2026-05-19',
+        escenario: 'dt-derivada',
+        feriados: ['2026-05-21'],
+      }).derivacion,
+    ).toBe('2026-05-25');
+    expect(
+      plazosLeyKarin({ denuncia: '2026-05-19', escenario: 'interna', feriados: [] }).resguardo,
+    ).toBe('2026-05-19');
+    expect(
+      plazosLeyKarin({
+        denuncia: '2026-05-19',
+        escenario: 'interna',
+        feriados: [],
+        finInvestigacion: '2026-05-22',
+      }).remisionInforme,
+    ).toBe('2026-05-26');
+    expect(() =>
+      plazosLeyKarin({
+        denuncia: '2026-05-19',
+        escenario: 'interna',
+        feriados: [],
+        finInvestigacion: '2026-05-18',
+      }),
+    ).toThrow();
+  });
+
+  it('parte la investigación derivada desde la recepción en la DT sin mover el cómputo de derivación', () => {
+    const r = plazosLeyKarin({
+      denuncia: '2026-12-07',
+      escenario: 'dt-derivada',
+      feriados: [],
+      fechaRecepcionDT: '2026-12-10',
+    });
+    expect(r.inicioDerivacion).toBe('2026-12-07');
+    expect(r.derivacion).toBe('2026-12-11');
+    expect(r.inicioInvestigacion).toBe('2026-12-10');
+    expect(r.investigacion).toBe('2027-01-25');
+    expect(r.investigacionEstimada).toBe(false);
   });
 
   it('distingue ingreso per cápita de equivalente y clasifica límites del escenario', () => {

@@ -85,8 +85,12 @@ export const FICHAS_FINANZAS = {
     fuentes: [
       { label: 'SII · IVA a las compras remotas', href: 'https://www.sii.cl/vat/faq1_esp.html' },
       {
-        label: 'SII · Cobro en plataforma y en Aduanas',
-        href: 'https://www.sii.cl/noticias/2025/220925noti01pcr.htm',
+        label: 'SII · Circular 39 de 2025',
+        href: 'https://www.sii.cl/normativa_legislacion/circulares/2025/circu39.pdf',
+      },
+      {
+        label: 'BCN · DL 825, artículo 4',
+        href: 'https://www.bcn.cl/leychile/navegar?idNorma=6369',
       },
     ],
   },

@@ -24,6 +24,7 @@ import {
   horasSueno,
   pesoReferencia,
   TRAGOS,
+  bordeUmbralAlcohol,
   umbralAlcohol,
   type MetodoEmbarazo,
   type SexoFormula,
@@ -179,6 +180,7 @@ function Alcohol() {
           cifra(datos, 'factor'),
           cifra(datos, 'horas'),
         );
+        const borde = bordeUmbralAlcohol(estimacion);
         return (
           <>
             <Resultado
@@ -188,6 +190,7 @@ function Alcohol() {
                   'Concentración teórica',
                   `${estimacion.toLocaleString('es-CL', { maximumFractionDigits: 3 })} g/L`,
                 ],
+                ...(borde ? [['Precisión frente al umbral', borde.texto] as const] : []),
                 ['Lectura del umbral legal', umbralAlcohol(estimacion)],
               ]}
             />

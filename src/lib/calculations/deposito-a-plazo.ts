@@ -55,6 +55,10 @@ export interface DepositoAPlazoResult {
   montoInicialUF: number;
   interesesGanadosUF: number;
   montoFinalUF: number;
+  /** Interés exacto en la moneda del depósito, sin redondeo de presentación ni conversión. */
+  interesExacto?: number;
+  /** Monto final exacto en la moneda del depósito, sin redondeo de presentación ni conversión. */
+  montoFinalExacto?: number;
 }
 
 /** Plazo mínimo de un depósito a plazo según la oferta habitual de los bancos. */
@@ -74,9 +78,7 @@ const PLAZO_MINIMO_DIAS = 7;
  * la oferta de su banco: no incluye impuestos, comisiones ni diferencias
  * de días efectivos entre meses.
  */
-export function calculateDepositoAPlazo(
-  input: DepositoAPlazoInput,
-): DepositoAPlazoResult {
+export function calculateDepositoAPlazo(input: DepositoAPlazoInput): DepositoAPlazoResult {
   const { monto, moneda, tasaPeriodo, tipoTasa, plazoDias } = input;
   const renovaciones = input.renovaciones ?? 0;
   const valorUF = input.valorUF ?? UF.valor;
@@ -97,9 +99,7 @@ export function calculateDepositoAPlazo(
     throw new Error('El plazo mínimo de un depósito a plazo es de 7 días.');
   }
   if (!Number.isInteger(renovaciones) || renovaciones < 0) {
-    throw new Error(
-      'Las renovaciones deben ser un número entero mayor o igual a 0.',
-    );
+    throw new Error('Las renovaciones deben ser un número entero mayor o igual a 0.');
   }
   if (!Number.isFinite(valorUF) || valorUF <= 0) {
     throw new Error('Valor de UF inválido. Actualiza la página e intenta de nuevo.');
@@ -121,6 +121,8 @@ export function calculateDepositoAPlazo(
   const montoInicialUF = moneda === 'UF' ? monto : montoInicialCLP / valorUF;
   const montoFinalUF = montoFinalCLP / valorUF;
   const interesesGanadosUF = montoFinalUF - montoInicialUF;
+  const montoFinalExacto = monto * factor;
+  const interesExacto = montoFinalExacto - monto;
 
   return {
     monto,
@@ -140,15 +142,15 @@ export function calculateDepositoAPlazo(
     montoInicialUF: Math.round(montoInicialUF * 100) / 100,
     interesesGanadosUF: Math.round(interesesGanadosUF * 100) / 100,
     montoFinalUF: Math.round(montoFinalUF * 100) / 100,
+    interesExacto,
+    montoFinalExacto,
   };
 }
 
 /**
  * Convierte el resultado a formato de CalculatorResult[]
  */
-export function depositoAPlazoToResults(
-  result: DepositoAPlazoResult,
-): CalculatorResult[] {
+export function depositoAPlazoToResults(result: DepositoAPlazoResult): CalculatorResult[] {
   const results: CalculatorResult[] = [
     {
       label: 'Monto Final',

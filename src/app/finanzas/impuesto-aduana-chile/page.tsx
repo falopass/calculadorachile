@@ -12,8 +12,9 @@ export default function Page() {
       <HerramientasFinanzas tipo="aduana" />
       <div className="max-w-3xl space-y-3 leading-relaxed">
         <p>
-          Con la entrada en vigencia de la <strong>Ley 21.713 (Ley de Cumplimiento Tributario)</strong>{' '}
-          el 25 de octubre de 2025, se eliminó la antigua exención de USD 41: hoy{' '}
+          Con la entrada en vigencia de la{' '}
+          <strong>Ley 21.713 (Ley de Cumplimiento Tributario)</strong> el 25 de octubre de 2025, se
+          eliminó la antigua exención de USD 41: hoy{' '}
           <strong>todas las compras de bienes desde el extranjero pagan 19% de IVA</strong>, sin
           importar si cuestan USD 5 o USD 400.
         </p>
@@ -43,7 +44,8 @@ export default function Page() {
         </details>
         <details className="border-b border-slate-200 py-3">
           <summary className="min-h-6 cursor-pointer font-medium">
-            ¿Si AliExpress, Shein o Amazon ya me cobró el 19% de IVA, me volverán a cobrar en Aduanas?
+            ¿Si AliExpress, Shein o Amazon ya me cobró el 19% de IVA, me volverán a cobrar en
+            Aduanas?
           </summary>
           <p className="mt-2 leading-relaxed">
             No debería existir doble cobro en compras elegibles de hasta USD 500 cuando el comercio
@@ -56,10 +58,11 @@ export default function Page() {
             ¿El flete y el seguro cuentan para el tope de USD 500?
           </summary>
           <p className="mt-2 leading-relaxed">
-            Sí: Aduanas evalúa la operación incluyendo el precio del bien y los cargos accesorios
-            asociados (envío y seguro, es decir, base CIF). Además, ten presente que los couriers
-            privados pueden cobrar tarifas propias de gestión aduanera aparte de los impuestos
-            fiscales.
+            Solo cuentan cuando la misma plataforma o vendedor remoto los cobra en la operación de
+            compra. Si contratas el flete o el seguro por separado, no se suman al tope de USD 500
+            del régimen de plataforma inscrita, aunque sí integran el valor CIF cuando corresponde
+            aplicar el régimen general de Aduanas. Además, los couriers privados pueden cobrar
+            tarifas propias de gestión aduanera aparte de los impuestos fiscales.
           </p>
         </details>
       </section>

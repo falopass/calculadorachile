@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, type ChangeEvent, type ReactNode } from 'react';
 
 export const claseCampo =
   'block min-h-11 w-full rounded-lg border border-slate-500 bg-white px-3 py-2 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700';
@@ -21,6 +21,8 @@ export function Numero({
   min = 0,
   max,
   paso = 1,
+  valor,
+  alCambiar,
 }: {
   nombre: string;
   label: string;
@@ -28,6 +30,8 @@ export function Numero({
   min?: number;
   max?: number;
   paso?: number | 'any';
+  valor?: string;
+  alCambiar?: (valor: string) => void;
 }) {
   return (
     <Campo label={label}>
@@ -35,7 +39,12 @@ export function Numero({
         className={claseCampo}
         name={nombre}
         type="number"
-        defaultValue={inicial}
+        {...(valor === undefined
+          ? { defaultValue: inicial }
+          : {
+              value: valor,
+              onChange: (evento: ChangeEvent<HTMLInputElement>) => alCambiar?.(evento.target.value),
+            })}
         min={min}
         max={max}
         step={paso}
@@ -89,10 +98,23 @@ export function Opcion({
   );
 }
 
-export function Casilla({ nombre, label }: { nombre: string; label: string }) {
+export function Casilla({
+  nombre,
+  label,
+  inicial = false,
+}: {
+  nombre: string;
+  label: string;
+  inicial?: boolean;
+}) {
   return (
     <label className="flex min-h-11 items-center gap-3 text-sm">
-      <input className="h-5 w-5 shrink-0 accent-blue-700" type="checkbox" name={nombre} />
+      <input
+        className="h-5 w-5 shrink-0 accent-blue-700"
+        type="checkbox"
+        name={nombre}
+        defaultChecked={inicial}
+      />
       {label}
     </label>
   );

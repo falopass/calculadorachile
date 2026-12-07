@@ -43,7 +43,9 @@ export default function LeyKarinPage() {
           Conforme al Decreto N.° 21 y la doctrina de la Dirección del Trabajo, estos plazos se
           cuentan en <strong>días hábiles administrativos</strong> (lunes a viernes, excluyendo
           sábados, domingos y festivos). Tanto la investigación interna como el pronunciamiento de
-          la DT cuentan con un límite de <strong>30 días hábiles</strong>. Recibido el
+          la DT cuentan con un límite de <strong>30 días hábiles</strong>. Si el empleador deriva la
+          denuncia, el plazo de investigación de la DT se cuenta desde la recepción de esa
+          derivación en el servicio, no desde la recepción inicial en la empresa. Recibido el
           pronunciamiento (o vencido el plazo de la DT), el empleador dispone de{' '}
           <strong>15 días corridos</strong> para aplicar las medidas o sanciones que correspondan.
         </p>
@@ -83,8 +85,8 @@ export default function LeyKarinPage() {
           <a className={claseEnlace} href={dt}>
             MiDT · Denuncias y Solicitudes
           </a>
-          . Si trabajas en el sector público o municipal, rigen los sumarios y canales internos de tu
-          servicio y la Contraloría General de la República.
+          . Si trabajas en el sector público o municipal, rigen los sumarios y canales internos de
+          tu servicio y la Contraloría General de la República.
         </p>
       </section>
       <section aria-labelledby="faq-karin" className="max-w-3xl">

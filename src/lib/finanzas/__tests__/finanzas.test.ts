@@ -34,4 +34,19 @@ describe('Finanzas', () => {
     expect(aduana(500, 0, 0, 1000, false)).toMatchObject({ derecho: 0, iva: 95000 });
     expect(aduana(501, 0, 0, 1000, false)).toMatchObject({ derecho: 30060, iva: 100901.4 });
   });
+
+  it('evalúa el tope de USD 500 solo con flete y seguro cobrados en la misma operación', () => {
+    expect(aduana(490, 20, 0, 1000, true, 6, false)).toMatchObject({
+      valorOperacion: 490,
+      derecho: 0,
+      iva: 0,
+      ivaCompra: 93100,
+    });
+    expect(aduana(490, 20, 0, 1000, true, 6, true)).toMatchObject({
+      valorOperacion: 510,
+      derecho: 30600,
+      iva: 102714,
+      ivaCompra: 0,
+    });
+  });
 });
