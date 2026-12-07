@@ -6,6 +6,7 @@ import {
   convert,
   DPI_OPTIONS,
   formatConversion,
+  getAmbiguousDotValue,
   getConversionPair,
   lowercaseFirstLetter,
   getShoeMatches,
@@ -53,6 +54,7 @@ export default function Converter({
   }, []);
 
   const trimmed = rawValue.trim();
+  const ambiguousDot = getAmbiguousDotValue(trimmed);
   const zero = /^\+?(?:0+(?:[.,]0*)?|[.,]0+)$/.test(trimmed);
   const value = zero ? 0 : parseConversionValue(trimmed);
   const options = { dpi, ingredient, group };
@@ -93,6 +95,33 @@ export default function Converter({
             onChange={(event) => setRawValue(event.target.value)}
             placeholder="Ingresa un valor"
           />
+          {ambiguousDot && (
+            <div
+              role="group"
+              aria-label="Elegir interpretación del punto"
+              className="mt-2 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm"
+            >
+              <p className="text-[var(--foreground-secondary)]">
+                «{trimmed}» puede leerse como decimal o miles. Elige una opción:
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="btn-secondary min-h-11 px-3 text-sm"
+                  onClick={() => setRawValue(ambiguousDot.decimalInput)}
+                >
+                  Usar {ambiguousDot.decimalInput} (decimal)
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary min-h-11 px-3 text-sm"
+                  onClick={() => setRawValue(ambiguousDot.thousandsInput)}
+                >
+                  Usar {ambiguousDot.thousandsInput} (miles)
+                </button>
+              </div>
+            </div>
+          )}
           <button
             type="button"
             className="mt-2 min-h-11 font-semibold text-[var(--accent)] underline underline-offset-4"
@@ -131,11 +160,13 @@ export default function Converter({
                 ? formatConversion(result) + ' ' + active.to[1]
                 : !trimmed
                   ? '—'
-                  : value === null
-                    ? 'Ingresa un número válido.'
-                    : isShoe
-                      ? 'Talla fuera de la tabla.'
-                      : 'Resultado fuera de rango.'}
+                  : ambiguousDot
+                    ? 'Valor ambiguo: elige decimal o miles.'
+                    : value === null
+                      ? 'Ingresa un número válido.'
+                      : isShoe
+                        ? 'Talla fuera de la tabla.'
+                        : 'Resultado fuera de rango.'}
           </output>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button

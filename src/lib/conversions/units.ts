@@ -180,19 +180,45 @@ export interface ConversionOptions {
   group?: ShoeGroup;
 }
 
+const UNAMBIGUOUS_CHILEAN_THOUSANDS = /^\+?[1-9]\d{0,2}(?:(?:\.\d{3}){2,}(?:,\d+)?|\.\d{3},\d+)$/;
+const AMBIGUOUS_DOT_VALUE = /^\+?([1-9]\d{0,2})\.(\d{3})$/;
+
+export interface AmbiguousDotValue {
+  decimal: number;
+  thousands: number;
+  decimalInput: string;
+  thousandsInput: string;
+}
+
 function parsePlainConversionValue(raw: string): number | null {
   if (!/^\+?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(raw)) return null;
   const number = Number(raw.replace(',', '.'));
   return Number.isFinite(number) && number > 0 ? number : null;
 }
 
+export function getAmbiguousDotValue(raw: string): AmbiguousDotValue | null {
+  const match = AMBIGUOUS_DOT_VALUE.exec(raw.trim());
+  if (!match) return null;
+  const [, left, right] = match;
+  const decimal = Number(`${left}.${right}`);
+  const thousands = Number(`${left}${right}`);
+  if (!Number.isFinite(decimal) || !Number.isFinite(thousands) || decimal <= 0) return null;
+  return {
+    decimal,
+    thousands,
+    decimalInput: `${left},${right}`,
+    thousandsInput: `${left}${right}`,
+  };
+}
+
 export function parseConversionValue(raw: string): number | null {
-  const chileanThousands = /^[+-]?(\d{1,3})(?:\.\d{3})+(?:,\d+)?$/.exec(raw);
-  if (chileanThousands && Number(chileanThousands[1]) !== 0) {
-    const number = Number(raw.replace(/\./g, '').replace(',', '.'));
+  const trimmed = raw.trim();
+  if (UNAMBIGUOUS_CHILEAN_THOUSANDS.test(trimmed)) {
+    const number = Number(trimmed.replace(/\./g, '').replace(',', '.'));
     return Number.isFinite(number) && number > 0 ? number : null;
   }
-  return parsePlainConversionValue(raw);
+  if (AMBIGUOUS_DOT_VALUE.test(trimmed)) return null;
+  return parsePlainConversionValue(trimmed);
 }
 
 export function parseConversionRouteValue(raw: string): number | null {

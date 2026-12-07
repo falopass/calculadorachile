@@ -5,6 +5,7 @@ import {
   PREBUILT_CONVERSIONS,
   convert,
   formatConversion,
+  getAmbiguousDotValue,
   getConversionPair,
   parseConversionRouteValue,
   parseConversionValue,
@@ -74,27 +75,49 @@ describe('conversores universales', () => {
     expect(convert(usa, 100)).toBeNull();
   });
 
-  it('interpreta miles en formato chileno sin perder decimales ordinarios', () => {
-    expect(parseConversionValue('10.000')).toBe(10000);
+  it('interpreta miles inequívocos en formato chileno sin perder decimales ordinarios', () => {
     expect(parseConversionValue('1.250.000')).toBe(1250000);
     expect(parseConversionValue('10.000,5')).toBe(10000.5);
     expect(parseConversionValue('0.001')).toBe(0.001);
     expect(parseConversionValue('12.5')).toBe(12.5);
     expect(parseConversionValue('12,5')).toBe(12.5);
+    expect(parseConversionValue('42,195')).toBe(42.195);
+    expect(parseConversionValue('42195')).toBe(42195);
+  });
+
+  it('marca como ambiguos los valores con un solo punto y tres cifras para ofrecer elección explícita', () => {
+    expect(parseConversionValue('42.195')).toBeNull();
+    expect(parseConversionValue('10.000')).toBeNull();
+    expect(getAmbiguousDotValue('42.195')).toEqual({
+      decimal: 42.195,
+      thousands: 42195,
+      decimalInput: '42,195',
+      thousandsInput: '42195',
+    });
+    expect(getAmbiguousDotValue('10.000')).toEqual({
+      decimal: 10,
+      thousands: 10000,
+      decimalInput: '10,000',
+      thousandsInput: '10000',
+    });
+    expect(getAmbiguousDotValue('0.001')).toBeNull();
+    expect(getAmbiguousDotValue('1.250.000')).toBeNull();
   });
 
   it('conserva el punto decimal machine-readable de las rutas curadas', () => {
     expect(parseConversionRouteValue('42.195')).toBe(42.195);
   });
 
-  it('completa el flujo redondo entre metros y centímetros con formato chileno', () => {
+  it('completa el flujo redondo entre metros y centímetros al copiar o elegir miles explícitos', () => {
     const meters = getConversionPair('metros-a-cm')!;
     const centimeters = getConversionPair(meters.inverse)!;
     const result = convert(meters, 100)!;
     expect(formatConversion(result)).toBe('10.000');
-    const pasted = parseConversionValue(formatConversion(result));
-    expect(pasted).toBe(10000);
-    expect(convert(centimeters, pasted!)).toBeCloseTo(100, 10);
+    const copied = String(result).replace('.', ',');
+    expect(parseConversionValue(copied)).toBe(10000);
+    expect(convert(centimeters, parseConversionValue(copied)!)).toBeCloseTo(100, 10);
+    const disambiguated = getAmbiguousDotValue(formatConversion(result))!;
+    expect(convert(centimeters, disambiguated.thousands)).toBeCloseTo(100, 10);
   });
 
   it('valida valores y genera rutas curadas positivas y únicas', () => {
