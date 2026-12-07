@@ -37,6 +37,11 @@ const footerLinks = {
     title: 'Recursos',
     icon: Layers,
     links: [
+      { href: '/utilidades', label: 'Utilidades diarias' },
+      { href: '/uf-hoy', label: 'UF hoy e histórico' },
+      { href: '/escala-de-notas', label: 'Escala de notas' },
+      { href: '/hora-en-chile', label: 'Hora en Chile' },
+      { href: '/descuentos-bencina-hoy', label: 'Descuentos bencina' },
       { href: '/codigo-postal', label: 'Códigos postales' },
       { href: '/revision-tecnica', label: 'Revisión técnica PRT' },
       { href: '/conversor', label: 'Conversor de unidades' },

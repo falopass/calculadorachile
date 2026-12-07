@@ -42,6 +42,32 @@ describe('currentValuesFromOfficialDocument', () => {
     expect(current?.indicatorSources).toEqual({ uf: 'bcentral', utm: 'bcentral', dolar: 'bcentral' });
   });
 
+  it('incluye divisasExtra y su fecha más reciente cuando existen en el documento oficial', () => {
+    const doc: OfficialDataDocument = {
+      version: 1,
+      generatedAt: '2026-12-07T12:00:00.000Z',
+      indicadores: {
+        uf: ind('uf', 39_000),
+        utm: ind('utm', 70_000),
+        dolar: ind('dolar', 930),
+        yenJapones: { ...ind('yenJapones', 6.41), fecha: '2026-12-06' },
+        libraEsterlina: { ...ind('libraEsterlina', 1335.1), fecha: '2026-12-07' },
+        bitcoin: { ...ind('bitcoin', 48_792_211, 'coingecko'), fecha: '2026-12-07' },
+        usdt: { ...ind('usdt', 1026.5, 'coingecko'), fecha: '2026-12-07' },
+      },
+      health: [],
+    };
+
+    const current = currentValuesFromOfficialDocument(doc);
+    expect(current?.values.divisasExtra).toEqual({
+      JPY: 6.41,
+      GBP: 1335.1,
+      BTC: 48_792_211,
+      USDT: 1026.5,
+    });
+    expect(current?.values.divisasExtraFecha).toBe('2026-12-07');
+  });
+
   it('devuelve null si falta un valor central en vez de inventarlo', () => {
     const doc: OfficialDataDocument = {
       version: 1,

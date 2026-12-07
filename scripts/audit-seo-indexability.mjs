@@ -64,6 +64,7 @@ const [
   { articles, RETIRED_ARTICLE_REDIRECTS },
   { guias },
   { seoOverrides },
+  { UTILIDADES_PATHS },
   { COMUNAS_POSTALES },
   { PLANTAS_REVISION_TECNICA },
   { CONVERSION_PAIRS, CURATED_CONVERSIONS },
@@ -73,6 +74,7 @@ const [
   loadModule('src/data/articles.ts'),
   loadModule('src/data/guias.ts'),
   loadModule('src/data/seo-overrides.ts'),
+  loadModule('src/app/sitemap-utilidades.xml/paths.ts'),
   loadModule('src/data/codigos-postales-chile.ts'),
   loadModule('src/data/plantas-revision-tecnica.ts'),
   loadModule('src/lib/conversions/units.ts'),
@@ -83,6 +85,7 @@ const sitemapFiles = [
   'src/app/sitemap-calculadoras.xml/route.ts',
   'src/app/sitemap-blog.xml/route.ts',
   'src/app/sitemap-guias.xml/route.ts',
+  'src/app/sitemap-utilidades.xml/route.ts',
   'src/app/sitemap-territorio.xml/route.ts',
   'src/app/sitemap-conversores.xml/route.ts',
 ];
@@ -147,6 +150,7 @@ const expected = new Set([
   ...expectedCalculatorPaths,
   ...expectedBlogPaths,
   ...expectedGuiaPaths,
+  ...UTILIDADES_PATHS,
   ...expectedTerritorioConversoresPaths,
 ]);
 const missing = [...expected].filter((url) => !paths.has(url));
