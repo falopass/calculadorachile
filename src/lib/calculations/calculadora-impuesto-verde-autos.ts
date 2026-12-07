@@ -5,9 +5,10 @@
 //                  × (precio de venta con IVA × 0,00000006)
 // Fórmula publicada por el SII. Exentos sin pago inicial: eléctricos,
 // más de 9 asientos, camiones y camionetas de 2.000 kg o más de carga
-// útil, y camionetas menores que ingresan al activo inmovilizado de un
-// contribuyente de IVA. Los taxis pagan al inscribir y luego solicitan
-// la devolución ante el SII.
+// útil, y camionetas nuevas de hasta 2.000 kg de carga útil incorporadas
+// al activo fijo de contribuyentes afectos al IVA. Los taxis pagan al
+// inscribir y luego solicitan la devolución ante la TGR tras registrar el
+// vehículo como taxi en el Ministerio de Transportes (MTT).
 // ============================================
 
 import type { CalculatorResult } from '@/types/calculator';
@@ -15,6 +16,8 @@ import type { CalculatorResult } from '@/types/calculator';
 export const SII_IMPUESTO_VERDE_FAQ_URL =
   'https://www.sii.cl/preguntas_frecuentes/tasac_fiscal_vehiculos/001_170_6636.htm';
 export const SII_IMPUESTO_VERDE_URL = 'https://www.sii.cl/portales/reforma_tributaria/impuestoverde.html';
+export const TGR_DEVOLUCION_TAXIS_URL =
+  'https://tgr.gob.cl/solicitar-devolucion-pago-impuesto-verde-a-taxistas/';
 export const UTM_REFERENCIA_DIC_2026 = 72802;
 
 export type CondicionImpuestoVerde =
@@ -93,7 +96,7 @@ export function calculadoraImpuestoVerdeAutosToResults(
           text:
             r.condicion === 'electrico'
               ? 'Los vehículos eléctricos no pagan impuesto verde.'
-              : 'Exento sin pago inicial según el art. 3 de la Ley 20.780 (más de 9 asientos, carga útil de 2.000 kg o más, o activo inmovilizado de un contribuyente de IVA).',
+              : 'Exento sin pago inicial según el art. 3 de la Ley 20.780 (más de 9 asientos, carga útil de 2.000 kg o más, o camionetas nuevas de hasta 2.000 kg de carga útil incorporadas al activo fijo de contribuyentes afectos al IVA).',
           source: { name: 'SII — impuesto verde', url: SII_IMPUESTO_VERDE_URL },
         },
       },
@@ -109,8 +112,8 @@ export function calculadoraImpuestoVerdeAutosToResults(
       ...(esTaxiDevolucion
         ? {
             note: {
-              text: 'Los taxis pagan el impuesto verde en la primera inscripción y luego solicitan su devolución ante el SII conforme al art. 3 de la Ley 20.780.',
-              source: { name: 'SII — impuesto verde', url: SII_IMPUESTO_VERDE_URL },
+              text: 'Los taxis pagan el impuesto verde en la primera inscripción y luego solicitan su devolución ante la Tesorería General de la República (TGR), tras registrar el vehículo como taxi en el Ministerio de Transportes (MTT), conforme al art. 3 de la Ley 20.780.',
+              source: { name: 'TGR — devolución impuesto verde a taxistas', url: TGR_DEVOLUCION_TAXIS_URL },
             },
           }
         : {}),

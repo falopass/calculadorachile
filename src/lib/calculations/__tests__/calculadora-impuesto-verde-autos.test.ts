@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   calculateCalculadoraImpuestoVerdeAutos,
   calculadoraImpuestoVerdeAutosToResults,
+  TGR_DEVOLUCION_TAXIS_URL,
 } from '../calculadora-impuesto-verde-autos';
 
 describe('calculadora-impuesto-verde-autos', () => {
@@ -31,7 +32,7 @@ describe('calculadora-impuesto-verde-autos', () => {
     },
   );
 
-  it('los taxis pagan el impuesto inicial y el resultado indica devolución ante el SII', () => {
+  it('los taxis pagan el impuesto inicial y el resultado indica devolución ante la TGR tras registro en el MTT', () => {
     const r = calculateCalculadoraImpuestoVerdeAutos({
       precioVenta: 15_000_000,
       rendimientoUrbano: 15,
@@ -45,6 +46,18 @@ describe('calculadora-impuesto-verde-autos', () => {
 
     const results = calculadoraImpuestoVerdeAutosToResults(r);
     expect(results[0]).toMatchObject({ label: 'Impuesto verde inicial', value: 467389 });
-    expect(results[0].note?.text).toContain('devolución ante el SII');
+    expect(results[0].note?.text).toContain('Tesorería General de la República (TGR)');
+    expect(results[0].note?.text).toContain('Ministerio de Transportes');
+    expect(results[0].note?.source?.url).toBe(TGR_DEVOLUCION_TAXIS_URL);
+
+    const exentoResults = calculadoraImpuestoVerdeAutosToResults(
+      calculateCalculadoraImpuestoVerdeAutos({
+        precioVenta: 0,
+        rendimientoUrbano: 0,
+        emisionNox: 0,
+        condicion: 'exento',
+      }),
+    );
+    expect(exentoResults[0].note?.text).toContain('camionetas nuevas de hasta 2.000 kg');
   });
 });

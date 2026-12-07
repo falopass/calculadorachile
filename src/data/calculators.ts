@@ -13025,6 +13025,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         url: 'https://www.sii.cl/portales/reforma_tributaria/impuestoverde.html',
         note: 'Hecho gravado, exenciones y forma de pago',
       },
+      {
+        name: 'TGR — Devolución pago impuesto verde a taxistas',
+        url: 'https://tgr.gob.cl/solicitar-devolucion-pago-impuesto-verde-a-taxistas/',
+        note: 'Solicitud ante Tesorería tras registrar el vehículo como taxi en el MTT',
+      },
     ],
     keywords: [
       'impuesto verde autos',
@@ -13077,12 +13082,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'afecto', label: 'Afecto (auto, SUV o camioneta liviana particular)' },
           {
             value: 'taxi-devolucion',
-            label: 'Taxi (paga al inscribir y luego solicita devolución al SII)',
+            label: 'Taxi (paga al inscribir y luego solicita devolución ante la TGR)',
           },
           { value: 'electrico', label: 'Eléctrico (exento sin pago inicial)' },
           {
             value: 'exento',
-            label: 'Otra exención legal directa (más de 9 asientos, carga ≥ 2.000 kg o activo inmovilizado IVA)',
+            label: 'Otra exención legal directa (más de 9 asientos, carga ≥ 2.000 kg o camioneta ≤ 2.000 kg en activo fijo IVA)',
           },
         ],
       },
@@ -13106,7 +13111,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué vehículos están exentos de impuesto verde?',
         answer:
-          'Tienen exención sin pago inicial los 100 % eléctricos, los de más de 9 asientos, los camiones y camionetas con carga útil igual o superior a 2.000 kg y ciertas camionetas que ingresan al activo inmovilizado de contribuyentes de IVA. Los taxis pagan al inscribir y luego solicitan la devolución ante el SII.',
+          'Tienen exención sin pago inicial los 100 % eléctricos, los de más de 9 asientos, los camiones y camionetas con carga útil igual o superior a 2.000 kg y las camionetas nuevas de hasta 2.000 kg de carga útil incorporadas al activo fijo de contribuyentes afectos al IVA. Los taxis pagan al inscribir y luego solicitan la devolución ante la Tesorería General de la República (TGR) tras registrar el vehículo como taxi en el Ministerio de Transportes.',
       },
     ],
   },
