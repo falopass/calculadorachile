@@ -23,8 +23,7 @@ export async function generateMetadata() {
   const seleccion = seleccionarSismoDestacado(list);
   const metadataTitle = seleccion.coberturaUsgs ? tituloCoberturaUsgs : title;
   const metadataDescription = seleccion.coberturaUsgs ? descripcionCoberturaUsgs : description;
-  const modifiedTime = seleccion.evento?.fechaUtc ?? list[0]?.fechaUtc;
-  return buildPageMetadata({ path, title: metadataTitle, description: metadataDescription, modifiedTime });
+  return buildPageMetadata({ path, title: metadataTitle, description: metadataDescription, modifiedTime: list[0]?.fechaUtc });
 }
 
 export default async function UltimoSismoPage() {
@@ -33,14 +32,13 @@ export default async function UltimoSismoPage() {
   const first = seleccion.evento;
   const pageTitle = seleccion.coberturaUsgs ? tituloCoberturaUsgs : title;
   const pageDescription = seleccion.coberturaUsgs ? descripcionCoberturaUsgs : description;
-  const dateModified = seleccion.evento?.fechaUtc ?? list[0]?.fechaUtc;
   const pageBreadcrumbs = seleccion.coberturaUsgs
     ? [{ name: 'Inicio', path: '/' }, { name: pageTitle }]
     : breadcrumbs;
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <JsonLd data={[
-        webPageSchema({ url: absoluteUrl(path), name: pageTitle, description: pageDescription, dateModified, speakableSelectors: ['#respuesta-directa', '#mediciones-sismo'] }),
+        webPageSchema({ url: absoluteUrl(path), name: pageTitle, description: pageDescription, dateModified: list[0]?.fechaUtc, speakableSelectors: ['#respuesta-directa', '#mediciones-sismo'] }),
         breadcrumbSchema(pageBreadcrumbs),
       ]} />
       <Breadcrumbs items={pageBreadcrumbs.map(({ name, path }) => ({ label: name, href: path }))} />
