@@ -37,6 +37,10 @@ const footerLinks = {
     title: 'Recursos',
     icon: Layers,
     links: [
+      { href: '/codigo-postal', label: 'Códigos postales' },
+      { href: '/revision-tecnica', label: 'Revisión técnica PRT' },
+      { href: '/conversor', label: 'Conversor de unidades' },
+      { href: '/puntajes-de-corte', label: 'Puntajes de corte PAES' },
       { href: '/ultimo-sismo-en-chile', label: 'Último sismo en Chile' },
       { href: '/astrologia', label: 'Astrología y carta astral' },
       { href: '/loterias', label: 'Resultados Loto y Kino' },

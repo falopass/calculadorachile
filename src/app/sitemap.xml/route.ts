@@ -54,6 +54,8 @@ export async function GET() {
     { loc: `${SITE_URL}/sitemap-blog.xml`, lastmod: blogLastMod ?? undefined },
     { loc: `${SITE_URL}/sitemap-datos.xml` },
     { loc: `${SITE_URL}/sitemap-comunas.xml` },
+    { loc: `${SITE_URL}/sitemap-territorio.xml` },
+    { loc: `${SITE_URL}/sitemap-conversores.xml` },
     { loc: `${SITE_URL}/sitemap-masas.xml` },
   ]);
 
