@@ -122,8 +122,8 @@ export function bordeUmbralAlcohol(
   if (umbralAlcohol(redondeado) === umbralAlcohol(gramosLitro)) return null;
   const umbral = redondeado >= 0.8 ? 0.8 : 0.3;
   const etiqueta = umbral === 0.8 ? '0,8' : '0,3';
-  const posicion = gramosLitro < umbral ? 'por debajo' : 'sobre';
-  return { umbral, texto: `Estimación justo ${posicion} de ${etiqueta} g/L` };
+  const posicion = gramosLitro < umbral ? 'por debajo de' : 'sobre';
+  return { umbral, texto: `Estimación justo ${posicion} ${etiqueta} g/L` };
 }
 
 export function edadMascota(
