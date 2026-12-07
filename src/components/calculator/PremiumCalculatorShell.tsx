@@ -219,7 +219,8 @@ function getInputSuffix(input: CalculatorInputType): string | undefined {
   return undefined;
 }
 
-const formatNumber = (value: number) => (value === 0 ? '' : value.toLocaleString('es-CL'));
+const formatNumber = (value: number) =>
+  value === 0 ? '' : value.toLocaleString('es-CL', { maximumFractionDigits: 8 });
 
 /* ============================================
    Toggle booleano

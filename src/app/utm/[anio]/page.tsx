@@ -1,0 +1,132 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { buildPageMetadata } from '@/lib/seo/metadata';
+import { formatCLP, formatPercentage } from '@/lib/formatters';
+import { PRIMER_ANIO_UTM, UF_UTM_REVISADO, ULTIMO_ANIO_UF_UTM, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
+import PaginaUtilidad from '../../utilidades/_components/PaginaUtilidad';
+
+export const revalidate = 604800;
+export const dynamicParams = true;
+
+type Params = Promise<{ anio: string }>;
+
+export function generateStaticParams() {
+  const anios: { anio: string }[] = [];
+  for (let a = ULTIMO_ANIO_UF_UTM; a >= PRIMER_ANIO_UTM; a--) anios.push({ anio: String(a) });
+  return anios;
+}
+
+function anioValido(texto: string): number | null {
+  if (!/^\d{4}$/.test(texto)) return null;
+  const anio = Number(texto);
+  return anio >= PRIMER_ANIO_UTM && anio <= ULTIMO_ANIO_UF_UTM ? anio : null;
+}
+
+export async function generateMetadata({ params }: { params: Params }) {
+  const { anio: texto } = await params;
+  const anio = anioValido(texto);
+  const r = anio ? resumenUtmAnio(anio) : null;
+  const path = `/utm/${texto}`;
+  if (!anio || !r) return buildPageMetadata({ path, title: 'UTM', description: 'Valores de la UTM.', noIndex: true });
+  return buildPageMetadata({
+    path,
+    title: `UTM ${anio}: valor mensual y UTA`,
+    description: `Valor de la UTM ${anio} mes a mes según el SII: ${formatCLP(r.enero)} en enero${r.diciembre ? ` y ${formatCLP(r.diciembre)} en diciembre` : ''}. Incluye la UTA y la variación del año.`,
+    keywords: [`utm ${anio}`, `valor utm ${anio}`, `uta ${anio}`, `utm diciembre ${anio}`],
+  });
+}
+
+export default async function Page({ params }: { params: Params }) {
+  const { anio: texto } = await params;
+  const anio = anioValido(texto);
+  if (!anio) notFound();
+  const r = resumenUtmAnio(anio);
+  if (!r) notFound();
+  const anterior = anio > PRIMER_ANIO_UTM ? anio - 1 : null;
+  const siguiente = anio < ULTIMO_ANIO_UF_UTM ? anio + 1 : null;
+
+  const respuesta = `La UTM de enero de ${anio} fue ${formatCLP(r.enero)}${
+    r.diciembre ? ` y la de diciembre, ${formatCLP(r.diciembre)}` : ''
+  }: una variación de ${formatPercentage(r.variacionPct, 2)} en el año. La UTA, que equivale a 12 UTM del mes, se usa en el impuesto anual.`;
+
+  const faqs = [
+    { question: `¿Cuánto vale la UTM en ${anio}?`, answer: respuesta },
+    {
+      question: '¿Cómo se reajusta la UTM?',
+      answer:
+        'Cada mes, según la variación del IPC del segundo mes anterior. Por ejemplo, la UTM de marzo se reajusta con el IPC de enero. La publica el SII.',
+    },
+    {
+      question: '¿Para qué se usa la UTM?',
+      answer:
+        'Para multas de tránsito y municipales, patentes, tramos del impuesto de segunda categoría, retenciones y otros montos fijados por ley. La UTA (12 UTM) se usa en la declaración anual de renta.',
+    },
+  ];
+
+  return (
+    <PaginaUtilidad
+      path={`/utm/${anio}`}
+      migas={[{ name: 'Inicio', path: '/' }, { name: 'UF hoy', path: '/uf-hoy' }, { name: `UTM ${anio}` }]}
+      eyebrow="Histórico UTM"
+      titulo={`UTM ${anio}: valor mes a mes`}
+      respuesta={respuesta}
+      dateModified={UF_UTM_REVISADO}
+      organismo="el SII"
+      fuentes={[fuenteUtmAnio(anio)]}
+      enlaces={[
+        { href: '/calculadoras/calculadora-utm-clp', label: 'Conversor UTM a pesos', description: 'Convierte multas y montos en UTM a pesos.' },
+        { href: `/uf/${anio}`, label: `UF ${anio}`, description: `Valores de la UF mes a mes en ${anio}.` },
+        { href: '/calculadoras/calculadora-multas-transito', label: 'Multas de tránsito', description: 'Monto de las multas en UTM y en pesos.' },
+        { href: '/uf-hoy', label: 'UF hoy', description: 'Valor oficial de la UF de hoy y mañana.' },
+      ]}
+      enlacesTitulo="Más sobre UTM y UF"
+      faqs={faqs}
+      despues={
+        <>
+          <section aria-labelledby="como-usar-utm">
+            <h2 id="como-usar-utm" className="text-2xl font-bold text-neutral-900">
+              Cómo aplicar la UTM en multas e impuestos
+            </h2>
+            <p className="mt-2">
+              La Unidad Tributaria Mensual (UTM) la fija mensualmente el SII y se mantiene sin cambios durante todo el mes calendario. Para pagar una multa de tránsito, una patente municipal o calcular tramos del Impuesto Único de Segunda Categoría, se usa la UTM del mes en que corresponde el pago o devengo. Los meses futuros no tienen valor oficial hasta que el SII los publica con el IPC del segundo mes anterior.
+            </p>
+          </section>
+          <nav aria-label="Otros años" className="flex flex-wrap gap-3 text-sm">
+            {anterior ? (
+              <Link href={`/utm/${anterior}`} className="rounded-full border border-neutral-300 px-4 py-1.5 font-semibold text-neutral-800 hover:bg-neutral-50">
+                ← UTM {anterior}
+              </Link>
+            ) : null}
+            {siguiente ? (
+              <Link href={`/utm/${siguiente}`} className="rounded-full border border-neutral-300 px-4 py-1.5 font-semibold text-neutral-800 hover:bg-neutral-50">
+                UTM {siguiente} →
+              </Link>
+            ) : null}
+          </nav>
+        </>
+      }
+    >
+      <div className="overflow-x-auto rounded-2xl border border-neutral-200">
+        <table className="min-w-full text-sm">
+          <caption className="sr-only">UTM y UTA {anio} por mes</caption>
+          <thead>
+            <tr className="border-b border-neutral-200 bg-neutral-50 text-left text-neutral-700">
+              <th scope="col" className="px-3 py-2 font-semibold">Mes</th>
+              <th scope="col" className="px-3 py-2 font-semibold">UTM</th>
+              <th scope="col" className="px-3 py-2 font-semibold">UTA</th>
+            </tr>
+          </thead>
+          <tbody>
+            {r.meses.map((m) => (
+              <tr key={m.mes} className="border-b border-neutral-100">
+                <td className="px-3 py-1.5 capitalize">{m.nombre}</td>
+                <td className="px-3 py-1.5 font-semibold tabular-nums">{formatCLP(m.utm)}</td>
+                <td className="px-3 py-1.5 tabular-nums">{formatCLP(m.uta)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </PaginaUtilidad>
+  );
+}

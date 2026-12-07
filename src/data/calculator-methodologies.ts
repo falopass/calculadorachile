@@ -2302,4 +2302,408 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   'soap-2027': {
     ...OCEANO_AZUL_METHODOLOGIES['soap-2027'],
   },
+  'calculadora-fracciones': {
+    summary:
+      'Opera dos fracciones (suma, resta, multiplicación o división) con aritmética entera exacta y simplifica el resultado por el máximo común divisor.',
+    calculationSteps: [
+      'Se pasa el signo de cada denominador al numerador para trabajar con denominadores positivos.',
+      'Suma y resta: se usa el mínimo común múltiplo de los denominadores y se amplifica cada fracción.',
+      'Multiplicación: numerador × numerador y denominador × denominador.',
+      'División: se multiplica por la fracción inversa de la segunda.',
+      'El resultado se simplifica dividiendo por el MCD y se expresa también como número mixto y decimal.',
+    ],
+    assumptions: ['Numeradores y denominadores enteros.', 'El decimal se muestra con hasta seis cifras.'],
+    limitations: ['No acepta expresiones con más de dos fracciones ni números mixtos como entrada directa.'],
+    workedExample: {
+      title: 'Ejemplo: 1/2 + 1/3',
+      inputs: ['Primera fracción: 1/2', 'Operación: suma', 'Segunda fracción: 1/3'],
+      development: ['Mínimo común múltiplo: 6', '1/2 = 3/6 y 1/3 = 2/6', '3/6 + 2/6 = 5/6'],
+      result: 'Resultado: 5/6 (0,833333).',
+    },
+  },
+  'calculadora-regla-de-tres': {
+    summary: 'Resuelve la cuarta proporcional de una regla de tres simple directa o inversa.',
+    calculationSteps: [
+      'Directa: si A corresponde a B, entonces X = B × C ÷ A.',
+      'Inversa: si A corresponde a B, entonces X = A × B ÷ C.',
+      'Se muestra la fórmula con los valores ingresados.',
+    ],
+    assumptions: ['Las magnitudes son proporcionales en todo el rango.'],
+    limitations: ['No resuelve reglas de tres compuestas (más de dos magnitudes).'],
+    workedExample: {
+      title: 'Ejemplo: 3 kilos cuestan $1.500, ¿cuánto cuestan 5 kilos?',
+      inputs: ['Tipo: directa', 'A = 3', 'B = 1.500', 'C = 5'],
+      development: ['X = 1.500 × 5 ÷ 3'],
+      result: 'X = $2.500.',
+    },
+  },
+  'conversor-numeros-romanos': {
+    summary:
+      'Convierte entre números arábigos y romanos (1 a 3.999) con la notación sustractiva estándar y valida la escritura canónica.',
+    calculationSteps: [
+      'A romano: se restan sucesivamente los valores M, CM, D, CD, C, XC, L, XL, X, IX, V, IV e I.',
+      'A arábigo: cada símbolo suma su valor, salvo que sea menor que el siguiente, en cuyo caso resta.',
+      'El resultado se vuelve a convertir a romano; si no coincide con lo ingresado, la escritura no es válida.',
+    ],
+    assumptions: ['Se usan los siete símbolos clásicos sin rayas de multiplicación por mil.'],
+    limitations: ['No convierte números mayores que 3.999 ni el cero.'],
+    workedExample: {
+      title: 'Ejemplo: 2026',
+      inputs: ['Conversión: número a romano', 'Valor: 2026'],
+      development: ['2026 = 1000 + 1000 + 10 + 10 + 5 + 1', 'M + M + X + X + V + I'],
+      result: '2026 = MMXXVI.',
+    },
+  },
+  'calculadora-btu-aire-acondicionado': {
+    summary:
+      'Dimensiona la capacidad de un aire acondicionado con la tabla por superficie de ENERGY STAR y sus ajustes por sol, ocupantes y cocina, más un escalado por altura de techo.',
+    calculationSteps: [
+      'Superficie en pies² = m² × 10,7639; se busca la capacidad base en la tabla de ENERGY STAR.',
+      'Sol: +10 % si es muy soleado; −10 % si es muy sombreado.',
+      'Se suman 600 BTU/h por cada persona sobre dos y 4.000 BTU/h si el equipo va en una cocina.',
+      'Si el techo supera 2,44 m (8 pies), la capacidad se escala en proporción a la altura.',
+      'Se sugiere el equipo comercial inmediatamente superior (9.000, 12.000, 18.000, 24.000 BTU/h…).',
+    ],
+    assumptions: ['Aislación y ventanas habituales en viviendas.', '1 kW = 3.412,14 BTU/h y 1 BTU/h = 0,252 frigorías/h.'],
+    limitations: [
+      'No reemplaza un cálculo de cargas térmicas para recintos con grandes ventanales, techos sin aislación o climas extremos.',
+      'En Chile, si la habitación tiene orientación poniente o norte en Santiago o techo poco aislado, conviene elegir «Muy soleado» y, en el límite entre dos capacidades, optar por el equipo comercial siguiente.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: living de 35 m², techo de 2,7 m, muy soleado y 4 personas',
+      inputs: ['Superficie: 35 m² (377 pies²)', 'Altura: 2,7 m', 'Sol: muy soleado', 'Personas: 4'],
+      development: ['Base ENERGY STAR: 9.000 BTU/h', '+10 % de sol y +1.200 BTU/h por 2 personas extra', '× 2,7 ÷ 2,44 por altura de techo'],
+      result: 'Capacidad calculada de 12.300 BTU/h: equipo sugerido de 18.000 BTU/h.',
+    },
+  },
+  'calculadora-cemento-mortero': {
+    summary:
+      'Calcula sacos de cemento de 25 kg y volúmenes referenciales de arena, grava y agua para mezcla en obra según la dosificación por m³ publicada por Cementos Bío Bío.',
+    calculationSteps: [
+      'Volumen = largo × ancho × espesor (en metros).',
+      'Volumen con merma = volumen × (1 + merma ÷ 100).',
+      'Sacos de cemento = volumen con merma × sacos por m³ del elemento (8; 12,5; 14 o 17), redondeado hacia arriba.',
+      'Arena, grava y agua se estiman con proporciones referenciales por m³.',
+    ],
+    assumptions: ['Sacos de 25 kg y áridos que cumplen NCh 163.', 'Exposición no agresiva.'],
+    limitations: [
+      'Las cantidades de arena, grava y agua son orientativas.',
+      'Los elementos estructurales deben seguir la resistencia especificada por el proyectista (NCh 170).',
+    ],
+    workedExample: {
+      title: 'Ejemplo: radier de 4 × 5 m y 10 cm',
+      inputs: ['Elemento: radier (12,5 sacos/m³)', 'Largo 4 m, ancho 5 m, espesor 10 cm', 'Merma: 5 %'],
+      development: ['Volumen: 4 × 5 × 0,10 = 2 m³', 'Con merma: 2,1 m³', '2,1 × 12,5 = 26,25 sacos'],
+      result: 'Se necesitan 27 sacos de cemento de 25 kg.',
+    },
+  },
+  'calculadora-ladrillos-m2': {
+    summary:
+      'Calcula ladrillos por m² de muro a soga con las medidas del ladrillo y la cantería, y estima el mortero mínimo de pega.',
+    calculationSteps: [
+      'Unidades por m² = 1 ÷ [(largo + cantería) × (alto + cantería)], con medidas en metros.',
+      'Unidades netas = unidades por m² × superficie; se suma la merma y se redondea hacia arriba.',
+      'Mortero mínimo por m² = espesor del muro − (unidades por m² × volumen del ladrillo).',
+      'Hiladas por metro = 100 ÷ (alto + cantería en cm).',
+    ],
+    assumptions: ['Muro a soga (el espesor del muro es el ancho del ladrillo).'],
+    limitations: [
+      'El mortero calculado no incluye el que entra en las perforaciones del ladrillo ni las pérdidas de faena.',
+      'No descuenta vanos: réstalos de la superficie.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: muro de 10 m² con ladrillo de 29 × 14 × 7,1 cm',
+      inputs: ['Cantería: 1,5 cm', 'Merma: 5 %'],
+      development: ['1 ÷ (0,305 × 0,086) = 38,1 ladrillos por m²', '38,1 × 10 = 381,3 → 382 netos', 'Con 5 % de merma: 401'],
+      result: 'Se compran 401 ladrillos (39 por m² según la ficha del fabricante).',
+    },
+  },
+  'calculadora-pintura-m2': {
+    summary:
+      'Calcula galones y litros de pintura a partir de la superficie neta, el número de manos y el rendimiento por galón por mano.',
+    calculationSteps: [
+      'Superficie neta = superficie de muros − puertas y ventanas.',
+      'Galones = superficie neta × manos ÷ rendimiento (m² por galón por mano).',
+      'Litros = galones × 3,785; galones a comprar redondeados hacia arriba.',
+      'Costo = galones a comprar × precio por galón, si se ingresa.',
+    ],
+    assumptions: ['Rendimiento por defecto de 35 m² por galón por mano (fichas de esmalte al agua).'],
+    limitations: ['Superficies porosas, rugosas o sin sellar consumen más pintura que la ficha.'],
+    workedExample: {
+      title: 'Ejemplo: 50 m² de muros con 5 m² de vanos y dos manos',
+      inputs: ['Rendimiento: 35 m²/galón/mano', 'Precio: $20.000 por galón'],
+      development: ['Neta: 45 m²', '45 × 2 ÷ 35 = 2,57 galones', 'Se compran 3 galones'],
+      result: 'Costo estimado: $60.000.',
+    },
+  },
+  'calculadora-ceramica-m2': {
+    summary:
+      'Calcula cajas, palmetas y adhesivo para revestir un recinto con cerámica o porcelanato, incluyendo la merma por cortes.',
+    calculationSteps: [
+      'Superficie = largo × ancho; superficie con merma = superficie × (1 + merma ÷ 100).',
+      'Cajas = superficie con merma ÷ m² por caja, hacia arriba.',
+      'Palmetas = superficie con merma ÷ área de una palmeta, hacia arriba.',
+      'Adhesivo (kg) = superficie con merma × 1,6 kg/m² × espesor de cama en mm; sacos de 25 kg hacia arriba.',
+    ],
+    assumptions: ['Consumo de adhesivo de la ficha Bekron AC (1,6 kg/m² por mm).'],
+    limitations: ['No calcula fragüe, nivelación de la base ni guardapolvos.'],
+    workedExample: {
+      title: 'Ejemplo: baño de 4 × 3 m con palmeta de 45 × 45 cm',
+      inputs: ['Caja: 2,03 m²', 'Merma: 10 %', 'Cama de adhesivo: 5 mm'],
+      development: ['12 m² × 1,10 = 13,2 m²', '13,2 ÷ 2,03 = 6,5 → 7 cajas', '13,2 × 1,6 × 5 = 105,6 kg → 5 sacos'],
+      result: '7 cajas, 66 palmetas y 5 sacos de adhesivo.',
+    },
+  },
+  'calculadora-paneles-solares-chile': {
+    summary:
+      'Dimensiona un sistema fotovoltaico de autoconsumo según el consumo mensual y la radiación referencial de la ciudad, y estima generación y ahorro.',
+    calculationSteps: [
+      'kWp necesarios = consumo mensual ÷ (horas sol pico × 30,4 × rendimiento del sistema).',
+      'Paneles = kWp × 1.000 ÷ potencia del panel, hacia arriba.',
+      'Generación mensual = potencia instalada × horas sol pico × 30,4 × rendimiento.',
+      'Ahorro = mínimo entre generación y consumo × precio del kWh.',
+    ],
+    assumptions: [
+      'Radiación referencial en plano inclinado redondeada del Explorador Solar del Ministerio de Energía.',
+      'Unos 4,8 m² de techo por kWp.',
+    ],
+    limitations: [
+      'No valora los excedentes inyectados (net billing, Ley 20.571), que se pagan a precio regulado menor.',
+      'No considera sombras, orientación distinta al norte ni degradación anual de los paneles.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 250 kWh al mes en Santiago',
+      inputs: ['Radiación: 5,3 kWh/m²/día', 'Panel: 550 W', 'Rendimiento: 80 %', 'Precio: $200/kWh'],
+      development: ['250 ÷ (5,3 × 30,4 × 0,8) = 1,94 kWp', '1.940 ÷ 550 = 3,5 → 4 paneles (2,2 kWp)'],
+      result: 'Generación de unos 284 kWh/mes y ahorro de $50.000 al mes.',
+    },
+  },
+  'calculadora-consumo-gas-licuado': {
+    summary:
+      'Estima el consumo diario y mensual de gas licuado y la duración del cilindro a partir de las horas de uso de cocina, calefont y estufa.',
+    calculationSteps: [
+      'kg por hora de cada artefacto = potencia (kW) ÷ 12,8 kWh/kg.',
+      'Consumo diario = horas de cocina × 0,156 + horas de calefont × 1,5625 + horas de estufa × 0,195.',
+      'Duración del cilindro = kg del cilindro ÷ consumo diario.',
+      'Gasto mensual = consumo diario × 30,4 ÷ kg del cilindro × precio del cilindro.',
+    ],
+    assumptions: [
+      'Potencias medias: quemador de cocina 2 kW, calefont de 11 L/min 20 kW, estufa en uso medio 2,5 kW.',
+      'Poder calorífico inferior del GLP de 12,8 kWh/kg.',
+    ],
+    limitations: ['El consumo real cambia con la potencia de cada artefacto, la temperatura del agua y la llama usada.'],
+    workedExample: {
+      title: 'Ejemplo: cilindro de 15 kg, 1,5 h de cocina y 30 min de calefont al día',
+      inputs: ['Precio: $24.000'],
+      development: ['1,5 × 0,156 + 0,5 × 1,5625 = 1,02 kg/día', '15 ÷ 1,02 = 14,8 días'],
+      result: 'El cilindro dura unos 15 días; gasto de unos $49.400 al mes.',
+    },
+  },
+  'calculadora-litros-piscina': {
+    summary: 'Calcula el volumen de una piscina rectangular, circular u ovalada con su profundidad media y el costo del agua para llenarla.',
+    calculationSteps: [
+      'Área: rectangular = largo × ancho; circular = π × (diámetro ÷ 2)²; ovalada = π × (largo ÷ 2) × (ancho ÷ 2).',
+      'Profundidad media = (mínima + máxima) ÷ 2.',
+      'Volumen (m³) = área × profundidad media; litros = m³ × 1.000.',
+      'Costo de llenado = m³ × precio del m³.',
+    ],
+    assumptions: ['Fondo con pendiente uniforme entre la profundidad mínima y la máxima.'],
+    limitations: ['Formas irregulares o con escalones requieren sumar secciones por separado.'],
+    workedExample: {
+      title: 'Ejemplo: piscina de 8 × 4 m con profundidad de 1 a 2 m',
+      inputs: ['Precio del agua: $1.400 por m³'],
+      development: ['Área: 32 m²', 'Profundidad media: 1,5 m', '32 × 1,5 = 48 m³'],
+      result: '48.000 litros; llenarla cuesta unos $67.200.',
+    },
+  },
+  'calculadora-impuesto-verde-autos': {
+    summary:
+      'Aplica la fórmula del SII para el impuesto verde en la primera inscripción de vehículos nuevos livianos y medianos (Ley 20.780, art. 3°, y marco tributario actualizado por la Ley 21.210), pagadero en la Tesorería General de la República (TGR).',
+    calculationSteps: [
+      'Componente de rendimiento = 35 ÷ rendimiento urbano (km/l).',
+      'Componente de emisiones = 120 × g/km de NOx.',
+      'Impuesto (UTM) = (componente de rendimiento + componente de NOx) × precio con IVA × 0,00000006.',
+      'Impuesto en pesos = impuesto en UTM × valor de la UTM del mes.',
+    ],
+    assumptions: ['Factor de NOx de 120, vigente desde 2017.', 'Rendimiento urbano según homologación del 3CV.'],
+    limitations: [
+      'No determina por sí sola las exenciones: la situación tributaria del comprador debe revisarse con el SII.',
+    ],
+    workedExample: {
+      title: 'Ejemplo del SII: auto de $15.000.000, 15 km/l y 0,04 g/km de NOx',
+      inputs: ['UTM: $72.802'],
+      development: ['35 ÷ 15 = 2,3333', '120 × 0,04 = 4,8', '7,1333 × (15.000.000 × 0,00000006) = 6,42 UTM'],
+      result: 'Impuesto verde de 6,42 UTM, unos $467.389.',
+    },
+  },
+  'calculadora-estacionamiento-aeropuerto-santiago': {
+    summary:
+      'Calcula el costo del estacionamiento del Aeropuerto de Santiago con la tarifa oficial por minuto, el tramo gratuito y el tope diario de 10 horas.',
+    calculationSteps: [
+      'Minutos totales = días × 1.440 + horas × 60 + minutos.',
+      'Si son menos de 10 minutos, no se cobra.',
+      'Cada bloque de 24 horas cobra como máximo 600 minutos (10 horas) de tarifa.',
+      'El total se redondea a la centena más cercana.',
+    ],
+    assumptions: [
+      'Tarifas referenciales base 1 de febrero de 2025, IVA incluido: Expreso $49,50 y Pehuén/Patagua $21,46 por minuto.',
+    ],
+    limitations: [
+      'Las tarifas son referenciales: se reajustan por IPC cada 1 de febrero y Nuevo Pudahuel puede ofrecer promociones o convenios online; confirma siempre el tarifario vigente antes de viajar.',
+      'El tope diario de 10 horas se aplica por cada bloque de 24 horas desde el ingreso.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 5 días y 3 horas en Pehuén',
+      inputs: ['Zona: Pehuén y Patagua'],
+      development: ['5 bloques × 600 min × $21,46 = $64.380', '3 horas: 180 × $21,46 = $3.863'],
+      result: 'Total de $68.200 (sin tope serían $158.400).',
+    },
+  },
+  'yen-japones-a-peso-chileno': {
+    summary:
+      'Convierte yenes japoneses a pesos chilenos y pesos a JPY con el tipo de cambio referencial del Banco Central, cotización de mercado o una tasa propia.',
+    calculationSteps: [
+      'Prioridad de la tasa: tasa propia ingresada; luego el tipo de cambio referencial del Banco Central de Chile inyectado por el sitio; luego la cotización de mercado diaria de ExchangeRate-API (open.er-api.com); por último la referencia del 7 de diciembre de 2026.',
+      'Toda tasa fuera de un rango de seguridad se descarta.',
+      'JPY a CLP: monto × tasa, redondeado al peso.',
+      'CLP a JPY: monto ÷ tasa, con 2 decimales.',
+    ],
+    assumptions: ['El tipo de cambio del Banco Central es referencial y no incluye spread ni comisiones bancarias o de tarjetas.'],
+    limitations: [
+      'Al comprar yenes en efectivo o pagar en Japón con tarjeta chilena, tu banco o casa de cambio aplica su propio margen; usa la tasa propia para simular el cobro real.',
+      'Si no hay conexión, se usa la referencia fechada, que se indica en el resultado.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 10.000 JPY con la referencia fechada',
+      inputs: ['Tasa: 6,405 CLP por 1 JPY'],
+      development: ['10.000 × 6,405'],
+      result: '10.000 JPY ≈ $64.050.',
+    },
+  },
+  'libra-esterlina-a-peso-chileno': {
+    summary:
+      'Convierte libras esterlinas a pesos chilenos y pesos a GBP con el tipo de cambio referencial del Banco Central, cotización de mercado o una tasa propia.',
+    calculationSteps: [
+      'Prioridad de la tasa: tasa propia ingresada; luego el tipo de cambio referencial del Banco Central de Chile inyectado por el sitio; luego la cotización de mercado diaria de ExchangeRate-API (open.er-api.com); por último la referencia del 7 de diciembre de 2026.',
+      'Toda tasa fuera de un rango de seguridad se descarta.',
+      'GBP a CLP: monto × tasa, redondeado al peso.',
+      'CLP a GBP: monto ÷ tasa, con 2 decimales.',
+    ],
+    assumptions: ['La tasa es referencial: no considera spread de compra y venta ni doble conversión (GBP → USD → CLP) en tarjetas chilenas.'],
+    limitations: [
+      'El valor efectivo en bancos, casas de cambio o pagos con tarjeta internacional suele ser distinto; ingresa tu tasa propia para un cálculo exacto.',
+      'Si no hay conexión, se usa la referencia fechada, que se indica en el resultado.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 100 GBP con la referencia fechada',
+      inputs: ['Tasa: 1.335,11 CLP por 1 GBP'],
+      development: ['100 × 1.335,11'],
+      result: '100 GBP ≈ $133.511.',
+    },
+  },
+  'dolar-canadiense-a-peso-chileno': {
+    summary:
+      'Convierte dólares canadienses a pesos chilenos y pesos a CAD con el tipo de cambio referencial del Banco Central, cotización de mercado o una tasa propia.',
+    calculationSteps: [
+      'Prioridad de la tasa: tasa propia ingresada; luego el tipo de cambio referencial del Banco Central de Chile inyectado por el sitio; luego la cotización de mercado diaria de ExchangeRate-API (open.er-api.com); por último la referencia del 7 de diciembre de 2026.',
+      'Toda tasa fuera de un rango de seguridad se descarta.',
+      'CAD a CLP: monto × tasa, redondeado al peso.',
+      'CLP a CAD: monto ÷ tasa, con 2 decimales.',
+    ],
+    assumptions: ['La tasa es referencial y no incluye spread ni comisiones de bancos, tarjetas o servicios de transferencia internacional.'],
+    limitations: [
+      'Bancos, casas de cambio y plataformas de envío aplican un margen propio sobre el valor de referencia; usa la tasa propia para comparar ofertas.',
+      'Si no hay conexión, se usa la referencia fechada, que se indica en el resultado.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 100 CAD con la referencia fechada',
+      inputs: ['Tasa: 723,07 CLP por 1 CAD'],
+      development: ['100 × 723,07'],
+      result: '100 CAD ≈ $72.307.',
+    },
+  },
+  'dolar-australiano-a-peso-chileno': {
+    summary:
+      'Convierte dólares australianos a pesos chilenos y pesos a AUD con el tipo de cambio referencial del Banco Central, cotización de mercado o una tasa propia.',
+    calculationSteps: [
+      'Prioridad de la tasa: tasa propia ingresada; luego el tipo de cambio referencial del Banco Central de Chile inyectado por el sitio; luego la cotización de mercado diaria de ExchangeRate-API (open.er-api.com); por último la referencia del 7 de diciembre de 2026.',
+      'Toda tasa fuera de un rango de seguridad se descarta.',
+      'AUD a CLP: monto × tasa, redondeado al peso.',
+      'CLP a AUD: monto ÷ tasa, con 2 decimales.',
+    ],
+    assumptions: ['La tasa es referencial y no contempla el diferencial de compra/venta ni costos de remesas o tarjetas en Chile.'],
+    limitations: [
+      'El tipo de cambio real en bancos, casas de cambio y plataformas de transferencia varía; ingresa la tasa cotizada para un cálculo preciso.',
+      'Si no hay conexión, se usa la referencia fechada, que se indica en el resultado.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 100 AUD con la referencia fechada',
+      inputs: ['Tasa: 677,51 CLP por 1 AUD'],
+      development: ['100 × 677,51'],
+      result: '100 AUD ≈ $67.751.',
+    },
+  },
+  'peso-uruguayo-a-peso-chileno': {
+    summary:
+      'Convierte pesos uruguayos a pesos chilenos y pesos a UYU con el tipo de cambio referencial del Banco Central, cotización de mercado o una tasa propia.',
+    calculationSteps: [
+      'Prioridad de la tasa: tasa propia ingresada; luego el tipo de cambio referencial del Banco Central de Chile inyectado por el sitio; luego la cotización de mercado diaria de ExchangeRate-API (open.er-api.com); por último la referencia del 7 de diciembre de 2026.',
+      'Toda tasa fuera de un rango de seguridad se descarta.',
+      'UYU a CLP: monto × tasa, redondeado al peso.',
+      'CLP a UYU: monto ÷ tasa, con 2 decimales.',
+    ],
+    assumptions: ['El valor del Banco Central es referencial y no incluye el spread habitual de billetes en casas de cambio ni de tarjetas.'],
+    limitations: [
+      'En monedas regionales el diferencial de casas de cambio suele ser más amplio; ingresa la tasa de compra o venta efectiva para presupuestar tu viaje.',
+      'Si no hay conexión, se usa la referencia fechada, que se indica en el resultado.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 1.000 UYU con la referencia fechada',
+      inputs: ['Tasa: 25,18 CLP por 1 UYU'],
+      development: ['1.000 × 25,18'],
+      result: '1.000 UYU ≈ $25.180.',
+    },
+  },
+  'bitcoin-a-peso-chileno': {
+    summary:
+      'Convierte bitcoins a pesos chilenos y pesos a BTC con la cotización referencial de mercado de CoinGecko o el precio de tu exchange.',
+    calculationSteps: [
+      'Prioridad de la tasa: tasa propia ingresada; luego la última cotización de CoinGecko almacenada por el sitio; luego una consulta en vivo a CoinGecko en CLP; por último la referencia del 7 de diciembre de 2026.',
+      'Toda tasa fuera de un rango de seguridad se descarta.',
+      'BTC a CLP: monto × tasa, redondeado al peso.',
+      'CLP a BTC: monto ÷ tasa, con 8 decimales.',
+    ],
+    assumptions: ['La cotización es un precio promedio referencial de mercado y no incluye spread, comisiones del exchange ni costos de red.'],
+    limitations: [
+      'Bitcoin es un criptoactivo de alta volatilidad sin curso legal ni garantía estatal en Chile (advertencia CMF): su precio puede variar bruscamente en minutos.',
+      'El monto real a recibir o pagar depende del libro de órdenes y comisiones de tu exchange o plataforma P2P; ingresa esa tasa para simular con precisión.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 0,01 BTC con la referencia fechada',
+      inputs: ['Tasa: 48.792.211 CLP por 1 BTC'],
+      development: ['0,01 × 48.792.211'],
+      result: '0,01 BTC ≈ $487.922.',
+    },
+  },
+  'usdt-a-peso-chileno': {
+    summary:
+      'Convierte USDT (Tether) a pesos chilenos y pesos a USDT con la cotización referencial de CoinGecko o el precio de tu exchange o mercado P2P.',
+    calculationSteps: [
+      'Prioridad de la tasa: tasa propia ingresada; luego la última cotización de CoinGecko almacenada por el sitio; luego una consulta en vivo a CoinGecko en CLP; por último la referencia del 7 de diciembre de 2026.',
+      'Toda tasa fuera de un rango de seguridad se descarta.',
+      'USDT a CLP: monto × tasa, redondeado al peso.',
+      'CLP a USDT: monto ÷ tasa, con 8 decimales.',
+    ],
+    assumptions: ['La cotización es referencial de mercado y no incluye spread local, comisiones de plataforma ni tarifas de transferencia en blockchain.'],
+    limitations: [
+      'Aunque USDT busca paridad 1:1 con el dólar estadounidense, es un criptoactivo sin respaldo estatal en Chile y puede presentar desvíos de paridad, volatilidad cambiaria y riesgo de plataforma o emisor (CMF).',
+      'En Chile el precio de compra y venta en exchanges y P2P suele diferir del dólar observado; ingresa la tasa de tu plataforma para calcular el monto exacto.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: 100 USDT con la referencia fechada',
+      inputs: ['Tasa: 1.026,52 CLP por 1 USDT'],
+      development: ['100 × 1.026,52'],
+      result: '100 USDT ≈ $102.652.',
+    },
+  },
 };

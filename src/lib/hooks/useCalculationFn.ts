@@ -16,7 +16,17 @@ export function useCalculationFn(calculatorId: string): {
   calculateFn: CalculateFn | null;
   missing: boolean;
 } {
-  const { uf, utm, dolar, euro, source, loading, ufFecha: ufFechaApi } = useValues();
+  const {
+    uf,
+    utm,
+    dolar,
+    euro,
+    divisasExtra,
+    divisasExtraFecha,
+    source,
+    loading,
+    ufFecha: ufFechaApi,
+  } = useValues();
   // Fecha de la UF inyectada: la del snapshot si /api/values cayó al respaldo
   // (o aún no responde); si no, la que informa la API para esa UF. Nunca se
   // supone "hoy": sin fecha informada, no se muestra fecha.
@@ -42,6 +52,8 @@ export function useCalculationFn(calculatorId: string): {
       ufFecha,
       valorDolar: dolar.observado > 0 ? dolar.observado : undefined,
       valorEuro: euro > 0 ? euro : undefined,
+      divisasExtra,
+      divisasExtraFecha,
     })
       .then((fn) => {
         if (cancelled) return;
@@ -62,7 +74,7 @@ export function useCalculationFn(calculatorId: string): {
     return () => {
       cancelled = true;
     };
-  }, [calculatorId, uf, utm, ufFecha, dolar.observado, euro]);
+  }, [calculatorId, uf, utm, ufFecha, dolar.observado, euro, divisasExtra, divisasExtraFecha]);
 
   return { calculateFn, missing };
 }

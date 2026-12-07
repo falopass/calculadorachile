@@ -23,6 +23,13 @@ export type LiveCalculationValues = {
   valorDolar?: number;
   /** Euro observado en vivo. */
   valorEuro?: number;
+  /**
+   * Divisas adicionales (CLP por unidad) desde el pipeline oficial, si la UI
+   * las inyecta. Claves: JPY, GBP, CAD, AUD, UYU, BTC, USDT.
+   */
+  divisasExtra?: Partial<Record<'JPY' | 'GBP' | 'CAD' | 'AUD' | 'UYU' | 'BTC' | 'USDT', number>>;
+  /** Fecha (AAAA-MM-DD) de `divisasExtra`. */
+  divisasExtraFecha?: string;
 };
 
 /**
@@ -1951,6 +1958,359 @@ export async function loadCalculationFn(
           valorUTM: live?.valorUTM,
         });
         return soap2027ToResults(result);
+      };
+    }
+
+    case 'calculadora-fracciones': {
+      const { calculateCalculadoraFracciones, calculadoraFraccionesToResults } = await import('./calculadora-fracciones');
+      return (inputs) => {
+        const op = inputs.operacion;
+        const result = calculateCalculadoraFracciones({
+          numerador1: coerceNumber(inputs.numerador1, 0),
+          denominador1: coerceNumber(inputs.denominador1, 1),
+          operacion: op === 'resta' || op === 'multiplicacion' || op === 'division' ? op : 'suma',
+          numerador2: coerceNumber(inputs.numerador2, 0),
+          denominador2: coerceNumber(inputs.denominador2, 1),
+        });
+        return calculadoraFraccionesToResults(result);
+      };
+    }
+
+    case 'calculadora-regla-de-tres': {
+      const { calculateCalculadoraReglaDeTres, calculadoraReglaDeTresToResults } = await import('./calculadora-regla-de-tres');
+      return (inputs) => {
+        const result = calculateCalculadoraReglaDeTres({
+          tipo: inputs.tipo === 'inversa' ? 'inversa' : 'directa',
+          valorA: coerceNumber(inputs.valorA, Number.NaN),
+          valorB: coerceNumber(inputs.valorB, Number.NaN),
+          valorC: coerceNumber(inputs.valorC, Number.NaN),
+        });
+        return calculadoraReglaDeTresToResults(result);
+      };
+    }
+
+    case 'conversor-numeros-romanos': {
+      const { calculateConversorNumerosRomanos, conversorNumerosRomanosToResults } = await import('./conversor-numeros-romanos');
+      return (inputs) => {
+        const result = calculateConversorNumerosRomanos({
+          direccion: inputs.direccion === 'romano-a-arabigo' ? 'romano-a-arabigo' : 'arabigo-a-romano',
+          valor: typeof inputs.valor === 'string' || typeof inputs.valor === 'number' ? String(inputs.valor) : '',
+        });
+        return conversorNumerosRomanosToResults(result);
+      };
+    }
+
+    case 'calculadora-btu-aire-acondicionado': {
+      const { calculateCalculadoraBtuAireAcondicionado, calculadoraBtuAireAcondicionadoToResults } = await import(
+        './calculadora-btu-aire-acondicionado'
+      );
+      return (inputs) => {
+        const sol = inputs.exposicionSol;
+        const result = calculateCalculadoraBtuAireAcondicionado({
+          superficie: coerceNumber(inputs.superficie, 0),
+          alturaTecho: coerceNumber(inputs.alturaTecho, 2.4),
+          personas: coerceNumber(inputs.personas, 2),
+          exposicionSol: sol === 'sombra' || sol === 'soleada' ? sol : 'normal',
+          esCocina: coerceBool(inputs.esCocina),
+        });
+        return calculadoraBtuAireAcondicionadoToResults(result);
+      };
+    }
+
+    case 'calculadora-cemento-mortero': {
+      const { calculateCalculadoraCementoMortero, calculadoraCementoMorteroToResults, DOSIFICACIONES } = await import(
+        './calculadora-cemento-mortero'
+      );
+      return (inputs) => {
+        const elementoRaw = typeof inputs.elemento === 'string' ? inputs.elemento : '';
+        const result = calculateCalculadoraCementoMortero({
+          elemento:
+            elementoRaw in DOSIFICACIONES ? (elementoRaw as keyof typeof DOSIFICACIONES) : 'radier',
+          largo: coerceNumber(inputs.largo, 0),
+          ancho: coerceNumber(inputs.ancho, 0),
+          espesorCm: coerceNumber(inputs.espesorCm, 10),
+          merma: coerceNumber(inputs.merma, 5),
+        });
+        return calculadoraCementoMorteroToResults(result);
+      };
+    }
+
+    case 'calculadora-ladrillos-m2': {
+      const { calculateCalculadoraLadrillosM2, calculadoraLadrillosM2ToResults } = await import('./calculadora-ladrillos-m2');
+      return (inputs) => {
+        const result = calculateCalculadoraLadrillosM2({
+          superficie: coerceNumber(inputs.superficie, 0),
+          largoCm: coerceNumber(inputs.largoCm, 29),
+          altoCm: coerceNumber(inputs.altoCm, 7.1),
+          anchoCm: coerceNumber(inputs.anchoCm, 14),
+          canteriaCm: coerceNumber(inputs.canteriaCm, 1.5),
+          merma: coerceNumber(inputs.merma, 5),
+        });
+        return calculadoraLadrillosM2ToResults(result);
+      };
+    }
+
+    case 'calculadora-pintura-m2': {
+      const { calculateCalculadoraPinturaM2, calculadoraPinturaM2ToResults } = await import('./calculadora-pintura-m2');
+      return (inputs) => {
+        const result = calculateCalculadoraPinturaM2({
+          superficie: coerceNumber(inputs.superficie, 0),
+          vanos: coerceNumber(inputs.vanos, 0),
+          manos: coerceNumber(inputs.manos, 2),
+          rendimiento: coerceNumber(inputs.rendimiento, 35),
+          precioGalon: coerceNumber(inputs.precioGalon, 0),
+        });
+        return calculadoraPinturaM2ToResults(result);
+      };
+    }
+
+    case 'calculadora-ceramica-m2': {
+      const { calculateCalculadoraCeramicaM2, calculadoraCeramicaM2ToResults } = await import('./calculadora-ceramica-m2');
+      return (inputs) => {
+        const result = calculateCalculadoraCeramicaM2({
+          largo: coerceNumber(inputs.largo, 0),
+          ancho: coerceNumber(inputs.ancho, 0),
+          largoPalmetaCm: coerceNumber(inputs.largoPalmetaCm, 45),
+          anchoPalmetaCm: coerceNumber(inputs.anchoPalmetaCm, 45),
+          m2PorCaja: coerceNumber(inputs.m2PorCaja, 0),
+          merma: coerceNumber(inputs.merma, 10),
+          espesorAdhesivoMm: coerceNumber(inputs.espesorAdhesivoMm, 5),
+        });
+        return calculadoraCeramicaM2ToResults(result);
+      };
+    }
+
+    case 'calculadora-paneles-solares-chile': {
+      const { calculateCalculadoraPanelesSolaresChile, calculadoraPanelesSolaresChileToResults } = await import(
+        './calculadora-paneles-solares-chile'
+      );
+      return (inputs) => {
+        const result = calculateCalculadoraPanelesSolaresChile({
+          consumoMensualKwh: coerceNumber(inputs.consumoMensualKwh, 0),
+          ciudad: typeof inputs.ciudad === 'string' ? inputs.ciudad : 'santiago',
+          potenciaPanelW: coerceNumber(inputs.potenciaPanelW, 550),
+          rendimientoSistema: coerceNumber(inputs.rendimientoSistema, 80),
+          precioKwh: coerceNumber(inputs.precioKwh, 0),
+        });
+        return calculadoraPanelesSolaresChileToResults(result);
+      };
+    }
+
+    case 'calculadora-consumo-gas-licuado': {
+      const { calculateCalculadoraConsumoGasLicuado, calculadoraConsumoGasLicuadoToResults } = await import(
+        './calculadora-consumo-gas-licuado'
+      );
+      return (inputs) => {
+        const result = calculateCalculadoraConsumoGasLicuado({
+          cilindroKg: coerceNumber(inputs.cilindroKg, 15),
+          precioCilindro: coerceNumber(inputs.precioCilindro, 0),
+          horasCocinaDia: coerceNumber(inputs.horasCocinaDia, 0),
+          minutosCalefontDia: coerceNumber(inputs.minutosCalefontDia, 0),
+          horasEstufaDia: coerceNumber(inputs.horasEstufaDia, 0),
+        });
+        return calculadoraConsumoGasLicuadoToResults(result);
+      };
+    }
+
+    case 'calculadora-litros-piscina': {
+      const { calculateCalculadoraLitrosPiscina, calculadoraLitrosPiscinaToResults } = await import('./calculadora-litros-piscina');
+      return (inputs) => {
+        const forma = inputs.forma;
+        const result = calculateCalculadoraLitrosPiscina({
+          forma: forma === 'circular' || forma === 'ovalada' ? forma : 'rectangular',
+          largo: coerceNumber(inputs.largo, 0),
+          ancho: coerceNumber(inputs.ancho, 0),
+          profundidadMinima: coerceNumber(inputs.profundidadMinima, 0),
+          profundidadMaxima: coerceNumber(inputs.profundidadMaxima, 0),
+          precioM3: coerceNumber(inputs.precioM3, 0),
+        });
+        return calculadoraLitrosPiscinaToResults(result);
+      };
+    }
+
+    case 'calculadora-impuesto-verde-autos': {
+      const { calculateCalculadoraImpuestoVerdeAutos, calculadoraImpuestoVerdeAutosToResults } = await import(
+        './calculadora-impuesto-verde-autos'
+      );
+      return (inputs) => {
+        const condicion = inputs.condicion;
+        const result = calculateCalculadoraImpuestoVerdeAutos({
+          precioVenta: coerceNumber(inputs.precioVenta, 0),
+          rendimientoUrbano: coerceNumber(inputs.rendimientoUrbano, 0),
+          emisionNox: coerceNumber(inputs.emisionNox, 0),
+          condicion:
+            condicion === 'electrico' ||
+            condicion === 'exento' ||
+            condicion === 'taxi-devolucion'
+              ? condicion
+              : 'afecto',
+          valorUTM: live?.valorUTM,
+        });
+        return calculadoraImpuestoVerdeAutosToResults(result);
+      };
+    }
+
+    case 'calculadora-estacionamiento-aeropuerto-santiago': {
+      const {
+        calculateCalculadoraEstacionamientoAeropuertoSantiago,
+        calculadoraEstacionamientoAeropuertoSantiagoToResults,
+      } = await import('./calculadora-estacionamiento-aeropuerto-santiago');
+      return (inputs) => {
+        const result = calculateCalculadoraEstacionamientoAeropuertoSantiago({
+          zona: inputs.zona === 'pehuen-patagua' ? 'pehuen-patagua' : 'expreso',
+          dias: coerceNumber(inputs.dias, 0),
+          horas: coerceNumber(inputs.horas, 0),
+          minutos: coerceNumber(inputs.minutos, 0),
+          tarifaMinuto: coerceNumber(inputs.tarifaMinuto, 0),
+        });
+        return calculadoraEstacionamientoAeropuertoSantiagoToResults(result);
+      };
+    }
+
+    case 'yen-japones-a-peso-chileno': {
+      const { calculateYenJaponesAPesoChileno, yenJaponesAPesoChilenoToResults, obtenerTasaYenJaponesAPesoChileno } = await import('./yen-japones-a-peso-chileno');
+      const oficial = live?.divisasExtra?.JPY;
+      const tasaDisponible =
+        typeof oficial === 'number' && oficial > 0
+          ? { valor: oficial, origen: 'oficial' as const, fecha: live?.divisasExtraFecha }
+          : await obtenerTasaYenJaponesAPesoChileno();
+      return (inputs) => {
+        const result = calculateYenJaponesAPesoChileno({
+          monto: coerceNumber(inputs.monto, 0),
+          direccion: inputs.direccion === 'desde_clp' ? 'desde_clp' : 'a_clp',
+          tasaPersonalizada:
+            inputs.tasaPersonalizada != null && String(inputs.tasaPersonalizada) !== ''
+              ? coerceNumber(inputs.tasaPersonalizada)
+              : undefined,
+          tasaDisponible,
+        });
+        return yenJaponesAPesoChilenoToResults(result);
+      };
+    }
+
+    case 'libra-esterlina-a-peso-chileno': {
+      const { calculateLibraEsterlinaAPesoChileno, libraEsterlinaAPesoChilenoToResults, obtenerTasaLibraEsterlinaAPesoChileno } = await import('./libra-esterlina-a-peso-chileno');
+      const oficial = live?.divisasExtra?.GBP;
+      const tasaDisponible =
+        typeof oficial === 'number' && oficial > 0
+          ? { valor: oficial, origen: 'oficial' as const, fecha: live?.divisasExtraFecha }
+          : await obtenerTasaLibraEsterlinaAPesoChileno();
+      return (inputs) => {
+        const result = calculateLibraEsterlinaAPesoChileno({
+          monto: coerceNumber(inputs.monto, 0),
+          direccion: inputs.direccion === 'desde_clp' ? 'desde_clp' : 'a_clp',
+          tasaPersonalizada:
+            inputs.tasaPersonalizada != null && String(inputs.tasaPersonalizada) !== ''
+              ? coerceNumber(inputs.tasaPersonalizada)
+              : undefined,
+          tasaDisponible,
+        });
+        return libraEsterlinaAPesoChilenoToResults(result);
+      };
+    }
+
+    case 'dolar-canadiense-a-peso-chileno': {
+      const { calculateDolarCanadienseAPesoChileno, dolarCanadienseAPesoChilenoToResults, obtenerTasaDolarCanadienseAPesoChileno } = await import('./dolar-canadiense-a-peso-chileno');
+      const oficial = live?.divisasExtra?.CAD;
+      const tasaDisponible =
+        typeof oficial === 'number' && oficial > 0
+          ? { valor: oficial, origen: 'oficial' as const, fecha: live?.divisasExtraFecha }
+          : await obtenerTasaDolarCanadienseAPesoChileno();
+      return (inputs) => {
+        const result = calculateDolarCanadienseAPesoChileno({
+          monto: coerceNumber(inputs.monto, 0),
+          direccion: inputs.direccion === 'desde_clp' ? 'desde_clp' : 'a_clp',
+          tasaPersonalizada:
+            inputs.tasaPersonalizada != null && String(inputs.tasaPersonalizada) !== ''
+              ? coerceNumber(inputs.tasaPersonalizada)
+              : undefined,
+          tasaDisponible,
+        });
+        return dolarCanadienseAPesoChilenoToResults(result);
+      };
+    }
+
+    case 'dolar-australiano-a-peso-chileno': {
+      const { calculateDolarAustralianoAPesoChileno, dolarAustralianoAPesoChilenoToResults, obtenerTasaDolarAustralianoAPesoChileno } = await import('./dolar-australiano-a-peso-chileno');
+      const oficial = live?.divisasExtra?.AUD;
+      const tasaDisponible =
+        typeof oficial === 'number' && oficial > 0
+          ? { valor: oficial, origen: 'oficial' as const, fecha: live?.divisasExtraFecha }
+          : await obtenerTasaDolarAustralianoAPesoChileno();
+      return (inputs) => {
+        const result = calculateDolarAustralianoAPesoChileno({
+          monto: coerceNumber(inputs.monto, 0),
+          direccion: inputs.direccion === 'desde_clp' ? 'desde_clp' : 'a_clp',
+          tasaPersonalizada:
+            inputs.tasaPersonalizada != null && String(inputs.tasaPersonalizada) !== ''
+              ? coerceNumber(inputs.tasaPersonalizada)
+              : undefined,
+          tasaDisponible,
+        });
+        return dolarAustralianoAPesoChilenoToResults(result);
+      };
+    }
+
+    case 'peso-uruguayo-a-peso-chileno': {
+      const { calculatePesoUruguayoAPesoChileno, pesoUruguayoAPesoChilenoToResults, obtenerTasaPesoUruguayoAPesoChileno } = await import('./peso-uruguayo-a-peso-chileno');
+      const oficial = live?.divisasExtra?.UYU;
+      const tasaDisponible =
+        typeof oficial === 'number' && oficial > 0
+          ? { valor: oficial, origen: 'oficial' as const, fecha: live?.divisasExtraFecha }
+          : await obtenerTasaPesoUruguayoAPesoChileno();
+      return (inputs) => {
+        const result = calculatePesoUruguayoAPesoChileno({
+          monto: coerceNumber(inputs.monto, 0),
+          direccion: inputs.direccion === 'desde_clp' ? 'desde_clp' : 'a_clp',
+          tasaPersonalizada:
+            inputs.tasaPersonalizada != null && String(inputs.tasaPersonalizada) !== ''
+              ? coerceNumber(inputs.tasaPersonalizada)
+              : undefined,
+          tasaDisponible,
+        });
+        return pesoUruguayoAPesoChilenoToResults(result);
+      };
+    }
+
+    case 'bitcoin-a-peso-chileno': {
+      const { calculateBitcoinAPesoChileno, bitcoinAPesoChilenoToResults, obtenerTasaBitcoinAPesoChileno } = await import('./bitcoin-a-peso-chileno');
+      const oficial = live?.divisasExtra?.BTC;
+      const tasaDisponible =
+        typeof oficial === 'number' && oficial > 0
+          ? { valor: oficial, origen: 'oficial' as const, fecha: live?.divisasExtraFecha }
+          : await obtenerTasaBitcoinAPesoChileno();
+      return (inputs) => {
+        const result = calculateBitcoinAPesoChileno({
+          monto: coerceNumber(inputs.monto, 0),
+          direccion: inputs.direccion === 'desde_clp' ? 'desde_clp' : 'a_clp',
+          tasaPersonalizada:
+            inputs.tasaPersonalizada != null && String(inputs.tasaPersonalizada) !== ''
+              ? coerceNumber(inputs.tasaPersonalizada)
+              : undefined,
+          tasaDisponible,
+        });
+        return bitcoinAPesoChilenoToResults(result);
+      };
+    }
+
+    case 'usdt-a-peso-chileno': {
+      const { calculateUsdtAPesoChileno, usdtAPesoChilenoToResults, obtenerTasaUsdtAPesoChileno } = await import('./usdt-a-peso-chileno');
+      const oficial = live?.divisasExtra?.USDT;
+      const tasaDisponible =
+        typeof oficial === 'number' && oficial > 0
+          ? { valor: oficial, origen: 'oficial' as const, fecha: live?.divisasExtraFecha }
+          : await obtenerTasaUsdtAPesoChileno();
+      return (inputs) => {
+        const result = calculateUsdtAPesoChileno({
+          monto: coerceNumber(inputs.monto, 0),
+          direccion: inputs.direccion === 'desde_clp' ? 'desde_clp' : 'a_clp',
+          tasaPersonalizada:
+            inputs.tasaPersonalizada != null && String(inputs.tasaPersonalizada) !== ''
+              ? coerceNumber(inputs.tasaPersonalizada)
+              : undefined,
+          tasaDisponible,
+        });
+        return usdtAPesoChilenoToResults(result);
       };
     }
 

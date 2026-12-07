@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, type ReactNode } from 'react';
+import type { DivisasExtraMap } from '@/lib/api/current-values';
 import { useLiveValues, type ValuesSource } from '@/lib/hooks/useLiveValues';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
 
@@ -10,6 +11,10 @@ export interface ValuesContextType {
   dolar: { observado: number; venta: number };
   /** Paridad EUR/CLP (Euro observado). */
   euro: number;
+  /** Divisas adicionales del documento oficial cron-fed (CLP por unidad). */
+  divisasExtra?: DivisasExtraMap;
+  /** Fecha más reciente (AAAA-MM-DD) de `divisasExtra`. */
+  divisasExtraFecha?: string;
   loading: boolean;
   source: ValuesSource;
   lastUpdated: string | null;
@@ -27,9 +32,33 @@ const ValuesContext = createContext<ValuesContextType | null>(null);
  * innecesarios en blog, legales y FAQ.
  */
 export function ValuesProvider({ children }: { children: ReactNode }) {
-  const { uf, utm, dolar, euro, loading, lastUpdated, source, ufFecha } = useLiveValues();
+  const {
+    uf,
+    utm,
+    dolar,
+    euro,
+    divisasExtra,
+    divisasExtraFecha,
+    loading,
+    lastUpdated,
+    source,
+    ufFecha,
+  } = useLiveValues();
   return (
-    <ValuesContext.Provider value={{ uf, utm, dolar, euro, loading, source, lastUpdated, ufFecha }}>
+    <ValuesContext.Provider
+      value={{
+        uf,
+        utm,
+        dolar,
+        euro,
+        divisasExtra,
+        divisasExtraFecha,
+        loading,
+        source,
+        lastUpdated,
+        ufFecha,
+      }}
+    >
       {children}
     </ValuesContext.Provider>
   );

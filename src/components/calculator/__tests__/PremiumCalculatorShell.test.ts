@@ -98,6 +98,53 @@ describe('PremiumCalculatorShell: resultados obsoletos', () => {
     }));
   });
 
+  it('conserva fracciones de alta precisión al salir del campo', async () => {
+    const { default: PremiumCalculatorShell } = await import('../PremiumCalculatorShell');
+    const bitcoin = getCalculatorBySlug('bitcoin-a-peso-chileno')!;
+    await act(async () => {
+      root.render(React.createElement(PremiumCalculatorShell, {
+        calculator: bitcoin,
+        calculateFn: () => [],
+      }));
+    });
+    const input = container.querySelector<HTMLInputElement>('input')!;
+    await act(async () => {
+      setInputValue(input, '0.0001');
+    });
+    await act(async () => {
+      input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    });
+    expect(input.value).toBe('0,0001');
+  });
+
+  it.each(['electrico', 'exento'])(
+    'calcula impuesto verde $0 en modo %s sin exigir precio, rendimiento ni NOx',
+    async (condicion) => {
+      const { default: PremiumCalculatorShell } = await import('../PremiumCalculatorShell');
+      const impuesto = getCalculatorBySlug('calculadora-impuesto-verde-autos')!;
+      const calculate = vi.fn((await loadCalculationFn(impuesto.id))!);
+      await act(async () => {
+        root.render(
+          React.createElement(PremiumCalculatorShell, {
+            calculator: impuesto,
+            calculateFn: calculate,
+          }),
+        );
+      });
+      const select = container.querySelector<HTMLSelectElement>('select')!;
+      await act(async () => {
+        select.value = condicion;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        vi.advanceTimersByTime(500);
+      });
+      expect(calculate).toHaveBeenCalledWith(expect.objectContaining({ condicion }));
+      expect(container.querySelector('input[placeholder="$15.000.000"]')).toBeNull();
+      expect(container.textContent).not.toContain('Este campo es requerido');
+      expect(container.textContent).not.toContain('El valor debe ser mayor a 0');
+      expect(container.querySelector('[data-show-chart]')?.textContent).toContain('0');
+    },
+  );
+
   it.each([
     { prices: ['1200', '0'], difference: 120000 },
     { prices: ['0', '200'], difference: -40000 },

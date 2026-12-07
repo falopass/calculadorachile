@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import type { DivisasExtraMap } from '@/lib/api/current-values';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
 
 export type ValuesSource = 'cmf' | 'bcentral' | 'mindicador' | 'fallback';
@@ -11,6 +12,10 @@ export interface LiveValues {
   dolar: { observado: number; venta: number };
   /** Paridad EUR/CLP (Euro observado). */
   euro: number;
+  /** Divisas adicionales del documento oficial cron-fed (CLP por unidad). */
+  divisasExtra?: DivisasExtraMap;
+  /** Fecha más reciente (AAAA-MM-DD) de `divisasExtra`. */
+  divisasExtraFecha?: string;
   loading: boolean;
   error: string | null;
   lastUpdated: string | null;
@@ -55,6 +60,8 @@ export function useLiveValues(options: {
     utm: initial?.utm ?? FALLBACK_VALUES.utm,
     dolar: initial?.dolar ? { ...initial.dolar } : { ...FALLBACK_VALUES.dolar },
     euro: initial?.euro ?? FALLBACK_VALUES.euro,
+    divisasExtra: initial?.divisasExtra,
+    divisasExtraFecha: initial?.divisasExtraFecha,
     loading: true,
     error: null,
     lastUpdated: initial?.lastUpdated ?? null,
@@ -72,6 +79,8 @@ export function useLiveValues(options: {
         utm: number;
         dolar: { observado: number; venta: number };
         euro?: number;
+        divisasExtra?: DivisasExtraMap;
+        divisasExtraFecha?: string;
         updatedAt: string;
         ufFecha?: string;
         source: ValuesSource;
@@ -88,6 +97,8 @@ export function useLiveValues(options: {
           utm: json.utm,
           dolar: json.dolar,
           euro: json.euro && json.euro > 0 ? json.euro : FALLBACK_VALUES.euro,
+          divisasExtra: json.divisasExtra ?? prev.divisasExtra,
+          divisasExtraFecha: json.divisasExtraFecha ?? prev.divisasExtraFecha,
           loading: false,
           error: null,
           // Al conservar la UF del seed se conserva también su fecha y su
