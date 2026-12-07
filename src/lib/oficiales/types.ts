@@ -1,6 +1,6 @@
 // Tipos compartidos del pipeline de datos oficiales en vivo.
 
-export type FuenteOficial = 'cmf' | 'bcentral' | 'mindicador' | 'fallback' | 'csn';
+export type FuenteOficial = 'cmf' | 'bcentral' | 'mindicador' | 'fallback' | 'csn' | 'coingecko';
 
 export type IndicadorOficialKey =
   | 'uf'
@@ -12,6 +12,13 @@ export type IndicadorOficialKey =
   | 'realBrasileno'
   | 'solPeruano'
   | 'yuan'
+  | 'yenJapones'
+  | 'libraEsterlina'
+  | 'dolarCanadiense'
+  | 'dolarAustraliano'
+  | 'pesoUruguayo'
+  | 'bitcoin'
+  | 'usdt'
   | 'cobre'
   | 'tpm'
   | 'imacec'

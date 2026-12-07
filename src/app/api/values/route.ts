@@ -39,5 +39,13 @@ export async function GET() {
     ? stored
     : await getCurrentValues({ live: true });
   const current = reconciliarUfDelDia(resolved, now);
-  return buildResponse(current.values, now);
+  const payload: ValuesResponse =
+    !current.values.divisasExtra && stored?.values.divisasExtra
+      ? {
+          ...current.values,
+          divisasExtra: stored.values.divisasExtra,
+          divisasExtraFecha: stored.values.divisasExtraFecha,
+        }
+      : current.values;
+  return buildResponse(payload, now);
 }

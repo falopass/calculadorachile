@@ -11864,6 +11864,1932 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
     ],
   },
+  {
+    id: 'calculadora-fracciones',
+    name: 'Calculadora de Fracciones',
+    description:
+      'Suma, resta, multiplica y divide fracciones con el desarrollo paso a paso, el resultado simplificado, el número mixto y el valor decimal.',
+    slug: 'calculadora-fracciones',
+    category: 'educacion',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Calculadora de fracciones paso a paso',
+    seoDescription:
+      'Suma, resta, multiplica y divide fracciones con desarrollo paso a paso, simplificación por MCD, número mixto y decimal. Gratis y sin registro.',
+    sources: [
+      {
+        name: 'Mineduc — Programa de Estudio Matemática 6° básico',
+        url: 'https://www.curriculumnacional.cl/portal/Educacion-General/Matematica/Matematica-6-basico/',
+        note: 'Operatoria con fracciones y números mixtos en el currículum nacional',
+      },
+    ],
+    keywords: [
+      'calculadora de fracciones',
+      'sumar fracciones',
+      'restar fracciones',
+      'multiplicar fracciones',
+      'dividir fracciones paso a paso',
+      'simplificar fracciones',
+    ],
+    inputs: [
+      {
+        id: 'numerador1',
+        label: 'Numerador de la primera fracción',
+        type: 'number',
+        unit: 'count',
+        placeholder: '1',
+        required: true,
+        allowZero: true,
+        defaultValue: 1,
+      },
+      {
+        id: 'denominador1',
+        label: 'Denominador de la primera fracción',
+        type: 'number',
+        unit: 'count',
+        placeholder: '2',
+        required: true,
+        defaultValue: 2,
+        min: 1,
+      },
+      {
+        id: 'operacion',
+        label: 'Operación',
+        type: 'select',
+        required: true,
+        defaultValue: 'suma',
+        options: [
+          { value: 'suma', label: 'Suma (+)' },
+          { value: 'resta', label: 'Resta (−)' },
+          { value: 'multiplicacion', label: 'Multiplicación (×)' },
+          { value: 'division', label: 'División (÷)' },
+        ],
+      },
+      {
+        id: 'numerador2',
+        label: 'Numerador de la segunda fracción',
+        type: 'number',
+        unit: 'count',
+        placeholder: '1',
+        required: true,
+        allowZero: true,
+        defaultValue: 1,
+      },
+      {
+        id: 'denominador2',
+        label: 'Denominador de la segunda fracción',
+        type: 'number',
+        unit: 'count',
+        placeholder: '3',
+        required: true,
+        defaultValue: 3,
+        min: 1,
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cómo se suman fracciones con distinto denominador?',
+        answer:
+          'Se busca el mínimo común múltiplo de los denominadores, se amplifica cada fracción para que tenga ese denominador y luego se suman los numeradores. Por ejemplo, 1/2 + 1/3 = 3/6 + 2/6 = 5/6.',
+      },
+      {
+        question: '¿Cómo se dividen dos fracciones?',
+        answer:
+          'Se multiplica la primera fracción por la inversa de la segunda: 3/4 ÷ 3/8 = 3/4 × 8/3 = 24/12 = 2.',
+      },
+      {
+        question: '¿Qué es un número mixto?',
+        answer:
+          'Es la forma de escribir una fracción impropia como un entero más una fracción propia. Por ejemplo, 7/3 equivale a 2 1/3.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-regla-de-tres',
+    name: 'Calculadora de Regla de Tres',
+    description:
+      'Resuelve reglas de tres simples directas e inversas: ingresa tres valores conocidos y obtén el cuarto con la fórmula aplicada.',
+    slug: 'calculadora-regla-de-tres',
+    category: 'educacion',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Regla de tres simple: directa e inversa',
+    seoDescription:
+      'Calcula una regla de tres simple directa o inversa al instante. Ingresa tres valores, obtén X y la fórmula usada. Ejemplos de precios y tiempos.',
+    sources: [
+      {
+        name: 'Mineduc — Programa de Estudio Matemática 7° básico',
+        url: 'https://www.curriculumnacional.cl/portal/Educacion-General/Matematica/Matematica-7-basico/',
+        note: 'Proporcionalidad directa e inversa en el currículum nacional',
+      },
+    ],
+    keywords: [
+      'regla de tres',
+      'regla de tres simple',
+      'regla de tres inversa',
+      'calculadora regla de tres',
+      'proporcionalidad directa e inversa',
+    ],
+    inputs: [
+      {
+        id: 'tipo',
+        label: 'Tipo de proporción',
+        type: 'select',
+        required: true,
+        defaultValue: 'directa',
+        options: [
+          { value: 'directa', label: 'Directa (más de uno, más del otro)' },
+          { value: 'inversa', label: 'Inversa (más de uno, menos del otro)' },
+        ],
+      },
+      {
+        id: 'valorA',
+        label: 'Valor A (dato conocido)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '3',
+        required: true,
+      },
+      {
+        id: 'valorB',
+        label: 'Valor B (corresponde a A)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '1.500',
+        required: true,
+      },
+      {
+        id: 'valorC',
+        label: 'Valor C (dato para el que buscas X)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '5',
+        required: true,
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cómo se resuelve una regla de tres directa?',
+        answer:
+          'Si A corresponde a B, entonces C corresponde a X = B × C ÷ A. Ejemplo: si 3 kilos cuestan $1.500, 5 kilos cuestan 1.500 × 5 ÷ 3 = $2.500.',
+      },
+      {
+        question: '¿Cuándo se usa la regla de tres inversa?',
+        answer:
+          'Cuando al aumentar una magnitud la otra disminuye. Si 4 personas tardan 6 días, 3 personas tardan X = 4 × 6 ÷ 3 = 8 días.',
+      },
+      {
+        question: '¿Sirve para calcular porcentajes?',
+        answer:
+          'Sí. Un porcentaje es una regla de tres directa con 100: si 100 corresponde a $40.000, el 15 % corresponde a 40.000 × 15 ÷ 100 = $6.000.',
+      },
+    ],
+  },
+  {
+    id: 'conversor-numeros-romanos',
+    name: 'Conversor de Números Romanos',
+    description:
+      'Convierte números arábigos a romanos y romanos a arábigos, del 1 al 3.999, con el desglose de cada símbolo y validación de la escritura.',
+    slug: 'conversor-numeros-romanos',
+    category: 'educacion',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Conversor de números romanos (1 a 3.999)',
+    seoDescription:
+      'Pasa números a romanos y romanos a números al instante, con desglose de símbolos y validación. Útil para tareas, siglos, fechas y tatuajes.',
+    sources: [
+      {
+        name: 'Real Academia Española — Números romanos (Ortografía)',
+        url: 'https://www.rae.es/ortograf%C3%ADa/ortograf%C3%ADa-de-los-n%C3%BAmeros-romanos',
+        note: 'Reglas de escritura de la numeración romana',
+      },
+    ],
+    keywords: [
+      'numeros romanos',
+      'convertir numeros romanos',
+      'conversor numeros romanos',
+      '2026 en numeros romanos',
+      'romanos a numeros',
+    ],
+    inputs: [
+      {
+        id: 'direccion',
+        label: 'Conversión',
+        type: 'select',
+        required: true,
+        defaultValue: 'arabigo-a-romano',
+        options: [
+          { value: 'arabigo-a-romano', label: 'Número a romano (2026 → MMXXVI)' },
+          { value: 'romano-a-arabigo', label: 'Romano a número (MMXXVI → 2026)' },
+        ],
+      },
+      {
+        id: 'valor',
+        label: 'Número o número romano',
+        type: 'text',
+        placeholder: '2026',
+        required: true,
+        defaultValue: '2026',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cómo se escribe 2026 en números romanos?',
+        answer: '2026 se escribe MMXXVI: MM (2.000) + XX (20) + VI (6).',
+      },
+      {
+        question: '¿Por qué el máximo es 3.999?',
+        answer:
+          'Con los siete símbolos clásicos (I, V, X, L, C, D, M) y sin repetir un símbolo más de tres veces seguidas, el mayor número posible es MMMCMXCIX = 3.999.',
+      },
+      {
+        question: '¿Se puede escribir IIII en vez de IV?',
+        answer:
+          'En la notación estándar no: se usa la forma sustractiva IV. Algunos relojes muestran IIII por tradición, pero el conversor solo acepta la escritura canónica.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-btu-aire-acondicionado',
+    name: 'Calculadora de BTU para Aire Acondicionado',
+    description:
+      'Calcula los BTU que necesita tu aire acondicionado según los m² del recinto, la altura del techo, el sol, las personas y si es cocina, con el método de ENERGY STAR.',
+    slug: 'calculadora-btu-aire-acondicionado',
+    category: 'hogar',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'BTU aire acondicionado por m²: calculadora',
+    seoDescription:
+      'Cuántos BTU necesita tu aire acondicionado según m², altura, sol y personas. Método ENERGY STAR y equipo sugerido de 9.000 a 60.000 BTU.',
+    sources: [
+      {
+        name: 'ENERGY STAR (EPA) — Dimensionamiento de aire acondicionado',
+        url: 'https://www.energystar.gov/most-efficient/me-certified-room-ac',
+        note: 'Tabla de capacidad por superficie y ajustes por sol, sombra, personas y cocina',
+      },
+    ],
+    keywords: [
+      'btu aire acondicionado',
+      'cuantos btu necesito',
+      'btu por metro cuadrado',
+      'aire acondicionado 12000 btu cuantos metros',
+      'calculadora btu',
+    ],
+    inputs: [
+      {
+        id: 'superficie',
+        label: 'Superficie del recinto',
+        type: 'number',
+        unit: 'm2',
+        allowDotDecimal: true,
+        placeholder: '20',
+        required: true,
+        min: 1,
+        max: 500,
+      },
+      {
+        id: 'alturaTecho',
+        label: 'Altura del techo (m)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '2,4',
+        required: false,
+        defaultValue: 2.4,
+        min: 2,
+        max: 6,
+      },
+      {
+        id: 'personas',
+        label: 'Personas que usan el recinto habitualmente',
+        type: 'number',
+        unit: 'count',
+        placeholder: '2',
+        required: false,
+        defaultValue: 2,
+        min: 1,
+        max: 50,
+      },
+      {
+        id: 'exposicionSol',
+        label: 'Exposición al sol',
+        type: 'select',
+        required: true,
+        defaultValue: 'normal',
+        options: [
+          { value: 'sombra', label: 'Muy sombreado (−10 %)' },
+          { value: 'normal', label: 'Normal' },
+          { value: 'soleada', label: 'Muy soleado (+10 %)' },
+        ],
+        tooltip: 'En Santiago y zona central, si la pieza da al poniente o al norte, o tiene techo con poca aislación, elige «Muy soleado».',
+      },
+      {
+        id: 'esCocina',
+        label: 'El equipo irá en una cocina',
+        type: 'boolean',
+        defaultValue: false,
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuántos BTU necesito para 20 m²?',
+        answer:
+          'Según la tabla de ENERGY STAR, 20 m² (unos 215 pies²) requieren cerca de 6.000 BTU/h. Como los equipos split parten en 9.000 BTU, ese es el tamaño comercial recomendado.',
+      },
+      {
+        question: '¿Es mejor comprar un equipo más grande?',
+        answer:
+          'No. Un equipo sobredimensionado enfría antes de quitar la humedad, deja el ambiente húmedo y gasta más energía. Conviene el tamaño comercial inmediatamente superior al cálculo.',
+      },
+      {
+        question: '¿Qué pasa si mi pieza da al poniente o tiene poca aislación?',
+        answer:
+          'En verano en Santiago y la zona central, una orientación poniente o norte, ventanales grandes o un segundo piso con techo mal aislado suman bastante carga térmica. Marca «Muy soleado» y, si el cálculo queda cerca del límite, conviene pasar al equipo comercial siguiente (por ejemplo, de 9.000 a 12.000 BTU).',
+      },
+      {
+        question: '¿Cómo paso de BTU a kW o frigorías?',
+        answer: '1 kW equivale a 3.412 BTU/h y 1 BTU/h a 0,252 frigorías/h. Un equipo de 12.000 BTU entrega cerca de 3,5 kW de frío.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-cemento-mortero',
+    name: 'Calculadora de Cemento, Arena y Grava',
+    description:
+      'Calcula cuántos sacos de cemento de 25 kg, arena, grava y agua necesitas para radieres, cimientos, pilares, pavimentos o mortero de pega según la dosificación por m³.',
+    slug: 'calculadora-cemento-mortero',
+    category: 'hogar',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Sacos de cemento por m³ para hormigón',
+    seoDescription:
+      'Cuántos sacos de cemento de 25 kg necesitas para un radier, cimiento o pilar. Volumen, arena, grava y agua con merma, según dosificación CBB.',
+    sources: [
+      {
+        name: 'Cementos Bío Bío — Tabla de dosificación (sacos de 25 kg)',
+        url: 'https://cbb.cl/wp-content/uploads/2022/05/catalogo_cementos_v.2.pdf',
+        note: 'Sacos de cemento por m³ para cimientos, radieres, pilares, pavimentos y mortero de pega',
+      },
+      {
+        name: 'Polpaico — Dosificaciones de referencia',
+        url: 'https://www.polpaico.cl/wp-content/uploads/2023/05/dosificaciones.pdf',
+        note: 'Dosificaciones referenciales para exposición no agresiva según NCh 170',
+      },
+    ],
+    keywords: [
+      'cuantos sacos de cemento por m3',
+      'calculadora de hormigon',
+      'sacos de cemento para radier',
+      'dosificacion hormigon chile',
+      'cemento arena y grava por m3',
+    ],
+    inputs: [
+      {
+        id: 'elemento',
+        label: 'Elemento a construir',
+        type: 'select',
+        required: true,
+        defaultValue: 'radier',
+        options: [
+          { value: 'cimientos', label: 'Cimientos y emplantillados (8 sacos/m³)' },
+          { value: 'radier', label: 'Radier (12,5 sacos/m³)' },
+          { value: 'pilares', label: 'Cadenas, muros y pilares (14 sacos/m³)' },
+          { value: 'pavimento', label: 'Pavimento de bajo tránsito (17 sacos/m³)' },
+          { value: 'mortero-pega', label: 'Mortero de pega (17 sacos/m³)' },
+        ],
+      },
+      {
+        id: 'largo',
+        label: 'Largo (m)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '4',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'ancho',
+        label: 'Ancho (m)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '5',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'espesorCm',
+        label: 'Espesor o alto (cm)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '10',
+        required: true,
+        defaultValue: 10,
+        min: 1,
+        tooltip: 'Para un volumen ya conocido usa largo 1, ancho 1 y el espesor equivalente.',
+      },
+      {
+        id: 'merma',
+        label: 'Merma o pérdida (%)',
+        type: 'number',
+        unit: 'percent',
+        allowZero: true,
+        placeholder: '5',
+        required: false,
+        defaultValue: 5,
+        min: 0,
+        max: 50,
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuántos sacos de cemento necesito para un radier de 20 m²?',
+        answer:
+          'Un radier de 20 m² y 10 cm de espesor son 2 m³. Con 12,5 sacos de 25 kg por m³ y 5 % de merma se necesitan 27 sacos.',
+      },
+      {
+        question: '¿Cuánto rinde un saco de cemento de 25 kg?',
+        answer:
+          'Depende de la dosificación: en un radier (12,5 sacos/m³) un saco rinde unos 0,08 m³ de hormigón; en cimientos (8 sacos/m³), unos 0,125 m³.',
+      },
+      {
+        question: '¿Puedo usar estas cantidades para una obra estructural?',
+        answer:
+          'Son dosificaciones referenciales de fabricante para mezcla en obra. Los elementos estructurales deben seguir la resistencia y dosis mínimas que indique el proyectista según NCh 170.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-ladrillos-m2',
+    name: 'Calculadora de Ladrillos por m²',
+    description:
+      'Calcula cuántos ladrillos necesitas para un muro según sus m², las medidas del ladrillo y la cantería, con merma, hiladas por metro y mortero de pega.',
+    slug: 'calculadora-ladrillos-m2',
+    category: 'hogar',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Cuántos ladrillos por m²: calculadora',
+    seoDescription:
+      'Calcula ladrillos por m² de muro con las medidas del ladrillo y la cantería. Ladrillo princesa 29 × 14 × 7,1: 39 por m². Incluye merma y mortero.',
+    sources: [
+      {
+        name: 'Cerámica Santiago — Ladrillo Princesa Santiago (formatos y rendimiento)',
+        url: 'https://ceramicasantiago.cl/ladrillos/princesa-santiago',
+        note: 'Dimensiones S7, S9 y S11 y unidades por m² con cantería de 1,5 cm',
+      },
+    ],
+    keywords: [
+      'cuantos ladrillos por m2',
+      'calculadora de ladrillos',
+      'ladrillo princesa por metro cuadrado',
+      'ladrillos para un muro',
+      'cubicar ladrillos',
+    ],
+    inputs: [
+      {
+        id: 'superficie',
+        label: 'Superficie del muro',
+        type: 'number',
+        unit: 'm2',
+        allowDotDecimal: true,
+        placeholder: '10',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'largoCm',
+        label: 'Largo del ladrillo (cm)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '29',
+        required: true,
+        defaultValue: 29,
+        min: 1,
+      },
+      {
+        id: 'altoCm',
+        label: 'Alto del ladrillo (cm)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '7,1',
+        required: true,
+        defaultValue: 7.1,
+        min: 1,
+        tooltip: 'Princesa S7: 7,1 cm; S9: 9,4 cm; S11: 11,3 cm.',
+      },
+      {
+        id: 'anchoCm',
+        label: 'Ancho o espesor del ladrillo (cm)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '14',
+        required: true,
+        defaultValue: 14,
+        min: 1,
+      },
+      {
+        id: 'canteriaCm',
+        label: 'Cantería o junta (cm)',
+        type: 'number',
+        allowDotDecimal: true,
+        allowZero: true,
+        placeholder: '1,5',
+        required: false,
+        defaultValue: 1.5,
+        min: 0,
+        max: 5,
+      },
+      {
+        id: 'merma',
+        label: 'Merma o pérdida (%)',
+        type: 'number',
+        unit: 'percent',
+        allowZero: true,
+        placeholder: '5',
+        required: false,
+        defaultValue: 5,
+        min: 0,
+        max: 50,
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuántos ladrillos princesa van en un m²?',
+        answer:
+          'Con cantería de 1,5 cm: 39 unidades por m² en el formato S7 (29 × 14 × 7,1 cm), 31 en el S9 y 26 en el S11, según la ficha del fabricante.',
+      },
+      {
+        question: '¿Cuánta merma debo considerar?',
+        answer: 'Entre 3 % y 5 % es habitual para cortes y piezas dañadas; súbela si el muro tiene muchos vanos o encuentros.',
+      },
+      {
+        question: '¿Por qué el mortero calculado es menor al de la ficha?',
+        answer:
+          'La calculadora entrega el mínimo geométrico que llena las canterías. Con ladrillo perforado la mezcla también entra en las perforaciones, por lo que el fabricante informa más litros por m².',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-pintura-m2',
+    name: 'Calculadora de Pintura por m²',
+    description:
+      'Calcula cuántos galones o litros de pintura necesitas según los m² de muros, puertas y ventanas, número de manos y rendimiento de la pintura.',
+    slug: 'calculadora-pintura-m2',
+    category: 'hogar',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Cuánta pintura necesito por m²: calculadora',
+    seoDescription:
+      'Calcula galones y litros de pintura según m², manos y rendimiento (35 m²/galón por mano). Descuenta puertas y ventanas y estima el costo.',
+    sources: [
+      {
+        name: 'Ceresita — Esmaltes al agua (rendimiento por galón)',
+        url: 'https://www.ceresita.com/nuestros-productos/esmalte-al-agua',
+        note: 'Rendimiento de 35 a 45 m² por galón y por mano',
+      },
+      {
+        name: 'Sipa — Esmalte al agua semibrillo (ficha)',
+        url: 'https://www.sipa.cl/productos/esmalte-al-agua/esmalte-al-agua-semibrillo',
+        note: 'Rendimiento de 35 ± 5 m² por galón y por mano; 2 a 3 manos',
+      },
+    ],
+    keywords: [
+      'cuanta pintura necesito',
+      'calculadora de pintura',
+      'cuantos m2 rinde un galon de pintura',
+      'galones de pintura por metro cuadrado',
+      'pintura para una pieza',
+    ],
+    inputs: [
+      {
+        id: 'superficie',
+        label: 'Superficie de muros a pintar',
+        type: 'number',
+        unit: 'm2',
+        allowDotDecimal: true,
+        placeholder: '50',
+        required: true,
+        min: 0,
+        tooltip: 'Perímetro de la pieza × alto del muro. Ejemplo: (4 + 3) × 2 × 2,4 = 33,6 m².',
+      },
+      {
+        id: 'vanos',
+        label: 'Puertas y ventanas a descontar',
+        type: 'number',
+        unit: 'm2',
+        allowDotDecimal: true,
+        allowZero: true,
+        placeholder: '5',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+      },
+      {
+        id: 'manos',
+        label: 'Número de manos',
+        type: 'number',
+        unit: 'count',
+        placeholder: '2',
+        required: false,
+        defaultValue: 2,
+        min: 1,
+        max: 5,
+      },
+      {
+        id: 'rendimiento',
+        label: 'Rendimiento (m² por galón por mano)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '35',
+        required: false,
+        defaultValue: 35,
+        min: 5,
+        max: 80,
+        tooltip: 'Revisa el envase: los esmaltes al agua suelen rendir entre 30 y 45 m² por galón por mano.',
+      },
+      {
+        id: 'precioGalon',
+        label: 'Precio por galón (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowZero: true,
+        placeholder: '$20.000',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuántos m² rinde un galón de pintura?',
+        answer:
+          'Un esmalte al agua rinde entre 30 y 45 m² por galón en cada mano, según la marca, la rugosidad y la absorción del muro. Con dos manos, un galón cubre unos 17 m².',
+      },
+      {
+        question: '¿Cuántos litros tiene un galón?',
+        answer: 'Un galón tiene 3,785 litros. Las tinetas se venden de 4 o 5 galones según la marca.',
+      },
+      {
+        question: '¿Cuántas manos de pintura se necesitan?',
+        answer:
+          'Normalmente dos. Para cambios fuertes de color, muros nuevos o exteriores, los fabricantes recomiendan tres o más.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-ceramica-m2',
+    name: 'Calculadora de Cerámica y Porcelanato',
+    description:
+      'Calcula cuántas cajas de cerámica o porcelanato, palmetas y sacos de adhesivo necesitas según los m² del recinto, el formato de la palmeta y la merma.',
+    slug: 'calculadora-ceramica-m2',
+    category: 'hogar',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Cuánta cerámica comprar: cajas y adhesivo',
+    seoDescription:
+      'Calcula cajas de cerámica o porcelanato, palmetas y sacos de Bekron por m² con merma de 10 %. Ingresa el formato y los m² por caja.',
+    sources: [
+      {
+        name: 'Henkel — Ficha técnica Bekron AC',
+        url: 'https://datasheets.tdx.henkel.com/BEKRON-AC-es_CL.pdf',
+        note: 'Rendimiento del adhesivo: 1,6 kg/m² por cada mm de espesor',
+      },
+      {
+        name: 'Ferrelan — Cómo calcular materiales (cerámica)',
+        url: 'https://www.ferrelan.cl/cuanto-material-necesito-aprende-a-calcularlo-tu-mismo',
+        note: 'Cajas según m² por caja más 10 % por cortes y repuestos',
+      },
+    ],
+    keywords: [
+      'cuanta ceramica necesito',
+      'calculadora de ceramica',
+      'cajas de porcelanato por m2',
+      'cuantos sacos de bekron por m2',
+      'ceramica para piso calculo',
+    ],
+    inputs: [
+      {
+        id: 'largo',
+        label: 'Largo del recinto (m)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '4',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'ancho',
+        label: 'Ancho del recinto (m)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '3',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'largoPalmetaCm',
+        label: 'Largo de la palmeta (cm)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '45',
+        required: true,
+        defaultValue: 45,
+        min: 1,
+      },
+      {
+        id: 'anchoPalmetaCm',
+        label: 'Ancho de la palmeta (cm)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '45',
+        required: true,
+        defaultValue: 45,
+        min: 1,
+      },
+      {
+        id: 'm2PorCaja',
+        label: 'm² por caja (dice la etiqueta)',
+        type: 'number',
+        allowDotDecimal: true,
+        allowZero: true,
+        placeholder: '2,03',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        tooltip: 'Si lo dejas en 0 solo se calculan palmetas y adhesivo.',
+      },
+      {
+        id: 'merma',
+        label: 'Merma por cortes (%)',
+        type: 'number',
+        unit: 'percent',
+        allowZero: true,
+        placeholder: '10',
+        required: false,
+        defaultValue: 10,
+        min: 0,
+        max: 50,
+        tooltip: '10 % en instalación recta; 15 % a 20 % en diagonal o con muchos cortes.',
+      },
+      {
+        id: 'espesorAdhesivoMm',
+        label: 'Espesor de cama de adhesivo (mm)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '5',
+        required: false,
+        defaultValue: 5,
+        min: 2,
+        max: 15,
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánta merma se considera al comprar cerámica?',
+        answer:
+          'Un 10 % para instalación recta en recintos regulares y entre 15 % y 20 % para instalación diagonal o recintos con muchos cortes. Guarda una caja extra del mismo lote.',
+      },
+      {
+        question: '¿Cuántos sacos de adhesivo necesito por m²?',
+        answer:
+          'El adhesivo cementicio rinde 1,6 kg/m² por cada mm de cama. Con cama de 5 mm son 8 kg/m², es decir, un saco de 25 kg cubre unos 3 m².',
+      },
+      {
+        question: '¿Cuántas palmetas de 60 × 60 van en un m²?',
+        answer: 'Cada palmeta de 60 × 60 cubre 0,36 m², así que se necesitan unas 2,8 palmetas por m² antes de la merma.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-paneles-solares-chile',
+    name: 'Calculadora de Paneles Solares en Chile',
+    description:
+      'Estima cuántos paneles solares necesitas para tu consumo eléctrico según la radiación de tu ciudad, la potencia del panel y el rendimiento del sistema, con el ahorro mensual estimado.',
+    slug: 'calculadora-paneles-solares-chile',
+    category: 'hogar',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Cuántos paneles solares necesito en Chile',
+    seoDescription:
+      'Calcula paneles solares, kWp y ahorro según tu consumo en kWh y la radiación de tu ciudad en Chile. Incluye techo necesario y ley de net billing.',
+    sources: [
+      {
+        name: 'Ministerio de Energía — Explorador Solar',
+        url: 'https://solar.minenergia.cl/exploracion',
+        note: 'Radiación solar por ubicación en Chile (kWh/m²/día)',
+      },
+      {
+        name: 'SEC — Marco regulatorio de generación distribuida (Ley 20.571)',
+        url: 'https://www.sec.cl/gda/marco-regulatorio',
+        note: 'Net billing: venta de excedentes a la distribuidora a precio regulado',
+      },
+    ],
+    keywords: [
+      'cuantos paneles solares necesito',
+      'calculadora paneles solares chile',
+      'paneles solares para una casa',
+      'cuanto ahorro con paneles solares',
+      'kwp para mi consumo',
+    ],
+    inputs: [
+      {
+        id: 'consumoMensualKwh',
+        label: 'Consumo mensual de electricidad',
+        type: 'number',
+        unit: 'kWh',
+        placeholder: '250',
+        required: true,
+        min: 1,
+        tooltip: 'Aparece en tu boleta de luz; usa el promedio de los últimos 12 meses.',
+      },
+      {
+        id: 'ciudad',
+        label: 'Ciudad más cercana',
+        type: 'select',
+        required: true,
+        defaultValue: 'santiago',
+        options: [
+          { value: 'arica', label: 'Arica' },
+          { value: 'iquique', label: 'Iquique' },
+          { value: 'antofagasta', label: 'Antofagasta' },
+          { value: 'calama', label: 'Calama' },
+          { value: 'copiapo', label: 'Copiapó' },
+          { value: 'la-serena', label: 'La Serena' },
+          { value: 'valparaiso', label: 'Valparaíso' },
+          { value: 'santiago', label: 'Santiago' },
+          { value: 'rancagua', label: 'Rancagua' },
+          { value: 'talca', label: 'Talca' },
+          { value: 'concepcion', label: 'Concepción' },
+          { value: 'temuco', label: 'Temuco' },
+          { value: 'puerto-montt', label: 'Puerto Montt' },
+          { value: 'coyhaique', label: 'Coyhaique' },
+          { value: 'punta-arenas', label: 'Punta Arenas' },
+        ],
+      },
+      {
+        id: 'potenciaPanelW',
+        label: 'Potencia de cada panel (W)',
+        type: 'number',
+        placeholder: '550',
+        required: false,
+        defaultValue: 550,
+        min: 100,
+        max: 800,
+      },
+      {
+        id: 'rendimientoSistema',
+        label: 'Rendimiento del sistema (%)',
+        type: 'number',
+        unit: 'percent',
+        placeholder: '80',
+        required: false,
+        defaultValue: 80,
+        min: 50,
+        max: 95,
+        tooltip: 'Pérdidas por temperatura, inversor, cableado y suciedad. 80 % es un valor habitual.',
+      },
+      {
+        id: 'precioKwh',
+        label: 'Precio del kWh en tu boleta (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowZero: true,
+        placeholder: '$200',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuántos paneles solares necesita una casa en Santiago?',
+        answer:
+          'Con un consumo de 250 kWh al mes y una radiación referencial de 5,3 kWh/m²/día, se necesitan cerca de 1,9 kWp: unos 4 paneles de 550 W.',
+      },
+      {
+        question: '¿Me pagan por la energía que sobra?',
+        answer:
+          'Sí. Con la Ley 20.571 (net billing) los excedentes inyectados a la red se descuentan de la cuenta a un precio regulado, que suele ser menor que la tarifa que pagas por consumir.',
+      },
+      {
+        question: '¿Cuánto techo ocupan los paneles?',
+        answer: 'Cada kWp ocupa del orden de 5 m² de techo bien orientado (al norte en Chile) y sin sombras.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-consumo-gas-licuado',
+    name: 'Calculadora de Consumo de Gas Licuado',
+    description:
+      'Calcula cuánto dura un cilindro de gas de 5, 11, 15 o 45 kg según el uso diario de cocina, calefont y estufa, y cuánto gastas al mes en gas licuado.',
+    slug: 'calculadora-consumo-gas-licuado',
+    category: 'hogar',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Cuánto dura un balón de gas: calculadora',
+    seoDescription:
+      'Calcula cuántos días dura un cilindro de gas de 11, 15 o 45 kg según cocina, calefont y estufa, y tu gasto mensual en gas licuado.',
+    sources: [
+      {
+        name: 'Abastible — Cilindros de gas (contenido por formato)',
+        url: 'https://abastible.cl/gas-cilindro',
+        note: 'Cilindros de 5, 11, 15 y 45 kg de gas licuado',
+      },
+    ],
+    keywords: [
+      'cuanto dura un balon de gas',
+      'cuanto dura un cilindro de 15 kg',
+      'consumo gas licuado calefont',
+      'gasto mensual gas licuado',
+      'calculadora gas licuado',
+    ],
+    inputs: [
+      {
+        id: 'cilindroKg',
+        label: 'Tamaño del cilindro',
+        type: 'select',
+        required: true,
+        defaultValue: '15',
+        options: [
+          { value: '5', label: '5 kg' },
+          { value: '11', label: '11 kg' },
+          { value: '15', label: '15 kg' },
+          { value: '45', label: '45 kg' },
+        ],
+      },
+      {
+        id: 'precioCilindro',
+        label: 'Precio del cilindro (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowZero: true,
+        placeholder: '$24.000',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+      },
+      {
+        id: 'horasCocinaDia',
+        label: 'Horas de quemador de cocina al día',
+        type: 'number',
+        allowDotDecimal: true,
+        allowZero: true,
+        placeholder: '1,5',
+        required: false,
+        defaultValue: 1.5,
+        min: 0,
+        max: 24,
+      },
+      {
+        id: 'minutosCalefontDia',
+        label: 'Minutos de calefont al día (duchas y lavado)',
+        type: 'number',
+        allowZero: true,
+        placeholder: '30',
+        required: false,
+        defaultValue: 30,
+        min: 0,
+        max: 600,
+      },
+      {
+        id: 'horasEstufaDia',
+        label: 'Horas de estufa a gas al día',
+        type: 'number',
+        allowDotDecimal: true,
+        allowZero: true,
+        placeholder: '0',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 24,
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánto dura un cilindro de gas de 15 kg?',
+        answer:
+          'Con 1,5 horas diarias de cocina y 30 minutos de calefont, un hogar consume cerca de 1 kg al día, por lo que un cilindro de 15 kg dura unas dos semanas.',
+      },
+      {
+        question: '¿Qué artefacto gasta más gas?',
+        answer:
+          'El calefont: un equipo de 11 litros por minuto usa unos 20 kW, cerca de 1,6 kg de gas por hora. Un quemador de cocina usa unos 2 kW (0,16 kg/h).',
+      },
+      {
+        question: '¿Cómo se calcula el consumo?',
+        answer:
+          'Se divide la potencia de cada artefacto por el poder calorífico del gas licuado (unos 12,8 kWh por kg) y se multiplica por las horas de uso.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-litros-piscina',
+    name: 'Calculadora de Litros de Piscina',
+    description:
+      'Calcula cuántos litros y m³ de agua tiene tu piscina rectangular, circular u ovalada según sus medidas y profundidad, y cuánto cuesta llenarla.',
+    slug: 'calculadora-litros-piscina',
+    category: 'hogar',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Cuántos litros tiene mi piscina: calculadora',
+    seoDescription:
+      'Calcula litros y m³ de una piscina rectangular, circular u ovalada con profundidad media, y el costo del agua para llenarla en Chile.',
+    sources: [
+      {
+        name: 'SISS — Tarifas vigentes de agua potable',
+        url: 'https://www.siss.gob.cl/589/w3-propertyvalue-9034.html',
+        note: 'Pliegos tarifarios por sanitaria para estimar el costo de llenado',
+      },
+    ],
+    keywords: [
+      'cuantos litros tiene mi piscina',
+      'calcular litros piscina',
+      'm3 piscina',
+      'litros piscina circular',
+      'cuanto cuesta llenar una piscina',
+    ],
+    inputs: [
+      {
+        id: 'forma',
+        label: 'Forma de la piscina',
+        type: 'select',
+        required: true,
+        defaultValue: 'rectangular',
+        options: [
+          { value: 'rectangular', label: 'Rectangular' },
+          { value: 'circular', label: 'Circular' },
+          { value: 'ovalada', label: 'Ovalada' },
+        ],
+      },
+      {
+        id: 'largo',
+        label: 'Largo o diámetro (m)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '8',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'ancho',
+        label: 'Ancho (m)',
+        type: 'number',
+        allowDotDecimal: true,
+        allowZero: true,
+        placeholder: '4',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        visibleWhen: { inputId: 'forma', value: ['rectangular', 'ovalada'] },
+      },
+      {
+        id: 'profundidadMinima',
+        label: 'Profundidad mínima (m)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '1',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'profundidadMaxima',
+        label: 'Profundidad máxima (m, si es pareja repite la mínima)',
+        type: 'number',
+        allowDotDecimal: true,
+        allowZero: true,
+        placeholder: '2',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+      },
+      {
+        id: 'precioM3',
+        label: 'Precio del m³ de agua (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowZero: true,
+        placeholder: '$1.400',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        tooltip: 'Agua potable más alcantarillado según el pliego de tu sanitaria.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cómo se calculan los litros de una piscina?',
+        answer:
+          'Se multiplica la superficie por la profundidad media y se pasa a litros: una piscina de 8 × 4 m con profundidad de 1 a 2 m tiene 8 × 4 × 1,5 = 48 m³, es decir, 48.000 litros.',
+      },
+      {
+        question: '¿Cuántos litros tiene una piscina circular de 3,66 m?',
+        answer: 'Con 76 cm de agua, una piscina de 3,66 m de diámetro tiene cerca de 8.000 litros (π × 1,83² × 0,76).',
+      },
+      {
+        question: '¿Cuánto cuesta llenar una piscina?',
+        answer:
+          'Multiplica los m³ por el precio del m³ de tu sanitaria (agua potable más alcantarillado). En verano puede aplicar el cargo de sobreconsumo.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-impuesto-verde-autos',
+    name: 'Calculadora de Impuesto Verde para Autos',
+    description:
+      'Calcula el impuesto verde que paga un vehículo nuevo liviano o mediano en su primera inscripción en Chile según su precio con IVA, rendimiento urbano y emisiones de NOx, con la fórmula del SII y la UTM del mes.',
+    slug: 'calculadora-impuesto-verde-autos',
+    category: 'vehiculos',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Impuesto verde autos nuevos: calculadora SII',
+    seoDescription:
+      'Calcula el impuesto verde de un auto nuevo con la fórmula del SII: rendimiento urbano, NOx y precio con IVA, en UTM y pesos. Incluye exenciones.',
+    sources: [
+      {
+        name: 'SII — Pregunta frecuente 001.170.6636.004 (fórmula del impuesto verde)',
+        url: 'https://www.sii.cl/preguntas_frecuentes/tasac_fiscal_vehiculos/001_170_6636.htm',
+        note: 'Impuesto en UTM = [(35/rendimiento) + (120 × g/km NOx)] × (precio × 0,00000006)',
+      },
+      {
+        name: 'SII — Impuesto verde (Ley 20.780, art. 3)',
+        url: 'https://www.sii.cl/portales/reforma_tributaria/impuestoverde.html',
+        note: 'Hecho gravado, exenciones y forma de pago',
+      },
+    ],
+    keywords: [
+      'impuesto verde autos',
+      'calculadora impuesto verde',
+      'cuanto es el impuesto verde de un auto',
+      'impuesto verde sii formula',
+      'impuesto verde auto nuevo 2026',
+    ],
+    inputs: [
+      {
+        id: 'precioVenta',
+        label: 'Precio de venta con IVA',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$15.000.000',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'rendimientoUrbano',
+        label: 'Rendimiento urbano (km/l)',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '15',
+        required: true,
+        min: 0,
+        tooltip: 'Dato de homologación del 3CV; figura en la etiqueta de eficiencia energética.',
+      },
+      {
+        id: 'emisionNox',
+        label: 'Emisiones de NOx (g/km)',
+        type: 'number',
+        allowDotDecimal: true,
+        allowZero: true,
+        placeholder: '0,04',
+        required: true,
+        min: 0,
+        max: 2,
+      },
+      {
+        id: 'condicion',
+        label: 'Situación del vehículo',
+        type: 'select',
+        required: true,
+        defaultValue: 'afecto',
+        options: [
+          { value: 'afecto', label: 'Afecto (auto, SUV o camioneta liviana particular)' },
+          { value: 'electrico', label: 'Eléctrico (exento)' },
+          { value: 'exento', label: 'Otra exención legal (más de 9 asientos, carga ≥ 2.000 kg, taxi)' },
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuándo y dónde se paga el impuesto verde en Chile?',
+        answer:
+          'Aplica una sola vez a vehículos motorizados nuevos livianos y medianos en su primera inscripción (Ley 20.780 art. 3° y marco tributario actualizado por la Ley 21.210). El monto lo informa el SII según la fórmula oficial y se paga en la Tesorería General de la República (TGR) antes de inscribir el vehículo en el Registro Civil.',
+      },
+      {
+        question: '¿Cómo se calcula el impuesto verde?',
+        answer:
+          'Con la fórmula del SII: [(35 ÷ rendimiento urbano en km/l) + (120 × g/km de NOx)] × (precio de venta con IVA × 0,00000006). El resultado se expresa en UTM y se paga al valor de la UTM del mes de la inscripción.',
+      },
+      {
+        question: '¿Cuánto es el impuesto verde de un auto de $15 millones?',
+        answer:
+          'Con 15 km/l y 0,04 g/km de NOx son 6,42 UTM: [(35/15) + (120 × 0,04)] × (15.000.000 × 0,00000006) = 7,1333 × 0,9.',
+      },
+      {
+        question: '¿Qué vehículos están exentos de impuesto verde?',
+        answer:
+          'Los 100 % eléctricos, los de más de 9 asientos, los camiones y camionetas con carga útil igual o superior a 2.000 kg, los taxis (vía devolución) y ciertas camionetas que ingresan al activo inmovilizado de contribuyentes de IVA.',
+      },
+    ],
+  },
+  {
+    id: 'calculadora-estacionamiento-aeropuerto-santiago',
+    name: 'Calculadora de Estacionamiento del Aeropuerto de Santiago',
+    description:
+      'Estima cuánto cuesta dejar el auto en el Aeropuerto de Santiago (SCL) según la zona y los días, usando las tarifas referenciales por minuto y el tope diario de 10 horas. Confirma tarifas promocionales vigentes antes de viajar.',
+    slug: 'calculadora-estacionamiento-aeropuerto-santiago',
+    category: 'vehiculos',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Estacionamiento aeropuerto Santiago: costo',
+    seoDescription:
+      'Calcula cuánto cuesta estacionar en el Aeropuerto de Santiago por días: Expreso o Pehuén y Patagua, tarifa por minuto y tope diario.',
+    sources: [
+      {
+        name: 'Nuevo Pudahuel — Tarifas de estacionamiento',
+        url: 'https://www.nuevopudahuel.cl/tarifas-corporativas?language=es',
+        note: 'Tarifa por minuto vigente desde el 1 de febrero de 2025, IVA incluido',
+      },
+      {
+        name: 'Aeropuerto de Santiago — Estacionamiento',
+        url: 'https://www.aeropuertosantiagodechile.cl/es/estacionamiento',
+        note: 'Zonas Expreso 1, Expreso 2, Pehuén y Patagua',
+      },
+    ],
+    keywords: [
+      'estacionamiento aeropuerto santiago precio',
+      'cuanto cuesta estacionar en el aeropuerto',
+      'estacionamiento pehuen patagua tarifa',
+      'estacionamiento expreso aeropuerto valor dia',
+      'estacionamiento scl por dia',
+    ],
+    inputs: [
+      {
+        id: 'zona',
+        label: 'Zona de estacionamiento',
+        type: 'select',
+        required: true,
+        defaultValue: 'pehuen-patagua',
+        options: [
+          { value: 'expreso', label: 'Expreso 1 y Expreso 2 (frente al terminal)' },
+          { value: 'pehuen-patagua', label: 'Pehuén y Patagua (larga estadía)' },
+        ],
+      },
+      {
+        id: 'dias',
+        label: 'Días completos',
+        type: 'number',
+        unit: 'days',
+        allowZero: true,
+        placeholder: '5',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 90,
+      },
+      {
+        id: 'horas',
+        label: 'Horas adicionales',
+        type: 'number',
+        allowZero: true,
+        placeholder: '3',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 23,
+      },
+      {
+        id: 'minutos',
+        label: 'Minutos adicionales',
+        type: 'number',
+        allowZero: true,
+        placeholder: '0',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 59,
+      },
+      {
+        id: 'tarifaMinuto',
+        label: 'Tarifa por minuto distinta (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowDotDecimal: true,
+        allowZero: true,
+        placeholder: '$0',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        tooltip: 'Déjalo en 0 para usar la tarifa referencial (base febrero 2025). Si Nuevo Pudahuel muestra otra tarifa o promoción online, ingrésala aquí.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánto cuesta el estacionamiento del aeropuerto por día?',
+        answer:
+          'Como referencia (tarifa base de febrero de 2025, sujeta a reajuste anual por IPC), el tope diario equivale a 10 horas: unos $29.700 en Expreso 1 y 2 ($49,50/min) y unos $12.900 en Pehuén y Patagua ($21,46/min). Conviene confirmar la tarifa vigente y eventuales promociones online antes de viajar.',
+      },
+      {
+        question: '¿Hay minutos gratis?',
+        answer: 'Sí. Las estadías de menos de 10 minutos no pagan, ideal para dejar o pasar a buscar pasajeros sin bajarse del auto.',
+      },
+      {
+        question: '¿Las tarifas cambian o tienen descuentos por reserva?',
+        answer:
+          'Sí: se reajustan por IPC cada 1 de febrero y Nuevo Pudahuel suele ofrecer tarifas promocionales o convenios puntuales. Revisa siempre el tarifario oficial antes de tu vuelo y, si el valor por minuto cambió, escríbelo en el campo opcional.',
+      },
+    ],
+  },
+  {
+    id: 'yen-japones-a-peso-chileno',
+    name: 'Conversor de Yen Japonés a Peso Chileno',
+    description:
+      'Convierte yenes japoneses a pesos chilenos y pesos a yenes japoneses con el tipo de cambio referencial o una tasa propia. Útil para presupuestar viajes a Japón y compras en tiendas japonesas.',
+    slug: 'yen-japones-a-peso-chileno',
+    category: 'conversiones',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Yen a peso chileno: conversor JPY a CLP',
+    seoDescription:
+      'Convierte yenes japoneses a pesos chilenos y al revés con el tipo de cambio referencial del día. Útil para presupuestar viajes a Japón y compras en tiendas japonesas.',
+    sources: [
+      {
+        name: 'Banco Central de Chile — Tipo de cambio nominal (F072.CLP.JPY.N.O.D)',
+        url: 'https://si3.bcentral.cl/siete/ES/Siete/Cuadro/CAP_TIPO_CAMBIO/MN_TIPO_CAMBIO4/TCB_520_TIPO_CAMBIO_NOMINAL?idSerie=F072.CLP.JPY.N.O.D',
+        note: 'Serie referencial de pesos chilenos por yen japonés',
+      },
+      {
+        name: 'ExchangeRate-API — Open access (open.er-api.com)',
+        url: 'https://www.exchangerate-api.com/docs/free',
+        note: 'Cotización de mercado diaria usada si no hay valor oficial disponible',
+      },
+    ],
+    keywords: [
+      'yen a peso chileno',
+      'yenes a pesos chilenos',
+      'cuanto es un yen en pesos chilenos',
+      '10000 yenes en pesos chilenos',
+      'jpy clp',
+    ],
+    inputs: [
+      {
+        id: 'monto',
+        label: 'Monto a convertir',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '10.000',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'direccion',
+        label: 'Dirección',
+        type: 'select',
+        required: true,
+        defaultValue: 'a_clp',
+        options: [
+          { value: 'a_clp', label: 'JPY a pesos chilenos (CLP)' },
+          { value: 'desde_clp', label: 'Pesos chilenos (CLP) a JPY' },
+        ],
+      },
+      {
+        id: 'tasaPersonalizada',
+        label: 'Tasa propia en CLP por 1 JPY (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowDotDecimal: true,
+        placeholder: 'Ej.: 6,41',
+        required: false,
+        min: 0,
+        tooltip: 'Ingresa el tipo de cambio que cobra tu banco, tarjeta o casa de cambio en Chile para ver el costo real con spread.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánto son 10.000 yenes en pesos chilenos?',
+        answer:
+          'Con la referencia del 7 de diciembre de 2026 (6,41 pesos por JPY), 10.000 yenes equivalen a unos $64.050. Al abrir esta herramienta se carga la cotización más reciente disponible.',
+      },
+      {
+        question: '¿De dónde sale el tipo de cambio del yen japonés?',
+        answer:
+          'Del tipo de cambio referencial publicado por el Banco Central de Chile (serie F072.CLP.JPY.N.O.D). Si en algún momento no está disponible, se muestra la cotización diaria de mercado o la referencia fechada.',
+      },
+      {
+        question: '¿Por qué mi tarjeta o casa de cambio me cobra un valor distinto?',
+        answer:
+          'El tipo de cambio del Banco Central es solo referencial y no incluye el spread de compra y venta. En Chile, al comprar yenes en efectivo o pagar en Japón con tarjeta de crédito/débito, cada banco o casa de cambio agrega su margen (y, según tu plan, comisión internacional).',
+      },
+    ],
+  },
+  {
+    id: 'libra-esterlina-a-peso-chileno',
+    name: 'Conversor de Libra Esterlina a Peso Chileno',
+    description:
+      'Convierte libras esterlinas a pesos chilenos y pesos a libras esterlinas con el tipo de cambio referencial o una tasa propia. Útil para viajes al Reino Unido, estudios y compras en tiendas británicas.',
+    slug: 'libra-esterlina-a-peso-chileno',
+    category: 'conversiones',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Libra esterlina a peso chileno (GBP a CLP)',
+    seoDescription:
+      'Convierte libras esterlinas a pesos chilenos y al revés con el tipo de cambio referencial del día. Útil para viajes al Reino Unido, estudios y compras en tiendas británicas.',
+    sources: [
+      {
+        name: 'Banco Central de Chile — Tipo de cambio nominal (F072.CLP.GBP.N.O.D)',
+        url: 'https://si3.bcentral.cl/siete/ES/Siete/Cuadro/CAP_TIPO_CAMBIO/MN_TIPO_CAMBIO4/TCB_520_TIPO_CAMBIO_NOMINAL?idSerie=F072.CLP.GBP.N.O.D',
+        note: 'Serie referencial de pesos chilenos por libra esterlina',
+      },
+      {
+        name: 'ExchangeRate-API — Open access (open.er-api.com)',
+        url: 'https://www.exchangerate-api.com/docs/free',
+        note: 'Cotización de mercado diaria usada si no hay valor oficial disponible',
+      },
+    ],
+    keywords: [
+      'libra esterlina a peso chileno',
+      'libras a pesos chilenos',
+      'cuanto es una libra en pesos chilenos',
+      '100 libras en pesos chilenos',
+      'gbp clp',
+    ],
+    inputs: [
+      {
+        id: 'monto',
+        label: 'Monto a convertir',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '100',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'direccion',
+        label: 'Dirección',
+        type: 'select',
+        required: true,
+        defaultValue: 'a_clp',
+        options: [
+          { value: 'a_clp', label: 'GBP a pesos chilenos (CLP)' },
+          { value: 'desde_clp', label: 'Pesos chilenos (CLP) a GBP' },
+        ],
+      },
+      {
+        id: 'tasaPersonalizada',
+        label: 'Tasa propia en CLP por 1 GBP (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowDotDecimal: true,
+        placeholder: 'Ej.: 1.335,11',
+        required: false,
+        min: 0,
+        tooltip: 'Ingresa el valor que aplica tu banco, tarjeta o casa de cambio para incluir su spread y comisiones.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánto son 100 libras esterlinas en pesos chilenos?',
+        answer:
+          'Con la referencia del 7 de diciembre de 2026 (1.335,11 pesos por GBP), 100 libras equivalen a unos $133.511. La calculadora carga la cotización más reciente disponible al abrirla.',
+      },
+      {
+        question: '¿De dónde sale el tipo de cambio de la libra esterlina?',
+        answer:
+          'Se toma de la serie referencial F072.CLP.GBP.N.O.D del Banco Central de Chile. Si no hay dato oficial vigente en el momento, se recurre a la cotización de mercado diaria o a la referencia fechada.',
+      },
+      {
+        question: '¿Por qué el banco o la tarjeta cobra más caro que el valor referencial?',
+        answer:
+          'Porque el valor del Banco Central no incluye el diferencial entre compra y venta (spread). Además, muchas tarjetas emitidas en Chile facturan primero libras a dólares y luego a pesos, o suman comisiones por compra internacional.',
+      },
+    ],
+  },
+  {
+    id: 'dolar-canadiense-a-peso-chileno',
+    name: 'Conversor de Dólar Canadiense a Peso Chileno',
+    description:
+      'Convierte dólares canadienses a pesos chilenos y pesos a dólares canadienses con el tipo de cambio referencial o una tasa propia. Útil para viajes, estudios y Working Holiday en Canadá.',
+    slug: 'dolar-canadiense-a-peso-chileno',
+    category: 'conversiones',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Dólar canadiense a peso chileno (CAD)',
+    seoDescription:
+      'Convierte dólares canadienses a pesos chilenos y al revés con el tipo de cambio referencial del día. Útil para viajes, estudios y Working Holiday en Canadá.',
+    sources: [
+      {
+        name: 'Banco Central de Chile — Tipo de cambio nominal (F072.CLP.CAD.N.O.D)',
+        url: 'https://si3.bcentral.cl/siete/ES/Siete/Cuadro/CAP_TIPO_CAMBIO/MN_TIPO_CAMBIO4/TCB_520_TIPO_CAMBIO_NOMINAL?idSerie=F072.CLP.CAD.N.O.D',
+        note: 'Serie referencial de pesos chilenos por dólar canadiense',
+      },
+      {
+        name: 'ExchangeRate-API — Open access (open.er-api.com)',
+        url: 'https://www.exchangerate-api.com/docs/free',
+        note: 'Cotización de mercado diaria usada si no hay valor oficial disponible',
+      },
+    ],
+    keywords: [
+      'dolar canadiense a peso chileno',
+      'dolares canadienses a pesos chilenos',
+      'cuanto es un dolar canadiense en pesos chilenos',
+      'cad a clp',
+      'cad clp',
+    ],
+    inputs: [
+      {
+        id: 'monto',
+        label: 'Monto a convertir',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '100',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'direccion',
+        label: 'Dirección',
+        type: 'select',
+        required: true,
+        defaultValue: 'a_clp',
+        options: [
+          { value: 'a_clp', label: 'CAD a pesos chilenos (CLP)' },
+          { value: 'desde_clp', label: 'Pesos chilenos (CLP) a CAD' },
+        ],
+      },
+      {
+        id: 'tasaPersonalizada',
+        label: 'Tasa propia en CLP por 1 CAD (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowDotDecimal: true,
+        placeholder: 'Ej.: 723,07',
+        required: false,
+        min: 0,
+        tooltip: 'Ingresa el tipo de cambio de tu banco, app de transferencias o casa de cambio para considerar el spread real.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánto son 100 dólares canadienses en pesos chilenos?',
+        answer:
+          'Con la referencia del 7 de diciembre de 2026 (723,07 pesos por CAD), 100 dólares canadienses equivalen a unos $72.307. Al abrirla se muestra la cotización más reciente disponible.',
+      },
+      {
+        question: '¿De dónde sale el tipo de cambio del dólar canadiense?',
+        answer:
+          'Usamos la serie referencial F072.CLP.CAD.N.O.D del Banco Central de Chile y, si no está disponible, la tasa de mercado diaria de ExchangeRate-API o la referencia fechada indicada en pantalla.',
+      },
+      {
+        question: '¿Es el mismo valor que me darán para enviar plata o viajar a Canadá?',
+        answer:
+          'No: la tasa referencial sirve para presupuestar. Los bancos, tarjetas y plataformas de remesas en Chile suman un spread cambiario y comisiones por transferencia SWIFT o retiro en cajero; ingresa su tasa en el campo opcional para comparar.',
+      },
+    ],
+  },
+  {
+    id: 'dolar-australiano-a-peso-chileno',
+    name: 'Conversor de Dólar Australiano a Peso Chileno',
+    description:
+      'Convierte dólares australianos a pesos chilenos y pesos a dólares australianos con el tipo de cambio referencial o una tasa propia. Útil para la Working Holiday, estudios y viajes a Australia.',
+    slug: 'dolar-australiano-a-peso-chileno',
+    category: 'conversiones',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Dólar australiano a peso chileno (AUD)',
+    seoDescription:
+      'Convierte dólares australianos a pesos chilenos y al revés con el tipo de cambio referencial del día. Útil para la Working Holiday, estudios y viajes a Australia.',
+    sources: [
+      {
+        name: 'Banco Central de Chile — Tipo de cambio nominal (F072.CLP.AUD.N.O.D)',
+        url: 'https://si3.bcentral.cl/siete/ES/Siete/Cuadro/CAP_TIPO_CAMBIO/MN_TIPO_CAMBIO4/TCB_520_TIPO_CAMBIO_NOMINAL?idSerie=F072.CLP.AUD.N.O.D',
+        note: 'Serie referencial de pesos chilenos por dólar australiano',
+      },
+      {
+        name: 'ExchangeRate-API — Open access (open.er-api.com)',
+        url: 'https://www.exchangerate-api.com/docs/free',
+        note: 'Cotización de mercado diaria usada si no hay valor oficial disponible',
+      },
+    ],
+    keywords: [
+      'dolar australiano a peso chileno',
+      'dolares australianos a pesos chilenos',
+      'cuanto es un dolar australiano en pesos chilenos',
+      'aud a clp',
+      'aud clp',
+    ],
+    inputs: [
+      {
+        id: 'monto',
+        label: 'Monto a convertir',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '100',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'direccion',
+        label: 'Dirección',
+        type: 'select',
+        required: true,
+        defaultValue: 'a_clp',
+        options: [
+          { value: 'a_clp', label: 'AUD a pesos chilenos (CLP)' },
+          { value: 'desde_clp', label: 'Pesos chilenos (CLP) a AUD' },
+        ],
+      },
+      {
+        id: 'tasaPersonalizada',
+        label: 'Tasa propia en CLP por 1 AUD (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowDotDecimal: true,
+        placeholder: 'Ej.: 677,51',
+        required: false,
+        min: 0,
+        tooltip: 'Ingresa la tasa de tu banco, casa de cambio o plataforma de envíos a Australia para incluir su spread.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánto son 100 dólares australianos en pesos chilenos?',
+        answer:
+          'Con la referencia del 7 de diciembre de 2026 (677,51 pesos por AUD), 100 dólares australianos equivalen a unos $67.751. La calculadora aplica la cotización más reciente disponible.',
+      },
+      {
+        question: '¿De dónde sale el tipo de cambio del dólar australiano?',
+        answer:
+          'De la serie referencial F072.CLP.AUD.N.O.D del Banco Central de Chile; en su ausencia, de la cotización diaria de mercado o de la referencia fechada que se detalla junto al resultado.',
+      },
+      {
+        question: '¿Por qué el tipo de cambio al viajar o mandar remesas desde Australia es diferente?',
+        answer:
+          'El valor del Banco Central es interbancario referencial. Al cambiar AUD en casas de cambio chilenas, pagar con tarjeta o transferir fondos de Working Holiday, cada institución aplica su propio spread y comisión de envío.',
+      },
+    ],
+  },
+  {
+    id: 'peso-uruguayo-a-peso-chileno',
+    name: 'Conversor de Peso Uruguayo a Peso Chileno',
+    description:
+      'Convierte pesos uruguayos a pesos chilenos y pesos a pesos uruguayos con el tipo de cambio referencial o una tasa propia. Útil para presupuestar viajes a Montevideo y Punta del Este.',
+    slug: 'peso-uruguayo-a-peso-chileno',
+    category: 'conversiones',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Peso uruguayo a peso chileno (UYU a CLP)',
+    seoDescription:
+      'Convierte pesos uruguayos a pesos chilenos y al revés con el tipo de cambio referencial del día. Útil para presupuestar viajes a Montevideo y Punta del Este.',
+    sources: [
+      {
+        name: 'Banco Central de Chile — Tipo de cambio nominal (F072.CLP.UYU.N.O.D)',
+        url: 'https://si3.bcentral.cl/siete/ES/Siete/Cuadro/CAP_TIPO_CAMBIO/MN_TIPO_CAMBIO4/TCB_520_TIPO_CAMBIO_NOMINAL?idSerie=F072.CLP.UYU.N.O.D',
+        note: 'Serie referencial de pesos chilenos por peso uruguayo',
+      },
+      {
+        name: 'ExchangeRate-API — Open access (open.er-api.com)',
+        url: 'https://www.exchangerate-api.com/docs/free',
+        note: 'Cotización de mercado diaria usada si no hay valor oficial disponible',
+      },
+    ],
+    keywords: [
+      'peso uruguayo a peso chileno',
+      'pesos uruguayos a pesos chilenos',
+      'cuanto es un peso uruguayo en pesos chilenos',
+      'uyu a clp',
+      'uyu clp',
+    ],
+    inputs: [
+      {
+        id: 'monto',
+        label: 'Monto a convertir',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '1.000',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'direccion',
+        label: 'Dirección',
+        type: 'select',
+        required: true,
+        defaultValue: 'a_clp',
+        options: [
+          { value: 'a_clp', label: 'UYU a pesos chilenos (CLP)' },
+          { value: 'desde_clp', label: 'Pesos chilenos (CLP) a UYU' },
+        ],
+      },
+      {
+        id: 'tasaPersonalizada',
+        label: 'Tasa propia en CLP por 1 UYU (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowDotDecimal: true,
+        placeholder: 'Ej.: 25,18',
+        required: false,
+        min: 0,
+        tooltip: 'Ingresa la tasa de tu casa de cambio o tarjeta en Chile para reflejar el spread efectivo.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánto son 1.000 pesos uruguayos en pesos chilenos?',
+        answer:
+          'Con la referencia del 7 de diciembre de 2026 (25,18 pesos por UYU), 1.000 pesos uruguayos equivalen a unos $25.180. Al abrir la página se usa la cotización más reciente disponible.',
+      },
+      {
+        question: '¿De dónde sale el tipo de cambio del peso uruguayo?',
+        answer:
+          'Del Banco Central de Chile (serie referencial F072.CLP.UYU.N.O.D) o, si no hay dato oficial del día, de la tasa de mercado diaria de ExchangeRate-API.',
+      },
+      {
+        question: '¿Por qué en casas de cambio o con tarjeta el peso uruguayo cuesta distinto?',
+        answer:
+          'Las casas de cambio aplican un spread más amplio en billetes regionales que el tipo de cambio referencial del Banco Central. Si pagas con tarjeta chilena en Uruguay, tu banco suele convertir UYU a USD y luego a CLP según su propia tasa.',
+      },
+    ],
+  },
+  {
+    id: 'bitcoin-a-peso-chileno',
+    name: 'Conversor de Bitcoin a Peso Chileno',
+    description:
+      'Convierte bitcoins a pesos chilenos y pesos a bitcoins con la cotización de mercado en CLP de CoinGecko o una tasa propia. Convierte fracciones de bitcoin (satoshis) y montos en pesos.',
+    slug: 'bitcoin-a-peso-chileno',
+    category: 'conversiones',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'Bitcoin a peso chileno: conversor BTC a CLP',
+    seoDescription:
+      'Convierte bitcoins a pesos chilenos y al revés con la cotización de mercado en CLP. Convierte fracciones de bitcoin (satoshis) y montos en pesos.',
+    sources: [
+      {
+        name: 'CoinGecko — API de precios (simple/price)',
+        url: 'https://docs.coingecko.com/reference/simple-price',
+        note: 'Cotización de mercado de bitcoin en CLP consultada al abrir la calculadora',
+      },
+      {
+        name: 'CMF Educa — Criptoactivos',
+        url: 'https://www.cmfchile.cl/educa/621/w3-article-53528.html',
+        note: 'Alertas de la CMF sobre volatilidad, ofertas engañosas y plataformas no supervisadas',
+      },
+    ],
+    keywords: [
+      'bitcoin a peso chileno',
+      'precio bitcoin en pesos chilenos',
+      'cuanto vale un bitcoin en chile',
+      'btc a clp',
+      'btc clp',
+    ],
+    inputs: [
+      {
+        id: 'monto',
+        label: 'Monto a convertir',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '0,01',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'direccion',
+        label: 'Dirección',
+        type: 'select',
+        required: true,
+        defaultValue: 'a_clp',
+        options: [
+          { value: 'a_clp', label: 'BTC a pesos chilenos (CLP)' },
+          { value: 'desde_clp', label: 'Pesos chilenos (CLP) a BTC' },
+        ],
+      },
+      {
+        id: 'tasaPersonalizada',
+        label: 'Tasa propia en CLP por 1 BTC (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowDotDecimal: true,
+        placeholder: 'Ej.: 48.792.211',
+        required: false,
+        min: 0,
+        tooltip: 'Ingresa el precio exacto de compra o venta de tu exchange o mercado P2P (incluye su spread).',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánto son 0,01 BTC en pesos chilenos?',
+        answer:
+          'Con la referencia del 7 de diciembre de 2026 (48.792.211 pesos por BTC), 0,01 BTC equivalen a unos $487.922. Ten presente que el precio de bitcoin es muy volátil y cambia cada minuto según el mercado global.',
+      },
+      {
+        question: '¿El bitcoin es moneda de curso legal o está garantizado en Chile?',
+        answer:
+          'No. En Chile los criptoactivos no son moneda de curso legal ni tienen garantía estatal; la CMF advierte sobre su alta volatilidad, posibles pérdidas de capital y riesgos de operar en plataformas no supervisadas.',
+      },
+      {
+        question: '¿Por qué el precio en un exchange chileno difiere de esta referencia?',
+        answer:
+          'La cotización de CoinGecko es un promedio referencial de mercado. Al comprar o vender en exchanges locales o mercados P2P se suma el spread entre puntas, comisiones de operación y costos de red; usa el campo de tasa propia para simular tu operación exacta.',
+      },
+    ],
+  },
+  {
+    id: 'usdt-a-peso-chileno',
+    name: 'Conversor de USDT (Tether) a Peso Chileno',
+    description:
+      'Convierte USDT a pesos chilenos y pesos a USDT con la cotización de mercado en CLP de CoinGecko o una tasa propia. El USDT es una stablecoin que busca mantener paridad con el dólar estadounidense.',
+    slug: 'usdt-a-peso-chileno',
+    category: 'conversiones',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2026-12-07',
+    seoTitle: 'USDT a peso chileno: conversor USDT a CLP',
+    seoDescription:
+      'Convierte USDT a pesos chilenos y al revés con la cotización de mercado en CLP. El USDT es una stablecoin que busca mantener paridad con el dólar estadounidense.',
+    sources: [
+      {
+        name: 'CoinGecko — API de precios (simple/price)',
+        url: 'https://docs.coingecko.com/reference/simple-price',
+        note: 'Cotización de mercado de USDT en CLP consultada al abrir la calculadora',
+      },
+      {
+        name: 'CMF Educa — Criptoactivos',
+        url: 'https://www.cmfchile.cl/educa/621/w3-article-53528.html',
+        note: 'Alertas de la CMF sobre volatilidad, ofertas engañosas y plataformas no supervisadas',
+      },
+    ],
+    keywords: [
+      'usdt a peso chileno',
+      'tether a pesos chilenos',
+      'cuanto vale un usdt en pesos chilenos',
+      'usdt a clp',
+      'usdt clp',
+    ],
+    inputs: [
+      {
+        id: 'monto',
+        label: 'Monto a convertir',
+        type: 'number',
+        allowDotDecimal: true,
+        placeholder: '100',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'direccion',
+        label: 'Dirección',
+        type: 'select',
+        required: true,
+        defaultValue: 'a_clp',
+        options: [
+          { value: 'a_clp', label: 'USDT a pesos chilenos (CLP)' },
+          { value: 'desde_clp', label: 'Pesos chilenos (CLP) a USDT' },
+        ],
+      },
+      {
+        id: 'tasaPersonalizada',
+        label: 'Tasa propia en CLP por 1 USDT (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        allowDotDecimal: true,
+        placeholder: 'Ej.: 1.026,52',
+        required: false,
+        min: 0,
+        tooltip: 'Ingresa el precio exacto de tu exchange o plataforma P2P para reflejar el spread real en CLP.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Cuánto son 100 USDT en pesos chilenos?',
+        answer:
+          'Con la referencia del 7 de diciembre de 2026 (1.026,52 pesos por USDT), 100 USDT equivalen a unos $102.652. El valor puede variar según el dólar en Chile y la oferta y demanda en exchanges.',
+      },
+      {
+        question: '¿El USDT vale siempre exactamente lo mismo que el dólar observado?',
+        answer:
+          'No necesariamente. Aunque Tether busca mantener paridad 1:1 con el dólar estadounidense, el USDT es un criptoactivo privado sin garantía estatal: puede tener leves desvíos de paridad, además de spread local en mercados P2P y comisiones de red.',
+      },
+      {
+        question: '¿Esta cotización es un precio garantizado para comprar o vender?',
+        answer:
+          'No: es una cotización referencial de mercado (CoinGecko). La CMF recuerda que los criptoactivos conllevan riesgos de volatilidad, liquidez y plataforma; revisa siempre la tasa efectiva y comisiones de tu exchange antes de operar.',
+      },
+    ],
+  },
 ];
 
 export const calculators: Calculator[] = calculatorCatalog.map((calculator) => ({

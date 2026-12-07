@@ -59,18 +59,25 @@ function pathOf(url) {
   return parsed.pathname.replace(/\/$/, '') || '/';
 }
 
-const [{ calculators }, { articles, RETIRED_ARTICLE_REDIRECTS }, { guias }, { seoOverrides }] =
-  await Promise.all([
-    loadModule('src/data/calculators.ts'),
-    loadModule('src/data/articles.ts'),
-    loadModule('src/data/guias.ts'),
-    loadModule('src/data/seo-overrides.ts'),
-  ]);
+const [
+  { calculators },
+  { articles, RETIRED_ARTICLE_REDIRECTS },
+  { guias },
+  { seoOverrides },
+  { UTILIDADES_PATHS },
+] = await Promise.all([
+  loadModule('src/data/calculators.ts'),
+  loadModule('src/data/articles.ts'),
+  loadModule('src/data/guias.ts'),
+  loadModule('src/data/seo-overrides.ts'),
+  loadModule('src/app/sitemap-utilidades.xml/paths.ts'),
+]);
 const sitemapFiles = [
   'src/app/sitemap-pages.xml/route.ts',
   'src/app/sitemap-calculadoras.xml/route.ts',
   'src/app/sitemap-blog.xml/route.ts',
   'src/app/sitemap-guias.xml/route.ts',
+  'src/app/sitemap-utilidades.xml/route.ts',
 ];
 const entries = [];
 for (const file of sitemapFiles) {
@@ -120,6 +127,7 @@ const expected = new Set([
   ...expectedCalculatorPaths,
   ...expectedBlogPaths,
   ...expectedGuiaPaths,
+  ...UTILIDADES_PATHS,
 ]);
 const missing = [...expected].filter((url) => !paths.has(url));
 const unexpected = [...paths].filter((url) => !expected.has(url));

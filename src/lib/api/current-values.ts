@@ -19,6 +19,9 @@ import { fetchCmfLatest } from '@/lib/oficiales/cmf';
 /** Origen de cada campo en la respuesta. */
 export type ValuesSource = 'cmf' | 'bcentral' | 'mindicador' | 'fallback';
 
+export type DivisaExtraCode = 'JPY' | 'GBP' | 'CAD' | 'AUD' | 'UYU' | 'BTC' | 'USDT';
+export type DivisasExtraMap = Partial<Record<DivisaExtraCode, number>>;
+
 export interface ValuesResponse {
   uf: number;
   utm: number;
@@ -42,6 +45,10 @@ export interface ValuesResponse {
     dolarVenta: ValuesSource;
     euro: ValuesSource;
   };
+  /** Divisas adicionales del documento oficial cron-fed (CLP por unidad). */
+  divisasExtra?: DivisasExtraMap;
+  /** Fecha más reciente (AAAA-MM-DD) de `divisasExtra`. */
+  divisasExtraFecha?: string;
   /** Salud del pipeline de valores. Los consumidores UI la ignoran. */
   health?: ValuesHealth;
 }

@@ -37,6 +37,11 @@ const footerLinks = {
     title: 'Recursos',
     icon: Layers,
     links: [
+      { href: '/utilidades', label: 'Utilidades diarias' },
+      { href: '/uf-hoy', label: 'UF hoy e histórico' },
+      { href: '/escala-de-notas', label: 'Escala de notas' },
+      { href: '/hora-en-chile', label: 'Hora en Chile' },
+      { href: '/descuentos-bencina-hoy', label: 'Descuentos bencina' },
       { href: '/valor-bencina-hoy', label: 'Valor bencina hoy' },
       { href: '/permiso-circulacion', label: 'Permiso por comuna 2027' },
       { href: '/mes/actual', label: 'Calendario del mes actual' },
