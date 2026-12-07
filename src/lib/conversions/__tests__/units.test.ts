@@ -1,0 +1,90 @@
+import { describe, expect, it } from 'vitest';
+import {
+  CONVERSION_PAIRS,
+  CURATED_CONVERSIONS,
+  PREBUILT_CONVERSIONS,
+  convert,
+  getConversionPair,
+  parseConversionValue,
+  type ConversionOptions,
+} from '../units';
+
+describe('conversores universales', () => {
+  it.each([
+    ['pulgadas-a-cm', 55, 139.7],
+    ['pies-a-metros', 1, 0.3048],
+    ['yardas-a-metros', 1, 0.9144],
+    ['mm-a-cm', 10, 1],
+    ['metros-a-cm', 1, 100],
+    ['millas-a-km', 1, 1.609344],
+    ['libras-a-kilos', 100, 45.359237],
+    ['onzas-a-gramos', 1, 28.349523125],
+    ['kilos-a-gramos', 1, 1000],
+    ['toneladas-a-kilos', 1, 1000],
+    ['psi-a-bar', 32, 2.2063223338138756],
+    ['psi-a-kpa', 1, 6.894757293168361],
+    ['metros-cubicos-a-litros', 1, 1000],
+    ['ml-a-litros', 500, 0.5],
+    ['tazas-a-ml', 2, 480],
+    ['galones-a-litros', 1, 3.785411784],
+    ['hectareas-a-metros-cuadrados', 1, 10000],
+    ['mb-a-gb', 1000, 1],
+    ['ml-a-gramos', 240, 240],
+  ] as const)('%s convierte %s a %s', (slug, input, result) => {
+    expect(convert(getConversionPair(slug)!, input)).toBeCloseTo(result, 10);
+  });
+
+  it('invierte todos los pares lineales con las mismas opciones', () => {
+    const options: ConversionOptions[] = [
+      {},
+      { dpi: 72, ingredient: 'harina' },
+      { dpi: 96, ingredient: 'azucar' },
+      { dpi: 300, ingredient: 'agua' },
+    ];
+    for (const pair of CONVERSION_PAIRS) {
+      expect(getConversionPair(pair.inverse)?.inverse).toBe(pair.slug);
+      if (pair.kind === 'shoe') continue;
+      for (const option of options) {
+        const result = convert(pair, 123.45, option)!;
+        expect(convert(getConversionPair(pair.inverse)!, result, option)).toBeCloseTo(123.45, 10);
+      }
+    }
+  });
+
+  it('utiliza la densidad y la resolución seleccionadas', () => {
+    expect(convert(getConversionPair('tazas-a-gramos')!, 2, { ingredient: 'harina' })).toBe(240);
+    expect(convert(getConversionPair('gramos-a-ml')!, 198, { ingredient: 'azucar' })).toBeCloseTo(
+      240,
+    );
+    for (const dpi of [72, 96, 300] as const) {
+      expect(convert(getConversionPair('pixeles-a-cm')!, dpi, { dpi })).toBeCloseTo(2.54, 12);
+    }
+  });
+
+  it('consulta tallas por categoría y deja explícitas las equivalencias ambiguas', () => {
+    const usa = getConversionPair('tallas-zapatos-usa-a-chile')!;
+    const eu = getConversionPair('tallas-zapatos-eu-a-chile')!;
+    expect(convert(usa, 10, { group: 'hombre' })).toBe(42);
+    expect(convert(usa, 10, { group: 'mujer' })).toBe(41);
+    expect(convert(usa, 4, { group: 'ninos' })).toBeNull();
+    expect(convert(eu, 26, { group: 'ninos' })).toBe(25);
+    expect(convert(getConversionPair(usa.inverse)!, 42, { group: 'hombre' })).toBe(10);
+    expect(convert(usa, 100)).toBeNull();
+  });
+
+  it('valida valores y genera rutas curadas positivas y únicas', () => {
+    for (const invalid of ['', '0', '-1', 'Infinity', 'NaN', '0x20', '1.2.3', '1e999']) {
+      expect(parseConversionValue(invalid)).toBeNull();
+    }
+    expect(parseConversionValue('2,5')).toBe(2.5);
+    expect(parseConversionValue('1e-8')).toBe(0.00000001);
+    expect(CONVERSION_PAIRS).toHaveLength(46);
+    expect(CURATED_CONVERSIONS.length).toBeGreaterThanOrEqual(240);
+    expect(CURATED_CONVERSIONS.length).toBeLessThanOrEqual(260);
+    expect(new Set(CURATED_CONVERSIONS.map(({ par, valor }) => par + '/' + valor)).size).toBe(
+      CURATED_CONVERSIONS.length,
+    );
+    expect(PREBUILT_CONVERSIONS).toHaveLength(30);
+    for (const entry of PREBUILT_CONVERSIONS) expect(CURATED_CONVERSIONS).toContainEqual(entry);
+  });
+});
