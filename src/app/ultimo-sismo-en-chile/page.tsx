@@ -1,70 +1,83 @@
+import { cache } from 'react';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
 import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, webPageSchema } from '@/lib/seo/schema';
-import { fetchUltimosSismos } from '@/lib/oficiales/sismos';
+import { fechaSismo, fetchUltimosSismos, MERCALLI_REFERENCIAL } from '@/lib/oficiales/sismos';
 import { absoluteUrl } from '@/lib/site';
+import SismosInteractiveList from './SismosInteractiveList';
 
 export const revalidate = 300;
 
-function fechaSismo(iso: string) {
-  return new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
-}
-
-async function eventos() {
-  return fetchUltimosSismos(10);
-}
+const path = '/ultimo-sismo-en-chile';
+const title = 'Último sismo en Chile';
+const description = 'Consulta la magnitud, profundidad y hora del último sismo en Chile. Datos del CSN con respaldo del USGS y filtros por zona.';
+const breadcrumbs = [{ name: 'Inicio', path: '/' }, { name: title }];
+const eventos = cache(() => fetchUltimosSismos());
 
 export async function generateMetadata() {
-  const list = await eventos();
-  const first = list[0];
-  const title = first ? `Último sismo en Chile: M${first.magnitud.toFixed(1)}`.slice(0, 60) : 'Último sismo en Chile';
-  return buildPageMetadata({
-    path: '/ultimo-sismo-en-chile',
-    title,
-    description: first
-      ? `Último evento reportado por el CSN: magnitud ${first.magnitud.toFixed(1)}, ${first.referencia}, ${fechaSismo(first.fechaUtc)}. Lista oficial de sismos recientes.`
-      : 'Últimos sismos reportados por el Centro Sismológico Nacional de la Universidad de Chile, con magnitud, hora, profundidad y referencia.',
-    modifiedTime: first?.fechaUtc,
-    noIndex: !first,
-  });
+  const [first] = await eventos();
+  return buildPageMetadata({ path, title, description, modifiedTime: first?.fechaUtc });
 }
 
 export default async function UltimoSismoPage() {
   const list = await eventos();
-  const first = list[0];
-  const answer = first
-    ? `El último evento publicado por el Centro Sismológico Nacional fue de magnitud ${first.magnitud.toFixed(1)}, a ${first.profundidadKm.toLocaleString('es-CL')} km de profundidad, con referencia ${first.referencia}, el ${fechaSismo(first.fechaUtc)}.`
-    : 'El servicio público del Centro Sismológico Nacional no devolvió eventos recientes al actualizar esta página.';
-  const description = 'Eventos sísmicos publicados por el Centro Sismológico Nacional de la Universidad de Chile.';
+  const [first] = list;
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <JsonLd data={[
-        webPageSchema({ url: absoluteUrl('/ultimo-sismo-en-chile'), name: 'Último sismo en Chile', description, dateModified: first?.fechaUtc, breadcrumb: [{ name: 'Inicio', path: '/' }, { name: 'Último sismo en Chile' }], speakableSelectors: ['#respuesta-directa'] }),
-        breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Último sismo en Chile' }]),
+        webPageSchema({ url: absoluteUrl(path), name: title, description, dateModified: first?.fechaUtc, speakableSelectors: ['#respuesta-directa', '#mediciones-sismo'] }),
+        breadcrumbSchema(breadcrumbs),
       ]} />
-      <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Último sismo en Chile' }]} />
-      <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-primary">Centro Sismológico Nacional</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">Último sismo en Chile</h1>
-      <p id="respuesta-directa" className="mt-4 text-lg leading-8 text-neutral-700">{answer}</p>
+      <Breadcrumbs items={breadcrumbs.map(({ name, path }) => ({ label: name, href: path }))} />
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      {first ? (
+        <section className="mt-5 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 sm:p-7" aria-label="Último evento publicado">
+          <p id="respuesta-directa" className="text-lg font-semibold">{first.referencia} · {first.zona}</p>
+          <dl id="mediciones-sismo" className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div><dt className="text-sm text-neutral-600">Magnitud</dt><dd className="text-2xl font-bold tabular-nums">{first.magnitud.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} {first.tipoMagnitud}</dd></div>
+            <div><dt className="text-sm text-neutral-600">Profundidad</dt><dd className="font-semibold">{first.profundidadKm.toLocaleString('es-CL')} km</dd></div>
+            <div><dt className="text-sm text-neutral-600">Hora de Santiago</dt><dd className="font-semibold"><time dateTime={first.fechaUtc}>{fechaSismo(first.fechaUtc)}</time></dd></div>
+            <div><dt className="text-sm text-neutral-600">Fuente</dt><dd className="font-semibold">{first.fuente}{first.fuente === 'USGS' && ' (respaldo)'}</dd></div>
+          </dl>
+        </section>
+      ) : <p id="respuesta-directa" className="mt-4 text-neutral-700">Los catálogos del CSN y del USGS no entregaron eventos. Puedes consultar los enlaces oficiales al pie de la página.</p>}
       <DisclaimerYMYL organismo="el Centro Sismológico Nacional de la Universidad de Chile" className="mt-3" />
-      <section className="mt-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
-        <div className="border-b border-neutral-200 p-5">
-          <h2 className="text-xl font-bold text-neutral-900">Eventos recientes</h2>
-          <p className="mt-1 text-sm text-neutral-600">Datos públicos FDSNWS del CSN. Esta página no emite alertas ni predicciones.</p>
-        </div>
-        {list.length ? (
-          <div className="overflow-x-auto"><table className="min-w-full divide-y divide-neutral-200 text-sm">
-            <thead className="bg-neutral-50 text-left text-neutral-600"><tr><th className="px-5 py-3 font-semibold">Fecha y hora</th><th className="px-5 py-3 font-semibold">Magnitud</th><th className="px-5 py-3 font-semibold">Referencia</th><th className="px-5 py-3 font-semibold">Profundidad</th></tr></thead>
-            <tbody className="divide-y divide-neutral-100">{list.map((s) => <tr key={s.id}><td className="px-5 py-3">{fechaSismo(s.fechaUtc)}</td><td className="px-5 py-3 font-semibold">M{s.magnitud.toFixed(1)}</td><td className="px-5 py-3">{s.referencia}</td><td className="px-5 py-3">{s.profundidadKm.toLocaleString('es-CL')} km</td></tr>)}</tbody>
-          </table></div>
-        ) : <div className="p-6 text-neutral-700">Datos en actualización. Revisa la fuente oficial del CSN.</div>}
+      {list.length > 0 && <SismosInteractiveList eventos={list} ahora={Date.now()} />}
+      <section className="mt-8 border-t border-neutral-200 pt-6">
+        <h2 className="text-xl font-bold">Magnitud (Richter / Mw) e intensidad Mercalli</h2>
+        <p className="mt-2 max-w-3xl leading-7 text-neutral-700">La <strong>magnitud</strong> (ML o magnitud de momento Mw) mide la energía liberada en la fuente del sismo y es un solo número para todo el evento. La <strong>intensidad Mercalli Modificada (MMI)</strong> describe cómo se sintió y qué efectos produjo en cada ciudad, por lo que cambia según la distancia al epicentro, la profundidad y el tipo de suelo.</p>
+        <table className="mt-4 w-full divide-y divide-neutral-200 text-left text-sm">
+          <caption className="pb-2 text-left text-neutral-600">Referencia orientativa cerca del epicentro</caption>
+          <thead className="bg-neutral-50"><tr><th scope="col" className="p-2">Magnitud</th><th scope="col" className="p-2">MMI</th><th scope="col" className="p-2">Efecto orientativo</th></tr></thead>
+          <tbody className="divide-y divide-neutral-100">{MERCALLI_REFERENCIAL.map((fila) => <tr key={fila.magnitud}><td className="p-2">{fila.magnitud}</td><td className="p-2">{fila.intensidad}</td><td className="p-2">{fila.efecto}</td></tr>)}</tbody>
+        </table>
       </section>
-      <section className="mt-8 rounded-3xl bg-neutral-50 p-6 text-sm leading-6 text-neutral-700">
-        <h2 className="font-semibold text-neutral-900">Autoridad y uso responsable</h2>
-        <p className="mt-2">El Centro Sismológico Nacional de la Universidad de Chile es la autoridad técnica de referencia. En emergencias sigue las instrucciones de ONEMI/SENAPRED y de las autoridades locales.</p>
-        <a className="mt-3 inline-flex font-semibold text-primary underline underline-offset-4" href="https://csn.uchile.cl/" target="_blank" rel="noopener noreferrer">Ir al Centro Sismológico Nacional</a>
+      <section className="mt-8 max-w-3xl border-t border-neutral-200 pt-6">
+        <h2 className="text-xl font-bold">Preguntas frecuentes sobre sismos en Chile</h2>
+        <details className="border-b border-neutral-200 py-3">
+          <summary className="min-h-6 cursor-pointer font-medium">¿Por qué la magnitud puede cambiar minutos después del temblor?</summary>
+          <p className="mt-2 text-sm leading-6 text-neutral-700">El primer dato publicado por el CSN suele ser automático o preliminar para informar rápido. Cuando un analista revisa más estaciones sismológicas y calcula la magnitud de momento (Mw), la cifra y la profundidad se refinan.</p>
+        </details>
+        <details className="border-b border-neutral-200 py-3">
+          <summary className="min-h-6 cursor-pointer font-medium">¿Por qué a veces aparece USGS como fuente de respaldo?</summary>
+          <p className="mt-2 text-sm leading-6 text-neutral-700">Consultamos primero al Centro Sismológico Nacional (Universidad de Chile). Si su servicio falla o tarda demasiado en responder, mostramos automáticamente el catálogo del USGS (Servicio Geológico de EE. UU.), que cubre un rectángulo sobre Chile y puede incluir eventos cercanos en zonas fronterizas.</p>
+        </details>
+        <details className="border-b border-neutral-200 py-3">
+          <summary className="min-h-6 cursor-pointer font-medium">¿Cuándo debo evacuar por riesgo de tsunami en la costa?</summary>
+          <p className="mt-2 text-sm leading-6 text-neutral-700">Si estás en el borde costero y un sismo te impide mantenerte en pie, evacúa de inmediato a una zona segura (sobre cota 30 metros) sin esperar confirmación oficial ni mensajes en el teléfono. Sigue luego los avisos del SHOA y de SENAPRED.</p>
+        </details>
+      </section>
+      <section className="mt-8 rounded-xl bg-neutral-50 p-5">
+        <h2 className="font-bold">Fuentes oficiales y seguridad ante emergencias</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-neutral-700">El CSN es la autoridad técnica sismológica en Chile y USGS opera aquí solo como respaldo ante caídas del servicio. Ante un sismo fuerte, mantén la calma, aléjate de ventanales, sigue las alertas SAE en tu teléfono y acata únicamente las instrucciones de <strong>SENAPRED</strong> y del <strong>SHOA</strong>.</p>
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-primary">
+          <li><a className="underline" href="https://www.csn.uchile.cl/">Centro Sismológico Nacional (CSN)</a></li>
+          <li><a className="underline" href="https://www.senapred.cl/">SENAPRED</a></li>
+          <li><a className="underline" href="https://www.snamchile.cl/">SHOA · Sistema Nacional de Alarma de Maremotos</a></li>
+          <li><a className="underline" href="https://pubs.usgs.gov/gip/2006/16/gip-16.pdf#page=21">Escalas sísmicas del USGS</a></li>
+        </ul>
       </section>
     </main>
   );

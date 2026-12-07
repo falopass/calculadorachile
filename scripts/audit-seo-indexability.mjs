@@ -59,18 +59,27 @@ function pathOf(url) {
   return parsed.pathname.replace(/\/$/, '') || '/';
 }
 
-const [{ calculators }, { articles, RETIRED_ARTICLE_REDIRECTS }, { guias }, { seoOverrides }] =
-  await Promise.all([
-    loadModule('src/data/calculators.ts'),
-    loadModule('src/data/articles.ts'),
-    loadModule('src/data/guias.ts'),
-    loadModule('src/data/seo-overrides.ts'),
-  ]);
+const [
+  { calculators },
+  { articles, RETIRED_ARTICLE_REDIRECTS },
+  { guias },
+  { seoOverrides },
+  { ANIMALES_CHINOS },
+  { MESES_ZODIACO },
+] = await Promise.all([
+  loadModule('src/data/calculators.ts'),
+  loadModule('src/data/articles.ts'),
+  loadModule('src/data/guias.ts'),
+  loadModule('src/data/seo-overrides.ts'),
+  loadModule('src/lib/astrologia/horoscopo-chino.ts'),
+  loadModule('src/lib/astrologia/zodiaco.ts'),
+]);
 const sitemapFiles = [
   'src/app/sitemap-pages.xml/route.ts',
   'src/app/sitemap-calculadoras.xml/route.ts',
   'src/app/sitemap-blog.xml/route.ts',
   'src/app/sitemap-guias.xml/route.ts',
+  'src/app/sitemap-masas.xml/route.ts',
 ];
 const entries = [];
 for (const file of sitemapFiles) {
@@ -115,11 +124,24 @@ const expectedPagePaths = [
   '/cookies',
   ...[...categories].map((category) => `/categoria/${category}`),
 ];
+const expectedMasasPaths = [
+  '/astrologia',
+  '/astrologia/carta-astral',
+  '/astrologia/calculadora-ascendente',
+  '/astrologia/numerologia',
+  ...MESES_ZODIACO.map((mes) => `/astrologia/signo-zodiacal/${mes}`),
+  ...ANIMALES_CHINOS.map(({ slug }) => `/astrologia/horoscopo-chino/${slug}`),
+  '/loterias',
+  '/loterias/loto',
+  '/loterias/kino',
+  '/loterias/probabilidades-impuesto-premios',
+];
 const expected = new Set([
   ...expectedPagePaths,
   ...expectedCalculatorPaths,
   ...expectedBlogPaths,
   ...expectedGuiaPaths,
+  ...expectedMasasPaths,
 ]);
 const missing = [...expected].filter((url) => !paths.has(url));
 const unexpected = [...paths].filter((url) => !expected.has(url));

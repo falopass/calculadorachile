@@ -37,6 +37,9 @@ const footerLinks = {
     title: 'Recursos',
     icon: Layers,
     links: [
+      { href: '/ultimo-sismo-en-chile', label: 'Último sismo en Chile' },
+      { href: '/astrologia', label: 'Astrología y carta astral' },
+      { href: '/loterias', label: 'Resultados Loto y Kino' },
       { href: '/valor-bencina-hoy', label: 'Valor bencina hoy' },
       { href: '/permiso-circulacion', label: 'Permiso por comuna 2027' },
       { href: '/mes/actual', label: 'Calendario del mes actual' },
