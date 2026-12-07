@@ -3,7 +3,7 @@ import { GET } from '../route';
 import { SITE_URL } from '@/lib/site';
 
 describe('sitemap de astrología y loterías', () => {
-  it('incluye las 32 rutas canónicas, sin duplicados ni fichas de otras secciones', async () => {
+  it('incluye las 33 rutas canónicas, sin duplicados ni fichas de otras secciones', async () => {
     const respuesta = GET();
     expect(respuesta.status).toBe(200);
     expect(respuesta.headers.get('Content-Type')).toContain('application/xml');
@@ -17,6 +17,7 @@ describe('sitemap de astrología y loterías', () => {
       ...'rata buey tigre conejo dragon serpiente caballo cabra mono gallo perro cerdo'.split(' ')
         .map((animal) => '/astrologia/horoscopo-chino/' + animal),
       '/loterias', '/loterias/loto', '/loterias/kino', '/loterias/probabilidades-impuesto-premios',
+      '/ultimo-sismo-en-chile',
     ];
     expect(urls.sort()).toEqual(rutas.map((ruta) => SITE_URL + ruta).sort());
   });
