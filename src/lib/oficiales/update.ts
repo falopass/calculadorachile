@@ -21,6 +21,8 @@ import type {
 
 const BCCH_URL = 'https://si3.bcentral.cl/';
 const CMF_URL = 'https://api.cmfchile.cl/documentacion/index.html';
+const COINGECKO_URL = 'https://docs.coingecko.com/reference/simple-price';
+const COINGECKO_API = 'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,tether&vs_currencies=clp&include_last_updated_at=true';
 
 const RANGOS: Record<IndicadorOficialKey, [number, number]> = {
   uf: [10_000, 100_000],
@@ -32,6 +34,13 @@ const RANGOS: Record<IndicadorOficialKey, [number, number]> = {
   realBrasileno: [20, 1_000],
   solPeruano: [20, 1_000],
   yuan: [20, 1_000],
+  yenJapones: [2, 20],
+  libraEsterlina: [500, 3_000],
+  dolarCanadiense: [300, 2_000],
+  dolarAustraliano: [300, 2_000],
+  pesoUruguayo: [5, 100],
+  bitcoin: [5_000_000, 1_000_000_000],
+  usdt: [300, 2_500],
   cobre: [1, 20],
   tpm: [0, 30],
   imacec: [40, 200],
@@ -50,7 +59,7 @@ function mk(
   key: IndicadorOficialKey,
   valor: number,
   fecha: string,
-  fuente: 'cmf' | 'bcentral' | 'mindicador' | 'fallback',
+  fuente: 'cmf' | 'bcentral' | 'mindicador' | 'fallback' | 'coingecko',
   unidad: string,
   frecuencia: 'diaria' | 'mensual',
   detalle?: string,
@@ -69,8 +78,19 @@ function mk(
           ? 'Banco Central de Chile'
           : fuente === 'mindicador'
             ? 'mindicador.cl'
-            : 'snapshot local de último valor válido',
-    fuenteUrl: fuente === 'cmf' ? CMF_URL : fuente === 'bcentral' ? BCCH_URL : fuente === 'mindicador' ? 'https://mindicador.cl/' : 'https://calculadorachile.cl/metodologia',
+            : fuente === 'coingecko'
+              ? 'CoinGecko (precio de mercado agregado)'
+              : 'snapshot local de último valor válido',
+    fuenteUrl:
+      fuente === 'cmf'
+        ? CMF_URL
+        : fuente === 'bcentral'
+          ? BCCH_URL
+          : fuente === 'mindicador'
+            ? 'https://mindicador.cl/'
+            : fuente === 'coingecko'
+              ? COINGECKO_URL
+              : 'https://calculadorachile.cl/metodologia',
     unidad,
     frecuencia,
     detalle,
@@ -98,6 +118,11 @@ const CONFIG: SerieConfig[] = [
   { key: 'realBrasileno', bcentral: BCENTRAL_CODES.REAL_BRASILENO, unidad: 'CLP por real', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal referencial BCCh F072.CLP.BRL.N.O.D' },
   { key: 'solPeruano', bcentral: BCENTRAL_CODES.SOL_PERUANO, unidad: 'CLP por sol', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal referencial BCCh F072.CLP.PEN.N.O.D' },
   { key: 'yuan', bcentral: BCENTRAL_CODES.YUAN, unidad: 'CLP por yuan', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal BCCh F072.CLP.CNY.N.O.D' },
+  { key: 'yenJapones', bcentral: BCENTRAL_CODES.YEN_JAPONES, unidad: 'CLP por yen', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal BCCh F072.CLP.JPY.N.O.D' },
+  { key: 'libraEsterlina', bcentral: BCENTRAL_CODES.LIBRA_ESTERLINA, unidad: 'CLP por libra esterlina', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal BCCh F072.CLP.GBP.N.O.D' },
+  { key: 'dolarCanadiense', bcentral: BCENTRAL_CODES.DOLAR_CANADIENSE, unidad: 'CLP por dólar canadiense', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal BCCh F072.CLP.CAD.N.O.D' },
+  { key: 'dolarAustraliano', bcentral: BCENTRAL_CODES.DOLAR_AUSTRALIANO, unidad: 'CLP por dólar australiano', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal BCCh F072.CLP.AUD.N.O.D' },
+  { key: 'pesoUruguayo', bcentral: BCENTRAL_CODES.PESO_URUGUAYO, unidad: 'CLP por peso uruguayo', frecuencia: 'diaria', detalle: 'Tipo de cambio nominal referencial BCCh F072.CLP.UYU.N.O.D' },
   { key: 'cobre', bcentral: BCENTRAL_CODES.COBRE_DIARIO, unidad: 'USD por libra', frecuencia: 'diaria', detalle: 'Cobre refinado BML BCCh F019.PPB.PRE.100.D' },
   { key: 'tpm', bcentral: BCENTRAL_CODES.TPM, unidad: '% anual', frecuencia: 'diaria', detalle: 'Tasa de Política Monetaria BCCh F022.TPM.TIN.D001.NO.Z.D' },
   { key: 'imacec', bcentral: BCENTRAL_CODES.IMACEC, unidad: 'índice 2018=100', frecuencia: 'mensual', detalle: 'Imacec empalmado serie original BCCh F032.IMC.IND.Z.Z.EP18.Z.Z.0.M' },
@@ -137,6 +162,28 @@ async function serieRecienteBCentral(
     .map((r) => ({ fecha: r.fecha, valor: r.valor }));
 }
 
+
+interface CoinGeckoPrecio {
+  clp?: number;
+  last_updated_at?: number;
+}
+
+/** BTC y USDT en CLP desde CoinGecko. Nunca lanza: si falla, devuelve null y se conserva el último valor válido. */
+async function fetchCoinGecko(): Promise<{ bitcoin?: CoinGeckoPrecio; tether?: CoinGeckoPrecio } | null> {
+  try {
+    const res = await fetch(COINGECKO_API, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(3_500) });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { bitcoin?: CoinGeckoPrecio; tether?: CoinGeckoPrecio };
+    return json && typeof json === 'object' ? json : null;
+  } catch {
+    return null;
+  }
+}
+
+function fechaCoinGecko(precio: CoinGeckoPrecio | undefined): string {
+  const ts = precio?.last_updated_at;
+  return typeof ts === 'number' && Number.isFinite(ts) ? new Date(ts * 1000).toISOString() : new Date().toISOString();
+}
 
 const INDEXNOW_KEY = '4086dac7730f55ca0838c2cdf52174fe';
 const INDEXNOW_URLS: Partial<Record<IndicadorOficialKey, string[]>> = {
@@ -196,6 +243,8 @@ export async function updateOfficialData(env: OfficialEnv = {}): Promise<Officia
   let mindicadorOk = false;
   let mindicadorConsultado = false;
   let mindicadorPromise: ReturnType<typeof fetchMindicadorValores> | null = null;
+  let coingeckoOk = false;
+  const coingeckoPromise = fetchCoinGecko();
   const mindicador = () => {
     mindicadorPromise ??= fetchMindicadorValores();
     return mindicadorPromise;
@@ -253,6 +302,19 @@ export async function updateOfficialData(env: OfficialEnv = {}): Promise<Officia
     }
   }
 
+  // Cripto: CoinGecko en paralelo con el resto. No hay respaldo local: si falla
+  // se conserva el último valor persistido o la calculadora usa su referencia fechada.
+  const cripto = await coingeckoPromise;
+  if (cripto) {
+    const btc = cripto.bitcoin?.clp;
+    const usdt = cripto.tether?.clp;
+    const nextBtc = typeof btc === 'number' ? mk('bitcoin', btc, fechaCoinGecko(cripto.bitcoin), 'coingecko', 'CLP por bitcoin', 'diaria', 'Precio spot agregado CoinGecko BTC/CLP') : null;
+    const nextUsdt = typeof usdt === 'number' ? mk('usdt', usdt, fechaCoinGecko(cripto.tether), 'coingecko', 'CLP por USDT', 'diaria', 'Precio spot agregado CoinGecko USDT/CLP') : null;
+    if (nextBtc) indicadores.bitcoin = nextBtc;
+    if (nextUsdt) indicadores.usdt = nextUsdt;
+    coingeckoOk = Boolean(nextBtc || nextUsdt);
+  }
+
   const indicadoresVigentes = Object.values(indicadores).filter(Boolean).length;
 
   health.push(
@@ -263,6 +325,7 @@ export async function updateOfficialData(env: OfficialEnv = {}): Promise<Officia
     credentials.user && credentials.pass
       ? { fuente: 'Banco Central SIETE', estado: bcentralOk ? 'ok' : 'error', ultimoExito: bcentralOk ? new Date().toISOString() : undefined, mensaje: bcentralOk ? undefined : 'sin datos válidos' }
       : { fuente: 'Banco Central SIETE', estado: 'sin_credenciales', mensaje: 'BCENTRAL_USER/BCENTRAL_PASS no configuradas' },
+    { fuente: 'CoinGecko', estado: coingeckoOk ? 'ok' : 'error', ultimoExito: coingeckoOk ? new Date().toISOString() : undefined, mensaje: coingeckoOk ? undefined : 'sin datos válidos de BTC/USDT' },
     { fuente: 'mindicador.cl', estado: mindicadorOk ? 'ok' : mindicadorConsultado ? 'error' : 'sin_datos', ultimoExito: mindicadorOk ? new Date().toISOString() : undefined, mensaje: mindicadorOk ? undefined : mindicadorConsultado ? 'sin datos válidos' : 'no requerido: CMF o BCentral entregaron los valores' },
   );
 

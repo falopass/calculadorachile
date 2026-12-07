@@ -7,6 +7,8 @@ import {
   normalizeIndicatorDate,
   fechaIndicadorSantiago,
   type CurrentValues,
+  type DivisaExtraCode,
+  type DivisasExtraMap,
   type ValuesSource,
 } from '@/lib/api/current-values';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
@@ -43,6 +45,28 @@ export function currentValuesFromOfficialDocument(doc: OfficialDataDocument): Cu
     euro: euro ? sourceOf(euro) : 'fallback' as const,
   };
 
+  const extraPairs: ReadonlyArray<readonly [DivisaExtraCode, IndicadorOficial | undefined]> = [
+    ['JPY', doc.indicadores.yenJapones],
+    ['GBP', doc.indicadores.libraEsterlina],
+    ['CAD', doc.indicadores.dolarCanadiense],
+    ['AUD', doc.indicadores.dolarAustraliano],
+    ['UYU', doc.indicadores.pesoUruguayo],
+    ['BTC', doc.indicadores.bitcoin],
+    ['USDT', doc.indicadores.usdt],
+  ];
+  const divisasExtra: DivisasExtraMap = {};
+  let divisasExtraFecha: string | undefined;
+  let hasDivisasExtra = false;
+  for (const [code, ind] of extraPairs) {
+    if (!ind || !Number.isFinite(ind.valor) || ind.valor <= 0) continue;
+    divisasExtra[code] = ind.valor;
+    hasDivisasExtra = true;
+    const dia = fechaIndicadorSantiago(dateOf(ind));
+    if (dia && (!divisasExtraFecha || dia > divisasExtraFecha)) {
+      divisasExtraFecha = dia;
+    }
+  }
+
   const ufDate = dateOf(uf);
   return {
     values: {
@@ -53,6 +77,7 @@ export function currentValuesFromOfficialDocument(doc: OfficialDataDocument): Cu
         venta: venta?.valor ?? FALLBACK_VALUES.dolar.venta,
       },
       euro: euro?.valor ?? FALLBACK_VALUES.euro,
+      ...(hasDivisasExtra ? { divisasExtra, divisasExtraFecha } : {}),
       updatedAt: doc.generatedAt,
       ufFecha: fechaIndicadorSantiago(ufDate),
       source: sourceOf(uf),

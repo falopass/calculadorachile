@@ -64,6 +64,9 @@ const [
   { articles, RETIRED_ARTICLE_REDIRECTS },
   { guias },
   { seoOverrides },
+  { UTILIDADES_PATHS },
+  { ANIMALES_CHINOS },
+  { MESES_ZODIACO },
   { BONOS_PAD },
   { BANCOS_DAP },
   { RUTAS_PEAJES },
@@ -77,6 +80,9 @@ const [
   loadModule('src/data/articles.ts'),
   loadModule('src/data/guias.ts'),
   loadModule('src/data/seo-overrides.ts'),
+  loadModule('src/app/sitemap-utilidades.xml/paths.ts'),
+  loadModule('src/lib/astrologia/horoscopo-chino.ts'),
+  loadModule('src/lib/astrologia/zodiaco.ts'),
   loadModule('src/data/bonos-pad-fonasa.ts'),
   loadModule('src/data/bancos-dap.ts'),
   loadModule('src/data/peajes-chile.ts'),
@@ -91,8 +97,10 @@ const sitemapFiles = [
   'src/app/sitemap-calculadoras.xml/route.ts',
   'src/app/sitemap-blog.xml/route.ts',
   'src/app/sitemap-guias.xml/route.ts',
+  'src/app/sitemap-utilidades.xml/route.ts',
   'src/app/sitemap-territorio.xml/route.ts',
   'src/app/sitemap-conversores.xml/route.ts',
+  'src/app/sitemap-masas.xml/route.ts',
   'src/app/sitemap-salud-tramites.xml/route.ts',
 ];
 const entries = [];
@@ -151,6 +159,19 @@ const expectedTerritorioConversoresPaths = [
   '/educacion/beca-baes',
   '/educacion/arancel-referencia',
 ];
+const expectedMasasPaths = [
+  '/ultimo-sismo-en-chile',
+  '/astrologia',
+  '/astrologia/carta-astral',
+  '/astrologia/calculadora-ascendente',
+  '/astrologia/numerologia',
+  ...MESES_ZODIACO.map((mes) => `/astrologia/signo-zodiacal/${mes}`),
+  ...ANIMALES_CHINOS.map(({ slug }) => `/astrologia/horoscopo-chino/${slug}`),
+  '/loterias',
+  '/loterias/loto',
+  '/loterias/kino',
+  '/loterias/probabilidades-impuesto-premios',
+];
 const expectedSaludTramitesPaths = [
   '/bono-pad',
   '/deposito-a-plazo',
@@ -191,7 +212,9 @@ const expected = new Set([
   ...expectedCalculatorPaths,
   ...expectedBlogPaths,
   ...expectedGuiaPaths,
+  ...UTILIDADES_PATHS,
   ...expectedTerritorioConversoresPaths,
+  ...expectedMasasPaths,
   ...expectedSaludTramitesPaths,
 ]);
 const missing = [...expected].filter((url) => !paths.has(url));
