@@ -68,6 +68,10 @@ const [
   { BANCOS_DAP },
   { RUTAS_PEAJES },
   { SEMANAS_EMBARAZO },
+  { COMUNAS_POSTALES },
+  { PLANTAS_REVISION_TECNICA },
+  { CONVERSION_PAIRS, CURATED_CONVERSIONS },
+  { UNIVERSIDADES_PAES },
 ] = await Promise.all([
   loadModule('src/data/calculators.ts'),
   loadModule('src/data/articles.ts'),
@@ -77,12 +81,18 @@ const [
   loadModule('src/data/bancos-dap.ts'),
   loadModule('src/data/peajes-chile.ts'),
   loadModule('src/data/semanas-embarazo.ts'),
+  loadModule('src/data/codigos-postales-chile.ts'),
+  loadModule('src/data/plantas-revision-tecnica.ts'),
+  loadModule('src/lib/conversions/units.ts'),
+  loadModule('src/data/puntajes-corte-demre.ts'),
 ]);
 const sitemapFiles = [
   'src/app/sitemap-pages.xml/route.ts',
   'src/app/sitemap-calculadoras.xml/route.ts',
   'src/app/sitemap-blog.xml/route.ts',
   'src/app/sitemap-guias.xml/route.ts',
+  'src/app/sitemap-territorio.xml/route.ts',
+  'src/app/sitemap-conversores.xml/route.ts',
   'src/app/sitemap-salud-tramites.xml/route.ts',
 ];
 const entries = [];
@@ -128,6 +138,19 @@ const expectedPagePaths = [
   '/cookies',
   ...[...categories].map((category) => `/categoria/${category}`),
 ];
+const expectedTerritorioConversoresPaths = [
+  '/codigo-postal',
+  ...COMUNAS_POSTALES.map(({ slug }) => `/codigo-postal/${slug}`),
+  '/revision-tecnica',
+  ...PLANTAS_REVISION_TECNICA.map(({ slug }) => `/revision-tecnica/${slug}`),
+  '/conversor',
+  ...CONVERSION_PAIRS.map(({ slug }) => `/conversor/${slug}`),
+  ...CURATED_CONVERSIONS.map(({ par, valor }) => `/conversor/${par}/${valor}`),
+  '/puntajes-de-corte',
+  ...UNIVERSIDADES_PAES.map(({ slug }) => `/puntajes-de-corte/${slug}`),
+  '/educacion/beca-baes',
+  '/educacion/arancel-referencia',
+];
 const expectedSaludTramitesPaths = [
   '/bono-pad',
   '/deposito-a-plazo',
@@ -168,6 +191,7 @@ const expected = new Set([
   ...expectedCalculatorPaths,
   ...expectedBlogPaths,
   ...expectedGuiaPaths,
+  ...expectedTerritorioConversoresPaths,
   ...expectedSaludTramitesPaths,
 ]);
 const missing = [...expected].filter((url) => !paths.has(url));

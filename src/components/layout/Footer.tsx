@@ -37,6 +37,10 @@ const footerLinks = {
     title: 'Recursos',
     icon: Layers,
     links: [
+      { href: '/codigo-postal', label: 'Códigos postales' },
+      { href: '/revision-tecnica', label: 'Revisión técnica PRT' },
+      { href: '/conversor', label: 'Conversor de unidades' },
+      { href: '/puntajes-de-corte', label: 'Puntajes de corte PAES' },
       { href: '/bono-pad', label: 'Bonos PAD Fonasa' },
       { href: '/tramites', label: 'Trámites y bonos Chile' },
       { href: '/deposito-a-plazo', label: 'Depósitos a plazo' },
