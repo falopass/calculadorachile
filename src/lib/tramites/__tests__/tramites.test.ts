@@ -47,6 +47,24 @@ describe('Trámites', () => {
     expect(r.investigacionEstimada).toBe(false);
   });
 
+  it('cuenta los días hábiles desde la fecha real cuando la recepción cae en fin de semana o feriado', () => {
+    const sabado = plazosLeyKarin({
+      denuncia: '2026-12-05',
+      escenario: 'dt-derivada',
+      feriados: [],
+    });
+    expect(sabado.inicioDerivacion).toBe('2026-12-05');
+    expect(sabado.derivacion).toBe('2026-12-10');
+
+    const feriado = plazosLeyKarin({
+      denuncia: '2026-05-21',
+      escenario: 'interna',
+      feriados: ['2026-05-21'],
+    });
+    expect(feriado.inicioDerivacion).toBe('2026-05-21');
+    expect(feriado.derivacion).toBe('2026-05-26');
+  });
+
   it('distingue ingreso per cápita de equivalente y clasifica límites del escenario', () => {
     expect(
       estimarTramo(600000, 3, 2, [250000, 300000, 400000, 500000, 600000, 800000]),

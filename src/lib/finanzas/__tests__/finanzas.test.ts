@@ -48,5 +48,26 @@ describe('Finanzas', () => {
       iva: 102714,
       ivaCompra: 0,
     });
+    expect(aduana(395, 100, 10, 1000, true, 6, true, false)).toMatchObject({
+      valorOperacion: 495,
+      cif: 505000,
+      derecho: 0,
+      iva: 0,
+      ivaCompra: 94050,
+    });
+    expect(aduana(485, 20, 10, 1000, true, 6, false, true)).toMatchObject({
+      valorOperacion: 495,
+      cif: 515000,
+      derecho: 0,
+      iva: 0,
+      ivaCompra: 94050,
+    });
+    expect(aduana(485, 20, 10, 1000, true, 6, true, false)).toMatchObject({
+      valorOperacion: 505,
+      cif: 515000,
+      derecho: 30900,
+      iva: 103721,
+      ivaCompra: 0,
+    });
   });
 });

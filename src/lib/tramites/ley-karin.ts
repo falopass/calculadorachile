@@ -33,24 +33,8 @@ export function sumarHabiles(
   return isoUTC(actual);
 }
 
-function esHabil(fecha: Date, adicionales: readonly string[]): boolean {
-  const iso = isoUTC(fecha);
-  return (
-    fecha.getUTCDay() % 6 !== 0 &&
-    !FERIADOS_NACIONALES_CALCULO.has(iso) &&
-    !adicionales.includes(iso)
-  );
-}
-
-function inicioHabil(fecha: string, adicionales: readonly string[]): string {
-  let actual = fechaUTC(fecha);
-  if (!actual) throw new Error('Ingresa una fecha válida.');
-  while (!esHabil(actual, adicionales)) actual = sumarDias(actual, 1);
-  return isoUTC(actual);
-}
-
 function plazoHabil(fecha: string, dias: number, adicionales: readonly string[]): string {
-  return sumarHabiles(inicioHabil(fecha, adicionales), dias, adicionales);
+  return sumarHabiles(fecha, dias, adicionales);
 }
 
 export function plazosLeyKarin({
@@ -88,10 +72,10 @@ export function plazosLeyKarin({
     escenario,
     resguardo: denuncia,
     derivacion,
-    inicioDerivacion: inicioHabil(denuncia, feriados),
+    inicioDerivacion: denuncia,
     solicitudResguardoDT: ingresoDT ? plazoHabil(ingresoDT, 2, feriados) : null,
     investigacion: plazoHabil(baseInvestigacion, 30, feriados),
-    inicioInvestigacion: inicioHabil(baseInvestigacion, feriados),
+    inicioInvestigacion: baseInvestigacion,
     investigacionEstimada: escenario === 'dt-derivada' && !fechaRecepcionDT,
     remisionInforme:
       escenario === 'interna' && finInvestigacion

@@ -320,7 +320,8 @@ export function HerramientasFinanzas({ tipo }: { tipo: HerramientaFinanzas }) {
           cifra(datos, 'cambio'),
           datos.has('pagado'),
           cifra(datos, 'arancel'),
-          datos.has('mismaOperacion'),
+          datos.has('fleteMismaOperacion'),
+          datos.has('seguroMismaOperacion'),
         );
         return (
           <Resultado
@@ -373,8 +374,13 @@ export function HerramientasFinanzas({ tipo }: { tipo: HerramientaFinanzas }) {
         paso="any"
       />
       <Casilla
-        nombre="mismaOperacion"
-        label="Flete y seguro cobrados por la misma plataforma en la compra"
+        nombre="fleteMismaOperacion"
+        label="Envío cobrado por la misma plataforma en la compra"
+        inicial
+      />
+      <Casilla
+        nombre="seguroMismaOperacion"
+        label="Seguro cobrado por la misma plataforma en la compra"
         inicial
       />
       <Casilla

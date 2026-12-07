@@ -101,7 +101,7 @@ export const RUTAS_PEAJES: readonly RutaPeajes[] = [
       plaza('Lanco', 3600),
       plaza('La Unión', 3600),
       plaza('Cuatro Vientos', 3600),
-      plaza('Bypass Puerto Montt', 2000),
+      plaza('Bypass Puerto Montt', 1100),
     ],
     fuente: 'https://concesiones.mop.gob.cl/uploads/sites/4/2026/01/RIO-BUENO-PTO-MONTT.pdf',
   },
