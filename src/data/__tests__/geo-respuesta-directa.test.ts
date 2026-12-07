@@ -18,14 +18,14 @@ describe('E-016 respuesta directa: UTM', () => {
       text: 'SII',
       href: 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm',
     });
-    expect(qa!.h1).toBe('Conversor UTM a pesos chilenos');
+    expect(qa!.h1).toBe('Valor UTM hoy en Chile: conversor UTM a pesos chilenos');
     expect(qa!.shortAnswers![0].answer).toContain('1,5 UTM = $108.227');
     expect(qa!.shortAnswers![0].answer).toContain('10 UTM = $721.510');
   });
 
   it('sin UTM fresca el H1 ni el bloque 1/1,5/10 UTM muestran monto', () => {
     const qa = getQuickAnswer('utm-clp', { ...CTX, utmFresca: null });
-    expect(qa!.h1).toBe('Conversor UTM a pesos chilenos');
+    expect(qa!.h1).toBe('Valor UTM hoy en Chile: conversor UTM a pesos chilenos');
     expect(qa!.shortAnswers![0].answer).not.toMatch(/\$\s?\d/);
   });
 

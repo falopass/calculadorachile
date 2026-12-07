@@ -132,6 +132,7 @@ const IDS = [
   'calculadora-dividir-cuenta',
   'bono-mujer-trabajadora',
   'soap-2027',
+  'escala-notas',
 ];
 
 describe('getQuickAnswer', () => {
@@ -469,7 +470,7 @@ describe('getQuickAnswer', () => {
       ufFecha: '2026-10-29T03:00:00.000Z',
       ufFresca: true,
     })!;
-    expect(fresca.h1).toBe('Conversor UF a pesos: valor de hoy y tabla de montos');
+    expect(fresca.h1).toBe('Convertidor UF a pesos hoy: valor UF Chile y tabla');
     const rows = fresca.example!.rows;
     expect(rows).toHaveLength(20);
     const fila1000 = rows.find((r) => r[0] === '1.000 UF')!;
