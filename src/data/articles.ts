@@ -41,6 +41,10 @@ import { calculatePPM } from '@/lib/calculations/ppm';
 import { articuloImpuestoSegundaCategoria } from './article-impuesto-segunda-categoria';
 import { articuloSituacionTributariaTerceros } from './article-situacion-tributaria-terceros';
 import { ARTICULOS_2027 } from './articles-2027';
+import { ARTICULOS_CAMINO2_OLA1 } from './articles-camino2-ola1';
+import { ARTICULOS_CAMINO2_OLA2 } from './articles-camino2-ola2';
+import { ARTICULOS_CAMINO2_OLA3 } from './articles-camino2-ola3';
+import { ARTICULOS_CAMINO2_OLA4 } from './articles-camino2-ola4';
 
 const ALIMENTOS_EJEMPLO = calculatePensionAlimenticia({
   sueldoBruto: 1_000_000,
@@ -7911,6 +7915,11 @@ ${tablaFcsHtml()}
   },
   // Carril contenido 2027 (src/data/articles-2027.ts)
   ...ARTICULOS_2027,
+  // Camino 2 (Olas 1–4): 2027 Estado, fondos, becas, SENCE, empleo y CONAF
+  ...ARTICULOS_CAMINO2_OLA1,
+  ...ARTICULOS_CAMINO2_OLA2,
+  ...ARTICULOS_CAMINO2_OLA3,
+  ...ARTICULOS_CAMINO2_OLA4,
 ];
 
 export const RETIRED_ARTICLE_REDIRECTS = {
@@ -7923,19 +7932,41 @@ export const RETIRED_ARTICLE_REDIRECTS = {
 
 const OFFICIAL_SOURCE_HOSTS = [
   'afc.cl',
+  'anid.cl',
+  'aportefamiliar.cl',
   'bcentral.cl',
   'bcn.cl',
+  'beneficiosestudiantiles.cl',
+  'bne.cl',
   'chileatiende.gob.cl',
   'cmfchile.cl',
+  'conaf.cl',
   'conservador.cl',
+  'corfo.cl',
+  'dipres.gob.cl',
   'dt.gob.cl',
+  'empleospublicos.cl',
+  'fondos.gob.cl',
+  'fosis.gob.cl',
+  'fuas.cl',
+  'hacienda.cl',
   'ine.gob.cl',
   'ingresa.cl',
+  'ips.gob.cl',
+  'junaeb.cl',
   'minvu.gob.cl',
+  'pasesparques.cl',
   'previsionsocial.gob.cl',
+  'registrosocial.gob.cl',
+  'sence.gob.cl',
+  'sercotec.cl',
+  'serviciocivil.cl',
   'sii.cl',
   'spensiones.cl',
+  'subsidioelectrico.cl',
   'tgr.cl',
+  'tne.cl',
+  'ventanillaunicasocial.gob.cl',
 ];
 
 function extractOfficialSources(content: string): ArticleSource[] {

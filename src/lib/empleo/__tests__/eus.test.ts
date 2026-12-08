@@ -1,0 +1,169 @@
+import { describe, expect, it } from 'vitest';
+import {
+  COMPONENTES_REMUNERACION_EUS,
+  ESTAMENTOS_EUS,
+  GRADOS_EUS,
+  REAJUSTE_SECTOR_PUBLICO_REFERENCIAL,
+  obtenerEstamentoEus,
+  obtenerGradoEus,
+  simularRemuneracionEus,
+} from '../eus';
+
+describe('Escala Única de Sueldos (EUS) — Catálogo y Simulador', () => {
+  describe('Catálogo de estamentos y grados 1–28', () => {
+    it('contiene exactamente 28 grados correlativos del 1 al 28', () => {
+      expect(GRADOS_EUS).toHaveLength(28);
+      expect(GRADOS_EUS[0].grado).toBe(1);
+      expect(GRADOS_EUS[27].grado).toBe(28);
+    });
+
+    it('mapea correctamente los 5 estamentos referenciales y sus rangos de grados', () => {
+      expect(ESTAMENTOS_EUS).toHaveLength(5);
+      expect(obtenerEstamentoEus('directivos')).toMatchObject({ gradoMinimo: 1, gradoMaximo: 9 });
+      expect(obtenerEstamentoEus('profesionales')).toMatchObject({ gradoMinimo: 4, gradoMaximo: 18 });
+      expect(obtenerEstamentoEus('tecnicos')).toMatchObject({ gradoMinimo: 9, gradoMaximo: 24 });
+      expect(obtenerEstamentoEus('administrativos')).toMatchObject({
+        gradoMinimo: 10,
+        gradoMaximo: 25,
+      });
+      expect(obtenerEstamentoEus('auxiliares')).toMatchObject({ gradoMinimo: 18, gradoMaximo: 28 });
+    });
+
+    it('restringe grados fuera de rango y valores no finitos al consultar obtenerGradoEus', () => {
+      expect(obtenerGradoEus(0).grado).toBe(1);
+      expect(obtenerGradoEus(-10).grado).toBe(1);
+      expect(obtenerGradoEus(99).grado).toBe(28);
+      expect(obtenerGradoEus(Number.NaN).grado).toBe(12);
+      expect(obtenerGradoEus(Number.POSITIVE_INFINITY).grado).toBe(12);
+    });
+
+    it('describe los 6 componentes principales de la remuneración EUS', () => {
+      expect(COMPONENTES_REMUNERACION_EUS.length).toBeGreaterThanOrEqual(6);
+      const ids = COMPONENTES_REMUNERACION_EUS.map((c) => c.id);
+      expect(ids).toContain('sueldo_base');
+      expect(ids).toContain('asignacion_profesional');
+      expect(ids).toContain('modernizacion_pmg');
+      expect(ids).toContain('bienios');
+      expect(ids).toContain('asignacion_zona');
+    });
+  });
+
+  describe('simularRemuneracionEus', () => {
+    it('simula reajuste escalonado compuesto y descuentos sin seguro de cesantía en modo bruto publicado', () => {
+      const res = simularRemuneracionEus({
+        modoEntrada: 'bruto_publicado',
+        grado: 10,
+        estamento: 'profesionales',
+        rentaBrutaPublicadaCLP: 2_000_000,
+        reajusteTramo1Pct: 2.3,
+        reajusteTramo2Pct: 2.3,
+        afp: 'uno',
+        saludTipo: 'fonasa',
+      });
+
+      expect(res.estamentoCompatibleConGrado).toBe(true);
+      expect(res.brutoMensualPromedioActualCLP).toBe(2_000_000);
+      expect(res.descuentosActual.seguroCesantiaCLP).toBe(0);
+      expect(res.descuentosActual.liquidoEstimadoCLP).toBeLessThan(2_000_000);
+      expect(res.descuentosActual.liquidoEstimadoCLP).toBeGreaterThan(1_500_000);
+
+      // Reajuste escalonado: 2.000.000 * 1,023 = 2.046.000; * 1,023 = 2.093.058
+      expect(res.reajuste.brutoTrasTramo1CLP).toBe(2_046_000);
+      expect(res.reajuste.brutoTrasTramo2CLP).toBe(Math.round(2_046_000 * 1.023));
+      expect(res.reajuste.variacionAcumuladaPct).toBeCloseTo(4.65, 2);
+      expect(res.reajuste.esEscenarioReferencial).toBe(true);
+    });
+
+    it('calcula mes normal, mes con bono trimestral y promedio mensual en modo desglose', () => {
+      const res = simularRemuneracionEus({
+        modoEntrada: 'desglose_componentes',
+        grado: 12,
+        estamento: 'profesionales',
+        sueldoBaseCLP: 520_000,
+        asignacionProfesionalCLP: 480_000,
+        modernizacionTrimestralCLP: 900_000, // 300.000 mensualizado
+        asignacionAntiguedadBieniosCLP: 20_000,
+        asignacionZonaCLP: 180_000,
+        otrasAsignacionesCLP: 100_000,
+        reajusteTramo1Pct: 2.3,
+        reajusteTramo2Pct: 2.3,
+      });
+
+      expect(res.desglose.modernizacionMensualizadaCLP).toBe(300_000);
+      expect(res.brutoMesSinTrimestralCLP).toBe(1_300_000);
+      expect(res.brutoMensualPromedioActualCLP).toBe(1_600_000);
+      expect(res.brutoMesConTrimestralCLP).toBe(2_200_000);
+      expect(res.reajuste.alzaBrutaMensualTotalCLP).toBeGreaterThan(0);
+    });
+
+    it('detecta incompatibilidad cuando se combina un estamento con un grado fuera de su rango habitual', () => {
+      const res = simularRemuneracionEus({
+        modoEntrada: 'bruto_publicado',
+        grado: 3,
+        estamento: 'auxiliares',
+        rentaBrutaPublicadaCLP: 1_000_000,
+      });
+      expect(res.estamentoCompatibleConGrado).toBe(false);
+    });
+
+    it('usa los porcentajes referenciales por defecto (~2,3% + ~2,3%) cuando no se especifican', () => {
+      const res = simularRemuneracionEus({
+        modoEntrada: 'bruto_publicado',
+        grado: 14,
+        estamento: 'tecnicos',
+        rentaBrutaPublicadaCLP: 1_200_000,
+      });
+      expect(res.reajuste.tramo1Pct).toBe(REAJUSTE_SECTOR_PUBLICO_REFERENCIAL.tramo1Pct);
+      expect(res.reajuste.tramo2Pct).toBe(REAJUSTE_SECTOR_PUBLICO_REFERENCIAL.tramo2Pct);
+    });
+
+    it('sanitiza rentas 0, negativas, NaN, reajustes fuera de rango y UF/UTM no finitas', () => {
+      const res = simularRemuneracionEus({
+        modoEntrada: 'bruto_publicado',
+        grado: 10,
+        estamento: 'profesionales',
+        rentaBrutaPublicadaCLP: Number.NaN,
+        reajusteTramo1Pct: -5,
+        reajusteTramo2Pct: 99,
+        valorUF: Number.POSITIVE_INFINITY,
+        valorUTM: Number.NaN,
+      });
+      expect(res.brutoMensualPromedioActualCLP).toBe(0);
+      expect(res.descuentosActual.liquidoEstimadoCLP).toBe(0);
+      expect(res.descuentosActual.seguroCesantiaCLP).toBe(0);
+      expect(res.reajuste.tramo1Pct).toBe(0);
+      expect(res.reajuste.tramo2Pct).toBe(30);
+    });
+
+    it('aplica tope imponible 90 UF, plan Isapre en UF y cero seguro de cesantía en rentas altas', () => {
+      const resFonasa = simularRemuneracionEus({
+        modoEntrada: 'bruto_publicado',
+        grado: 2,
+        estamento: 'directivos',
+        rentaBrutaPublicadaCLP: 5_000_000,
+        afp: 'uno',
+        saludTipo: 'fonasa',
+        reajusteTramo1Pct: 0,
+        reajusteTramo2Pct: 0,
+      });
+      const resIsapre = simularRemuneracionEus({
+        modoEntrada: 'bruto_publicado',
+        grado: 2,
+        estamento: 'directivos',
+        rentaBrutaPublicadaCLP: 5_000_000,
+        afp: 'uno',
+        saludTipo: 'isapre',
+        isaprePlanUF: 10,
+        reajusteTramo1Pct: 0,
+        reajusteTramo2Pct: 0,
+      });
+      expect(resFonasa.descuentosActual.seguroCesantiaCLP).toBe(0);
+      expect(resFonasa.descuentosActual.impuestoUnicoCLP).toBeGreaterThan(0);
+      expect(resIsapre.descuentosActual.saludCLP).toBeGreaterThan(resFonasa.descuentosActual.saludCLP);
+      expect(resIsapre.descuentosActual.liquidoEstimadoCLP).toBeLessThan(
+        resFonasa.descuentosActual.liquidoEstimadoCLP,
+      );
+      expect(resFonasa.reajuste.alzaBrutaMensualTotalCLP).toBe(0);
+    });
+  });
+});

@@ -75,6 +75,8 @@ const [
   { PLANTAS_REVISION_TECNICA },
   { CONVERSION_PAIRS, CURATED_CONVERSIONS },
   { UNIVERSIDADES_PAES },
+  { FONDOS_CONCURSABLES_2027 },
+  { BECAS_ESTADO_2027 },
 ] = await Promise.all([
   loadModule('src/data/calculators.ts'),
   loadModule('src/data/articles.ts'),
@@ -91,6 +93,8 @@ const [
   loadModule('src/data/plantas-revision-tecnica.ts'),
   loadModule('src/lib/conversions/units.ts'),
   loadModule('src/data/puntajes-corte-demre.ts'),
+  loadModule('src/data/fondos-concursables-2027.ts'),
+  loadModule('src/data/becas-estado-2027.ts'),
 ]);
 const sitemapFiles = [
   'src/app/sitemap-pages.xml/route.ts',
@@ -102,6 +106,7 @@ const sitemapFiles = [
   'src/app/sitemap-conversores.xml/route.ts',
   'src/app/sitemap-masas.xml/route.ts',
   'src/app/sitemap-salud-tramites.xml/route.ts',
+  'src/app/sitemap-estado-2027.xml/route.ts',
 ];
 const entries = [];
 for (const file of sitemapFiles) {
@@ -207,6 +212,24 @@ const expectedSaludTramitesPaths = [
   ...RUTAS_PEAJES.map(({ slug }) => `/peajes-chile/${slug}`),
   ...SEMANAS_EMBARAZO.map(({ semana }) => `/salud/semanas-de-embarazo/${semana}`),
 ];
+const expectedEstado2027Paths = [
+  '/bonos-2027',
+  '/bonos-2027/subsidio-electrico-2027',
+  '/bonos-2027/bono-marzo-2027',
+  '/bonos-2027/pgu-2027',
+  '/fondos-concursables',
+  ...FONDOS_CONCURSABLES_2027.map(({ slug }) => `/fondos-concursables/${slug}`),
+  '/becas-2027',
+  ...BECAS_ESTADO_2027.map(({ slug }) => `/becas-2027/${slug}`),
+  '/sence',
+  '/sence/franquicia-tributaria',
+  '/empleo-chile',
+  '/empleo-chile/escala-unica-sueldos',
+  '/empleo-chile/cursos-sence-gratis',
+  '/conaf',
+  '/conaf/parques-nacionales',
+  '/conaf/brigadistas',
+];
 const expected = new Set([
   ...expectedPagePaths,
   ...expectedCalculatorPaths,
@@ -216,6 +239,7 @@ const expected = new Set([
   ...expectedTerritorioConversoresPaths,
   ...expectedMasasPaths,
   ...expectedSaludTramitesPaths,
+  ...expectedEstado2027Paths,
 ]);
 const missing = [...expected].filter((url) => !paths.has(url));
 const unexpected = [...paths].filter((url) => !expected.has(url));

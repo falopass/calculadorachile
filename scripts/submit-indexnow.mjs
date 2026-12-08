@@ -13,23 +13,28 @@ const HOST = 'calculadorachile.cl';
 const ORIGIN = `https://${HOST}`;
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 
-const SITEMAPS = [
-  '/sitemap-pages.xml',
-  '/sitemap-calculadoras.xml',
-  '/sitemap-guias.xml',
-  '/sitemap-blog.xml',
-];
+function extractOriginLocs(xml) {
+  const locs = [];
+  for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const loc = match[1].trim();
+    if (loc === ORIGIN || loc.startsWith(`${ORIGIN}/`)) locs.push(loc);
+  }
+  return locs;
+}
 
 async function urlsFromSitemaps() {
+  const indexUrl = `${ORIGIN}/sitemap.xml`;
+  const indexRes = await fetch(indexUrl);
+  if (!indexRes.ok) throw new Error(`/sitemap.xml: HTTP ${indexRes.status}`);
+  const indexXml = await indexRes.text();
+  const subSitemaps = [...new Set(extractOriginLocs(indexXml))];
+
   const urls = [];
-  for (const path of SITEMAPS) {
-    const res = await fetch(`${ORIGIN}${path}`);
-    if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  for (const sitemapUrl of subSitemaps) {
+    const res = await fetch(sitemapUrl);
+    if (!res.ok) throw new Error(`${sitemapUrl}: HTTP ${res.status}`);
     const xml = await res.text();
-    for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-      const loc = match[1].trim();
-      if (loc.startsWith(ORIGIN)) urls.push(loc);
-    }
+    urls.push(...extractOriginLocs(xml));
   }
   return [...new Set(urls)];
 }
