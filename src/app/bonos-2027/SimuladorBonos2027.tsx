@@ -827,7 +827,7 @@ function SimuladorPgu() {
           `${etiquetaProyeccionEtapa} (+${formatPctCL(res.variacionIpcAplicadaPct)}% ref., NO oficial): ${ETIQUETA_ESTADO_PGU[proy.estado]} | PGU ${formatCLP(proy.montoMensualCLP)}/mes | Pensión total ${formatCLP(proy.pensionTotalCLP)}`,
           ...(mostrarTramoFebAgo65a74
             ? [
-                `Tramo feb–ago 2027 (65–74 años, antes del aumento de sep): PGU ${formatCLP(proy.montoMensualFebAgo2027CLP)}/mes | Pensión total ${formatCLP(proy.pensionTotalFebAgo2027CLP)}`,
+                `Tramo feb–ago 2027 (65–74 años, antes del aumento de sep; supone edad ingresada ≥ 65 años ya cumplida al inicio de febrero; si cumple 65 durante 2027, el beneficio aplica solo desde que los cumple): PGU ${formatCLP(proy.montoMensualFebAgo2027CLP)}/mes | Pensión total ${formatCLP(proy.pensionTotalFebAgo2027CLP)}`,
               ]
             : []),
           `Umbrales proyectados feb 2027 (Ley 21.419): pensión inferior ${formatCLP(proy.pensionInferiorCLP)} · pensión superior ${formatCLP(proy.pensionSuperiorCLP)}`,
@@ -991,7 +991,9 @@ function SimuladorPgu() {
             {mostrarTramoFebAgo65a74 && (
               <p className="mt-1 text-xs font-medium text-emerald-800">
                 Feb–ago 2027 (65–74 años): {formatCLP(proy.montoMensualFebAgo2027CLP)}/mes → desde
-                sep 2027: {formatCLP(proy.montoMensualCLP)}/mes
+                sep 2027: {formatCLP(proy.montoMensualCLP)}/mes. Referencia supone edad ingresada
+                (≥ 65 años) ya cumplida al inicio de febrero; si cumples 65 durante 2027, el
+                beneficio aplica solo desde que los cumples.
               </p>
             )}
           </div>
