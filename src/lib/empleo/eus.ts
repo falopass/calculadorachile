@@ -156,7 +156,7 @@ export const COMPONENTES_REMUNERACION_EUS: readonly ComponenteEusInfo[] = [
     normaReferencial: 'DL N° 249 art. 7°',
     frecuencia: 'Mensual',
     descripcion:
-      'Incremento territorial destinado a funcionarios que desempeñan labores en localidades aisladas o regiones extremas (como Arica, Tarapacá, Aysén, Magallanes o territorios insulares).',
+      'Incremento territorial destinado a funcionarios que desempeñan labores en localidades aisladas o regiones extremas (como Arica, Tarapacá, Aysén, Magallanes o territorios insulares). Es no imponible ni tributable: se suma íntegra al sueldo líquido sin descuentos de AFP, salud ni Impuesto Único.',
   },
   {
     id: 'asignaciones_fiscalizadores',
@@ -245,6 +245,8 @@ export interface SimuladorEusInput {
 
 export interface DescuentosEstimadosEus {
   brutoMensualCLP: number;
+  baseImponibleCLP: number;
+  asignacionZonaExentaCLP: number;
   afpCLP: number;
   saludCLP: number;
   impuestoUnicoCLP: number;
@@ -279,9 +281,15 @@ export interface SimuladorEusResult {
     tramo2Pct: number;
     variacionAcumuladaPct: number;
     brutoTrasTramo1CLP: number;
+    baseImponibleTrasTramo1CLP: number;
+    asignacionZonaTrasTramo1CLP: number;
     liquidoTrasTramo1CLP: number;
+    descuentosTrasTramo1: DescuentosEstimadosEus;
     brutoTrasTramo2CLP: number;
+    baseImponibleTrasTramo2CLP: number;
+    asignacionZonaTrasTramo2CLP: number;
     liquidoTrasTramo2CLP: number;
+    descuentosTrasTramo2: DescuentosEstimadosEus;
     alzaBrutaMensualTotalCLP: number;
     alzaLiquidaMensualTotalCLP: number;
   };
@@ -299,23 +307,29 @@ function numPorcentaje(val: number | undefined, fallback: number): number {
 }
 
 function estimarDescuentosPublicos(params: {
-  brutoMensualCLP: number;
+  baseImponibleCLP: number;
+  asignacionZonaExentaCLP?: number;
   afp: keyof typeof AFP;
   saludTipo: 'fonasa' | 'isapre';
   isaprePlanUF: number;
   valorUF: number;
   valorUTM: number;
 }): DescuentosEstimadosEus {
-  const bruto = Math.round(numPositivo(params.brutoMensualCLP));
-  if (bruto <= 0) {
+  const baseImponible = Math.round(numPositivo(params.baseImponibleCLP));
+  const asignacionZona = Math.round(numPositivo(params.asignacionZonaExentaCLP));
+  const brutoTotal = baseImponible + asignacionZona;
+
+  if (baseImponible <= 0) {
     return {
-      brutoMensualCLP: 0,
+      brutoMensualCLP: brutoTotal,
+      baseImponibleCLP: 0,
+      asignacionZonaExentaCLP: asignacionZona,
       afpCLP: 0,
       saludCLP: 0,
       impuestoUnicoCLP: 0,
       seguroCesantiaCLP: 0,
       totalDescuentosCLP: 0,
-      liquidoEstimadoCLP: 0,
+      liquidoEstimadoCLP: asignacionZona,
       porcentajeDescuentoTotal: 0,
     };
   }
@@ -324,8 +338,10 @@ function estimarDescuentosPublicos(params: {
   // el 0,6% de Seguro de Cesantía (Ley 19.728 art. 2°). Usamos contratoIndefinido=false
   // en calculateSueldoLiquido para garantizar seguroCesantia = 0 y coherencia total
   // con topes 90 UF, comisiones AFP y tramos IUSC del SII.
+  // La Asignación de Zona (art. 7° DL 249) NO es imponible ni tributable:
+  // se excluye de `sueldoBruto` y se suma íntegra al líquido final.
   const calc = calculateSueldoLiquido({
-    sueldoBruto: bruto,
+    sueldoBruto: baseImponible,
     afp: params.afp,
     saludTipo: params.saludTipo,
     isapreMonto: params.saludTipo === 'isapre' ? params.isaprePlanUF : 0,
@@ -338,12 +354,15 @@ function estimarDescuentosPublicos(params: {
   const saludCLP = Math.round(calc.descuentos.salud);
   const impuestoUnicoCLP = Math.round(calc.descuentos.impuesto);
   const totalDescuentosCLP = afpCLP + saludCLP + impuestoUnicoCLP;
-  const liquidoEstimadoCLP = Math.max(0, bruto - totalDescuentosCLP);
+  const liquidoSobreBaseImponibleCLP = Math.max(0, baseImponible - totalDescuentosCLP);
+  const liquidoEstimadoCLP = liquidoSobreBaseImponibleCLP + asignacionZona;
   const porcentajeDescuentoTotal =
-    bruto > 0 ? Math.round((totalDescuentosCLP / bruto) * 1000) / 10 : 0;
+    brutoTotal > 0 ? Math.round((totalDescuentosCLP / brutoTotal) * 1000) / 10 : 0;
 
   return {
-    brutoMensualCLP: bruto,
+    brutoMensualCLP: brutoTotal,
+    baseImponibleCLP: baseImponible,
+    asignacionZonaExentaCLP: asignacionZona,
     afpCLP,
     saludCLP,
     impuestoUnicoCLP,
@@ -384,6 +403,7 @@ export function simularRemuneracionEus(input: SimuladorEusInput): SimuladorEusRe
   let asignacionAntiguedadBieniosCLP = 0;
   let asignacionZonaCLP = 0;
   let otrasAsignacionesCLP = 0;
+  let baseImponibleMensualActualCLP = 0;
   let brutoMensualPromedioActualCLP = 0;
   let brutoMesSinTrimestralCLP = 0;
   let brutoMesConTrimestralCLP = 0;
@@ -397,6 +417,14 @@ export function simularRemuneracionEus(input: SimuladorEusInput): SimuladorEusRe
     asignacionZonaCLP = Math.round(numPositivo(input.asignacionZonaCLP));
     otrasAsignacionesCLP = Math.round(numPositivo(input.otrasAsignacionesCLP));
 
+    // Asignación de Zona (art. 7° DL 249) se mantiene separada de la base imponible/tributable.
+    baseImponibleMensualActualCLP =
+      sueldoBaseCLP +
+      asignacionProfesionalCLP +
+      modernizacionMensualizadaCLP +
+      asignacionAntiguedadBieniosCLP +
+      otrasAsignacionesCLP;
+
     brutoMesSinTrimestralCLP =
       sueldoBaseCLP +
       asignacionProfesionalCLP +
@@ -404,9 +432,10 @@ export function simularRemuneracionEus(input: SimuladorEusInput): SimuladorEusRe
       asignacionZonaCLP +
       otrasAsignacionesCLP;
     brutoMesConTrimestralCLP = brutoMesSinTrimestralCLP + modernizacionTrimestralCLP;
-    brutoMensualPromedioActualCLP = brutoMesSinTrimestralCLP + modernizacionMensualizadaCLP;
+    brutoMensualPromedioActualCLP = baseImponibleMensualActualCLP + asignacionZonaCLP;
   } else {
-    brutoMensualPromedioActualCLP = Math.round(numPositivo(input.rentaBrutaPublicadaCLP));
+    baseImponibleMensualActualCLP = Math.round(numPositivo(input.rentaBrutaPublicadaCLP));
+    brutoMensualPromedioActualCLP = baseImponibleMensualActualCLP;
     brutoMesSinTrimestralCLP = brutoMensualPromedioActualCLP;
     brutoMesConTrimestralCLP = brutoMensualPromedioActualCLP;
   }
@@ -420,13 +449,23 @@ export function simularRemuneracionEus(input: SimuladorEusInput): SimuladorEusRe
     REAJUSTE_SECTOR_PUBLICO_REFERENCIAL.tramo2Pct,
   );
 
-  const brutoTrasTramo1CLP = Math.round(brutoMensualPromedioActualCLP * (1 + tramo1Pct / 100));
-  const brutoTrasTramo2CLP = Math.round(brutoTrasTramo1CLP * (1 + tramo2Pct / 100));
+  const factorTramo1 = 1 + tramo1Pct / 100;
+  const factorTramo2 = 1 + tramo2Pct / 100;
+
+  const baseImponibleTrasTramo1CLP = Math.round(baseImponibleMensualActualCLP * factorTramo1);
+  const asignacionZonaTrasTramo1CLP = Math.round(asignacionZonaCLP * factorTramo1);
+  const brutoTrasTramo1CLP = baseImponibleTrasTramo1CLP + asignacionZonaTrasTramo1CLP;
+
+  const baseImponibleTrasTramo2CLP = Math.round(baseImponibleTrasTramo1CLP * factorTramo2);
+  const asignacionZonaTrasTramo2CLP = Math.round(asignacionZonaTrasTramo1CLP * factorTramo2);
+  const brutoTrasTramo2CLP = baseImponibleTrasTramo2CLP + asignacionZonaTrasTramo2CLP;
+
   const variacionAcumuladaPct =
     Math.round(((1 + tramo1Pct / 100) * (1 + tramo2Pct / 100) - 1) * 10_000) / 100;
 
   const descuentosActual = estimarDescuentosPublicos({
-    brutoMensualCLP: brutoMensualPromedioActualCLP,
+    baseImponibleCLP: baseImponibleMensualActualCLP,
+    asignacionZonaExentaCLP: asignacionZonaCLP,
     afp,
     saludTipo,
     isaprePlanUF,
@@ -435,7 +474,8 @@ export function simularRemuneracionEus(input: SimuladorEusInput): SimuladorEusRe
   });
 
   const descuentosTramo1 = estimarDescuentosPublicos({
-    brutoMensualCLP: brutoTrasTramo1CLP,
+    baseImponibleCLP: baseImponibleTrasTramo1CLP,
+    asignacionZonaExentaCLP: asignacionZonaTrasTramo1CLP,
     afp,
     saludTipo,
     isaprePlanUF,
@@ -444,7 +484,8 @@ export function simularRemuneracionEus(input: SimuladorEusInput): SimuladorEusRe
   });
 
   const descuentosTramo2 = estimarDescuentosPublicos({
-    brutoMensualCLP: brutoTrasTramo2CLP,
+    baseImponibleCLP: baseImponibleTrasTramo2CLP,
+    asignacionZonaExentaCLP: asignacionZonaTrasTramo2CLP,
     afp,
     saludTipo,
     isaprePlanUF,
@@ -476,9 +517,15 @@ export function simularRemuneracionEus(input: SimuladorEusInput): SimuladorEusRe
       tramo2Pct,
       variacionAcumuladaPct,
       brutoTrasTramo1CLP,
+      baseImponibleTrasTramo1CLP,
+      asignacionZonaTrasTramo1CLP,
       liquidoTrasTramo1CLP: descuentosTramo1.liquidoEstimadoCLP,
+      descuentosTrasTramo1: descuentosTramo1,
       brutoTrasTramo2CLP,
+      baseImponibleTrasTramo2CLP,
+      asignacionZonaTrasTramo2CLP,
       liquidoTrasTramo2CLP: descuentosTramo2.liquidoEstimadoCLP,
+      descuentosTrasTramo2: descuentosTramo2,
       alzaBrutaMensualTotalCLP: brutoTrasTramo2CLP - brutoMensualPromedioActualCLP,
       alzaLiquidaMensualTotalCLP:
         descuentosTramo2.liquidoEstimadoCLP - descuentosActual.liquidoEstimadoCLP,

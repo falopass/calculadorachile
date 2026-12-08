@@ -63,9 +63,17 @@ export function FranquiciaSenceClient() {
   const [planillaAnual, setPlanillaAnual] = useState('120000000');
   const [rentaMensual, setRentaMensual] = useState('1100000');
   const [costoCurso, setCostoCurso] = useState('250000');
+  const [montoImputable, setMontoImputable] = useState('');
   const [trabajadores, setTrabajadores] = useState('4');
   const [esPrimeraCategoria, setEsPrimeraCategoria] = useState(true);
   const [cotizacionesAlDia, setCotizacionesAlDia] = useState(true);
+
+  const montoImputablePorTrabajadorCLP = useMemo(() => {
+    const limpio = montoImputable.trim();
+    if (limpio === '') return undefined;
+    const numero = Number(limpio);
+    return Number.isFinite(numero) ? numero : 0;
+  }, [montoImputable]);
 
   const res = useMemo(
     () =>
@@ -73,12 +81,21 @@ export function FranquiciaSenceClient() {
         planillaAnualImponibleCLP: Number(planillaAnual) || 0,
         rentaMensualTrabajadorCLP: Number(rentaMensual) || 0,
         costoCursoPorTrabajadorCLP: Number(costoCurso) || 0,
+        montoImputablePorTrabajadorCLP,
         cantidadTrabajadores: Number(trabajadores) || 1,
         esPrimeraCategoria,
         cotizacionesAlDia,
         valorUTM: UTM.valor,
       }),
-    [planillaAnual, rentaMensual, costoCurso, trabajadores, esPrimeraCategoria, cotizacionesAlDia],
+    [
+      planillaAnual,
+      rentaMensual,
+      costoCurso,
+      montoImputablePorTrabajadorCLP,
+      trabajadores,
+      esPrimeraCategoria,
+      cotizacionesAlDia,
+    ],
   );
 
   const resumenTexto = useMemo(() => {
@@ -88,6 +105,11 @@ export function FranquiciaSenceClient() {
       `Planilla anual imponible: ${formatCLP(res.planillaAnualImponibleCLP)} (${formatUTM(res.planillaEnUTM)})`,
       `Renta imponible mensual trabajador: ${formatCLP(res.rentaMensualTrabajadorCLP)} (${formatUTM(res.rentaEnUTM)})`,
       `Costo capacitación: ${formatCLP(res.costoTotalCapacitacionCLP)} (${res.cantidadTrabajadores} trabajador(es) x ${formatCLP(res.costoCursoPorTrabajadorCLP)})`,
+      ...(res.excedenteNoImputableCLP > 0
+        ? [
+            `Base imputable SENCE: ${formatCLP(res.baseImputableTotalCLP)} (${formatCLP(res.baseImputablePorTrabajadorCLP)} por trabajador) | Excedente no imputable (100% empresa): ${formatCLP(res.excedenteNoImputableCLP)}`,
+          ]
+        : []),
       `Elegible: ${res.elegible ? 'Sí' : 'No'}`,
       `Esquema anterior (hasta 2026): tope ${formatCLP(res.regimenAnterior.topeAnualCLP)} | cobertura ${res.regimenAnterior.coberturaPct}% | ahorro ${formatCLP(res.regimenAnterior.ahorroTributarioEfectivoCLP)} | copago empresa ${formatCLP(res.regimenAnterior.copagoEmpresaTotalCLP)}`,
       `Reforma Ley 21.850 (desde 2027): tope ${formatCLP(res.ley21850.topeAnualCLP)} | cobertura ${res.ley21850.coberturaPct}% | ahorro ${formatCLP(res.ley21850.ahorroTributarioEfectivoCLP)} | copago empresa ${formatCLP(res.ley21850.copagoEmpresaTotalCLP)}`,
@@ -181,6 +203,37 @@ export function FranquiciaSenceClient() {
             onChange={(e) => setTrabajadores(e.target.value)}
             className={claseInput}
           />
+        </div>
+
+        <div className="space-y-1.5 sm:col-span-2">
+          <label htmlFor="sence-imputable" className="block text-sm font-medium text-slate-900">
+            Monto imputable SENCE por trabajador (CLP, opcional)
+          </label>
+          <input
+            id="sence-imputable"
+            type="number"
+            min={0}
+            step={10000}
+            placeholder="Vacío = usa el costo completo del curso"
+            aria-describedby="sence-imputable-ayuda"
+            value={montoImputable}
+            onChange={(e) => setMontoImputable(e.target.value)}
+            className={claseInput}
+          />
+          <p id="sence-imputable-ayuda" className="text-xs text-slate-700">
+            Corresponde al valor-hora oficial SENCE × horas del curso según modalidad (presencial,
+            sincrónico o e-learning). Si lo dejas vacío, se usa el precio completo del curso. Si el
+            curso cuesta más que este tope, la diferencia no es franquiciable y pasa íntegra al
+            copago de la empresa.
+            {montoImputable.trim() !== '' && (
+              <>
+                {' '}
+                Base imputable aplicada:{' '}
+                <strong>{formatCLP(res.baseImputablePorTrabajadorCLP)}</strong> por trabajador (
+                {formatCLP(res.baseImputableTotalCLP)} total).
+              </>
+            )}
+          </p>
         </div>
       </div>
 
@@ -325,6 +378,23 @@ export function FranquiciaSenceClient() {
             </dd>
           </div>
         </dl>
+
+        {res.elegible && res.excedenteNoImputableCLP > 0 && (
+          <div className="rounded-xl border border-blue-200 bg-white p-4 text-sm text-slate-800">
+            <p className="font-semibold text-slate-900">
+              Tope por valor-hora SENCE aplicado ({formatCLP(res.baseImputablePorTrabajadorCLP)} por
+              trabajador):
+            </p>
+            <p className="mt-1">
+              La cobertura ({formatPercentage(res.ley21850.coberturaPct, 0)} Ley 21.850 /{' '}
+              {formatPercentage(res.regimenAnterior.coberturaPct, 0)} esquema anterior) se aplica
+              sobre la base imputable total de{' '}
+              <strong>{formatCLP(res.baseImputableTotalCLP)}</strong>. El excedente no imputable de{' '}
+              <strong>{formatCLP(res.excedenteNoImputableCLP)}</strong> queda 100% de cargo de la
+              empresa y ya está incluido en el copago total.
+            </p>
+          </div>
+        )}
 
         {res.ley21850.excedeTopeAnual && (
           <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">

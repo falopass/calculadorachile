@@ -11,6 +11,7 @@ import {
   evaluarSubsidioElectrico2027,
   simularBonoMarzo2027,
   simularPgu2027,
+  type EstadoPgu2027,
   type EtapaPgu2027,
   type TipoCausanteBonoMarzo2027,
   type TramoRshValido,
@@ -770,6 +771,15 @@ function SimuladorBonoMarzo() {
   );
 }
 
+const ETIQUETA_ESTADO_PGU: Record<EstadoPgu2027, string> = {
+  completa: 'PGU completa',
+  proporcional: 'PGU proporcional',
+  excluida_pension: 'Excluida por tope de pensión',
+  excluida_edad: 'Excluida por edad (< 65 años)',
+  excluida_focalizacion: 'Excluida (10% más rico)',
+  excluida_residencia: 'Excluida por residencia',
+};
+
 function SimuladorPgu() {
   const [edad, setEdad] = useState('68');
   const [pensionBase, setPensionBase] = useState('300000');
@@ -791,17 +801,27 @@ function SimuladorPgu() {
     [edad, pensionBase, enDiezMasRico, cumpleResidencia, etapa, ipcReferencial],
   );
 
+  const proy = res.escenarioIpcFeb2027;
+
   const textoCopiar = [
     'Simulación PGU 2027 — Ley 21.419 y Reforma Ley 21.735 (CalculaChile)',
     `Edad: ${res.edad} años · Etapa: ${res.etapa === 'desde_sep_2027' ? 'Desde septiembre 2027 (tope 65+)' : 'Antes de septiembre 2027 (tope 75+)'}`,
-    `Estado: ${res.elegible ? (res.estado === 'completa' ? 'PGU completa' : 'PGU proporcional') : 'No cumple requisitos'}`,
+    `Estado base feb 2026: ${ETIQUETA_ESTADO_PGU[res.estado]}`,
     `PGU mensual (base feb 2026): ${formatCLP(res.montoMensualBaseFeb2026CLP)}`,
     `Pensión total estimada (base feb 2026): ${formatCLP(res.pensionTotalBaseFeb2026CLP)}`,
     ...(res.diferenciaPorHitoSep2027CLP > 0
       ? [`Incremento por hito septiembre 2027 (65–74 años): +${formatCLP(res.diferenciaPorHitoSep2027CLP)}/mes base 2026`]
       : []),
     ...(res.esEstimacionReferencial
-      ? [`Referencia con +${formatPctCL(res.variacionIpcAplicadaPct)}% IPC feb 2027 (NO oficial): ${formatCLP(res.montoMensualConIpcReferencialCLP)}/mes`]
+      ? [
+          `Proyección +${formatPctCL(res.variacionIpcAplicadaPct)}% IPC feb 2027 (NO oficial): ${ETIQUETA_ESTADO_PGU[proy.estado]} | PGU ${formatCLP(proy.montoMensualCLP)}/mes | Pensión total ${formatCLP(proy.pensionTotalCLP)}`,
+          `Umbrales proyectados feb 2027 (Ley 21.419): pensión inferior ${formatCLP(proy.pensionInferiorCLP)} · pensión superior ${formatCLP(proy.pensionSuperiorCLP)}`,
+          ...(proy.diferenciaPorHitoSep2027CLP > 0
+            ? [
+                `Incremento proyectado hito septiembre 2027 (65–74 años): +${formatCLP(proy.diferenciaPorHitoSep2027CLP)}/mes`,
+              ]
+            : []),
+        ]
       : []),
   ].join('\n');
 
@@ -816,8 +836,10 @@ function SimuladorPgu() {
         </h2>
         <p className="text-sm text-slate-700">
           Base oficial de febrero 2026 ({formatCLP(PGU_2027_REF.montoBaseFeb2026CLP)} general y{' '}
-          {formatCLP(PGU_2027_REF.montoMaximoFeb2026CLP)} monto máximo). El reajuste IPC del 1 de
-          febrero de 2027 depende de la resolución anual SP/IPS.
+          {formatCLP(PGU_2027_REF.montoMaximoFeb2026CLP)} monto máximo; tramos{' '}
+          {formatCLP(PGU_2027_REF.pensionInferiorFeb2026CLP)} a{' '}
+          {formatCLP(PGU_2027_REF.pensionSuperiorFeb2026CLP)}). El reajuste IPC del 1 de febrero de
+          2027 actualiza tanto el monto como los umbrales de pensión (Ley 21.419).
         </p>
       </div>
 
@@ -877,10 +899,15 @@ function SimuladorPgu() {
             min={0}
             max={15}
             step={0.1}
+            aria-describedby="pgu-ipc-ayuda"
             className={claseInput}
             value={ipcReferencial}
             onChange={(e) => setIpcReferencial(e.target.value)}
           />
+          <p id="pgu-ipc-ayuda" className="text-xs text-slate-700">
+            Reajusta el monto PGU y los umbrales de pensión inferior y superior, re-evaluando
+            elegibilidad y proporción desde febrero 2027.
+          </p>
         </div>
       </div>
 
@@ -917,6 +944,7 @@ function SimuladorPgu() {
             <dd className="mt-1 text-2xl font-bold text-slate-900">
               {formatCLP(res.montoMensualBaseFeb2026CLP)}
             </dd>
+            <p className="mt-1 text-xs text-slate-600">{ETIQUETA_ESTADO_PGU[res.estado]}</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <dt className="text-xs font-medium text-slate-700">Pensión total estimada (base 2026)</dt>
@@ -927,7 +955,7 @@ function SimuladorPgu() {
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <dt className="text-xs font-medium text-slate-700">
               {res.esEstimacionReferencial
-                ? `PGU con +${formatPctCL(res.variacionIpcAplicadaPct)}% IPC ref.`
+                ? `PGU feb 2027 (+${formatPctCL(res.variacionIpcAplicadaPct)}% IPC ref.)`
                 : 'Salto extra en septiembre 2027'}
             </dt>
             <dd className="mt-1 text-2xl font-bold text-emerald-900">
@@ -935,14 +963,93 @@ function SimuladorPgu() {
                 ? formatCLP(res.montoMensualConIpcReferencialCLP)
                 : res.diferenciaPorHitoSep2027CLP > 0
                   ? `+${formatCLP(res.diferenciaPorHitoSep2027CLP)}/mes`
-                  : 'Ya en tope'}
+                  : res.elegible
+                    ? 'Ya en tope'
+                    : 'No aplica'}
             </dd>
+            {res.esEstimacionReferencial && (
+              <p className="mt-1 text-xs text-slate-600">
+                Total: {formatCLP(res.pensionTotalConIpcReferencialCLP)} ·{' '}
+                {ETIQUETA_ESTADO_PGU[proy.estado]}
+              </p>
+            )}
           </div>
         </dl>
 
+        {res.esEstimacionReferencial && proy.ingresaPorReajusteUmbrales && (
+          <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-950">
+            <p className="font-semibold">
+              Ingresa al beneficio con los umbrales reajustados de febrero 2027:
+            </p>
+            <p className="mt-1">
+              Con los topes vigentes de febrero 2026 tu pensión base supera el límite superior (
+              {formatCLP(PGU_2027_REF.pensionSuperiorFeb2026CLP)}). Sin embargo, con un reajuste IPC
+              referencial de +{formatPctCL(res.variacionIpcAplicadaPct)}%, el límite superior subiría
+              a <strong>{formatCLP(proy.pensionSuperiorCLP)}</strong>, habilitando{' '}
+              <strong>{ETIQUETA_ESTADO_PGU[proy.estado]}</strong> estimada de{' '}
+              <strong>{formatCLP(proy.montoMensualCLP)}/mes</strong> (pensión total{' '}
+              {formatCLP(proy.pensionTotalCLP)}).
+            </p>
+          </div>
+        )}
+
+        {res.esEstimacionReferencial && (
+          <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
+            <h3 className="font-bold text-slate-900">
+              Umbrales y tramo proyectados desde febrero 2027 (+
+              {formatPctCL(res.variacionIpcAplicadaPct)}% IPC referencial, Ley 21.419)
+            </h3>
+            <dl className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <dt className="text-xs text-slate-600">Pensión Base Inferior proy.</dt>
+                <dd className="font-semibold text-slate-900">
+                  {formatCLP(proy.pensionInferiorCLP)}
+                </dd>
+                <p className="text-xs text-slate-500">
+                  Base 2026: {formatCLP(PGU_2027_REF.pensionInferiorFeb2026CLP)}
+                </p>
+              </div>
+              <div>
+                <dt className="text-xs text-slate-600">Pensión Base Superior proy.</dt>
+                <dd className="font-semibold text-slate-900">
+                  {formatCLP(proy.pensionSuperiorCLP)}
+                </dd>
+                <p className="text-xs text-slate-500">
+                  Base 2026: {formatCLP(PGU_2027_REF.pensionSuperiorFeb2026CLP)}
+                </p>
+              </div>
+              <div>
+                <dt className="text-xs text-slate-600">Tope PGU proyectado (etapa)</dt>
+                <dd className="font-semibold text-slate-900">
+                  {formatCLP(proy.topePguAplicadoCLP)}
+                </dd>
+                {proy.diferenciaPorHitoSep2027CLP > 0 && (
+                  <p className="text-xs text-emerald-800">
+                    Salto sep 2027: +{formatCLP(proy.diferenciaPorHitoSep2027CLP)}/mes
+                  </p>
+                )}
+              </div>
+              <div>
+                <dt className="text-xs text-slate-600">Tramo proyectado feb 2027</dt>
+                <dd className="font-semibold text-slate-900">{ETIQUETA_ESTADO_PGU[proy.estado]}</dd>
+              </div>
+            </dl>
+          </div>
+        )}
+
         {res.razonesExclusion.length > 0 && (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-950">
-            <p className="font-semibold">Motivos de exclusión detectados:</p>
+          <div
+            className={
+              proy.ingresaPorReajusteUmbrales
+                ? 'rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950'
+                : 'rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-950'
+            }
+          >
+            <p className="font-semibold">
+              {proy.ingresaPorReajusteUmbrales
+                ? 'Motivo de exclusión con los umbrales vigentes de febrero 2026:'
+                : 'Motivos de exclusión detectados:'}
+            </p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               {res.razonesExclusion.map((r) => (
                 <li key={r}>{r}</li>

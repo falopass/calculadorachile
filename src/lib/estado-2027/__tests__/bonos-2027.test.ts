@@ -256,6 +256,84 @@ describe('simularPgu2027 — Hito Septiembre 2027 Ley 21.735', () => {
     expect(altaPension.elegible).toBe(false);
     expect(altaPension.estado).toBe('excluida_pension');
   });
+
+  it('reajusta umbrales de pensión por IPC feb 2027 (Ley 21.419) habilitando PGU proporcional sobre tope 2026', () => {
+    const res = simularPgu2027({
+      edad: 82,
+      pensionBaseAutofinanciadaCLP: 1_270_000,
+      enDiezPorCientoMasRico: false,
+      cumpleResidenciaChile: true,
+      etapa: 'desde_sep_2027',
+      variacionIpcFeb2027Pct: 3,
+    });
+
+    // Base febrero 2026: excluida porque $1.270.000 >= $1.252.602
+    expect(res.elegible).toBe(false);
+    expect(res.estado).toBe('excluida_pension');
+    expect(res.montoMensualBaseFeb2026CLP).toBe(0);
+    expect(res.pensionTotalBaseFeb2026CLP).toBe(1_270_000);
+
+    // Proyección febrero 2027 (+3% IPC): umbrales y tope reajustados
+    const inferiorProy = Math.round(PGU_2027_REF.pensionInferiorFeb2026CLP * 1.03); // 812.813
+    const superiorProy = Math.round(PGU_2027_REF.pensionSuperiorFeb2026CLP * 1.03); // 1.290.180
+    const maximoProy = Math.round(PGU_2027_REF.montoMaximoFeb2026CLP * 1.03); // 257.783
+    const proporcionalEsperado = Math.round(
+      maximoProy * ((superiorProy - 1_270_000) / (superiorProy - inferiorProy)),
+    );
+
+    expect(res.esEstimacionReferencial).toBe(true);
+    expect(res.escenarioIpcFeb2027.pensionInferiorCLP).toBe(inferiorProy);
+    expect(res.escenarioIpcFeb2027.pensionSuperiorCLP).toBe(superiorProy);
+    expect(res.escenarioIpcFeb2027.pensionSuperiorCLP).toBe(1_290_180);
+    expect(res.escenarioIpcFeb2027.elegible).toBe(true);
+    expect(res.escenarioIpcFeb2027.estado).toBe('proporcional');
+    expect(res.escenarioIpcFeb2027.ingresaPorReajusteUmbrales).toBe(true);
+    expect(res.montoMensualConIpcReferencialCLP).toBe(proporcionalEsperado);
+    expect(res.montoMensualConIpcReferencialCLP).toBeGreaterThan(0);
+    expect(res.pensionTotalConIpcReferencialCLP).toBe(1_270_000 + proporcionalEsperado);
+  });
+
+  it('recalcula la proporción y cambio de tramo al reajustar umbrales IPC para pensiones en tramo proporcional 2026', () => {
+    const proporcional = simularPgu2027({
+      edad: 76,
+      pensionBaseAutofinanciadaCLP: 1_000_000,
+      enDiezPorCientoMasRico: false,
+      cumpleResidenciaChile: true,
+      etapa: 'desde_sep_2027',
+      variacionIpcFeb2027Pct: 3,
+    });
+
+    const inferiorProy = Math.round(PGU_2027_REF.pensionInferiorFeb2026CLP * 1.03);
+    const superiorProy = Math.round(PGU_2027_REF.pensionSuperiorFeb2026CLP * 1.03);
+    const maximoProy = Math.round(PGU_2027_REF.montoMaximoFeb2026CLP * 1.03);
+    const esperadoProporcional = Math.round(
+      maximoProy * ((superiorProy - 1_000_000) / (superiorProy - inferiorProy)),
+    );
+
+    expect(proporcional.estado).toBe('proporcional');
+    expect(proporcional.escenarioIpcFeb2027.estado).toBe('proporcional');
+    expect(proporcional.montoMensualConIpcReferencialCLP).toBe(esperadoProporcional);
+    // Supera el simple reajuste del monto 2026 porque ambos umbrales también suben 3%
+    expect(proporcional.montoMensualConIpcReferencialCLP).toBeGreaterThan(
+      Math.round(proporcional.montoMensualBaseFeb2026CLP * 1.03),
+    );
+
+    // Pensión $800.000: proporcional en 2026 (> $789.139), pero completa con +3% IPC (<= $812.813)
+    const pasaACompleta = simularPgu2027({
+      edad: 68,
+      pensionBaseAutofinanciadaCLP: 800_000,
+      enDiezPorCientoMasRico: false,
+      cumpleResidenciaChile: true,
+      etapa: 'desde_sep_2027',
+      variacionIpcFeb2027Pct: 3,
+    });
+    expect(pasaACompleta.estado).toBe('proporcional');
+    expect(pasaACompleta.escenarioIpcFeb2027.estado).toBe('completa');
+    expect(pasaACompleta.montoMensualConIpcReferencialCLP).toBe(maximoProy);
+    expect(pasaACompleta.escenarioIpcFeb2027.diferenciaPorHitoSep2027CLP).toBe(
+      maximoProy - Math.round(PGU_2027_REF.montoBaseFeb2026CLP * 1.03),
+    );
+  });
 });
 
 describe('evaluarBonosPerfil2027 — Perfil integral y calendario', () => {

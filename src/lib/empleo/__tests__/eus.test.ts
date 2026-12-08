@@ -165,5 +165,122 @@ describe('Escala Única de Sueldos (EUS) — Catálogo y Simulador', () => {
       );
       expect(resFonasa.reajuste.alzaBrutaMensualTotalCLP).toBe(0);
     });
+
+    it('excluye la Asignación de Zona (art. 7° DL 249) de AFP, salud e Impuesto Único en escenario actual y reajustes', () => {
+      const sinZona = simularRemuneracionEus({
+        modoEntrada: 'desglose_componentes',
+        grado: 12,
+        estamento: 'profesionales',
+        sueldoBaseCLP: 500_000,
+        asignacionProfesionalCLP: 500_000,
+        modernizacionTrimestralCLP: 0,
+        asignacionAntiguedadBieniosCLP: 0,
+        asignacionZonaCLP: 0,
+        otrasAsignacionesCLP: 0,
+        afp: 'uno',
+        saludTipo: 'fonasa',
+        reajusteTramo1Pct: 2.3,
+        reajusteTramo2Pct: 2.3,
+      });
+
+      const conZona = simularRemuneracionEus({
+        modoEntrada: 'desglose_componentes',
+        grado: 12,
+        estamento: 'profesionales',
+        sueldoBaseCLP: 500_000,
+        asignacionProfesionalCLP: 500_000,
+        modernizacionTrimestralCLP: 0,
+        asignacionAntiguedadBieniosCLP: 0,
+        asignacionZonaCLP: 200_000,
+        otrasAsignacionesCLP: 0,
+        afp: 'uno',
+        saludTipo: 'fonasa',
+        reajusteTramo1Pct: 2.3,
+        reajusteTramo2Pct: 2.3,
+      });
+
+      // Escenario actual: base imponible $1.000.000 + zona $200.000 = bruto $1.200.000
+      expect(conZona.brutoMensualPromedioActualCLP).toBe(1_200_000);
+      expect(conZona.descuentosActual.baseImponibleCLP).toBe(1_000_000);
+      expect(conZona.descuentosActual.asignacionZonaExentaCLP).toBe(200_000);
+      expect(conZona.descuentosActual.saludCLP).toBe(70_000); // 7% de $1.000.000, NO $84.000
+      expect(conZona.descuentosActual.afpCLP).toBe(sinZona.descuentosActual.afpCLP);
+      expect(conZona.descuentosActual.impuestoUnicoCLP).toBe(
+        sinZona.descuentosActual.impuestoUnicoCLP,
+      );
+      expect(conZona.descuentosActual.seguroCesantiaCLP).toBe(0);
+      expect(conZona.descuentosActual.liquidoEstimadoCLP).toBe(
+        sinZona.descuentosActual.liquidoEstimadoCLP + 200_000,
+      );
+
+      // Escenario reajuste tramo 1 (+2,3%): base $1.023.000, zona $204.600, bruto $1.227.600
+      const baseT1 = Math.round(1_000_000 * 1.023);
+      const zonaT1 = Math.round(200_000 * 1.023);
+      expect(conZona.reajuste.baseImponibleTrasTramo1CLP).toBe(baseT1);
+      expect(conZona.reajuste.asignacionZonaTrasTramo1CLP).toBe(zonaT1);
+      expect(conZona.reajuste.brutoTrasTramo1CLP).toBe(baseT1 + zonaT1);
+      expect(conZona.reajuste.descuentosTrasTramo1.saludCLP).toBe(Math.round(baseT1 * 0.07));
+      expect(conZona.reajuste.descuentosTrasTramo1.afpCLP).toBe(
+        sinZona.reajuste.descuentosTrasTramo1.afpCLP,
+      );
+      expect(conZona.reajuste.descuentosTrasTramo1.impuestoUnicoCLP).toBe(
+        sinZona.reajuste.descuentosTrasTramo1.impuestoUnicoCLP,
+      );
+      expect(conZona.reajuste.liquidoTrasTramo1CLP).toBe(
+        sinZona.reajuste.liquidoTrasTramo1CLP + zonaT1,
+      );
+
+      // Escenario reajuste tramo 2 (+2,3% compuesto): base y zona exenta separadas
+      const baseT2 = Math.round(baseT1 * 1.023);
+      const zonaT2 = Math.round(zonaT1 * 1.023);
+      expect(conZona.reajuste.baseImponibleTrasTramo2CLP).toBe(baseT2);
+      expect(conZona.reajuste.asignacionZonaTrasTramo2CLP).toBe(zonaT2);
+      expect(conZona.reajuste.brutoTrasTramo2CLP).toBe(baseT2 + zonaT2);
+      expect(conZona.reajuste.descuentosTrasTramo2.saludCLP).toBe(Math.round(baseT2 * 0.07));
+      expect(conZona.reajuste.descuentosTrasTramo2.afpCLP).toBe(
+        sinZona.reajuste.descuentosTrasTramo2.afpCLP,
+      );
+      expect(conZona.reajuste.descuentosTrasTramo2.impuestoUnicoCLP).toBe(
+        sinZona.reajuste.descuentosTrasTramo2.impuestoUnicoCLP,
+      );
+      expect(conZona.reajuste.liquidoTrasTramo2CLP).toBe(
+        sinZona.reajuste.liquidoTrasTramo2CLP + zonaT2,
+      );
+    });
+
+    it('no aumenta el Impuesto Único en rentas tributables al sumar Asignación de Zona', () => {
+      const sinZonaAlta = simularRemuneracionEus({
+        modoEntrada: 'desglose_componentes',
+        grado: 6,
+        estamento: 'profesionales',
+        sueldoBaseCLP: 1_200_000,
+        asignacionProfesionalCLP: 1_300_000,
+        asignacionZonaCLP: 0,
+        afp: 'uno',
+        saludTipo: 'fonasa',
+        reajusteTramo1Pct: 0,
+        reajusteTramo2Pct: 0,
+      });
+      const conZonaAlta = simularRemuneracionEus({
+        modoEntrada: 'desglose_componentes',
+        grado: 6,
+        estamento: 'profesionales',
+        sueldoBaseCLP: 1_200_000,
+        asignacionProfesionalCLP: 1_300_000,
+        asignacionZonaCLP: 400_000,
+        afp: 'uno',
+        saludTipo: 'fonasa',
+        reajusteTramo1Pct: 0,
+        reajusteTramo2Pct: 0,
+      });
+
+      expect(sinZonaAlta.descuentosActual.impuestoUnicoCLP).toBeGreaterThan(0);
+      expect(conZonaAlta.descuentosActual.impuestoUnicoCLP).toBe(
+        sinZonaAlta.descuentosActual.impuestoUnicoCLP,
+      );
+      expect(conZonaAlta.descuentosActual.liquidoEstimadoCLP).toBe(
+        sinZonaAlta.descuentosActual.liquidoEstimadoCLP + 400_000,
+      );
+    });
   });
 });

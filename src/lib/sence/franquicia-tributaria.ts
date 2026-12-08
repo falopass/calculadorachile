@@ -93,6 +93,11 @@ export interface SimulacionFranquiciaSenceInput {
   planillaAnualImponibleCLP: number;
   rentaMensualTrabajadorCLP: number;
   costoCursoPorTrabajadorCLP: number;
+  /**
+   * Monto imputable SENCE por trabajador (valor-hora oficial × horas del curso según modalidad).
+   * Si se omite (`undefined`), se aplica la cobertura sobre el costo completo del curso.
+   */
+  montoImputablePorTrabajadorCLP?: number;
   cantidadTrabajadores?: number;
   esPrimeraCategoria?: boolean;
   cotizacionesAlDia?: boolean;
@@ -112,6 +117,9 @@ export interface SimulacionFranquiciaSenceResult {
   cantidadTrabajadores: number;
   costoCursoPorTrabajadorCLP: number;
   costoTotalCapacitacionCLP: number;
+  baseImputablePorTrabajadorCLP: number;
+  baseImputableTotalCLP: number;
+  excedenteNoImputableCLP: number;
   regimenAnterior: EscenarioRegimenSence;
   ley21850: EscenarioRegimenSence;
   impactoReforma: {
@@ -233,6 +241,7 @@ function resolverEscenarioRegimen(params: {
   topeAnualCLP: number;
   coberturaPct: number;
   costoCursoPorTrabajadorCLP: number;
+  baseImputablePorTrabajadorCLP: number;
   cantidadTrabajadores: number;
 }): EscenarioRegimenSence {
   const {
@@ -241,9 +250,11 @@ function resolverEscenarioRegimen(params: {
     topeAnualCLP,
     coberturaPct,
     costoCursoPorTrabajadorCLP,
+    baseImputablePorTrabajadorCLP,
     cantidadTrabajadores,
   } = params;
   const costoTotal = Math.round(costoCursoPorTrabajadorCLP * cantidadTrabajadores);
+  const baseImputableTotal = Math.round(baseImputablePorTrabajadorCLP * cantidadTrabajadores);
   const copagoMinimoPct = 100 - coberturaPct;
 
   if (!elegible || costoTotal <= 0) {
@@ -262,10 +273,12 @@ function resolverEscenarioRegimen(params: {
     };
   }
 
+  // La cobertura por renta se aplica sobre la base imputable SENCE (<= costo del curso),
+  // pero el copago real de la empresa siempre se calcula contra el costo total facturado.
   const creditoBrutoPorTrabajadorCLP = Math.round(
-    (costoCursoPorTrabajadorCLP * coberturaPct) / 100,
+    (baseImputablePorTrabajadorCLP * coberturaPct) / 100,
   );
-  const creditoBrutoTotalCLP = Math.round((costoTotal * coberturaPct) / 100);
+  const creditoBrutoTotalCLP = Math.round((baseImputableTotal * coberturaPct) / 100);
   const ahorroTributarioEfectivoCLP = Math.min(creditoBrutoTotalCLP, topeAnualCLP);
   const copagoEmpresaTotalCLP = Math.max(0, costoTotal - ahorroTributarioEfectivoCLP);
   const copagoEmpresaPorTrabajadorCLP =
@@ -298,6 +311,13 @@ export function simularFranquiciaSence(
   const valorUTM = sanitizarUTM(input.valorUTM);
   const cantidadTrabajadores = Math.max(1, Math.floor(sanitizarMonto(input.cantidadTrabajadores ?? 1)));
   const costoCursoPorTrabajadorCLP = Math.round(sanitizarMonto(input.costoCursoPorTrabajadorCLP));
+  const baseImputablePorTrabajadorCLP =
+    input.montoImputablePorTrabajadorCLP === undefined
+      ? costoCursoPorTrabajadorCLP
+      : Math.min(
+          costoCursoPorTrabajadorCLP,
+          Math.round(sanitizarMonto(input.montoImputablePorTrabajadorCLP)),
+        );
   const esPrimeraCategoria = input.esPrimeraCategoria ?? true;
   const cotizacionesAlDia = input.cotizacionesAlDia ?? true;
 
@@ -323,6 +343,8 @@ export function simularFranquiciaSence(
 
   const elegible = motivosInhabilidad.length === 0;
   const costoTotalCapacitacionCLP = Math.round(costoCursoPorTrabajadorCLP * cantidadTrabajadores);
+  const baseImputableTotalCLP = Math.round(baseImputablePorTrabajadorCLP * cantidadTrabajadores);
+  const excedenteNoImputableCLP = Math.max(0, costoTotalCapacitacionCLP - baseImputableTotalCLP);
 
   const regimenAnterior = resolverEscenarioRegimen({
     elegible,
@@ -330,6 +352,7 @@ export function simularFranquiciaSence(
     topeAnualCLP: tope.topeAnteriorCLP,
     coberturaPct: cobertura.coberturaAnteriorPct,
     costoCursoPorTrabajadorCLP,
+    baseImputablePorTrabajadorCLP,
     cantidadTrabajadores,
   });
 
@@ -339,6 +362,7 @@ export function simularFranquiciaSence(
     topeAnualCLP: tope.topeLey21850CLP,
     coberturaPct: cobertura.coberturaLey21850Pct,
     costoCursoPorTrabajadorCLP,
+    baseImputablePorTrabajadorCLP,
     cantidadTrabajadores,
   });
 
@@ -361,6 +385,9 @@ export function simularFranquiciaSence(
     cantidadTrabajadores,
     costoCursoPorTrabajadorCLP,
     costoTotalCapacitacionCLP,
+    baseImputablePorTrabajadorCLP,
+    baseImputableTotalCLP,
+    excedenteNoImputableCLP,
     regimenAnterior,
     ley21850,
     impactoReforma: {

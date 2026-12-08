@@ -116,8 +116,13 @@ export function SimuladorEusClient() {
       'Simulación Escala Única de Sueldos (EUS) — CalculaChile',
       `Grado EUS ${res.gradoInfo.grado} · Estamento: ${res.estamentoInfo.nombre}`,
       `Bruto mensual promedio ingresado: ${formatCLP(res.brutoMensualPromedioActualCLP)}`,
+      ...(res.descuentosActual.asignacionZonaExentaCLP > 0
+        ? [
+            `Base imponible/tributable mensual: ${formatCLP(res.descuentosActual.baseImponibleCLP)} | Asignación de Zona exenta (art. 7° DL 249): ${formatCLP(res.descuentosActual.asignacionZonaExentaCLP)} (íntegra al líquido, sin AFP/salud/impuesto)`,
+          ]
+        : []),
       `Líquido estimado actual (AFP ${AFP[afp].nombre}, ${saludTipo.toUpperCase()}, sin 0,6% cesantía): ${formatCLP(res.descuentosActual.liquidoEstimadoCLP)}`,
-      `Descuentos estimados: AFP ${formatCLP(res.descuentosActual.afpCLP)} | Salud ${formatCLP(res.descuentosActual.saludCLP)} | Impuesto Único ${formatCLP(res.descuentosActual.impuestoUnicoCLP)}`,
+      `Descuentos estimados sobre base imponible (${formatCLP(res.descuentosActual.baseImponibleCLP)}): AFP ${formatCLP(res.descuentosActual.afpCLP)} | Salud ${formatCLP(res.descuentosActual.saludCLP)} | Impuesto Único ${formatCLP(res.descuentosActual.impuestoUnicoCLP)}`,
       `Escenario editable reajuste tramo 1 (+${formatPercentage(res.reajuste.tramo1Pct, 1)}): bruto ${formatCLP(res.reajuste.brutoTrasTramo1CLP)} / líquido ${formatCLP(res.reajuste.liquidoTrasTramo1CLP)}`,
       `Escenario editable reajuste tramo 2 (+${formatPercentage(res.reajuste.tramo2Pct, 1)}, acumulado +${formatPercentage(res.reajuste.variacionAcumuladaPct, 2)}): bruto ${formatCLP(res.reajuste.brutoTrasTramo2CLP)} / líquido ${formatCLP(res.reajuste.liquidoTrasTramo2CLP)}`,
       'Nota: simulación referencial sobre la cifra ingresada (reajuste sujeto a ley promulgada en el Diario Oficial).',
@@ -291,10 +296,15 @@ export function SimuladorEusClient() {
               type="number"
               min={0}
               step={5000}
+              aria-describedby="eus-zona-ayuda"
               value={asigZona}
               onChange={(e) => setAsigZona(e.target.value)}
               className={claseInput}
             />
+            <p id="eus-zona-ayuda" className="text-xs text-slate-700">
+              Art. 7° DL 249: no imponible ni tributable. Se suma íntegra al líquido sin descuentos
+              de AFP, salud ni impuesto único.
+            </p>
           </div>
           <div className="space-y-1.5">
             <label htmlFor="eus-otras" className="block text-sm font-medium text-slate-900">
@@ -470,6 +480,16 @@ export function SimuladorEusClient() {
           <h3 className="text-sm font-bold text-slate-900">
             Detalle de descuentos legales estimados (Estatuto Administrativo)
           </h3>
+          {res.descuentosActual.asignacionZonaExentaCLP > 0 && (
+            <p className="mt-2 rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-2 text-xs text-slate-800">
+              Cotizaciones e Impuesto Único calculados solo sobre la base imponible de{' '}
+              <strong>{formatCLP(res.descuentosActual.baseImponibleCLP)}</strong>. La Asignación de
+              Zona del art. 7° DL 249 (
+              <strong>+{formatCLP(res.descuentosActual.asignacionZonaExentaCLP)}</strong>) es no
+              imponible ni tributable y se suma íntegra al sueldo líquido en el escenario actual y
+              en los reajustes.
+            </p>
+          )}
           <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-4">
             <div>
               <dt className="text-slate-600">AFP ({AFP[afp].nombre})</dt>

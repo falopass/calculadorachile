@@ -218,6 +218,66 @@ describe('SENCE Franquicia Tributaria — Ley 19.518 y Reforma Ley N° 21.850', 
       expect(res.ley21850.copagoEmpresaTotalCLP).toBe(0);
     });
 
+    it('aplica la cobertura sobre el monto imputable SENCE y conserva el costo total para el copago empresa', () => {
+      const res = simularFranquiciaSence({
+        planillaAnualImponibleCLP: 200 * UTM_TEST, // tope 9 UTM ($655.218), cupo suficiente
+        rentaMensualTrabajadorCLP: 900_000, // <= 25 UTM
+        costoCursoPorTrabajadorCLP: 320_000,
+        montoImputablePorTrabajadorCLP: 200_000,
+        cantidadTrabajadores: 1,
+        valorUTM: UTM_TEST,
+      });
+
+      expect(res.elegible).toBe(true);
+      expect(res.costoTotalCapacitacionCLP).toBe(320_000);
+      expect(res.baseImputablePorTrabajadorCLP).toBe(200_000);
+      expect(res.baseImputableTotalCLP).toBe(200_000);
+      expect(res.excedenteNoImputableCLP).toBe(120_000);
+
+      // Ley 21.850 (80% sobre $200.000 = $160.000 crédito; copago = $40.000 + $120.000 = $160.000)
+      expect(res.ley21850.creditoBrutoPorTrabajadorCLP).toBe(160_000);
+      expect(res.ley21850.creditoBrutoTotalCLP).toBe(160_000);
+      expect(res.ley21850.ahorroTributarioEfectivoCLP).toBe(160_000);
+      expect(res.ley21850.copagoEmpresaTotalCLP).toBe(160_000);
+      expect(res.ley21850.copagoEmpresaPorTrabajadorCLP).toBe(160_000);
+
+      // Régimen anterior (100% sobre $200.000 = $200.000 crédito; copago = $120.000 no imputable)
+      expect(res.regimenAnterior.creditoBrutoTotalCLP).toBe(200_000);
+      expect(res.regimenAnterior.ahorroTributarioEfectivoCLP).toBe(200_000);
+      expect(res.regimenAnterior.copagoEmpresaTotalCLP).toBe(120_000);
+      expect(res.impactoReforma.diferenciaAhorroTributarioCLP).toBe(-40_000);
+      expect(res.impactoReforma.mayorCopagoEmpresaCLP).toBe(40_000);
+    });
+
+    it('acota el monto imputable al costo del curso si lo supera y sanitiza valores negativos o 0', () => {
+      const imputableMayor = simularFranquiciaSence({
+        planillaAnualImponibleCLP: 200 * UTM_TEST,
+        rentaMensualTrabajadorCLP: 900_000,
+        costoCursoPorTrabajadorCLP: 250_000,
+        montoImputablePorTrabajadorCLP: 400_000,
+        cantidadTrabajadores: 2,
+        valorUTM: UTM_TEST,
+      });
+      expect(imputableMayor.baseImputablePorTrabajadorCLP).toBe(250_000);
+      expect(imputableMayor.baseImputableTotalCLP).toBe(500_000);
+      expect(imputableMayor.excedenteNoImputableCLP).toBe(0);
+      expect(imputableMayor.ley21850.ahorroTributarioEfectivoCLP).toBe(400_000);
+      expect(imputableMayor.ley21850.copagoEmpresaTotalCLP).toBe(100_000);
+
+      const imputableNegativo = simularFranquiciaSence({
+        planillaAnualImponibleCLP: 200 * UTM_TEST,
+        rentaMensualTrabajadorCLP: 900_000,
+        costoCursoPorTrabajadorCLP: 320_000,
+        montoImputablePorTrabajadorCLP: -50_000,
+        cantidadTrabajadores: 1,
+        valorUTM: UTM_TEST,
+      });
+      expect(imputableNegativo.baseImputableTotalCLP).toBe(0);
+      expect(imputableNegativo.excedenteNoImputableCLP).toBe(320_000);
+      expect(imputableNegativo.ley21850.ahorroTributarioEfectivoCLP).toBe(0);
+      expect(imputableNegativo.ley21850.copagoEmpresaTotalCLP).toBe(320_000);
+    });
+
     it('expone parámetros y reglas obligatorias verificadas', () => {
       expect(FRANQUICIA_SENCE_PARAMETROS.porcentajePlanillaLey21850).toBe(0.7);
       expect(REGLAS_OBLIGATORIAS_SENCE.some((r) => r.includes('prohibido trasladar'))).toBe(true);

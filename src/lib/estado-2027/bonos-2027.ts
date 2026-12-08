@@ -453,6 +453,23 @@ export interface SimularPgu2027Input {
   variacionIpcFeb2027Pct?: number;
 }
 
+export interface EscenarioIpcPgu2027 {
+  elegible: boolean;
+  estado: EstadoPgu2027;
+  accedeAumentoLey21735: boolean;
+  pensionInferiorCLP: number;
+  pensionSuperiorCLP: number;
+  montoBaseCLP: number;
+  montoMaximoCLP: number;
+  topePguAplicadoCLP: number;
+  montoMensualCLP: number;
+  pensionTotalCLP: number;
+  diferenciaPorHitoSep2027CLP: number;
+  razonesExclusion: string[];
+  /** True si quedaba excluida con el límite superior 2026, pero ingresa al reajustarse los umbrales por IPC. */
+  ingresaPorReajusteUmbrales: boolean;
+}
+
 export interface SimularPgu2027Result {
   elegible: boolean;
   estado: EstadoPgu2027;
@@ -468,33 +485,48 @@ export interface SimularPgu2027Result {
   esEstimacionReferencial: boolean;
   montoMensualConIpcReferencialCLP: number;
   pensionTotalConIpcReferencialCLP: number;
+  /** Escenario proyectado desde feb 2027 re-evaluado contra umbrales de pensión y montos reajustados por IPC. */
+  escenarioIpcFeb2027: EscenarioIpcPgu2027;
   razonesExclusion: string[];
   avisoOficial: string;
 }
 
-function calcularMontoPguLineal(pensionBase: number, topePgu: number): number {
-  const inferior = PGU_2027_REF.pensionInferiorFeb2026CLP;
-  const superior = PGU_2027_REF.pensionSuperiorFeb2026CLP;
-  if (pensionBase <= inferior) return topePgu;
-  if (pensionBase >= superior) return 0;
-  const proporcion = (superior - pensionBase) / (superior - inferior);
+function calcularMontoPguLineal(
+  pensionBase: number,
+  topePgu: number,
+  pensionInferior: number,
+  pensionSuperior: number,
+): number {
+  if (pensionBase <= pensionInferior) return topePgu;
+  if (pensionBase >= pensionSuperior || pensionSuperior <= pensionInferior) return 0;
+  const proporcion = (pensionSuperior - pensionBase) / (pensionSuperior - pensionInferior);
   return Math.max(0, Math.round(topePgu * proporcion));
 }
 
-export function simularPgu2027(input: SimularPgu2027Input): SimularPgu2027Result {
-  const edad = Math.floor(clampNumber(input.edad, 0, 120));
-  const pensionBase = Math.max(0, Math.round(clampNumber(input.pensionBaseAutofinanciadaCLP, 0, 50_000_000)));
-  const enDiezPorCientoMasRico = input.enDiezPorCientoMasRico === true;
-  const cumpleResidenciaChile = input.cumpleResidenciaChile === true;
-  const etapa: EtapaPgu2027 = input.etapa === 'antes_sep_2027' ? 'antes_sep_2027' : 'desde_sep_2027';
-  const variacionIpcAplicadaPct =
-    Math.round(clampNumber(input.variacionIpcFeb2027Pct ?? 0, 0, 20) * 100) / 100;
-  const esEstimacionReferencial = variacionIpcAplicadaPct > 0;
-
-  const edadUmbralAumentoEtapa: 75 | 65 =
-    etapa === 'desde_sep_2027'
-      ? PGU_2027_REF.edadUmbralDesdeSep2027
-      : PGU_2027_REF.edadUmbralAntesSep2027;
+function evaluarEscenarioPgu(params: {
+  edad: number;
+  pensionBase: number;
+  enDiezPorCientoMasRico: boolean;
+  cumpleResidenciaChile: boolean;
+  edadUmbralAumentoEtapa: 75 | 65;
+  pensionInferiorCLP: number;
+  pensionSuperiorCLP: number;
+  montoBaseCLP: number;
+  montoMaximoCLP: number;
+  etiquetaUmbral: string;
+}) {
+  const {
+    edad,
+    pensionBase,
+    enDiezPorCientoMasRico,
+    cumpleResidenciaChile,
+    edadUmbralAumentoEtapa,
+    pensionInferiorCLP,
+    pensionSuperiorCLP,
+    montoBaseCLP,
+    montoMaximoCLP,
+    etiquetaUmbral,
+  } = params;
 
   const razonesExclusion: string[] = [];
   if (edad < PGU_2027_REF.edadMinima) {
@@ -512,9 +544,9 @@ export function simularPgu2027(input: SimularPgu2027Input): SimularPgu2027Result
       'Debes acreditar al menos 20 años de residencia en Chile desde los 20 años de edad y 4 de los últimos 5 años previos a la solicitud.',
     );
   }
-  if (pensionBase >= PGU_2027_REF.pensionSuperiorFeb2026CLP) {
+  if (pensionBase >= pensionSuperiorCLP) {
     razonesExclusion.push(
-      `Tu pensión base (${formatCLP(pensionBase)}) iguala o supera la pensión superior de referencia (${formatCLP(PGU_2027_REF.pensionSuperiorFeb2026CLP)}, valor febrero 2026).`,
+      `Tu pensión base (${formatCLP(pensionBase)}) iguala o supera la pensión superior de referencia (${formatCLP(pensionSuperiorCLP)}, ${etiquetaUmbral}).`,
     );
   }
 
@@ -525,9 +557,9 @@ export function simularPgu2027(input: SimularPgu2027Input): SimularPgu2027Result
     estado = 'excluida_focalizacion';
   } else if (!cumpleResidenciaChile) {
     estado = 'excluida_residencia';
-  } else if (pensionBase >= PGU_2027_REF.pensionSuperiorFeb2026CLP) {
+  } else if (pensionBase >= pensionSuperiorCLP) {
     estado = 'excluida_pension';
-  } else if (pensionBase <= PGU_2027_REF.pensionInferiorFeb2026CLP) {
+  } else if (pensionBase <= pensionInferiorCLP) {
     estado = 'completa';
   } else {
     estado = 'proporcional';
@@ -535,50 +567,126 @@ export function simularPgu2027(input: SimularPgu2027Input): SimularPgu2027Result
 
   const elegible = razonesExclusion.length === 0;
   const accedeAumentoLey21735 = elegible && edad >= edadUmbralAumentoEtapa;
-  const topePguBaseFeb2026CLP = accedeAumentoLey21735
-    ? PGU_2027_REF.montoMaximoFeb2026CLP
-    : PGU_2027_REF.montoBaseFeb2026CLP;
+  const topePguAplicadoCLP = accedeAumentoLey21735 ? montoMaximoCLP : montoBaseCLP;
 
-  const montoMensualBaseFeb2026CLP = elegible
-    ? calcularMontoPguLineal(pensionBase, topePguBaseFeb2026CLP)
+  const montoMensualCLP = elegible
+    ? calcularMontoPguLineal(pensionBase, topePguAplicadoCLP, pensionInferiorCLP, pensionSuperiorCLP)
     : 0;
 
   // Diferencia atribuible exclusivamente al hito de septiembre 2027 (65–74 años).
   const montoAntesSep2027 = elegible
     ? calcularMontoPguLineal(
         pensionBase,
-        edad >= PGU_2027_REF.edadUmbralAntesSep2027
-          ? PGU_2027_REF.montoMaximoFeb2026CLP
-          : PGU_2027_REF.montoBaseFeb2026CLP,
+        edad >= PGU_2027_REF.edadUmbralAntesSep2027 ? montoMaximoCLP : montoBaseCLP,
+        pensionInferiorCLP,
+        pensionSuperiorCLP,
       )
     : 0;
   const montoDesdeSep2027 = elegible
-    ? calcularMontoPguLineal(pensionBase, PGU_2027_REF.montoMaximoFeb2026CLP)
+    ? calcularMontoPguLineal(pensionBase, montoMaximoCLP, pensionInferiorCLP, pensionSuperiorCLP)
     : 0;
   const diferenciaPorHitoSep2027CLP = Math.max(0, montoDesdeSep2027 - montoAntesSep2027);
-
-  const montoMensualConIpcReferencialCLP = elegible
-    ? Math.round(montoMensualBaseFeb2026CLP * (1 + variacionIpcAplicadaPct / 100))
-    : 0;
 
   return {
     elegible,
     estado,
+    accedeAumentoLey21735,
+    topePguAplicadoCLP,
+    montoMensualCLP,
+    pensionTotalCLP: pensionBase + montoMensualCLP,
+    diferenciaPorHitoSep2027CLP,
+    razonesExclusion,
+  };
+}
+
+export function simularPgu2027(input: SimularPgu2027Input): SimularPgu2027Result {
+  const edad = Math.floor(clampNumber(input.edad, 0, 120));
+  const pensionBase = Math.max(0, Math.round(clampNumber(input.pensionBaseAutofinanciadaCLP, 0, 50_000_000)));
+  const enDiezPorCientoMasRico = input.enDiezPorCientoMasRico === true;
+  const cumpleResidenciaChile = input.cumpleResidenciaChile === true;
+  const etapa: EtapaPgu2027 = input.etapa === 'antes_sep_2027' ? 'antes_sep_2027' : 'desde_sep_2027';
+  const variacionIpcAplicadaPct =
+    Math.round(clampNumber(input.variacionIpcFeb2027Pct ?? 0, 0, 20) * 100) / 100;
+  const esEstimacionReferencial = variacionIpcAplicadaPct > 0;
+
+  const edadUmbralAumentoEtapa: 75 | 65 =
+    etapa === 'desde_sep_2027'
+      ? PGU_2027_REF.edadUmbralDesdeSep2027
+      : PGU_2027_REF.edadUmbralAntesSep2027;
+
+  // 1. Escenario base febrero 2026 con umbrales y montos oficiales vigentes (PGU_2026).
+  const base = evaluarEscenarioPgu({
+    edad,
+    pensionBase,
+    enDiezPorCientoMasRico,
+    cumpleResidenciaChile,
+    edadUmbralAumentoEtapa,
+    pensionInferiorCLP: PGU_2027_REF.pensionInferiorFeb2026CLP,
+    pensionSuperiorCLP: PGU_2027_REF.pensionSuperiorFeb2026CLP,
+    montoBaseCLP: PGU_2027_REF.montoBaseFeb2026CLP,
+    montoMaximoCLP: PGU_2027_REF.montoMaximoFeb2026CLP,
+    etiquetaUmbral: 'valor febrero 2026',
+  });
+
+  // 2. Escenario proyectado desde febrero 2027 (Ley 21.419): el reajuste IPC actualiza
+  // tanto los montos PGU como la Pensión Base Inferior y la Pensión Base Superior.
+  const factorIpc = 1 + variacionIpcAplicadaPct / 100;
+  const pensionInferiorProyectadaCLP = Math.round(PGU_2027_REF.pensionInferiorFeb2026CLP * factorIpc);
+  const pensionSuperiorProyectadaCLP = Math.round(PGU_2027_REF.pensionSuperiorFeb2026CLP * factorIpc);
+  const montoBaseProyectadoCLP = Math.round(PGU_2027_REF.montoBaseFeb2026CLP * factorIpc);
+  const montoMaximoProyectadoCLP = Math.round(PGU_2027_REF.montoMaximoFeb2026CLP * factorIpc);
+
+  const proyectado = evaluarEscenarioPgu({
+    edad,
+    pensionBase,
+    enDiezPorCientoMasRico,
+    cumpleResidenciaChile,
+    edadUmbralAumentoEtapa,
+    pensionInferiorCLP: pensionInferiorProyectadaCLP,
+    pensionSuperiorCLP: pensionSuperiorProyectadaCLP,
+    montoBaseCLP: montoBaseProyectadoCLP,
+    montoMaximoCLP: montoMaximoProyectadoCLP,
+    etiquetaUmbral: esEstimacionReferencial
+      ? `proyección +${variacionIpcAplicadaPct.toLocaleString('es-CL', { maximumFractionDigits: 2 })}% IPC feb 2027`
+      : 'valor febrero 2026',
+  });
+
+  const escenarioIpcFeb2027: EscenarioIpcPgu2027 = {
+    elegible: proyectado.elegible,
+    estado: proyectado.estado,
+    accedeAumentoLey21735: proyectado.accedeAumentoLey21735,
+    pensionInferiorCLP: pensionInferiorProyectadaCLP,
+    pensionSuperiorCLP: pensionSuperiorProyectadaCLP,
+    montoBaseCLP: montoBaseProyectadoCLP,
+    montoMaximoCLP: montoMaximoProyectadoCLP,
+    topePguAplicadoCLP: proyectado.topePguAplicadoCLP,
+    montoMensualCLP: proyectado.montoMensualCLP,
+    pensionTotalCLP: proyectado.pensionTotalCLP,
+    diferenciaPorHitoSep2027CLP: proyectado.diferenciaPorHitoSep2027CLP,
+    razonesExclusion: proyectado.razonesExclusion,
+    ingresaPorReajusteUmbrales:
+      !base.elegible && base.estado === 'excluida_pension' && proyectado.elegible,
+  };
+
+  return {
+    elegible: base.elegible,
+    estado: base.estado,
     edad,
     etapa,
     edadUmbralAumentoEtapa,
-    accedeAumentoLey21735,
-    topePguBaseFeb2026CLP,
-    montoMensualBaseFeb2026CLP,
-    pensionTotalBaseFeb2026CLP: pensionBase + montoMensualBaseFeb2026CLP,
-    diferenciaPorHitoSep2027CLP,
+    accedeAumentoLey21735: base.accedeAumentoLey21735,
+    topePguBaseFeb2026CLP: base.topePguAplicadoCLP,
+    montoMensualBaseFeb2026CLP: base.montoMensualCLP,
+    pensionTotalBaseFeb2026CLP: base.pensionTotalCLP,
+    diferenciaPorHitoSep2027CLP: base.diferenciaPorHitoSep2027CLP,
     variacionIpcAplicadaPct,
     esEstimacionReferencial,
-    montoMensualConIpcReferencialCLP,
-    pensionTotalConIpcReferencialCLP: pensionBase + montoMensualConIpcReferencialCLP,
-    razonesExclusion,
+    montoMensualConIpcReferencialCLP: proyectado.montoMensualCLP,
+    pensionTotalConIpcReferencialCLP: proyectado.pensionTotalCLP,
+    escenarioIpcFeb2027,
+    razonesExclusion: base.razonesExclusion,
     avisoOficial:
-      'Cifras base verificadas de febrero 2026 ($231.732 base / $250.275 máximo; tramos $789.139 a $1.252.602). El 1 de febrero de 2027 la Superintendencia de Pensiones y el IPS reajustan automáticamente estos montos según la variación del IPC 2026, y desde septiembre de 2027 el monto máximo cubre a todas las personas beneficiarias de 65 años o más (Ley 21.735).',
+      'Cifras base verificadas de febrero 2026 ($231.732 base / $250.275 máximo; tramos $789.139 a $1.252.602). El 1 de febrero de 2027 la Superintendencia de Pensiones y el IPS reajustan automáticamente estos montos y los umbrales de pensión inferior y superior según la variación del IPC 2026 (Ley 21.419), y desde septiembre de 2027 el monto máximo cubre a todas las personas beneficiarias de 65 años o más (Ley 21.735).',
   };
 }
 
