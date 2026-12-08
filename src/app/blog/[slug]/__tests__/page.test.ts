@@ -1,11 +1,17 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+
+Object.assign(globalThis, { React });
+
+let BlogArticlePage: typeof import('../page').default;
+
+beforeAll(async () => {
+  BlogArticlePage = (await import('../page')).default;
+}, 20_000);
 
 describe('página del artículo de situación tributaria', () => {
   it('muestra el disclaimer YMYL declarado por el artículo', async () => {
-    Object.assign(globalThis, { React });
-    const { default: BlogArticlePage } = await import('../page');
     const page = await BlogArticlePage({
       params: Promise.resolve({ slug: 'situacion-tributaria-terceros-consulta-rut-sii' }),
     });

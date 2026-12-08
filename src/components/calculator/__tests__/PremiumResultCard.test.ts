@@ -1,15 +1,21 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { expect, it, vi } from 'vitest';
+import { beforeAll, expect, it, vi } from 'vitest';
 import { calculatePrenatalPostnatal, prenatalPostnatalToResults } from '@/lib/calculations/prenatal-postnatal';
 import type { ExportMenuProps } from '../ExportMenu';
 
 const exportMenu = vi.hoisted(() => vi.fn<(props: ExportMenuProps) => null>(() => null));
 vi.mock('../ExportMenu', () => ({ default: exportMenu }));
 
-it('exporta el total estimado sin perder el prenatal destacado ni las otras fechas', async () => {
-  Object.assign(globalThis, { React });
-  const { default: PremiumResultCard } = await import('../PremiumResultCard');
+Object.assign(globalThis, { React });
+
+let PremiumResultCard: typeof import('../PremiumResultCard').default;
+
+beforeAll(async () => {
+  PremiumResultCard = (await import('../PremiumResultCard')).default;
+}, 20_000);
+
+it('exporta el total estimado sin perder el prenatal destacado ni las otras fechas', () => {
   const results = prenatalPostnatalToResults(calculatePrenatalPostnatal({
     fechaProbableParto: '2027-03-15',
     subsidio: { promedioReciente: 900_000, promedioHistorico: 600_000, ipcAcumulado: 5 },

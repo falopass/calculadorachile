@@ -15,7 +15,6 @@ const PAGES: { path: string; key?: IndicadorOficialKey; priority: number }[] = [
   { path: '/precio-del-cobre-hoy', key: 'cobre', priority: 0.86 },
   { path: '/tasa-maxima-convencional', key: 'tmc', priority: 0.84 },
   { path: '/proximo-feriado', priority: 0.84 },
-  { path: '/ultimo-sismo-en-chile', priority: 0.8 },
 ];
 
 function parseDate(value?: string): Date | undefined {

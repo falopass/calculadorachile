@@ -56,6 +56,42 @@ export default function TramitesPage() {
             descripcion:
               'Busca por nombre o código las 99 prestaciones 2026, su copago fijo y el préstamo de salud.',
           },
+          {
+            href: '/bonos-2027',
+            label: 'Bonos y subsidios Chile 2027',
+            descripcion:
+              'Revisa requisitos y fechas del Subsidio Eléctrico, Aporte Familiar Permanente (Bono Marzo), PGU 2027 y beneficios del IPS.',
+          },
+          {
+            href: '/fondos-concursables',
+            label: 'Fondos concursables Chile 2027',
+            descripcion:
+              'Compara 16 instrumentos de SERCOTEC, CORFO, FOSIS y GORE, calcula tu aporte propio e IVA y revisa ventanas de postulación.',
+          },
+          {
+            href: '/becas-2027',
+            label: 'Becas del Estado, FUAS, JUNAEB y ANID 2027',
+            descripcion:
+              'Simula montos y requisitos de Gratuidad, becas de arancel, JUNAEB, TNE, becas ANID de postgrado y créditos universitarios.',
+          },
+          {
+            href: '/sence',
+            label: 'SENCE 2027 y Franquicia Tributaria',
+            descripcion:
+              'Calcula el crédito y copago según la reforma de la Ley 21.850 y revisa programas de capacitación y subsidios al empleo.',
+          },
+          {
+            href: '/empleo-chile',
+            label: 'Empleo público, EUS y cursos SENCE gratis',
+            descripcion:
+              'Simula remuneraciones de la Escala Única de Sueldos (grados 1 al 28), postulación en Empleos Públicos y cursos gratuitos.',
+          },
+          {
+            href: '/conaf',
+            label: 'CONAF: parques nacionales y brigadistas',
+            descripcion:
+              'Consulta entradas y reglas de pasesparques.cl para 20 parques nacionales y simula sueldos de brigadistas forestales.',
+          },
         ]}
       />
     </Pagina>

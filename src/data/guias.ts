@@ -39,6 +39,10 @@ import { guiasWave2BonosSueldo } from './guias-wave2-bonos-sueldo';
 import { guiaPagarCotizacionesPrevired } from './guia-previred';
 import { guiaEmpresaEnUnDia } from './guia-empresa-en-un-dia';
 import { guiaMercadoPublico } from './guia-mercado-publico';
+import { GUIAS_CAMINO2_OLA1 } from './guias-camino2-ola1';
+import { GUIAS_CAMINO2_OLA2 } from './guias-camino2-ola2';
+import { GUIAS_CAMINO2_OLA3 } from './guias-camino2-ola3';
+import { GUIAS_CAMINO2_OLA4 } from './guias-camino2-ola4';
 import { buildCvlistoContentUrl } from '@/lib/cvlisto';
 
 const HON = contextoHonorarios();
@@ -2722,6 +2726,11 @@ export const guias: Guia[] = [
   guiaMercadoPublico,
   // Wave 2: bonos P0 y guía pillar sueldo mínimo 2026–2027
   ...guiasWave2BonosSueldo,
+  // Camino 2 (Olas 1–4): 2027 Estado, fondos, becas, SENCE, empleo y CONAF
+  ...GUIAS_CAMINO2_OLA1,
+  ...GUIAS_CAMINO2_OLA2,
+  ...GUIAS_CAMINO2_OLA3,
+  ...GUIAS_CAMINO2_OLA4,
 ];
 
 // ============================================
