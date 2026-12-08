@@ -464,6 +464,9 @@ export interface EscenarioIpcPgu2027 {
   topePguAplicadoCLP: number;
   montoMensualCLP: number;
   pensionTotalCLP: number;
+  /** Monto mensual proyectado en el tramo febrero–agosto 2027 (antes del aumento universal a 65+ en septiembre 2027). */
+  montoMensualFebAgo2027CLP: number;
+  pensionTotalFebAgo2027CLP: number;
   diferenciaPorHitoSep2027CLP: number;
   razonesExclusion: string[];
   /** True si quedaba excluida con el límite superior 2026, pero ingresa al reajustarse los umbrales por IPC. */
@@ -594,6 +597,7 @@ function evaluarEscenarioPgu(params: {
     topePguAplicadoCLP,
     montoMensualCLP,
     pensionTotalCLP: pensionBase + montoMensualCLP,
+    montoAntesSep2027CLP: montoAntesSep2027,
     diferenciaPorHitoSep2027CLP,
     razonesExclusion,
   };
@@ -662,6 +666,8 @@ export function simularPgu2027(input: SimularPgu2027Input): SimularPgu2027Result
     topePguAplicadoCLP: proyectado.topePguAplicadoCLP,
     montoMensualCLP: proyectado.montoMensualCLP,
     pensionTotalCLP: proyectado.pensionTotalCLP,
+    montoMensualFebAgo2027CLP: proyectado.montoAntesSep2027CLP,
+    pensionTotalFebAgo2027CLP: pensionBase + proyectado.montoAntesSep2027CLP,
     diferenciaPorHitoSep2027CLP: proyectado.diferenciaPorHitoSep2027CLP,
     razonesExclusion: proyectado.razonesExclusion,
     ingresaPorReajusteUmbrales:

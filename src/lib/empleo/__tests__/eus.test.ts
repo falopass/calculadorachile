@@ -282,5 +282,56 @@ describe('Escala Única de Sueldos (EUS) — Catálogo y Simulador', () => {
         sinZonaAlta.descuentosActual.liquidoEstimadoCLP + 400_000,
       );
     });
+
+    it('no infla el líquido con Asignación de Zona cuando AFP + plan Isapre superan la base imponible', () => {
+      const sinZona = simularRemuneracionEus({
+        modoEntrada: 'desglose_componentes',
+        grado: 18,
+        estamento: 'administrativos',
+        sueldoBaseCLP: 550_000,
+        asignacionZonaCLP: 0,
+        afp: 'uno',
+        saludTipo: 'isapre',
+        isaprePlanUF: 13,
+        reajusteTramo1Pct: 0,
+        reajusteTramo2Pct: 0,
+      });
+
+      const conZona = simularRemuneracionEus({
+        modoEntrada: 'desglose_componentes',
+        grado: 18,
+        estamento: 'administrativos',
+        sueldoBaseCLP: 550_000,
+        asignacionZonaCLP: 200_000,
+        afp: 'uno',
+        saludTipo: 'isapre',
+        isaprePlanUF: 13,
+        reajusteTramo1Pct: 0,
+        reajusteTramo2Pct: 0,
+      });
+
+      expect(conZona.brutoMensualPromedioActualCLP).toBe(750_000);
+      expect(conZona.descuentosActual.baseImponibleCLP).toBe(550_000);
+      expect(conZona.descuentosActual.asignacionZonaExentaCLP).toBe(200_000);
+      expect(conZona.descuentosActual.totalDescuentosCLP).toBeGreaterThan(
+        conZona.descuentosActual.baseImponibleCLP,
+      );
+
+      // Descuentos legales siguen calculándose solo sobre la base imponible ($550.000)
+      expect(conZona.descuentosActual.afpCLP).toBe(sinZona.descuentosActual.afpCLP);
+      expect(conZona.descuentosActual.saludCLP).toBe(sinZona.descuentosActual.saludCLP);
+      expect(conZona.descuentosActual.impuestoUnicoCLP).toBe(
+        sinZona.descuentosActual.impuestoUnicoCLP,
+      );
+
+      // El piso 0 se aplica tras restar totalDescuentosCLP de brutoTotal (~$153.000, NO $200.000)
+      const liquidoEsperado = Math.max(
+        0,
+        conZona.descuentosActual.brutoMensualCLP - conZona.descuentosActual.totalDescuentosCLP,
+      );
+      expect(conZona.descuentosActual.liquidoEstimadoCLP).toBe(liquidoEsperado);
+      expect(conZona.descuentosActual.liquidoEstimadoCLP).toBeLessThan(200_000);
+      expect(conZona.descuentosActual.liquidoEstimadoCLP).toBeGreaterThan(0);
+    });
   });
 });

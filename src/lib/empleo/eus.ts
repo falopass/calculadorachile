@@ -339,7 +339,8 @@ function estimarDescuentosPublicos(params: {
   // en calculateSueldoLiquido para garantizar seguroCesantia = 0 y coherencia total
   // con topes 90 UF, comisiones AFP y tramos IUSC del SII.
   // La Asignación de Zona (art. 7° DL 249) NO es imponible ni tributable:
-  // se excluye de `sueldoBruto` y se suma íntegra al líquido final.
+  // se excluye de `sueldoBruto` para calcular AFP, salud e Impuesto Único,
+  // y el piso 0 del líquido se aplica sobre `brutoTotal - totalDescuentosCLP`.
   const calc = calculateSueldoLiquido({
     sueldoBruto: baseImponible,
     afp: params.afp,
@@ -354,8 +355,7 @@ function estimarDescuentosPublicos(params: {
   const saludCLP = Math.round(calc.descuentos.salud);
   const impuestoUnicoCLP = Math.round(calc.descuentos.impuesto);
   const totalDescuentosCLP = afpCLP + saludCLP + impuestoUnicoCLP;
-  const liquidoSobreBaseImponibleCLP = Math.max(0, baseImponible - totalDescuentosCLP);
-  const liquidoEstimadoCLP = liquidoSobreBaseImponibleCLP + asignacionZona;
+  const liquidoEstimadoCLP = Math.max(0, brutoTotal - totalDescuentosCLP);
   const porcentajeDescuentoTotal =
     brutoTotal > 0 ? Math.round((totalDescuentosCLP / brutoTotal) * 1000) / 10 : 0;
 

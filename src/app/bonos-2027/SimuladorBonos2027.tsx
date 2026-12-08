@@ -802,6 +802,16 @@ function SimuladorPgu() {
   );
 
   const proy = res.escenarioIpcFeb2027;
+  const etiquetaProyeccionEtapa =
+    res.etapa === 'desde_sep_2027'
+      ? 'Proyección desde sep 2027 (con IPC feb 2027)'
+      : 'Proyección feb–ago 2027 (con IPC feb 2027)';
+  const mostrarTramoFebAgo65a74 =
+    res.esEstimacionReferencial &&
+    res.etapa === 'desde_sep_2027' &&
+    res.edad >= 65 &&
+    res.edad < 75 &&
+    proy.elegible;
 
   const textoCopiar = [
     'Simulación PGU 2027 — Ley 21.419 y Reforma Ley 21.735 (CalculaChile)',
@@ -814,7 +824,12 @@ function SimuladorPgu() {
       : []),
     ...(res.esEstimacionReferencial
       ? [
-          `Proyección +${formatPctCL(res.variacionIpcAplicadaPct)}% IPC feb 2027 (NO oficial): ${ETIQUETA_ESTADO_PGU[proy.estado]} | PGU ${formatCLP(proy.montoMensualCLP)}/mes | Pensión total ${formatCLP(proy.pensionTotalCLP)}`,
+          `${etiquetaProyeccionEtapa} (+${formatPctCL(res.variacionIpcAplicadaPct)}% ref., NO oficial): ${ETIQUETA_ESTADO_PGU[proy.estado]} | PGU ${formatCLP(proy.montoMensualCLP)}/mes | Pensión total ${formatCLP(proy.pensionTotalCLP)}`,
+          ...(mostrarTramoFebAgo65a74
+            ? [
+                `Tramo feb–ago 2027 (65–74 años, antes del aumento de sep): PGU ${formatCLP(proy.montoMensualFebAgo2027CLP)}/mes | Pensión total ${formatCLP(proy.pensionTotalFebAgo2027CLP)}`,
+              ]
+            : []),
           `Umbrales proyectados feb 2027 (Ley 21.419): pensión inferior ${formatCLP(proy.pensionInferiorCLP)} · pensión superior ${formatCLP(proy.pensionSuperiorCLP)}`,
           ...(proy.diferenciaPorHitoSep2027CLP > 0
             ? [
@@ -955,7 +970,7 @@ function SimuladorPgu() {
           <div className="rounded-xl border border-slate-200 bg-white p-4">
             <dt className="text-xs font-medium text-slate-700">
               {res.esEstimacionReferencial
-                ? `PGU feb 2027 (+${formatPctCL(res.variacionIpcAplicadaPct)}% IPC ref.)`
+                ? `${etiquetaProyeccionEtapa} (+${formatPctCL(res.variacionIpcAplicadaPct)}% ref.)`
                 : 'Salto extra en septiembre 2027'}
             </dt>
             <dd className="mt-1 text-2xl font-bold text-emerald-900">
@@ -971,6 +986,12 @@ function SimuladorPgu() {
               <p className="mt-1 text-xs text-slate-600">
                 Total: {formatCLP(res.pensionTotalConIpcReferencialCLP)} ·{' '}
                 {ETIQUETA_ESTADO_PGU[proy.estado]}
+              </p>
+            )}
+            {mostrarTramoFebAgo65a74 && (
+              <p className="mt-1 text-xs font-medium text-emerald-800">
+                Feb–ago 2027 (65–74 años): {formatCLP(proy.montoMensualFebAgo2027CLP)}/mes → desde
+                sep 2027: {formatCLP(proy.montoMensualCLP)}/mes
               </p>
             )}
           </div>
@@ -1019,7 +1040,9 @@ function SimuladorPgu() {
                 </p>
               </div>
               <div>
-                <dt className="text-xs text-slate-600">Tope PGU proyectado (etapa)</dt>
+                <dt className="text-xs text-slate-600">
+                  Tope PGU proyectado ({res.etapa === 'desde_sep_2027' ? 'desde sep 2027' : 'feb–ago 2027'})
+                </dt>
                 <dd className="font-semibold text-slate-900">
                   {formatCLP(proy.topePguAplicadoCLP)}
                 </dd>

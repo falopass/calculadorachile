@@ -334,6 +334,44 @@ describe('simularPgu2027 — Hito Septiembre 2027 Ley 21.735', () => {
       maximoProy - Math.round(PGU_2027_REF.montoBaseFeb2026CLP * 1.03),
     );
   });
+
+  it('diferencia etapa feb–ago 2027 ($238.684) vs desde sep 2027 ($257.783) para 68 años, pensión $300.000 e IPC 3%', () => {
+    const febAgo = simularPgu2027({
+      edad: 68,
+      pensionBaseAutofinanciadaCLP: 300_000,
+      enDiezPorCientoMasRico: false,
+      cumpleResidenciaChile: true,
+      etapa: 'antes_sep_2027',
+      variacionIpcFeb2027Pct: 3,
+    });
+
+    const desdeSep = simularPgu2027({
+      edad: 68,
+      pensionBaseAutofinanciadaCLP: 300_000,
+      enDiezPorCientoMasRico: false,
+      cumpleResidenciaChile: true,
+      etapa: 'desde_sep_2027',
+      variacionIpcFeb2027Pct: 3,
+    });
+
+    const montoFebAgoEsperado = Math.round(PGU_2027_REF.montoBaseFeb2026CLP * 1.03); // 238.684
+    const montoDesdeSepEsperado = Math.round(PGU_2027_REF.montoMaximoFeb2026CLP * 1.03); // 257.783
+
+    expect(febAgo.accedeAumentoLey21735).toBe(false);
+    expect(febAgo.escenarioIpcFeb2027.accedeAumentoLey21735).toBe(false);
+    expect(febAgo.montoMensualConIpcReferencialCLP).toBe(montoFebAgoEsperado);
+    expect(febAgo.montoMensualConIpcReferencialCLP).toBe(238_684);
+    expect(febAgo.escenarioIpcFeb2027.montoMensualFebAgo2027CLP).toBe(238_684);
+    expect(febAgo.escenarioIpcFeb2027.pensionTotalFebAgo2027CLP).toBe(538_684);
+
+    expect(desdeSep.accedeAumentoLey21735).toBe(true);
+    expect(desdeSep.escenarioIpcFeb2027.accedeAumentoLey21735).toBe(true);
+    expect(desdeSep.montoMensualConIpcReferencialCLP).toBe(montoDesdeSepEsperado);
+    expect(desdeSep.montoMensualConIpcReferencialCLP).toBe(257_783);
+    expect(desdeSep.escenarioIpcFeb2027.montoMensualFebAgo2027CLP).toBe(238_684);
+    expect(desdeSep.escenarioIpcFeb2027.pensionTotalFebAgo2027CLP).toBe(538_684);
+    expect(desdeSep.escenarioIpcFeb2027.diferenciaPorHitoSep2027CLP).toBe(257_783 - 238_684);
+  });
 });
 
 describe('evaluarBonosPerfil2027 — Perfil integral y calendario', () => {
