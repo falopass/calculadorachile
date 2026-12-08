@@ -10,7 +10,7 @@
   "pesoMexicano": 52.5,
   "boliviano": 85.82,
   "ipcMensual": 0.6,
-  "asOf": "2026-12-08T02:25:01.261Z",
+  "asOf": "2026-12-08T23:40:51.253Z",
   "observedAsOf": {
     "uf": "2026-12-08",
     "utm": "2026-12-01",
@@ -36,5 +36,5 @@
     "boliviano": "bcentral",
     "ipcMensual": "bcentral"
   },
-  "generatedAt": "2026-12-08T02:25:02.113Z"
+  "generatedAt": "2026-12-08T23:40:52.431Z"
 }
