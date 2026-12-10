@@ -2,7 +2,7 @@
   "fuente": "mindicador.cl/api/uf/2026",
   "fuenteOficialReferencia": "Banco Central de Chile (serie UF); Mindicador actúa como espejo público usado por el pipeline de valores del repo",
   "unidad": "CLP",
-  "actualizadoEl": "2026-11-30",
+  "actualizadoEl": "2026-12-10",
   "serie": [
     {
       "fecha": "2026-01-01",
@@ -1375,6 +1375,94 @@
     {
       "fecha": "2026-12-09",
       "valor": 41501.94
+    },
+    {
+      "fecha": "2026-12-10",
+      "valor": 41509.95
+    },
+    {
+      "fecha": "2026-12-11",
+      "valor": 41517.96
+    },
+    {
+      "fecha": "2026-12-12",
+      "valor": 41525.97
+    },
+    {
+      "fecha": "2026-12-13",
+      "valor": 41533.99
+    },
+    {
+      "fecha": "2026-12-14",
+      "valor": 41542
+    },
+    {
+      "fecha": "2026-12-15",
+      "valor": 41550.02
+    },
+    {
+      "fecha": "2026-12-16",
+      "valor": 41558.04
+    },
+    {
+      "fecha": "2026-12-17",
+      "valor": 41566.06
+    },
+    {
+      "fecha": "2026-12-18",
+      "valor": 41574.08
+    },
+    {
+      "fecha": "2026-12-19",
+      "valor": 41582.1
+    },
+    {
+      "fecha": "2026-12-20",
+      "valor": 41590.13
+    },
+    {
+      "fecha": "2026-12-21",
+      "valor": 41598.15
+    },
+    {
+      "fecha": "2026-12-22",
+      "valor": 41606.18
+    },
+    {
+      "fecha": "2026-12-23",
+      "valor": 41614.21
+    },
+    {
+      "fecha": "2026-12-24",
+      "valor": 41622.24
+    },
+    {
+      "fecha": "2026-12-25",
+      "valor": 41630.28
+    },
+    {
+      "fecha": "2026-12-26",
+      "valor": 41638.31
+    },
+    {
+      "fecha": "2026-12-27",
+      "valor": 41646.35
+    },
+    {
+      "fecha": "2026-12-28",
+      "valor": 41654.38
+    },
+    {
+      "fecha": "2026-12-29",
+      "valor": 41662.42
+    },
+    {
+      "fecha": "2026-12-30",
+      "valor": 41670.46
+    },
+    {
+      "fecha": "2026-12-31",
+      "valor": 41678.5
     }
   ]
 }
