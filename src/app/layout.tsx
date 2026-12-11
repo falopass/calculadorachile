@@ -42,6 +42,7 @@ const OG_IMAGE = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   manifest: '/site.webmanifest',
+  appleWebApp: { title: SITE_NAME },
   title: {
     default: `${SITE_NAME} — Calculadoras de Sueldo, Finiquito y UF para Chile`,
     template: `%s | ${SITE_NAME}`,
