@@ -1,8 +1,8 @@
 {
-  "uf": 41509.95,
+  "uf": 41517.96,
   "utm": 72802,
-  "dolarObservado": 1024.18,
-  "euro": 1113.6,
+  "dolarObservado": 1029.09,
+  "euro": 1110.85,
   "pesoArgentino": 0.63,
   "realBrasileno": 180.01,
   "solPeruano": 295.2,
@@ -10,12 +10,12 @@
   "pesoMexicano": 51.84,
   "boliviano": 84.78,
   "ipcMensual": 0.6,
-  "asOf": "2026-12-10T03:26:02.528Z",
+  "asOf": "2026-12-11T06:01:09.637Z",
   "observedAsOf": {
-    "uf": "2026-12-10",
+    "uf": "2026-12-11",
     "utm": "2026-12-01",
-    "dolarObservado": "2026-12-10",
-    "euro": "2026-12-10",
+    "dolarObservado": "2026-12-11",
+    "euro": "2026-12-11",
     "pesoArgentino": "2026-12-10",
     "realBrasileno": "2026-12-10",
     "solPeruano": "2026-12-10",
@@ -28,13 +28,13 @@
     "utm": "bcentral",
     "dolarObservado": "bcentral",
     "euro": "bcentral",
-    "pesoArgentino": "bcentral",
-    "realBrasileno": "bcentral",
-    "solPeruano": "bcentral",
-    "pesoColombiano": "bcentral",
-    "pesoMexicano": "bcentral",
-    "boliviano": "bcentral",
-    "ipcMensual": "bcentral"
+    "pesoArgentino": "unknown",
+    "realBrasileno": "unknown",
+    "solPeruano": "unknown",
+    "pesoColombiano": "unknown",
+    "pesoMexicano": "unknown",
+    "boliviano": "unknown",
+    "ipcMensual": "unknown"
   },
-  "generatedAt": "2026-12-10T03:26:04.067Z"
+  "generatedAt": "2026-12-11T06:01:24.599Z"
 }
