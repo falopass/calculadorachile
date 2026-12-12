@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { UTM } from '@/lib/values/constants';
 import { obtenerUtmVigenteSantiago } from '@/app/utm/multas-y-partes/utm-vigente';
-import { calculateMultasTransito, multasTransitoToResults } from '../multas-transito';
+import {
+  calcularMontoUtmConProntoPago,
+  calculateMultasTransito,
+  multasTransitoToResults,
+} from '../multas-transito';
 
 describe('calculateMultasTransito', () => {
   it('devuelve rangos legales y no puntos medios inventados', () => {
@@ -133,6 +137,22 @@ describe('calculateMultasTransito', () => {
     expect(rebajado.aplicaProntoPago).toBe(true);
     expect(rebajado.totalMinimoCLP).toBe(bruto);
     expect(rebajado.totalMinimoConDescuentoCLP).toBe(Math.round(bruto * 0.75));
+  });
+
+  it('evita doble redondeo al aplicar 25% de pronto pago en 0,75 UTM ($40.951 y no $40.952)', () => {
+    const exacto = calcularMontoUtmConProntoPago(0.75, 72_802, true);
+    expect(exacto.brutoCLP).toBe(54_602);
+    expect(exacto.conDescuentoCLP).toBe(40_951);
+    expect(exacto.ahorroCLP).toBe(13_651);
+
+    const calc = calculateMultasTransito({
+      tipoMulta: 'monto_utm_parte',
+      montoUTM: 0.75,
+      prontoPago5Dias: true,
+      valorUTM: 72_802,
+    });
+    expect(calc.totalMinimoCLP).toBe(54_602);
+    expect(calc.totalMinimoConDescuentoCLP).toBe(40_951);
   });
 
   it('obtenerUtmVigenteSantiago en diciembre de 2026 usa diciembre ($72.802) y no enero de 2027 ya publicado', () => {

@@ -9,6 +9,27 @@ import type { CalculatorResult } from '@/types/calculator';
 export const DESCUENTO_PRONTO_PAGO_PCT = 0.25;
 export const PLAZO_PRONTO_PAGO_DIAS_HABILES = 5;
 
+/**
+ * Convierte UTM a pesos aplicando la rebaja de pronto pago sobre el monto sin
+ * redondear para evitar doble redondeo (ej: 0,75 UTM × $72.802 × 0,75 = $40.951).
+ */
+export function calcularMontoUtmConProntoPago(
+  utm: number,
+  valorUTM: number,
+  aplicarProntoPago: boolean,
+): { brutoCLP: number; conDescuentoCLP: number; ahorroCLP: number } {
+  const brutoExacto = utm * valorUTM;
+  const brutoCLP = Math.round(brutoExacto);
+  const conDescuentoCLP = aplicarProntoPago
+    ? Math.round(brutoExacto * (1 - DESCUENTO_PRONTO_PAGO_PCT))
+    : brutoCLP;
+  return {
+    brutoCLP,
+    conDescuentoCLP,
+    ahorroCLP: brutoCLP - conDescuentoCLP,
+  };
+}
+
 export type TipoMulta =
   | 'monto_utm_parte'
   | 'leve'
@@ -413,18 +434,29 @@ export function calculateMultasTransito(
     ? utmPersonalizada
     : Number((definicion.maximoUTM * multiplicadorReincidencia).toFixed(4));
 
-  const minimoCLP = Math.round(minimoUTM * valorUTM);
-  const maximoCLP = Math.round(maximoUTM * valorUTM);
-  const totalMinimoCLP = minimoCLP * cantidadMultas;
-  const totalMaximoCLP = maximoCLP * cantidadMultas;
-
   const prontoPagoSolicitado = Boolean(input.prontoPago5Dias);
   const admiteProntoPago = definicion.admiteProntoPago;
   const aplicaProntoPago = prontoPagoSolicitado && admiteProntoPago;
-  const factorPago = aplicaProntoPago ? 1 - DESCUENTO_PRONTO_PAGO_PCT : 1;
 
-  const totalMinimoConDescuentoCLP = Math.round(totalMinimoCLP * factorPago);
-  const totalMaximoConDescuentoCLP = Math.round(totalMaximoCLP * factorPago);
+  const minUnit = calcularMontoUtmConProntoPago(minimoUTM, valorUTM, aplicaProntoPago);
+  const maxUnit = calcularMontoUtmConProntoPago(maximoUTM, valorUTM, aplicaProntoPago);
+  const minimoCLP = minUnit.brutoCLP;
+  const maximoCLP = maxUnit.brutoCLP;
+  const totalMinimoCLP = minimoCLP * cantidadMultas;
+  const totalMaximoCLP = maximoCLP * cantidadMultas;
+
+  const minTot = calcularMontoUtmConProntoPago(
+    minimoUTM * cantidadMultas,
+    valorUTM,
+    aplicaProntoPago,
+  );
+  const maxTot = calcularMontoUtmConProntoPago(
+    maximoUTM * cantidadMultas,
+    valorUTM,
+    aplicaProntoPago,
+  );
+  const totalMinimoConDescuentoCLP = aplicaProntoPago ? minTot.conDescuentoCLP : totalMinimoCLP;
+  const totalMaximoConDescuentoCLP = aplicaProntoPago ? maxTot.conDescuentoCLP : totalMaximoCLP;
   const ahorroMinimoProntoPagoCLP = totalMinimoCLP - totalMinimoConDescuentoCLP;
   const ahorroMaximoProntoPagoCLP = totalMaximoCLP - totalMaximoConDescuentoCLP;
 

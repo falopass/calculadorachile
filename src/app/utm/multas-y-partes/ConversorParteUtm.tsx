@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { DESCUENTO_PRONTO_PAGO_PCT } from '@/lib/calculations/multas-transito';
+import { calcularMontoUtmConProntoPago } from '@/lib/calculations/multas-transito';
 import { formatCLP } from '@/lib/formatters';
 
 interface ConversorParteUtmProps {
@@ -17,9 +17,11 @@ export default function ConversorParteUtm({ valorUTM, periodo }: ConversorParteU
 
   const parsed = Number(utmTexto.replace(',', '.'));
   const utmValida = Number.isFinite(parsed) && parsed > 0 ? Math.min(500, parsed) : 0;
-  const totalBruto = Math.round(utmValida * valorUTM);
-  const totalConRebaja = Math.round(totalBruto * (1 - DESCUENTO_PRONTO_PAGO_PCT));
-  const ahorro = totalBruto - totalConRebaja;
+  const {
+    brutoCLP: totalBruto,
+    conDescuentoCLP: totalConRebaja,
+    ahorroCLP: ahorro,
+  } = calcularMontoUtmConProntoPago(utmValida, valorUTM, true);
 
   return (
     <section

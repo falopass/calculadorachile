@@ -59,6 +59,7 @@ import { calculateComparadorAFP } from '@/lib/calculations/comparador-afp';
 import { calculatePPM } from '@/lib/calculations/ppm';
 import { calculateRentaLiquida } from '@/lib/calculations/renta-liquida';
 import { calculateMultasTransito } from '@/lib/calculations/multas-transito';
+import { obtenerUtmVigenteSantiago } from '@/app/utm/multas-y-partes/utm-vigente';
 import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { calculateCreditoAutomotriz } from '@/lib/calculations/credito-automotriz';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
@@ -2971,7 +2972,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       });
 
     case 'multas-transito': {
-      const utmActual = ctx.utm || UTM.valor;
+      const utmMes = obtenerUtmVigenteSantiago();
+      const utmActual = utmMes?.utm ?? (ctx.utm || UTM.valor);
+      const periodoUtm = utmMes ? `${utmMes.mesNombre} de ${utmMes.anio}` : 'el mes de referencia';
       const leve = calculateMultasTransito({ tipoMulta: 'leve', prontoPago5Dias: true, valorUTM: utmActual });
       const menosGrave = calculateMultasTransito({ tipoMulta: 'menos_grave', prontoPago5Dias: true, valorUTM: utmActual });
       const tag = calculateMultasTransito({ tipoMulta: 'sin_tag', prontoPago5Dias: true, valorUTM: utmActual });
@@ -2983,7 +2986,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         h1: 'Calculadora de multas y partes de tránsito en UTM y pesos',
         anchorId: 'multas-partes-utm-chile',
         ...withLinks([
-          `Con la UTM vigente de ${formatCLP(utmActual)}, un parte de tránsito en Chile va desde ${formatCLP(leve.minimoCLP)} (0,2 UTM, leve) hasta ${formatCLP(gravisima.maximoCLP)} (3 UTM, gravísima). En faltas leves, menos graves y graves sin lesiones ni daños, pagar dentro de 5 días hábiles rebaja un 25% según el art. 22 de la `,
+          `Con la UTM de ${periodoUtm} (${formatCLP(utmActual)}), un parte de tránsito en Chile va desde ${formatCLP(leve.minimoCLP)} (0,2 UTM, leve) hasta ${formatCLP(gravisima.maximoCLP)} (3 UTM, gravísima). En faltas leves, menos graves y graves sin lesiones ni daños, pagar dentro de 5 días hábiles rebaja un 25% según el art. 22 de la `,
           { text: 'Ley 18.287', href: 'https://www.bcn.cl/leychile/navegar?idNorma=29705' },
           '; las gravísimas no tienen este descuento. Consulta también la ',
           { text: 'tabla completa de multas y partes en UTM', href: '/utm/multas-y-partes' },
@@ -3014,7 +3017,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           },
         ],
         example: {
-          caption: `Escala legal Ley 18.290 y Ley 18.287 con UTM de ${formatCLP(utmActual)}. Montos redondeados al peso.`,
+          caption: `Escala legal Ley 18.290 y Ley 18.287 con UTM de ${periodoUtm} (${formatCLP(utmActual)}). Montos redondeados al peso.`,
           headers: ['Categoría / parte', 'UTM', 'Valor normal (CLP)', 'Con 25% pronto pago'],
           rows: [
             ['Leve', '0,2 – 0,5 UTM', `${formatCLP(leve.minimoCLP)} – ${formatCLP(leve.maximoCLP)}`, `${formatCLP(leve.totalMinimoConDescuentoCLP)} – ${formatCLP(leve.totalMaximoConDescuentoCLP)}`],

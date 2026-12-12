@@ -6,7 +6,7 @@ import { obtenerUtmVigenteSantiago } from './utm-vigente';
 export const revalidate = 3600;
 import {
   CATALOGO_MULTAS_PARTES,
-  DESCUENTO_PRONTO_PAGO_PCT,
+  calcularMontoUtmConProntoPago,
   calculateMultasTransito,
 } from '@/lib/calculations/multas-transito';
 import { formatCLP } from '@/lib/formatters';
@@ -198,18 +198,21 @@ export default function MultasYPartesPage() {
           </thead>
           <tbody>
             {MONTOS_PARTE_UTM.map((cantidad) => {
-              const bruto = Math.round(cantidad * utm);
-              const rebajado = Math.round(bruto * (1 - DESCUENTO_PRONTO_PAGO_PCT));
+              const { brutoCLP, conDescuentoCLP, ahorroCLP } = calcularMontoUtmConProntoPago(
+                cantidad,
+                utm,
+                true,
+              );
               return (
                 <tr key={cantidad} className="border-t border-neutral-100">
                   <th scope="row" className="p-2.5 text-left font-semibold">
                     {cantidad.toLocaleString('es-CL')} UTM
                   </th>
-                  <td className="p-2.5">{formatCLP(bruto)}</td>
+                  <td className="p-2.5">{formatCLP(brutoCLP)}</td>
                   <td className="p-2.5 font-semibold text-[var(--color-primary-600)]">
-                    {formatCLP(rebajado)}
+                    {formatCLP(conDescuentoCLP)}
                   </td>
-                  <td className="p-2.5 text-neutral-600">{formatCLP(bruto - rebajado)}</td>
+                  <td className="p-2.5 text-neutral-600">{formatCLP(ahorroCLP)}</td>
                 </tr>
               );
             })}
