@@ -445,18 +445,8 @@ export function calculateMultasTransito(
   const totalMinimoCLP = minimoCLP * cantidadMultas;
   const totalMaximoCLP = maximoCLP * cantidadMultas;
 
-  const minTot = calcularMontoUtmConProntoPago(
-    minimoUTM * cantidadMultas,
-    valorUTM,
-    aplicaProntoPago,
-  );
-  const maxTot = calcularMontoUtmConProntoPago(
-    maximoUTM * cantidadMultas,
-    valorUTM,
-    aplicaProntoPago,
-  );
-  const totalMinimoConDescuentoCLP = aplicaProntoPago ? minTot.conDescuentoCLP : totalMinimoCLP;
-  const totalMaximoConDescuentoCLP = aplicaProntoPago ? maxTot.conDescuentoCLP : totalMaximoCLP;
+  const totalMinimoConDescuentoCLP = minUnit.conDescuentoCLP * cantidadMultas;
+  const totalMaximoConDescuentoCLP = maxUnit.conDescuentoCLP * cantidadMultas;
   const ahorroMinimoProntoPagoCLP = totalMinimoCLP - totalMinimoConDescuentoCLP;
   const ahorroMaximoProntoPagoCLP = totalMaximoCLP - totalMaximoConDescuentoCLP;
 
