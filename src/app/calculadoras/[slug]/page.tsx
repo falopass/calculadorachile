@@ -432,9 +432,19 @@ export default async function CalculatorPage({ params }: CalculatorPageProps) {
         )}
       />
       {calculator.slug === 'calculadora-utm-clp' && (
-        <p className="mx-auto max-w-4xl px-4 py-5">
+        <div className="mx-auto flex max-w-4xl flex-wrap gap-x-6 gap-y-2 px-4 py-5">
           <Link className="font-semibold underline underline-offset-4" href="/utm/a-pesos">
             Comparar 6,2 UTM, 12,4 UTM y otros montos en pesos mes a mes
+          </Link>
+          <Link className="font-semibold underline underline-offset-4" href="/utm/multas-y-partes">
+            Ver tabla de multas y partes en UTM hoy (con 25% pronto pago)
+          </Link>
+        </div>
+      )}
+      {calculator.slug === 'calculadora-multas-transito' && (
+        <p className="mx-auto max-w-4xl px-4 py-5">
+          <Link className="font-semibold underline underline-offset-4" href="/utm/multas-y-partes">
+            Ver tabla completa de multas y partes en UTM hoy (0,2 a 10 UTM y descuento 25%)
           </Link>
         </p>
       )}

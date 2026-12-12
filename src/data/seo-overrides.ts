@@ -397,9 +397,9 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-multas-transito': {
-    seoTitle: 'Multas de Tránsito 2026 Chile: calcula en UTM y CLP', // 52
+    seoTitle: 'Multas y Partes en UTM Chile: calcula en pesos y 25%', // 52
     seoDescription:
-      'Estima multas en UTM y pesos: leves a gravísimas, celular, luz roja, SOAP y alcohol. Valor UTM del día referencial Juzgado de Policía Local.', // 142
+      'Calcula partes y multas de tránsito en UTM y pesos hoy: leves a gravísimas, TAG, restricción, celular, monto exacto en UTM y 25% pronto pago.', // 142
   },
 
   'calculadora-costo-tag': {

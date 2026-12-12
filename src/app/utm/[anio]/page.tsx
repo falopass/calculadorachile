@@ -83,7 +83,8 @@ export default async function Page({ params }: { params: Params }) {
         ...(anio <= ULTIMO_ANIO_UF_UTM
           ? [{ href: `/uf/${anio}`, label: `UF ${anio}`, description: `Valores de la UF mes a mes en ${anio}.` }]
           : []),
-        { href: '/calculadoras/calculadora-multas-transito', label: 'Multas de tránsito', description: 'Monto de las multas en UTM y en pesos.' },
+        { href: '/utm/multas-y-partes', label: 'Multas y partes en UTM hoy', description: 'Tabla de partes por gravedad, TAG y descuento del 25%.' },
+        { href: '/calculadoras/calculadora-multas-transito', label: 'Calculadora de Multas de Tránsito', description: 'Simula tu parte en UTM con reincidencia y pronto pago.' },
         { href: '/uf-hoy', label: 'UF hoy', description: 'Valor oficial de la UF de hoy y mañana.' },
       ]}
       enlacesTitulo="Más sobre UTM y UF"

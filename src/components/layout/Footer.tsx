@@ -39,6 +39,7 @@ const footerLinks = {
     links: [
       { href: '/utilidades', label: 'Utilidades diarias' },
       { href: '/utm/a-pesos', label: 'UTM a pesos por mes' },
+      { href: '/utm/multas-y-partes', label: 'Multas y partes en UTM' },
       { href: '/uf-hoy', label: 'UF hoy e histórico' },
       { href: '/escala-de-notas', label: 'Escala de notas' },
       { href: '/hora-en-chile', label: 'Hora en Chile' },

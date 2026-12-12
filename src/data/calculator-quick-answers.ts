@@ -58,6 +58,8 @@ import { calculateIVA } from '@/lib/calculations/iva';
 import { calculateComparadorAFP } from '@/lib/calculations/comparador-afp';
 import { calculatePPM } from '@/lib/calculations/ppm';
 import { calculateRentaLiquida } from '@/lib/calculations/renta-liquida';
+import { calculateMultasTransito } from '@/lib/calculations/multas-transito';
+import { obtenerUtmVigenteSantiago } from '@/app/utm/multas-y-partes/utm-vigente';
 import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { calculateCreditoAutomotriz } from '@/lib/calculations/credito-automotriz';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
@@ -2968,6 +2970,66 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         utm: ctx.utm,
         ufFecha: ctx.ufFecha,
       });
+
+    case 'multas-transito': {
+      const utmMes = obtenerUtmVigenteSantiago();
+      const utmActual = utmMes?.utm ?? (ctx.utm || UTM.valor);
+      const periodoUtm = utmMes ? `${utmMes.mesNombre} de ${utmMes.anio}` : 'el mes de referencia';
+      const leve = calculateMultasTransito({ tipoMulta: 'leve', prontoPago5Dias: true, valorUTM: utmActual });
+      const menosGrave = calculateMultasTransito({ tipoMulta: 'menos_grave', prontoPago5Dias: true, valorUTM: utmActual });
+      const tag = calculateMultasTransito({ tipoMulta: 'sin_tag', prontoPago5Dias: true, valorUTM: utmActual });
+      const grave = calculateMultasTransito({ tipoMulta: 'grave', prontoPago5Dias: true, valorUTM: utmActual });
+      const gravisima = calculateMultasTransito({ tipoMulta: 'gravisima', prontoPago5Dias: true, valorUTM: utmActual });
+      const extremo = calculateMultasTransito({ tipoMulta: 'exceso_mas_60', prontoPago5Dias: true, valorUTM: utmActual });
+
+      return {
+        h1: 'Calculadora de multas y partes de tránsito en UTM y pesos',
+        anchorId: 'multas-partes-utm-chile',
+        ...withLinks([
+          `Con la UTM de ${periodoUtm} (${formatCLP(utmActual)}), un parte de tránsito en Chile va desde ${formatCLP(leve.minimoCLP)} (0,2 UTM, leve) hasta ${formatCLP(gravisima.maximoCLP)} (3 UTM, gravísima). En faltas leves, menos graves y graves sin lesiones ni daños, pagar dentro de 5 días hábiles rebaja un 25% según el art. 22 de la `,
+          { text: 'Ley 18.287', href: 'https://www.bcn.cl/leychile/navegar?idNorma=29705' },
+          '; las gravísimas no tienen este descuento. Consulta también la ',
+          { text: 'tabla completa de multas y partes en UTM', href: '/utm/multas-y-partes' },
+          '.',
+        ]),
+        shortAnswers: [
+          {
+            question: '¿Cuánto vale un parte grave y uno gravísimo hoy en Chile?',
+            answer: `Con 1 UTM = ${formatCLP(utmActual)}, un parte grave (1 a 1,5 UTM, como restricción vehicular, sin revisión técnica o sin permiso de circulación) va de ${formatCLP(grave.minimoCLP)} a ${formatCLP(grave.maximoCLP)} (${formatCLP(grave.totalMinimoConDescuentoCLP)} a ${formatCLP(grave.totalMaximoConDescuentoCLP)} con 25% de pronto pago). Un parte gravísimo (1,5 a 3 UTM, como celular, luz roja o exceso sobre 20 km/h) va de ${formatCLP(gravisima.minimoCLP)} a ${formatCLP(gravisima.maximoCLP)}, sin descuento del 25%.`,
+            sources: [
+              { text: 'BCN — Ley 18.290 (Ley de Tránsito)', href: 'https://www.bcn.cl/leychile/navegar?idNorma=1007469' },
+              { text: 'Tabla de multas y partes en UTM hoy', href: '/utm/multas-y-partes' },
+            ],
+          },
+          {
+            question: '¿A qué multas aplica el descuento del 25% en 5 días hábiles?',
+            answer: 'El artículo 22 de la Ley 18.287 otorga 25% de rebaja en Tesorería Municipal dentro de los primeros 5 días hábiles solo para infracciones leves, menos graves y graves sin lesiones ni daños. Quedan excluidas las infracciones gravísimas y el delito de exceso sobre 60 km/h.',
+            sources: [
+              { text: 'BCN — Ley 18.287 Art. 22', href: 'https://www.bcn.cl/leychile/navegar?idNorma=29705' },
+            ],
+          },
+          {
+            question: '¿Cuánto cuesta la multa por circular sin TAG (Art. 114)?',
+            answer: `Si pasas sin TAG y no regularizas con Pago Tardío (PTT) en pasastesintag.cl dentro de 30 días, la multa es de 1 UTM por día calendario (${formatCLP(tag.minimoCLP)} hoy). El Art. 22 excluye estas multas del 25% general; el Art. 43 bis de la Ley 18.287 contempla rebajas especiales del 30% (${formatCLP(Math.round(utmActual * 0.7))}) en 5 días y hasta 80% (${formatCLP(Math.round(utmActual * 0.2))}) bajo condiciones.`,
+            sources: [
+              { text: 'Calculadora de TAG y Pasaste sin TAG', href: '/calculadoras/calculadora-costo-tag' },
+            ],
+          },
+        ],
+        example: {
+          caption: `Escala legal Ley 18.290 y Ley 18.287 con UTM de ${periodoUtm} (${formatCLP(utmActual)}). Montos redondeados al peso.`,
+          headers: ['Categoría / parte', 'UTM', 'Valor normal (CLP)', 'Con 25% pronto pago'],
+          rows: [
+            ['Leve', '0,2 – 0,5 UTM', `${formatCLP(leve.minimoCLP)} – ${formatCLP(leve.maximoCLP)}`, `${formatCLP(leve.totalMinimoConDescuentoCLP)} – ${formatCLP(leve.totalMaximoConDescuentoCLP)}`],
+            ['Menos grave', '0,5 – 1 UTM', `${formatCLP(menosGrave.minimoCLP)} – ${formatCLP(menosGrave.maximoCLP)}`, `${formatCLP(menosGrave.totalMinimoConDescuentoCLP)} – ${formatCLP(menosGrave.totalMaximoConDescuentoCLP)}`],
+            ['Sin TAG (Art. 114)', '1 UTM / día', formatCLP(tag.minimoCLP), `30% (${formatCLP(Math.round(utmActual * 0.7))}) · Art. 43 bis`],
+            ['Grave', '1 – 1,5 UTM', `${formatCLP(grave.minimoCLP)} – ${formatCLP(grave.maximoCLP)}`, `${formatCLP(grave.totalMinimoConDescuentoCLP)} – ${formatCLP(grave.totalMaximoConDescuentoCLP)}`],
+            ['Gravísima', '1,5 – 3 UTM', `${formatCLP(gravisima.minimoCLP)} – ${formatCLP(gravisima.maximoCLP)}`, 'No aplica'],
+            ['Exceso > 60 km/h', '2 – 10 UTM', `${formatCLP(extremo.minimoCLP)} – ${formatCLP(extremo.maximoCLP)}`, 'No aplica'],
+          ],
+        },
+      };
+    }
 
     default:
       return Object.prototype.hasOwnProperty.call(ADDITIONAL_QUICK_ANSWERS, calculatorId)

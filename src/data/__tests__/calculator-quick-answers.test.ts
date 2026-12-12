@@ -123,6 +123,7 @@ const IDS = [
   'descuentos',
   'notas-porcentajes',
   'costo-tag',
+  'multas-transito',
   'calculadora-cuotas-tarjeta-credito',
   'calculadora-transferencia-auto-usado',
   'calculadora-costo-mensual-auto',
