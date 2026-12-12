@@ -763,7 +763,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         'Determina el rango legal en UTM según la infracción (o toma el monto exacto en UTM ingresado del parte).',
         'En faltas graves (2 años) o gravísimas (3 años), multiplica por 2x en primera reincidencia y 3x en la siguiente.',
         'Multiplica por la UTM oficial vigente del SII y por la cantidad de multas iguales.',
-        'Si corresponde pronto pago dentro de 5 días hábiles (leves, menos graves, graves y TAG; excluye gravísimas y >60 km/h), descuenta 25%.',
+        'Si corresponde pronto pago dentro de 5 días hábiles (solo leves, menos graves y graves; excluye gravísimas, exceso >60 km/h y TAG Art. 114 que usa Art. 43 bis), descuenta 25%.',
       ],
       assumptions: [
         'Se utiliza la UTM oficial vigente del mes en que se simula el pago.',

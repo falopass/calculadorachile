@@ -622,10 +622,7 @@ export async function loadCalculationFn(
       const { calculateMultasTransito, multasTransitoToResults } =
         await import('./multas-transito');
       return (inputs) => {
-        const prontoPago5Dias =
-          inputs.prontoPago5Dias === undefined
-            ? true
-            : coerceBool(inputs.prontoPago5Dias);
+        const prontoPago5Dias = coerceBool(inputs.prontoPago5Dias);
         const result = calculateMultasTransito({
           tipoMulta: inputs.tipoMulta as import('./multas-transito').TipoMulta,
           montoUTM: coerceNumber(inputs.montoUTM, 0) || undefined,

@@ -13,7 +13,7 @@ const ATAJOS_UTM = [0.2, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 5, 10];
 
 export default function ConversorParteUtm({ valorUTM, periodo }: ConversorParteUtmProps) {
   const [utmTexto, setUtmTexto] = useState('1,5');
-  const [conDescuento, setConDescuento] = useState(true);
+  const [conDescuento, setConDescuento] = useState(false);
 
   const parsed = Number(utmTexto.replace(',', '.'));
   const utmValida = Number.isFinite(parsed) && parsed > 0 ? Math.min(500, parsed) : 0;
@@ -75,7 +75,10 @@ export default function ConversorParteUtm({ valorUTM, periodo }: ConversorParteU
             onChange={(e) => setConDescuento(e.target.checked)}
             className="h-4 w-4 accent-[var(--accent)]"
           />
-          <span>Aplicar 25% pronto pago (5 días hábiles, no gravísimas)</span>
+          <span>
+            Simular 25% pronto pago (solo leves, menos graves o graves sin lesiones/daños; excluye
+            gravísimas y TAG Art. 114)
+          </span>
         </label>
       </div>
 

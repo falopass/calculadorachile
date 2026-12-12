@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { UTM } from '@/lib/values/constants';
+import { obtenerUtmVigenteSantiago } from '@/app/utm/multas-y-partes/utm-vigente';
 import { calculateMultasTransito, multasTransitoToResults } from '../multas-transito';
 
 describe('calculateMultasTransito', () => {
@@ -17,6 +18,14 @@ describe('calculateMultasTransito', () => {
     expect(calculateMultasTransito({ tipoMulta: 'luz_roja' }).categoriaLegal).toBe('gravisima');
     expect(calculateMultasTransito({ tipoMulta: 'sin_licencia' }).categoriaLegal).toBe('gravisima');
     expect(calculateMultasTransito({ tipoMulta: 'sin_silla_infantil' }).categoriaLegal).toBe('gravisima');
+  });
+
+  it('no portar licencia vigente (sí la tienes) es falta leve de 0,2 a 0,5 UTM', () => {
+    const r = calculateMultasTransito({ tipoMulta: 'no_portar_licencia' });
+    expect(r.categoriaLegal).toBe('leve');
+    expect(r.minimoUTM).toBe(0.2);
+    expect(r.maximoUTM).toBe(0.5);
+    expect(r.admiteProntoPago).toBe(true);
   });
 
   it('clasifica el exceso según kilómetros sobre el límite, incluido sobre 60 km/h', () => {
@@ -52,9 +61,9 @@ describe('calculateMultasTransito', () => {
     expect(result.minimoCLP).toBe(Math.round(UTM.valor));
     expect(result.maximoCLP).toBe(Math.round(UTM.valor * 1.5));
 
-    const vivo = calculateMultasTransito({ tipoMulta: 'grave', valorUTM: 73_239 });
-    expect(vivo.minimoCLP).toBe(73_239);
-    expect(vivo.maximoCLP).toBe(Math.round(73_239 * 1.5));
+    const vivo = calculateMultasTransito({ tipoMulta: 'grave', valorUTM: 72_802 });
+    expect(vivo.minimoCLP).toBe(72_802);
+    expect(vivo.maximoCLP).toBe(Math.round(72_802 * 1.5));
   });
 
   it('cantidad de infracciones multiplica ambos extremos', () => {
@@ -63,7 +72,7 @@ describe('calculateMultasTransito', () => {
     expect(result.totalMaximoCLP).toBe(result.maximoCLP * 3);
   });
 
-  it('aplica 25% de pronto pago en leves, menos graves, graves y TAG (Art. 22 Ley 18.287)', () => {
+  it('aplica 25% de pronto pago en leves, menos graves y graves (Art. 22 Ley 18.287)', () => {
     const grave = calculateMultasTransito({
       tipoMulta: 'grave',
       prontoPago5Dias: true,
@@ -72,7 +81,9 @@ describe('calculateMultasTransito', () => {
     expect(grave.aplicaProntoPago).toBe(true);
     expect(grave.totalMinimoConDescuentoCLP).toBe(Math.round(72_802 * 0.75));
     expect(grave.ahorroMinimoProntoPagoCLP).toBe(72_802 - grave.totalMinimoConDescuentoCLP);
+  });
 
+  it('excluye el 25% del Art. 22 en multas TAG Art. 114 e informa régimen especial Art. 43 bis', () => {
     const tag = calculateMultasTransito({
       tipoMulta: 'sin_tag',
       prontoPago5Dias: true,
@@ -80,7 +91,12 @@ describe('calculateMultasTransito', () => {
     });
     expect(tag.minimoUTM).toBe(1);
     expect(tag.maximoUTM).toBe(1);
-    expect(tag.totalMinimoConDescuentoCLP).toBe(Math.round(72_802 * 0.75));
+    expect(tag.admiteProntoPago).toBe(false);
+    expect(tag.aplicaProntoPago).toBe(false);
+    expect(tag.totalMinimoConDescuentoCLP).toBe(72_802);
+
+    const rows = multasTransitoToResults(tag);
+    expect(rows.some((r) => r.advisory && r.textValue?.includes('43 bis'))).toBe(true);
   });
 
   it('excluye el 25% de pronto pago en infracciones gravísimas y avisa en resultados', () => {
@@ -98,17 +114,32 @@ describe('calculateMultasTransito', () => {
     expect(rows.some((r) => r.advisory && r.textValue?.includes('Ley 18.287'))).toBe(true);
   });
 
-  it('convierte un monto exacto en UTM del parte con y sin 25% de pronto pago', () => {
-    const parte = calculateMultasTransito({
+  it('convierte un monto exacto en UTM del parte sin aplicar 25% salvo confirmación explícita', () => {
+    const integro = calculateMultasTransito({
+      tipoMulta: 'monto_utm_parte',
+      montoUTM: 2,
+      valorUTM: 72_802,
+    });
+    expect(integro.aplicaProntoPago).toBe(false);
+    expect(integro.totalMinimoConDescuentoCLP).toBe(Math.round(2 * 72_802));
+
+    const rebajado = calculateMultasTransito({
       tipoMulta: 'monto_utm_parte',
       montoUTM: 1.5,
       prontoPago5Dias: true,
-      valorUTM: 73_239,
+      valorUTM: 72_802,
     });
-    const bruto = Math.round(1.5 * 73_239);
-    expect(parte.minimoUTM).toBe(1.5);
-    expect(parte.maximoUTM).toBe(1.5);
-    expect(parte.totalMinimoCLP).toBe(bruto);
-    expect(parte.totalMinimoConDescuentoCLP).toBe(Math.round(bruto * 0.75));
+    const bruto = Math.round(1.5 * 72_802);
+    expect(rebajado.aplicaProntoPago).toBe(true);
+    expect(rebajado.totalMinimoCLP).toBe(bruto);
+    expect(rebajado.totalMinimoConDescuentoCLP).toBe(Math.round(bruto * 0.75));
+  });
+
+  it('obtenerUtmVigenteSantiago en diciembre de 2026 usa diciembre ($72.802) y no enero de 2027 ya publicado', () => {
+    const dic2026 = obtenerUtmVigenteSantiago(new Date('2026-12-12T15:00:00-03:00'));
+    expect(dic2026).not.toBeNull();
+    expect(dic2026!.anio).toBe(2026);
+    expect(dic2026!.mes).toBe(12);
+    expect(dic2026!.utm).toBe(72_802);
   });
 });

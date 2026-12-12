@@ -2983,7 +2983,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         h1: 'Calculadora de multas y partes de tránsito en UTM y pesos',
         anchorId: 'multas-partes-utm-chile',
         ...withLinks([
-          `Con la UTM vigente de ${formatCLP(utmActual)}, un parte de tránsito en Chile va desde ${formatCLP(leve.minimoCLP)} (0,2 UTM, leve) hasta ${formatCLP(gravisima.maximoCLP)} (3 UTM, gravísima). En faltas leves, menos graves y graves (incluido TAG de 1 UTM), pagar dentro de 5 días hábiles rebaja un 25% según el art. 22 de la `,
+          `Con la UTM vigente de ${formatCLP(utmActual)}, un parte de tránsito en Chile va desde ${formatCLP(leve.minimoCLP)} (0,2 UTM, leve) hasta ${formatCLP(gravisima.maximoCLP)} (3 UTM, gravísima). En faltas leves, menos graves y graves sin lesiones ni daños, pagar dentro de 5 días hábiles rebaja un 25% según el art. 22 de la `,
           { text: 'Ley 18.287', href: 'https://www.bcn.cl/leychile/navegar?idNorma=29705' },
           '; las gravísimas no tienen este descuento. Consulta también la ',
           { text: 'tabla completa de multas y partes en UTM', href: '/utm/multas-y-partes' },
@@ -3007,7 +3007,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           },
           {
             question: '¿Cuánto cuesta la multa por circular sin TAG (Art. 114)?',
-            answer: `Si pasas sin TAG y no regularizas con Pago Tardío (PTT) en pasastesintag.cl dentro de 30 días, la multa es de 1 UTM por día calendario (${formatCLP(tag.minimoCLP)} hoy, o ${formatCLP(tag.totalMinimoConDescuentoCLP)} con 25% pronto pago).`,
+            answer: `Si pasas sin TAG y no regularizas con Pago Tardío (PTT) en pasastesintag.cl dentro de 30 días, la multa es de 1 UTM por día calendario (${formatCLP(tag.minimoCLP)} hoy). El Art. 22 excluye estas multas del 25% general; el Art. 43 bis de la Ley 18.287 contempla rebajas especiales del 30% (${formatCLP(Math.round(utmActual * 0.7))}) en 5 días y hasta 80% (${formatCLP(Math.round(utmActual * 0.2))}) bajo condiciones.`,
             sources: [
               { text: 'Calculadora de TAG y Pasaste sin TAG', href: '/calculadoras/calculadora-costo-tag' },
             ],
@@ -3019,7 +3019,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           rows: [
             ['Leve', '0,2 – 0,5 UTM', `${formatCLP(leve.minimoCLP)} – ${formatCLP(leve.maximoCLP)}`, `${formatCLP(leve.totalMinimoConDescuentoCLP)} – ${formatCLP(leve.totalMaximoConDescuentoCLP)}`],
             ['Menos grave', '0,5 – 1 UTM', `${formatCLP(menosGrave.minimoCLP)} – ${formatCLP(menosGrave.maximoCLP)}`, `${formatCLP(menosGrave.totalMinimoConDescuentoCLP)} – ${formatCLP(menosGrave.totalMaximoConDescuentoCLP)}`],
-            ['Sin TAG (Art. 114)', '1 UTM / día', formatCLP(tag.minimoCLP), formatCLP(tag.totalMinimoConDescuentoCLP)],
+            ['Sin TAG (Art. 114)', '1 UTM / día', formatCLP(tag.minimoCLP), `30% (${formatCLP(Math.round(utmActual * 0.7))}) · Art. 43 bis`],
             ['Grave', '1 – 1,5 UTM', `${formatCLP(grave.minimoCLP)} – ${formatCLP(grave.maximoCLP)}`, `${formatCLP(grave.totalMinimoConDescuentoCLP)} – ${formatCLP(grave.totalMaximoConDescuentoCLP)}`],
             ['Gravísima', '1,5 – 3 UTM', `${formatCLP(gravisima.minimoCLP)} – ${formatCLP(gravisima.maximoCLP)}`, 'No aplica'],
             ['Exceso > 60 km/h', '2 – 10 UTM', `${formatCLP(extremo.minimoCLP)} – ${formatCLP(extremo.maximoCLP)}`, 'No aplica'],

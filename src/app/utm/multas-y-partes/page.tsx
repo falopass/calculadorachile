@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { UTM_ACTUALIZADA, aniosUtm, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
+import { UTM_ACTUALIZADA } from '@/data/uf-utm-historico';
+import { obtenerUtmVigenteSantiago } from './utm-vigente';
+
+export const revalidate = 3600;
 import {
   CATALOGO_MULTAS_PARTES,
   DESCUENTO_PRONTO_PAGO_PCT,
@@ -25,24 +28,8 @@ export const metadata = buildPageMetadata({
 
 const MONTOS_PARTE_UTM = [0.2, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 10];
 
-function obtenerUtmVigente() {
-  for (const anio of aniosUtm()) {
-    const resumen = resumenUtmAnio(anio);
-    const ultimo = resumen?.meses.at(-1);
-    if (resumen && ultimo) {
-      return {
-        anio,
-        mesNombre: ultimo.nombre.toLowerCase(),
-        utm: ultimo.utm,
-        fuente: fuenteUtmAnio(anio),
-      };
-    }
-  }
-  return null;
-}
-
 export default function MultasYPartesPage() {
-  const vigente = obtenerUtmVigente();
+  const vigente = obtenerUtmVigenteSantiago();
   if (!vigente) notFound();
 
   const { anio, mesNombre, utm, fuente } = vigente;
@@ -83,7 +70,7 @@ export default function MultasYPartesPage() {
       ]}
       eyebrow="Ley de Tránsito 18.290 · Ley 18.287"
       titulo="Multas y partes en UTM hoy en Chile: valores en pesos y descuento 25%"
-      respuesta={`En ${periodo} (1 UTM = ${formatCLP(utm)}), un parte de tránsito en Chile va desde ${formatCLP(leve.minimoCLP)} (0,2 UTM, leve) hasta ${formatCLP(gravisima.maximoCLP)} (3 UTM, gravísima). Si el parte es leve, menos grave o grave (incluido TAG de 1 UTM) y pagas dentro de los primeros 5 días hábiles sin lesiones ni daños, puedes rebajar un 25% según el artículo 22 de la Ley 18.287; las infracciones gravísimas no tienen este descuento.`}
+      respuesta={`En ${periodo} (1 UTM = ${formatCLP(utm)}), un parte de tránsito en Chile va desde ${formatCLP(leve.minimoCLP)} (0,2 UTM, leve) hasta ${formatCLP(gravisima.maximoCLP)} (3 UTM, gravísima). En faltas leves, menos graves y graves sin lesiones ni daños puedes rebajar un 25% pagando dentro de 5 días hábiles (Art. 22 Ley 18.287); las gravísimas no tienen este descuento y las multas sin TAG (Art. 114, 1 UTM) tienen su régimen propio en el Art. 43 bis (30% en 5 días o hasta 80% bajo condiciones).`} 
       dateModified={UTM_ACTUALIZADA}
       organismo="el SII y la Biblioteca del Congreso Nacional"
       fuentes={[
@@ -108,7 +95,7 @@ export default function MultasYPartesPage() {
         },
         {
           question: `¿Cuánto vale la multa por circular sin TAG en Chile en ${periodo}?`,
-          answer: `Según el artículo 114 de la Ley 18.290, circular sin TAG y no regularizar el Pago Tardío de Transacciones (PTT) en pasastesintag.cl dentro de 30 días genera una multa de 1 UTM (${formatCLP(tag.minimoCLP)} en ${periodo}), o ${formatCLP(tag.totalMinimoConDescuentoCLP)} si pagas con 25% de pronto pago. Aunque pases por varios pórticos en un mismo día calendario, la ley fija como máximo una multa por día.`,
+          answer: `Según el artículo 114 de la Ley 18.290, circular sin TAG y no regularizar el Pago Tardío de Transacciones (PTT) en pasastesintag.cl dentro de 30 días genera una multa de 1 UTM (${formatCLP(tag.minimoCLP)} en ${periodo}, máximo una multa por día calendario). Está excluida del 25% del Art. 22: el Art. 43 bis de la Ley 18.287 contempla una rebaja especial del 30% (${formatCLP(Math.round(utm * 0.7))}) dentro de 5 días de recibida la carta certificada y hasta 80% (${formatCLP(Math.round(utm * 0.2))}) si cumples las condiciones legales.`,
         },
         {
           question: '¿Qué valor de UTM se usa al pagar un parte o multa?',
@@ -169,9 +156,12 @@ export default function MultasYPartesPage() {
               const normal = esFijo
                 ? formatCLP(data.minimoCLP)
                 : `${formatCLP(data.minimoCLP)} – ${formatCLP(data.maximoCLP)}`;
-              const rebajado = !data.admiteProntoPago
-                ? 'No aplica'
-                : esFijo
+              const rebajado =
+                data.tipoMulta === 'sin_tag'
+                  ? `Art. 43 bis: ${formatCLP(Math.round(utm * 0.7))} (30%) / ${formatCLP(Math.round(utm * 0.2))} (80%)`
+                  : !data.admiteProntoPago
+                    ? 'No aplica'
+                    : esFijo
                   ? formatCLP(data.totalMinimoConDescuentoCLP)
                   : `${formatCLP(data.totalMinimoConDescuentoCLP)} – ${formatCLP(data.totalMaximoConDescuentoCLP)}`;
               return (
@@ -260,9 +250,12 @@ export default function MultasYPartesPage() {
               const normalStr = esFijo
                 ? formatCLP(r.minimoCLP)
                 : `${formatCLP(r.minimoCLP)}–${formatCLP(r.maximoCLP)}`;
-              const descStr = !r.admiteProntoPago
-                ? 'No aplica'
-                : esFijo
+              const descStr =
+                item.tipo === 'sin_tag'
+                  ? `30% (${formatCLP(Math.round(utm * 0.7))}) / 80% (${formatCLP(Math.round(utm * 0.2))}) · Art. 43 bis`
+                  : !r.admiteProntoPago
+                    ? 'No aplica'
+                    : esFijo
                   ? formatCLP(r.totalMinimoConDescuentoCLP)
                   : `${formatCLP(r.totalMinimoConDescuentoCLP)}–${formatCLP(r.totalMaximoConDescuentoCLP)}`;
               return (

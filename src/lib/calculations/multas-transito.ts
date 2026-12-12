@@ -117,12 +117,12 @@ export const CATALOGO_MULTAS_PARTES: readonly DefinicionMulta[] = [
     categoria: 'especial_tag',
     etiquetaCorta: 'Circular sin TAG (autopista concesionada)',
     descripcion: 'Transitar sin dispositivo TAG ni regularizar el Pago Tardío (PTT) dentro de 30 días',
-    norma: 'Ley 18.290 Art. 114 y Art. 200 N° 7',
+    norma: 'Ley 18.290 Art. 114 y Ley 18.287 Art. 43 bis',
     minimoUTM: 1,
     maximoUTM: 1,
-    admiteProntoPago: true,
+    admiteProntoPago: false,
     admiteReincidencia: false,
-    notaEspecial: 'Multa de 1 UTM por día calendario con infracciones (máximo una multa por día). Antes del día 30 puedes regularizar con PTT en pasastesintag.cl.',
+    notaEspecial: 'Excluida del 25% general del Art. 22. El Art. 43 bis de la Ley 18.287 fija rebaja especial del 30% (0,70 UTM) dentro de 5 días de recibida la carta certificada y hasta 80% (0,20 UTM) bajo condiciones legales. Antes del día 30 puedes regularizar con PTT en pasastesintag.cl.',
   },
   {
     tipo: 'restriccion_vehicular',
@@ -218,12 +218,12 @@ export const CATALOGO_MULTAS_PARTES: readonly DefinicionMulta[] = [
   },
   {
     tipo: 'no_portar_licencia',
-    categoria: 'menos_grave',
+    categoria: 'leve',
     etiquetaCorta: 'No portar licencia vigente (sí la tienes)',
-    descripcion: 'Conducir sin portar la licencia de conducir teniendo licencia vigente',
-    norma: 'Ley 18.290 Art. 201',
-    minimoUTM: MULTA_TRANSITO_UTM.menos_grave.minimo,
-    maximoUTM: MULTA_TRANSITO_UTM.menos_grave.maximo,
+    descripcion: 'Conducir sin llevar físicamente la licencia teniendo licencia vigente',
+    norma: 'Ley 18.290 Arts. 6, 202 y 204',
+    minimoUTM: MULTA_TRANSITO_UTM.leve.minimo,
+    maximoUTM: MULTA_TRANSITO_UTM.leve.maximo,
     admiteProntoPago: true,
     admiteReincidencia: false,
   },
@@ -263,8 +263,8 @@ export const CATALOGO_MULTAS_PARTES: readonly DefinicionMulta[] = [
   {
     tipo: 'exceso_mas_20',
     categoria: 'gravisima',
-    etiquetaCorta: 'Exceso de velocidad sobre 20 km/h',
-    descripcion: 'Exceder en más de 20 km/h (y hasta 60 km/h) el límite máximo de velocidad',
+    etiquetaCorta: 'Exceso de velocidad de 21 a 60 km/h',
+    descripcion: 'Exceder entre 21 y 60 km/h el límite máximo de velocidad',
     norma: 'Ley 18.290 Art. 203 bis y 199',
     minimoUTM: MULTA_TRANSITO_UTM.gravisima.minimo,
     maximoUTM: MULTA_TRANSITO_UTM.gravisima.maximo,
@@ -527,11 +527,15 @@ export function multasTransitoToResults(result: MultasTransitoResult): Calculato
   }
 
   if (result.prontoPagoSolicitado && !result.admiteProntoPago) {
+    const motivo =
+      result.tipoMulta === 'sin_tag'
+        ? 'No aplica el 25% del Art. 22: multas TAG Art. 114 tienen régimen especial del Art. 43 bis Ley 18.287 (30% en 5 días = 0,70 UTM; hasta 80% bajo condiciones)'
+        : 'No aplica en gravísimas ni exceso > 60 km/h (Art. 22 Ley 18.287)';
     rows.push({
       label: 'Descuento 25% pronto pago',
       value: 0,
       format: 'text',
-      textValue: 'No aplica en gravísimas ni exceso > 60 km/h (Art. 22 Ley 18.287)',
+      textValue: motivo,
       advisory: true,
     });
   }
