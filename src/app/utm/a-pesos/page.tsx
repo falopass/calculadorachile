@@ -69,6 +69,7 @@ export default function Page() {
         },
       ]}
       enlaces={[
+        { href: '/utm/multas-y-partes', label: 'Multas y partes en UTM hoy', description: 'Tabla de partes de tránsito en UTM y pesos con rebaja del 25%.' },
         { href: conversor, label: 'Conversor UTM de hoy', description: 'Ingresa otro monto o convierte de pesos a UTM.' },
         { href: '/guias/uf-utm-indicadores-chile', label: 'UF, UTM e IPC', description: 'Revisa las diferencias entre los indicadores.' },
         { href: '/metodologia', label: 'Metodología', description: 'Cómo trabaja CalculaChile con los datos oficiales.' },

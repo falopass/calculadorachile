@@ -10,6 +10,7 @@ import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios'
 import { calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liquido';
 import { calculateHorasExtra } from '@/lib/calculations/horas-extra';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
+import { calculateMultasTransito } from '@/lib/calculations/multas-transito';
 import { UF } from '@/lib/values/constants';
 import { OCEANO_AZUL_METHODOLOGIES } from '@/data/oceano-azul-2027';
 import {
@@ -750,32 +751,43 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       result: 'Cuota financiera aproximada: $376.600, antes de seguros y cargos.',
     },
   },
-  'multas-transito': {
-    summary:
-      'Convierte una multa expresada en UTM y aplica el descuento declarado cuando corresponde.',
-    calculationSteps: [
-      'Toma el rango o cantidad de UTM informado.',
-      'Multiplica por el valor UTM disponible para el mes.',
-      'Aplica el porcentaje de descuento seleccionado.',
-      'Presenta monto original, descuento y total estimado.',
-    ],
-    assumptions: [
-      'La infracción y el descuento seleccionados corresponden a la resolución aplicable.',
-    ],
-    limitations: [
-      'El tribunal determina cuantía, beneficio y plazo de pago.',
-      'No consulta causas, anotaciones, reincidencia ni intereses.',
-    ],
-    workedExample: {
-      title: 'Ejemplo: multa de 1,5 UTM con 25% de descuento',
-      inputs: ['Multa base: 1,5 UTM', 'Descuento ilustrativo: 25%'],
-      development: [
-        'Monto rebajado = 1,5 × (1 − 0,25) = 1,125 UTM',
-        'CLP = 1,125 × valor UTM mostrado',
+  'multas-transito': (() => {
+    const ej = calculateMultasTransito({
+      tipoMulta: 'grave',
+      prontoPago5Dias: true,
+    });
+    return {
+      summary:
+        'Convierte a pesos los rangos legales de la Ley 18.290 (Art. 114, 197 quinquies y 199–204) o un monto exacto en UTM de un parte, aplicando reincidencia y la rebaja de 25% del Art. 22 de la Ley 18.287 cuando procede.',
+      calculationSteps: [
+        'Determina el rango legal en UTM según la infracción (o toma el monto exacto en UTM ingresado del parte).',
+        'En faltas graves (2 años) o gravísimas (3 años), multiplica por 2x en primera reincidencia y 3x en la siguiente.',
+        'Multiplica por la UTM oficial vigente del SII y por la cantidad de multas iguales.',
+        'Si corresponde pronto pago dentro de 5 días hábiles (leves, menos graves, graves y TAG; excluye gravísimas y >60 km/h), descuenta 25%.',
       ],
-      result: 'El pago estimado equivale a 1,125 UTM del mes aplicable.',
-    },
-  },
+      assumptions: [
+        'Se utiliza la UTM oficial vigente del mes en que se simula el pago.',
+        'El beneficio del 25% exige pagar en Tesorería Municipal dentro de 5 días hábiles y sin lesiones ni daños.',
+      ],
+      limitations: [
+        'El Juzgado de Policía Local fija el monto definitivo dentro del rango legal y puede decretar suspensión de licencia (5 a 45 días en gravísimas) u otras penas.',
+        'No consulta causas en línea ni el Registro de Multas de Tránsito No Pagadas del Registro Civil.',
+      ],
+      workedExample: {
+        title: 'Ejemplo: parte grave (1 a 1,5 UTM) con 25% de pronto pago',
+        inputs: [
+          'Infracción: grave (1 a 1,5 UTM)',
+          `UTM vigente: ${formatCLP(ej.valorUTM)}`,
+          'Pronto pago (5 días hábiles, Art. 22 Ley 18.287): 25%',
+        ],
+        development: [
+          `Rango normal = ${formatCLP(ej.minimoCLP)} a ${formatCLP(ej.maximoCLP)}`,
+          `Con 25% de rebaja = ${formatCLP(ej.totalMinimoConDescuentoCLP)} a ${formatCLP(ej.totalMaximoConDescuentoCLP)}`,
+        ],
+        result: `Ahorro estimado por pronto pago: desde ${formatCLP(ej.ahorroMinimoProntoPagoCLP)} hasta ${formatCLP(ej.ahorroMaximoProntoPagoCLP)}.`,
+      },
+    };
+  })(),
   'auto-electrico-vs-bencina': {
     summary:
       'Compara solo el costo de energía con precios y consumos ingresados por el usuario, no cifras oficiales precargadas.',

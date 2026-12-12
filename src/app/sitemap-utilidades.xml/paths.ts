@@ -20,6 +20,7 @@ export const UTILIDADES_PATHS: string[] = [
   ...aniosUf().map((a) => `/uf/${a}`),
   ...MONTOS_UF.map((m) => `/uf/${slugMontoUf(m)}`),
   '/utm/a-pesos',
+  '/utm/multas-y-partes',
   ...aniosUtm().map((a) => `/utm/${a}`),
   '/hora-en-chile',
   '/cambio-de-hora-chile',

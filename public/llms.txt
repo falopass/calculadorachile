@@ -95,7 +95,8 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 
 - [Permiso de circulación](https://calculadorachile.cl/calculadoras/calculadora-permiso-circulacion): estimación según tasación fiscal y escala SII.
 - [Crédito automotriz](https://calculadorachile.cl/calculadoras/calculadora-credito-automotriz): cuota, pie, intereses y costo total de un crédito para auto.
-- [Multas de tránsito](https://calculadorachile.cl/calculadoras/calculadora-multas-transito): rangos legales en UTM y pesos, con reincidencia en infracciones graves o gravísimas.
+- [Multas y partes de tránsito en UTM](https://calculadorachile.cl/calculadoras/calculadora-multas-transito): rangos legales en UTM y pesos (Ley 18.290, TAG Art. 114, exceso >60 km/h o monto exacto en UTM del parte), con descuento 25% por pronto pago (Ley 18.287 Art. 22) y reincidencia.
+- [Tabla de multas y partes en UTM hoy](https://calculadorachile.cl/utm/multas-y-partes): escala oficial de 0,2 a 10 UTM convertida a pesos chilenos con la UTM vigente del SII, tabla rápida por monto en UTM y catálogo de infracciones frecuentes con rebaja del 25%.
 - [Costo de viaje en auto](https://calculadorachile.cl/calculadoras/calculadora-costo-viaje): combustible y peajes según distancia y rendimiento, total y por pasajero.
 
 ### Familia
