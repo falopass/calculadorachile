@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { aniosUtm, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
+import { UTM_ACTUALIZADA, aniosUtm, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
 import { calculateUTMCLP } from '@/lib/calculations/utm-clp';
 import { formatCLP } from '@/lib/formatters';
 import { buildPageMetadata } from '@/lib/seo/metadata';
@@ -23,7 +23,7 @@ export default function Page() {
     return [{
       anio,
       fuente: fuenteUtmAnio(anio).url,
-      meses: resumen.meses.map(({ nombre, utm }) => ({ nombre, utm })),
+      meses: resumen.meses.map(({ mes, nombre, utm }) => ({ mes, nombre, utm })),
     }];
   });
   const reciente = series[0];
@@ -33,8 +33,12 @@ export default function Page() {
 
   const periodo = `${ultimo.nombre.toLowerCase()} de ${reciente.anio}`;
   const meses = series.reduce((suma, fila) => suma + fila.meses.length, 0);
-  const equivalencia = (monto: number) =>
-    formatCLP(calculateUTMCLP({ monto, direccion: 'utm-a-clp', valorUTM: ultimo.utm }).montoConvertido);
+  const equivalencia = (monto: number, valorUTM = ultimo.utm) =>
+    formatCLP(calculateUTMCLP({ monto, direccion: 'utm-a-clp', valorUTM }).montoConvertido);
+  const comparables = series.flatMap(({ anio, meses }) => {
+    const referencia = meses.find(({ mes }) => mes === ultimo.mes);
+    return referencia ? [{ anio, utm: referencia.utm }] : [];
+  }).slice(0, 3);
 
   return (
     <PaginaUtilidad
@@ -47,9 +51,9 @@ export default function Page() {
       eyebrow="Histórico del SII"
       titulo="UTM a pesos chilenos por mes y año"
       respuesta={`Para convertir UTM a pesos chilenos, multiplica la cantidad de UTM por el valor del mes que necesitas. En ${periodo}, una UTM equivale a ${formatCLP(ultimo.utm)} y 6,2 UTM equivalen a ${equivalencia(6.2)}. Elige un año y compara el mismo monto mes a mes.`}
-      dateModified="2026-12-12"
+      dateModified={UTM_ACTUALIZADA}
       organismo="el SII"
-      fuentes={[fuenteUtmAnio(reciente.anio)]}
+      fuentes={comparables.map(({ anio }) => fuenteUtmAnio(anio))}
       faqs={[
         {
           question: `¿Cuánto son 6,2 UTM en pesos en ${periodo}?`,
@@ -70,12 +74,36 @@ export default function Page() {
         { href: '/metodologia', label: 'Metodología', description: 'Cómo trabaja CalculaChile con los datos oficiales.' },
       ]}
     >
+      <h2 className="text-xl font-bold text-neutral-900">
+        ¿Cuánto valían 6,2 y 12,4 UTM en {ultimo.nombre} de otros años?
+      </h2>
+      <div className="my-5 overflow-x-auto rounded-2xl border border-neutral-200">
+        <table className="w-full text-right text-sm tabular-nums">
+          <caption className="sr-only">Equivalencias en pesos de {ultimo.nombre} por año</caption>
+          <thead className="bg-neutral-50">
+            <tr>
+              <th scope="col" className="p-2 text-left">Año</th>
+              <th scope="col" className="p-2">6,2 UTM</th>
+              <th scope="col" className="p-2">12,4 UTM</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparables.map(({ anio, utm }) => (
+              <tr key={anio} className="border-t border-neutral-100">
+                <th scope="row" className="p-2 text-left">{anio}</th>
+                <td className="p-2">{equivalencia(6.2, utm)}</td>
+                <td className="p-2">{equivalencia(12.4, utm)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <TablaUtm series={series} />
       <p className="mt-5 text-sm leading-6 text-neutral-700">
         CalculaChile reúne {meses} valores mensuales del SII desde {inicio.anio} hasta {periodo}.
         Mostramos pesos nominales, sin ajustar por inflación. Redondeamos al peso más cercano
         después de multiplicar y solo mostramos meses publicados.
-        Revisión de la tabla de 2026 el <time dateTime="2026-12-12">12 de diciembre de 2026</time>.
+        Revisión de la serie hasta enero de 2027 el <time dateTime="2026-12-12">12 de diciembre de 2026</time>.
       </p>
     </PaginaUtilidad>
   );

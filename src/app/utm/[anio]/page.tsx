@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
-import { PRIMER_ANIO_UTM, UF_UTM_REVISADO, ULTIMO_ANIO_UF_UTM, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
+import { UF_UTM_REVISADO, ULTIMO_ANIO_UF_UTM, UTM_ACTUALIZADA, aniosUtm, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
 import PaginaUtilidad from '../../utilidades/_components/PaginaUtilidad';
 
 export const revalidate = 604800;
@@ -11,15 +11,12 @@ export const dynamicParams = true;
 type Params = Promise<{ anio: string }>;
 
 export function generateStaticParams() {
-  const anios: { anio: string }[] = [];
-  for (let a = ULTIMO_ANIO_UF_UTM; a >= PRIMER_ANIO_UTM; a--) anios.push({ anio: String(a) });
-  return anios;
+  return aniosUtm().map((anio) => ({ anio: String(anio) }));
 }
 
 function anioValido(texto: string): number | null {
-  if (!/^\d{4}$/.test(texto)) return null;
   const anio = Number(texto);
-  return anio >= PRIMER_ANIO_UTM && anio <= ULTIMO_ANIO_UF_UTM ? anio : null;
+  return /^\d{4}$/.test(texto) && aniosUtm().includes(anio) ? anio : null;
 }
 
 export async function generateMetadata({ params }: { params: Params }) {
@@ -31,8 +28,10 @@ export async function generateMetadata({ params }: { params: Params }) {
   return buildPageMetadata({
     path,
     title: `UTM ${anio}: valor mensual y UTA`,
-    description: `Valor de la UTM ${anio} mes a mes según el SII: ${formatCLP(r.enero)} en enero${r.diciembre ? ` y ${formatCLP(r.diciembre)} en diciembre` : ''}. Incluye la UTA y la variación del año.`,
-    keywords: [`utm ${anio}`, `valor utm ${anio}`, `uta ${anio}`, `utm diciembre ${anio}`],
+    description: r.parcial
+      ? `UTM ${anio} por mes según el SII. Consulta el valor en pesos de la UTM y la UTA de los meses publicados y convierte montos a pesos chilenos.`
+      : `Valor de la UTM ${anio} mes a mes según el SII: ${formatCLP(r.enero)} en enero${r.diciembre ? ` y ${formatCLP(r.diciembre)} en diciembre` : ''}. Incluye la UTA y la variación del año.`,
+    keywords: [`utm ${anio}`, `valor utm ${anio}`, `uta ${anio}`],
   });
 }
 
@@ -42,10 +41,15 @@ export default async function Page({ params }: { params: Params }) {
   if (!anio) notFound();
   const r = resumenUtmAnio(anio);
   if (!r) notFound();
-  const anterior = anio > PRIMER_ANIO_UTM ? anio - 1 : null;
-  const siguiente = anio < ULTIMO_ANIO_UF_UTM ? anio + 1 : null;
+  const anios = aniosUtm();
+  const indice = anios.indexOf(anio);
+  const anterior = anios[indice + 1];
+  const siguiente = anios[indice - 1];
+  const ultimo = r.meses[r.meses.length - 1];
 
-  const respuesta = `La UTM de enero de ${anio} fue ${formatCLP(r.enero)}${
+  const respuesta = r.parcial
+    ? `En ${ultimo.nombre} de ${anio}, la UTM equivale a ${formatCLP(ultimo.utm)} y la UTA a ${formatCLP(ultimo.uta)} según el SII. La tabla muestra solo los meses publicados. Para convertir un monto a pesos chilenos, multiplica la cantidad de UTM por el valor del mes correspondiente.`
+    : `La UTM de enero de ${anio} fue ${formatCLP(r.enero)}${
     r.diciembre ? ` y la de diciembre, ${formatCLP(r.diciembre)}` : ''
   }: una variación de ${formatPercentage(r.variacionPct, 2)} en el año. La UTA, que equivale a 12 UTM del mes, se usa en el impuesto anual.`;
 
@@ -70,13 +74,15 @@ export default async function Page({ params }: { params: Params }) {
       eyebrow="Histórico UTM"
       titulo={`UTM ${anio}: valor mes a mes`}
       respuesta={respuesta}
-      dateModified={UF_UTM_REVISADO}
+      dateModified={anio > ULTIMO_ANIO_UF_UTM ? UTM_ACTUALIZADA : UF_UTM_REVISADO}
       organismo="el SII"
       fuentes={[fuenteUtmAnio(anio)]}
       enlaces={[
         { href: '/utm/a-pesos', label: 'Comparar UTM a pesos por mes', description: 'Compara 1,5, 6,2 o 12,4 UTM y otros montos históricos.' },
         { href: '/calculadoras/calculadora-utm-clp', label: 'Conversor UTM a pesos', description: 'Convierte multas y montos en UTM a pesos.' },
-        { href: `/uf/${anio}`, label: `UF ${anio}`, description: `Valores de la UF mes a mes en ${anio}.` },
+        ...(anio <= ULTIMO_ANIO_UF_UTM
+          ? [{ href: `/uf/${anio}`, label: `UF ${anio}`, description: `Valores de la UF mes a mes en ${anio}.` }]
+          : []),
         { href: '/calculadoras/calculadora-multas-transito', label: 'Multas de tránsito', description: 'Monto de las multas en UTM y en pesos.' },
         { href: '/uf-hoy', label: 'UF hoy', description: 'Valor oficial de la UF de hoy y mañana.' },
       ]}
