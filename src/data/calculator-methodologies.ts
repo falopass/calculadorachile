@@ -54,6 +54,10 @@ const EJ_VACACIONES = calculateVacaciones({
   fechaTermino: '2026-11-30',
 });
 // E-026: ejemplo de indemnización generado con el cálculo real.
+const EJ_MULTA_GRAVE = calculateMultasTransito({
+  tipoMulta: 'grave',
+  prontoPago5Dias: true,
+});
 const EJ_IND = calculateIndemnizacion({
   ultimoSueldo: 900_000,
   añosTrabajados: 5,
@@ -751,43 +755,37 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       result: 'Cuota financiera aproximada: $376.600, antes de seguros y cargos.',
     },
   },
-  'multas-transito': (() => {
-    const ej = calculateMultasTransito({
-      tipoMulta: 'grave',
-      prontoPago5Dias: true,
-    });
-    return {
-      summary:
-        'Convierte a pesos los rangos legales de la Ley 18.290 (Art. 114, 197 quinquies y 199–204) o un monto exacto en UTM de un parte, aplicando reincidencia y la rebaja de 25% del Art. 22 de la Ley 18.287 cuando procede.',
-      calculationSteps: [
-        'Determina el rango legal en UTM según la infracción (o toma el monto exacto en UTM ingresado del parte).',
-        'En faltas graves (2 años) o gravísimas (3 años), multiplica por 2x en primera reincidencia y 3x en la siguiente.',
-        'Multiplica por la UTM oficial vigente del SII y por la cantidad de multas iguales.',
-        'Si corresponde pronto pago dentro de 5 días hábiles (solo leves, menos graves y graves; excluye gravísimas, exceso >60 km/h y TAG Art. 114 que usa Art. 43 bis), descuenta 25%.',
+  'multas-transito': {
+    summary:
+      'Convierte a pesos los rangos legales de la Ley 18.290 (Art. 114, 197 quinquies y 199–204) o un monto exacto en UTM de un parte, aplicando reincidencia y la rebaja de 25% del Art. 22 de la Ley 18.287 cuando procede.',
+    calculationSteps: [
+      'Determina el rango legal en UTM según la infracción (o toma el monto exacto en UTM ingresado del parte).',
+      'En faltas graves (2 años) o gravísimas (3 años), multiplica por 2x en primera reincidencia y 3x en la siguiente.',
+      'Multiplica por la UTM oficial vigente del SII y por la cantidad de multas iguales.',
+      'Si corresponde pronto pago dentro de 5 días hábiles (solo leves, menos graves y graves; excluye gravísimas, exceso >60 km/h y TAG Art. 114 que usa Art. 43 bis), descuenta 25%.',
+    ],
+    assumptions: [
+      'Se utiliza la UTM oficial vigente del mes en que se simula el pago.',
+      'El beneficio del 25% exige pagar en Tesorería Municipal dentro de 5 días hábiles y sin lesiones ni daños.',
+    ],
+    limitations: [
+      'El Juzgado de Policía Local fija el monto definitivo dentro del rango legal y puede decretar suspensión de licencia (5 a 45 días en gravísimas) u otras penas.',
+      'No consulta causas en línea ni el Registro de Multas de Tránsito No Pagadas del Registro Civil.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: parte grave (1 a 1,5 UTM) con 25% de pronto pago',
+      inputs: [
+        'Infracción: grave (1 a 1,5 UTM)',
+        `UTM vigente: ${formatCLP(EJ_MULTA_GRAVE.valorUTM)}`,
+        'Pronto pago (5 días hábiles, Art. 22 Ley 18.287): 25%',
       ],
-      assumptions: [
-        'Se utiliza la UTM oficial vigente del mes en que se simula el pago.',
-        'El beneficio del 25% exige pagar en Tesorería Municipal dentro de 5 días hábiles y sin lesiones ni daños.',
+      development: [
+        `Rango normal = ${formatCLP(EJ_MULTA_GRAVE.minimoCLP)} a ${formatCLP(EJ_MULTA_GRAVE.maximoCLP)}`,
+        `Con 25% de rebaja = ${formatCLP(EJ_MULTA_GRAVE.totalMinimoConDescuentoCLP)} a ${formatCLP(EJ_MULTA_GRAVE.totalMaximoConDescuentoCLP)}`,
       ],
-      limitations: [
-        'El Juzgado de Policía Local fija el monto definitivo dentro del rango legal y puede decretar suspensión de licencia (5 a 45 días en gravísimas) u otras penas.',
-        'No consulta causas en línea ni el Registro de Multas de Tránsito No Pagadas del Registro Civil.',
-      ],
-      workedExample: {
-        title: 'Ejemplo: parte grave (1 a 1,5 UTM) con 25% de pronto pago',
-        inputs: [
-          'Infracción: grave (1 a 1,5 UTM)',
-          `UTM vigente: ${formatCLP(ej.valorUTM)}`,
-          'Pronto pago (5 días hábiles, Art. 22 Ley 18.287): 25%',
-        ],
-        development: [
-          `Rango normal = ${formatCLP(ej.minimoCLP)} a ${formatCLP(ej.maximoCLP)}`,
-          `Con 25% de rebaja = ${formatCLP(ej.totalMinimoConDescuentoCLP)} a ${formatCLP(ej.totalMaximoConDescuentoCLP)}`,
-        ],
-        result: `Ahorro estimado por pronto pago: desde ${formatCLP(ej.ahorroMinimoProntoPagoCLP)} hasta ${formatCLP(ej.ahorroMaximoProntoPagoCLP)}.`,
-      },
-    };
-  })(),
+      result: `Ahorro estimado por pronto pago: desde ${formatCLP(EJ_MULTA_GRAVE.ahorroMinimoProntoPagoCLP)} hasta ${formatCLP(EJ_MULTA_GRAVE.ahorroMaximoProntoPagoCLP)}.`,
+    },
+  },
   'auto-electrico-vs-bencina': {
     summary:
       'Compara solo el costo de energía con precios y consumos ingresados por el usuario, no cifras oficiales precargadas.',
