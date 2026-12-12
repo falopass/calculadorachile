@@ -4,6 +4,8 @@
 // anteriores a 2013 en sii.cl/pagina/valores/). Los valores no se interpolan:
 // un mes sin publicación queda en null.
 
+import utmMensual from '@/lib/values/utm-mensual.json';
+
 export const UF_UTM_REVISADO = '2026-12-07';
 export const PRIMER_ANIO_UF = 1990;
 export const PRIMER_ANIO_UTM = 1990;
@@ -146,6 +148,19 @@ function redondear(valor: number, decimales = 2): number {
 
 export function aniosUf(): number[] {
   return Object.keys(UF_MENSUAL).map(Number).sort((a, b) => b - a);
+}
+
+// Después del histórico cerrado, incorporar solo observaciones del archivo mensual.
+// El corte de UF es independiente. Una publicación parcial de UTM no crea rutas UF.
+export const UTM_ACTUALIZADA = utmMensual.actualizadoEl;
+for (const [year, valores] of Object.entries(utmMensual.series)) {
+  const anio = Number(year);
+  if (!/^\d{4}$/.test(year) || anio <= ULTIMO_ANIO_UF_UTM) continue;
+  for (const [mes, valor] of Object.entries(valores)) {
+    if (!/^(?:[1-9]|1[0-2])$/.test(mes) || !Number.isSafeInteger(valor) || valor <= 0) continue;
+    const fila = UTM_MENSUAL[anio] ??= Array(12).fill(null);
+    fila[Number(mes) - 1] = valor;
+  }
 }
 
 export function aniosUtm(): number[] {

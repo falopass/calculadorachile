@@ -1,9 +1,12 @@
 {
   "fuente": "Pipeline diario de valores; la UTM corresponde a la serie mensual publicada por el SII",
-  "actualizadoEl": "2026-12-01",
+  "actualizadoEl": "2026-12-12",
   "series": {
     "2026": {
       "12": 72802
+    },
+    "2027": {
+      "1": 73239
     }
   }
 }

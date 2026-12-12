@@ -68,6 +68,7 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 ### Conversores e indicadores
 
 - [UF a pesos](https://calculadorachile.cl/calculadoras/calculadora-uf-clp): conversión con el valor oficial del día.
+- [UTM a pesos por mes y año](https://calculadorachile.cl/utm/a-pesos): 444 valores mensuales de 1990 a 2026 y los meses ya publicados de [2027 según el SII](https://www.sii.cl/valores_y_fechas/utm/utm2027.htm). Compara diez montos, incluidos 6,2 y 12,4 UTM. CalculaChile multiplica el valor de cada mes por el monto seleccionado y redondea al peso más cercano. [Tabla del SII para 2026](https://www.sii.cl/valores_y_fechas/utm/utm2026.htm).
 - [UTM a pesos](https://calculadorachile.cl/calculadoras/calculadora-utm-clp): conversión con el valor oficial del mes.
 - [Dólar y euro a pesos](https://calculadorachile.cl/calculadoras/calculadora-conversor-divisas): conversión con el dólar observado y el euro del Banco Central.
 - [Peso argentino a chileno](https://calculadorachile.cl/calculadoras/peso-argentino-a-chileno): ARS ↔ CLP con el tipo de cambio nominal referencial del Banco Central.

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CalendarDays, ExternalLink } from 'lucide-react';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
+import ConversorUtmMes from './ConversorUtmMes';
 import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
@@ -167,7 +168,7 @@ export default async function MesPage({ params }: Props) {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/calculadoras/calculadora-utm-clp"
+              href={data.utm ? '#convertir-utm' : '/calculadoras/calculadora-utm-clp'}
               className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--foreground)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               {data.utm
@@ -215,7 +216,7 @@ export default async function MesPage({ params }: Props) {
               {data.utm ? 'Valor mensual SII' : 'Publicación mensual SII según IPC'}
             </p>
             <Link
-              href="/calculadoras/calculadora-utm-clp"
+              href={data.utm ? '#convertir-utm' : '/calculadoras/calculadora-utm-clp'}
               className="mt-2 inline-block text-xs font-medium text-[var(--accent)] hover:underline"
             >
               {data.utm ? 'Convertir UTM a pesos →' : 'Ver UTM vigente →'}
@@ -258,6 +259,10 @@ export default async function MesPage({ params }: Props) {
             </p>
           </div>
         </section>
+
+        {data.utm ? (
+          <ConversorUtmMes periodo={`${data.nombre} de ${data.year}`} valorUTM={data.utm} />
+        ) : null}
 
         <div className="mx-auto mt-4 max-w-5xl">
           <DisclaimerYMYL organismo="los organismos oficiales citados en cada tarjeta" />

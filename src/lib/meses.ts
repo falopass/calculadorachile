@@ -637,6 +637,9 @@ const HITO_DESC_2027: Partial<Record<number, string>> = {
  * - Meses sin UTM publicada: "UTM y UF <mes> <año>: …" con hitos legales confirmados.
  */
 export function tituloSeoMes(data: MesData): string {
+  if (data.utm && data.year === 2027 && data.month === 1) {
+    return `UTM enero 2027: ${formatCLP(data.utm)}, UF y boletas ${formatTasaCL(data.retencionHonorarios)}`;
+  }
   if (data.utm) {
     return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)}, UF y feriados en Chile`;
   }
@@ -654,6 +657,9 @@ export function descripcionMes(data: MesData): string {
         ? `${data.feriados.length} feriados legales`
         : 'sin feriados nacionales confirmados';
 
+  if (data.utm && data.year === 2027 && data.month === 1) {
+    return `UTM enero 2027: ${formatCLP(data.utm)} según el SII. Consulta la UF, el feriado de Año Nuevo, los plazos F29 y la retención de boletas de honorarios del ${formatTasaCL(data.retencionHonorarios)}.`;
+  }
   if (data.utm && data.ufResumen) {
     return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)} (SII), UF ${formatCLP2(data.ufResumen.valor)}, ${feriadosText} y plazos F29 en Chile. Convierte UF y UTM a pesos.`;
   }

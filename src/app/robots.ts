@@ -10,6 +10,7 @@ import { SITE_URL } from '@/lib/site';
 
 const SEARCH_AND_AI_CRAWLERS = [
   'Googlebot',
+  'Google-Extended',
   'Bingbot',
   'OAI-SearchBot',
   'ChatGPT-User',

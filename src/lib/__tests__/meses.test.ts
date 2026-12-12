@@ -1,3 +1,7 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import ConversorUtmMes from '@/app/mes/[slug]/ConversorUtmMes';
+import { resumenUtmAnio } from '@/data/uf-utm-historico';
 import { describe, expect, it } from 'vitest';
 import {
   construirCalendarioMes,
@@ -27,13 +31,30 @@ describe('meses', () => {
     expect(siguienteDiaHabil('2026-12-25')).toBe('2026-12-28');
   });
 
-  it('marca fechas 2027 sin datos económicos como pendientes y no inventa UF/UTM', () => {
+  it('incorpora la UTM publicada de enero de 2027 sin extrapolar otros indicadores', () => {
     const enero = mesesDisponibles.find((m) => m.slug === 'enero-2027');
     const data = getMesData(enero!);
     expect(data.ufDias).toHaveLength(0);
-    expect(data.utm).toBeUndefined();
+    expect(data.utm).toBe(73239);
+    expect(data.uta).toBe(878868);
+    expect(resumenUtmAnio(2027)?.meses[0]).toMatchObject({
+      mes: 1,
+      utm: data.utm,
+      uta: data.uta,
+    });
     expect(data.sueldoMinimo).toBeUndefined();
     expect(data.pendientes.join(' ')).toContain('Sueldo mínimo 2027');
+  });
+
+  it('usa la UTM del mes elegido para convertir 6,2 UTM sin reemplazarla por la vigente', () => {
+    const convertir = (slug: string) => {
+      const data = getMesData(mesesDisponibles.find((m) => m.slug === slug)!);
+      return renderToStaticMarkup(
+        createElement(ConversorUtmMes, { periodo: slug, valorUTM: data.utm! }),
+      );
+    };
+    expect(convertir('diciembre-2026')).toContain('$451.372');
+    expect(convertir('enero-2027')).toContain('$454.082');
   });
 
   it('mantiene el día 28 sin prórroga para F29 sin pago y sí prorroga pagos', () => {

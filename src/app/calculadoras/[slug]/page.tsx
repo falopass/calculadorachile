@@ -7,6 +7,7 @@
 // ============================================
 
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { calculators, getCalculatorBySlug } from '@/data/calculators';
@@ -169,7 +170,7 @@ function buildLiveValueBlock(
   if (kind === 'utm') {
     const mes = MESES_ES_CL[parts.month - 1];
     heading = `Valor UTM ${mes} ${parts.year}: ${formatCLP(indicator.value)}`;
-    rows = [1, 1.5, 5, 10, 12, 50].map((n) => ({
+    rows = [1, 1.5, 5, 6.2, 10, 12, 12.4, 50].map((n) => ({
       label: n === 12 ? '12 UTM (1 UTA)' : `${n.toLocaleString('es-CL')} UTM`,
       value: formatCLP(
         Math.round(
@@ -430,6 +431,13 @@ export default async function CalculatorPage({ params }: CalculatorPageProps) {
           ({ id, slug, name, description, category }) => ({ id, slug, name, description, category }),
         )}
       />
+      {calculator.slug === 'calculadora-utm-clp' && (
+        <p className="mx-auto max-w-4xl px-4 py-5">
+          <Link className="font-semibold underline underline-offset-4" href="/utm/a-pesos">
+            Comparar 6,2 UTM, 12,4 UTM y otros montos en pesos mes a mes
+          </Link>
+        </p>
+      )}
       {ufTableProps && <UfConversionTable {...ufTableProps} />}
     </>
   );
