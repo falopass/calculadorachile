@@ -74,6 +74,7 @@ export default async function Page({ params }: { params: Params }) {
       organismo="el SII"
       fuentes={[fuenteUtmAnio(anio)]}
       enlaces={[
+        { href: '/utm/a-pesos', label: 'Comparar UTM a pesos por mes', description: 'Compara 1,5, 6,2 o 12,4 UTM y otros montos históricos.' },
         { href: '/calculadoras/calculadora-utm-clp', label: 'Conversor UTM a pesos', description: 'Convierte multas y montos en UTM a pesos.' },
         { href: `/uf/${anio}`, label: `UF ${anio}`, description: `Valores de la UF mes a mes en ${anio}.` },
         { href: '/calculadoras/calculadora-multas-transito', label: 'Multas de tránsito', description: 'Monto de las multas en UTM y en pesos.' },

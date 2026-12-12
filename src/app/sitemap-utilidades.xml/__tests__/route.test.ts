@@ -17,6 +17,7 @@ describe('sitemap de utilidades (PR 1)', () => {
     expect(urls).toContain(`${SITE_URL}/uf/1990`);
     expect(urls).toContain(`${SITE_URL}/uf/100-uf-a-pesos`);
     expect(urls).toContain(`${SITE_URL}/utm/2010`);
+    expect(urls).toContain(`${SITE_URL}/utm/a-pesos`);
     expect(urls).not.toContain(`${SITE_URL}/escala-de-notas/100-puntos`);
     expect(urls.some((u) => /\/escala-de-notas\/al-60-\d+-puntos$/.test(u))).toBe(false);
     expect(urls.some((u) => u.includes('/calculadoras/'))).toBe(false);

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import uf2026 from '../uf-diaria-2026.json';
+import uf2027 from '../uf-diaria-2027.json';
 import type { CurrentValues } from '@/lib/api/current-values';
 import {
   buildValuesCacheHeaders,
@@ -76,9 +78,15 @@ describe('uf-diaria y frescura America/Santiago', () => {
       variacionPct: 0.02,
     });
 
-    // 2026-12-09 es el último día publicado en uf-diaria-2026.json → 10-dic no se inventa
-    expect(getUfMananaOficial('2026-12-09')).toBeNull();
-    expect(getUfDiariaOficial('2027-01-15')).toBeNull();
+    // El SII ya publicó el 10 de diciembre. El límite cambia al ampliar la serie.
+    expect(getUfMananaOficial('2026-12-09')).toMatchObject({
+      fecha: '2026-12-10',
+      valor: 41509.95,
+    });
+    const ultima = [...uf2026.serie, ...uf2027.serie].map(({ fecha }) => fecha).sort().at(-1)!;
+    expect(getUfDiariaOficial(ultima)).not.toBeNull();
+    expect(getUfMananaOficial(ultima)).toBeNull();
+    expect(getUfDiariaOficial(sumarDiasISO(ultima, 1))).toBeNull();
   });
 
   it('rechaza store R2 del 2-dic cuando ya es 3-dic en America/Santiago (evita desfase de 24 h)', () => {
@@ -187,7 +195,7 @@ describe('uf-diaria y frescura America/Santiago', () => {
         ufValue: 41501.94,
         ufFechaISO: '2026-12-09',
         sourceLabel: 'Banco Central de Chile',
-        tomorrow: getUfMananaOficial('2026-12-09', 41501.94),
+        tomorrow: null, // La rama sin dato no depende del calendario de publicación.
       }),
     );
 

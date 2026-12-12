@@ -76,7 +76,7 @@ export default function PaginaUtilidad({
   if (faqs.length > 0) schemas.push(faqPageSchema(faqs));
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <JsonLd data={schemas} />
       <Breadcrumbs items={migas.map((m) => ({ label: m.name, href: m.path }))} />
       <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-[var(--color-primary-600)]">{eyebrow}</p>
@@ -124,7 +124,7 @@ export default function PaginaUtilidad({
           </div>
         </section>
       ) : null}
-    </main>
+    </article>
   );
 }
 
