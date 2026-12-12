@@ -94,25 +94,20 @@ export default function Header() {
         {/* Logo */}
         <Link
           href="/"
-          className="group flex min-h-11 min-w-0 max-w-[min(100%,14rem)] items-center gap-1.5 sm:max-w-none"
-          aria-label="CalculaChile - Inicio"
+          className="group flex min-h-11 min-w-0 items-center"
+          aria-label="CalculadoraChile - Inicio"
         >
           <img
-            src="/logo-calculator-icon.png"
-            alt=""
-            width={40}
-            height={40}
-            loading="eager"
+            src="/brand/logo-nav-2x.png"
+            srcSet="/brand/logo-nav-1x.png 1x, /brand/logo-nav-2x.png 2x, /brand/logo-nav-3x.png 3x"
+            alt="CalculadoraChile"
+            width={225}
+            height={44}
+            decoding="async"
+            fetchPriority="high"
             draggable={false}
-            className="h-9 w-9 shrink-0 rounded-lg transition-transform group-hover:scale-105 sm:h-10 sm:w-10"
+            className="block h-[38px] w-auto max-w-[min(225px,58vw)] object-contain transition-transform group-hover:scale-[1.02] sm:h-[44px]"
           />
-          <span
-            aria-hidden="true"
-            className="inline-flex min-w-0 items-baseline truncate font-heading text-base font-bold leading-none tracking-tight transition-transform group-hover:scale-105 min-[360px]:text-[18px] sm:text-[22px]"
-          >
-            <span className="text-[var(--foreground)]">Calculadora</span>
-            <span className="text-[var(--color-primary-500)]">Chile</span>
-          </span>
         </Link>
 
         {/* Desktop nav — barra de tabs con iconos */}
