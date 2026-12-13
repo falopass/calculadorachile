@@ -32,4 +32,17 @@ describe("Portada: enlaces hacia el clúster cesantía", () => {
     expect(popular).toContain(GUIA);
     expect(popular).toContain(SIMULADOR);
   });
+
+  it('portada: "Lo más consultado ahora" empuja las landings de bajo CTR', () => {
+    const popular = renderToStaticMarkup(createElement(PopularCalculators));
+    for (const href of [
+      '/becas-2027/beca-presidente-de-la-republica',
+      '/guias/feriados-chile-2027',
+      '/blog/sueldo-minimo-2026-calcular-liquido',
+      '/calculadoras/calculadora-ipc',
+      '/calculadoras/calculadora-promedio-notas',
+    ]) {
+      expect(popular).toContain(`href="${href}"`);
+    }
+  });
 });

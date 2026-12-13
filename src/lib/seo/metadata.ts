@@ -29,6 +29,11 @@ export interface BuildMetadataArgs {
   /** Título limpio, sin "| CalculaChile" ni separadores. */
   title: string;
   description: string;
+  /**
+   * Descripción corta (≤120) para openGraph/twitter. Si se omite, se usa
+   * `description` completa.
+   */
+  ogDescription?: string;
   /** Si se omite, hereda los del root layout. */
   keywords?: string[];
   /** OG type. Default 'website'. */
@@ -58,6 +63,7 @@ export interface BuildMetadataArgs {
  */
 export function buildPageMetadata(args: BuildMetadataArgs): Metadata {
   const description = args.description;
+  const socialDescription = args.ogDescription ?? description;
   const url = absoluteUrl(args.path);
   const ogImage = args.ogImage ?? {
     url: DEFAULT_OG_IMAGE,
@@ -77,7 +83,7 @@ export function buildPageMetadata(args: BuildMetadataArgs): Metadata {
       type: args.ogType ?? 'website',
       url,
       title: args.title,
-      description,
+      description: socialDescription,
       siteName: SITE_NAME,
       locale: 'es_CL',
       images: [
@@ -99,7 +105,7 @@ export function buildPageMetadata(args: BuildMetadataArgs): Metadata {
     twitter: {
       card: 'summary_large_image',
       title: args.title,
-      description,
+      description: socialDescription,
       images: [ogImage.url],
     },
     robots: args.noIndex

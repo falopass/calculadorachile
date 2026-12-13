@@ -41,11 +41,11 @@ function indicatorValues(date: string): CurrentValues {
 
 describe('metadata de páginas con alta impresión y bajo CTR', () => {
   it.each([
-    ['calculadora-sueldo-part-time', /Sueldo part time 20 y 30 horas/],
+    ['calculadora-sueldo-part-time', /Sueldo part time 2026: 20 h = \$[\d.]+ y 30 h = \$[\d.]+/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
     ['calculadora-uf-clp', /Convertidor UF a pesos: valor UF Chile hoy/],
-    ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo 2026: \$553\.553 bruto =/],
-    ['calculadora-iva', /Calculadora IVA 2026–27: agregar o quitar 19%/],
+    ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo Chile 2026: \$553\.553 bruto y \$[\d.]+ líquido/],
+    ['calculadora-iva', /Calculadora IVA Chile 2026: sacar, agregar o quitar 19%/],
     ['calculadora-utm-clp', /UTM \w+ 2026: \$[\d.]+ \| UTM a pesos/],
     ['calculadora-sueldo-liquido', /Calculadora sueldo líquido: \$750\.000→/],
     ['calculadora-renta-liquida', /Renta Líquida Imponible vs sueldo líquido/],
@@ -57,7 +57,11 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
     ['calculadora-vacaciones-proporcionales', /6 meses = 7,5 días/],
     ['calculadora-gratificacion-legal', /Tope de gratificación/],
     ['revision-tecnica-chile-2026-calendario-patente', /calendario por patente/],
-    ['calculadora-seguro-cesantia', /Simulador seguro de cesantía: primer giro 70%/],
+    ['calculadora-seguro-cesantia', /Simulador seguro de cesantía AFC 2026: primer giro 70%/],
+    ['calculadora-ipc', /Calculadora IPC Chile: reajusta montos con datos del INE/],
+    ['calculadora-promedio-notas', /Calcular promedio de notas: simple, ponderado y 4,0/],
+    ['todo-sobre-uf-chile', /UF en Chile: qué es, cómo se reajusta y cómo pasarla a pesos/],
+    ['como-cobrar-seguro-cesantia-afc-2026', /Cobrar seguro de cesantía AFC 2026/],
     ['calculadora-asignacion-familiar', /hasta \$22\.601\/carga/],
     ['calculadora-comparador-afp', /AFP más barata/],
   ] as const)('%s conserva su canonical e indexación', async (slug, intent) => {
@@ -85,6 +89,34 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
       `${SITE_URL}/${isCalculator ? 'calculadoras' : 'blog'}/${slug}`,
     );
     expect(metadata.robots).toMatchObject({ index: true, follow: true });
+  });
+
+  it('validador-rut usa el override de CTR y conserva canonical', async () => {
+    vi.mocked(getCurrentValues).mockRejectedValue(new Error('Sin conexión a indicadores'));
+    const metadata = await calculatorMetadata({ params: Promise.resolve({ slug: 'validador-rut' }) });
+    expect(metadata.title).toEqual({
+      absolute: 'Validar RUT y calcular dígito verificador (módulo 11)',
+    });
+    expect(metadata.description).toBe(seoOverrides['validador-rut'].seoDescription);
+    expect(metadata.openGraph?.description).toBe(seoOverrides['validador-rut'].ogDescription);
+    expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/calculadoras/validador-rut`);
+  });
+
+  it('calculadora-ipc informa el IPC 12 meses calculado desde la serie INE', () => {
+    const desc = seoOverrides['calculadora-ipc'].seoDescription;
+    expect(desc).toMatch(/IPC 12 meses a [a-z]+ \d{4}: \d+,\d%/);
+    expect(desc.length).toBeLessThanOrEqual(155);
+  });
+
+  it('todo og:description declarado en seoOverrides mide ≤ 120 caracteres', () => {
+    vi.setSystemTime(new Date('2026-12-13T12:00:00Z'));
+    const conOg = Object.entries(seoOverrides).filter(([, o]) => o.ogDescription);
+    expect(conOg.length).toBeGreaterThanOrEqual(10);
+    for (const [slug, o] of conOg) {
+      expect(o.ogDescription!.length, slug).toBeLessThanOrEqual(120);
+      expect(o.seoTitle.length, slug).toBeLessThanOrEqual(60);
+      expect(o.seoDescription.length, slug).toBeLessThanOrEqual(155);
+    }
   });
 
   it('seoOverrides de calculadora-pgu, sueldo-liquido-chile y afp-mas-barata-comisiones-chile están al día', () => {

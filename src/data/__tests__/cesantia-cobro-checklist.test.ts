@@ -13,7 +13,7 @@ describe('E-021: cómo cobrar el seguro de cesantía', () => {
     expect(article.seoTitle).toBeUndefined();
     expect(article.seoDescription).toBeUndefined();
     const o = seoOverrides['como-cobrar-seguro-cesantia-afc-2026'];
-    expect(o.seoTitle).toBe('Cómo cobrar el seguro de cesantía 2026: pasos y cuándo pagan');
+    expect(o.seoTitle).toBe('Cobrar seguro de cesantía AFC 2026: pasos y cuándo pagan');
     expect(o.seoDescription.length).toBeLessThanOrEqual(155);
   });
 

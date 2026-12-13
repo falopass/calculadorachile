@@ -50,7 +50,11 @@ export async function generateMetadata({ params }: { params: Params }) {
   return buildPageMetadata({
     path,
     title: `${s.monto.toLocaleString('es-CL')} UF a pesos chilenos${valor}`.slice(0, 60),
-    description: `Cuánto son ${s.monto.toLocaleString('es-CL')} UF en pesos chilenos hoy${uf ? ` (${fechaLargaIso(uf.fecha)})` : ''}, con la UF oficial del día y su evolución en los últimos años.`,
+    // Bonus CTR 2026-12 (GSC 28d: «15 uf» 220 imp, «cuanto es 15 uf» 47, pos. ~8): la cifra
+    // en pesos responde en la meta; sin UF vigente se mantiene la versión sin monto.
+    description: uf
+      ? `${s.monto.toLocaleString('es-CL')} UF son ${formatCLP(Math.round(uf.valor * s.monto))} hoy (${fechaLargaIso(uf.fecha)}), con la UF oficial del día. Convierte otro monto y revisa su evolución.`
+      : `Cuánto son ${s.monto.toLocaleString('es-CL')} UF en pesos chilenos hoy, con la UF oficial del día y su evolución en los últimos años.`,
     keywords: [`${s.monto} uf a pesos`, `${s.monto} uf en pesos`, `cuanto es ${s.monto} uf`],
   });
 }

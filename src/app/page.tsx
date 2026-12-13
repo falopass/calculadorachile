@@ -27,9 +27,13 @@ import { getCurrentValues } from '@/lib/api/current-values';
 export const metadata: Metadata = {
   ...buildPageMetadata({
     path: '/',
-    title: 'Calculadora online gratis: IVA, sueldo, UF y más',
+    // Bonus CTR 2026-12 (GSC 28d: «calculadora» 1.156 imp CTR 0,17 % pos. 5,1; «calcular»
+    // 406 imp): la portada tiene calculadora básica arriba; se declara en title/meta.
+    title: 'Calculadora online gratis: básica, IVA, sueldo y UF',
     description:
-      'Calculadora online gratis para Chile: IVA 19%, sueldo líquido, finiquito, UF, permiso de circulación, CAE y operaciones básicas. Actualizadas y sin registro.',
+      'Calculadora online gratis para Chile: básica en pantalla, IVA 19%, sueldo líquido, finiquito, UF, CAE y permiso de circulación. Calcula sin registro.',
+    ogDescription:
+      'Calculadora básica y calculadoras chilenas gratis: IVA, sueldo líquido, finiquito, UF y más.',
   }),
   alternates: {
     canonical: '/',
