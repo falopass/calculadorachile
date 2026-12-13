@@ -23,9 +23,9 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
   reactStrictMode: true,
-  // Limita stale-while-revalidate emitido por Next.js 15 en rutas ISR
-  // (el default es 1 año) para evitar servir indicadores atrasados.
-  expireTime: 1800,
+  // Amplía stale-while-revalidate de rutas ISR; la frescura estricta queda
+  // acotada por CDN-Cache-Control en las calculadoras live y /api/values.
+  expireTime: 86400,
 
   async headers() {
     // Matchers mutuamente excluyentes; /embed nunca hereda X-Frame-Options.
@@ -33,14 +33,26 @@ const nextConfig: NextConfig = {
       ...getWidgetSecurityHeaderRules({
         allowLocalDevelopment: process.env.NODE_ENV === 'development',
       }),
-      // Conversores con cambio diario (UF y divisas): acotar CDN-Cache-Control
-      // para evitar que Cloudflare retenga respuestas stale de OpenNext (30 días).
+      // Calculadoras con indicadores vivos: acotar CDN-Cache-Control para
+      // evitar que Cloudflare retenga respuestas stale de OpenNext (30 días).
       {
-        source: '/calculadoras/:slug(calculadora-uf-clp|calculadora-conversor-divisas)',
+        source: '/calculadoras/:slug(calculadora-uf-clp|calculadora-utm-clp|calculadora-conversor-divisas)',
         headers: [
           {
             key: 'CDN-Cache-Control',
             value: 'public, s-maxage=900, stale-while-revalidate=300',
+          },
+        ],
+      },
+      // Rutas editoriales/estáticas: HTML cacheable en el borde sin reducir
+      // la frescura estricta de las calculadoras live.
+      {
+        source:
+          '/:section(blog|guias|categoria|codigo-postal|revision-tecnica|peajes-chile|deposito-a-plazo|puntajes-de-corte)/:path*',
+        headers: [
+          {
+            key: 'CDN-Cache-Control',
+            value: 'public, s-maxage=3600, stale-while-revalidate=86400',
           },
         ],
       },

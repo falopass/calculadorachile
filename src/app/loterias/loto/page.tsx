@@ -7,7 +7,7 @@ const info = {
   description: 'Consulta el último sorteo de Loto guardado, la fecha, el comodín y los resultados anteriores. Compara los seis números de tu cartón.',
 };
 export const metadata = buildPageMetadata(info);
-export const revalidate = 300;
+export const revalidate = 1800;
 
 export default function LotoPage() {
   return <ResultadosSorteo juego="loto" info={info} />;

@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
@@ -163,11 +162,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           generen tráfico no válido en AdSense.
         */}
         {adsenseClient && <AdSenseLoader client={adsenseClient} />}
-        <Script
-          src="https://cake.utiluna.com/calculadorachile/cake/cake.js"
-          data-site="ck_d7d43786e2a302a7e9ce09a1"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );

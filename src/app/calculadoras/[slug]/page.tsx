@@ -51,10 +51,9 @@ interface CalculatorPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Regenera las páginas de calculadoras cada 15 min: los conversores
-// diarios (UF y divisas) llevan el dato vigente de Chile en el HTML
-// sin arrastrar desfases de 24 h al cruzar medianoche.
-export const revalidate = 900;
+// Regenera las páginas de calculadoras cada hora; las tres calculadoras
+// live rehidratan UF/UTM/divisas desde /api/values en el cliente.
+export const revalidate = 3600;
 
 // Generar rutas estáticas para SSG (catálogo activo: 39 calculadoras).
 export async function generateStaticParams() {
