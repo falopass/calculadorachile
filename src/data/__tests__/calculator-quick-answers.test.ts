@@ -134,6 +134,7 @@ const IDS = [
   'bono-mujer-trabajadora',
   'soap-2027',
   'escala-notas',
+  'promedio-notas',
 ];
 
 describe('getQuickAnswer', () => {

@@ -39,6 +39,7 @@ function fichaBeca(beca: BecaEstado2027) {
     title: beca.seoTitle,
     tituloVisible: `${beca.nombre} — Requisitos, montos y fechas`,
     description: beca.seoDescription,
+    ogDescription: beca.ogDescription,
     organismo: beca.organismo,
     fuentes: beca.fuentes,
     vigencia: BECAS_VIGENCIA,
@@ -115,6 +116,7 @@ export async function generateMetadata(props: Props) {
     path: ficha.path,
     title: ficha.title,
     description: ficha.description,
+    ogDescription: ficha.ogDescription,
     keywords: [
       beca.nombreCorto.toLowerCase(),
       `${beca.organismo.toLowerCase()} 2027`,
@@ -146,6 +148,18 @@ export default async function BecaEstadoDetallePage(props: Props) {
     <Pagina ficha={ficha}>
       {/* Pagina ya inyecta BreadcrumbList y WebPage; aquí sumamos FAQPage */}
       <JsonLd id={`faq-${beca.slug}`} data={faqPageSchema(beca.faq)} />
+
+      {beca.respuestaDirecta && (
+        <section
+          aria-labelledby="respuesta-directa-beca"
+          className="max-w-3xl rounded-2xl border border-blue-200 bg-blue-50/60 p-5 text-slate-900"
+        >
+          <h2 id="respuesta-directa-beca" className="text-lg font-semibold">
+            Respuesta rápida
+          </h2>
+          <p className="mt-2 leading-relaxed">{beca.respuestaDirecta}</p>
+        </section>
+      )}
 
       {/* Tarjetas de datos clave */}
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

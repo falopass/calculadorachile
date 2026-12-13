@@ -308,6 +308,8 @@ export async function generateMetadata({ params }: CalculatorPageProps): Promise
     path: `/calculadoras/${calculator.slug}`,
     title: titleClean,
     description: enrichedDesc,
+    // og:description corto solo si no hay descripción en vivo (UF/UTM).
+    ogDescription: liveDesc ? undefined : override?.ogDescription,
     modifiedTime: calculator.lastReviewed,
     ogImage: {
       url: ogImageUrl,

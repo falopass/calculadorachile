@@ -40,8 +40,15 @@ async function getPage(params: Props['params']) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { path, title, description } = await getPage(params);
-  return buildPageMetadata({ path, title, description });
+  const { comuna, path } = await getPage(params);
+  // Bonus CTR 2026-12 (GSC 28d: «codigo postal copiapo» 385 imp, «san antonio» 233,
+  // «peñalolen» 205, pos. 6,8–8, CTR < 0,5 %): el código va en el title del snippet.
+  return buildPageMetadata({
+    path,
+    title: `Código postal de ${comuna.nombre}: ${comuna.codigoPostal}`,
+    description: `El código postal de referencia de ${comuna.nombre} es ${comuna.codigoPostal}. Cópialo en un clic y busca el de tu calle y número exactos en CorreosChile.`,
+    ogDescription: `Código postal de ${comuna.nombre}: ${comuna.codigoPostal}. Cópialo en un clic.`,
+  });
 }
 
 export default async function CodigoPostalComunaPage({ params }: Props) {

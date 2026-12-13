@@ -47,6 +47,8 @@ import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIVA } from '@/lib/calculations/iva';
+import { IPC_ULTIMO_MES, variacionIpcEntreMeses } from '@/lib/values/ipc-serie';
+import { MESES_ES_CL } from '@/lib/seo/live-value-title';
 
 const TOPE_GRAT = topeGratificacion();
 const IMM_MAYO_2026_NUM = getIngresoMinimoVigente(new Date('2026-05-01T12:00:00Z')).mensual;
@@ -92,6 +94,16 @@ const LIQ_IMM_PROVIDA = liquidoInm2026('provida');
 const LIQ_IMM_UNO = liquidoInm2026('uno');
 const LIQ_IMM_HABITAT = liquidoInm2026('habitat');
 
+// IPC 12 meses al último mes publicado de la serie INE (base 2023 = 100).
+const IPC_12M = (() => {
+  const [y, m] = IPC_ULTIMO_MES.split('-').map(Number);
+  const v = variacionIpcEntreMeses(`${y - 1}-${String(m).padStart(2, '0')}`, IPC_ULTIMO_MES);
+  return {
+    mes: `${MESES_ES_CL[m - 1]} ${y}`,
+    pct: `${v.variacionRedondeadaPct.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`,
+  };
+})();
+
 /**
  * E-028 + E-053: title/meta honorarios según fecha en Chile.
  * Dic (si hay año siguiente): "Boleta de honorarios 2026-2027: retención SII".
@@ -104,7 +116,7 @@ export function seoBoletaHonorarios(date: Date = new Date()): {
   const h = contextoHonorarios(date);
   if (h.modoCambioDeAnio && h.siguiente && h.tasaSiguiente !== null) {
     return {
-      seoTitle: `Boleta de honorarios ${h.anio}-${h.siguiente}: retención SII`,
+      seoTitle: `Boleta de honorarios ${h.anio}-${h.siguiente}: retención ${formatTasa(h.tasa)} y ${formatTasa(h.tasaSiguiente)}`,
       seoDescription: `Calcula tu boleta de honorarios: retención ${formatTasa(h.tasa)} en ${h.anio} y ${formatTasa(h.tasaSiguiente)} desde el 01-01-${h.siguiente} (SII). Bruto a líquido con la tasa del año de emisión.`,
     };
   }
@@ -114,7 +126,15 @@ export function seoBoletaHonorarios(date: Date = new Date()): {
   };
 }
 
-export const seoOverrides: Record<string, { seoTitle: string; seoDescription: string }> = {
+export const seoOverrides: Record<
+  string,
+  {
+    seoTitle: string;
+    seoDescription: string;
+    /** og:description/twitter corto (≤120). Si falta, se usa seoDescription. */
+    ogDescription?: string;
+  }
+> = {
   // ══════════════════════════════════════════════════════════════════════════
   // CALCULADORAS — GSC 24 h: alta impresión / bajo CTR o pos media
   // ══════════════════════════════════════════════════════════════════════════
@@ -201,8 +221,11 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
 
   'calculadora-iva': {
-    seoTitle: 'Calculadora IVA 2026–27: agregar o quitar 19%', // 45
-    seoDescription: `IVA Chile ${IVA_100_NETO.tasaPct}% (DL 825): agrega IVA (neto × 1,19), quita IVA (bruto ÷ 1,19) o calcula solo el IVA (× 0,19). Ej: ${formatCLP(100_000)} + IVA = ${formatCLP(IVA_100_NETO.montoConIVA)}.`, // 137
+    // Bonus CTR 2026-12 (Bing 28d: «calculadora iva» 3.001 imp, «calcular iva» 2.753,
+    // «sacar iva» 270 con CTR 8,9 %): «sacar» y «Chile» al frente.
+    seoTitle: 'Calculadora IVA Chile 2026: sacar, agregar o quitar 19%', // 55
+    seoDescription: `Calcula el IVA ${IVA_100_NETO.tasaPct}% en Chile gratis: agrega IVA (neto × 1,19), quita IVA (bruto ÷ 1,19) o saca solo el impuesto. Ej: ${formatCLP(100_000)} + IVA = ${formatCLP(IVA_100_NETO.montoConIVA)}.`, // 142
+    ogDescription: `Agrega, quita o saca el IVA ${IVA_100_NETO.tasaPct}% de cualquier monto al instante: neto, bruto e IVA, gratis.`,
   },
 
   'calculadora-boleta-honorarios': {
@@ -262,6 +285,17 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
     seoTitle: 'Convertidor UF a pesos: valor UF Chile hoy',
     seoDescription:
       '¿Cuál es el valor de la UF hoy en Chile? Conversor de UF a pesos y de pesos a UF con valor oficial del día (BCCh) y tabla de 1 a 3.000 UF.',
+  },
+
+  // Bonus CTR 2026-12 (Bing 28d: «calculadora ipc» 2.860 imp, CTR 0,14 %, pos. 6,1).
+  // Antes caía al título genérico «Calculadora de IPC — Calculadora gratuita 2026».
+  'calculadora-ipc': {
+    seoTitle: 'Calculadora IPC Chile: reajusta montos con datos del INE', // 56
+    get seoDescription() {
+      return `Reajusta cualquier monto por IPC entre dos meses con la serie oficial del INE. IPC 12 meses a ${IPC_12M.mes}: ${IPC_12M.pct}. Gratis, sin registro y al instante.`;
+    },
+    ogDescription:
+      'Reajusta arriendos, deudas o sueldos por IPC entre dos meses con la serie oficial del INE.',
   },
 
   'calculadora-utm-clp': {
@@ -499,6 +533,15 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
       '¿Te subieron el arriendo? Calcula el reajuste 2026 por UF o IPC según tu contrato y verifica cuánto te corresponde pagar realmente. Con ejemplo.', // 144
   },
 
+  // Bonus CTR 2026-12 (Bing: página 5.145 imp, CTR 0,64 %; «uf» 1.903 imp y «uf chile» 342
+  // con CTR ≈ 0 %). Antes: «Todo sobre la UF en Chile: qué es y cómo se usa».
+  'todo-sobre-uf-chile': {
+    seoTitle: 'UF en Chile: qué es, cómo se reajusta y cómo pasarla a pesos', // 60
+    seoDescription:
+      'La UF es una unidad de cuenta reajustable por IPC que el Banco Central publica a diario. Qué es, cómo se calcula, para qué se usa y conversor UF a pesos.', // 153
+    ogDescription: 'Qué es la UF, cómo se reajusta por IPC y cómo convertirla a pesos chilenos al instante.',
+  },
+
   'tope-imponible-2026': {
     seoTitle: 'Tope Imponible 2026: 90 UF en AFP y Salud, calcula', // 51
     seoDescription:
@@ -592,8 +635,11 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- #3 P1: IMM mayo 2026 ---
   'sueldo-minimo-2026-calcular-liquido': {
-    seoTitle: `Sueldo mínimo 2026: ${IMM_MAYO_2026} bruto = ${LIQ_IMM_HABITAT}`,
-    seoDescription: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} brutos desde mayo (Ley 21.830). Líquido con Fonasa e indefinido: ${LIQ_IMM_PROVIDA}–${LIQ_IMM_UNO} según AFP. Valor día y hora.`,
+    // Bonus CTR 2026-12 (Bing 28d: «sueldo mínimo chile 2026» 4.605 imp, CTR 0,26 %,
+    // pos. 3,2; «sueldo minimo en chile» 1.986): «Chile» y bruto + líquido en el title.
+    seoTitle: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} bruto y ${LIQ_IMM_HABITAT} líquido`,
+    seoDescription: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} bruto desde mayo (Ley 21.830). Líquido con Fonasa: ${LIQ_IMM_PROVIDA}–${LIQ_IMM_UNO} según AFP. Calcula el tuyo y el reajuste 2027.`,
+    ogDescription: `Sueldo mínimo 2026: ${IMM_MAYO_2026} bruto (Ley 21.830). Mira cuánto te queda líquido según tu AFP.`,
   },
 
   // --- #6 P1: finiquito × IMM ---
@@ -611,9 +657,12 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
   // E-021 (brief 2026-10-29). Única fuente del title/meta: se borran seoTitle/seoDescription de articles.ts.
   'como-cobrar-seguro-cesantia-afc-2026': {
-    seoTitle: 'Cómo cobrar el seguro de cesantía 2026: pasos y cuándo pagan', // 60
+    // Bonus CTR 2026-12 (Bing 28d: «afc seguro cesantía» 619 imp, CTR 0 %, pos. 8): «AFC» al frente.
+    seoTitle: 'Cobrar seguro de cesantía AFC 2026: pasos y cuándo pagan', // 56
     seoDescription:
       'Pide el seguro en AFC desde el día siguiente al término. Si lo pides antes del día 30, el 1.er pago llega el jueves siguiente a ese día. Pasos y saldo.', // 151
+    ogDescription:
+      'Pide el seguro de cesantía en AFC desde el día siguiente al despido. Pasos, plazos y primer pago.',
   },
   // Brief "qué hacer si te despiden" (2026-10-29): title y meta hacia esa intención.
   'checklist-despues-despido-chile-2026': {
@@ -631,9 +680,13 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
 
   // --- SUELDO Y JORNADA ---
   'calculadora-sueldo-part-time': {
+    // Bonus CTR 2026-12 (GSC 28d: «cuanto gana un part time de 20/30 horas en chile»
+    // 259 + 226 imp, pos. 4,4–4,9, CTR < 1 %): la cifra responde en el title.
     get seoTitle() {
       const anio = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
-      return `Sueldo part time 20 y 30 horas ${anio}: mínimo`;
+      const pt20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
+      const pt30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
+      return `Sueldo part time ${anio}: 20 h = ${formatCLP(pt20)} y 30 h = ${formatCLP(pt30)}`;
     },
     get seoDescription() {
       const imm = getIngresoMinimoVigente();
@@ -641,6 +694,12 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
       const pt20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
       const pt30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
       return `¿Cuánto gana un part time en Chile ${anio}? Mínimo legal: 20 h ${formatCLP(pt20)} y 30 h ${formatCLP(pt30)} (base ${formatCLP(imm.mensual)} / ${JORNADA_LEGAL.actual} h). Calcula tus horas.`;
+    },
+    get ogDescription() {
+      const anio = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
+      const pt20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
+      const pt30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
+      return `Mínimo legal part time ${anio}: 20 h ${formatCLP(pt20)} y 30 h ${formatCLP(pt30)}. Calcula tu sueldo por horas.`;
     },
   },
 
@@ -661,8 +720,12 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   // --- BENEFICIOS Y SEGURIDAD SOCIAL ---
   // E-022 (brief 2026-10-29): "simulador seguro de cesantía". No cambia name ni H1.
   'calculadora-seguro-cesantia': {
-    seoTitle: 'Simulador seguro de cesantía: primer giro 70%',
+    // Bonus CTR 2026-12 (GSC 28d: «simular seguro de cesantia» 208 imp, pos. 9,1, CTR 1,4 %;
+    // «simulador afc» / «simular afc» 74 imp): «AFC» y año en el title.
+    seoTitle: 'Simulador seguro de cesantía AFC 2026: primer giro 70%', // 54
     seoDescription: `Simula tu seguro de cesantía AFC: primer giro hasta 70% indefinido (${formatCLP(FCS_PRIMER_GIRO.minimos[0])}–${formatCLP(FCS_PRIMER_GIRO.maximos[0])} FCS) o 60% plazo fijo en Fondo Solidario.`,
+    ogDescription:
+      'Simula cuánto te paga el seguro de cesantía AFC mes a mes: cuenta individual y Fondo Solidario.',
   },
 
   // E-020 (brief 2026-10-29): "si me dan 5/7/10 días de licencia cuántos me pagan".
@@ -722,6 +785,23 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
     seoTitle: 'Tope Imponible 2026–2027: 90 UF AFP y salud',
     seoDescription:
       'Calcula tu base topada con el tope imponible vigente (90 UF AFP/salud y 135,2 UF cesantía) y revisa cuándo la SP publica el ajuste 2027.',
+  },
+
+  // Bonus CTR 2026-12 (Bing: página 2.414 imp, CTR 0,54 %; «promedio de notas» 386 imp,
+  // GSC «calcular promedio de notas» 165 imp, pos. 9,4). Antes: título genérico.
+  'calculadora-promedio-notas': {
+    seoTitle: 'Calcular promedio de notas: simple, ponderado y 4,0', // 51
+    seoDescription:
+      'Calcula tu promedio de notas de 1,0 a 7,0 simple o ponderado por porcentajes y descubre qué nota necesitas para aprobar con 4,0. Gratis y al instante.', // 150
+    ogDescription: 'Promedio simple o ponderado de 1,0 a 7,0 y la nota que te falta para el 4,0.',
+  },
+
+  // Bonus CTR 2026-12 (Bing 28d: «rut verificador» 518 imp, CTR 0,39 %, pos. 6,1).
+  'validador-rut': {
+    seoTitle: 'Validar RUT y calcular dígito verificador (módulo 11)', // 53
+    seoDescription:
+      'Ingresa un RUT con o sin puntos y comprueba al instante si es válido o calcula su dígito verificador con el algoritmo módulo 11. Gratis y sin registro.', // 151
+    ogDescription: 'Valida un RUT chileno o calcula su dígito verificador al instante con el módulo 11.',
   },
 
   'calculadora-escala-notas': {
@@ -827,9 +907,13 @@ export const seoOverrides: Record<string, { seoTitle: string; seoDescription: st
   },
   // E-027: guía nueva /guias/feriados-chile-2027 (H1 = guia.title).
   'feriados-chile-2027': {
-    seoTitle: 'Feriados Chile 2027: calendario e irrenunciables', // 48
+    // Bonus CTR 2026-12 (Bing 28d: «feriados chile 2027» 2.154 imp CTR 0,37 %, «calendario
+    // 2027 chile» 1.522, «feriados 2027» 1.411, «calendario 2027 chile con feriados» 1.072).
+    seoTitle: 'Feriados Chile 2027: calendario y fines de semana largos', // 56
     seoDescription:
-      'Revisa los feriados de 2027 en Chile: fechas, día de la semana, cuáles son irrenunciables, los fines de semana largos y los feriados regionales.', // 144
+      'Calendario 2027 Chile con feriados: fechas, día de la semana, fines de semana largos e irrenunciables (1 ene, 1 may, 18-19 sep y 25 dic). Planifica aquí.', // 153
+    ogDescription:
+      'Los feriados 2027 de Chile, fines de semana largos e irrenunciables en un solo calendario.',
   },
   'preparacion-operacion-renta-2027-checklist': {
     seoTitle: 'Operación Renta 2027: checklist y documentos para el SII',

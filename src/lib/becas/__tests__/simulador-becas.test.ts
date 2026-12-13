@@ -27,13 +27,15 @@ const PERFIL_BASE_PREGRADO: PerfilBecas2027 = {
 };
 
 describe('Catálogo BECAS_ESTADO_2027', () => {
-  it('contiene exactamente 14 fichas programáticas con slugs únicos y seoTitle <= 45 caracteres', () => {
+  it('contiene exactamente 14 fichas programáticas con slugs únicos y seoTitle <= 60 caracteres', () => {
     expect(BECAS_ESTADO_2027).toHaveLength(14);
     const slugs = new Set(BECAS_ESTADO_2027.map((b) => b.slug));
     expect(slugs.size).toBe(14);
 
     for (const beca of BECAS_ESTADO_2027) {
-      expect(beca.seoTitle.length, `seoTitle muy largo en ${beca.slug}`).toBeLessThanOrEqual(45);
+      // ≤ 60: si con « | CalculaChile» supera 60, buildPageMetadata lo emite absolute.
+      expect(beca.seoTitle.length, `seoTitle muy largo en ${beca.slug}`).toBeLessThanOrEqual(60);
+      if (beca.ogDescription) expect(beca.ogDescription.length, beca.slug).toBeLessThanOrEqual(120);
       expect(beca.faq.length).toBeGreaterThanOrEqual(3);
       expect(beca.fuentes.length).toBeGreaterThanOrEqual(2);
       expect(getBecaBySlug(beca.slug)?.slug).toBe(beca.slug);

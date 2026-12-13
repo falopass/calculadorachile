@@ -3065,6 +3065,11 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
   'dias-habiles': {
     lead: 'Para contar días hábiles, excluye domingos y feriados nacionales; en el cómputo administrativo también se excluyen los sábados, mientras que en el judicial se incluyen. La calculadora no cuenta la fecha inicial y sí la final si es hábil. También permite sumar un plazo y advierte si faltan calendarios de feriados o hay feriados pendientes de confirmación. Verifica el régimen aplicable a tu trámite.',
   },
+  // Bonus CTR 2026-12: «calcular promedio de notas» (GSC) y «promedio de notas» (Bing).
+  'promedio-notas': {
+    anchorId: 'como-calcular-promedio-notas',
+    lead: 'Para calcular tu promedio de notas en Chile, suma las notas y divide por la cantidad de notas (promedio simple). Si cada evaluación vale un porcentaje distinto, multiplica cada nota por su ponderación (deben sumar 100%) y suma los resultados (promedio ponderado). La escala va de 1,0 a 7,0 y se aprueba con 4,0 (Decreto 67/2018 Mineduc).',
+  },
   'validador-rut': {
     lead: 'Para validar un RUT, ingrésalo con o sin puntos y con guion: el verificador recalcula el dígito con el algoritmo módulo 11 (factores 2 a 7 de derecha a izquierda) y lo compara con el que escribiste. Si no coincide, te muestra el dígito que corresponde y el RUT con formato estándar. Un dígito correcto solo confirma la regla matemática, no que el RUT esté asignado en el Registro Civil.',
   },

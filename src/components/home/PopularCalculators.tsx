@@ -21,6 +21,21 @@ const POPULAR_SLUGS = [
   'calculadora-descuentos',
 ] as const;
 
+/**
+ * Enlazado de empuje (bonus CTR 2026-12): landings en pos. 4–15 de GSC/Bing con
+ * cientos o miles de impresiones y CTR < 3 %. Texto ancla = consulta real.
+ */
+export const SEASONAL_LINKS: ReadonlyArray<{ href: string; label: string }> = [
+  { href: '/becas-2027/beca-presidente-de-la-republica', label: 'Beca Presidente de la República 2027' },
+  { href: '/guias/feriados-chile-2027', label: 'feriados Chile 2027' },
+  { href: '/blog/sueldo-minimo-2026-calcular-liquido', label: 'sueldo mínimo Chile 2026' },
+  { href: '/calculadoras/calculadora-sueldo-part-time', label: 'sueldo part time 20 y 30 horas' },
+  { href: '/calculadoras/calculadora-ipc', label: 'calculadora IPC' },
+  { href: '/calculadoras/calculadora-promedio-notas', label: 'promedio de notas' },
+  { href: '/calculadoras/validador-rut', label: 'validar RUT' },
+  { href: '/codigo-postal', label: 'códigos postales por comuna' },
+];
+
 const SHORT: Record<string, string> = {
   'calculadora-iva': 'IVA 19% neto/bruto',
   'calculadora-patente-comercial': 'Patente comercial',
@@ -101,6 +116,21 @@ export default function PopularCalculators() {
           <Link href="/guias/como-pagar-cotizaciones-previred" className="font-medium text-[var(--color-primary-600)] hover:underline">pagar cotizaciones en Previred</Link>,{' '}
           <Link href="/guias/como-crear-empresa-en-un-dia" className="font-medium text-[var(--color-primary-600)] hover:underline">crear empresa en un día</Link>{' '}y{' '}
           <Link href="/guias/como-vender-al-estado-mercado-publico" className="font-medium text-[var(--color-primary-600)] hover:underline">vender al Estado en Mercado Público</Link>.
+        </p>
+
+        <p className="mt-3 text-sm text-[var(--foreground-secondary)]">
+          <strong className="text-[var(--foreground)]">Lo más consultado ahora:</strong>{' '}
+          {SEASONAL_LINKS.map((link, i) => (
+            <span key={link.href}>
+              <Link
+                href={link.href}
+                className="font-medium text-[var(--color-primary-600)] hover:underline"
+              >
+                {link.label}
+              </Link>
+              {i < SEASONAL_LINKS.length - 1 ? ', ' : '.'}
+            </span>
+          ))}
         </p>
 
         <p className="mt-3 text-sm text-[var(--foreground-secondary)]">

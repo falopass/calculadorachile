@@ -17,7 +17,8 @@ const RESPUESTA =
 
 export const metadata = buildPageMetadata({
   path: PATH,
-  title: 'Escala de notas Chile: tabla de puntaje a nota',
+  // Bonus CTR 2026-12 (Bing 28d: «escala de notas 60%» 1.142 imp, CTR 0,18 %, pos. 7).
+  title: 'Escala de notas 60%: tabla de puntaje a nota (1,0 a 7,0)',
   description:
     'Genera la escala de notas de 1,0 a 7,0 con cualquier puntaje y exigencia (50%, 60%, 70%). Tabla completa, puntaje para el 4,0 y descarga en Excel.',
   keywords: ['escala de notas', 'escala de notas 60%', 'tabla de notas', 'puntaje a nota', 'escala de notas chile'],

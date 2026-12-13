@@ -62,6 +62,7 @@ export async function generateMetadata({ params }: BlogArticlePageProps): Promis
     title: seoOverrides[article.slug]?.seoTitle ?? article.seoTitle ?? article.title,
     description:
       seoOverrides[article.slug]?.seoDescription ?? article.seoDescription ?? article.description,
+    ogDescription: seoOverrides[article.slug]?.ogDescription,
     ogType: 'article',
     publishedTime: article.date,
     modifiedTime: article.updatedAt ?? article.date,
