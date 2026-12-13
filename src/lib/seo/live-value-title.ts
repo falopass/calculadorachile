@@ -141,8 +141,9 @@ export function buildLiveValueTitle(
   }
   const fecha = `${String(parts.day).padStart(2, '0')}-${String(parts.month).padStart(2, '0')}-${parts.year}`;
   if (kind === 'uf') {
-    const label = fecha === formatDDMMYYYY(now) ? 'Valor UF hoy' : 'Valor UF';
-    return `${label}: ${formatCLP2(value)} (${fecha}) | 1 UF a pesos`;
+    const hoy = fecha === formatDDMMYYYY(now);
+    const label = hoy ? 'Valor UF hoy' : 'Valor UF';
+    return `${label}: ${formatCLP2(value)} (${fecha}) | 1 UF a pesos${hoy ? '' : ' (CLP)'}`;
   }
   return `Dólar hoy ${fecha}: ${formatCLP2(value)} | Dólar a pesos`;
 }
@@ -168,7 +169,7 @@ export function buildLiveValueDescription(
   }
   if (kind === 'uf') {
     const fecha = `${String(parts.day).padStart(2, '0')}-${String(parts.month).padStart(2, '0')}-${parts.year}`;
-    return `1 UF a pesos chilenos (${fecha}): ${formatCLP2(value)}. Convierte UF a pesos o pesos a UF con valor oficial y tabla de 1 a 6.500 UF.`;
+    return `1 UF a pesos chilenos (${fecha}): ${formatCLP2(value)}. Convierte UF a pesos o pesos a UF y consulta la tabla de 1 a 6.500 UF para arriendos y dividendos.`;
   }
   return null;
 }

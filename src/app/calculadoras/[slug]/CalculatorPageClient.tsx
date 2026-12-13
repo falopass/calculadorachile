@@ -309,8 +309,11 @@ export default function CalculatorPageClient({
             </div>
           )}
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full text-sm">
-              <caption className="caption-bottom pt-3 text-left text-xs text-[var(--foreground-muted)]">
+            <table aria-labelledby="respuesta-tabla" className="w-full text-sm">
+              <caption
+                id="respuesta-tabla"
+                className="caption-bottom pt-3 text-left text-xs text-[var(--foreground-muted)]"
+              >
                 {quickAnswer.topTable.caption}
               </caption>
               <thead>
@@ -388,10 +391,16 @@ export default function CalculatorPageClient({
             )}{' '}
             · actualizado {liveValue.date}
           </p>
-          <table className="mt-4 w-full text-sm">
-            <caption className="sr-only">
+          <table aria-labelledby="indicador-tabla" className="mt-4 w-full text-sm">
+            <caption id="indicador-tabla" className="sr-only">
               Equivalencias calculadas con el valor vigente del indicador.
             </caption>
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">Monto original</th>
+                <th scope="col">Equivalencia</th>
+              </tr>
+            </thead>
             <tbody>
               {liveValue.rows.map((row) => (
                 <tr key={row.label} className="border-b border-[var(--border)] last:border-0">
@@ -423,8 +432,14 @@ export default function CalculatorPageClient({
             {quickAnswer.example.title ?? 'Ejemplos calculados'}
           </h2>
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[28rem] text-sm">
-              <caption className="caption-bottom pt-3 text-left text-xs text-[var(--foreground-muted)]">
+            <table
+              aria-labelledby="ejemplos-tabla"
+              className={quickAnswer.example.headers.length > 3 ? 'w-full min-w-[28rem] text-sm' : 'w-full text-sm'}
+            >
+              <caption
+                id="ejemplos-tabla"
+                className="caption-bottom pt-3 text-left text-xs text-[var(--foreground-muted)]"
+              >
                 {quickAnswer.example.caption}
               </caption>
               <thead>

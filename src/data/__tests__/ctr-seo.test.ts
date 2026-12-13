@@ -55,7 +55,11 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
   it.each([
     ['calculadora-sueldo-part-time', /Sueldo part time 2026: 20 h = \$[\d.]+ y 30 h = \$[\d.]+/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
-    ['calculadora-uf-clp', /Convertidor UF a pesos: valor UF Chile hoy/],
+    ['calculadora-uf-clp', /Convertidor UF a pesos chilenos/],
+    ['calculadora-horas', /horas trabajadas/],
+    ['calculadora-porcentaje', /porcentaje/],
+    ['calculadora-cuenta-luz', /cuenta de luz/],
+    ['calculadora-patente-comercial', /Patente comercial/],
     ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo Chile 2026: \$553\.553 bruto y \$[\d.]+ líquido/],
     ['calculadora-iva', /Calculadora IVA Chile 2026: sacar, agregar o quitar 19%/],
     ['calculadora-utm-clp', /UTM \w+ 2026: \$[\d.]+ \| UTM a pesos/],
@@ -89,6 +93,11 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
         : `${metadata.title} | ${SITE_NAME}`;
 
     expect(title).toMatch(intent);
+    if (['calculadora-licencia-medica', 'calculadora-uf-clp', 'calculadora-horas',
+      'calculadora-porcentaje', 'calculadora-cuenta-luz', 'calculadora-patente-comercial'].includes(slug)) {
+      expect(title?.length).toBeGreaterThanOrEqual(50);
+      expect(metadata.description?.length).toBeGreaterThanOrEqual(135);
+    }
     expect(title?.length).toBeLessThanOrEqual(60);
     if (slug === 'calculadora-utm-clp') {
       expect(metadata.description).toContain('1 UTM en');
@@ -161,7 +170,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
 describe('metadata de indicadores en vivo', () => {
   it.each([
     ['2026-11-19T03:00:00Z', 'Valor UF hoy: $40.901,94 (19-11-2026) | 1 UF a pesos'],
-    ['2026-11-19T02:59:59Z', 'Valor UF: $40.901,94 (18-11-2026) | 1 UF a pesos'],
+    ['2026-11-19T02:59:59Z', 'Valor UF: $40.901,94 (18-11-2026) | 1 UF a pesos (CLP)'],
   ])('UF observada a las %s se etiqueta según el día de Santiago', async (date, title) => {
     vi.setSystemTime(new Date('2026-11-19T03:05:00Z'));
     vi.mocked(getCurrentValues).mockResolvedValue(indicatorValues(date));
@@ -172,6 +181,7 @@ describe('metadata de indicadores en vivo', () => {
     expect(metadata.title).toEqual({ absolute: title });
     expect(metadata.description).toContain('1 UF a pesos chilenos');
     expect(metadata.description).toContain('$40.901,94');
+    expect(metadata.description?.length).toBeGreaterThanOrEqual(135);
     expect(metadata.description?.length).toBeLessThanOrEqual(155);
   });
 

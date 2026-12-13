@@ -233,8 +233,11 @@ export default function UfConversionTable({
           </p>
 
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[24rem] text-sm">
-              <caption className="caption-bottom pt-3 text-left text-xs text-[var(--foreground-muted)]">
+            <table aria-labelledby="conversion-uf-tabla" className="w-full min-w-[24rem] text-sm">
+              <caption
+                id="conversion-uf-tabla"
+                className="caption-bottom pt-3 text-left text-xs text-[var(--foreground-muted)]"
+              >
                 Conversión referencial de UF a pesos chilenos (CLP) vigente al {fechaHoyLabel}{' '}
                 (America/Santiago). Fuente: {sourceLabel}.
               </caption>

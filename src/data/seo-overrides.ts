@@ -284,7 +284,7 @@ export const seoOverrides: Record<
 
   // --- EMPRESAS Y PYMES ---
   'calculadora-patente-comercial': {
-    seoTitle: 'Patente comercial 2026: cómo se calcula y cuánto pagar', // 54
+    seoTitle: 'Patente comercial en Chile: cálculo anual y cuotas 2026',
     seoDescription:
       'Calcula tu patente comercial o municipal: 2,5 a 5 por mil del capital propio, mínimo 1 UTM y máximo 8.000 UTM al año. Cuotas de enero y julio.', // 142
   },
@@ -303,9 +303,10 @@ export const seoOverrides: Record<
 
   // --- CONVERSIONES E INDICADORES ECONÓMICOS ---
   'calculadora-uf-clp': {
-    seoTitle: 'Convertidor UF a pesos: valor UF Chile hoy',
+    seoTitle: 'Convertidor UF a pesos chilenos: tabla y cálculo inverso',
     seoDescription:
-      '¿Cuál es el valor de la UF hoy en Chile? Conversor de UF a pesos y de pesos a UF con valor oficial del día (BCCh) y tabla de 1 a 6.500 UF.',
+      'Convierte UF a pesos chilenos o pesos a UF. Revisa el valor de referencia y la tabla de 1 a 6.500 UF para estimar tu arriendo o dividendo en Chile.',
+    ogDescription: 'Conversor de UF a pesos y de pesos a UF con tabla de equivalencias en Chile.',
   },
 
   // Bonus CTR 2026-12 (Bing 28d: «calculadora ipc» 2.860 imp, CTR 0,14 %, pos. 6,1).
@@ -535,10 +536,25 @@ export const seoOverrides: Record<
   },
 
   // --- HOGAR Y SERVICIOS ---
-  'calculadora-cuenta-luz': {
-    seoTitle: 'Cuenta de Luz 2026: calcula tu consumo en kWh y CLP', // 51
+  'calculadora-horas': {
+    seoTitle: 'Calculadora de horas trabajadas y minutos con colación',
     seoDescription:
-      'Estima tu boleta de luz en Chile 2026 con tarifas actualizadas: consumo en kWh, cargo fijo, descongelamiento y subsidio eléctrico.', // 131
+      'Suma horas y minutos o calcula las horas trabajadas entre entrada y salida. Descuenta la colación y compara turnos de día y de noche en Chile.',
+    ogDescription: 'Calcula horas y minutos por turno, con colación y cruces de medianoche.',
+  },
+
+  'calculadora-porcentaje': {
+    seoTitle: 'Calculadora de porcentaje: descuentos y aumentos en Chile',
+    seoDescription:
+      'Calcula el porcentaje de un monto en pesos chilenos, el precio final con descuento o aumento y la variación entre dos precios. Incluye ejemplos.',
+    ogDescription: 'Calcula porcentajes, ahorro y precio final en pesos chilenos.',
+  },
+
+  'calculadora-cuenta-luz': {
+    seoTitle: 'Calculadora de cuenta de luz en Chile: de kWh a pesos',
+    seoDescription:
+      'Estima tu cuenta de luz en Chile según el consumo mensual en kWh, la zona y la tarifa. Compara ejemplos BT1 con cargo fijo, energía e IVA en pesos.',
+    ogDescription: 'De kWh a pesos: estima la cuenta de luz por zona y tarifa, con cargo fijo e IVA.',
   },
 
   'calculadora-intereses-mora': {
@@ -780,8 +796,9 @@ export const seoOverrides: Record<
       'Calcula las fechas de tu prenatal, postnatal y postnatal parental. Estima el monto del subsidio maternal en pesos según las reglas de la SUSESO.',
   },
   'calculadora-licencia-medica': {
-    seoTitle: 'Licencia médica 2026: ¿cuántos días me pagan?',
-    seoDescription: `Regla de carencia: 1 a 3 días no se pagan; con 5 días pagan ${LICENCIA_5_PAGADOS}, con 7 días pagan ${LICENCIA_7_PAGADOS} y con 11 o más pagan todos desde el día 1. Calcula tu monto.`,
+    seoTitle: 'Licencia médica en Chile 2026: ¿cuántos días me pagan?',
+    seoDescription: `En una licencia común aislada de 5 días te pagan ${LICENCIA_5_PAGADOS}; de 7 días, ${LICENCIA_7_PAGADOS}. Desde 11 días se paga desde el primer día. Estima tu subsidio en pesos chilenos.`,
+    ogDescription: 'Calcula cuántos días de licencia común te pagan y estima el subsidio en Chile.',
   },
 
   'calculadora-aporte-familiar-permanente': {

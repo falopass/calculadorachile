@@ -167,7 +167,7 @@ describe('buildLiveValueTitle', () => {
       new Date('2026-09-23T02:00:00.000Z'),
       NOW,
     );
-    expect(title).toBe('Valor UF: $40.901,94 (22-09-2026) | 1 UF a pesos');
+    expect(title).toBe('Valor UF: $40.901,94 (22-09-2026) | 1 UF a pesos (CLP)');
   });
 
   it('dólar: fecha dd-mm-aaaa y dos decimales es-CL', () => {
