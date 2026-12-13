@@ -1274,8 +1274,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           },
         ],
         ...withLinks([
-          'Para calcular tu sueldo líquido 2026 en Chile, descuenta del bruto imponible 10% de AFP más su comisión, 7% de salud, 0,6% de seguro de cesantía en contrato indefinido e impuesto único si aplica. No uses un porcentaje fijo; si tu Isapre está en UF, ',
-          { text: 'convierte UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
+          'Para calcular tu sueldo líquido 2026 en Chile, descuenta del bruto imponible 10% de AFP más su comisión, 7% de salud (o el plan Isapre si supera el 7% con tope imponible), 0,6% de seguro de cesantía en contrato indefinido e impuesto único si aplica. No uses un porcentaje fijo; ',
+          { text: 'convierte tu plan UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
           '.',
         ]),
         topTable: {

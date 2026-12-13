@@ -15,6 +15,7 @@
 // Rich Results Test.
 // ============================================
 
+import React from 'react';
 import { serializeSchema } from '@/lib/seo/schema';
 
 interface JsonLdProps {
