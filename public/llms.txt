@@ -88,7 +88,7 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 - [Capacidad de crédito hipotecario](https://calculadorachile.cl/calculadoras/calculadora-capacidad-credito-hipotecario): crédito máximo en UF según sueldo, otras deudas y porcentaje dividendo/renta editable.
 - [Contribuciones de bienes raíces](https://calculadorachile.cl/calculadoras/calculadora-contribuciones): cuota según avalúo fiscal y reglas SII.
 - [Reajuste de arriendo](https://calculadorachile.cl/calculadoras/calculadora-reajuste-arriendo): reajuste de arriendo en pesos con la serie oficial del IPC (INE) o equivalencia en UF sin doble reajuste (Ley 18.101 / 21.461).
-- [Costo de notaría en compraventa](https://calculadorachile.cl/calculadoras/calculadora-costo-notaria): arancel notarial, derechos del Conservador e impuesto de timbres (compraventa exenta; hipoteca 0,8% anual según DL 3.475).
+- [Costo de notaría en compraventa](https://calculadorachile.cl/calculadoras/calculadora-costo-notaria): arancel notarial, derechos del Conservador e impuesto de timbres (compraventa exenta; hipoteca 0,066%/mes con tope total de 0,8% por operación en plazos ≥12 meses, DL 3.475).
 - [Subsidio habitacional](https://calculadorachile.cl/calculadoras/calculadora-subsidio-habitacional): monto referencial en UF de DS49, DS01 y DS19 según tramo RSH y ahorro.
 - [Subsidio de arriendo](https://calculadorachile.cl/calculadoras/calculadora-subsidio-arriendo): aporte mensual del llamado regular o del especial para personas mayores y con discapacidad.
 

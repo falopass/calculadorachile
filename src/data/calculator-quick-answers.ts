@@ -3245,7 +3245,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       }[] = [
         { label: 'Compraventa $80.000.000', valorPropiedad: 80_000_000, tipo: 'compraventa' },
         { label: 'Compraventa $150.000.000', valorPropiedad: 150_000_000, tipo: 'compraventa' },
-        { label: 'Mutuo hipotecario $100.000.000', valorPropiedad: 100_000_000, tipo: 'hipoteca' },
+        { label: 'Mutuo hipotecario ≥12 meses ($100.000.000)', valorPropiedad: 100_000_000, tipo: 'hipoteca' },
         { label: 'Donación $100.000.000', valorPropiedad: 100_000_000, tipo: 'donacion' },
       ];
       const rows = escenarios.map(({ label, valorPropiedad, tipo }) => {
@@ -3265,7 +3265,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           { text: 'Decreto 872', href: BCN_DECRETO_872_URL },
           ' y ',
           { text: 'Ley 21.772', href: BCN_LEY_21772_URL },
-          `), los derechos del Conservador de Bienes Raíces (${formatPercentage(ARANCEL_NOTARIOS.derechos_registrales_tasa, 1)}) y, solo en mutuos hipotecarios, el impuesto de timbres (${formatPercentage(ARANCEL_NOTARIOS.timbres_hipoteca_anual, 1)} anual, DL 3.475; la compraventa está exenta). Si la propiedad está pactada en UF, primero `,
+          `), los derechos del Conservador de Bienes Raíces (${formatPercentage(ARANCEL_NOTARIOS.derechos_registrales_tasa, 1)}) y, solo en mutuos hipotecarios, el impuesto de timbres (0,066% mensual con tope total de ${formatPercentage(ARANCEL_NOTARIOS.timbres_hipoteca_anual, 1)} del capital por operación en plazos ≥12 meses, DL 3.475; la compraventa está exenta). Si la propiedad está pactada en UF, primero `,
           { text: 'convierte UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
           ' y revisa tu ',
           { text: 'crédito hipotecario', href: '/calculadoras/calculadora-credito-hipotecario' },
@@ -3274,7 +3274,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         example: {
           title: 'Ejemplos de costos de notaría, Conservador y timbres en Chile',
           caption:
-            'Estimación referencial sin recargo por notaría adicional ni copias extra. En compraventa aplica tasa progresiva (0,5% hasta $500 millones) y exención de impuesto de timbres (DL 3.475 art. 24 N°6); en hipoteca se suma 0,8% anual de timbres.',
+            'Estimación referencial sin recargo por notaría adicional ni copias extra. En compraventa aplica tasa progresiva (0,5% hasta $500 millones) y exención de timbres (DL 3.475 art. 24 N°6); en hipoteca a ≥12 meses aplica el tope total de 0,8% por operación (0,066% mensual en plazos menores).',
           headers: ['Trámite y valor', 'Notaría', 'Conservador', 'Timbres DL 3.475', 'Total estimado'],
           rows,
         },

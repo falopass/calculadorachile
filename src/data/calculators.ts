@@ -3189,7 +3189,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué es el impuesto de timbres y estampillas?',
         answer:
-          'El impuesto de timbres y estampillas (DL 3.475) grava operaciones de crédito de dinero, como un mutuo hipotecario (0,066% mensual con tope de 0,8% anual en el art. 1 N°3). La compraventa de inmuebles en sí está exenta según el art. 24 N°6 del DL 3.475.',
+          'El impuesto de timbres y estampillas (DL 3.475 art. 1 N°3) grava por única vez operaciones de crédito de dinero, como un mutuo hipotecario: 0,066% por mes o fracción del plazo con tope total de 0,8% del capital (alcanzado desde 12 meses). La compraventa de inmuebles está exenta según el art. 24 N°6 del DL 3.475.',
       },
       {
         question: '¿Puedo elegir cualquier notaría?',
