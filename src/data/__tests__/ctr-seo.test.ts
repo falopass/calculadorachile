@@ -362,3 +362,54 @@ describe('metadata CTR Bonus Ronda 2 (diciembre 2026)', () => {
     expect(qa!.lead).toContain('comisión');
   });
 });
+
+describe('metadata SEO Ronda 6 (ola 4, segundo bloque GSC)', () => {
+  it.each([
+    ['calculadora-costo-notaria', /Costos de notaría en Chile 2026/],
+    ['calculadora-fechas', /días entre fechas/],
+    ['calculadora-valor-hora-trabajo', /Valor hora de trabajo Chile 2026/],
+    ['calculadora-costo-viaje', /Costo de viaje en auto Chile 2026/],
+    ['calculadora-credito-automotriz', /Simulador de crédito automotriz 2026/],
+    ['calculadora-nota-para-aprobar', /Qué nota necesito en el examen para aprobar con 4,0/],
+    ['calculadora-gratificacion-legal', /Tope de gratificación legal 2026/],
+    ['calculadora-vacaciones-proporcionales', /Vacaciones proporcionales Chile: 6 meses = 7,5 días/],
+    ['calculadora-asignacion-familiar', /Asignación familiar 2026 Chile: hasta \$22\.601\/carga/],
+    ['calculadora-reajuste-arriendo', /Reajuste de arriendo Chile 2026/],
+    ['calculadora-pension-alimenticia', /Pensión alimenticia Chile 2026/],
+  ] as const)('calculadora %s cumple longitudes CTR (50–60 / 135–155 / OG ≤ 120)', async (slug, intent) => {
+    vi.setSystemTime(new Date('2026-12-13T15:00:00Z'));
+    vi.mocked(getCurrentValues).mockRejectedValue(new Error('Sin conexión a indicadores'));
+    const metadata = await calculatorMetadata({ params: Promise.resolve({ slug }) });
+    const title =
+      typeof metadata.title === 'object' && metadata.title && 'absolute' in metadata.title
+        ? metadata.title.absolute
+        : `${metadata.title} | ${SITE_NAME}`;
+
+    expect(title).toMatch(intent);
+    expect(title?.length).toBeGreaterThanOrEqual(50);
+    expect(title?.length).toBeLessThanOrEqual(60);
+    expect(metadata.description).toBe(seoOverrides[slug].seoDescription);
+    expect(metadata.description?.length).toBeGreaterThanOrEqual(135);
+    expect(metadata.description?.length).toBeLessThanOrEqual(155);
+    expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/calculadoras/${slug}`);
+    expect(metadata.robots).toMatchObject({ index: true, follow: true });
+    expect(seoOverrides[slug].ogDescription!.length).toBeLessThanOrEqual(120);
+  });
+
+  it('guía hogar-servicios-basicos-chile cumple longitudes CTR y canonical', () => {
+    const override = seoOverrides['hogar-servicios-basicos-chile'];
+    expect(override.seoTitle).toMatch(/Servicios básicos en Chile 2026/);
+    expect(override.seoTitle.length).toBeGreaterThanOrEqual(50);
+    expect(override.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(override.seoDescription.length).toBeGreaterThanOrEqual(135);
+    expect(override.seoDescription.length).toBeLessThanOrEqual(155);
+    expect(override.ogDescription!.length).toBeLessThanOrEqual(120);
+    const metadata = buildPageMetadata({
+      path: '/guias/hogar-servicios-basicos-chile',
+      title: override.seoTitle,
+      description: override.seoDescription,
+      ogDescription: override.ogDescription,
+    });
+    expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/guias/hogar-servicios-basicos-chile`);
+  });
+});

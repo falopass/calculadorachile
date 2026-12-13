@@ -2,7 +2,7 @@
 
 > CalculaChile es un sitio chileno de calculadoras laborales, tributarias, previsionales y financieras. Cada cálculo muestra sus supuestos y cita fuentes oficiales: Banco Central de Chile, SII, Dirección del Trabajo, SUSESO, IPS / ChileAtiende, MINVU y Superintendencia de Pensiones. Los indicadores (UF, UTM, dólar observado) se muestran en su valor vigente.
 >
-> Revisión editorial: 29 de noviembre de 2026.
+> Revisión editorial: 13 de diciembre de 2026.
 
 ## Calculadoras principales
 
@@ -17,7 +17,7 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 - [Factor hora extra](https://calculadorachile.cl/calculadoras/calculadora-factor-hora-extra): factor legal sueldo × 0,0083333 con jornada de 42 horas.
 - [Tope imponible 90 UF](https://calculadorachile.cl/calculadoras/calculadora-tope-imponible-90-uf): base de cotización topada de AFP, salud y seguro de cesantía.
 - [Semana corrida](https://calculadorachile.cl/calculadoras/calculadora-semana-corrida): pago de domingos y festivos con remuneración variable diaria (art. 45 del Código del Trabajo).
-- [Valor hora de trabajo](https://calculadorachile.cl/calculadoras/calculadora-valor-hora-trabajo): valor del día y de la hora ordinaria desde el sueldo mensual con la fórmula de la Dirección del Trabajo.
+- [Valor hora de trabajo](https://calculadorachile.cl/calculadoras/calculadora-valor-hora-trabajo): valor del día (sueldo ÷ 30), de la hora ordinaria y de la hora extra (+50%) desde el sueldo bruto con la fórmula de la Dirección del Trabajo (40, 42, 44 o 45 horas).
 - [Trabajo en feriado o domingo](https://calculadorachile.cl/calculadoras/calculadora-trabajo-en-feriado): pago con recargo del 50% (art. 32) o compensación en descanso según el caso.
 
 ### Beneficios laborales y término de contrato
@@ -59,8 +59,9 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 
 - [Dólar hoy y dólares a pesos chilenos](https://calculadorachile.cl/dolares-a-pesos-chilenos): dólar observado actualizado, tabla rápida, conversor e historial reciente.
 - [Calculadora científica online](https://calculadorachile.cl/calculadora-cientifica): potencias, raíces, logaritmos y trigonometría gratis en el navegador.
-- [Calculadora de días entre fechas](https://calculadorachile.cl/calculadoras/calculadora-fechas): días corridos, meses calendario y proyección de fechas.
+- [Calculadora de días entre fechas](https://calculadorachile.cl/calculadoras/calculadora-fechas): días corridos entre dos fechas, semanas, lunes a viernes, meses calendario reales y proyección sumando o restando días.
 - [Calculadora de horas y minutos](https://calculadorachile.cl/calculadoras/calculadora-horas): suma de horas y horas trabajadas con descanso.
+- [Calculadora de porcentaje](https://calculadorachile.cl/calculadoras/calculadora-porcentaje): porcentaje de un monto, descuentos, aumentos y variación porcentual en pesos chilenos.
 - [Calculadora de descuentos](https://calculadorachile.cl/calculadoras/calculadora-descuentos): precio final, ahorro y descuentos sucesivos.
 - [Calculadora IMC](https://calculadorachile.cl/calculadoras/calculadora-imc): índice de masa corporal adulto con rangos OMS.
 - [Calculadora de notas con porcentajes](https://calculadorachile.cl/calculadoras/calculadora-notas-con-porcentajes): promedio ponderado y nota necesaria.
@@ -86,23 +87,23 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 - [Crédito hipotecario](https://calculadorachile.cl/calculadoras/calculadora-credito-hipotecario): dividendo en UF y pesos con amortización francesa.
 - [Capacidad de crédito hipotecario](https://calculadorachile.cl/calculadoras/calculadora-capacidad-credito-hipotecario): crédito máximo en UF según sueldo, otras deudas y porcentaje dividendo/renta editable.
 - [Contribuciones de bienes raíces](https://calculadorachile.cl/calculadoras/calculadora-contribuciones): cuota según avalúo fiscal y reglas SII.
-- [Reajuste de arriendo](https://calculadorachile.cl/calculadoras/calculadora-reajuste-arriendo): reajuste del arriendo por variación de la UF o del IPC.
-- [Costo de notaría en compraventa](https://calculadorachile.cl/calculadoras/calculadora-costo-notaria): notaría, derechos del Conservador e impuestos al comprar un inmueble.
+- [Reajuste de arriendo](https://calculadorachile.cl/calculadoras/calculadora-reajuste-arriendo): reajuste de arriendo en pesos con la serie oficial del IPC (INE) o equivalencia en UF sin doble reajuste (Ley 18.101 / 21.461).
+- [Costo de notaría en compraventa](https://calculadorachile.cl/calculadoras/calculadora-costo-notaria): arancel notarial, derechos del Conservador e impuesto de timbres (compraventa exenta; hipoteca 0,066%/mes con tope total de 0,8% por operación en plazos ≥12 meses, DL 3.475).
 - [Subsidio habitacional](https://calculadorachile.cl/calculadoras/calculadora-subsidio-habitacional): monto referencial en UF de DS49, DS01 y DS19 según tramo RSH y ahorro.
 - [Subsidio de arriendo](https://calculadorachile.cl/calculadoras/calculadora-subsidio-arriendo): aporte mensual del llamado regular o del especial para personas mayores y con discapacidad.
 
 ### Vehículos
 
 - [Permiso de circulación](https://calculadorachile.cl/calculadoras/calculadora-permiso-circulacion): estimación según tasación fiscal y escala SII.
-- [Crédito automotriz](https://calculadorachile.cl/calculadoras/calculadora-credito-automotriz): cuota, pie, intereses y costo total de un crédito para auto.
+- [Crédito automotriz](https://calculadorachile.cl/calculadoras/calculadora-credito-automotriz): cuota mensual con amortización francesa, pie, intereses, costo total y CAE aproximada de un crédito para auto.
 - [Multas y partes de tránsito en UTM](https://calculadorachile.cl/calculadoras/calculadora-multas-transito): rangos legales en UTM y pesos (Ley 18.290, TAG Art. 114, exceso >60 km/h o monto exacto en UTM del parte), con descuento 25% por pronto pago (Ley 18.287 Art. 22) y reincidencia.
 - [Tabla de multas y partes en UTM hoy](https://calculadorachile.cl/utm/multas-y-partes): escala oficial de 0,2 a 10 UTM convertida a pesos chilenos con la UTM vigente del SII, tabla rápida por monto en UTM y catálogo de infracciones frecuentes con rebaja del 25%.
-- [Costo de viaje en auto](https://calculadorachile.cl/calculadoras/calculadora-costo-viaje): combustible y peajes según distancia y rendimiento, total y por pasajero.
+- [Costo de viaje en auto](https://calculadorachile.cl/calculadoras/calculadora-costo-viaje): bencina y peajes troncales con rutas MOP 2026 (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza), total y por pasajero.
 
 ### Familia
 
-- [Pensión alimenticia](https://calculadorachile.cl/calculadoras/calculadora-pension-alimenticia): piso legal para menores y límite general de ingresos.
-- [Asignación familiar](https://calculadorachile.cl/calculadoras/calculadora-asignacion-familiar): tramos y monto por carga acreditada.
+- [Pensión alimenticia](https://calculadorachile.cl/calculadoras/calculadora-pension-alimenticia): piso legal para menores (40% o 30% del IMM) y límite general de 50% de ingresos según la Ley 14.908.
+- [Asignación familiar](https://calculadorachile.cl/calculadoras/calculadora-asignacion-familiar): tramos A, B, C y D y monto por carga reconocida según la Ley 21.830.
 - [Subsidio Familiar (SUF)](https://calculadorachile.cl/calculadoras/calculadora-subsidio-familiar-suf): monto por carga acreditada y por persona con discapacidad.
 - [Bono $30.000 por hijo](https://calculadorachile.cl/calculadoras/calculadora-bono-30-mil-por-hijo): bono único por cada niño o niña (Ley 21.840).
 - [Bono Bodas de Oro](https://calculadorachile.cl/calculadoras/calculadora-bono-bodas-oro): requisitos y monto por cónyuge (Ley 20.506).
@@ -115,6 +116,7 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 - [Puntaje ponderado PAES](https://calculadorachile.cl/calculadoras/calculadora-puntaje-ponderado-paes): ponderado con PAES, NEM y ranking según las ponderaciones de tu carrera.
 - [Puntaje NEM y ranking](https://calculadorachile.cl/calculadoras/calculadora-puntaje-nem-ranking): conversión del promedio de enseñanza media a puntaje con la tabla del DEMRE.
 - [Promedio de notas](https://calculadorachile.cl/calculadoras/calculadora-promedio-notas): promedio simple o ponderado de 1,0 a 7,0 y nota necesaria para aprobar.
+- [Nota necesaria en el examen para aprobar](https://calculadorachile.cl/calculadoras/calculadora-nota-para-aprobar): nota mínima en el examen final para aprobar con 4,0 en escala chilena de 1,0 a 7,0 (con o sin redondeo 3,95).
 - [Escala de notas](https://calculadorachile.cl/calculadoras/calculadora-escala-notas): puntaje a nota de 1,0 a 7,0 con la exigencia que elijas.
 
 ### Hogar
@@ -158,7 +160,7 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 - [Vehículos](https://calculadorachile.cl/guias/vehiculos-chile-permiso-multas): permiso de circulación, SOAP, multas y TAG.
 - [Pensión de alimentos y beneficios familiares](https://calculadorachile.cl/guias/familia-pension-alimenticia-chile): mediación, cobranza, Registro de Deudores y asignación familiar.
 - [Crédito CAE](https://calculadorachile.cl/guias/credito-cae-educacion-chile): financiamiento, pago, rebaja al 10% de la renta y suspensión por cesantía.
-- [Hogar y servicios básicos](https://calculadorachile.cl/guias/hogar-servicios-basicos-chile): luz, agua, gas, gastos comunes y reajuste de arriendo.
+- [Hogar y servicios básicos](https://calculadorachile.cl/guias/hogar-servicios-basicos-chile): cuenta de la luz BT1, agua potable y subsidio, gas, gastos comunes (Ley 21.442), contribuciones y reajuste de arriendo.
 
 ## Metodología y datos
 

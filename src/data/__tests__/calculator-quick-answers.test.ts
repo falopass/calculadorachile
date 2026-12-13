@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, it, expect, vi } from 'vitest';
@@ -20,6 +21,10 @@ import {
 import { formatCLP, formatUF } from '@/lib/formatters';
 import { calculators } from '../calculators';
 import { calculatePensionAlimenticia } from '@/lib/calculations/pension-alimenticia';
+import { calculateCostoNotaria } from '@/lib/calculations/costo-notaria';
+import { calculateReajusteArriendo } from '@/lib/calculations/reajuste-arriendo';
+import { calculateValorHoraTrabajo } from '@/lib/calculations/valor-hora-trabajo';
+import { calculateAsignacionFamiliar } from '@/lib/calculations/asignacion-familiar';
 import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 import { calculateTrabajoEnFeriado } from '@/lib/calculations/trabajo-en-feriado';
 import { calculatePermisoCirculacion } from '@/lib/calculations/permiso-circulacion';
@@ -54,6 +59,7 @@ describe('ejemplos con ingreso mínimo', () => {
     ['horas-extra', 0],
     ['finiquito', 0],
     ['factor-hora-extra', 0],
+    ['valor-hora-trabajo', 0],
   ] as const)('%s lee el IMM vigente', (id, fila) => {
     vi.spyOn(INGRESO_MINIMO, 'mensual', 'get').mockReturnValue(600001);
     expect(getQuickAnswer(id, CTX)!.example!.rows[fila][0]).toBe(formatCLP(600001));
@@ -142,12 +148,17 @@ const IDS = [
   'soap-2027',
   'escala-notas',
   'promedio-notas',
+  'costo-notaria',
+  'reajuste-arriendo',
 ];
 
 describe('getQuickAnswer', () => {
   it.each([
     'sueldo-part-time', 'licencia-medica', 'uf-clp', 'iva', 'sueldo-liquido',
     'calculadora-horas', 'promedio-notas', 'cuenta-luz', 'patente-comercial', 'porcentaje',
+    'costo-notaria', 'calculadora-fechas', 'valor-hora-trabajo', 'costo-viaje',
+    'credito-automotriz', 'calculadora-nota-para-aprobar', 'gratificacion-legal',
+    'vacaciones-proporcionales', 'asignacion-familiar', 'reajuste-arriendo', 'pension-alimenticia',
   ])('%s ofrece ejemplos completos y FAQ con el mismo texto del catálogo', (id) => {
     const qa = getQuickAnswer(id, CTX)!;
     const table = (qa.example ?? qa.topTable)!;
@@ -185,11 +196,97 @@ describe('getQuickAnswer', () => {
     ['sueldo-liquido', 'uf-clp'], ['iva', 'uf-clp'], ['sueldo-part-time', 'sueldo-liquido'],
     ['calculadora-horas', 'sueldo-part-time'], ['patente-comercial', 'iva'],
     ['porcentaje', 'iva'], ['porcentaje', 'promedio-notas'],
+    ['costo-notaria', 'uf-clp'], ['costo-notaria', 'credito-hipotecario'],
+    ['calculadora-fechas', 'dias-habiles'], ['calculadora-fechas', 'calculadora-horas'],
+    ['valor-hora-trabajo', 'sueldo-liquido'], ['valor-hora-trabajo', 'sueldo-part-time'],
+    ['valor-hora-trabajo', 'horas-extra'], ['costo-viaje', 'costo-tag'],
+    ['credito-automotriz', 'calculadora-transferencia-auto-usado'],
+    ['calculadora-nota-para-aprobar', 'promedio-notas'],
+    ['calculadora-nota-para-aprobar', 'escala-notas'],
+    ['gratificacion-legal', 'sueldo-liquido'],
+    ['vacaciones-proporcionales', 'finiquito'],
+    ['asignacion-familiar', 'sueldo-liquido'],
+    ['asignacion-familiar', 'subsidio-familiar-suf'],
+    ['reajuste-arriendo', 'ipc'], ['reajuste-arriendo', 'uf-clp'],
+    ['pension-alimenticia', 'sueldo-liquido'], ['pension-alimenticia', 'asignacion-familiar'],
   ])('%s enlaza a %s desde la respuesta', (id, destino) => {
     const target = calculators.find((c) => c.id === destino)!;
     expect(getQuickAnswer(id, CTX)!.leadParts).toContainEqual(
       expect.objectContaining({ href: `/calculadoras/${target.slug}` }),
     );
+  });
+
+  it('ronda 6: ejemplos calculados con los motores del repo y llms.txt actualizado', () => {
+    const comp80 = calculateCostoNotaria({ valorPropiedad: 80_000_000, tipo: 'compraventa' });
+    const hip100 = calculateCostoNotaria({ valorPropiedad: 100_000_000, tipo: 'hipoteca' });
+    const notariaRows = getQuickAnswer('costo-notaria', CTX)!.example!.rows;
+    expect(notariaRows[0]).toEqual([
+      'Compraventa $80.000.000',
+      formatCLP(comp80.costoNotarial),
+      formatCLP(comp80.derechosRegistrales),
+      formatCLP(0),
+      formatCLP(comp80.costoTotal),
+    ]);
+    expect(notariaRows[2][3]).toBe(formatCLP(hip100.impuestoTimbres));
+
+    const [ultY, ultM] = IPC_ULTIMO_MES.split('-').map(Number);
+    const mesHace12 = `${ultY - 1}-${String(ultM).padStart(2, '0')}`;
+    const arr400 = calculateReajusteArriendo({
+      arriendoActual: 400_000,
+      arriendoEnUF: false,
+      mesesDesdeUltimoReajuste: 12,
+      mesInicial: mesHace12,
+      mesFinal: IPC_ULTIMO_MES,
+    });
+    expect(getQuickAnswer('reajuste-arriendo', CTX)!.example!.rows[0]).toEqual([
+      formatCLP(400_000),
+      formatPercentage(arr400.variacionIPC, 2),
+      formatCLP(arr400.incrementoMensual),
+      formatCLP(arr400.nuevoArriendoCLP),
+    ]);
+
+    const vh800 = calculateValorHoraTrabajo({
+      sueldoBruto: 800_000,
+      jornadaSemanal: JORNADA_LEGAL.actual,
+    });
+    expect(getQuickAnswer('valor-hora-trabajo', CTX)!.example!.rows[1]).toEqual([
+      formatCLP(800_000),
+      formatCLP(vh800.valorDia),
+      formatCLP(vh800.valorHora),
+      formatCLP(vh800.valorHoraExtra),
+    ]);
+
+    const pen2 = calculatePensionAlimenticia({
+      sueldoBruto: 1_000_000,
+      numeroHijos: 2,
+      tieneOtroIngreso: false,
+    });
+    expect(getQuickAnswer('pension-alimenticia', CTX)!.example!.rows[1][2]).toBe(
+      formatCLP(pen2.pisoLegalTotal),
+    );
+
+    const afA2 = calculateAsignacionFamiliar({ sueldoBruto: 500_000, numeroHijos: 2, tramo: 'a' });
+    expect(getQuickAnswer('asignacion-familiar', CTX)!.example!.rows[0][3]).toBe(
+      formatCLP(afA2.asignacionMensual),
+    );
+
+    const llms = readFileSync('public/llms.txt', 'utf8');
+    for (const url of [
+      '/calculadoras/calculadora-costo-notaria',
+      '/calculadoras/calculadora-fechas',
+      '/calculadoras/calculadora-valor-hora-trabajo',
+      '/calculadoras/calculadora-costo-viaje',
+      '/calculadoras/calculadora-credito-automotriz',
+      '/calculadoras/calculadora-nota-para-aprobar',
+      '/calculadoras/calculadora-gratificacion-legal',
+      '/calculadoras/calculadora-vacaciones-proporcionales',
+      '/calculadoras/calculadora-asignacion-familiar',
+      '/calculadoras/calculadora-reajuste-arriendo',
+      '/calculadoras/calculadora-pension-alimenticia',
+      '/guias/hogar-servicios-basicos-chile',
+    ]) {
+      expect(llms).toContain(`https://calculadorachile.cl${url}`);
+    }
   });
 
   it.each([

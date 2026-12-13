@@ -236,8 +236,10 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
   // Utilidades generales (ola 3): reciprocidad dentro del cluster hogar/educación
   'calculadora-fechas': [
     'calculadora-dias-habiles',
+    'calculadora-horas',
     'calculadora-vacaciones-proporcionales',
     'calculadora-licencia-medica',
+    'calculadora-feriado-progresivo',
   ],
   'calculadora-horas': [
     'calculadora-horas-extra',
@@ -371,6 +373,32 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-credito-hipotecario',
     'calculadora-uf-clp',
     'calculadora-contribuciones',
+  ],
+  'calculadora-costo-notaria': [
+    'calculadora-credito-hipotecario',
+    'calculadora-uf-clp',
+    'calculadora-contribuciones',
+    'calculadora-plusvalia',
+    'calculadora-arrendar-vs-comprar',
+    'calculadora-subsidio-habitacional',
+  ],
+
+  // Familia
+  'calculadora-asignacion-familiar': [
+    'calculadora-sueldo-liquido',
+    'calculadora-subsidio-familiar-suf',
+    'calculadora-pension-alimenticia',
+    'calculadora-aporte-familiar-permanente',
+    'calculadora-gratificacion-legal',
+    'calculadora-sueldo-part-time',
+  ],
+  'calculadora-pension-alimenticia': [
+    'calculadora-sueldo-liquido',
+    'calculadora-asignacion-familiar',
+    'calculadora-utm-clp',
+    'calculadora-subsidio-familiar-suf',
+    'calculadora-ipc',
+    'calculadora-renta-liquida',
   ],
 
   // Conversores

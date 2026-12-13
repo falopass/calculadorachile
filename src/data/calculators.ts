@@ -2323,7 +2323,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-04',
+    lastReviewed: '2026-12-13',
     sources: [
       {
         name: 'INE — Índice de Precios al Consumidor (IPC)',
@@ -2428,12 +2428,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué es el IPC y cómo afecta el arriendo?',
         answer:
-          'El IPC (Índice de Precios al Consumidor) mide la variación de precios en la economía. Si el arriendo está en pesos, el reajuste se calcula según el IPC acumulado. Por ejemplo, si el IPC anual fue 4.5%, un arriendo de $300.000 subiría a $313.500.',
+          'El IPC (Índice de Precios al Consumidor) mide la variación de precios en la economía. Si el arriendo está en pesos, el reajuste se calcula según el IPC acumulado. Por ejemplo, si el IPC anual fue 4,5%, un arriendo de $300.000 subiría a $313.500.',
       },
       {
         question: '¿Puedo negarme a un aumento de arriendo?',
         answer:
-          'Si el contrato establece el reajuste y este se calcula correctamente según UF o IPC, no puedes negarte. Sin embargo, si el aumento es abusivo o no está en el contrato, puedes negociar o rechazarlo. En caso de disputa, puedes recurrir al Tribunal de Policía Local o SERNAC.',
+          'Si el contrato establece el reajuste y este se calcula correctamente según UF o IPC, corresponde respetarlo. Si el aumento no figura en el contrato o excede la fórmula pactada, puedes exigir el cálculo correcto por escrito y, si persiste la disputa, consultar orientación legal o recurrir al juzgado civil competente según la Ley 18.101.',
       },
     ],
   },
@@ -3121,7 +3121,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-13',
     sources: [
       {
         name: 'BCN — Decreto 872',
@@ -3179,17 +3179,17 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuánto cobra una notaría por compraventa?',
         answer:
-          'El costo notarial varía entre 0.2% y 0.5% del valor de la propiedad, más derechos registrales (0.2%) e impuesto de timbres y estampillas (0.2%). Para una propiedad de $100.000.000, el costo total notarial es aproximadamente $600.000-$800.000.',
+          'Como referencia, la calculadora aplica tasas progresivas de 0,5% hasta $500 millones, 0,3% hasta $1.000 millones y 0,2% sobre ese monto (con mínimo de $50.000 y tope de $2.000.000), más derechos del Conservador de Bienes Raíces (0,2% referencial). La compraventa de inmuebles está exenta del impuesto de timbres (DL 3.475 art. 24 N°6); si hay mutuo hipotecario, el crédito sí paga timbres.',
       },
       {
         question: '¿Qué son los derechos registrales?',
         answer:
-          'Los derechos registrales (0.2% del valor de la propiedad) se pagan al Conservador de Bienes Raíces para inscribir la propiedad a tu nombre. Es un trámite obligatorio que la notaría gestiona. Sin esta inscripción, la propiedad no es legalmente tuya.',
+          'Los derechos registrales (0,2% referencial del valor de la propiedad, mínimo $30.000) se pagan al Conservador de Bienes Raíces para inscribir el dominio a tu nombre. Sin esa inscripción en el Registro de Propiedad, la transferencia del inmueble no se perfecciona.',
       },
       {
         question: '¿Qué es el impuesto de timbres y estampillas?',
         answer:
-          'El impuesto de timbres y estampillas (0.2%) se aplica a documentos que contienen obligaciones de dinero, como escrituras de compraventa con hipoteca. Se paga una sola vez al momento de firmar la escritura ante notario.',
+          'El impuesto de timbres y estampillas (DL 3.475 art. 1 N°3) grava por única vez operaciones de crédito de dinero, como un mutuo hipotecario: 0,066% por mes o fracción del plazo con tope total de 0,8% del capital (alcanzado desde 12 meses). La compraventa de inmuebles está exenta según el art. 24 N°6 del DL 3.475.',
       },
       {
         question: '¿Puedo elegir cualquier notaría?',
@@ -4283,7 +4283,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vehiculos',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-10',
+    lastReviewed: '2026-12-13',
     sources: [
       {
         name: 'SERNAC — Carga Anual Equivalente',
@@ -4393,7 +4393,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'No. El SOAP es obligatorio para circular. El banco suele exigir seguro de desgravamen e incendio/robo sobre el vehículo financiado. Esta tool solo estima un seguro genérico opcional.',
       },
       {
-        question: '¿Puedo prepago?',
+        question: '¿Puedo prepagar un crédito automotriz?',
         answer:
           'En Chile el prepago de créditos de consumo tiene reglas de SERNAC/CMF. Revisa tu contrato: suele permitirse con condiciones de cargo.',
       },
