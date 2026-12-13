@@ -449,9 +449,11 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           ' del ',
           { text: 'SII', href: SII_IVA_URL },
           ': para agregar IVA a un precio neto multiplica por 1,19, para quitar IVA a un precio bruto divide por 1,19 y para calcular solo el IVA desde un neto multiplica por 0,19. Esta tasa aplica a ventas y servicios afectos, salvo exenciones legales.',
-          ' Si la cotización está en UF, ',
-          { text: 'convierte el monto a pesos', href: '/calculadoras/calculadora-uf-clp' },
-          ' con el valor de la fecha correspondiente.',
+          ' Si la cotización está en UF del día, ',
+          { text: 'convierte UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
+          '; para otra fecha, consulta la ',
+          { text: 'serie oficial de la UF', href: 'https://si3.bcentral.cl/Indicadoressiete/secure/Serie.aspx?gcode=UF' },
+          ' y multiplica el valor de ese día antes de calcular el IVA.',
         ]),
         shortAnswers: [
           {
@@ -1272,9 +1274,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           },
         ],
         ...withLinks([
-          'Para calcular tu sueldo líquido en Chile en 2026, parte del bruto imponible y descuenta 10% de AFP más su comisión, 7% de salud, 0,6% de seguro de cesantía si tu contrato es indefinido e impuesto único cuando corresponda. El resultado cambia según AFP, sistema de salud, contrato, bonos y topes. No uses un porcentaje fijo para todos. Si tu plan de Isapre está en UF, ',
-          { text: 'convierte la prima de UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
-          ' para compararla con el descuento de salud.',
+          'Para calcular tu sueldo líquido 2026 en Chile, descuenta del bruto imponible 10% de AFP más su comisión, 7% de salud, 0,6% de seguro de cesantía en contrato indefinido e impuesto único si aplica. No uses un porcentaje fijo; si tu Isapre está en UF, ',
+          { text: 'convierte UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
+          '.',
         ]),
         topTable: {
           title: 'Descuentos del sueldo bruto: tasa y base',
