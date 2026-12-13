@@ -53,7 +53,7 @@ interface CalculatorPageProps {
 
 // Regenera las páginas de calculadoras cada hora; las tres calculadoras
 // live rehidratan UF/UTM/divisas desde /api/values en el cliente.
-export const revalidate = 3600;
+export const revalidate = 1800;
 
 // Generar rutas estáticas para SSG (catálogo activo: 39 calculadoras).
 export async function generateStaticParams() {

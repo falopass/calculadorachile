@@ -1,5 +1,5 @@
 // Entrypoint personalizado del Worker: conserva el fetch generado por OpenNext,
-// agrega caché de borde manual y el handler scheduled requerido por wrangler.
+// agrega caché de borde manual aislada por versión de despliegue y el handler scheduled.
 
 // @ts-ignore — `.open-next/worker.js` se genera durante `opennextjs-cloudflare build`.
 import handler from '../.open-next/worker.js';
@@ -8,6 +8,9 @@ import type { OfficialEnv } from '../src/lib/oficiales/types';
 import { updateLoteriasChile } from '../src/lib/loterias/update';
 
 type WorkerContext = { waitUntil(promise: Promise<unknown>): void };
+type WorkerEnv = OfficialEnv & {
+  CF_VERSION_METADATA?: { id?: string };
+};
 
 const NEXT_ROUTER_HEADERS = [
   'rsc',
@@ -33,6 +36,12 @@ const CACHEABLE_EXACT_PATHS = new Set([
   '/robots.txt',
   '/llms.txt',
   '/blog/feed.xml',
+]);
+
+const LIVE_INDICATOR_PATHS = new Set([
+  '/calculadoras/calculadora-uf-clp',
+  '/calculadoras/calculadora-utm-clp',
+  '/calculadoras/calculadora-conversor-divisas',
 ]);
 
 function hasSessionCookie(request: Request): boolean {
@@ -66,7 +75,14 @@ function positiveMaxAge(headerValue: string | null): number | null {
   return seconds > 0 ? seconds : null;
 }
 
+function isStaleOriginResponse(headers: Headers): boolean {
+  const openNextState = headers.get('x-opennext-cache')?.toUpperCase() ?? '';
+  const nextJsState = headers.get('x-nextjs-cache')?.toUpperCase() ?? '';
+  return openNextState === 'STALE' || nextJsState === 'STALE';
+}
+
 function originTtlSeconds(headers: Headers): number | null {
+  if (isStaleOriginResponse(headers)) return null;
   const cacheControl = headers.get('cache-control');
   const cdnCacheControl = headers.get('cdn-cache-control');
   const combined = `${cacheControl ?? ''},${cdnCacheControl ?? ''}`.toLowerCase();
@@ -77,11 +93,30 @@ function originTtlSeconds(headers: Headers): number | null {
   ) {
     return null;
   }
-  return positiveMaxAge(cdnCacheControl) ?? positiveMaxAge(cacheControl);
+  const ccTtl = positiveMaxAge(cacheControl);
+  const cdnTtl = positiveMaxAge(cdnCacheControl);
+  if (ccTtl !== null && cdnTtl !== null) return Math.min(ccTtl, cdnTtl);
+  return ccTtl ?? cdnTtl;
+}
+
+function secondsUntilSantiagoMidnight(now: Date = new Date()): number {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'America/Santiago',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(now);
+  const h = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
+  const m = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+  const s = Number(parts.find((p) => p.type === 'second')?.value ?? '0');
+  return Math.max(1, 86400 - (h * 3600 + m * 60 + s));
 }
 
 function ttlCapSeconds(pathname: string, contentType: string): number {
-  if (pathname === '/api/values') return 900;
+  const cleanPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  if (cleanPath === '/api/values') return Math.min(900, secondsUntilSantiagoMidnight());
+  if (LIVE_INDICATOR_PATHS.has(cleanPath)) return Math.min(900, secondsUntilSantiagoMidnight());
   if (contentType.includes('text/html')) return 3600;
   return 86400;
 }
@@ -91,7 +126,7 @@ function cacheableTtlSeconds(response: Response, url: URL): number | null {
   const contentType = response.headers.get('content-type')?.toLowerCase() ?? '';
   if (contentType.includes('text/html') && url.search !== '') return null;
   const originTtl = originTtlSeconds(response.headers);
-  if (!originTtl) return null;
+  if (!originTtl || originTtl < 5) return null;
   return Math.min(originTtl, ttlCapSeconds(url.pathname, contentType));
 }
 
@@ -103,16 +138,28 @@ function canUseEdgeCache(request: Request, url: URL): boolean {
   return isCacheablePath(url.pathname);
 }
 
+function buildVersionedCacheKey(url: URL, env: WorkerEnv): Request {
+  const versionId = env?.CF_VERSION_METADATA?.id;
+  if (!versionId) return new Request(url.toString(), { method: 'GET' });
+  const keyedUrl = new URL(url.toString());
+  keyedUrl.searchParams.set('__cf_v', versionId);
+  return new Request(keyedUrl.toString(), { method: 'GET' });
+}
+
 async function fetchWithEdgeCache(
   request: Request,
-  env: unknown,
+  env: WorkerEnv,
   ctx: WorkerContext,
 ): Promise<Response> {
   const url = new URL(request.url);
   if (!canUseEdgeCache(request, url)) return handler.fetch(request, env, ctx);
 
+  // Isolate edge cache entries by Worker deployment version so HTML never points to retired _next/static chunks.
+  const versionId = env?.CF_VERSION_METADATA?.id;
+  if (!versionId) return handler.fetch(request, env, ctx);
+
   const cache = (caches as unknown as { default: Cache }).default;
-  const cacheKey = new Request(url.toString(), { method: 'GET' });
+  const cacheKey = buildVersionedCacheKey(url, env);
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
