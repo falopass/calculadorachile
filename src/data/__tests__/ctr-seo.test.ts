@@ -7,6 +7,18 @@ import { seoOverrides } from '../seo-overrides';
 import { CALCULATOR_CATEGORIES } from '@/lib/calculatorCategories';
 import { getCategoryClusterLinks } from '@/lib/seo/category-clusters';
 import { calculators } from '../calculators';
+import { buildPageMetadata } from '@/lib/seo/metadata';
+import { formatCLP, formatCLP2 } from '@/lib/formatters';
+import {
+  CONTRIBUCIONES_BIENES_RAICES,
+  PESO_ARGENTINO,
+  PESO_MEXICANO,
+  REAL_BRASILENO,
+  SOL_PERUANO,
+} from '@/lib/values/constants';
+import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
+import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
+import { getQuickAnswer } from '../calculator-quick-answers';
 
 vi.mock('@/lib/api/current-values', () => ({ getCurrentValues: vi.fn() }));
 vi.mock('@/app/calculadoras/[slug]/CalculatorPageClient', () => ({ default: () => null }));
@@ -47,16 +59,16 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
     ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo Chile 2026: \$553\.553 bruto y \$[\d.]+ líquido/],
     ['calculadora-iva', /Calculadora IVA Chile 2026: sacar, agregar o quitar 19%/],
     ['calculadora-utm-clp', /UTM \w+ 2026: \$[\d.]+ \| UTM a pesos/],
-    ['calculadora-sueldo-liquido', /Calculadora sueldo líquido: \$750\.000→/],
+    ['calculadora-sueldo-liquido', /Sueldo líquido 2026: liquidación \$750\.000→\$[\d.]+/],
     ['calculadora-renta-liquida', /Renta Líquida Imponible vs sueldo líquido/],
     ['calculadora-ppm', /Calculadora PPM Chile 2026–2027: tasas y F29/],
     ['calculadora-horas-extra', /Calculadora horas extra: monto total 50%\/100%/],
     ['calculadora-factor-hora-extra', /Factor hora extra 40, 42, 44 y 45 h: tabla DT/],
-    ['calculadora-contribuciones', /Contribuciones 2026–2027: avalúo SII y cuotas/],
+    ['calculadora-contribuciones', /Contribuciones 2026: calcula cuánto pagas por tu casa/],
     ['horas-extra-jornada-42-horas-chile-2026', /Ley 40 y 42 horas: normativa de horas extra/],
     ['calculadora-vacaciones-proporcionales', /6 meses = 7,5 días/],
     ['calculadora-gratificacion-legal', /Tope de gratificación/],
-    ['revision-tecnica-chile-2026-calendario-patente', /calendario por patente/],
+    ['revision-tecnica-chile-2026-calendario-patente', /Calendario revisión técnica 2026: mes por dígito/],
     ['calculadora-seguro-cesantia', /Simulador seguro de cesantía AFC 2026: primer giro 70%/],
     ['calculadora-ipc', /Calculadora IPC Chile: reajusta montos con datos del INE/],
     ['calculadora-promedio-notas', /Calcular promedio de notas: simple, ponderado y 4,0/],
@@ -132,7 +144,9 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
 
     const guiaSueldo = seoOverrides['sueldo-liquido-chile'];
     expect(guiaSueldo.seoTitle).toMatch(/Total haberes/i);
-    expect(guiaSueldo.seoTitle.length + ` | ${SITE_NAME}`.length).toBeLessThanOrEqual(60);
+    expect(guiaSueldo.seoTitle).toMatch(/Liquidación de sueldo/i);
+    // R2: 58 caracteres — buildPageMetadata lo emite absolute (sin sufijo de marca).
+    expect(guiaSueldo.seoTitle.length).toBeLessThanOrEqual(60);
     expect(guiaSueldo.seoDescription.length).toBeGreaterThanOrEqual(80);
     expect(guiaSueldo.seoDescription.length).toBeLessThanOrEqual(155);
 
@@ -198,4 +212,143 @@ describe('descanibalización /categoria/conversiones y visibilidad /widget', () 
       expect(links.some((link) => link.href === '/widget')).toBe(true);
     },
   );
+});
+
+describe('metadata CTR Bonus Ronda 2 (diciembre 2026)', () => {
+  // Congelado en diciembre 2026: honorarios en modo dual 2026-2027 y observaciones
+  // BCCh del snapshot siempre «frescas» (la fecha congelada queda antes o dentro de
+  // los 3 días hábiles desde la observación, incluso cuando el snapshot se actualiza).
+  const FECHA_R2 = '2026-12-13T15:00:00Z';
+
+  it.each([
+    ['peso-mexicano-a-peso-chileno', /Peso mexicano a peso chileno: 1 MXN = \$[\d.]+,\d{2}/],
+    ['peso-argentino-a-chileno', /Peso argentino a peso chileno: 1 ARS = \$[\d.]+,\d{2}/],
+    ['real-brasileno-a-peso-chileno', /Real brasileño a peso chileno: 1 BRL = \$[\d.]+,\d{2}/],
+    ['sol-peruano-a-peso-chileno', /Sol peruano a peso chileno: 1 PEN = \$[\d.]+,\d{2}/],
+    ['calculadora-boleta-honorarios', /Boleta de honorarios 2026-2027: retención 15,25% y 16%/],
+    ['calculadora-finiquito', /Calculadora finiquito 2026: indemnización y vacaciones/],
+  ] as const)('calculadora %s lleva la respuesta de la query en el title', async (slug, intent) => {
+    vi.setSystemTime(new Date(FECHA_R2));
+    vi.mocked(getCurrentValues).mockRejectedValue(new Error('Sin conexión a indicadores'));
+    const metadata = await calculatorMetadata({ params: Promise.resolve({ slug }) });
+    const title =
+      typeof metadata.title === 'object' && metadata.title && 'absolute' in metadata.title
+        ? metadata.title.absolute
+        : `${metadata.title} | ${SITE_NAME}`;
+
+    expect(title).toMatch(intent);
+    expect(title?.length).toBeLessThanOrEqual(60);
+    expect(metadata.description?.length).toBeGreaterThanOrEqual(135);
+    expect(metadata.description?.length).toBeLessThanOrEqual(155);
+    expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/calculadoras/${slug}`);
+    expect(metadata.robots).toMatchObject({ index: true, follow: true });
+    const og = seoOverrides[slug].ogDescription;
+    if (og) expect(og.length).toBeLessThanOrEqual(120);
+  });
+
+  it.each([
+    [
+      'fuas-2027-postulacion-gratuidad-becas-octubre-2026',
+      /FUAS 2027: cuándo salen los resultados y cómo apelar/,
+    ],
+  ] as const)('blog %s lleva la respuesta de la query en el title', async (slug, intent) => {
+    vi.setSystemTime(new Date(FECHA_R2));
+    const metadata = await blogMetadata({ params: Promise.resolve({ slug }) });
+    const title =
+      typeof metadata.title === 'object' && metadata.title && 'absolute' in metadata.title
+        ? metadata.title.absolute
+        : `${metadata.title} | ${SITE_NAME}`;
+
+    expect(title).toMatch(intent);
+    expect(title?.length).toBeLessThanOrEqual(60);
+    expect(metadata.description?.length).toBeGreaterThanOrEqual(135);
+    expect(metadata.description?.length).toBeLessThanOrEqual(155);
+    expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/blog/${slug}`);
+    expect(metadata.robots).toMatchObject({ index: true, follow: true });
+  });
+
+  it.each([
+    ['admision-escolar-2027-sae', /Admisión escolar 2027 SAE: matrícula 9 al 22 de diciembre/],
+    ['festival-vina-2027', /Festival de Viña 2027: parrilla día por día \(22–27 feb\)/],
+    ['como-pagar-cotizaciones-previred', /Previred: pago de cotizaciones paso a paso y plazos/],
+    ['sueldo-liquido-chile', /Liquidación de sueldo en Chile: total haberes y descuentos/],
+  ] as const)('guía %s conserva canonical y longitudes CTR', (slug, intent) => {
+    const override = seoOverrides[slug];
+    expect(override).toBeDefined();
+    expect(override.seoTitle).toMatch(intent);
+    expect(override.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(override.seoDescription.length).toBeGreaterThanOrEqual(135);
+    expect(override.seoDescription.length).toBeLessThanOrEqual(155);
+    const metadata = buildPageMetadata({
+      path: `/guias/${slug}`,
+      title: override.seoTitle,
+      description: override.seoDescription,
+    });
+    expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/guias/${slug}`);
+    const og = override.ogDescription;
+    if (og) expect(og.length).toBeLessThanOrEqual(120);
+  });
+
+  it('divisas derivan la tasa del snapshot BCCh, nunca escrita a mano', () => {
+    vi.setSystemTime(new Date(FECHA_R2));
+    const mxn = seoOverrides['peso-mexicano-a-peso-chileno'];
+    expect(mxn.seoTitle).toContain(formatCLP2(PESO_MEXICANO.valor));
+    expect(mxn.seoDescription).toContain(formatCLP(Math.round(100 * PESO_MEXICANO.valor)));
+    expect(mxn.seoDescription).toContain('tipo de cambio nominal del Banco Central');
+    expect(mxn.seoTitle.toLowerCase()).not.toContain('hoy');
+
+    const ars = seoOverrides['peso-argentino-a-chileno'];
+    expect(ars.seoTitle).toContain(formatCLP2(PESO_ARGENTINO.valor));
+    expect(ars.seoDescription).toContain(formatCLP(Math.round(100 * PESO_ARGENTINO.valor)));
+    expect(ars.seoTitle.toLowerCase()).not.toContain('hoy');
+
+    const brl = seoOverrides['real-brasileno-a-peso-chileno'];
+    expect(brl.seoTitle).toContain(formatCLP2(REAL_BRASILENO.valor));
+    const pen = seoOverrides['sol-peruano-a-peso-chileno'];
+    expect(pen.seoTitle).toContain(formatCLP2(SOL_PERUANO.valor));
+  });
+
+  it('boleta honorarios deriva la retención de $100.000 del motor de cálculo', () => {
+    vi.setSystemTime(new Date(FECHA_R2));
+    const override = seoOverrides['calculadora-boleta-honorarios'];
+    const ret2026 = calculateBoletaHonorarios({ montoBruto: 100_000, ano: 2026 }).retencion;
+    const ret2027 = calculateBoletaHonorarios({ montoBruto: 100_000, ano: 2027 }).retencion;
+    expect(override.seoDescription).toContain(formatCLP(ret2026));
+    expect(override.seoDescription).toContain(formatCLP(ret2027));
+    expect(ret2026).toBe(15_250);
+    expect(ret2027).toBe(16_000);
+  });
+
+  it('contribuciones lleva la exención habitacional vigente y las 4 cuotas', () => {
+    const override = seoOverrides['calculadora-contribuciones'];
+    expect(override.seoDescription).toContain(
+      formatCLP(CONTRIBUCIONES_BIENES_RAICES.exencionHabitacional),
+    );
+    expect(override.seoDescription).toContain('4 cuotas');
+    expect(override.seoTitle).toContain('Contribuciones 2026');
+  });
+
+  it('sueldo líquido nombra la liquidación y deriva el ejemplo del motor', () => {
+    const override = seoOverrides['calculadora-sueldo-liquido'];
+    const esperado = formatCLP(
+      calculateSueldoLiquido({
+        sueldoBruto: 750_000,
+        afp: 'habitat',
+        saludTipo: 'fonasa',
+        contratoIndefinido: true,
+      }).liquido,
+    );
+    expect(override.seoTitle).toContain('liquidación');
+    expect(override.seoTitle).toContain(esperado);
+    expect(override.seoDescription).toContain(esperado);
+  });
+
+  it('la respuesta rápida de divisas abre con la cifra y su fecha cuando está fresca', () => {
+    vi.setSystemTime(new Date(FECHA_R2));
+    const qa = getQuickAnswer('peso-mexicano-clp', { uf: 41_000, utm: 72_000 });
+    expect(qa).not.toBeNull();
+    expect(qa!.lead).toContain(`1 MXN = ${formatCLP2(PESO_MEXICANO.valor)}`);
+    expect(qa!.lead).toContain('referencial');
+    expect(qa!.lead).toContain('comisión');
+  });
 });

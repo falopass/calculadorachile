@@ -8,6 +8,7 @@
 
 import { PESO_ARGENTINO } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
+import { formatCLP, formatCLP2 } from '@/lib/formatters';
 
 export type DireccionARS = 'ars_a_clp' | 'clp_a_ars';
 
@@ -199,22 +200,30 @@ export function pesoArgentinoClpToResults(
 export function seoPesoArgentino(now: Date = new Date()): {
   seoTitle: string;
   seoDescription: string;
+  ogDescription: string;
 } {
   const fresh = isPesoArgentinoPresentableComoHoy(
     PESO_ARGENTINO.fuente_snapshot,
     PESO_ARGENTINO.fecha_actualizacion,
     now,
   );
+  // Bonus CTR 2026-12 R2: con observación fresca la tasa va en el title y la
+  // meta (Bing: «peso argentino a chileno» 552 imp, CTR 0,36 % en pos. 4,1).
+  // Sin «hoy» ni cifra si el gate falla (E-050): la tasa F072 es referencial.
   if (fresh) {
+    const tasa = formatCLP2(PESO_ARGENTINO.valor);
+    const cien = formatCLP(Math.round(100 * PESO_ARGENTINO.valor));
     return {
-      seoTitle: 'Peso argentino a chileno: conversor ARS↔CLP del BCCh',
-      seoDescription:
-        'Convierte pesos argentinos a chilenos y al revés con el tipo de cambio nominal del Banco Central. Útil para presupuestar viajes y compras en Argentina.',
+      seoTitle: `Peso argentino a peso chileno: 1 ARS = ${tasa}`,
+      seoDescription: `1 ARS = ${tasa} y 100 ARS = ${cien} con el tipo de cambio nominal del Banco Central (referencial). Convierte pesos argentinos a pesos chilenos gratis.`,
+      ogDescription: `1 ARS = ${tasa} CLP (tipo de cambio referencial BCCh). Conversor bidireccional gratis.`,
     };
   }
   const f = formatDDMMYYYY(PESO_ARGENTINO.fecha_actualizacion);
   return {
-    seoTitle: 'Peso argentino a chileno: conversor ARS↔CLP del BCCh',
-    seoDescription: `Convierte ARS↔CLP con el tipo de cambio nominal referencial del BCCh (valor del ${f}). Útil para presupuestar viajes y compras en Argentina.`,
+    seoTitle: 'Peso argentino a peso chileno: conversor ARS↔CLP BCCh',
+    seoDescription: `Convierte pesos argentinos a pesos chilenos y al revés con el tipo de cambio nominal referencial del BCCh (valor del ${f}). Para viajes a Argentina.`,
+    ogDescription:
+      'Conversor ARS↔CLP con el tipo de cambio referencial del Banco Central de Chile.',
   };
 }

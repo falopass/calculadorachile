@@ -78,6 +78,8 @@ import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { calculateUTMCLP } from '@/lib/calculations/utm-clp';
 import { calculateUFCLP } from '@/lib/calculations/uf-clp';
 import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
+import { isDivisaViajePresentableComoHoy } from '@/lib/calculations/divisa-viaje-clp';
+import { isPesoArgentinoPresentableComoHoy } from '@/lib/calculations/peso-argentino-clp';
 import { calculateFactorHoraExtra } from '@/lib/calculations/factor-hora-extra';
 import { calculateTopeImponible } from '@/lib/calculations/tope-imponible-90-uf';
 import { calculateSueldoCasaParticular } from '@/lib/calculations/sueldo-casa-particular';
@@ -266,12 +268,25 @@ const DT_ORD_596_URL = 'https://dt.gob.cl/legislacion/1624/w3-article-124097.htm
 const BCCH_INDICADORES_URL =
   'https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx';
 
-function respuestaDivisa(nombre: string, serie: string): QuickAnswer {
-  return withLinks([
+function respuestaDivisa(
+  nombre: string,
+  serie: string,
+  tasa?: { iso: string; valor: number; fechaYmd: string; fresh: boolean },
+): QuickAnswer {
+  const partes: QuickAnswerPart[] = [
     `Para pasar ${nombre} a pesos chilenos, multiplica el monto por el tipo de cambio nominal del `,
     { text: 'Banco Central', href: BCCH_INDICADORES_URL },
     ` (serie ${serie}); para el camino inverso, divide los pesos por esa tasa. Es un valor referencial de la fecha informada: casas de cambio y tarjetas pueden cotizar otro precio y cobrar comisión.`,
-  ]);
+  ];
+  // Bonus CTR 2026-12 R2: con observación fresca (gate E-050) la respuesta abre
+  // con la cifra concreta y su fecha de observación. Sin «hoy»: F072 es referencial.
+  if (tasa?.fresh) {
+    const [y, m, d] = tasa.fechaYmd.split('-');
+    partes.unshift(
+      `1 ${tasa.iso} = ${formatCLP2(tasa.valor)} y 100 ${tasa.iso} = ${formatCLP(Math.round(100 * tasa.valor))} al ${d}-${m}-${y}. `,
+    );
+  }
+  return withLinks(partes);
 }
 const BCCH_UF_METODOLOGIA_URL =
   'https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf';
@@ -2340,19 +2355,55 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'real-brasileno-clp':
-      return respuestaDivisa('reales brasileños', REAL_BRASILENO.serie);
+      return respuestaDivisa('reales brasileños', REAL_BRASILENO.serie, {
+        iso: 'BRL',
+        valor: REAL_BRASILENO.valor,
+        fechaYmd: REAL_BRASILENO.fecha_actualizacion,
+        fresh: isDivisaViajePresentableComoHoy('BRL'),
+      });
 
     case 'sol-peruano-clp':
-      return respuestaDivisa('soles peruanos', SOL_PERUANO.serie);
+      return respuestaDivisa('soles peruanos', SOL_PERUANO.serie, {
+        iso: 'PEN',
+        valor: SOL_PERUANO.valor,
+        fechaYmd: SOL_PERUANO.fecha_actualizacion,
+        fresh: isDivisaViajePresentableComoHoy('PEN'),
+      });
 
     case 'peso-colombiano-clp':
-      return respuestaDivisa('pesos colombianos', PESO_COLOMBIANO.serie);
+      return respuestaDivisa('pesos colombianos', PESO_COLOMBIANO.serie, {
+        iso: 'COP',
+        valor: PESO_COLOMBIANO.valor,
+        fechaYmd: PESO_COLOMBIANO.fecha_actualizacion,
+        fresh: isDivisaViajePresentableComoHoy('COP'),
+      });
 
     case 'peso-mexicano-clp':
-      return respuestaDivisa('pesos mexicanos', PESO_MEXICANO.serie);
+      return respuestaDivisa('pesos mexicanos', PESO_MEXICANO.serie, {
+        iso: 'MXN',
+        valor: PESO_MEXICANO.valor,
+        fechaYmd: PESO_MEXICANO.fecha_actualizacion,
+        fresh: isDivisaViajePresentableComoHoy('MXN'),
+      });
 
     case 'boliviano-clp':
-      return respuestaDivisa('bolivianos', BOLIVIANO.serie);
+      return respuestaDivisa('bolivianos', BOLIVIANO.serie, {
+        iso: 'BOB',
+        valor: BOLIVIANO.valor,
+        fechaYmd: BOLIVIANO.fecha_actualizacion,
+        fresh: isDivisaViajePresentableComoHoy('BOB'),
+      });
+
+    case 'peso-argentino-clp':
+      return respuestaDivisa('pesos argentinos', PESO_ARGENTINO.serie, {
+        iso: 'ARS',
+        valor: PESO_ARGENTINO.valor,
+        fechaYmd: PESO_ARGENTINO.fecha_actualizacion,
+        fresh: isPesoArgentinoPresentableComoHoy(
+          PESO_ARGENTINO.fuente_snapshot,
+          PESO_ARGENTINO.fecha_actualizacion,
+        ),
+      });
 
     case 'calculadora-fechas': {
       const ejemplo = calculateCalculadoraFechas({ modo: 'diferencia', fechaInicio: '2026-01-01', fechaFin: '2027-03-02' });
@@ -3054,7 +3105,6 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
   'auto-electrico-vs-bencina': {
     lead: 'Compara solo energía: divide el precio de bencina por el rendimiento en km/L y compara con el consumo eléctrico en kWh/100 km dividido por 100 y multiplicado por tu tarifa por kWh. Multiplica cada costo por tus km mensuales. La diferencia es bencina menos eléctrico: negativa significa que el eléctrico cuesta más. Los precios los ingresas tú; consulta bencinaenlinea.cl (CNE) y tu boleta o tarifa eléctrica (CNE/SEC). No incluye compra ni mantención del auto.',
   },
-  'peso-argentino-clp': respuestaDivisa('pesos argentinos', PESO_ARGENTINO.serie),
   'operacion-renta': {
     h1: 'Simulador Operación Renta 2027 (ingresos 2026): SII',
     lead: 'En la Operación Renta 2027 (que se declara en abril de 2027 por las rentas percibidas durante 2026), el impuesto anual se calcula sobre los ingresos menos gastos, cotizaciones obligatorias y ahorro previsional, aplicando la tabla progresiva del Impuesto Global Complementario en UTA. La retención estimada se muestra por separado y no reemplaza tu propuesta oficial de Formulario 22 en el SII.',

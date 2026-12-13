@@ -15,6 +15,7 @@ import {
   BOLIVIANO,
 } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
+import { formatCLP, formatCLP2 } from '@/lib/formatters';
 import { businessDaysSince } from './peso-argentino-clp';
 
 export type CodigoDivisaViaje = 'BRL' | 'PEN' | 'COP' | 'MXN' | 'BOB';
@@ -150,16 +151,25 @@ export function divisaViajeClpToResults(r: DivisaViajeClpResult): CalculatorResu
 export function seoDivisaViaje(
   codigo: CodigoDivisaViaje,
   now: Date = new Date(),
-): { seoTitle: string; seoDescription: string } {
+): { seoTitle: string; seoDescription: string; ogDescription: string } {
   const d = DIVISAS[codigo];
   const c = d.constante();
   const nombre = d.singular[0].toUpperCase() + d.singular.slice(1);
-  const seoTitle = `${nombre} a peso chileno: conversor ${codigo}↔CLP BCCh`;
-  const valor = isDivisaViajePresentableComoHoy(codigo, now)
-    ? 'el tipo de cambio nominal del Banco Central'
-    : `el tipo de cambio nominal referencial del BCCh (valor del ${formatDDMMYYYY(c.fecha_actualizacion)})`;
+  // Bonus CTR 2026-12 R2: con observación fresca la tasa va en el title y la
+  // meta (Bing: «pesos mexicanos a chilenos» 527 imp, 0 clics en pos. 4,3).
+  // Sin «hoy» ni cifra si el gate falla (E-050): la tasa F072 es referencial.
+  if (isDivisaViajePresentableComoHoy(codigo, now)) {
+    const tasa = formatCLP2(c.valor);
+    const cien = formatCLP(Math.round(100 * c.valor));
+    return {
+      seoTitle: `${nombre} a peso chileno: 1 ${codigo} = ${tasa}`,
+      seoDescription: `1 ${codigo} = ${tasa} y 100 ${codigo} = ${cien} con el tipo de cambio nominal del Banco Central (referencial). Convierte ${d.nombre} a pesos chilenos gratis.`,
+      ogDescription: `1 ${codigo} = ${tasa} CLP (tipo de cambio referencial BCCh). Conversor bidireccional gratis.`,
+    };
+  }
   return {
-    seoTitle,
-    seoDescription: `Convierte ${d.nombre} a pesos chilenos y al revés con ${valor}. Útil para presupuestar viajes y compras en ${d.pais}.`,
+    seoTitle: `${nombre} a peso chileno: conversor ${codigo}↔CLP BCCh`,
+    seoDescription: `Convierte ${d.nombre} a pesos chilenos y al revés con el tipo de cambio nominal referencial del BCCh (valor del ${formatDDMMYYYY(c.fecha_actualizacion)}). Para viajes a ${d.pais}.`,
+    ogDescription: `Conversor ${codigo}↔CLP con el tipo de cambio referencial del Banco Central de Chile.`,
   };
 }
