@@ -204,7 +204,7 @@ describe('uf-diaria y frescura America/Santiago', () => {
     expect(htmlSinManana).toContain('no estimamos ni proyectamos cifras');
   });
 
-  it('next.config.ts incluye redirect 301 www → apex y CDN-Cache-Control corto para UF/divisas', async () => {
+  it('next.config.ts incluye redirect 301 www → apex y CDN-Cache-Control corto para UF/UTM/divisas', async () => {
     const { default: nextConfig } = await import('../../../../next.config');
     const redirects = await nextConfig.redirects!();
     const wwwRule = redirects.find(
@@ -219,10 +219,11 @@ describe('uf-diaria y frescura America/Santiago', () => {
 
     const headers = await nextConfig.headers!();
     const dailyRule = headers.find((h) => h.source.includes('calculadora-uf-clp'));
+    expect(dailyRule?.source).toContain('calculadora-utm-clp');
     expect(dailyRule?.headers).toContainEqual({
       key: 'CDN-Cache-Control',
       value: 'public, s-maxage=900, stale-while-revalidate=300',
     });
-    expect(nextConfig.expireTime).toBe(1800);
+    expect(nextConfig.expireTime).toBe(86400);
   });
 });
