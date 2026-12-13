@@ -86,7 +86,8 @@ import { calculateSueldoCasaParticular } from '@/lib/calculations/sueldo-casa-pa
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateSeguroCesantia } from '@/lib/calculations/seguro-cesantia';
 import { calculateCalculadoraFechas } from '@/lib/calculations/calculadora-fechas';
-import { calculateCalculadoraHoras } from '@/lib/calculations/calculadora-horas';
+import { calculateCalculadoraHoras, formatHorasMinutos } from '@/lib/calculations/calculadora-horas';
+import { calculateCuentaLuz } from '@/lib/calculations/cuenta-luz';
 import { calculateIMC } from '@/lib/calculations/imc';
 import {
   calculatePorcentaje,
@@ -448,6 +449,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           ' del ',
           { text: 'SII', href: SII_IVA_URL },
           ': para agregar IVA a un precio neto multiplica por 1,19, para quitar IVA a un precio bruto divide por 1,19 y para calcular solo el IVA desde un neto multiplica por 0,19. Esta tasa aplica a ventas y servicios afectos, salvo exenciones legales.',
+          ' Si la cotización está en UF, ',
+          { text: 'convierte el monto a pesos', href: '/calculadoras/calculadora-uf-clp' },
+          ' con el valor de la fecha correspondiente.',
         ]),
         shortAnswers: [
           {
@@ -1267,7 +1271,11 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             ],
           },
         ],
-        lead: 'Para calcular tu sueldo líquido en Chile en 2026, parte del bruto imponible y descuenta 10% de AFP más su comisión, 7% de salud, 0,6% de seguro de cesantía si tu contrato es indefinido e impuesto único cuando corresponda. El resultado cambia según AFP, sistema de salud, contrato, bonos y topes. No uses un porcentaje fijo para todos.',
+        ...withLinks([
+          'Para calcular tu sueldo líquido en Chile en 2026, parte del bruto imponible y descuenta 10% de AFP más su comisión, 7% de salud, 0,6% de seguro de cesantía si tu contrato es indefinido e impuesto único cuando corresponda. El resultado cambia según AFP, sistema de salud, contrato, bonos y topes. No uses un porcentaje fijo para todos. Si tu plan de Isapre está en UF, ',
+          { text: 'convierte la prima de UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
+          ' para compararla con el descuento de salud.',
+        ]),
         topTable: {
           title: 'Descuentos del sueldo bruto: tasa y base',
           caption:
@@ -1851,7 +1859,11 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       });
       return {
         h1: 'Patente comercial municipal: cómo se calcula y cuánto pagar',
-        lead: 'La patente comercial se calcula aplicando la tasa de tu municipalidad, entre 2,5 y 5 por mil, sobre el capital propio tributario. El monto anual no puede ser menor a 1 UTM ni mayor a 8.000 UTM y se paga en dos cuotas, en enero y julio.',
+        ...withLinks([
+          'La patente comercial se calcula aplicando la tasa de tu municipalidad, entre 2,5 y 5 por mil, sobre el capital propio tributario. El monto anual no puede ser menor a 1 UTM ni mayor a 8.000 UTM y se paga en dos cuotas, en enero y julio. El ',
+          { text: 'IVA de tus ventas', href: '/calculadoras/calculadora-iva' },
+          ' se calcula por separado.',
+        ]),
         example: {
           caption: `Montos anuales con UTM de ${formatCLP(UTM.valor)}; aplican los topes de 1 y 8.000 UTM. La tasa exacta la fija cada municipalidad.`,
           headers: ['Capital propio', 'Anual con 2,5 por mil', 'Anual con 5 por mil'],
@@ -1886,7 +1898,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ...withLinks([
           `Un trabajador part time de 20 horas gana como mínimo ${formatCLP(r20.minimoLegal)} brutos al mes y uno de 30 horas ${formatCLP(r30.minimoLegal)}, con el ingreso mínimo de ${formatCLP(INGRESO_MINIMO.mensual)} vigente desde el ${fechaLargaISO(INGRESO_MINIMO.vigente_desde)}. Con una jornada parcial de 30 horas o menos, el sueldo mínimo es proporcional (${formatCLP(INGRESO_MINIMO.mensual)} × horas ÷ ${JORNADA_LEGAL.actual}); con más de 30 y menos de ${JORNADA_LEGAL.actual} horas corresponde el mínimo íntegro (${formatCLP(INGRESO_MINIMO.mensual)}, `,
           { text: 'Dirección del Trabajo', href: DT_PART_TIME_URL },
-          ').',
+          '). Para estimar cuánto recibirás después de las cotizaciones, ingresa el bruto en la ',
+          { text: 'calculadora de sueldo líquido', href: '/calculadoras/calculadora-sueldo-liquido' },
+          '.',
         ]),
         shortAnswers: [
           {
@@ -2427,23 +2441,75 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       };
     }
 
+    case 'cuenta-luz': {
+      const rows = [0, 100, 250, 400].map((consumoKWH) => {
+        const cuenta = calculateCuentaLuz({ consumoKWH, zona: 'central', tipoTarifa: 'bt1_residencial' });
+        return [`${consumoKWH} kWh`, formatCLP(cuenta.subtotal), formatCLP(cuenta.total)];
+      });
+      return {
+        ...withLinks([
+          'Para estimar tu cuenta de luz, suma el cargo fijo y el costo de la energía por tramos de consumo. Al subtotal se le agrega el ',
+          { text: 'IVA', href: '/calculadoras/calculadora-iva' },
+          '. Usa los kWh del mes, no la lectura acumulada del medidor.',
+        ]),
+        example: {
+          title: '¿Cuánto cuesta consumir 100, 250 o 400 kWh al mes?',
+          caption: 'Tarifa BT1 residencial de referencia para la zona central. Incluye cargo fijo, sin subsidios ni saldos anteriores. La tarifa de tu distribuidora puede variar.',
+          headers: ['Consumo', 'Sin IVA', 'Total con IVA'],
+          rows,
+        },
+      };
+    }
+
+    case 'porcentaje': {
+      const valorA = 50_000;
+      const rows = [10, 20, 30].map((porcentaje) => {
+        const oferta = calculatePorcentaje({ tipo: 'descuento', valorA, porcentaje });
+        return [`${porcentaje}%`, formatCLP(oferta.diferencia!), formatCLP(oferta.principal!)];
+      });
+      return {
+        ...withLinks([
+          'Para sacar un porcentaje, multiplica el monto por el porcentaje y divide por 100. Si es un descuento, resta ese resultado al precio original. Para separar el ',
+          { text: 'IVA incluido en un precio', href: '/calculadoras/calculadora-iva' },
+          ' no restes el porcentaje al total: el impuesto se aplica al neto. Si cada prueba vale un porcentaje distinto, calcula tu ',
+          { text: 'promedio ponderado de notas', href: '/calculadoras/calculadora-promedio-notas' },
+          '.',
+        ]),
+        example: {
+          title: `¿Cuánto es el 10%, 20% y 30% de ${formatCLP(valorA)}?`,
+          caption: `Cada descuento se aplica al precio original de ${formatCLP(valorA)}, no al precio de la fila anterior.`,
+          headers: ['Descuento', 'Ahorro', 'Precio final'],
+          rows,
+        },
+      };
+    }
+
     case 'calculadora-horas': {
-      const ejemplo = calculateCalculadoraHoras({ modo: 'trabajadas', horaInicio: '09:00', horaFin: '18:00', descansoMinutos: 60 });
+      const rows = [
+        { horaInicio: '09:00', horaFin: '18:00', descansoMinutos: 60 },
+        { horaInicio: '08:30', horaFin: '14:00', descansoMinutos: 0 },
+        { horaInicio: '22:00', horaFin: '06:00', descansoMinutos: 30 },
+      ].map((turno) => {
+        const r = calculateCalculadoraHoras({ modo: 'trabajadas', ...turno });
+        return [
+          `${turno.horaInicio} a ${turno.horaFin}`,
+          `${turno.descansoMinutos} min`,
+          formatHorasMinutos(r.minutosTotales),
+        ];
+      });
       return {
         ...withLinks([
           'Para calcular horas trabajadas, resta la hora de entrada de la hora de salida y descuenta la colación o descanso. Si el turno cruza medianoche, la calculadora suma 24 horas antes de hacer la diferencia. La jornada laboral legal tiene reglas propias en la ',
           { text: 'Dirección del Trabajo', href: 'https://www.dt.gob.cl/portal/1626/w3-propertyname-806.html' },
-          '; esta herramienta hace la aritmética horaria.',
+          '; esta herramienta hace la aritmética horaria. Con las horas semanales pactadas puedes estimar tu ',
+          { text: 'sueldo part time', href: '/calculadoras/calculadora-sueldo-part-time' },
+          '.',
         ]),
         topTable: {
-          title: 'Ejemplo de horas trabajadas',
-          caption: 'Entrada 09:00, salida 18:00 y 60 minutos de descanso.',
-          headers: ['Concepto', 'Resultado'],
-          rows: [
-            ['Tiempo entre entrada y salida', '9 horas'],
-            ['Descanso descontado', '1 hora'],
-            ['Horas trabajadas', `${Math.floor(ejemplo.minutosTotales / 60)} horas`],
-          ],
+          title: 'Horas trabajadas por turno',
+          caption: 'Tiempo efectivo después de descontar la colación. El turno de las 22:00 termina al día siguiente.',
+          headers: ['Turno', 'Colación', 'Tiempo efectivo'],
+          rows,
         },
       };
     }
@@ -3118,6 +3184,20 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
   // Bonus CTR 2026-12: «calcular promedio de notas» (GSC) y «promedio de notas» (Bing).
   'promedio-notas': {
     anchorId: 'como-calcular-promedio-notas',
+    example: {
+      title: '¿Cómo cambia el promedio si una prueba vale más?',
+      caption: 'Las notas son 5,0; 6,0 y 4,5, en ese orden. Promedios aproximados a la centésima.',
+      headers: ['Peso de cada nota', 'Promedio'],
+      rows: [[], [30, 30, 40], [30, 50, 20]].map((pesos) => {
+        const { promedio } = calculatePromedioNotas({
+          notas: [5, 6, 4.5], pesos, redondeo: 'centesima', notaObjetivo: 0,
+        });
+        return [
+          pesos.length ? pesos.map((peso) => `${peso}%`).join(' / ') : 'Todas por igual',
+          formatNum(promedio),
+        ];
+      }),
+    },
     lead: 'Para calcular tu promedio de notas en Chile, suma las notas y divide por la cantidad de notas (promedio simple). Si cada evaluación vale un porcentaje distinto, multiplica cada nota por su ponderación (deben sumar 100%) y suma los resultados (promedio ponderado). La escala va de 1,0 a 7,0 y se aprueba con 4,0 (Decreto 67/2018 Mineduc).',
   },
   'validador-rut': {

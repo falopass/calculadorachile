@@ -1,5 +1,10 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { getQuickAnswer } from '../calculator-quick-answers';
+import { calculateCuentaLuz } from '@/lib/calculations/cuenta-luz';
+import SeoStructuredData from '@/components/calculator/SeoStructuredData';
+import { SITE_URL } from '@/lib/site';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
 import {
   AFP,
@@ -63,6 +68,8 @@ describe('ejemplos con ingreso mínimo', () => {
 });
 
 const IDS = [
+  'cuenta-luz',
+  'porcentaje',
   'boleta-honorarios',
   'iva',
   'credito-automotriz',
@@ -138,6 +145,53 @@ const IDS = [
 ];
 
 describe('getQuickAnswer', () => {
+  it.each([
+    'sueldo-part-time', 'licencia-medica', 'uf-clp', 'iva', 'sueldo-liquido',
+    'calculadora-horas', 'promedio-notas', 'cuenta-luz', 'patente-comercial', 'porcentaje',
+  ])('%s ofrece ejemplos completos y FAQ con el mismo texto del catálogo', (id) => {
+    const qa = getQuickAnswer(id, CTX)!;
+    const table = (qa.example ?? qa.topTable)!;
+    expect(table.caption.trim()).not.toBe('');
+    expect(table.rows.length).toBeGreaterThan(1);
+    for (const row of table.rows) expect(row).toHaveLength(table.headers.length);
+    const calculator = calculators.find((c) => c.id === id)!;
+    const faq = calculator.faq!;
+    expect(faq.length).toBeGreaterThan(0);
+    const html = renderToStaticMarkup(createElement(SeoStructuredData, {
+      calculator, url: `${SITE_URL}/calculadoras/${calculator.slug}`,
+    }));
+    const schemas = Array.from(html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g), (match) =>
+      JSON.parse(match[1]),
+    ).filter((schema) => schema['@type'] === 'FAQPage');
+    expect(schemas).toHaveLength(1);
+    expect(schemas[0].mainEntity).toMatchObject(
+      faq.map(({ question, answer }) => ({ name: question, acceptedAnswer: { text: answer } })),
+    );
+  });
+
+  it('distingue descuento de precio final, ponderación y cargo fijo sin consumo', () => {
+    expect(getQuickAnswer('porcentaje', CTX)!.example!.rows).toContainEqual([
+      '20%', formatCLP(10_000), formatCLP(40_000),
+    ]);
+    expect(getQuickAnswer('promedio-notas', CTX)!.example!.rows.map((row) => row.at(-1)))
+      .toEqual(['5,17', '5,10', '5,40']);
+    const sinConsumo = calculateCuentaLuz({ consumoKWH: 0 });
+    expect(getQuickAnswer('cuenta-luz', CTX)!.example!.rows[0]).toEqual([
+      '0 kWh', formatCLP(sinConsumo.cargoFijo), formatCLP(sinConsumo.total),
+    ]);
+  });
+
+  it.each([
+    ['sueldo-liquido', 'uf-clp'], ['iva', 'uf-clp'], ['sueldo-part-time', 'sueldo-liquido'],
+    ['calculadora-horas', 'sueldo-part-time'], ['patente-comercial', 'iva'],
+    ['porcentaje', 'iva'], ['porcentaje', 'promedio-notas'],
+  ])('%s enlaza a %s desde la respuesta', (id, destino) => {
+    const target = calculators.find((c) => c.id === destino)!;
+    expect(getQuickAnswer(id, CTX)!.leadParts).toContainEqual(
+      expect.objectContaining({ href: `/calculadoras/${target.slug}` }),
+    );
+  });
+
   it.each([
     ['real-brasileno-clp', REAL_BRASILENO.serie],
     ['sol-peruano-clp', SOL_PERUANO.serie],

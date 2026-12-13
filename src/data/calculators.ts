@@ -5098,35 +5098,34 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'central', label: 'Central' },
           { value: 'sur', label: 'Sur' },
         ],
-        tooltip:
-          'El precio de la energía varía por zona: norte ~$150/kWh, central ~$135/kWh, sur ~$145/kWh.',
+        tooltip: 'La zona ajusta el precio de referencia de cada tramo de consumo.',
       },
     ],
     faq: [
       {
         question: '¿Cómo se calcula la cuenta de luz?',
         answer:
-          'La cuenta se compone de: cargo fijo mensual (~$800-$1.200), cargo por energía consumida (kWh × tarifa según zona), e IVA del 19%. La tarifa BT1 residencial varía entre $120-$180 por kWh según zona.',
+          'La calculadora separa los kWh del mes por tramos y aplica a cada tramo la tarifa de referencia ajustada por zona y tipo de cliente. Suma la energía y el cargo fijo y luego agrega el IVA.',
       },
       {
-        question: '¿Por qué cambia el precio según la zona?',
+        question: '¿Por qué el total puede ser distinto al de mi boleta?',
         answer:
-          'Chile tiene 4 sistemas eléctricos (norte grande, norte chico, central, sur). El precio depende de las plantas generadoras locales y costos de transmisión. La zona central es más barata por mayor oferta.',
+          'La simulación usa valores de referencia por zona, no el pliego exacto de tu distribuidora. Compara el mismo período de consumo y revisa si la boleta incluye saldos anteriores o descuentos.',
       },
       {
-        question: '¿Qué es el cargo fijo?',
+        question: '¿Por qué aparece un cobro si consumí 0 kWh?',
         answer:
-          'El cargo fijo es un monto mensual por estar conectado al sistema eléctrico. No depende del consumo. Incluye medidor, lectura, y costos administrativos. Es aproximadamente $800-$1.200 mensuales.',
+          'Con 0 kWh el cargo por energía es cero. La estimación mantiene el cargo fijo mensual de la tarifa seleccionada y el IVA correspondiente.',
       },
       {
-        question: '¿Cómo reducir la cuenta de luz?',
+        question: '¿Cómo calculo los kWh del mes con el medidor?',
         answer:
-          'Consejos: usa ampolletas LED, electrodomésticos eficientes (A++), apaga equipos en standby, usa lavadora/secadora en horarios valle (10-17h), y mantén limpios los equipos.',
+          'Si tu medidor registra el consumo acumulado en kWh y no se reinició, resta la lectura anterior de la actual. Si tu boleta ya indica el consumo del período, usa ese dato.',
       },
       {
-        question: '¿Qué es el subsidio eléctrico?',
+        question: '¿La estimación descuenta el subsidio eléctrico?',
         answer:
-          'El subsidio eléctrico beneficia a familias vulnerables con hasta $37.000 trimestrales. Se postula en el municipio. El subsidio se descuenta directamente de la boleta.',
+          'No. El total incluye energía, cargo fijo e IVA. Si recibes un subsidio, revisa el descuento aplicado por tu distribuidora en la boleta.',
       },
     ],
   },
@@ -7318,6 +7317,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         question: '¿Qué pasa si trabajo más de 30 y menos de 42 horas?',
         answer:
           'Esa es la jornada intermedia: según la Dirección del Trabajo, el trabajador debe percibir el ingreso mínimo mensual íntegro, sin cálculos proporcionales.',
+      },
+      {
+        question: '¿El mínimo proporcional part time es bruto o líquido?',
+        answer:
+          'Es bruto. Para estimar el monto que recibirás, usa el sueldo bruto mensual pactado y considera las cotizaciones y descuentos que correspondan a tu contrato.',
       },
       {
         question: '¿Cómo se calcula el proporcional?',
@@ -10375,9 +10379,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Ingresa entrada, salida y minutos de descanso. El resultado neto descuenta la colación; 08:30 a 18:00 con 60 minutos da 8 horas 30 minutos.',
       },
       {
-        question: '¿Funciona para turnos nocturnos?',
+        question: '¿Cómo calculo un turno nocturno de 22:00 a 06:00?',
         answer:
-          'Sí. Si la hora de término es menor o igual que la de inicio, la calculadora asume que el turno termina el día siguiente.',
+          'Ingresa 22:00 como entrada y 06:00 como salida. Si la hora de salida es menor o igual a la de entrada, la calculadora cuenta hasta el día siguiente. Ingresa la colación en minutos para descontarla una sola vez.',
       },
       {
         question: '¿Las horas calculadas son horas extra?',
