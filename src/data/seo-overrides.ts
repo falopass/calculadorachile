@@ -47,6 +47,7 @@ import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIVA } from '@/lib/calculations/iva';
+import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { IPC_ULTIMO_MES, variacionIpcEntreMeses } from '@/lib/values/ipc-serie';
 import { MESES_ES_CL } from '@/lib/seo/live-value-title';
 
@@ -112,17 +113,27 @@ const IPC_12M = (() => {
 export function seoBoletaHonorarios(date: Date = new Date()): {
   seoTitle: string;
   seoDescription: string;
+  ogDescription: string;
 } {
   const h = contextoHonorarios(date);
+  // Bonus CTR 2026-12 R2 (Bing: página 6.263 imp, CTR 0,83 %): ejemplo concreto
+  // de retención en la meta, calculado con la misma función de la calculadora.
+  const retActual = calculateBoletaHonorarios({ montoBruto: 100_000, ano: h.anio }).retencion;
   if (h.modoCambioDeAnio && h.siguiente && h.tasaSiguiente !== null) {
+    const retSiguiente = calculateBoletaHonorarios({
+      montoBruto: 100_000,
+      ano: h.siguiente,
+    }).retencion;
     return {
       seoTitle: `Boleta de honorarios ${h.anio}-${h.siguiente}: retención ${formatTasa(h.tasa)} y ${formatTasa(h.tasaSiguiente)}`,
-      seoDescription: `Calcula tu boleta de honorarios: retención ${formatTasa(h.tasa)} en ${h.anio} y ${formatTasa(h.tasaSiguiente)} desde el 01-01-${h.siguiente} (SII). Bruto a líquido con la tasa del año de emisión.`,
+      seoDescription: `De una boleta de $100.000 te retienen ${formatCLP(retActual)} en ${h.anio} y ${formatCLP(retSiguiente)} en ${h.siguiente} (SII). Calcula bruto a líquido o líquido a bruto con la tasa del año de emisión.`,
+      ogDescription: `Retención ${formatTasa(h.tasa)} en ${h.anio} y ${formatTasa(h.tasaSiguiente)} desde enero ${h.siguiente}: calcula tu boleta de honorarios gratis.`,
     };
   }
   return {
     seoTitle: `Calcular boleta de honorarios ${h.anio}: retención ${formatTasa(h.tasa)}`,
-    seoDescription: `Calcula tu boleta de honorarios ${h.anio}: de bruto a líquido y de líquido a bruto con la retención del ${formatTasa(h.tasa)} del SII. Ejemplos en pesos.`,
+    seoDescription: `De una boleta de $100.000 te retienen ${formatCLP(retActual)} en ${h.anio} (SII). Calcula bruto a líquido o líquido a bruto con la tasa del año de emisión de la boleta.`,
+    ogDescription: `Retención ${formatTasa(h.tasa)} en ${h.anio}: calcula tu boleta de honorarios de bruto a líquido, gratis.`,
   };
 }
 
@@ -144,10 +155,13 @@ export const seoOverrides: Record<
   // ══════════════════════════════════════════════════════════════════════════
 
   // --- SUELDO Y REMUNERACIONES ---
+  // Bonus CTR 2026-12 R2 (Bing: «liquidaciones 2026» 736 imp, 0 clics; página
+  // 2.640 imp, CTR 1,25 %): «liquidación» y el ejemplo en pesos van en el title.
   'calculadora-sueldo-liquido': {
-    seoTitle: `Calculadora sueldo líquido: $750.000→${LIQ_750_HABITAT}`,
-    seoDescription:
-      'Calcula tu liquidación de sueldo en Chile 2026–2027: sueldo imponible, bruto a líquido con AFP, Fonasa o Isapre, cesantía e impuesto único.',
+    seoTitle: `Sueldo líquido 2026: liquidación $750.000→${LIQ_750_HABITAT}`,
+    seoDescription: `Calcula tu liquidación de sueldo en Chile 2026–2027: de bruto a líquido con AFP, Fonasa o Isapre, cesantía e impuesto único. Ej: $750.000 = ${LIQ_750_HABITAT}.`,
+    ogDescription:
+      'De bruto a líquido con AFP, salud, cesantía e impuesto único: calcula tu liquidación 2026.',
   },
 
   'calculadora-renta-liquida': {
@@ -173,10 +187,14 @@ export const seoOverrides: Record<
   },
 
   // --- BENEFICIOS LABORALES Y TÉRMINO DE CONTRATO ---
+  // Bonus CTR 2026-12 R2 (Bing: «finiquitos 2026» 539 imp, CTR 0,19 %, pos. 6,3;
+  // página 5.489 imp). Antes: «fechas y AFC», sin la respuesta que busca la query.
   'calculadora-finiquito': {
-    seoTitle: 'Calculadora finiquito 2026: fechas y AFC', // 40
+    seoTitle: 'Calculadora finiquito 2026: indemnización y vacaciones', // 54
     seoDescription:
-      'Calcula tu finiquito en Chile con fechas exactas, indemnización (tope 90 UF), vacaciones en zona extrema, renta variable 3 meses y descuento AFC.', // 145
+      'El finiquito por despido incluye 30 días de sueldo por año (tope 11 años y 90 UF), mes de aviso si no te avisaron y vacaciones. Calcúlalo gratis.', // 145
+    ogDescription:
+      'Indemnización por años (tope 90 UF), mes de aviso y vacaciones: calcula tu finiquito 2026.',
   },
 
   'calculadora-indemnizacion-anos-servicio': {
@@ -236,6 +254,9 @@ export const seoOverrides: Record<
     get seoDescription() {
       return seoBoletaHonorarios().seoDescription;
     },
+    get ogDescription() {
+      return seoBoletaHonorarios().ogDescription;
+    },
   },
 
   'calculadora-operacion-renta': {
@@ -284,7 +305,7 @@ export const seoOverrides: Record<
   'calculadora-uf-clp': {
     seoTitle: 'Convertidor UF a pesos: valor UF Chile hoy',
     seoDescription:
-      '¿Cuál es el valor de la UF hoy en Chile? Conversor de UF a pesos y de pesos a UF con valor oficial del día (BCCh) y tabla de 1 a 3.000 UF.',
+      '¿Cuál es el valor de la UF hoy en Chile? Conversor de UF a pesos y de pesos a UF con valor oficial del día (BCCh) y tabla de 1 a 6.500 UF.',
   },
 
   // Bonus CTR 2026-12 (Bing 28d: «calculadora ipc» 2.860 imp, CTR 0,14 %, pos. 6,1).
@@ -318,6 +339,9 @@ export const seoOverrides: Record<
     get seoDescription() {
       return seoDivisaViaje('BRL').seoDescription;
     },
+    get ogDescription() {
+      return seoDivisaViaje('BRL').ogDescription;
+    },
   },
 
   'sol-peruano-a-peso-chileno': {
@@ -327,6 +351,9 @@ export const seoOverrides: Record<
     },
     get seoDescription() {
       return seoDivisaViaje('PEN').seoDescription;
+    },
+    get ogDescription() {
+      return seoDivisaViaje('PEN').ogDescription;
     },
   },
 
@@ -338,6 +365,9 @@ export const seoOverrides: Record<
     get seoDescription() {
       return seoDivisaViaje('COP').seoDescription;
     },
+    get ogDescription() {
+      return seoDivisaViaje('COP').ogDescription;
+    },
   },
 
   'peso-mexicano-a-peso-chileno': {
@@ -347,6 +377,9 @@ export const seoOverrides: Record<
     },
     get seoDescription() {
       return seoDivisaViaje('MXN').seoDescription;
+    },
+    get ogDescription() {
+      return seoDivisaViaje('MXN').ogDescription;
     },
   },
 
@@ -358,6 +391,9 @@ export const seoOverrides: Record<
     get seoDescription() {
       return seoDivisaViaje('BOB').seoDescription;
     },
+    get ogDescription() {
+      return seoDivisaViaje('BOB').ogDescription;
+    },
   },
 
   'peso-argentino-a-chileno': {
@@ -367,6 +403,9 @@ export const seoOverrides: Record<
     },
     get seoDescription() {
       return seoPesoArgentino().seoDescription;
+    },
+    get ogDescription() {
+      return seoPesoArgentino().ogDescription;
     },
   },
 
@@ -394,9 +433,13 @@ export const seoOverrides: Record<
       'Estima subsidio de vivienda MINVU 2026 según tramo, ahorro en UF y valor de la propiedad. Requisitos DS49, DS1 y DS19 actualizados.', // 133
   },
 
+  // Bonus CTR 2026-12 R2 (Bing: «contribuciones 2026» 983 imp, CTR 0,1 %, pos. 7,1):
+  // la query con año pide cuánto se paga; la exención es la respuesta para la mayoría.
   'calculadora-contribuciones': {
-    seoTitle: 'Contribuciones 2026–2027: avalúo SII y cuotas', // 45
-    seoDescription: `Calcula tus contribuciones con el avalúo fiscal del SII: exención habitacional (${formatCLP(CONTRIBUCIONES_BIENES_RAICES.exencionHabitacional)}), tasas vigentes y 4 cuotas anuales en TGR.`, // 135
+    seoTitle: 'Contribuciones 2026: calcula cuánto pagas por tu casa', // 53
+    seoDescription: `Viviendas con avalúo fiscal bajo ${formatCLP(CONTRIBUCIONES_BIENES_RAICES.exencionHabitacional)} quedan exentas. Sobre eso pagan ${formatPercentage(CONTRIBUCIONES_BIENES_RAICES.tasaHabitacionalBaja, 3)} o ${formatPercentage(CONTRIBUCIONES_BIENES_RAICES.tasaGeneral, 3)} más sobretasa, en 4 cuotas al año. Estima tu cuota aquí.`,
+    ogDescription:
+      'Exención habitacional, tasas SII y cuota trimestral: estima tus contribuciones 2026.',
   },
 
   'calculadora-reajuste-arriendo': {
@@ -560,10 +603,12 @@ export const seoOverrides: Record<
       'Segunda cuota del permiso de circulación 2026: del 1 al 31 de agosto. Requisitos, multas por atraso y cómo estimar el valor. ChileAtiende.', // 142
   },
 
+  // Bonus CTR 2026-12 R2 (GSC 28d: «calendario revision tecnica 2026» 132 imp,
+  // CTR 0,76 %, pos. 4,4): la query empieza por «calendario», el title también.
   'revision-tecnica-chile-2026-calendario-patente': {
-    seoTitle: 'Revisión técnica 2026: calendario por patente',
+    seoTitle: 'Calendario revisión técnica 2026: mes por dígito de patente', // 59
     seoDescription:
-      'Busca el último dígito de tu patente en la tabla de 2026 para saber en qué mes te toca la revisión técnica. Revisa qué hacer si se te pasó.',
+      'Busca el último dígito de tu patente y mira el mes que te toca la revisión técnica 2026. Calendario completo y qué hacer si se te pasó la fecha.', // 144
   },
 
   'revision-tecnica-chile-2027-calendario-patente': {
@@ -867,10 +912,14 @@ export const seoOverrides: Record<
     seoDescription:
       'Quién paga tu licencia (Compin, Caja o Isapre), desde qué día, plazos para entregarla, cuándo pagan y cómo reclamar si la rechazan. SUSESO y DT.', // 144
   },
+  // Bonus CTR 2026-12 R2 (Bing: «liquidaciones 2026» 736 imp, 0 clics): la guía
+  // responde cómo leer la liquidación; «liquidación de sueldo» primero en el title.
   'sueldo-liquido-chile': {
-    seoTitle: 'Total haberes vs sueldo bruto e imponible', // 41 (+ | CalculaChile = 56)
+    seoTitle: 'Liquidación de sueldo en Chile: total haberes y descuentos', // 58
     seoDescription:
-      'Qué es el total haberes en tu liquidación y en qué se diferencia del sueldo bruto, imponible y líquido en Chile. Ejemplos en pesos y base DT.', // 141
+      'Cómo leer tu liquidación: qué es el total haberes y en qué se diferencia del sueldo bruto, el imponible y el líquido. AFP, salud y cesantía con ejemplos.', // 153
+    ogDescription:
+      'Total haberes, bruto, imponible y líquido: cómo leer tu liquidación de sueldo en Chile.',
   },
 
   'afp-mas-barata-comisiones-chile': {
@@ -915,15 +964,38 @@ export const seoOverrides: Record<
     ogDescription:
       'Los feriados 2027 de Chile, fines de semana largos e irrenunciables en un solo calendario.',
   },
+  // Bonus CTR 2026-12 R2 (Bing: «admisión escolar 2027» 958 imp, «postulación colegios
+  // 2027» 358, «sae 2027» 332, «sistema de admisión escolar 2027» 274 — varias con CTR 0 %):
+  // en diciembre la intención viva es la matrícula; fechas de la propia guía (REX 1210).
+  'admision-escolar-2027-sae': {
+    seoTitle: 'Admisión escolar 2027 SAE: matrícula 9 al 22 de diciembre', // 57
+    seoDescription:
+      'Resultados, listas de espera y matrícula SAE 2027: la matrícula va del 9 al 22 de diciembre (hasta el 29 en Aysén y Magallanes). Qué hacer si no quedaste.', // 154
+    ogDescription:
+      'Matrícula SAE 2027: del 9 al 22 de diciembre. Resultados, listas de espera y qué hacer.',
+  },
+
+  // Bonus CTR 2026-12 R2 (Bing: «festival de viña 2027» 354 imp, 0 clics, pos. 7,1):
+  // fechas y artistas confirmados de la parrilla oficial ya publicada en la guía.
+  'festival-vina-2027': {
+    seoTitle: 'Festival de Viña 2027: parrilla día por día (22–27 feb)', // 55
+    seoDescription:
+      'Del 22 al 27 de febrero en la Quinta Vergara: Laura Pausini, Reik, La Ley, Pablo Alborán, Arcángel y más. Parrilla oficial día por día y datos del viaje.', // 153
+    ogDescription:
+      '22 al 27 de febrero en la Quinta Vergara: parrilla oficial día por día.',
+  },
+
   'preparacion-operacion-renta-2027-checklist': {
     seoTitle: 'Operación Renta 2027: checklist y documentos para el SII',
     seoDescription:
       'Prepara tu Operación Renta 2027 por ingresos de 2026: documentos, retenciones y declaraciones juradas. Fechas de F22 y devolución aún pendientes.',
   },
+  // Bonus CTR 2026-12 R2 (Bing: «previred pago» 314 imp, 0 clics, pos. 9):
+  // query navegacional — «Previred» y «pago» al frente; upside limitado por posición.
   'como-pagar-cotizaciones-previred': {
-    seoTitle: 'Cómo pagar cotizaciones en Previred paso a paso',
+    seoTitle: 'Previred: pago de cotizaciones paso a paso y plazos', // 51
     seoDescription:
-      'Guía clara para pagar cotizaciones en Previred: empresas, independientes y casa particular. Plazos día 10/13, medios de pago y errores frecuentes.',
+      'Cómo pagar cotizaciones en Previred: empresas, independientes y casa particular. Plazo hasta el día 10, o 13 con declaración y pago electrónico.', // 144
   },
   'como-crear-empresa-en-un-dia': {
     seoTitle: 'Cómo crear tu empresa en un día en Chile',
@@ -960,6 +1032,16 @@ export const seoOverrides: Record<
     seoDescription:
       'Calcula coberturas legales SOAP 2027 en UF y pesos (Ley 18.490 y Ley Jacinta), rangos referenciales por vehículo, calendario y multa sin SOAP.', // 142
   },
+  // Bonus CTR 2026-12 R2 (Bing: «fuas 2027» 756 imp, CTR 0,4 %, pos. 6,4; página
+  // 4.316 imp): la pregunta real es cuándo salen los resultados; fechas oficiales Mineduc.
+  'fuas-2027-postulacion-gratuidad-becas-octubre-2026': {
+    seoTitle: 'FUAS 2027: cuándo salen los resultados y cómo apelar', // 52
+    seoDescription:
+      'Resultados FUAS 2027: nivel socioeconómico el 17-12-2026, preselección de gratuidad y becas el 15-01-2027 y asignación el 10-03-2027. Cómo apelar.', // 146
+    ogDescription:
+      'Fechas FUAS 2027: nivel socioeconómico 17-12, preselección 15-01 y asignación 10-03.',
+  },
+
   // --- GUÍAS PILLAR WAVE 2 (BONOS Y SUELDO MÍNIMO 2026–2027) ---
   'bonos-pendientes-por-cobrar-chile': {
     seoTitle: 'Bonos pendientes por cobrar Chile: consulta RUT',
