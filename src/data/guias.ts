@@ -2307,6 +2307,8 @@ export const guias: Guia[] = [
       'calculadora-gastos-comunes',
       'calculadora-contribuciones',
       'calculadora-reajuste-arriendo',
+      'calculadora-uf-clp',
+      'calculadora-ipc',
       'calculadora-credito-hipotecario',
       'calculadora-subsidio-habitacional',
     ],

@@ -27,6 +27,7 @@ import {
   JORNADA_LEGAL,
   getTramoJornadaLegal,
   getProximoCambioJornada,
+  ARANCEL_NOTARIOS,
   ASIGNACION_FAMILIAR_2026,
   CONTRIBUCIONES_BIENES_RAICES,
   TOPE_IMPOSITIVO,
@@ -63,6 +64,11 @@ import { obtenerUtmVigenteSantiago } from '@/app/utm/multas-y-partes/utm-vigente
 import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { calculateCreditoAutomotriz } from '@/lib/calculations/credito-automotriz';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
+import { calculateCostoNotaria } from '@/lib/calculations/costo-notaria';
+import { calculateReajusteArriendo } from '@/lib/calculations/reajuste-arriendo';
+import { calculateAsignacionFamiliar } from '@/lib/calculations/asignacion-familiar';
+import { calculateValorHoraTrabajo } from '@/lib/calculations/valor-hora-trabajo';
+import { calculatePensionAlimenticia } from '@/lib/calculations/pension-alimenticia';
 import { calculateVacaciones } from '@/lib/calculations/vacaciones';
 import { calculateFeriadoProgresivo } from '@/lib/calculations/feriado-progresivo';
 import { calculateGratificacion } from '@/lib/calculations/gratificacion';
@@ -761,7 +767,15 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       });
       return {
         h1: 'Simulador de crédito automotriz: cuota mensual y costo total',
-        lead: 'La cuota se calcula con amortización francesa sobre el monto financiado (valor del vehículo menos el pie). La CAE que muestra esta página es una aproximación educativa: la CAE legal aparece en la hoja de resumen del crédito.',
+        ...withLinks([
+          'La cuota se calcula con amortización francesa sobre el monto financiado (valor del vehículo menos el pie). La CAE que muestra esta página es una aproximación educativa: la CAE legal aparece en la hoja de resumen del crédito (',
+          { text: 'SERNAC', href: FUENTE_SERNAC_CAE },
+          '). Antes de comprar un auto usado, estima también la ',
+          { text: 'transferencia vehicular', href: '/calculadoras/calculadora-transferencia-auto-usado' },
+          ' y el ',
+          { text: 'costo mensual de mantener un auto', href: '/calculadoras/calculadora-costo-mensual-auto' },
+          '.',
+        ]),
         example: {
           caption:
             'Vehículo de $15.000.000, pie de $3.000.000 (20%), tasa anual nominal de 12%, sin seguro vehicular. La tasa real depende de la cotización.',
@@ -908,7 +922,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           { text: 'Dirección del Trabajo', href: DT_FERIADO_PROPORCIONAL_URL },
           '; ',
           { text: 'Código del Trabajo, art. 73', href: BCN_CODIGO_TRABAJO_URL },
-          `). Ejemplo: 6 meses son ${formatDias(e6.diasHabilesTotales)} días hábiles; si el contrato termina el lunes 30-11-2026, son ${formatDias(e6.diasCorridosIndemnizables)} días corridos, es decir ${formatCLP(e6.totalVacaciones)} con un sueldo de $800.000.`,
+          `). Ejemplo: 6 meses son ${formatDias(e6.diasHabilesTotales)} días hábiles; si el contrato termina el lunes 30-11-2026, son ${formatDias(e6.diasCorridosIndemnizables)} días corridos, es decir ${formatCLP(e6.totalVacaciones)} con un sueldo de $800.000. Para sumar indemnización y aviso previo usa la `,
+          { text: 'calculadora de finiquito', href: '/calculadoras/calculadora-finiquito' },
+          '.',
         ]),
         shortAnswers: [
           {
@@ -1015,31 +1031,61 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'asignacion-familiar': {
+      const SUSESO_AF_URL = 'https://www.suseso.gob.cl/606/w3-article-498133.html';
       const t = ASIGNACION_FAMILIAR_2026;
-      const rows = [
-        [
-          'Tramo A',
-          `hasta ${formatCLP(t.tramoA.ingresoMaximoCLP)}`,
-          formatCLP(t.tramoA.montoPorCargaCLP),
-        ],
-        [
-          'Tramo B',
-          `hasta ${formatCLP(t.tramoB.ingresoMaximoCLP)}`,
-          formatCLP(t.tramoB.montoPorCargaCLP),
-        ],
-        [
-          'Tramo C',
-          `hasta ${formatCLP(t.tramoC.ingresoMaximoCLP)}`,
-          formatCLP(t.tramoC.montoPorCargaCLP),
-        ],
-        ['Tramo D', `sobre ${formatCLP(t.tramoC.ingresoMaximoCLP)}`, formatCLP(0)],
+      const tramos: {
+        label: string;
+        ingresoTxt: string;
+        tramo: 'a' | 'b' | 'c' | 'd';
+        sueldoRef: number;
+      }[] = [
+        {
+          label: 'Tramo A',
+          ingresoTxt: `hasta ${formatCLP(t.tramoA.ingresoMaximoCLP)}`,
+          tramo: 'a',
+          sueldoRef: t.tramoA.ingresoMaximoCLP,
+        },
+        {
+          label: 'Tramo B',
+          ingresoTxt: `hasta ${formatCLP(t.tramoB.ingresoMaximoCLP)}`,
+          tramo: 'b',
+          sueldoRef: t.tramoB.ingresoMaximoCLP,
+        },
+        {
+          label: 'Tramo C',
+          ingresoTxt: `hasta ${formatCLP(t.tramoC.ingresoMaximoCLP)}`,
+          tramo: 'c',
+          sueldoRef: t.tramoC.ingresoMaximoCLP,
+        },
+        {
+          label: 'Tramo D',
+          ingresoTxt: `sobre ${formatCLP(t.tramoC.ingresoMaximoCLP)}`,
+          tramo: 'd',
+          sueldoRef: t.tramoC.ingresoMaximoCLP + 1,
+        },
       ];
+      const rows = tramos.map(({ label, ingresoTxt, tramo, sueldoRef }) => {
+        const r1 = calculateAsignacionFamiliar({ sueldoBruto: sueldoRef, numeroHijos: 1, tramo });
+        const r2 = calculateAsignacionFamiliar({ sueldoBruto: sueldoRef, numeroHijos: 2, tramo });
+        return [label, ingresoTxt, formatCLP(r1.asignacionMensual), formatCLP(r2.asignacionMensual)];
+      });
       return {
         h1: 'Asignación familiar 2026: tramos y monto por carga',
-        lead: `Desde el 1 de mayo de 2026 la asignación familiar es de ${formatCLP(t.tramoA.montoPorCargaCLP)}, ${formatCLP(t.tramoB.montoPorCargaCLP)} o ${formatCLP(t.tramoC.montoPorCargaCLP)} por cada carga reconocida, según el tramo de ingreso (Ley 21.830, artículo 4). Sobre ${formatCLP(t.tramoC.ingresoMaximoCLP)} no hay pago. El 1 de enero de 2027 los tramos de ingreso se reajustan en la misma proporción que el ingreso mínimo mensual; los valores exactos de 2027 los fija un decreto, a más tardar el 15 de enero de 2027. Esta calculadora sigue usando la tabla 2026 hasta que ese decreto se publique.`,
+        ...withLinks([
+          `Desde el 1 de mayo de 2026 la asignación familiar es de ${formatCLP(t.tramoA.montoPorCargaCLP)}, ${formatCLP(t.tramoB.montoPorCargaCLP)} o ${formatCLP(t.tramoC.montoPorCargaCLP)} por cada carga reconocida, según el tramo de ingreso (`,
+          { text: 'Ley 21.830, artículo 4', href: BCN_LEY_21830_URL },
+          '; ',
+          { text: 'SUSESO', href: SUSESO_AF_URL },
+          `). Sobre ${formatCLP(t.tramoC.ingresoMaximoCLP)} no hay pago. El 1 de enero de 2027 los tramos de ingreso se reajustan en la misma proporción que el ingreso mínimo mensual; los valores exactos de 2027 los fija un decreto, a más tardar el 15 de enero de 2027. Esta calculadora sigue usando la tabla 2026 hasta que ese decreto se publique. Si no cotizas para asignación familiar revisa el `,
+          { text: 'Subsidio Familiar (SUF)', href: '/calculadoras/calculadora-subsidio-familiar-suf' },
+          ' o estima tu ',
+          { text: 'sueldo líquido', href: '/calculadoras/calculadora-sueldo-liquido' },
+          '.',
+        ]),
         example: {
-          caption: 'Tramos y montos por carga vigentes desde el 1 de mayo de 2026 (Ley 21.830).',
-          headers: ['Tramo', 'Ingreso mensual', 'Monto por carga'],
+          caption:
+            'Tramos y montos por carga vigentes desde el 1 de mayo de 2026 (Ley 21.830), calculados para 1 y 2 cargas reconocidas.',
+          headers: ['Tramo', 'Ingreso mensual', '1 carga / mes', '2 cargas / mes'],
           rows,
         },
       };
@@ -1070,7 +1116,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           `). Con el ingreso mínimo de ${formatCLP(t.imm)}, vigente desde el ${t.vigenteDesdeTexto} (`,
           // La ficha BCN enlazada es la de la Ley 21.830; con otra ley, la ficha DT del IMM.
           { text: `Ley ${t.ley}`, href: t.ley === '21.830' ? BCN_LEY_21830_URL : DT_IMM_URL },
-          `), el tope es ${formatCLP(t.anual)} al año, o ${formatCLP(t.mensual)} al mes. Desde un sueldo bruto de unos ${formatCLP(t.umbral)} al mes, la gratificación queda en el tope.`,
+          `), el tope es ${formatCLP(t.anual)} al año, o ${formatCLP(t.mensual)} al mes. Desde un sueldo bruto de unos ${formatCLP(t.umbral)} al mes, la gratificación queda en el tope. Como es imponible, puedes revisar su efecto en tu `,
+          { text: 'sueldo líquido', href: '/calculadoras/calculadora-sueldo-liquido' },
+          '.',
         ]),
         shortAnswers: [
           {
@@ -2422,22 +2470,51 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       });
 
     case 'calculadora-fechas': {
-      const ejemplo = calculateCalculadoraFechas({ modo: 'diferencia', fechaInicio: '2026-01-01', fechaFin: '2027-03-02' });
+      const dif = calculateCalculadoraFechas({
+        modo: 'diferencia',
+        fechaInicio: '2026-01-01',
+        fechaFin: '2027-03-02',
+      });
+      const sumar90 = calculateCalculadoraFechas({
+        modo: 'sumar',
+        fechaInicio: '2026-06-01',
+        dias: 90,
+      });
+      const restar30 = calculateCalculadoraFechas({
+        modo: 'restar',
+        fechaInicio: '2026-12-31',
+        dias: 30,
+      });
       return {
         ...withLinks([
-          'Para contar días entre dos fechas, el día inicial queda fuera y el final sí se cuenta en el total de días corridos. La calculadora también muestra semanas completas, meses calendario, lunes a viernes y fines de semana; para proyectar una fecha, suma o resta el plazo en modo correspondiente. El cómputo legal de un plazo puede variar según la norma aplicable (',
+          'Para contar días entre dos fechas, el día inicial queda fuera y el final sí se cuenta en el total de días corridos. La calculadora también muestra semanas completas, meses calendario, lunes a viernes y fines de semana; para proyectar una fecha, suma o resta el plazo correspondiente (',
           { text: 'Código Civil, art. 46', href: 'https://www.bcn.cl/leychile/navegar?idNorma=172986' },
-          ').',
+          '). Si necesitas descontar feriados legales usa la ',
+          { text: 'calculadora de días hábiles', href: '/calculadoras/calculadora-dias-habiles' },
+          '; para turnos y jornadas, revisa la ',
+          { text: 'calculadora de horas trabajadas', href: '/calculadoras/calculadora-horas' },
+          '.',
         ]),
         topTable: {
-          title: 'Ejemplos de conteo de fechas',
-          caption: 'Ejemplos aritméticos calculados en UTC, sin feriados ni plazos procesales.',
-          headers: ['Consulta', 'Resultado'],
+          title: 'Ejemplos de conteo y proyección de fechas',
+          caption: 'Ejemplos aritméticos calculados en UTC, sin descontar feriados nacionales ni reglas procesales especiales.',
+          headers: ['Operación', 'Resultado principal', 'Detalle calendario'],
           rows: [
-            ['1-01-2026 al 2-03-2027', `${ejemplo.diasCorridos} días corridos`],
-            ['Equivalencia calendario', `${ejemplo.anosCompletos} año, ${ejemplo.mesesCompletos} meses y ${ejemplo.diasRestantesMes} día`],
-            ['Días lunes a viernes', `${ejemplo.diasEntreSemana}`],
-            ['Sábados y domingos', `${ejemplo.finesDeSemana}`],
+            [
+              '01-01-2026 al 02-03-2027',
+              `${dif.diasCorridos} días corridos`,
+              `${dif.anosCompletos} año, ${dif.mesesCompletos} meses y ${dif.diasRestantesMes} día (${dif.diasEntreSemana} lun–vie)`,
+            ],
+            [
+              'Sumar 90 días a 01-06-2026',
+              fechaLargaISO(sumar90.fechaResultado!),
+              `${sumar90.semanasCompletas} semanas y ${sumar90.diasRestantesSemana} días`,
+            ],
+            [
+              'Restar 30 días a 31-12-2026',
+              fechaLargaISO(restar30.fechaResultado!),
+              `${restar30.semanasCompletas} semanas y ${restar30.diasRestantesSemana} días`,
+            ],
           ],
         },
       };
@@ -2692,7 +2769,11 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ...withLinks([
           'El costo de viajar en auto en Chile suma bencina (distancia ÷ rendimiento × precio por litro) más peajes troncales. Puedes elegir una ruta chilena precargada con distancias y plazas troncales referenciales 2026 del ',
           { text: 'MOP Concesiones', href: FUENTE_MOP_PEAJES },
-          ' o ingresar tus propios kilómetros y peajes; todos los valores son editables y excluyen pórticos urbanos RM.',
+          ' o ingresar tus propios kilómetros y peajes; todos los valores son editables y excluyen pórticos urbanos RM. Para revisar tarifas por plaza consulta ',
+          { text: 'peajes en Chile', href: '/peajes-chile' },
+          ' o estima tus pórticos urbanos en la ',
+          { text: 'calculadora de TAG', href: '/calculadoras/calculadora-costo-tag' },
+          '.',
         ]),
         example: {
           title: 'Referencia de viajes en auto desde Santiago (solo ida)',
@@ -2998,7 +3079,11 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ...withLinks([
           'La nota mínima en el examen final se despeja desde tu promedio de presentación y el porcentaje del examen en la escala chilena de 1,0 a 7,0 (aprobación 4,0 según ',
           { text: 'Decreto 67/2018 Mineduc', href: DECRETO_67_URL },
-          '). Puedes elegir si tu institución redondea 3,95 a 4,0 o exige 4,00 exacto.',
+          '). Puedes elegir si tu institución redondea 3,95 a 4,0 o exige 4,00 exacto. Si todavía no conoces tu promedio de presentación, calcúlalo en ',
+          { text: 'promedio de notas', href: '/calculadoras/calculadora-promedio-notas' },
+          ' o convierte puntajes con la ',
+          { text: 'escala de notas al 60%', href: '/calculadoras/calculadora-escala-notas' },
+          '.',
         ]),
         example: {
           title: 'Qué nota necesitas en el examen para aprobar con 4,0',
@@ -3150,6 +3235,174 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       };
     }
 
+    case 'costo-notaria': {
+      const BCN_DECRETO_872_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=222851';
+      const BCN_LEY_21772_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1217156';
+      const escenarios: {
+        label: string;
+        valorPropiedad: number;
+        tipo: 'compraventa' | 'hipoteca' | 'donacion';
+      }[] = [
+        { label: 'Compraventa $80.000.000', valorPropiedad: 80_000_000, tipo: 'compraventa' },
+        { label: 'Compraventa $150.000.000', valorPropiedad: 150_000_000, tipo: 'compraventa' },
+        { label: 'Mutuo hipotecario $100.000.000', valorPropiedad: 100_000_000, tipo: 'hipoteca' },
+        { label: 'Donación $100.000.000', valorPropiedad: 100_000_000, tipo: 'donacion' },
+      ];
+      const rows = escenarios.map(({ label, valorPropiedad, tipo }) => {
+        const r = calculateCostoNotaria({ valorPropiedad, tipo });
+        return [
+          label,
+          formatCLP(r.costoNotarial),
+          formatCLP(r.derechosRegistrales),
+          formatCLP(r.impuestoTimbres),
+          formatCLP(r.costoTotal),
+        ];
+      });
+      return {
+        anchorId: 'aranceles-notariales-compraventa-chile',
+        ...withLinks([
+          'El costo notarial de una escritura inmobiliaria suma el arancel de notaría (referencia ',
+          { text: 'Decreto 872', href: BCN_DECRETO_872_URL },
+          ' y ',
+          { text: 'Ley 21.772', href: BCN_LEY_21772_URL },
+          `), los derechos del Conservador de Bienes Raíces (${formatPercentage(ARANCEL_NOTARIOS.derechos_registrales_tasa, 1)}) y, solo en mutuos hipotecarios, el impuesto de timbres (${formatPercentage(ARANCEL_NOTARIOS.timbres_hipoteca_anual, 1)} anual, DL 3.475; la compraventa está exenta). Si la propiedad está pactada en UF, primero `,
+          { text: 'convierte UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
+          ' y revisa tu ',
+          { text: 'crédito hipotecario', href: '/calculadoras/calculadora-credito-hipotecario' },
+          '.',
+        ]),
+        example: {
+          title: 'Ejemplos de costos de notaría, Conservador y timbres en Chile',
+          caption:
+            'Estimación referencial sin recargo por notaría adicional ni copias extra. En compraventa aplica tasa progresiva (0,5% hasta $500 millones) y exención de impuesto de timbres (DL 3.475 art. 24 N°6); en hipoteca se suma 0,8% anual de timbres.',
+          headers: ['Trámite y valor', 'Notaría', 'Conservador', 'Timbres DL 3.475', 'Total estimado'],
+          rows,
+        },
+      };
+    }
+
+    case 'valor-hora-trabajo': {
+      const DT_HE_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-95182.html';
+      const jornada = JORNADA_LEGAL.actual;
+      const sueldos = [INGRESO_MINIMO.mensual, 800_000, 1_200_000];
+      const rows = sueldos.map((sueldoBruto) => {
+        const r = calculateValorHoraTrabajo({ sueldoBruto, jornadaSemanal: jornada });
+        return [
+          formatCLP(sueldoBruto),
+          formatCLP(r.valorDia),
+          formatCLP(r.valorHora),
+          formatCLP(r.valorHoraExtra),
+        ];
+      });
+      return {
+        anchorId: 'valor-hora-trabajo-chile',
+        ...withLinks([
+          'El valor de tu hora ordinaria depende del sueldo bruto mensual y de la jornada semanal pactada, usando la fórmula de la ',
+          { text: 'Dirección del Trabajo', href: DT_HE_URL },
+          ` (sueldo ÷ 30 × 28 ÷ horas de cuatro semanas), y la hora extra aplica como mínimo un ${HORAS_EXTRA.recargo_normal}% de recargo. Si necesitas el monto tras descuentos legales revisa tu `,
+          { text: 'sueldo líquido', href: '/calculadoras/calculadora-sueldo-liquido' },
+          ', tu ',
+          { text: 'sueldo part time', href: '/calculadoras/calculadora-sueldo-part-time' },
+          ' o el total de ',
+          { text: 'horas extra', href: '/calculadoras/calculadora-horas-extra' },
+          '.',
+        ]),
+        example: {
+          title: `Valor del día y de la hora ordinaria con jornada de ${jornada} horas`,
+          caption: `Calculado con la fórmula de la Dirección del Trabajo sobre sueldo bruto mensual y jornada vigente de ${jornada} horas semanales. El recargo de hora extra corresponde al mínimo legal de ${HORAS_EXTRA.recargo_normal}%.`,
+          headers: [
+            'Sueldo bruto',
+            'Valor día (÷ 30)',
+            'Hora ordinaria',
+            `Hora extra (+${HORAS_EXTRA.recargo_normal}%)`,
+          ],
+          rows,
+        },
+      };
+    }
+
+    case 'reajuste-arriendo': {
+      const BCN_LEY_18101_URL =
+        'https://www.bcn.cl/leychile/Navegar?idNorma=29526&idVersion=2022-02-12';
+      const [ultY, ultM] = IPC_ULTIMO_MES.split('-').map(Number);
+      const mesHace12 = `${ultY - 1}-${String(ultM).padStart(2, '0')}`;
+      const mesNombre = `${MESES_ES_CL[ultM - 1]} ${ultY}`;
+      const mesInicialNombre = `${MESES_ES_CL[ultM - 1]} ${ultY - 1}`;
+      const arriendos = [400_000, 550_000, 750_000];
+      const rows = arriendos.map((arriendoActual) => {
+        const r = calculateReajusteArriendo({
+          arriendoActual,
+          arriendoEnUF: false,
+          mesesDesdeUltimoReajuste: 12,
+          mesInicial: mesHace12,
+          mesFinal: IPC_ULTIMO_MES,
+        });
+        return [
+          formatCLP(arriendoActual),
+          formatPercentage(r.variacionIPC, 2),
+          formatCLP(r.incrementoMensual),
+          formatCLP(r.nuevoArriendoCLP),
+        ];
+      });
+      return {
+        anchorId: 'reajuste-arriendo-ipc-uf-chile',
+        ...withLinks([
+          'El reajuste del arriendo en Chile depende de lo pactado en tu contrato (',
+          { text: 'Ley 18.101', href: BCN_LEY_18101_URL },
+          '): si está en pesos con cláusula de IPC, se aplica la variación oficial acumulada del ',
+          { text: 'INE', href: IPC_FUENTE_URL },
+          '; si está pactado en UF, se actualiza con el valor de la UF y no se le suma IPC adicional. También puedes revisar la ',
+          { text: 'calculadora de IPC', href: '/calculadoras/calculadora-ipc' },
+          ' o convertir tu arriendo en el ',
+          { text: 'conversor UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
+          '.',
+        ]),
+        example: {
+          title: `Ejemplos de reajuste anual por IPC (${mesInicialNombre} a ${mesNombre})`,
+          caption: `Calculado con la serie oficial del IPC del INE (base 2023 = 100) entre ${mesInicialNombre} y ${mesNombre} para contratos en pesos con reajuste cada 12 meses.`,
+          headers: ['Arriendo actual', 'Variación IPC', 'Subida mensual', 'Nuevo arriendo'],
+          rows,
+        },
+      };
+    }
+
+    case 'pension-alimenticia': {
+      const BCN_LEY_14908_URL =
+        'https://www.bcn.cl/leychile/navegar?idNorma=172986&idParte=8720734';
+      const sueldoRef = 1_000_000;
+      const rows = [1, 2, 3].map((numeroHijos) => {
+        const r = calculatePensionAlimenticia({
+          sueldoBruto: sueldoRef,
+          numeroHijos,
+          tieneOtroIngreso: false,
+        });
+        return [
+          numeroHijos === 1 ? '1 menor' : `${numeroHijos} menores`,
+          `${r.porcentajeMinimoPorHijo}% del IMM (${formatCLP(r.pisoLegalPorHijo)})`,
+          formatCLP(r.pisoLegalTotal),
+          formatCLP(r.limiteGeneralIngresos),
+        ];
+      });
+      return {
+        anchorId: 'piso-legal-pension-alimenticia-chile',
+        ...withLinks([
+          `Para un menor, el piso legal de referencia es el ${PENSION_ALIMENTOS.minimo_imm_un_hijo}% del ingreso mínimo mensual; para dos o más, es el ${PENSION_ALIMENTOS.minimo_imm_dos_o_mas_por_hijo}% por cada uno (`,
+          { text: 'Ley 14.908, art. 3', href: BCN_LEY_14908_URL },
+          `). No es un porcentaje del sueldo. El límite general es el ${PENSION_ALIMENTOS.limite_general_ingreso}% de los ingresos del alimentante, con excepciones fundadas. El tribunal puede rebajar el piso si se acredita falta de medios: esta estimación no fija la pensión. Para revisar tus ingresos revisa `,
+          { text: 'sueldo líquido', href: '/calculadoras/calculadora-sueldo-liquido' },
+          ' y ',
+          { text: 'asignación familiar', href: '/calculadoras/calculadora-asignacion-familiar' },
+          '.',
+        ]),
+        example: {
+          title: `Pisos legales referenciales con IMM vigente (${formatCLP(INGRESO_MINIMO.mensual)})`,
+          caption: `Referencias según Ley 14.908 (arts. 3 y 7) con ingreso mínimo vigente de ${formatCLP(INGRESO_MINIMO.mensual)} e ingreso de ejemplo de ${formatCLP(sueldoRef)}. El monto definitivo lo fija el tribunal según necesidades y capacidad económica.`,
+          headers: ['Menores', 'Piso por menor', 'Piso total referencial', 'Límite 50% (ej. $1.000.000)'],
+          rows,
+        },
+      };
+    }
+
     default:
       return Object.prototype.hasOwnProperty.call(ADDITIONAL_QUICK_ANSWERS, calculatorId)
         ? ADDITIONAL_QUICK_ANSWERS[calculatorId]
@@ -3160,12 +3413,6 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
 const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
   'trabajo-en-feriado': {
     lead: `El pago por trabajar un festivo depende de si corresponde descanso compensatorio o remuneración con recargo. La calculadora distingue ambas opciones: si se paga con recargo, aplica como mínimo un ${HORAS_EXTRA.recargo_normal}% sobre la hora ordinaria y lo multiplica por las horas trabajadas. Si se compensa con descanso, no suma un pago adicional.`,
-  },
-  'valor-hora-trabajo': {
-    lead: `El valor de tu hora ordinaria depende del sueldo mensual y de la jornada semanal pactada. La calculadora usa la fórmula de la Dirección del Trabajo y muestra también el valor día y la hora extra con recargo de ${HORAS_EXTRA.recargo_normal}%. Usa el sueldo bruto, no el líquido, y ajusta la jornada a tu contrato.`,
-  },
-  'pension-alimenticia': {
-    lead: `Para un menor, el piso legal de referencia es el ${PENSION_ALIMENTOS.minimo_imm_un_hijo}% del ingreso mínimo mensual; para dos o más, es el ${PENSION_ALIMENTOS.minimo_imm_dos_o_mas_por_hijo}% por cada uno. No es un porcentaje del sueldo. El límite general es el ${PENSION_ALIMENTOS.limite_general_ingreso}% de los ingresos del alimentante, con excepciones fundadas. El tribunal puede rebajar el piso si se acredita falta de medios: esta estimación no fija la pensión.`,
   },
   'permiso-circulacion': {
     lead: `El permiso de un vehículo liviano se estima con la tasación fiscal del SII, no con su precio comercial. Se aplica la escala progresiva con la UTM de enero usada por el simulador, de ${formatCLP(PERMISO_CIRCULACION.utmEneroCLP)}, y el permiso mínimo cuando corresponde. La rebaja para eléctricos e híbridos exige figurar en la nómina elegible del SII. Confirma el monto por código SII o en tu municipalidad.`,

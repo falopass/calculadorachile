@@ -35,6 +35,7 @@ import {
   ASIGNACION_FAMILIAR_2026,
   CONTRIBUCIONES_BIENES_RAICES,
   JORNADA_LEGAL,
+  PENSION_ALIMENTOS,
   PGU_2026,
   SEGURO_CESANTIA_BENEFICIOS,
   getIngresoMinimoVigente,
@@ -204,15 +205,18 @@ export const seoOverrides: Record<
   },
 
   'calculadora-vacaciones-proporcionales': {
-    seoTitle: 'Vacaciones proporcionales: 6 meses = 7,5 días',
+    seoTitle: 'Vacaciones proporcionales Chile: 6 meses = 7,5 días',
     seoDescription:
       '1,25 días hábiles por mes trabajado. En el finiquito se pagan en días corridos desde el día siguiente al término; calcula días y pesos con tu sueldo.',
+    ogDescription:
+      'Calcula vacaciones proporcionales en días hábiles, días corridos y pesos para tu finiquito en Chile.',
   },
 
   // título y meta generados: cambian solos cuando se actualice INGRESO_MINIMO
   'calculadora-gratificacion-legal': {
-    seoTitle: `Tope de gratificación ${TOPE_GRAT.anio}: ${formatCLP(TOPE_GRAT.mensual)} al mes`, // 43
-    seoDescription: `Tope de gratificación legal ${TOPE_GRAT.anio}: 4,75 ingresos mínimos al año, ${formatCLP(TOPE_GRAT.anual)} o ${formatCLP(TOPE_GRAT.mensual)} al mes. Calcula el 25% de tu sueldo${TOPE_GRAT.vigenteDesde === '2026-05-01' ? ' y revisa el cambio de 2027' : ''}.`, // 149 (con la frase del cambio)
+    seoTitle: `Tope de gratificación legal ${TOPE_GRAT.anio}: ${formatCLP(TOPE_GRAT.mensual)}/mes (4,75 IMM)`,
+    seoDescription: `Tope de gratificación legal ${TOPE_GRAT.anio}: 4,75 ingresos mínimos al año, ${formatCLP(TOPE_GRAT.anual)} o ${formatCLP(TOPE_GRAT.mensual)} al mes. Calcula el 25% de tu sueldo${TOPE_GRAT.vigenteDesde === '2026-05-01' ? ' y revisa el cambio de 2027' : ''}.`,
+    ogDescription: `Gratificación legal ${TOPE_GRAT.anio}: 25% del sueldo con tope de 4,75 IMM (${formatCLP(TOPE_GRAT.mensual)}/mes). Calcula tu monto.`,
   },
 
   'calculadora-horas-extra': {
@@ -221,9 +225,18 @@ export const seoOverrides: Record<
       'Calcula el monto total en pesos de tus horas extra según sueldo, cantidad de horas y recargo legal del 50% o pactado al 100% (jornada 42 h, DT).', // 144
   },
 
+  'calculadora-valor-hora-trabajo': {
+    seoTitle: `Valor hora de trabajo Chile 2026: fórmula DT (${JORNADA_LEGAL.actual} horas)`,
+    seoDescription:
+      'Calcula el valor de tu hora ordinaria, tu día (sueldo ÷ 30) y la hora extra (+50%) desde tu sueldo mensual con la fórmula DT para 40, 42, 44 o 45 horas.',
+    ogDescription:
+      'Calcula el valor de tu hora ordinaria, día trabajado y hora extra con la fórmula oficial de la DT.',
+  },
+
   'calculadora-asignacion-familiar': {
-    seoTitle: `Asignación familiar 2026: hasta ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}/carga`, // 45
-    seoDescription: `Desde mayo 2026 paga ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}, ${formatCLP(ASIGNACION_FAMILIAR.tramoB.montoPorCargaCLP)} o ${formatCLP(ASIGNACION_FAMILIAR.tramoC.montoPorCargaCLP)} por carga según tramo; sobre ${formatCLP(ASIGNACION_FAMILIAR.tramoC.ingresoMaximoCLP)} no hay pago. Revisa tu tramo y estima el total mensual.`, // 142
+    seoTitle: `Asignación familiar 2026 Chile: hasta ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}/carga`,
+    seoDescription: `Desde mayo 2026 paga ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}, ${formatCLP(ASIGNACION_FAMILIAR.tramoB.montoPorCargaCLP)} o ${formatCLP(ASIGNACION_FAMILIAR.tramoC.montoPorCargaCLP)} por carga según tramo; sobre ${formatCLP(ASIGNACION_FAMILIAR.tramoC.ingresoMaximoCLP)} no hay pago. Calcula tu tramo y monto mensual (Ley 21.830).`,
+    ogDescription: `Tramos de asignación familiar 2026 (Ley 21.830): ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}, ${formatCLP(ASIGNACION_FAMILIAR.tramoB.montoPorCargaCLP)} o ${formatCLP(ASIGNACION_FAMILIAR.tramoC.montoPorCargaCLP)} por carga reconocida.`,
   },
   'calculadora-aguinaldo': {
     // Ventana diciembre: monto IPS Navidad desde constantes; SP 2026 sin ley publicada.
@@ -444,9 +457,11 @@ export const seoOverrides: Record<
   },
 
   'calculadora-reajuste-arriendo': {
-    seoTitle: 'Reajuste de Arriendo 2026: calcula por UF o IPC', // 47
+    seoTitle: 'Reajuste de arriendo Chile 2026: calcula por IPC o UF',
     seoDescription:
-      'Calcula cuánto sube tu arriendo en 2026 por variación de UF o IPC según tu contrato. Monto exacto a pagar en pesos. Ley de Arriendo.', // 133
+      'Calcula cuánto sube tu arriendo en Chile con la serie oficial del IPC (INE) o en UF según tu contrato (Ley 18.101 / 21.461). Sin doble reajuste en UF.',
+    ogDescription:
+      'Calcula el reajuste de tu arriendo en pesos con la serie oficial del IPC (INE) o su equivalencia en UF.',
   },
 
   'calculadora-gastos-comunes': {
@@ -456,9 +471,11 @@ export const seoOverrides: Record<
   },
 
   'calculadora-costo-notaria': {
-    seoTitle: 'Costos de Notaría 2026: aranceles en Chile al día', // 49
+    seoTitle: 'Costos de notaría en Chile 2026: aranceles y Conservador',
     seoDescription:
-      'Estima aranceles notariales en Chile 2026: escrituras de compraventa, poderes, finiquitos y mandatos según arancel oficial. Gratis.', // 132
+      'Estima aranceles notariales y del Conservador en Chile 2026 para compraventa, hipoteca, donación o testamento. Compraventa exenta de timbres (DL 3475).',
+    ogDescription:
+      'Estima aranceles notariales, Conservador e impuesto de timbres en compraventa o hipoteca en Chile.',
   },
 
   'calculadora-plusvalia': {
@@ -486,22 +503,26 @@ export const seoOverrides: Record<
       'Calcula tu gasto mensual en TAG por horario (1x, 2x, 3x), Pago Tardío sin TAG (PTT 2x en pasastesintag.cl) y multa de 1 UTM por día sin regularizar.',
   },
   'calculadora-costo-viaje': {
-    seoTitle: 'Costo de viaje en auto: bencina y peajes',
+    seoTitle: 'Costo de viaje en auto Chile 2026: bencina y peajes MOP',
     seoDescription:
       'Calcula bencina y peajes de tu viaje en auto por Chile con rutas MOP 2026 (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza) y costo por pasajero.',
+    ogDescription:
+      'Estima bencina, peajes troncales MOP 2026 y cuota por pasajero en viajes en auto por Chile.',
   },
 
   'calculadora-credito-automotriz': {
-    seoTitle: 'Simulador de crédito automotriz 2026: cuota, pie y CAE', // 54
+    seoTitle: 'Simulador de crédito automotriz 2026: cuota, pie y CAE',
     seoDescription:
-      'Simula cuota de auto en Chile: pie %, plazo, tasa y CAE del crédito automotriz. Compara costo total antes de comprar. No es banco.', // 132
+      'Simula la cuota de tu crédito automotriz en Chile: pie %, plazo, tasa nominal, intereses y CAE aproximada. Compara costo total antes de firmar contrato.',
+    ogDescription:
+      'Simula cuota, intereses, pie y costo total de tu crédito automotriz en Chile antes de cotizar.',
   },
 
   // --- FAMILIA Y BENEFICIOS SOCIALES ---
   'calculadora-pension-alimenticia': {
-    seoTitle: 'Pensión Alimenticia 2026: monto mínimo y tabla UTM', // 50
-    seoDescription:
-      'Calcula la pensión de alimentos en Chile 2026: porcentaje del sueldo mínimo ($553.553), 1 o más hijos, tramos y reajuste en UTM. DT.', // 133
+    seoTitle: `Pensión alimenticia Chile 2026: piso legal y límite ${PENSION_ALIMENTOS.limite_general_ingreso}%`,
+    seoDescription: `Consulta el piso legal de pensión de alimentos en Chile (${PENSION_ALIMENTOS.minimo_imm_un_hijo}% o ${PENSION_ALIMENTOS.minimo_imm_dos_o_mas_por_hijo}% del IMM de ${IMM_MAYO_2026}) y el límite general del ${PENSION_ALIMENTOS.limite_general_ingreso}% de ingresos según la Ley 14.908.`,
+    ogDescription: `Piso legal de pensión de alimentos (${PENSION_ALIMENTOS.minimo_imm_un_hijo}% o ${PENSION_ALIMENTOS.minimo_imm_dos_o_mas_por_hijo}% del IMM) y límite general del ${PENSION_ALIMENTOS.limite_general_ingreso}% (Ley 14.908).`,
   },
 
   'calculadora-subsidio-agua': {
@@ -536,6 +557,14 @@ export const seoOverrides: Record<
   },
 
   // --- HOGAR Y SERVICIOS ---
+  'calculadora-fechas': {
+    seoTitle: 'Calculadora de días entre fechas: suma, resta y meses',
+    seoDescription:
+      'Cuenta días corridos entre dos fechas, semanas, lunes a viernes y meses calendario reales, o suma y resta días a cualquier fecha. Gratis y sin registro.',
+    ogDescription:
+      'Cuenta días entre dos fechas, semanas y meses calendario o proyecta una fecha al instante.',
+  },
+
   'calculadora-horas': {
     seoTitle: 'Calculadora de horas trabajadas y minutos con colación',
     seoDescription:
@@ -905,9 +934,11 @@ export const seoOverrides: Record<
       'Compara arrendar vs comprar vivienda en Chile en UF: dividendo hipotecario, pie, gastos operacionales, contribuciones y punto de equilibrio en años.',
   },
   'calculadora-nota-para-aprobar': {
-    seoTitle: 'Qué nota necesito en el examen para aprobar',
+    seoTitle: 'Qué nota necesito en el examen para aprobar con 4,0',
     seoDescription:
-      'Calcula qué nota necesitas en el examen final para aprobar con 4,0 o subir a 5,0, 5,5 o 6,0 en escala chilena 1,0 a 7,0 (con o sin redondeo 3,95).',
+      'Calcula qué nota necesitas en el examen final para aprobar con 4,0 o subir a 5,0, 5,5 o 6,0 en escala chilena 1,0 a 7,0 (con o sin redondeo 3,95 a 4,0).',
+    ogDescription:
+      'Calcula la nota mínima en el examen final para aprobar con 4,0 en escala chilena de 1,0 a 7,0.',
   },
   'calculadora-asado-chileno': {
     seoTitle: 'Calculadora de asado chileno: carne y carbón',
@@ -967,9 +998,11 @@ export const seoOverrides: Record<
       'Guía verificada 2026 de permiso de circulación, SOAP, revisión técnica, multas, TAG, peajes y compra de un vehículo usado en Chile.',
   },
   'hogar-servicios-basicos-chile': {
-    seoTitle: 'Servicios básicos en Chile 2026: luz, agua y gas', // 48
+    seoTitle: 'Servicios básicos en Chile 2026: luz, agua, gas y arriendo',
     seoDescription:
-      'Costos del hogar en Chile 2026: cuenta de la luz BT1, agua, gas, internet, subsidios, gastos comunes, contribuciones y reajuste de arriendo.',
+      'Costos del hogar en Chile 2026: cuenta de la luz BT1, agua potable y subsidio, gas, internet, gastos comunes (Ley 21.442), contribuciones y arriendo.',
+    ogDescription:
+      'Guía 2026 de costos del hogar en Chile: luz BT1, agua, gas, gastos comunes, contribuciones y arriendo.',
   },
   // E-027: guía nueva /guias/feriados-chile-2027 (H1 = guia.title).
   'feriados-chile-2027': {
