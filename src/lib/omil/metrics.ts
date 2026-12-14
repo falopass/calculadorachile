@@ -1,0 +1,323 @@
+// ============================================
+// Tracking anónimo first-party para alianzas OMIL (ej. OMIL Pudahuel)
+// ----------------------------------------------
+// Almacena eventos agregables y sin PII en R2 bajo `omil-metrics/{partner}/{YYYY-MM-DD}/`,
+// fuera del prefijo `incremental-cache/` (no expira con la regla de 14 días).
+// Cumple Ley 21.719: sin IPs, sin RUT, sin nombres ni cookies de rastreo.
+// ============================================
+
+import { getCloudflareContext } from '@opennextjs/cloudflare';
+
+export type OmilChannel = 'qr' | 'redes' | 'directo';
+export type OmilEventType =
+  | 'redirect_click'
+  | 'qr_scan'
+  | 'page_open'
+  | 'calc_click'
+  | 'stay';
+
+export interface OmilPartnerConfig {
+  id: string;
+  nombre: string;
+  landingPath: string;
+  utmSource: string;
+  utmCampaign: string;
+  slugs: Record<string, { channel: OmilChannel; event: 'redirect_click' | 'qr_scan' }>;
+}
+
+export const OMIL_PARTNERS: Record<string, OmilPartnerConfig> = {
+  'omil-pudahuel': {
+    id: 'omil-pudahuel',
+    nombre: 'OMIL Pudahuel',
+    landingPath: '/omil-pudahuel',
+    utmSource: 'omil_pudahuel',
+    utmCampaign: 'difusion_laboral_2026',
+    slugs: {
+      'omil-pudahuel': { channel: 'redes', event: 'redirect_click' },
+      'omil-pudahuel-qr': { channel: 'qr', event: 'qr_scan' },
+    },
+  },
+};
+
+export interface OmilMetricEvent {
+  partner: string;
+  event: OmilEventType;
+  channel: OmilChannel;
+  day: string;
+  ts: string;
+  target?: string;
+  staySeconds?: number;
+}
+
+export interface OmilR2Bucket {
+  put(objectId: string, value: string, options?: unknown): Promise<unknown>;
+  get(objectId: string): Promise<{ json(): Promise<unknown> } | null>;
+  list(options?: { prefix?: string; cursor?: string; limit?: number }): Promise<{
+    objects: Array<{ key: string }>;
+    truncated: boolean;
+    cursor?: string;
+  }>;
+}
+
+const BOT_UA_RE =
+  /bot|crawl|spider|slurp|facebookexternalhit|facebot|whatsapp|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|pinterest|preview|headless|lighthouse|pagespeed|curl|wget|python-urllib|uptime/i;
+
+export function isAutomatedUserAgent(userAgent: string | null): boolean {
+  if (!userAgent) return false;
+  return BOT_UA_RE.test(userAgent);
+}
+
+export function santiagoDayIso(now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Santiago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const y = parts.find((p) => p.type === 'year')?.value ?? '2026';
+  const m = parts.find((p) => p.type === 'month')?.value ?? '01';
+  const d = parts.find((p) => p.type === 'day')?.value ?? '01';
+  return `${y}-${m}-${d}`;
+}
+
+export function resolveRedirectSlug(slug: string): {
+  partner: OmilPartnerConfig;
+  channel: OmilChannel;
+  event: 'redirect_click' | 'qr_scan';
+  destinationPath: string;
+} | null {
+  const clean = slug.trim().toLowerCase();
+  for (const partner of Object.values(OMIL_PARTNERS)) {
+    const match = partner.slugs[clean];
+    if (match) {
+      const qs = new URLSearchParams({
+        utm_source: partner.utmSource,
+        utm_medium: match.channel,
+        utm_campaign: partner.utmCampaign,
+      });
+      return {
+        partner,
+        channel: match.channel,
+        event: match.event,
+        destinationPath: `${partner.landingPath}?${qs.toString()}`,
+      };
+    }
+  }
+  return null;
+}
+
+function resolveBucket(bucket?: OmilR2Bucket): OmilR2Bucket | null {
+  if (bucket) return bucket;
+  try {
+    const { env: bindings } = getCloudflareContext();
+    const typed = bindings as { NEXT_INC_CACHE_R2_BUCKET?: OmilR2Bucket };
+    return typed.NEXT_INC_CACHE_R2_BUCKET ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function recordOmilEvent(
+  input: {
+    partner: string;
+    event: OmilEventType;
+    channel: OmilChannel;
+    target?: string;
+    staySeconds?: number;
+    now?: Date;
+  },
+  bucket?: OmilR2Bucket,
+): Promise<boolean> {
+  if (!OMIL_PARTNERS[input.partner]) return false;
+  const r2 = resolveBucket(bucket);
+  if (!r2) return false;
+
+  const now = input.now ?? new Date();
+  const day = santiagoDayIso(now);
+  const rand = Math.random().toString(36).slice(2, 10);
+  const objectId = `omil-metrics/${input.partner}/${day}/${now.getTime()}-${rand}.json`;
+
+  const payload: OmilMetricEvent = {
+    partner: input.partner,
+    event: input.event,
+    channel: input.channel,
+    day,
+    ts: now.toISOString(),
+    ...(input.target ? { target: input.target.slice(0, 80) } : {}),
+    ...(typeof input.staySeconds === 'number' && Number.isFinite(input.staySeconds)
+      ? { staySeconds: Math.max(1, Math.min(1800, Math.round(input.staySeconds))) }
+      : {}),
+  };
+
+  try {
+    await r2.put(objectId, JSON.stringify(payload), {
+      httpMetadata: { contentType: 'application/json' },
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export interface OmilStatsSummary {
+  partner: string;
+  generatedAt: string;
+  totals: {
+    qrScans: number;
+    linkClicks: number;
+    totalRedirects: number;
+    pageOpens: number;
+    pageOpensByChannel: Record<OmilChannel, number>;
+    calculatorClicks: number;
+    staySamples: number;
+    avgStaySeconds: number;
+    medianStaySeconds: number;
+  };
+  topCalculators: Array<{ slug: string; clicks: number }>;
+  byDay: Array<{
+    day: string;
+    qrScans: number;
+    linkClicks: number;
+    pageOpens: number;
+    calculatorClicks: number;
+    avgStaySeconds: number;
+  }>;
+}
+
+export function aggregateOmilEvents(
+  partner: string,
+  events: readonly OmilMetricEvent[],
+  now: Date = new Date(),
+): OmilStatsSummary {
+  let qrScans = 0;
+  let linkClicks = 0;
+  let pageOpens = 0;
+  let calculatorClicks = 0;
+  const pageOpensByChannel: Record<OmilChannel, number> = { qr: 0, redes: 0, directo: 0 };
+  const stays: number[] = [];
+  const calcMap = new Map<string, number>();
+  const dayMap = new Map<
+    string,
+    { qrScans: number; linkClicks: number; pageOpens: number; calculatorClicks: number; stays: number[] }
+  >();
+
+  const getDay = (day: string) => {
+    let entry = dayMap.get(day);
+    if (!entry) {
+      entry = { qrScans: 0, linkClicks: 0, pageOpens: 0, calculatorClicks: 0, stays: [] };
+      dayMap.set(day, entry);
+    }
+    return entry;
+  };
+
+  for (const ev of events) {
+    const d = getDay(ev.day);
+    if (ev.event === 'qr_scan') {
+      qrScans++;
+      d.qrScans++;
+    } else if (ev.event === 'redirect_click') {
+      linkClicks++;
+      d.linkClicks++;
+    } else if (ev.event === 'page_open') {
+      pageOpens++;
+      pageOpensByChannel[ev.channel] = (pageOpensByChannel[ev.channel] ?? 0) + 1;
+      d.pageOpens++;
+    } else if (ev.event === 'calc_click') {
+      calculatorClicks++;
+      d.calculatorClicks++;
+      if (ev.target) calcMap.set(ev.target, (calcMap.get(ev.target) ?? 0) + 1);
+    } else if (ev.event === 'stay' && typeof ev.staySeconds === 'number' && ev.staySeconds > 0) {
+      stays.push(ev.staySeconds);
+      d.stays.push(ev.staySeconds);
+    }
+  }
+
+  const avg = (arr: number[]) =>
+    arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+  const median = (arr: number[]) => {
+    if (!arr.length) return 0;
+    const sorted = [...arr].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    return sorted.length % 2 === 1
+      ? sorted[mid]
+      : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+  };
+
+  const topCalculators = [...calcMap.entries()]
+    .map(([slug, clicks]) => ({ slug, clicks }))
+    .sort((a, b) => b.clicks - a.clicks);
+
+  const byDay = [...dayMap.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([day, d]) => ({
+      day,
+      qrScans: d.qrScans,
+      linkClicks: d.linkClicks,
+      pageOpens: d.pageOpens,
+      calculatorClicks: d.calculatorClicks,
+      avgStaySeconds: avg(d.stays),
+    }));
+
+  return {
+    partner,
+    generatedAt: now.toISOString(),
+    totals: {
+      qrScans,
+      linkClicks,
+      totalRedirects: qrScans + linkClicks,
+      pageOpens,
+      pageOpensByChannel,
+      calculatorClicks,
+      staySamples: stays.length,
+      avgStaySeconds: avg(stays),
+      medianStaySeconds: median(stays),
+    },
+    topCalculators,
+    byDay,
+  };
+}
+
+export async function readOmilStats(
+  partner: string,
+  options?: { dayPrefix?: string; maxObjects?: number },
+  bucket?: OmilR2Bucket,
+): Promise<OmilStatsSummary | null> {
+  if (!OMIL_PARTNERS[partner]) return null;
+  const r2 = resolveBucket(bucket);
+  if (!r2) return null;
+
+  const prefix = options?.dayPrefix
+    ? `omil-metrics/${partner}/${options.dayPrefix}`
+    : `omil-metrics/${partner}/`;
+  const maxObjects = options?.maxObjects ?? 2000;
+  const ids: string[] = [];
+  let cursor: string | undefined;
+
+  while (ids.length < maxObjects) {
+    const page = await r2.list({ prefix, cursor, limit: Math.min(500, maxObjects - ids.length) });
+    for (const { key: objId } of page.objects) ids.push(objId);
+    if (!page.truncated || !page.cursor) break;
+    cursor = page.cursor;
+  }
+
+  const events: OmilMetricEvent[] = [];
+  const concurrency = 12;
+  for (let i = 0; i < ids.length; i += concurrency) {
+    const batch = ids.slice(i, i + concurrency);
+    const docs = await Promise.all(
+      batch.map(async (id) => {
+        try {
+          const obj = await r2.get(id);
+          return obj ? ((await obj.json()) as OmilMetricEvent) : null;
+        } catch {
+          return null;
+        }
+      }),
+    );
+    for (const doc of docs) {
+      if (doc && doc.partner === partner && doc.event) events.push(doc);
+    }
+  }
+
+  return aggregateOmilEvents(partner, events);
+}
