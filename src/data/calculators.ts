@@ -4137,7 +4137,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         id: 'convivenSinSeparacion',
         label:
-          '¿Conviven en el mismo hogar (o en hogar de larga estadía) sin separación ni divorcio?',
+          '¿Conviven en el mismo hogar (o hasta el fallecimiento en viudez) sin separación ni divorcio?',
         type: 'boolean',
         required: false,
         defaultValue: false,
