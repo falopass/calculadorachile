@@ -3236,46 +3236,54 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'costo-notaria': {
-      const BCN_DECRETO_872_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=222851';
+      const BCN_DECRETO_587_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=127917';
+      const BCN_DECRETO_588_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=127921';
       const BCN_LEY_21772_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1217156';
       const escenarios: {
         label: string;
         valorPropiedad: number;
-        tipo: 'compraventa' | 'hipoteca' | 'donacion';
+        tipo: 'compraventa' | 'hipoteca' | 'donacion' | 'traspaso_vehiculo' | 'finiquito';
       }[] = [
         { label: 'Compraventa $80.000.000', valorPropiedad: 80_000_000, tipo: 'compraventa' },
         { label: 'Compraventa $150.000.000', valorPropiedad: 150_000_000, tipo: 'compraventa' },
         { label: 'Mutuo hipotecario ≥12 meses ($100.000.000)', valorPropiedad: 100_000_000, tipo: 'hipoteca' },
         { label: 'Donación $100.000.000', valorPropiedad: 100_000_000, tipo: 'donacion' },
+        { label: 'Traspaso vehículo $10.000.000', valorPropiedad: 10_000_000, tipo: 'traspaso_vehiculo' },
+        { label: 'Finiquito laboral $2.000.000 (notaría)', valorPropiedad: 2_000_000, tipo: 'finiquito' },
       ];
       const rows = escenarios.map(({ label, valorPropiedad, tipo }) => {
         const r = calculateCostoNotaria({ valorPropiedad, tipo });
+        const impuestos = r.impuestoTimbres + r.impuestoTransferencia + r.certificados;
         return [
           label,
           formatCLP(r.costoNotarial),
           formatCLP(r.derechosRegistrales),
-          formatCLP(r.impuestoTimbres),
+          formatCLP(impuestos),
           formatCLP(r.costoTotal),
         ];
       });
       return {
         anchorId: 'aranceles-notariales-compraventa-chile',
         ...withLinks([
-          'El costo notarial de una escritura inmobiliaria suma el arancel de notaría (referencia ',
-          { text: 'Decreto 872', href: BCN_DECRETO_872_URL },
-          ' y ',
+          'Los costos de notaría en Chile tienen un arancel oficial máximo fijado por el ',
+          { text: 'Decreto Exento N° 587', href: BCN_DECRETO_587_URL },
+          ' (complementado por el ',
+          { text: 'Decreto Exento N° 588', href: BCN_DECRETO_588_URL },
+          ' del Conservador y la publicidad de tarifas de la ',
           { text: 'Ley 21.772', href: BCN_LEY_21772_URL },
-          `), los derechos del Conservador de Bienes Raíces (${formatPercentage(ARANCEL_NOTARIOS.derechos_registrales_tasa, 1)}) y, solo en mutuos hipotecarios, el impuesto de timbres (0,066% mensual con tope total de ${formatPercentage(ARANCEL_NOTARIOS.timbres_hipoteca_anual, 1)} del capital por operación en plazos ≥12 meses, DL 3.475; la compraventa está exenta). Si la propiedad está pactada en UF, primero `,
-          { text: 'convierte UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
-          ' y revisa tu ',
+          `). En inmuebles se suma notaría, Conservador (${formatPercentage(ARANCEL_NOTARIOS.derechos_registrales_tasa, 1)} con tope $264.200 en Santiago) y timbres solo en mutuo hipotecario (tope ${formatPercentage(ARANCEL_NOTARIOS.timbres_hipoteca_anual, 1)}, DL 3.475); en autos aplica 1,5% + $39.240 RVM; y el finiquito es gratis en Mi DT. También puedes `,
+          { text: 'convertir UF a pesos', href: '/calculadoras/calculadora-uf-clp' },
+          ', simular tu ',
           { text: 'crédito hipotecario', href: '/calculadoras/calculadora-credito-hipotecario' },
+          ' o revisar el ',
+          { text: 'traspaso de auto usado', href: '/calculadoras/calculadora-transferencia-auto-usado' },
           '.',
         ]),
         example: {
-          title: 'Ejemplos de costos de notaría, Conservador y timbres en Chile',
+          title: 'Ejemplos de costos de notaría, registros e impuestos en Chile (2026)',
           caption:
-            'Estimación referencial sin recargo por notaría adicional ni copias extra. En compraventa aplica tasa progresiva (0,5% hasta $500 millones) y exención de timbres (DL 3.475 art. 24 N°6); en hipoteca a ≥12 meses aplica el tope total de 0,8% por operación (0,066% mensual en plazos menores).',
-          headers: ['Trámite y valor', 'Notaría', 'Conservador', 'Timbres DL 3.475', 'Total estimado'],
+            'Escenarios en Santiago usando referencia real de notarías 2026 (más abajo verás también el arancel oficial máximo Decreto 587 y comparativa por ciudad). Compraventa inmueble exenta de timbres (DL 3.475 art. 24 N° 6); hipoteca paga tope 0,8%; traspaso de auto suma 1,5% + RVM $39.240 + certificados $2.990.',
+          headers: ['Trámite y valor', 'Notaría (ref.)', 'CBR / Reg. Civil', 'Impuestos / Cert.', 'Total estimado'],
           rows,
         },
       };

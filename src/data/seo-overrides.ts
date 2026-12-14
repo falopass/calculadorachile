@@ -471,11 +471,11 @@ export const seoOverrides: Record<
   },
 
   'calculadora-costo-notaria': {
-    seoTitle: 'Costos de notaría en Chile 2026: aranceles y Conservador',
+    seoTitle: 'Costos de notaría en Chile 2026: aranceles y trámites',
     seoDescription:
-      'Estima aranceles notariales y del Conservador en Chile 2026 para compraventa, hipoteca, donación o testamento. Compraventa exenta de timbres (DL 3475).',
+      'Calcula costos de notaría en Chile 2026: traspaso de auto, finiquito, compraventa de casa y 20 trámites con arancel oficial Decreto 587 y precios.',
     ogDescription:
-      'Estima aranceles notariales, Conservador e impuesto de timbres en compraventa o hipoteca en Chile.',
+      'Arancel oficial (Decreto 587) y precios reales de notaría en Chile: traspaso auto, finiquito, casa y más.',
   },
 
   'calculadora-plusvalia': {

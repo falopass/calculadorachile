@@ -1678,41 +1678,68 @@ export type AnioRetencionHonorarios = keyof typeof RETENCION_HONORARIOS_DISTRIBU
 // Mínimos y máximos en CLP, tasas en porcentaje
 // sobre el valor de la operación.
 // ============================================
+/**
+ * Aranceles oficiales vigentes de Notarios (Decreto Exento N° 587/1998,
+ * mod. D.E. 201/2020) y Conservadores de Bienes Raíces (Decreto Exento
+ * N° 588/1998, mod. D.E. 200/2020), más DL 3.475 (Timbres y Estampillas).
+ */
 export const ARANCEL_NOTARIOS = {
-  /** Mínimo absoluto a cobrar por escritura. */
-  costo_minimo_clp: 50000,
-  /** Máximo absoluto (corte para escrituras grandes). */
-  costo_maximo_clp: 2000000,
-  /** Mínimo específico para mutuos hipotecarios. */
-  hipoteca_minimo_clp: 100000,
-  /** Mínimo específico para escrituras de donación. */
-  donacion_minimo_clp: 100000,
-  /** Derechos del Conservador de Bienes Raíces (mínimo). */
-  derechos_registrales_minimo_clp: 30000,
-  /** Tasa de derechos registrales (% sobre el valor). */
+  /** Base por escritura pública (D.E. 587 art. 1° N° 1). */
+  escritura_base_clp: 2_500,
+  /** Recargo sobre cuantía en Santiago: 1‰ = 0,1% (D.E. 587 art. 1° N° 1 inc. 2). */
+  escritura_recargo_santiago_pct: 0.1,
+  /** Recargo en notarías fuera de Santiago: duplo = 2‰ = 0,2% (D.E. 587 art. 1° N° 1 inc. 5). */
+  escritura_recargo_regiones_pct: 0.2,
+  /** Límite de cuantía para el recargo de escritura (D.E. 587 art. 1° N° 1). */
+  escritura_tope_cuantia_clp: 128_000_000,
+  /** Recargo único para escrituras sin apreciación pecuniaria (D.E. 587 art. 1° N° 1 inc. 4). */
+  escritura_sin_cuantia_recargo_clp: 2_500,
+  /** Carillaje de escritura matriz y copias por página (D.E. 587 art. 2°). */
+  carillaje_pagina_clp: 300,
+  /** Compraventa de cosas muebles / vehículos (D.E. 587 art. 1° N° 11). */
+  compraventa_mueble_base_clp: 2_500,
+  compraventa_mueble_tasa_pct: 0.1,
+  compraventa_mueble_tope_clp: 10_000,
+  /** Autorización de firma con cuantía (D.E. 587 art. 1° N° 5). */
+  autorizacion_firma_tramos: [
+    { hasta_clp: 50_000, valor_clp: 500 },
+    { hasta_clp: 150_000, valor_clp: 1_000 },
+    { hasta_clp: 200_000, valor_clp: 1_500 },
+    { hasta_clp: 500_000, valor_clp: 2_000 },
+    { hasta_clp: Infinity, valor_clp: 3_000 },
+  ],
+  /** Autorización de firma sin cuantía (D.E. 587 art. 1° N° 5 inc. final). */
+  autorizacion_firma_sin_cuantia_clp: 800,
+  /** Testamento abierto / cerrado (D.E. 587 art. 1° N° 3). */
+  testamento_abierto_clp: 7_500,
+  testamento_cerrado_clp: 10_000,
+  /** Autorización salida del país con 3 copias (D.E. 587 art. 1° N° 8). */
+  viaje_menor_clp: 1_500,
+  /** Carta poder simple (D.E. 587 art. 1° N° 9; $0 para pensiones/asig. familiar). */
+  carta_poder_clp: 800,
+  /** Declaración jurada con 1 o más firmas (D.E. 587 art. 1° N° 10). */
+  declaracion_jurada_clp: 500,
+  /** Certificación de documentos / copia autorizada (D.E. 587 art. 1° N° 13 y N° 18). */
+  copia_certificada_clp: 500,
+  /** Protocolización de instrumento (D.E. 587 art. 1° N° 17). */
+  protocolizacion_clp: 2_000,
+  /** Diligencia del notario fuera de oficina (D.E. 587 art. 1° N° 15 y N° 23). */
+  diligencia_fuera_oficina_clp: 5_000,
+  /** Conservador de Bienes Raíces (D.E. 588 art. 1° N° 1). */
+  derechos_registrales_base_clp: 2_000,
   derechos_registrales_tasa: 0.2,
-  /** Recargo por copias autorizadas / trámites adicionales. */
+  derechos_registrales_regiones_tasa: 0.3,
+  derechos_registrales_tope_cuantia_clp: 128_000_000,
+  derechos_registrales_tope_santiago_clp: 264_200,
+  derechos_registrales_tope_regiones_clp: 386_000,
+  /** Certificado de multas de tránsito no pagadas SRCeI 2026 (transferencia vehicular). */
+  certificado_multas_vehiculo_clp: 1_430,
+  /** Recargo estimado por redacción, copias extra o segunda notaría (%). */
   recargo_notaria_adicional: 15,
   /**
-   * Tasas progresivas para escritura de compraventa
-   * de inmuebles (% sobre el valor según tramos en CLP).
-   */
-  compraventa_tramos: [
-    { hasta_clp: 500_000_000, tasa: 0.5 },
-    { hasta_clp: 1_000_000_000, tasa: 0.3 },
-    { hasta_clp: Infinity, tasa: 0.2 },
-  ],
-  /** Tasa para mutuos hipotecarios (% sobre el monto). */
-  hipoteca_tasa: 0.3,
-  /** Tasa para escrituras de donación (% sobre el valor). */
-  donacion_tasa: 0.4,
-  /** Testamentos: tarifa fija en UTM. */
-  testamento_utm: 2,
-  /**
-   * Impuesto de Timbres y Estampillas para mutuos
-   * hipotecarios (DL 3475 Art. 1 N°3): 0,066% mensual,
-   * tope 0,8% anual. La compraventa de inmuebles está
-   * EXENTA (Art. 24 N°6).
+   * Impuesto de Timbres y Estampillas para mutuos hipotecarios
+   * (DL 3.475 art. 1° N° 3): 0,066% mensual, tope 0,8%.
+   * La compraventa de inmuebles está EXENTA (art. 24 N° 6).
    */
   timbres_hipoteca_anual: 0.8,
 } as const;

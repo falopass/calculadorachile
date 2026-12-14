@@ -458,7 +458,10 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateCostoNotaria({
           valorPropiedad: coerceNumber(inputs.valorPropiedad),
-          tipo: inputs.tipo as 'compraventa' | 'hipoteca' | 'donacion' | 'testamento',
+          tipo: (inputs.tipo || 'compraventa') as import('./costo-notaria').TipoTramiteNotaria,
+          zona: (inputs.zona === 'regiones' ? 'regiones' : 'santiago') as import('./costo-notaria').ZonaNotaria,
+          tasacionFiscal: coerceNumber(inputs.tasacionFiscal, 0) || undefined,
+          cantidadCopias: coerceNumber(inputs.cantidadCopias, 1) || 1,
           notariaAdicional: coerceBool(inputs.notariaAdicional) || undefined,
         });
         return costoNotariaToResults(result);
