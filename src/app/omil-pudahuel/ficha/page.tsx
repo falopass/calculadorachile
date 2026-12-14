@@ -1,16 +1,13 @@
+// ============================================
+// Afiche editorial para difusión en redes sociales — OMIL Pudahuel + CalculaChile
+// ----------------------------------------------
+// Estética de afiche impreso chileno (sin tarjetas redondeadas, sin íconos genéricos).
+//   - /omil-pudahuel/ficha?formato=feed   -> 1080×1350 (Instagram / Facebook 4:5)
+//   - /omil-pudahuel/ficha?formato=story  -> 1080×1920 (Instagram Story / WhatsApp 9:16)
+// Incluye logos oficiales de Pudahuel + OMIL Pudahuel + CalculadoraChile y QR ISO/IEC 18004 real.
+// ============================================
+
 import type { Metadata } from 'next';
-import {
-  Briefcase,
-  CheckCircle2,
-  Clock,
-  FileSpreadsheet,
-  FileText,
-  HeartPulse,
-  Lock,
-  QrCode,
-  ShieldCheck,
-  Wallet,
-} from 'lucide-react';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { encodeQrCode, qrCodeToSvgPath } from '@/lib/qr/encode';
 
@@ -18,44 +15,44 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/omil-pudahuel/ficha',
-  title: 'Ficha gráfica OMIL Pudahuel — CalculaChile',
-  description: 'Pieza gráfica oficial para difusión en redes sociales de OMIL Pudahuel.',
+  title: 'Ficha editorial OMIL Pudahuel — CalculaChile',
+  description: 'Afiche editorial para difusión en redes sociales de OMIL Pudahuel.',
   noIndex: true,
 });
 
 const QR_TARGET_URL = 'https://calculadorachile.cl/ir/omil-pudahuel-qr';
 const DISPLAY_LINK = 'calculadorachile.cl/ir/omil-pudahuel';
 
-const FEATURED_ITEMS = [
+const LEDGER_ITEMS = [
   {
+    num: '01',
     title: 'Sueldo Líquido 2026',
-    desc: 'Descuentos AFP, Fonasa/Isapre, AFC y cuánto bruto pedir',
-    icon: Wallet,
+    desc: 'AFP, Fonasa/Isapre, AFC y cálculo inverso para entrevistas.',
   },
   {
+    num: '02',
     title: 'Finiquito Laboral',
-    desc: 'Indemnización, vacaciones proporcionales y mes de aviso',
-    icon: FileText,
+    desc: 'Indemnización, vacaciones proporcionales y mes de aviso.',
   },
   {
+    num: '03',
     title: 'Seguro de Cesantía',
-    desc: 'Giros estimados en cuenta individual AFC y Fondo Solidario',
-    icon: ShieldCheck,
+    desc: 'Giros estimados en cuenta individual AFC y Fondo Solidario.',
   },
   {
+    num: '04',
     title: 'Sueldo Part-Time',
-    desc: 'Pago proporcional 20–30 h ajustado a jornada legal de 42 h',
-    icon: Clock,
+    desc: 'Pago proporcional de 20 a 30 h según jornada legal de 42 h.',
   },
   {
+    num: '05',
     title: 'Boleta de Honorarios',
-    desc: 'Retención vigente 15,25% (2026) y cambio a 16% en 2027',
-    icon: FileSpreadsheet,
+    desc: 'Retención vigente 15,25% (2026) y cambio a 16% en 2027.',
   },
   {
+    num: '06',
     title: 'Licencia y Subsidios',
-    desc: 'Licencia médica, Subsidio al Empleo y +110 herramientas',
-    icon: HeartPulse,
+    desc: 'Licencia médica, Subsidio al Empleo y más de 110 cálculos.',
   },
 ] as const;
 
@@ -74,7 +71,7 @@ export default async function OmilFichaPage({
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-start justify-start overflow-auto bg-[#0b1f13]"
+      className="fixed inset-0 z-[9999] flex items-start justify-start overflow-auto bg-[#141413]"
       style={{ margin: 0, padding: 0 }}
     >
       <div
@@ -84,206 +81,335 @@ export default async function OmilFichaPage({
           minWidth: `${width}px`,
           flexShrink: 0,
           height: `${height}px`,
-          backgroundColor: '#FAF8F3',
-          color: '#1A1A1A',
+          backgroundColor: '#F5F1E8',
+          color: '#141413',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: isStory ? '72px 64px 64px' : '50px 56px 44px',
           boxSizing: 'border-box',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
+        {/* Cinta cromática de 4 colores del emblema oficial de Pudahuel (corte recto) */}
+        <div style={{ display: 'flex', width: '100%', height: '10px', flexShrink: 0 }}>
+          <div style={{ flex: 1, backgroundColor: '#FBBF00' }} />
+          <div style={{ flex: 1, backgroundColor: '#9E0B68' }} />
+          <div style={{ flex: 1, backgroundColor: '#009944' }} />
+          <div style={{ flex: 1, backgroundColor: '#0072BC' }} />
+        </div>
+
+        {/* Cabezal institucional blanco limpio: Pudahuel + OMIL Pudahuel | CalculadoraChile */}
         <div
           style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: '14px',
-            backgroundColor: '#14532D',
+            backgroundColor: '#FFFFFF',
+            borderBottom: '2px solid #141413',
+            padding: isStory ? '22px 54px' : '16px 52px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexShrink: 0,
           }}
-        />
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            {/* Logo oficial Municipalidad de Pudahuel (recorte óptico limpio sobre blanco) */}
+            <div
+              style={{
+                width: isStory ? '96px' : '86px',
+                height: isStory ? '86px' : '78px',
+                overflow: 'hidden',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/omil/logo-pudahuel.jpg"
+                alt="Municipalidad de Pudahuel"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  transform: 'scale(1.45)',
+                  transformOrigin: '48% 48%',
+                  display: 'block',
+                }}
+              />
+            </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/brand/logo-nav-3x.png"
-            alt="CalculadoraChile"
-            style={{ height: isStory ? '66px' : '58px', width: 'auto', display: 'block' }}
-          />
-          <div
-            style={{
-              backgroundColor: '#E8F0EA',
-              border: '1.5px solid #B7D3BF',
-              color: '#14532D',
-              borderRadius: '999px',
-              padding: '10px 22px',
-              fontSize: '20px',
-              fontWeight: 700,
-              letterSpacing: '0.02em',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '10px',
-            }}
-          >
-            <Briefcase size={20} strokeWidth={2.3} />
-            ORIENTACIÓN LABORAL · OMIL PUDAHUEL
+            <div style={{ width: '1.5px', height: isStory ? '54px' : '48px', backgroundColor: '#D6D1C6' }} />
+
+            {/* Logo oficial OMIL Pudahuel */}
+            <div
+              style={{
+                width: isStory ? '176px' : '156px',
+                height: isStory ? '78px' : '70px',
+                overflow: 'hidden',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/omil/logo-omil-pudahuel.jpg"
+                alt="OMIL Pudahuel"
+                style={{
+                  width: '100%',
+                  height: 'auto',
+                  transform: 'scale(1.18)',
+                  transformOrigin: '47% 54%',
+                  display: 'block',
+                }}
+              />
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+            <div
+              style={{
+                fontFamily: 'var(--font-geist-mono), monospace',
+                fontSize: '13px',
+                fontWeight: 600,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: '#6B6860',
+                textAlign: 'right',
+                lineHeight: 1.3,
+              }}
+            >
+              DIFUSIÓN
+              <br />
+              CONJUNTA
+            </div>
+            <div style={{ width: '1.5px', height: isStory ? '54px' : '48px', backgroundColor: '#D6D1C6' }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-nav-3x.png"
+              alt="CalculadoraChile"
+              style={{ height: isStory ? '52px' : '46px', width: 'auto', display: 'block' }}
+            />
           </div>
         </div>
 
-        <div style={{ marginTop: isStory ? '44px' : '22px' }}>
-          <h1
-            style={{
-              fontSize: isStory ? '68px' : '56px',
-              lineHeight: 1.07,
-              fontWeight: 800,
-              letterSpacing: '-0.025em',
-              color: '#14291C',
-              margin: 0,
-            }}
-          >
-            ¿Dudas con tu sueldo, finiquito o cesantía?
-          </h1>
-          <p
-            style={{
-              marginTop: isStory ? '22px' : '14px',
-              fontSize: isStory ? '29px' : '24px',
-              lineHeight: 1.38,
-              color: '#424640',
-              fontWeight: 400,
-              maxWidth: '920px',
-            }}
-          >
-            Calcúlalo <strong style={{ color: '#14532D', fontWeight: 700 }}>gratis en segundos</strong>{' '}
-            con normativa oficial de Chile{' '}
-            <span style={{ color: '#5A5E57' }}>(Dirección del Trabajo, SII, AFC y Previred)</span>.
-          </p>
-        </div>
-
+        {/* Franja fotográfica documental a sangre completa (0px border-radius) */}
         <div
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-            gap: isStory ? '26px' : '18px',
-            marginTop: isStory ? '40px' : '24px',
+            position: 'relative',
+            width: '100%',
+            height: isStory ? '440px' : '248px',
+            overflow: 'hidden',
+            borderBottom: '2px solid #141413',
+            flexShrink: 0,
+            backgroundColor: '#26211B',
           }}
         >
-          {FEATURED_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1.5px solid #E4DFD1',
-                  borderRadius: '22px',
-                  padding: isStory ? '30px 28px' : '22px 24px',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '18px',
-                  boxShadow: '0 4px 14px rgba(20, 41, 28, 0.05)',
-                }}
-              >
-                <div
-                  style={{
-                    width: isStory ? '60px' : '52px',
-                    height: isStory ? '60px' : '52px',
-                    borderRadius: '16px',
-                    backgroundColor: '#E8F0EA',
-                    color: '#14532D',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon size={isStory ? 30 : 26} strokeWidth={2.2} />
-                </div>
-                <div>
-                  <div
-                    style={{
-                      fontSize: isStory ? '27px' : '23px',
-                      fontWeight: 700,
-                      color: '#1A1A1A',
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {item.title}
-                  </div>
-                  <div
-                    style={{
-                      marginTop: '7px',
-                      fontSize: isStory ? '21px' : '18px',
-                      lineHeight: 1.32,
-                      color: '#4E524C',
-                    }}
-                  >
-                    {item.desc}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/omil/editorial-desk.png"
+            alt="Persona revisando apuntes laborales en escritorio con luz natural"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: isStory ? '58% 48%' : '56% 52%',
+              display: 'block',
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              left: '52px',
+              bottom: '0',
+              backgroundColor: '#9E0B68',
+              color: '#FFFFFF',
+              padding: '9px 18px',
+              fontFamily: 'var(--font-geist-mono), monospace',
+              fontSize: '15px',
+              fontWeight: 700,
+              letterSpacing: '0.11em',
+              textTransform: 'uppercase',
+            }}
+          >
+            ORIENTACIÓN LABORAL GRATUITA · CHILE 2026
+          </div>
         </div>
 
+        {/* Zona editorial principal en papel cálido: titular + índice numerado de imprenta */}
         <div
           style={{
-            marginTop: isStory ? '44px' : '24px',
-            backgroundColor: '#14532D',
+            flex: '1 1 auto',
+            padding: isStory ? '48px 54px 44px' : '32px 52px 26px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          {/* Titular de alto impacto editorial */}
+          <div>
+            <h1
+              style={{
+                margin: 0,
+                fontSize: isStory ? '68px' : '54px',
+                lineHeight: 1.03,
+                fontWeight: 800,
+                letterSpacing: '-0.03em',
+                color: '#141413',
+              }}
+            >
+              ¿Dudas con tu sueldo,
+              <br />
+              <span
+                style={{
+                  color: '#9E0B68',
+                }}
+              >
+                finiquito o cesantía?
+              </span>
+            </h1>
+            <p
+              style={{
+                margin: isStory ? '22px 0 0' : '12px 0 0',
+                fontSize: isStory ? '25px' : '21px',
+                lineHeight: 1.38,
+                color: '#3A3935',
+                maxWidth: '920px',
+              }}
+            >
+              Resuélvelo en segundos con cifras oficiales vigentes{' '}
+              <strong style={{ color: '#141413', fontWeight: 700 }}>
+                (Dirección del Trabajo, SII, AFC y Previred)
+              </strong>
+              . Sin crear cuenta y sin pedir tu RUT.
+            </p>
+          </div>
+
+          {/* Índice editorial 2 columnas con filetes rectos — CERO cards redondeadas, CERO íconos */}
+          <div
+            style={{
+              marginTop: isStory ? '40px' : '22px',
+              borderTop: '2.5px solid #141413',
+              borderBottom: '2px solid #141413',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+            }}
+          >
+            {LEDGER_ITEMS.map((item, idx) => {
+              const isRightCol = idx % 2 === 1;
+              const isLastRow = idx >= 4;
+              return (
+                <div
+                  key={item.num}
+                  style={{
+                    padding: isStory
+                      ? isRightCol
+                        ? '28px 0 28px 34px'
+                        : '28px 34px 28px 0'
+                      : isRightCol
+                        ? '18px 0 18px 28px'
+                        : '18px 28px 18px 0',
+                    borderRight: isRightCol ? 'none' : '1.5px solid #CFC9BC',
+                    borderBottom: isLastRow ? 'none' : '1.5px solid #CFC9BC',
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '16px',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-geist-mono), monospace',
+                      fontSize: isStory ? '24px' : '20px',
+                      fontWeight: 700,
+                      color: idx % 2 === 0 ? '#9E0B68' : '#14532D',
+                      flexShrink: 0,
+                      letterSpacing: '-0.02em',
+                    }}
+                  >
+                    {item.num}
+                  </span>
+                  <div>
+                    <div
+                      style={{
+                        fontSize: isStory ? '27px' : '22px',
+                        fontWeight: 700,
+                        color: '#141413',
+                        lineHeight: 1.18,
+                        letterSpacing: '-0.015em',
+                      }}
+                    >
+                      {item.title}
+                    </div>
+                    <div
+                      style={{
+                        marginTop: '5px',
+                        fontSize: isStory ? '20px' : '16.5px',
+                        lineHeight: 1.32,
+                        color: '#4B4943',
+                      }}
+                    >
+                      {item.desc}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Pie arquitectónico a sangre completa en tinta oscura (0px border-radius) */}
+        <div
+          style={{
+            backgroundColor: '#141816',
+            borderTop: '5px solid #9E0B68',
             color: '#FFFFFF',
-            borderRadius: '28px',
-            padding: isStory ? '44px 42px' : '30px 36px',
+            padding: isStory ? '44px 54px 48px' : '30px 52px 32px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '34px',
-            boxShadow: '0 12px 28px rgba(20, 83, 45, 0.18)',
+            flexShrink: 0,
           }}
         >
           <div style={{ flex: '1 1 auto', minWidth: 0 }}>
             <div
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '18px',
+                fontFamily: 'var(--font-geist-mono), monospace',
+                fontSize: isStory ? '17px' : '15px',
                 fontWeight: 700,
-                letterSpacing: '0.06em',
+                letterSpacing: '0.12em',
                 textTransform: 'uppercase',
-                color: '#BBF7D0',
+                color: '#FBBF00',
               }}
             >
-              <QrCode size={20} />
-              Escanea el QR o entra desde el enlace
+              ACCESO DIRECTO DESDE TU CELULAR
             </div>
 
             <div
               style={{
-                marginTop: '12px',
-                fontSize: isStory ? '36px' : '31px',
+                marginTop: '10px',
+                fontSize: isStory ? '36px' : '30px',
                 fontWeight: 800,
-                lineHeight: 1.15,
-                letterSpacing: '-0.015em',
+                lineHeight: 1.12,
+                letterSpacing: '-0.02em',
                 color: '#FFFFFF',
               }}
             >
-              Accede gratis desde tu celular
+              Escanea el QR o entra al enlace
             </div>
 
+            {/* URL garantizada en una sola línea en Feed y Story */}
             <div
               style={{
                 marginTop: '16px',
                 display: 'inline-block',
-                backgroundColor: 'rgba(255,255,255,0.14)',
-                border: '1.5px solid rgba(255,255,255,0.28)',
-                borderRadius: '14px',
-                padding: '12px 20px',
+                border: '1.5px solid rgba(255,255,255,0.4)',
+                backgroundColor: 'rgba(255,255,255,0.07)',
+                padding: isStory ? '12px 18px' : '11px 18px',
                 fontFamily: 'var(--font-geist-mono), monospace',
-                fontSize: isStory ? '24px' : '22px',
+                fontSize: isStory ? '22px' : '21px',
                 fontWeight: 600,
                 color: '#FFFFFF',
+                whiteSpace: 'nowrap',
               }}
             >
               {DISPLAY_LINK}
@@ -291,79 +417,65 @@ export default async function OmilFichaPage({
 
             <div
               style={{
-                marginTop: '20px',
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '18px',
-                fontSize: isStory ? '21px' : '18.5px',
+                marginTop: '18px',
+                fontFamily: 'var(--font-geist-mono), monospace',
+                fontSize: isStory ? '16px' : '14.5px',
                 fontWeight: 600,
-                color: '#E8F0EA',
+                letterSpacing: '0.06em',
+                color: '#D4DCD7',
+                textTransform: 'uppercase',
               }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
-                <CheckCircle2 size={20} color="#86EFAC" />
-                100% gratis
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
-                <CheckCircle2 size={20} color="#86EFAC" />
-                Sin registro
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
-                <Lock size={19} color="#86EFAC" />
-                No guarda tus datos
-              </span>
+              100% GRATIS &nbsp;/&nbsp; SIN REGISTRO &nbsp;/&nbsp; NO GUARDA TUS DATOS
+            </div>
+
+            <div
+              style={{
+                marginTop: '12px',
+                fontSize: '14px',
+                color: '#9AA39D',
+              }}
+            >
+              Estimaciones referenciales basadas en normativa chilena vigente · calculadorachile.cl
             </div>
           </div>
 
+          {/* Placa cuadrada blanca recta (0px) con QR ISO/IEC 18004 real */}
           <div
             style={{
               backgroundColor: '#FFFFFF',
-              borderRadius: '22px',
-              padding: isStory ? '22px' : '18px',
+              borderTop: '5px solid #FBBF00',
+              padding: isStory ? '16px 16px 12px' : '14px 14px 10px',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               flexShrink: 0,
-              boxShadow: '0 8px 20px rgba(0,0,0,0.22)',
             }}
           >
             <svg
-              width={isStory ? 280 : 236}
-              height={isStory ? 280 : 236}
+              width={isStory ? 244 : 216}
+              height={isStory ? 244 : 216}
               viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
               shapeRendering="crispEdges"
               role="img"
-              aria-label="Código QR hacia CalculaChile — acceso OMIL Pudahuel"
+              aria-label="Código QR hacia CalculaChile — difusión OMIL Pudahuel"
             >
               <rect width={viewBoxSize} height={viewBoxSize} fill="#FFFFFF" />
-              <path d={pathD} fill="#0F291A" />
+              <path d={pathD} fill="#141413" />
             </svg>
             <div
               style={{
-                marginTop: '8px',
-                fontSize: '16px',
-                fontWeight: 800,
-                letterSpacing: '0.08em',
-                color: '#14532D',
+                marginTop: '6px',
+                fontFamily: 'var(--font-geist-mono), monospace',
+                fontSize: '14px',
+                fontWeight: 700,
+                letterSpacing: '0.12em',
+                color: '#141413',
               }}
             >
               ESCANEA AQUÍ
             </div>
           </div>
-        </div>
-
-        <div
-          style={{
-            marginTop: isStory ? '28px' : '16px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            fontSize: '16px',
-            color: '#6B6E68',
-          }}
-        >
-          <span>Cálculos referenciales basados en normativa oficial vigente en Chile (2026)</span>
-          <span style={{ fontWeight: 700, color: '#14532D' }}>calculadorachile.cl</span>
         </div>
       </div>
     </div>
