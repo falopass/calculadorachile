@@ -13,7 +13,11 @@ export const dynamic = 'force-dynamic';
 const ALLOWED_EVENTS = new Set<OmilEventType>(['page_open', 'calc_click', 'stay']);
 const ALLOWED_CHANNELS = new Set<OmilChannel>(['qr', 'redes', 'directo']);
 
-function isTrustedLandingOrigin(request: Request, landingPath: string): boolean {
+function isTrustedLandingOrigin(
+  request: Request,
+  landingPath: string,
+  event: OmilEventType,
+): boolean {
   const reqUrl = new URL(request.url);
   const origin = request.headers.get('origin');
   const referer = request.headers.get('referer');
@@ -29,7 +33,16 @@ function isTrustedLandingOrigin(request: Request, landingPath: string): boolean 
   if (!referer) return false;
   try {
     const refUrl = new URL(referer);
-    return refUrl.host === reqUrl.host && refUrl.pathname.startsWith(landingPath);
+    if (refUrl.host !== reqUrl.host) return false;
+    // Al navegar por SPA desde la landing hacia una calculadora, Next.js actualiza
+    // location.pathname antes de correr el cleanup de OmilTracker que envía 'stay'.
+    if (event === 'stay') {
+      return (
+        refUrl.pathname.startsWith(landingPath) ||
+        refUrl.pathname.startsWith('/calculadoras')
+      );
+    }
+    return refUrl.pathname.startsWith(landingPath);
   } catch {
     return false;
   }
@@ -63,7 +76,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Parámetros no válidos' }, { status: 400 });
   }
 
-  if (!isTrustedLandingOrigin(request, partnerCfg.landingPath)) {
+  if (!isTrustedLandingOrigin(request, partnerCfg.landingPath, event)) {
     return NextResponse.json({ error: 'Origen no permitido' }, { status: 403 });
   }
 
