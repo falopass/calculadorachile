@@ -142,8 +142,8 @@ export default async function OmilFichaPage({
             {/* Logo oficial OMIL Pudahuel */}
             <div
               style={{
-                width: isStory ? '176px' : '156px',
-                height: isStory ? '78px' : '70px',
+                width: isStory ? '184px' : '168px',
+                height: isStory ? '90px' : '84px',
                 overflow: 'hidden',
                 display: 'flex',
                 alignItems: 'center',
@@ -157,8 +157,8 @@ export default async function OmilFichaPage({
                 style={{
                   width: '100%',
                   height: 'auto',
-                  transform: 'scale(1.18)',
-                  transformOrigin: '47% 54%',
+                  transform: 'scale(1.12)',
+                  transformOrigin: '47% 50%',
                   display: 'block',
                 }}
               />
@@ -415,29 +415,7 @@ export default async function OmilFichaPage({
               {DISPLAY_LINK}
             </div>
 
-            <div
-              style={{
-                marginTop: '18px',
-                fontFamily: 'var(--font-geist-mono), monospace',
-                fontSize: isStory ? '16px' : '14.5px',
-                fontWeight: 600,
-                letterSpacing: '0.06em',
-                color: '#D4DCD7',
-                textTransform: 'uppercase',
-              }}
-            >
-              100% GRATIS &nbsp;/&nbsp; SIN REGISTRO &nbsp;/&nbsp; NO GUARDA TUS DATOS
-            </div>
 
-            <div
-              style={{
-                marginTop: '12px',
-                fontSize: '14px',
-                color: '#9AA39D',
-              }}
-            >
-              Estimaciones referenciales basadas en normativa chilena vigente · calculadorachile.cl
-            </div>
           </div>
 
           {/* Placa cuadrada blanca recta (0px) con QR ISO/IEC 18004 real */}
