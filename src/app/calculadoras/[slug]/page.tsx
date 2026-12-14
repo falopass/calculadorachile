@@ -45,6 +45,7 @@ import { getQuickAnswer } from '@/data/calculator-quick-answers';
 import { calculateUTMCLP } from '@/lib/calculations/utm-clp';
 import { calculateUFCLP } from '@/lib/calculations/uf-clp';
 import UfConversionTable from '@/components/calculator/UfConversionTable';
+import NotariaArancelTable from '@/components/calculator/NotariaArancelTable';
 import CalculatorPageClient, { type LiveValueBlock } from './CalculatorPageClient';
 
 interface CalculatorPageProps {
@@ -450,6 +451,7 @@ export default async function CalculatorPage({ params }: CalculatorPageProps) {
         </p>
       )}
       {ufTableProps && <UfConversionTable {...ufTableProps} />}
+      {calculator.slug === 'calculadora-costo-notaria' && <NotariaArancelTable />}
     </>
   );
 }

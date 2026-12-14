@@ -599,16 +599,21 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
   },
   'costo-notaria': {
-    summary: 'Suma aranceles y actuaciones seleccionadas para aproximar un costo notarial.',
+    summary:
+      'Calcula en paralelo el arancel oficial máximo (Decreto Exento N° 587/1998) y el valor referencial real en notarías de Chile (2026), sumando Conservador (D.E. 588), Registro Civil (D.E. 690/2026) e impuestos aplicables.',
     calculationSteps: [
-      'Identifica trámite, cuantía y copias declaradas.',
-      'Aplica los valores o rangos configurados por actuación.',
-      'Suma componentes y presenta un total referencial.',
+      'Identifica el trámite entre los 20 procedimientos notariales más frecuentes en Chile, su cuantía, zona (Santiago vs. regiones) y copias.',
+      'Calcula el tope oficial exacto según Decreto Exento N° 587 (incluyendo duplo 2‰ fuera de Santiago en escrituras y tope $128.000.000) y contrasta con el rango de aranceles públicos 2026 (Ley 21.772).',
+      'Agrega derechos registrales cuando corresponde: CBR (0,2% tope $264.200 en Stgo/Valpo/Viña/San Miguel o 0,3% tope $386.000 en otras regiones) o Registro Civil ($39.240 RVM + certificados en autos).',
+      'Suma impuestos aplicables (timbres 0,8% solo en mutuos hipotecarios; 1,5% municipal en vehículos sobre el mayor entre precio y tasación SII) y muestra alternativas oficiales gratuitas o más baratas.',
     ],
-    assumptions: ['El trámite seleccionado representa todas las actuaciones necesarias.'],
+    assumptions: [
+      'En escrituras de inmuebles se considera un carillaje base de 10 páginas; instrucciones notariales y redacción compleja se pactan con la notaría.',
+      'Las tarifas de mercado corresponden a listados públicos 2026 de notarías en Arica, La Serena, Puente Alto, Las Condes y Valdivia.',
+    ],
     limitations: [
-      'Las notarías pueden cobrar valores distintos dentro del marco aplicable.',
-      'No incluye conservador, impuestos, certificados ni asesoría jurídica.',
+      'Cada notaría fija sus cobros por redacción, copias o gestión adicional dentro del marco vigente mientras se dicta el nuevo tarifario del DFL N° 1/2026.',
+      'No incluye honorarios de abogado (estudio de títulos o minutas), alzamientos previos ni gastos de tasación bancaria.',
     ],
   },
   plusvalia: {
