@@ -39,6 +39,17 @@ export const OMIL_PARTNERS: Record<string, OmilPartnerConfig> = {
   },
 };
 
+export const OMIL_ALLOWED_CALC_TARGETS = new Set<string>([
+  'calculadora-sueldo-liquido',
+  'calculadora-finiquito',
+  'calculadora-seguro-cesantia',
+  'calculadora-sueldo-part-time',
+  'calculadora-boleta-honorarios',
+  'calculadora-licencia-medica',
+  'calculadora-horas-extra',
+  'calculadora-subsidio-unificado-empleo',
+]);
+
 export interface OmilMetricEvent {
   partner: string;
   event: OmilEventType;
@@ -61,6 +72,15 @@ export interface OmilR2Bucket {
 
 const BOT_UA_RE =
   /bot|crawl|spider|slurp|facebookexternalhit|facebot|whatsapp|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|pinterest|preview|headless|lighthouse|pagespeed|curl|wget|python-urllib|uptime/i;
+
+const VALID_EVENTS = new Set<OmilEventType>([
+  'redirect_click',
+  'qr_scan',
+  'page_open',
+  'calc_click',
+  'stay',
+]);
+const VALID_CHANNELS = new Set<OmilChannel>(['qr', 'redes', 'directo']);
 
 export function isAutomatedUserAgent(userAgent: string | null): boolean {
   if (!userAgent) return false;
@@ -117,6 +137,50 @@ function resolveBucket(bucket?: OmilR2Bucket): OmilR2Bucket | null {
   }
 }
 
+/**
+ * Codifica metadatos agregables en el identificador de objeto R2 para poder
+ * sumar decenas de miles de eventos solo con `r2.list()` (sin N lecturas `get`).
+ */
+export function buildOmilObjectId(payload: OmilMetricEvent, ms: number, rand: string): string {
+  const stayPart = payload.staySeconds ? String(payload.staySeconds) : '0';
+  const targetPart = payload.target ? payload.target.replace(/[^a-z0-9-]/gi, '') : '-';
+  return `omil-metrics/${payload.partner}/${payload.day}/${ms}-${rand}~${payload.event}~${payload.channel}~${stayPart}~${targetPart}.json`;
+}
+
+export function parseOmilEventFromObjectId(
+  partner: string,
+  objectId: string,
+): OmilMetricEvent | null {
+  const prefix = `omil-metrics/${partner}/`;
+  if (!objectId.startsWith(prefix) || !objectId.endsWith('.json')) return null;
+  const rest = objectId.slice(prefix.length, -'.json'.length);
+  const slashIdx = rest.indexOf('/');
+  if (slashIdx <= 0) return null;
+  const day = rest.slice(0, slashIdx);
+  const filename = rest.slice(slashIdx + 1);
+  const parts = filename.split('~');
+  if (parts.length !== 5) return null;
+
+  const [msRand, evRaw, chRaw, stayRaw, targetRaw] = parts;
+  const ev = evRaw as OmilEventType;
+  const ch = chRaw as OmilChannel;
+  if (!VALID_EVENTS.has(ev) || !VALID_CHANNELS.has(ch)) return null;
+
+  const ms = Number.parseInt(msRand.split('-')[0] ?? '0', 10);
+  const ts = Number.isFinite(ms) && ms > 0 ? new Date(ms).toISOString() : `${day}T00:00:00.000Z`;
+  const stayNum = Number.parseInt(stayRaw, 10);
+
+  return {
+    partner,
+    event: ev,
+    channel: ch,
+    day,
+    ts,
+    ...(targetRaw && targetRaw !== '-' ? { target: targetRaw } : {}),
+    ...(Number.isFinite(stayNum) && stayNum > 0 ? { staySeconds: stayNum } : {}),
+  };
+}
+
 export async function recordOmilEvent(
   input: {
     partner: string;
@@ -135,7 +199,6 @@ export async function recordOmilEvent(
   const now = input.now ?? new Date();
   const day = santiagoDayIso(now);
   const rand = Math.random().toString(36).slice(2, 10);
-  const objectId = `omil-metrics/${input.partner}/${day}/${now.getTime()}-${rand}.json`;
 
   const payload: OmilMetricEvent = {
     partner: input.partner,
@@ -148,6 +211,8 @@ export async function recordOmilEvent(
       ? { staySeconds: Math.max(1, Math.min(1800, Math.round(input.staySeconds))) }
       : {}),
   };
+
+  const objectId = buildOmilObjectId(payload, now.getTime(), rand);
 
   try {
     await r2.put(objectId, JSON.stringify(payload), {
@@ -162,6 +227,9 @@ export async function recordOmilEvent(
 export interface OmilStatsSummary {
   partner: string;
   generatedAt: string;
+  eventsRead: number;
+  truncated: boolean;
+  nextCursor?: string;
   totals: {
     qrScans: number;
     linkClicks: number;
@@ -188,6 +256,7 @@ export function aggregateOmilEvents(
   partner: string,
   events: readonly OmilMetricEvent[],
   now: Date = new Date(),
+  meta?: { truncated?: boolean; nextCursor?: string },
 ): OmilStatsSummary {
   let qrScans = 0;
   let linkClicks = 0;
@@ -261,6 +330,9 @@ export function aggregateOmilEvents(
   return {
     partner,
     generatedAt: now.toISOString(),
+    eventsRead: events.length,
+    truncated: Boolean(meta?.truncated),
+    ...(meta?.nextCursor ? { nextCursor: meta.nextCursor } : {}),
     totals: {
       qrScans,
       linkClicks,
@@ -279,7 +351,7 @@ export function aggregateOmilEvents(
 
 export async function readOmilStats(
   partner: string,
-  options?: { dayPrefix?: string; maxObjects?: number },
+  options?: { dayPrefix?: string; maxObjects?: number; cursor?: string },
   bucket?: OmilR2Bucket,
 ): Promise<OmilStatsSummary | null> {
   if (!OMIL_PARTNERS[partner]) return null;
@@ -289,21 +361,41 @@ export async function readOmilStats(
   const prefix = options?.dayPrefix
     ? `omil-metrics/${partner}/${options.dayPrefix}`
     : `omil-metrics/${partner}/`;
-  const maxObjects = options?.maxObjects ?? 2000;
-  const ids: string[] = [];
-  let cursor: string | undefined;
+  const maxObjects = options?.maxObjects ?? 50_000;
+  const events: OmilMetricEvent[] = [];
+  const legacyIds: string[] = [];
+  let cursor = options?.cursor;
+  let truncated = false;
+  let nextCursor: string | undefined;
 
-  while (ids.length < maxObjects) {
-    const page = await r2.list({ prefix, cursor, limit: Math.min(500, maxObjects - ids.length) });
-    for (const { key: objId } of page.objects) ids.push(objId);
-    if (!page.truncated || !page.cursor) break;
+  while (events.length + legacyIds.length < maxObjects) {
+    const remaining = maxObjects - (events.length + legacyIds.length);
+    const page = await r2.list({ prefix, cursor, limit: Math.min(1000, remaining) });
+    for (const { key: objId } of page.objects) {
+      const parsed = parseOmilEventFromObjectId(partner, objId);
+      if (parsed) {
+        events.push(parsed);
+      } else {
+        legacyIds.push(objId);
+      }
+    }
+    if (!page.truncated || !page.cursor) {
+      truncated = false;
+      nextCursor = undefined;
+      break;
+    }
     cursor = page.cursor;
+    if (events.length + legacyIds.length >= maxObjects) {
+      truncated = true;
+      nextCursor = page.cursor;
+      break;
+    }
   }
 
-  const events: OmilMetricEvent[] = [];
+  // Compatibilidad con objetos anteriores que no llevaban metadatos en la clave.
   const concurrency = 12;
-  for (let i = 0; i < ids.length; i += concurrency) {
-    const batch = ids.slice(i, i + concurrency);
+  for (let i = 0; i < legacyIds.length; i += concurrency) {
+    const batch = legacyIds.slice(i, i + concurrency);
     const docs = await Promise.all(
       batch.map(async (id) => {
         try {
@@ -319,5 +411,5 @@ export async function readOmilStats(
     }
   }
 
-  return aggregateOmilEvents(partner, events);
+  return aggregateOmilEvents(partner, events, new Date(), { truncated, nextCursor });
 }

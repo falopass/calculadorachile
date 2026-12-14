@@ -26,6 +26,7 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const partner = (searchParams.get('partner') || 'omil-pudahuel').trim();
   const day = searchParams.get('day')?.trim() || undefined;
+  const cursor = searchParams.get('cursor')?.trim() || undefined;
   if (!OMIL_PARTNERS[partner]) {
     return NextResponse.json({ error: 'aliado no encontrado' }, { status: 404 });
   }
@@ -33,7 +34,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'formato de fecha inválido (usa YYYY-MM o YYYY-MM-DD)' }, { status: 400 });
   }
 
-  const stats = await readOmilStats(partner, { dayPrefix: day });
+  const stats = await readOmilStats(partner, { dayPrefix: day, cursor });
   if (!stats) {
     return NextResponse.json({ error: 'almacenamiento R2 no disponible' }, { status: 503 });
   }

@@ -81,6 +81,8 @@ export default async function OmilFichaPage({
         id="ficha-omil-canvas"
         style={{
           width: `${width}px`,
+          minWidth: `${width}px`,
+          flexShrink: 0,
           height: `${height}px`,
           backgroundColor: '#FAF8F3',
           color: '#1A1A1A',

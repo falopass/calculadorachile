@@ -8,7 +8,7 @@ import {
   type OmilR2Bucket,
 } from '../metrics';
 
-function createMemoryR2(): OmilR2Bucket {
+function createMemoryR2(pageSize = 500): OmilR2Bucket {
   const store = new Map<string, string>();
   return {
     async put(id, value) {
@@ -21,8 +21,17 @@ function createMemoryR2(): OmilR2Bucket {
     },
     async list(opts) {
       const prefix = opts?.prefix ?? '';
-      const list = [...store.keys()].filter((k) => k.startsWith(prefix)).sort();
-      return { objects: list.map((key) => ({ key })), truncated: false };
+      const all = [...store.keys()].filter((k) => k.startsWith(prefix)).sort();
+      const start = opts?.cursor ? Number.parseInt(opts.cursor, 10) : 0;
+      const limit = Math.min(pageSize, opts?.limit ?? pageSize);
+      const slice = all.slice(start, start + limit);
+      const nextIdx = start + slice.length;
+      const truncated = nextIdx < all.length;
+      return {
+        objects: slice.map((key) => ({ key })),
+        truncated,
+        ...(truncated ? { cursor: String(nextIdx) } : {}),
+      };
     },
   };
 }
@@ -66,6 +75,8 @@ describe('OMIL Pudahuel metrics & redirects', () => {
 
     const summary = await readOmilStats('omil-pudahuel', undefined, r2);
     expect(summary).not.toBeNull();
+    expect(summary!.truncated).toBe(false);
+    expect(summary!.eventsRead).toBe(9);
     expect(summary!.totals.qrScans).toBe(2);
     expect(summary!.totals.linkClicks).toBe(1);
     expect(summary!.totals.totalRedirects).toBe(3);
@@ -76,6 +87,36 @@ describe('OMIL Pudahuel metrics & redirects', () => {
     expect(summary!.totals.medianStaySeconds).toBe(120);
     expect(summary!.topCalculators).toHaveLength(2);
     expect(summary!.byDay).toHaveLength(1);
+  });
+
+  it('pagina más de 2.000 eventos en múltiples días sin congelar el informe y expone truncated/nextCursor si se acota', async () => {
+    const r2 = createMemoryR2(500);
+    const day1 = new Date('2026-12-15T15:00:00Z');
+    const day2 = new Date('2026-12-16T15:00:00Z');
+
+    for (let i = 0; i < 2100; i++) {
+      await recordOmilEvent(
+        { partner: 'omil-pudahuel', event: 'qr_scan', channel: 'qr', now: new Date(day1.getTime() + i) },
+        r2,
+      );
+    }
+    await recordOmilEvent({ partner: 'omil-pudahuel', event: 'redirect_click', channel: 'redes', now: day2 }, r2);
+
+    // Lectura completa > 2.000 eventos incluye ambos días
+    const full = await readOmilStats('omil-pudahuel', undefined, r2);
+    expect(full!.truncated).toBe(false);
+    expect(full!.eventsRead).toBe(2101);
+    expect(full!.totals.qrScans).toBe(2100);
+    expect(full!.totals.linkClicks).toBe(1);
+    expect(full!.byDay.map((d) => d.day)).toEqual(['2026-12-15', '2026-12-16']);
+
+    // Con límite explícito reporta truncated + nextCursor y permite recorrer el resto
+    const page1 = await readOmilStats('omil-pudahuel', { maxObjects: 1000 }, r2);
+    expect(page1!.truncated).toBe(true);
+    expect(page1!.nextCursor).toBeDefined();
+    const page2 = await readOmilStats('omil-pudahuel', { maxObjects: 2000, cursor: page1!.nextCursor }, r2);
+    expect(page2!.truncated).toBe(false);
+    expect(page1!.eventsRead + page2!.eventsRead).toBe(2101);
   });
 
   it('calcula correctamente la mediana con número impar de estadías', () => {
