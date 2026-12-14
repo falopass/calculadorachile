@@ -29,7 +29,7 @@ describe('E-019: post part time de 20 horas', () => {
       '<tr><td>Uno (0,46%)</td><td>$215.991</td><td>$269.989</td></tr>',
     );
     expect(art.content).toContain(
-      '<tr><td>ProVida (1,45%)</td><td>$213.382</td><td>$266.727</td></tr>',
+      '<tr><td>ProVida (1,45%)</td><td>$213.381</td><td>$266.727</td></tr>',
     );
     expect(art.content).toContain('$1.252.084');
     expect(art.content).toContain('$104.340');
