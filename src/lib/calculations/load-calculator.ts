@@ -127,8 +127,7 @@ export async function loadCalculationFn(
             | 'caso_fortuito'
             | 'muerte_trabajador'
             | 'jubilacion',
-          tieneGratificacion:
-            inputs.tieneGratificacion !== false && inputs.tieneGratificacion !== 'false',
+          tieneGratificacion: coerceBool(inputs.tieneGratificacion),
           horasExtraPromedio: coerceNumber(inputs.horasExtraPromedio, 0),
           bonosHabituales: coerceNumber(inputs.bonosHabituales, 0),
           diasTrabajadosUltimoMes: coerceNumber(inputs.diasTrabajadosUltimoMes, 0),
@@ -208,7 +207,7 @@ export async function loadCalculationFn(
           ultimoSueldo: coerceNumber(inputs.ultimoSueldo),
           añosTrabajados: coerceNumber(inputs.añosTrabajados),
           mesesTrabajados: coerceNumber(inputs.mesesTrabajados, 0),
-          incluyeGratificacion: coerceBool(inputs.incluyeGratificacion),
+          incluyeGratificacion: coerceBool(inputs.incluyeGratificacion, true),
           gratificacionMensual: coerceNumber(inputs.gratificacionMensual, 0) || undefined,
           otrasRemuneracionesMensuales: coerceNumber(inputs.otrasRemuneracionesMensuales, 0),
           causal: CAUSALES_INDEMNIZACION.includes(inputs.causal as CausalIndemnizacion)
@@ -254,6 +253,7 @@ export async function loadCalculationFn(
         const result = calculateReajusteArriendo({
           arriendoActual: coerceNumber(inputs.arriendoActual),
           arriendoEnUF: coerceBool(inputs.arriendoEnUF),
+          valorUF: live?.valorUF,
           variacionIPC: coerceNumber(inputs.variacionIPC, 0),
           mesesDesdeUltimoReajuste: coerceNumber(inputs.mesesDesdeUltimoReajuste, 12),
           mesInicial,
@@ -288,6 +288,7 @@ export async function loadCalculationFn(
             | 'hasta_julio_2026'
             | 'julio_2026'
             | 'desde_agosto_2026',
+          valorUF: live?.valorUF,
         });
         return costoEmpleadoToResults(result);
       };
@@ -311,6 +312,7 @@ export async function loadCalculationFn(
           sueldoVariable: coerceBool(inputs.sueldoVariable),
           sueldoPromedio3Meses: coerceNumber(inputs.sueldoPromedio3Meses, 0),
           calcularImpactoCotizaciones: coerceBool(inputs.calcularImpactoCotizaciones),
+          valorUF: live?.valorUF,
           mostrarTopeLegal: coerceBool(inputs.mostrarTopeLegal),
         });
         return horasExtraToResults(result);
@@ -525,6 +527,7 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateSubsidioHabitacional({
           valorPropiedadUF: coerceNumber(inputs.valorPropiedad),
+          valorUF: live?.valorUF,
           ahorroUF: coerceNumber(inputs.ahorro),
           tipoSubsidio: inputs.tipoSubsidio as 'ds49' | 'ds01' | 'ds19' | undefined,
           tramo: (inputs.tramo as 'tramo1' | 'tramo2' | 'tramo3') || 'tramo1',
@@ -554,6 +557,7 @@ export async function loadCalculationFn(
           sueldoBruto: coerceNumber(inputs.sueldoBruto),
           afpActual: inputs.afpActual as keyof typeof import('@/lib/values/constants').AFP,
           anosPension: coerceNumber(inputs.anosPension),
+          valorUF: live?.valorUF,
         });
         return comparadorAFPToResults(result);
       };
@@ -567,6 +571,8 @@ export async function loadCalculationFn(
           montoMensualAPV: coerceNumber(inputs.montoMensualAPV),
           rentabilidadAnual: coerceNumber(inputs.rentabilidadAnual),
           anosAhorro: coerceNumber(inputs.anosAhorro),
+          valorUF: live?.valorUF,
+          valorUTM: live?.valorUTM,
         });
         return simuladorAPVToResults(result);
       };
@@ -611,11 +617,11 @@ export async function loadCalculationFn(
           aniosCarrera: coerceNumber(inputs.aniosCarrera, 0),
           montoCredito: coerceNumber(inputs.montoCredito, 0),
           saldoVigenteUF: coerceNumber(inputs.saldoVigenteUF, 0) || undefined,
-          cuotasRestantes: coerceNumber(inputs.cuotasRestantes, 0) || undefined,
+          cuotasRestantes: coerceNumber(inputs.cuotasRestantes, 120),
           tasaAnual: coerceNumber(inputs.tasaAnual, 2),
           plazoMeses: coerceNumber(inputs.plazoMeses, 180),
           tieneGarantiaEstatal: coerceBool(inputs.tieneGarantiaEstatal, true),
-          mesesGracia: coerceNumber(inputs.mesesGracia, 0),
+          mesesGracia: coerceNumber(inputs.mesesGracia, 18),
           ingresoMensualBruto: coerceNumber(inputs.ingresoMensualBruto, 0),
           rentaBrutaPromedio12m: coerceNumber(inputs.rentaBrutaPromedio12m, 0) || undefined,
           montoPrepago: coerceNumber(inputs.montoPrepago, 0),
@@ -635,10 +641,7 @@ export async function loadCalculationFn(
           tasaAnual: coerceNumber(inputs.tasaAnual),
           plazoMeses: coerceNumber(inputs.plazoMeses),
           incluyeSeguro: coerceBool(inputs.incluyeSeguro) || undefined,
-          gastosAsociadosPct:
-            coerceNumber(inputs.gastosAsociadosPct, 0) > 0
-              ? coerceNumber(inputs.gastosAsociadosPct)
-              : undefined,
+          gastosAsociadosPct: coerceNumber(inputs.gastosAsociadosPct, 2),
         });
         return creditoAutomotrizToResults(result);
       };
@@ -786,6 +789,7 @@ export async function loadCalculationFn(
         const result = calculateImpuestoSegundaCategoria({
           sueldoBrutoMensual: coerceNumber(inputs.sueldoBrutoMensual),
           mesesTrabajados: coerceNumber(inputs.mesesTrabajados, 0) || undefined,
+          valorUTM: live?.valorUTM,
           // Igual que sueldo-liquido: descuenta AFP, salud y cesantía antes de la tabla.
           descontarCotizaciones: true,
           valorUF: live?.valorUF,
@@ -827,6 +831,7 @@ export async function loadCalculationFn(
           rentaBrutaMensual: coerceNumber(inputs.rentaBrutaMensual),
           afp: inputs.afp as keyof typeof import('@/lib/values/constants').AFP,
           salud: inputs.salud as 'fonasa' | 'isapre',
+          valorUF: live?.valorUF,
         });
         return cotizacionIndependientesToResults(result);
       };
@@ -838,7 +843,7 @@ export async function loadCalculationFn(
         const result = calculatePropinaLegal({
           montoConsumo: coerceNumber(inputs.montoConsumo),
           incluyePropina: coerceBool(inputs.incluyePropina),
-          porcentajePropina: coerceNumber(inputs.porcentajePropina, 0) || undefined,
+          porcentajePropina: coerceNumber(inputs.porcentajePropina, 10),
         });
         return propinaLegalToResults(result);
       };
@@ -1016,7 +1021,7 @@ export async function loadCalculationFn(
           pensionActual: coerceNumber(inputs.pensionActual),
           anosCotizados: coerceNumber(inputs.anosCotizados),
           esHombre: coerceBool(inputs.esHombre, true),
-          edad: coerceNumber(inputs.edad, 0) || undefined,
+          edad: coerceNumber(inputs.edad, 0),
         });
         return pguToResults(result);
       };
@@ -1058,10 +1063,10 @@ export async function loadCalculationFn(
         await import('./beneficio-anos-cotizados');
       return (inputs) => {
         const result = calculateBeneficioAnosCotizados({
-          sexo: inputs.sexo === 'mujer' ? 'mujer' : 'hombre',
+          sexo: inputs.sexo === 'hombre' ? 'hombre' : 'mujer',
           edad: coerceNumber(inputs.edad),
           mesesCotizados: coerceNumber(inputs.mesesCotizados),
-          pensionadoAfp: coerceBool(inputs.pensionadoAfp),
+          pensionadoAfp: coerceBool(inputs.pensionadoAfp, true),
           pensionRetiroCapredenaDipreca: coerceBool(inputs.pensionRetiroCapredenaDipreca),
           valorUF: live?.valorUF,
         });
@@ -1074,7 +1079,7 @@ export async function loadCalculationFn(
         await import('./simulador-pension-afp');
       return (inputs) => {
         const result = calculateSimuladorPensionAfp({
-          sexo: inputs.sexo === 'mujer' ? 'mujer' : 'hombre',
+          sexo: inputs.sexo === 'hombre' ? 'hombre' : 'mujer',
           edadActual: coerceNumber(inputs.edadActual),
           edadPension: coerceNumber(inputs.edadPension, 65),
           saldoAfp: coerceNumber(inputs.saldoAfp),
@@ -1168,7 +1173,7 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateSueldoCasaParticular({
           modalidad: inputs.modalidad === 'puertas-adentro' ? 'puertas-adentro' : 'puertas-afuera',
-          horasSemanales: coerceNumber(inputs.horasSemanales, 0),
+          horasSemanales: coerceNumber(inputs.horasSemanales, 42),
           sueldoBruto: coerceNumber(inputs.sueldoBruto, 0),
           afp: inputs.afp as
             | 'capital'
@@ -1623,7 +1628,7 @@ export async function loadCalculationFn(
           tipoEmpleador: (inputs.tipoEmpleador as 'municipal' | 'particular') ?? 'municipal',
           horasBasica: coerceNumber(inputs.horasBasica, 0),
           horasMedia: coerceNumber(inputs.horasMedia, 0),
-          tramo: inputs.tramo as
+          tramo: (inputs.tramo ?? 'inicial') as
             | 'sin-tramo'
             | 'acceso'
             | 'inicial'

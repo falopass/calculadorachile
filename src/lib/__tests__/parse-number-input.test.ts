@@ -45,3 +45,13 @@ describe('parseNumberInput', () => {
     expect(parseNumberInput('½')).toBe(0);
   });
 });
+
+describe('parseNumberInput — montos pegados (auditoría 2026-12)', () => {
+  it('ignora $, % y espacios (también no separables)', () => {
+    expect(parseNumberInput('$100.000')).toBe(100000);
+    expect(parseNumberInput('$ 1.234.567')).toBe(1234567);
+    expect(parseNumberInput('1\u00a0000\u00a0000')).toBe(1000000);
+    expect(parseNumberInput('15,25%', true)).toBe(15.25);
+    expect(parseNumberInput('$84.750', false, true)).toBe(84750);
+  });
+});

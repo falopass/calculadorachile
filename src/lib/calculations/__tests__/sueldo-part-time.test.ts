@@ -66,3 +66,14 @@ describe('INGRESO_MINIMO.hora (DT w3-article-95182, jornada 42 h)', () => {
     expect(INGRESO_MINIMO.hora_vigente_desde).toBe(INGRESO_MINIMO.vigente_desde);
   });
 });
+
+it('normaliza valores no finitos de horasSemanales', () => {
+  const calcular = (horasSemanales: number) =>
+    calculateSueldoPartTime({ horasSemanales });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});
+
+it('no describe una jornada completa si faltan horas', () => {
+  expect(calculateSueldoPartTime({ horasSemanales: 0 }).baseCalculo).toContain('Indica las horas');
+});

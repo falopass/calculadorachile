@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import type { CalculatorResult } from '@/types/calculator';
-import { formatCLP, formatUF, formatUTM, formatPercentage, formatDays } from '@/lib/formatters';
+import { formatCLP, formatUF, formatUTM, formatDays } from '@/lib/formatters';
 import { Copy, Check, BarChart3, PieChart, TrendingUp, DollarSign, PiggyBank, Receipt, FileText } from 'lucide-react';
 import PremiumResultChart, { type ChartSegment } from './PremiumResultChart';
 import ExportMenu from './ExportMenu';
@@ -37,9 +37,12 @@ export interface PremiumResultCardProps {
  * Formatea un valor según su tipo
  */
 function formatValue(value: number, format: CalculatorResult['format'], textValue?: string): string {
+  if (format === 'text' && textValue !== undefined) return textValue;
+  // NaN/Infinity nunca se muestran como «$NaN» o «∞»: se marca el valor como no disponible.
+  if (!Number.isFinite(value)) return '—';
   switch (format) {
     case 'text':
-      return textValue ?? value.toLocaleString('es-CL');
+      return value.toLocaleString('es-CL');
     case 'CLP':
       return formatCLP(value);
     case 'UF':
@@ -47,7 +50,9 @@ function formatValue(value: number, format: CalculatorResult['format'], textValu
     case 'UTM':
       return formatUTM(value);
     case 'percentage':
-      return formatPercentage(value);
+      // Hasta 2 decimales sin ceros de relleno: la tasa de honorarios 15,25% se
+      // mostraba «15,3%» (formatPercentage usa 1 decimal fijo) y el IVA «19,0%».
+      return `${value.toLocaleString('es-CL', { maximumFractionDigits: 2 })}%`;
     case 'days':
       return formatDays(value);
     case 'number':

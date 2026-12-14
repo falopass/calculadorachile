@@ -154,3 +154,32 @@ describe('calculateCotizacionIndependientes', () => {
     expect(r.totalCotizaciones).toBe(0);
   });
 });
+
+describe('calculateCotizacionIndependientes — auditoría 2026-12', () => {
+  it('NaN/Infinity en la renta → cotizaciones en cero, sin NaN', () => {
+    for (const rentaBrutaMensual of [Number.NaN, Number.POSITIVE_INFINITY, -5]) {
+      const r = calculateCotizacionIndependientes({ rentaBrutaMensual, afp: 'habitat', salud: 'fonasa' });
+      expect(r.totalCotizaciones).toBe(0);
+      expect(r.baseImponibleMensual).toBe(0);
+    }
+  });
+
+  it('la etiqueta de mutual muestra la tasa realmente cobrada', () => {
+    const r = calculateCotizacionIndependientes({ rentaBrutaMensual: 1_000_000, afp: 'habitat', salud: 'fonasa' });
+    const fila = cotizacionIndependientesToResults(r).find((x) => x.label.startsWith('Mutual'));
+    expect(fila!.label).toBe('Mutual de Seguridad (0,95%)');
+    expect(fila!.value).toBe(Math.round(800_000 * 0.0095));
+  });
+
+  it('usa la UF en vivo para el tope imponible cuando se informa', () => {
+    const r = calculateCotizacionIndependientes({
+      rentaBrutaMensual: 10_000_000,
+      afp: 'modelo',
+      salud: 'fonasa',
+      valorUF: 40_000,
+    });
+    expect(r.topeImponibleMensual).toBe(TOPE_IMPOSITIVO.afp_salud * 40_000);
+    const invalida = calculateCotizacionIndependientes({ rentaBrutaMensual: 10_000_000, afp: 'modelo', salud: 'fonasa', valorUF: 0 });
+    expect(invalida.topeImponibleMensual).toBe(Math.round(TOPE_IMPOSITIVO.afp_salud * UF.valor));
+  });
+});

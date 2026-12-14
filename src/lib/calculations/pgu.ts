@@ -3,6 +3,7 @@
 // Beneficio no contributivo del Estado para pensionados (Ley 21.419)
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { PGU_2026, fechaLocal } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -56,9 +57,9 @@ export interface PGUResult {
 export function calculatePGU(input: PGUInput): PGUResult {
   const { pensionActual, anosCotizados, edad = 70, fecha = new Date() } = input;
 
-  const pension = Math.max(0, pensionActual);
-  const anos = Math.max(0, Math.round(anosCotizados));
-  const edadVal = Math.max(0, Math.round(edad));
+  const pension = Math.max(0, coerceNumber(pensionActual));
+  const anos = Math.max(0, Math.round(coerceNumber(anosCotizados)));
+  const edadVal = Math.max(0, Math.floor(coerceNumber(edad)));
 
   const cumpleEdadMinima = edadVal >= PGU_2026.edadMinima;
 

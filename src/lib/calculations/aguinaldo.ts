@@ -5,6 +5,7 @@
 // Navidad: monto de referencia 2025 (no hay cifra SP 2026 publicada).
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { AGUINALDO_2026 } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -55,8 +56,8 @@ const NOTA_NAVIDAD_2025 =
 export function calculateAguinaldo(input: AguinaldoInput): AguinaldoResult {
   const { tipo, sueldoBruto, mesesTrabajados, esSectorPublico = false } = input;
 
-  const sueldo = Math.max(0, sueldoBruto);
-  const meses = Math.max(0, Math.min(12, mesesTrabajados));
+  const sueldo = Math.max(0, coerceNumber(sueldoBruto));
+  const meses = Math.max(0, Math.min(12, coerceNumber(mesesTrabajados)));
 
   const montoBase = AGUINALDO_2026[tipo];
   const esReferenciaNavidad2025 = tipo === 'navidad';

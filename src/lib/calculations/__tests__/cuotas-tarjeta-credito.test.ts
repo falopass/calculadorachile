@@ -184,3 +184,12 @@ describe('calculateCuotasTarjetaCredito', () => {
     expect(timbresRow?.note?.source?.url).toContain('bcn.cl');
   });
 });
+
+it('conserva el capital con una tasa positiva cercana a cero', () => {
+  const r = calculateCuotasTarjetaCredito({
+    montoCompra: 1_200_000,
+    cuotas: 12,
+    tasaMensual: 1e-15,
+  });
+  expect(r.cuotaBase).toBe(100_000);
+});

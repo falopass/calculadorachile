@@ -3,6 +3,7 @@
 // Automático, una sola vez, no se postula
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { BONO_APOYO_NINEZ } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -40,9 +41,9 @@ export function calculateBono30MilPorHijo(
   input: Bono30MilPorHijoInput,
 ): Bono30MilPorHijoResult {
   const monto = BONO_APOYO_NINEZ.montoPorNinoCLP;
-  const ninos = Math.max(0, Math.round(input.ninos ?? 0));
-  const nacidos = Math.max(0, Math.round(input.nacidosEnPeriodo ?? 0));
-  const cuidado = Math.max(0, Math.round(input.cuidadoAlternativo ?? 0));
+  const ninos = Math.max(0, Math.round(coerceNumber(input.ninos)));
+  const nacidos = Math.max(0, Math.round(coerceNumber(input.nacidosEnPeriodo)));
+  const cuidado = Math.max(0, Math.round(coerceNumber(input.cuidadoAlternativo)));
   const rsh80 = input.rsh80 === true;
 
   const ninosConRsh = rsh80 ? ninos + nacidos : 0;

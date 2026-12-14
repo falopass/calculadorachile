@@ -130,3 +130,15 @@ describe('fracción de día según DT ORD. 826/13 (E-017)', () => {
     expect(r.totalVacaciones).toBe(300_000);
   });
 });
+
+it('no traslada el 30 de febrero a marzo', () => {
+  const r = calculateVacaciones({ sueldoBruto: 600_000, mesesTrabajados: 3, fechaTermino: '2026-02-30' });
+  expect(r.calendarioAplicado).toBe(false);
+});
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateVacaciones({ sueldoBruto, mesesTrabajados: 6 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

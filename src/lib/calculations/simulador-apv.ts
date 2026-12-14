@@ -2,6 +2,7 @@
 // Simulador de Ahorro Previsional Voluntario (APV) Chile 2026
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { UF, UTM, IMPUESTO_SEGUNDA_CATEGORIA_2026, APV_REGIMEN_B } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -10,6 +11,8 @@ export interface SimuladorAPVInput {
   montoMensualAPV: number;
   rentabilidadAnual: number;
   anosAhorro: number;
+  valorUF?: number;
+  valorUTM?: number;
 }
 
 export interface SimuladorAPVResult {
@@ -48,16 +51,20 @@ const TOPE_ANUAL_APV_UF = APV_REGIMEN_B.tope_uf_anual;
  * Base legal: Art. 42 bis LIR, DFL 3500/1980.
  */
 export function calculateSimuladorAPV(input: SimuladorAPVInput): SimuladorAPVResult {
+  const valorUTM =
+    input.valorUTM && input.valorUTM > 0 && Number.isFinite(input.valorUTM) ? input.valorUTM : UTM.valor;
+  const valorUF =
+    input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
   const { sueldoBruto, montoMensualAPV, rentabilidadAnual, anosAhorro } = input;
 
-  const sueldo = Math.max(0, sueldoBruto);
-  const montoMensual = Math.max(0, montoMensualAPV);
-  const rentabilidad = Math.max(0, Math.min(rentabilidadAnual, 100));
-  const anos = Math.max(1, Math.min(anosAhorro, 50));
+  const sueldo = Math.max(0, coerceNumber(sueldoBruto));
+  const montoMensual = Math.max(0, coerceNumber(montoMensualAPV));
+  const rentabilidad = Math.max(0, Math.min(coerceNumber(rentabilidadAnual), 100));
+  const anos = Math.max(1, Math.min(coerceNumber(anosAhorro), 50));
 
   // Tope anual 600 UF (Régimen B)
   const aporteAnualCLP = montoMensual * 12;
-  const topeAnualCLP = TOPE_ANUAL_APV_UF * UF.valor;
+  const topeAnualCLP = TOPE_ANUAL_APV_UF * valorUF;
   const aportaTopeUF = aporteAnualCLP > topeAnualCLP;
 
   const totalMeses = anos * 12;
@@ -70,31 +77,27 @@ export function calculateSimuladorAPV(input: SimuladorAPVInput): SimuladorAPVRes
   } else {
     const tasaMensual = rentabilidad / 100 / 12;
     ahorroAcumulado =
-      montoMensual * ((Math.pow(1 + tasaMensual, totalMeses) - 1) / tasaMensual);
+      montoMensual * (Math.expm1(totalMeses * Math.log1p(tasaMensual)) / tasaMensual);
   }
 
   const rendimientoGanado = ahorroAcumulado - totalAportado;
 
   // Tasa marginal del Impuesto de Segunda Categoría usando tabla UTA.
   const rentaAnual = sueldo * 12;
-  const valorUTA = UTM.valor * 12;
+  const valorUTA = valorUTM * 12;
   const rentaUTA = valorUTA > 0 ? rentaAnual / valorUTA : 0;
 
-  let tasaMarginal = 0;
-  for (const tramo of IMPUESTO_SEGUNDA_CATEGORIA_2026.tramos) {
-    if (
-      rentaUTA > tramo.limiteInferiorUTA &&
-      rentaUTA <= tramo.limiteSuperiorUTA
-    ) {
-      tasaMarginal = tramo.tasa * 100; // tramo.tasa viene como decimal (0.04 → 4%)
-      break;
-    }
-  }
-
-  // Beneficio tributario anual: aporte deducible × tasa marginal.
+  // Art. 42 bis LIR: la deducción puede atravesar varios tramos o llegar al exento.
+  const tramoPara = (uta: number) =>
+    IMPUESTO_SEGUNDA_CATEGORIA_2026.tramos.find((tramo) => uta <= tramo.limiteSuperiorUTA)!;
+  const impuesto = (uta: number) => {
+    const tramo = tramoPara(uta);
+    return Math.max(0, uta * tramo.tasa - tramo.factor) * valorUTA;
+  };
+  const tasaMarginal = tramoPara(rentaUTA).tasa * 100;
   const aporteDeducibleAnual = Math.min(aporteAnualCLP, topeAnualCLP);
   const beneficioTributarioAnual = Math.round(
-    aporteDeducibleAnual * (tasaMarginal / 100),
+    impuesto(rentaUTA) - impuesto(Math.max(0, rentaAnual - aporteDeducibleAnual) / valorUTA),
   );
   const totalBeneficioTributario = beneficioTributarioAnual * anos;
 
@@ -136,6 +139,7 @@ export function simuladorAPVToResults(result: SimuladorAPVResult): CalculatorRes
     },
     {
       label: 'Beneficio Tributario Anual',
+      note: { text: 'Régimen B. Se aproxima la renta tributable con el sueldo bruto informado.' },
       value: result.beneficioTributarioAnual,
       format: 'CLP',
     },

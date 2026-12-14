@@ -3,6 +3,7 @@
 // Retiro programado + PGU + BAC + CEV
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import {
   APORTE_EMPLEADOR_AFP,
   TITRP,
@@ -100,6 +101,12 @@ export function calcularCNU(
   anioCalculo: number,
   tasaAnual: number,
 ): number {
+  if (!Number.isFinite(edad) || edad < 0 || !Number.isFinite(anioCalculo) || anioCalculo > 9999) {
+    throw new RangeError('Edad o año de cálculo inválido.');
+  }
+  if (!Number.isFinite(tasaAnual) || tasaAnual <= -1) {
+    throw new RangeError('Tasa anual inválida.');
+  }
   let cnu = 0;
   let supervivencia = 1;
   for (let k = 0; ; k++) {
@@ -141,8 +148,7 @@ function proyectarSaldo(
   let saldo = saldoHoy;
   for (let m = 0; m < meses; m++) {
     saldo *= 1 + tasaMensual;
-    const fechaMes = new Date(fechaInicio.getTime());
-    fechaMes.setMonth(fechaMes.getMonth() + m);
+    const fechaMes = new Date(fechaInicio.getFullYear(), fechaInicio.getMonth() + m, 1);
     saldo += sueldoImponible * (0.1 + tasaAporteEmpleador(fechaMes));
   }
   return saldo;
@@ -155,17 +161,18 @@ function proyectarSaldo(
 export function calculateSimuladorPensionAfp(
   input: SimuladorPensionAfpInput,
 ): SimuladorPensionAfpResult {
-  const edad = Math.max(0, Math.round(input.edadPension));
-  const edadActual = Math.max(0, Math.round(input.edadActual));
-  const saldoHoy = Math.max(0, input.saldoAfp ?? 0);
-  const valorUF = input.valorUF && input.valorUF > 0 ? input.valorUF : UF.valor;
+  const edadActual = Math.min(110, Math.max(0, Math.floor(coerceNumber(input.edadActual))));
+  const edad = Math.min(110, Math.max(edadActual, Math.floor(coerceNumber(input.edadPension))));
+  const saldoHoy = Math.max(0, coerceNumber(input.saldoAfp));
+  const valorUF =
+    input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
   // Cotizar sobre más del tope imponible no genera aportes.
   const imponible = Math.min(
-    Math.max(0, input.sueldoImponible ?? 0),
+    Math.max(0, coerceNumber(input.sueldoImponible)),
     TOPE_IMPOSITIVO.afp_salud * valorUF,
   );
-  const mesesCotizados = Math.max(0, Math.round(input.mesesCotizados ?? 0));
-  const tasa = input.tasaInteres && input.tasaInteres > 0 ? input.tasaInteres : TITRP.tasaAnual;
+  const mesesCotizados = Math.max(0, Math.floor(coerceNumber(input.mesesCotizados)));
+  const tasa = input.tasaInteres && Number.isFinite(input.tasaInteres) && input.tasaInteres > 0 ? input.tasaInteres : TITRP.tasaAnual;
   const fecha = input.fecha ?? new Date();
 
   // Si la edad de pensión es menor que la edad actual, el escenario es

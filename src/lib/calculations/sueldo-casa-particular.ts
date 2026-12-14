@@ -3,6 +3,7 @@
 // Mínimo legal según modalidad, líquido y costo del empleador
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import {
   AFP,
   CASA_PARTICULAR,
@@ -79,7 +80,8 @@ export function calculateSueldoCasaParticular(
 ): SueldoCasaParticularResult {
   const modalidad: ModalidadCasaParticular =
     input.modalidad === 'puertas-adentro' ? 'puertas-adentro' : 'puertas-afuera';
-  const valorUF = input.valorUF ?? UF.valor;
+  const valorUF =
+    input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
 
   const partTime =
     modalidad === 'puertas-afuera'
@@ -89,7 +91,7 @@ export function calculateSueldoCasaParticular(
   const esJornadaParcial = partTime?.esJornadaParcial ?? false;
   const minimoLegal = partTime ? partTime.minimoLegal : INGRESO_MINIMO.mensual;
 
-  const pactado = Math.max(0, input.sueldoBruto ?? 0);
+  const pactado = Math.max(0, coerceNumber(input.sueldoBruto));
   const sueldoInformado = pactado > 0;
   const sueldoBruto = sueldoInformado ? pactado : minimoLegal;
   const cumpleMinimo = sueldoBruto >= minimoLegal;

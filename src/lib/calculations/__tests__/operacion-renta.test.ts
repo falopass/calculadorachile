@@ -134,3 +134,31 @@ describe('calculateOperacionRenta', () => {
     expect(r.gastosDeducidos).toBe(1_000_000);
   });
 });
+
+describe('calculateOperacionRenta — entradas no válidas y formato (auditoría 2026-12)', () => {
+  it('NaN/Infinity en cualquier campo no propaga NaN', () => {
+    const r = calculateOperacionRenta({
+      ingresosAnuales: 10_000_000,
+      gastosAnuales: Number.NaN,
+      cotizacionesObligatorias: Number.POSITIVE_INFINITY,
+      ahorroPrevisional: Number.NaN,
+      anioComercial: 2026,
+    });
+    expect(r.rentaTributable).toBe(10_000_000);
+    expect(Number.isFinite(r.impuesto)).toBe(true);
+    const vacio = calculateOperacionRenta({ ingresosAnuales: Number.NaN, gastosAnuales: 0, cotizacionesObligatorias: 0 });
+    expect(vacio).toMatchObject({ rentaBruta: 0, rentaTributable: 0, impuesto: 0, retencionSugerida: 0, tasaEfectiva: 0 });
+  });
+
+  it('retención sugerida al peso como la boleta ($1.000 × 13,75% = $137,5 → $138)', () => {
+    const r = calculateOperacionRenta({ ingresosAnuales: 1_000, gastosAnuales: 0, cotizacionesObligatorias: 0, anioComercial: 2024 });
+    expect(r.retencionSugerida).toBe(138);
+  });
+
+  it('etiqueta de retención con tasa en formato chileno', async () => {
+    const { operacionRentaToResults } = await import('../operacion-renta');
+    const r = calculateOperacionRenta({ ingresosAnuales: 1_000_000, gastosAnuales: 0, cotizacionesObligatorias: 0, anioComercial: 2026 });
+    const rows = operacionRentaToResults(r);
+    expect(rows[rows.length - 1].label).toBe('Retención Sugerida (15,25% — 2026)');
+  });
+});

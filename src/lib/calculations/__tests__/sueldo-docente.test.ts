@@ -245,3 +245,30 @@ describe('calculateSueldoDocente', () => {
     expect(r.liquido).toBe(0);
   });
 });
+
+it('normaliza valores no finitos de bienios', () => {
+  const calcular = (bienios: number) => calculateSueldoDocente({
+    tipoEmpleador: 'municipal',
+    horasBasica: 20,
+    horasMedia: 24,
+    tramo: 'avanzado',
+    bienios,
+    brpTitulo: true,
+    brpMencion: true,
+    concentracionPrioritarios: 'ninguno',
+    afp: 'habitat',
+    saludTipo: 'fonasa',
+    contratoIndefinido: false,
+    valorUTM: 72_440,
+  });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});
+
+it('rechaza un tramo desconocido antes de calcular montos no finitos', () => {
+  expect(() => calculateSueldoDocente({
+    tipoEmpleador: 'municipal', horasBasica: 44, horasMedia: 0, tramo: 'otro' as 'inicial',
+    bienios: 1, brpTitulo: false, brpMencion: false, concentracionPrioritarios: 'ninguno',
+    afp: 'uno', saludTipo: 'fonasa',
+  })).toThrow('tramo docente');
+});

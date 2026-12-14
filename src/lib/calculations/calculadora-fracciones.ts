@@ -95,6 +95,9 @@ export function calculateCalculadoraFracciones(
     const comun = (b * d) / mcd(b, d);
     const n1 = a * (comun / b);
     const n2 = c * (comun / d);
+    if (![comun, n1, n2].every(Number.isSafeInteger)) {
+      throw new Error('Los números son demasiado grandes para calcular la fracción exacta.');
+    }
     sinSimplificar = { numerador: n1 + signo * n2, denominador: comun };
     pasos.push(`Denominador común (mínimo común múltiplo): ${comun}.`);
     pasos.push(`${f1} = ${n1}/${comun} y ${f2} = ${n2}/${comun}.`);
@@ -107,6 +110,15 @@ export function calculateCalculadoraFracciones(
     sinSimplificar = { numerador: a * d, denominador: b * c };
     pasos.push(`Se multiplica por la fracción inversa: ${f1} × ${c < 0 ? -d : d}/${Math.abs(c)}.`);
     pasos.push(`Numeradores: ${a} × ${d} = ${a * d}. Denominadores: ${b} × ${c} = ${b * c}.`);
+  }
+  // Con numeradores y denominadores de hasta 10^9 los productos llegan a 10^18,
+  // fuera del rango entero exacto de IEEE-754 (2^53): el MCD y la fracción
+  // saldrían mal en silencio. Se avisa en vez de mostrar un resultado inexacto.
+  if (
+    !Number.isSafeInteger(sinSimplificar.numerador) ||
+    !Number.isSafeInteger(sinSimplificar.denominador)
+  ) {
+    throw new Error('Los números son demasiado grandes para calcular la fracción exacta.');
   }
   const resultado = simplificar(sinSimplificar);
   const divisor = mcd(sinSimplificar.numerador, sinSimplificar.denominador);

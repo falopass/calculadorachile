@@ -58,7 +58,7 @@ export function calculateValidadorRut(input: ValidadorRutInput): ValidadorRutRes
   const limpio = (input.rut ?? '')
     .trim()
     .toUpperCase()
-    .replace(/[.\s]/g, '');
+    .replace(/\s/g, '');
 
   const base = {
     cuerpo: '',
@@ -73,7 +73,10 @@ export function calculateValidadorRut(input: ValidadorRutInput): ValidadorRutRes
   }
 
   // Acepta '12345678-5', '123456785' o 'K' final; el guion es opcional.
-  const match = limpio.match(/^(\d{1,12})-?([0-9K])$/);
+  if (limpio.includes('.') && !/^\d{1,3}(?:\.\d{3})+-?[0-9K]$/.test(limpio)) {
+    return { ...base, parseable: false, error: 'formato' };
+  }
+  const match = limpio.replace(/\./g, '').match(/^(\d{1,12})-?([0-9K])$/);
   if (!match) {
     return { ...base, parseable: false, error: 'formato' };
   }

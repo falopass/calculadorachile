@@ -20,6 +20,8 @@ export interface CotizacionIndependientesInput {
   salud: 'fonasa' | 'isapre';
   /** Año tributario de la Operación Renta; por defecto, el último con tasa SIS publicada. */
   anioTributario?: number;
+  /** UF en vivo (UI) para el tope imponible. Default: snapshot `UF.valor`. */
+  valorUF?: number;
 }
 
 export interface CotizacionIndependientesResult {
@@ -63,7 +65,7 @@ const MUTUAL_TASA = MUTUAL.total_referencial;
  *    SII, ejemplos de cálculo previsional Operación Renta 2025). La
  *    tasa es la del año tributario (`SIS_INDEPENDIENTES_POR_ANIO_TRIBUTARIO`).
  *  - El tope imponible para independientes es el mismo tope
- *    general (87,8 UF en 2026), no se mantenía actualizado.
+ *    general (`TOPE_IMPOSITIVO.afp_salud`: 90 UF en 2026).
  *  - Se agrega cotización de mutualidad (Ley 16.744) que sí
  *    aplica a independientes.
  *
@@ -79,13 +81,19 @@ export function calculateCotizacionIndependientes(
 
   void salud; // Tasa de salud es 7% para FONASA e Isapre mínimo.
 
-  const rentaBruta = Math.max(0, rentaBrutaMensual);
+  // NaN/±Infinity/negativos → 0 (antes NaN se propagaba a todas las cotizaciones).
+  const rentaBruta =
+    Number.isFinite(rentaBrutaMensual) && rentaBrutaMensual > 0 ? rentaBrutaMensual : 0;
 
   // Base imponible: 80% de la renta bruta (Ley 21.133)
   const baseAnualSinTope = rentaBruta * 12 * 0.8;
 
   // Tope mensual en CLP
-  const topeImponibleMensual = TOPE_IMPONIBLE_UF * UF.valor;
+  const valorUF =
+    typeof input.valorUF === 'number' && Number.isFinite(input.valorUF) && input.valorUF > 0
+      ? input.valorUF
+      : UF.valor;
+  const topeImponibleMensual = TOPE_IMPONIBLE_UF * valorUF;
   const topeAnual = topeImponibleMensual * 12;
 
   const baseImponibleAnual = Math.min(baseAnualSinTope, topeAnual);
@@ -111,7 +119,7 @@ export function calculateCotizacionIndependientes(
     getTasaSISIndependientes(anioTributario);
   const cotizacionSIS = Math.round(baseImponibleMensual * (tasaSIS / 100));
 
-  // Mutual de seguridad (Ley 16.744): 0,9% mínimo
+  // Seguro de accidentes (Ley 16.744): básica 0,9% + adicional referencial (MUTUAL.total_referencial)
   const cotizacionMutual = Math.round(baseImponibleMensual * (MUTUAL_TASA / 100));
 
   const totalCotizaciones =
@@ -150,7 +158,12 @@ export function cotizacionIndependientesToResults(
       value: result.cotizacionSIS,
       format: 'CLP',
     },
-    { label: 'Mutual de Seguridad (0,9%)', value: result.cotizacionMutual, format: 'CLP' },
+    // La etiqueta muestra la tasa realmente aplicada (antes decía 0,9% y se cobraba 0,95%).
+    {
+      label: `Mutual de Seguridad (${formatPercentage(MUTUAL_TASA, 2)})`,
+      value: result.cotizacionMutual,
+      format: 'CLP',
+    },
   ];
 
   if (result.aplicaTopeImponible) {

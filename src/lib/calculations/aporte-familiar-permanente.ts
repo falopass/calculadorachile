@@ -3,6 +3,7 @@
 // Beneficio anual por carga familiar / grupo familiar (IPS)
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { APORTE_FAMILIAR_PERMANENTE } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -54,7 +55,7 @@ export interface AporteFamiliarPermanenteResult {
 export function calculateAporteFamiliarPermanente(
   input: AporteFamiliarPermanenteInput,
 ): AporteFamiliarPermanenteResult {
-  const cargas = Math.max(0, Math.round(input.cargas ?? 0));
+  const cargas = Math.max(0, Math.round(coerceNumber(input.cargas)));
   const grupoSSyOO = input.grupoSSyOO === true;
   const madreSUF = input.madreSUF === true;
 

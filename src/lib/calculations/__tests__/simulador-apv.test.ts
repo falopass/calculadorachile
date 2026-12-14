@@ -113,3 +113,20 @@ describe('calculateSimuladorAPV', () => {
     expect(r.totalBeneficioTributario).toBe(r.beneficioTributarioAnual * 12);
   });
 });
+
+it('no devuelve más impuesto que el causado al cruzar el tramo exento', () => {
+  const r = calculateSimuladorAPV({
+    sueldoBruto: 980_000, montoMensualAPV: 2_000_001, valorUTM: 70_000, valorUF: 40_000,
+    rentabilidadAnual: 1e-15, anosAhorro: 1,
+  });
+  expect(r.beneficioTributarioAnual).toBe(16_800);
+  expect(r.aportaTopeUF).toBe(true);
+  expect(r.ahorroAcumulado).toBe(r.totalAportado);
+});
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateSimuladorAPV({ sueldoBruto, montoMensualAPV: 100_000, rentabilidadAnual: 0, anosAhorro: 10 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

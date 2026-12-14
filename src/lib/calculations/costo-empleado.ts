@@ -10,6 +10,8 @@ import {
   MUTUAL,
   SALUD,
   SEGURO_CESANTIA,
+  TOPE_IMPOSITIVO,
+  UF,
   getEscalonSeguroSocialPrevisional,
   getSisEmpleadorSeparado,
 } from '@/lib/values/constants';
@@ -24,6 +26,8 @@ export interface CostoEmpleadoInput {
   contratoIndefinido: boolean;
   agregarGratificacion: boolean;
   periodoCotizacion: PeriodoCotizacionEmpleador;
+  /** UF en vivo (UI) para los topes imponibles. Default: snapshot `UF.valor`. */
+  valorUF?: number;
 }
 
 export interface CostoEmpleadoResult {
@@ -54,7 +58,13 @@ export interface CostoEmpleadoResult {
  * cuenta de capitalización individual. El SIS no se cobra por separado.
  */
 export function calculateCostoEmpleado(input: CostoEmpleadoInput): CostoEmpleadoResult {
-  const sueldoBruto = Math.max(0, input.sueldoBruto);
+  // NaN/±Infinity/negativos → 0 (antes NaN se propagaba a todo el costo).
+  const sueldoBruto =
+    Number.isFinite(input.sueldoBruto) && input.sueldoBruto > 0 ? input.sueldoBruto : 0;
+  const valorUF =
+    typeof input.valorUF === 'number' && Number.isFinite(input.valorUF) && input.valorUF > 0
+      ? input.valorUF
+      : UF.valor;
   const topeGratificacionMensual = (INGRESO_MINIMO.mensual * GRATIFICACION.tope_475_inm) / 12;
   const gratificacion = input.agregarGratificacion
     ? Math.min(sueldoBruto * (GRATIFICACION.porcentaje / 100), topeGratificacionMensual)
@@ -62,11 +72,17 @@ export function calculateCostoEmpleado(input: CostoEmpleadoInput): CostoEmpleado
   const totalHaberesImponibles = sueldoBruto + gratificacion;
   const afp = AFP[input.afp] ?? AFP.uno;
 
-  const descuentoAFP = totalHaberesImponibles * ((AFP_OBLIGATORIA_PCT + afp.comision) / 100);
+  // Topes imponibles (igual que sueldo-liquido): AFP, salud, SIS, cotización del
+  // empleador Ley 21.735 y mutual Ley 16.744 → 90 UF; seguro de cesantía → 135,2 UF.
+  // Antes se cotizaba sobre el total y el costo se inflaba en sueldos sobre el tope.
+  const baseAfpSalud = Math.min(totalHaberesImponibles, TOPE_IMPOSITIVO.afp_salud * valorUF);
+  const baseCesantia = Math.min(totalHaberesImponibles, TOPE_IMPOSITIVO.seguro_cesantia * valorUF);
+
+  const descuentoAFP = baseAfpSalud * ((AFP_OBLIGATORIA_PCT + afp.comision) / 100);
   const tasaSalud = input.saludTipo === 'fonasa' ? SALUD.fonasa.tasa : SALUD.isapre.tasa_minima;
-  const descuentoSalud = totalHaberesImponibles * (tasaSalud / 100);
+  const descuentoSalud = baseAfpSalud * (tasaSalud / 100);
   const descuentoCesantia = input.contratoIndefinido
-    ? totalHaberesImponibles * (SEGURO_CESANTIA.contrato_indefinido.trabajador / 100)
+    ? baseCesantia * (SEGURO_CESANTIA.contrato_indefinido.trabajador / 100)
     : 0;
 
   // El período seleccionado se traduce a una fecha representativa para
@@ -78,12 +94,12 @@ export function calculateCostoEmpleado(input: CostoEmpleadoInput): CostoEmpleado
         ? new Date('2026-07-31T12:00:00')
         : new Date('2026-06-30T12:00:00');
   const escalon = getEscalonSeguroSocialPrevisional(fechaRemuneracion);
-  const pensionReforma = totalHaberesImponibles * (escalon.tasa / 100);
-  const sisSeparado = totalHaberesImponibles * (getSisEmpleadorSeparado(fechaRemuneracion) / 100);
+  const pensionReforma = baseAfpSalud * (escalon.tasa / 100);
+  const sisSeparado = baseAfpSalud * (getSisEmpleadorSeparado(fechaRemuneracion) / 100);
   const seguroCesantia = input.contratoIndefinido
-    ? totalHaberesImponibles * (SEGURO_CESANTIA.contrato_indefinido.empleador / 100)
-    : totalHaberesImponibles * (SEGURO_CESANTIA.contrato_plazo_fijo.empleador / 100);
-  const mutual = totalHaberesImponibles * (MUTUAL.total_referencial / 100);
+    ? baseCesantia * (SEGURO_CESANTIA.contrato_indefinido.empleador / 100)
+    : baseCesantia * (SEGURO_CESANTIA.contrato_plazo_fijo.empleador / 100);
+  const mutual = baseAfpSalud * (MUTUAL.total_referencial / 100);
   const costoTotalMensual =
     totalHaberesImponibles + pensionReforma + sisSeparado + seguroCesantia + mutual;
 

@@ -138,3 +138,15 @@ describe('calculateBeneficioAnosCotizados', () => {
     expect(r.beneficioCLP).toBe(Math.round(r.beneficioUF * r.valorUF));
   });
 });
+
+it('exige edad y meses cumplidos', () => {
+  expect(calculateBeneficioAnosCotizados({ ...baseInput, edad: 64.9 }).aplica).toBe(false);
+  expect(calculateBeneficioAnosCotizados({ ...baseInput, mesesCotizados: 239.9 }).aplica).toBe(false);
+});
+
+it('normaliza valores no finitos de mesesCotizados', () => {
+  const calcular = (mesesCotizados: number) =>
+    calculateBeneficioAnosCotizados({ ...baseInput, mesesCotizados });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

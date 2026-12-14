@@ -182,6 +182,8 @@ describe('calculateSimuladorPensionAfp', () => {
     });
     expect(r.saldoProyectado).toBe(100_000_000);
     expect(r.anioPension).toBe(2026);
+    expect(r.edadPension).toBe(70);
+    expect(r.cnuAplicado).toBe(calcularCNU('hombre', 70, 2026, r.tasaInteres));
   });
 });
 
@@ -205,4 +207,32 @@ describe('simuladorPensionAfpToResults', () => {
     expect(labels.some((l) => l.includes('PGU'))).toBe(true);
     expect(labels.some((l) => l.includes('BAC'))).toBe(true);
   });
+});
+
+it('rechaza parámetros que impedían terminar el cálculo actuarial', () => {
+  expect(() => calcularCNU('hombre', 65, 2026, NaN)).toThrow(RangeError);
+  expect(() => calcularCNU('hombre', NaN, 2026, 0.03)).toThrow(RangeError);
+  expect(() => calcularCNU('hombre', 65, Infinity, 0.03)).toThrow(RangeError);
+});
+
+it('no adelanta aportes del mes siguiente al proyectar desde el día 31', () => {
+  const base = { sexo: 'hombre', edadActual: 64, edadPension: 65, saldoAfp: 0, sueldoImponible: 900_000 } as const;
+  const proyectar = (dia: number) =>
+    calculateSimuladorPensionAfp({ ...base, fecha: new Date(2026, 0, dia) }).saldoProyectado;
+  expect(proyectar(31)).toBe(proyectar(1));
+});
+
+it('normaliza valores no finitos de saldoAfp', () => {
+  const calcular = (saldoAfp: number) => calculateSimuladorPensionAfp({
+    sexo: 'hombre',
+    edadActual: 65,
+    edadPension: 65,
+    saldoAfp,
+    sueldoImponible: 0,
+    mesesCotizados: 240,
+    valorUF: UF_TEST,
+    fecha: FECHA,
+  });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
 });

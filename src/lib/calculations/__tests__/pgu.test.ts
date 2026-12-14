@@ -143,3 +143,14 @@ describe('calculatePGU', () => {
     });
   });
 });
+
+it('no anticipa la PGU antes del cumpleaños 65', () => {
+  expect(calculatePGU({ edad: 64.9, pensionActual: 0, anosCotizados: 20, esHombre: true }).pguMensual).toBe(0);
+});
+
+it('normaliza valores no finitos de edad', () => {
+  const calcular = (edad: number) =>
+    calculatePGU({ pensionActual: 0, anosCotizados: 20, esHombre: true, edad });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

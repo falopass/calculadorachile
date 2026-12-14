@@ -3,6 +3,7 @@
 // Llamado regular (Res. Ex. 809) y especial PM/PcD (Res. Ex. 808)
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { SUBSIDIO_ARRIENDO_DS52, UF } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -57,14 +58,15 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 export function calculateSubsidioArriendo(
   input: SubsidioArriendoInput,
 ): SubsidioArriendoResult {
-  const valorUF = input.valorUF ?? UF.valor;
+  const valorUF =
+    input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
   const S = SUBSIDIO_ARRIENDO_DS52;
   const esEspecial = input.modalidad === 'especial-pm-pcd';
 
-  const arriendo = Math.max(0, input.arriendoMensual ?? 0);
-  const arriendoUF = round2(arriendo / valorUF);
-  const integrantes = Math.max(1, Math.round(input.integrantes ?? 1));
-  const ingresoUF = round2(Math.max(0, input.ingresoFamiliar ?? 0) / valorUF);
+  const arriendo = Math.max(0, coerceNumber(input.arriendoMensual));
+  const arriendoUF = arriendo / valorUF;
+  const integrantes = Math.max(1, Math.round(coerceNumber(input.integrantes, 1)));
+  const ingresoUF = Math.max(0, coerceNumber(input.ingresoFamiliar)) / valorUF;
   const rsh70 = input.rsh70 === true;
 
   const ingresoMinUF = esEspecial
@@ -95,7 +97,7 @@ export function calculateSubsidioArriendo(
   }
   if (ingresoUF > 0 && (ingresoUF < ingresoMinUF || ingresoUF > ingresoMaxUF)) {
     motivosNoAplica.push(
-      `El ingreso familiar (${ingresoUF} UF) debe estar entre ${ingresoMinUF} y ${ingresoMaxUF} UF.`,
+      `El ingreso familiar (${ingresoUF.toLocaleString('es-CL', { maximumFractionDigits: 5 })} UF) debe estar entre ${ingresoMinUF} y ${ingresoMaxUF} UF.`,
     );
   } else if (ingresoUF <= 0) {
     motivosNoAplica.push('Ingrese el ingreso familiar mensual.');
@@ -110,7 +112,7 @@ export function calculateSubsidioArriendo(
   if (aplica) {
     if (esEspecial) {
       totalUF = S.especial.totalUF;
-      subsidioMensualUF = round2(arriendoUF * S.especial.coberturaMax);
+      subsidioMensualUF = arriendoUF * S.especial.coberturaMax;
     } else {
       totalUF = S.regular.totalUF;
       const tope = input.zonaNorteSurRM
@@ -129,15 +131,15 @@ export function calculateSubsidioArriendo(
   const copagoMensualCLP = Math.max(0, Math.round(arriendo) - subsidioMensualCLP);
 
   const baseCalculo = aplica
-    ? `${esEspecial ? `Llamado especial PM/PcD: 90% del arriendo (${arriendoUF} UF)` : `Llamado regular: min(${input.zonaNorteSurRM ? '4,9' : '4,2'} UF, ${arriendoUF} UF)`} = ${subsidioMensualUF} UF/mes por ${mesesDuracion} meses.`
+    ? `${esEspecial ? `Llamado especial PM/PcD: 90% del arriendo (${round2(arriendoUF)} UF)` : `Llamado regular: min(${input.zonaNorteSurRM ? '4,9' : '4,2'} UF, ${round2(arriendoUF)} UF)`} = ${round2(subsidioMensualUF)} UF/mes por ${mesesDuracion} meses.`
     : motivosNoAplica.join(' ');
 
   return {
     modalidad: esEspecial ? 'especial-pm-pcd' : 'regular',
     aplica,
-    arriendoUF,
+    arriendoUF: round2(arriendoUF),
     subsidioMensualCLP: aplica ? subsidioMensualCLP : 0,
-    subsidioMensualUF: aplica ? subsidioMensualUF : 0,
+    subsidioMensualUF: aplica ? round2(subsidioMensualUF) : 0,
     copagoMensualCLP: aplica ? copagoMensualCLP : Math.round(arriendo),
     mesesDuracion,
     remanenteUF,
@@ -156,6 +158,7 @@ export function subsidioArriendoToResults(
   const results: CalculatorResult[] = [
     {
       label: 'Subsidio mensual estimado',
+      ...(!result.aplica ? { note: { text: result.baseCalculo } } : {}),
       value: result.subsidioMensualCLP,
       format: 'CLP',
       highlight: true,

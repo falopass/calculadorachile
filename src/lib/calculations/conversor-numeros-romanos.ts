@@ -88,7 +88,10 @@ export function calculateConversorNumerosRomanos(
     const arabigo = desdeRomano(texto);
     return { arabigo, romano: aRomano(arabigo), desglose: desglose(arabigo) };
   }
-  const n = Number(texto.replace(/\./g, ''));
+  if (!/^(?:\d+|\d{1,3}\.\d{3})$/.test(texto)) {
+    throw new Error('Ingresa un entero entre 1 y 3.999.');
+  }
+  const n = Number(texto.replace('.', ''));
   const romano = aRomano(n);
   return { arabigo: n, romano, desglose: desglose(n) };
 }

@@ -829,8 +829,8 @@ export const BONO_BODAS_ORO = {
    * octubre). Fuente: ChileAtiende — Bono Bodas de Oro (IPS)
    * https://www.chileatiende.gob.cl/fichas/5369-bono-bodas-de-oro
    * "A partir del 1 de octubre de 2026, el valor del bono es de
-   * $482.295... Se entrega una sola vez en partes iguales ($241.147
-   * para cada cónyuge vivo)... Una vez que cumplan su 50º aniversario,
+   * $482.295... Se entrega una sola vez en dos cuotas ($241.148 para
+   * la mujer y $241.147 para el hombre)... Una vez que cumplan su 50º aniversario,
    * tienen plazo de un año para realizar el trámite."
    */
   calendario: [

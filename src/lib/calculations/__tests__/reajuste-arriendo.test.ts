@@ -3,7 +3,7 @@
 // ============================================
 
 import { describe, it, expect } from 'vitest';
-import { calculateReajusteArriendo } from '../reajuste-arriendo';
+import { calculateReajusteArriendo, reajusteArriendoToResults } from '../reajuste-arriendo';
 import { UF } from '@/lib/values/constants';
 
 describe('calculateReajusteArriendo', () => {
@@ -128,4 +128,39 @@ describe('calculateReajusteArriendo', () => {
     expect(r.motivoSinReajuste).toBeDefined();
     expect(r.indiceIpcInicial).toBeUndefined();
   });
+});
+
+it('usa la UF inyectada sin aplicar IPC al contrato en UF', () => {
+  const r = calculateReajusteArriendo({
+    arriendoActual: 10,
+    arriendoEnUF: true,
+    mesesDesdeUltimoReajuste: 12,
+    valorUF: 40_000,
+  });
+  expect(r.nuevoArriendoCLP).toBe(400_000);
+  expect(r.nuevoArriendoUF).toBe(10);
+  expect(reajusteArriendoToResults(r).some((fila) => fila.label.includes('IPC'))).toBe(false);
+});
+
+it('muestra el período real de la serie aunque el plazo manual sea otro', () => {
+  const r = calculateReajusteArriendo({
+    arriendoActual: 500_000,
+    arriendoEnUF: false,
+    mesesDesdeUltimoReajuste: 12,
+    mesInicial: '2025-12',
+    mesFinal: '2026-03',
+  });
+  expect(r.mesesDesdeUltimoReajuste).toBe(3);
+});
+
+it('rechaza un período de reajuste invertido', () => {
+  expect(() =>
+    calculateReajusteArriendo({
+      arriendoActual: 500_000,
+      arriendoEnUF: false,
+      mesesDesdeUltimoReajuste: 12,
+      mesInicial: '2026-03',
+      mesFinal: '2025-12',
+    }),
+  ).toThrow(/mes final/);
 });

@@ -63,26 +63,51 @@ export function calculateCapacidadCreditoHipotecario(
   if (dividendoMaximoCLP === 0) {
     throw new Error('Con esos datos tus otras deudas ocupan todo el margen para un dividendo.');
   }
-  const dividendoMaximoUF = dividendoMaximoCLP / valorUF;
+  // Margen completo en UF; el dividendo publicado del simulador se redondea a centésimas de UF.
+  const margenExactoUF = dividendoMaximoCLP / valorUF;
+  const dividendoMaximoUF = Math.floor((dividendoMaximoCLP * 100) / valorUF) / 100;
+  if (dividendoMaximoUF === 0) throw new Error('El margen es inferior a 0,01 UF.');
 
-  // Inverso de la amortización francesa: valor presente de n dividendos.
+  // Inverso de la amortización francesa desde el margen completo.
   const r = tasaAnual / 100 / 12;
   const n = plazoAnos * 12;
-  const creditoExacto =
-    r === 0 ? dividendoMaximoUF * n : (dividendoMaximoUF * (1 - Math.pow(1 + r, -n))) / r;
-  const creditoMaximoUF = Math.floor(creditoExacto * 100) / 100;
+  const capitalDesdeCuota = (cuotaUF: number) =>
+    r === 0 ? cuotaUF * n : (cuotaUF * -Math.expm1(-n * Math.log1p(r))) / r;
 
-  const credito = calculateCreditoHipotecario({
+  let creditoMaximoUF = Math.floor(capitalDesdeCuota(margenExactoUF) * 100) / 100;
+  let credito = calculateCreditoHipotecario({
     montoUF: creditoMaximoUF,
     plazoAnos,
     tasaAnual,
     valorUF,
   });
+
+  // Si el redondeo a centésimas de UF empuja el dividendo en pesos sobre el margen,
+  // ajustamos al mayor capital cuyo dividendo redondeado cabe dentro del margen en CLP.
+  if (credito.dividendoMensualCLP > dividendoMaximoCLP) {
+    const cuotaLimiteUF = dividendoMaximoUF + 0.005 - 1e-9;
+    creditoMaximoUF = Math.floor(capitalDesdeCuota(cuotaLimiteUF) * 100) / 100;
+    credito = calculateCreditoHipotecario({
+      montoUF: creditoMaximoUF,
+      plazoAnos,
+      tasaAnual,
+      valorUF,
+    });
+    while (creditoMaximoUF > 0.01 && credito.dividendoMensualCLP > dividendoMaximoCLP) {
+      creditoMaximoUF = Math.floor((creditoMaximoUF - 0.01) * 100 + 1e-9) / 100;
+      credito = calculateCreditoHipotecario({
+        montoUF: creditoMaximoUF,
+        plazoAnos,
+        tasaAnual,
+        valorUF,
+      });
+    }
+  }
   const valorViviendaUF = Math.floor((creditoMaximoUF / (financ / 100)) * 100) / 100;
 
   return {
     dividendoMaximoCLP,
-    dividendoMaximoUF: Math.round(dividendoMaximoUF * 100) / 100,
+    dividendoMaximoUF,
     creditoMaximoUF,
     creditoMaximoCLP: Math.round(creditoMaximoUF * valorUF),
     valorViviendaUF,

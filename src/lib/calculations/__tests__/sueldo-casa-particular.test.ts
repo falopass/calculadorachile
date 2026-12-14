@@ -144,3 +144,15 @@ describe('calculateSueldoCasaParticular', () => {
     for (const item of results) expect(Number.isFinite(item.value)).toBe(true);
   });
 });
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) => calculateSueldoCasaParticular({
+    modalidad: 'puertas-adentro',
+    sueldoBruto,
+    afp: 'uno',
+    valorUF: UF_REF,
+    fecha: OCT_2026,
+  });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

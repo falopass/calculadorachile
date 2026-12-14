@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateSubsidioAgua } from '../subsidio-agua';
+import { calculateSubsidioAgua, subsidioAguaToResults } from '../subsidio-agua';
 
 describe('calculateSubsidioAgua', () => {
   it('régimen general usa el porcentaje asignado y un máximo de 13 m³', () => {
@@ -11,6 +11,7 @@ describe('calculateSubsidioAgua', () => {
       seguridadesYOportunidades: false,
     });
     expect(result.topeM3).toBe(13);
+    expect(subsidioAguaToResults(result).find((r) => r.label.includes('por persona'))?.value).toBe(3.25);
     expect(result.subsidioPct).toBe(60);
     expect(result.montoSubsidioEstimado).toBe(12_000);
   });
@@ -71,4 +72,16 @@ describe('calculateSubsidioAgua', () => {
     expect(result.montoSubsidioEstimado).toBe(0);
     expect(result.montoPagarEstimado).toBe(10_000);
   });
+});
+
+it('normaliza valores no finitos de consumoM3', () => {
+  const calcular = (consumoM3: number) => calculateSubsidioAgua({
+    consumoM3,
+    numeroPersonas: 4,
+    montoCuenta: 20_000,
+    porcentajeAsignado: 60,
+    seguridadesYOportunidades: false,
+  });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
 });

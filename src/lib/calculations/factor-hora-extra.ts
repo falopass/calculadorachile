@@ -3,6 +3,7 @@
 // Fórmula legal Dirección del Trabajo (ficha 95182)
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { JORNADA_LEGAL } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -38,16 +39,16 @@ export interface FactorHoraExtraResult {
 export function calculateFactorHoraExtra(
   input: FactorHoraExtraInput,
 ): FactorHoraExtraResult {
-  const sueldo = Math.max(0, input.sueldoBase ?? 0);
+  const sueldo = Math.max(0, coerceNumber(input.sueldoBase));
   const jornada = Math.min(
     45,
-    Math.max(1, Math.round(input.jornadaSemanal ?? JORNADA_LEGAL.actual)),
+    Math.max(1, Math.round(coerceNumber(input.jornadaSemanal, JORNADA_LEGAL.actual))),
   );
-  const horas = Math.max(0, input.horasExtra ?? 0);
+  const horas = Math.max(0, coerceNumber(input.horasExtra));
 
   const valorHoraOrdinariaExacto = ((sueldo / 30) * 28) / (jornada * 4);
   const valorHoraExtraExacto = valorHoraOrdinariaExacto * 1.5;
-  const factorExacto = valorHoraExtraExacto / (sueldo || 1);
+  const factorExacto = (28 * 1.5) / (30 * jornada * 4);
   const factor = Math.round(factorExacto * 1e7) / 1e7;
 
   const valorHoraOrdinaria = Math.round(valorHoraOrdinariaExacto);

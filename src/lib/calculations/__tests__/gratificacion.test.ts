@@ -7,7 +7,7 @@
 // ============================================
 
 import { describe, it, expect } from 'vitest';
-import { calculateGratificacion } from '../gratificacion';
+import { calculateGratificacion, gratificacionToResults } from '../gratificacion';
 import { INGRESO_MINIMO, GRATIFICACION } from '@/lib/values/constants';
 
 describe('calculateGratificacion', () => {
@@ -73,4 +73,21 @@ describe('calculateGratificacion', () => {
     });
     expect(r.gratificacionAnual).toBe(r.gratificacionMensual * 12);
   });
+});
+
+it('destaca el período elegido y muestra los meses efectivos', () => {
+  const base = { sueldoBruto: 600_000, mesesTrabajados: 6 };
+  for (const tipoGratificacion of ['mensual', 'anual'] as const) {
+    const r = calculateGratificacion({ ...base, tipoGratificacion });
+    expect(gratificacionToResults(r).find((row) => row.highlight)?.value)
+      .toBe(tipoGratificacion === 'mensual' ? 150_000 : 900_000);
+  }
+  expect(calculateGratificacion({ ...base, tipoGratificacion: 'anual', mesesTrabajados: -1 }).mesesTrabajados).toBe(0);
+});
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateGratificacion({ sueldoBruto, mesesTrabajados: 12, tipoGratificacion: 'mensual' });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
 });

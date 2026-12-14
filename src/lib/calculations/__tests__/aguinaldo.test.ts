@@ -87,3 +87,10 @@ describe('calculateAguinaldo', () => {
     expect(r.advertencia).toMatch(/sector privado/i);
   });
 });
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateAguinaldo({ tipo: 'fiestas_patrias', sueldoBruto, mesesTrabajados: 12, esSectorPublico: true });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

@@ -2,6 +2,7 @@
 // Cálculo de Sueldo Líquido Chile 2026
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import {
   AFP,
   AFP_OBLIGATORIA_PCT,
@@ -160,24 +161,26 @@ export function calculateSueldoLiquido(input: SueldoLiquidoInput): SueldoLiquido
   }
 
   const {
-    sueldoBruto,
     afp,
     saludTipo,
     saludTramo = 'A',
-    isapreMonto = 0,
     contratoIndefinido = true,
-    bonoMovilizacion = 0,
-    bonoColacion = 0,
-    bonoPerdidaCaja = 0,
-    comisiones = 0,
-    asignacionFamiliar = 0,
-    prestamoEmpleador = 0,
-    descuentoSindical = 0,
-    descuentoCajaCompensacion = 0,
   } = input;
+  const sueldoBruto = Math.max(0, coerceNumber(input.sueldoBruto));
+  const isapreMonto = Math.max(0, coerceNumber(input.isapreMonto));
+  const bonoMovilizacion = Math.max(0, coerceNumber(input.bonoMovilizacion));
+  const bonoColacion = Math.max(0, coerceNumber(input.bonoColacion));
+  const bonoPerdidaCaja = Math.max(0, coerceNumber(input.bonoPerdidaCaja));
+  const comisiones = Math.max(0, coerceNumber(input.comisiones));
+  const asignacionFamiliar = Math.max(0, coerceNumber(input.asignacionFamiliar));
+  const prestamoEmpleador = Math.max(0, coerceNumber(input.prestamoEmpleador));
+  const descuentoSindical = Math.max(0, coerceNumber(input.descuentoSindical));
+  const descuentoCajaCompensacion = Math.max(0, coerceNumber(input.descuentoCajaCompensacion));
 
-  const valorUF = input.valorUF ?? UF.valor;
-  const valorUTM = input.valorUTM ?? UTM.valor;
+  const valorUF =
+    input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
+  const valorUTM =
+    input.valorUTM && input.valorUTM > 0 && Number.isFinite(input.valorUTM) ? input.valorUTM : UTM.valor;
 
   const totalIngresosImponibles = sueldoBruto + comisiones;
   const totalIngresosNoImponibles = bonoMovilizacion + bonoColacion + bonoPerdidaCaja;
@@ -210,10 +213,10 @@ export function calculateSueldoLiquido(input: SueldoLiquidoInput): SueldoLiquido
   const impuesto = calcularImpuestoSegundaCategoria(baseTributable, valorUTM);
 
   const totalDescuentos =
-    descAFP +
-    descSalud +
-    descCesantia +
-    impuesto +
+    Math.round(descAFP) +
+    Math.round(descSalud) +
+    Math.round(descCesantia) +
+    Math.round(impuesto) +
     prestamoEmpleador +
     descuentoSindical +
     descuentoCajaCompensacion;
@@ -266,7 +269,9 @@ export function calculateSueldoLiquido(input: SueldoLiquidoInput): SueldoLiquido
       reformaPrevisional: Math.round(reformaPrevisional),
       tasaReforma: escalonReforma.tasa,
       incluyeSIS: escalonReforma.incluyeSIS,
-      total: Math.round(sisEmpleador + cesantiaEmpleador + mutualEmpleador + reformaPrevisional),
+      total:
+        Math.round(sisEmpleador) + Math.round(cesantiaEmpleador) +
+        Math.round(mutualEmpleador) + Math.round(reformaPrevisional),
     },
     totalIngresos,
     totalDescuentos: Math.round(totalDescuentos),
@@ -290,8 +295,8 @@ export function sueldoLiquidoToResults(result: SueldoLiquidoResult, calculoInver
     { label: 'Factor de conversión', value: result.factorConversion, format: 'percentage' },
 
     { label: 'AFP (10% + comisión)', value: result.descuentos.afp, format: 'CLP' },
-    { label: 'Salud (7%)', value: result.descuentos.salud, format: 'CLP' },
-    { label: 'Seguro Cesantía (0,6%)', value: result.descuentos.seguroCesantia, format: 'CLP' },
+    { label: 'Salud (7% o plan Isapre)', value: result.descuentos.salud, format: 'CLP' },
+    { label: 'Seguro Cesantía (0,6% si corresponde)', value: result.descuentos.seguroCesantia, format: 'CLP' },
     { label: 'Impuesto 2ª Categoría', value: result.descuentos.impuesto, format: 'CLP' },
   ];
 
@@ -331,8 +336,8 @@ export function sueldoLiquidoToResults(result: SueldoLiquidoResult, calculoInver
 
   // Aportes del empleador (informativo)
   r.push({
-    label: 'Costo total empleador (sueldo bruto + aportes)',
-    value: result.bruto + result.aportesEmpleador.total,
+    label: 'Costo total empleador (haberes sin asignación familiar + aportes)',
+    value: result.totalIngresos - ia.asignacionFamiliar + result.aportesEmpleador.total,
     format: 'CLP',
   });
   r.push({
@@ -363,30 +368,31 @@ export function sueldoLiquidoToResults(result: SueldoLiquidoResult, calculoInver
 
 /**
  * Cálculo inverso: dado un líquido objetivo, encuentra el bruto que lo produce.
- * Usa búsqueda binaria: estable y converge en ≤ 25 iteraciones.
+ * Busca en pesos enteros desde cero, considerando bonos y descuentos fijos.
  */
 export function calculateSueldoBrutoFromLiquido(
   liquidoObjetivo: number,
   inputParcial: Omit<SueldoLiquidoInput, 'sueldoBruto' | 'calculoInverso'>,
   precision: number = 1, // tolerancia en CLP
 ): SueldoLiquidoResult {
-  let lo = liquidoObjetivo;
-  let hi = liquidoObjetivo * 2; // techo amplio: con descuentos máximos no superan ~50%
-  let result = calculateSueldoLiquido({ ...inputParcial, sueldoBruto: hi });
-
-  // Asegurar que el techo es lo bastante alto.
-  for (let i = 0; i < 5 && result.liquido < liquidoObjetivo; i++) {
-    hi *= 1.5;
+  const objetivo = Math.max(0, coerceNumber(liquidoObjetivo));
+  let lo = 0;
+  let result = calculateSueldoLiquido({ ...inputParcial, sueldoBruto: 0 });
+  if (result.liquido >= objetivo) return result;
+  let hi = Math.min(Number.MAX_SAFE_INTEGER, Math.max(1, Math.ceil(objetivo - result.liquido)));
+  while (hi < Number.MAX_SAFE_INTEGER) {
     result = calculateSueldoLiquido({ ...inputParcial, sueldoBruto: hi });
+    if (result.liquido >= objetivo) break;
+    hi = Math.min(Number.MAX_SAFE_INTEGER, hi * 2);
   }
 
-  for (let i = 0; i < 30; i++) {
-    const mid = Math.round((lo + hi) / 2);
+  while (lo <= hi) {
+    const mid = lo + Math.floor((hi - lo) / 2);
     result = calculateSueldoLiquido({ ...inputParcial, sueldoBruto: mid });
-    const diff = result.liquido - liquidoObjetivo;
+    const diff = result.liquido - objetivo;
     if (Math.abs(diff) <= precision) return result;
-    if (diff > 0) hi = mid;
-    else lo = mid;
+    if (diff > 0) hi = mid - 1;
+    else lo = mid + 1;
   }
   return result;
 }

@@ -3,6 +3,7 @@
 // ChileAtiende ficha 130450 / NCG 350 Superintendencia de Pensiones
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { BENEFICIO_ANOS_COTIZADOS, UF, mesesMinimosMujerBAC } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -62,9 +63,10 @@ const B = BENEFICIO_ANOS_COTIZADOS;
 export function calculateBeneficioAnosCotizados(
   input: BeneficioAnosCotizadosInput,
 ): BeneficioAnosCotizadosResult {
-  const edad = Math.max(0, Math.round(input.edad ?? 0));
-  const meses = Math.max(0, Math.round(input.mesesCotizados ?? 0));
-  const valorUF = input.valorUF && input.valorUF > 0 ? input.valorUF : UF.valor;
+  const edad = Math.max(0, Math.floor(coerceNumber(input.edad)));
+  const meses = Math.max(0, Math.floor(coerceNumber(input.mesesCotizados)));
+  const valorUF =
+    input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
   const fecha = input.fecha ?? new Date();
 
   const mesesMinimos =

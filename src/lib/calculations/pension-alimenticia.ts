@@ -2,6 +2,7 @@
 // Referencia legal de pensión de alimentos en Chile
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { INGRESO_MINIMO, PENSION_ALIMENTOS } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -43,9 +44,9 @@ export interface PensionAlimenticiaResult {
 export function calculatePensionAlimenticia(
   input: PensionAlimenticiaInput,
 ): PensionAlimenticiaResult {
-  const sueldo = Math.max(0, input.sueldoBruto);
-  const otroIngreso = input.tieneOtroIngreso ? Math.max(0, input.otroIngreso ?? 0) : 0;
-  const hijos = Math.max(0, Math.round(input.numeroHijos));
+  const sueldo = Math.max(0, coerceNumber(input.sueldoBruto));
+  const otroIngreso = input.tieneOtroIngreso ? Math.max(0, coerceNumber(input.otroIngreso)) : 0;
+  const hijos = Math.max(0, Math.round(coerceNumber(input.numeroHijos)));
   const totalIngresos = sueldo + otroIngreso;
   const imm = INGRESO_MINIMO.mensual;
 

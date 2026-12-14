@@ -2,18 +2,22 @@
 // Horas extraordinarias de trabajadores con sueldo mensual
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import {
   AFP_OBLIGATORIA_PCT,
   HORAS_EXTRA,
   JORNADA_LEGAL,
   SALUD,
   SEGURO_CESANTIA,
+  TOPE_IMPOSITIVO,
+  UF,
 } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
 export interface HorasExtraInput {
   sueldoBruto: number;
   horasExtra: number;
+  valorUF?: number;
   jornadaSemanal?: 40 | 42 | 44 | 45;
   /** Un pacto puede mejorar el 50%; valores inferiores se elevan al mínimo legal. */
   recargoPersonalizado?: number;
@@ -51,31 +55,35 @@ export interface HorasExtraResult {
  * contrato o convenio puede pactar un porcentaje superior al mínimo de 50%.
  */
 export function calculateHorasExtra(input: HorasExtraInput): HorasExtraResult {
-  const jornadaSemanal = input.jornadaSemanal ?? (JORNADA_LEGAL.actual as 40 | 42 | 44 | 45);
+  const jornadaSemanal = coerceNumber(input.jornadaSemanal, JORNADA_LEGAL.actual);
   const sueldoBaseCalculo = Math.max(
     0,
-    input.sueldoVariable && (input.sueldoPromedio3Meses ?? 0) > 0
-      ? input.sueldoPromedio3Meses ?? 0
-      : input.sueldoBruto,
+    input.sueldoVariable && coerceNumber(input.sueldoPromedio3Meses) > 0
+      ? coerceNumber(input.sueldoPromedio3Meses)
+      : coerceNumber(input.sueldoBruto),
   );
-  const horasExtra = Math.max(0, input.horasExtra);
+  const horasExtra = Math.max(0, coerceNumber(input.horasExtra));
   const valorHoraNormalExacto =
     jornadaSemanal > 0
       ? ((sueldoBaseCalculo / 30) * 28) / (jornadaSemanal * 4)
       : 0;
   const recargo = Math.max(
     HORAS_EXTRA.recargo_normal,
-    input.recargoPersonalizado ?? HORAS_EXTRA.recargo_normal,
+    coerceNumber(input.recargoPersonalizado, HORAS_EXTRA.recargo_normal),
   );
   const valorHoraExtraExacto = valorHoraNormalExacto * (1 + recargo / 100);
   const totalHorasExtra = valorHoraExtraExacto * horasExtra;
 
   let impactoCotizaciones: HorasExtraResult['impactoCotizaciones'];
   if (input.calcularImpactoCotizaciones) {
-    const afp = totalHorasExtra * (AFP_OBLIGATORIA_PCT / 100);
-    const salud = totalHorasExtra * (SALUD.fonasa.tasa / 100);
+    const uf = input.valorUF && Number.isFinite(input.valorUF) && input.valorUF > 0 ? input.valorUF : UF.valor;
+    const adicional = (tope: number) =>
+      Math.min(totalHorasExtra, Math.max(0, tope * uf - sueldoBaseCalculo));
+    const base = adicional(TOPE_IMPOSITIVO.afp_salud);
+    const afp = base * (AFP_OBLIGATORIA_PCT / 100);
+    const salud = base * (SALUD.fonasa.tasa / 100);
     const seguroCesantia =
-      totalHorasExtra * (SEGURO_CESANTIA.contrato_indefinido.trabajador / 100);
+      adicional(TOPE_IMPOSITIVO.seguro_cesantia) * (SEGURO_CESANTIA.contrato_indefinido.trabajador / 100);
     impactoCotizaciones = { afp, salud, seguroCesantia, total: afp + salud + seguroCesantia };
   }
 

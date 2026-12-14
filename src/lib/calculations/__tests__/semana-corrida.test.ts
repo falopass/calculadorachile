@@ -171,3 +171,18 @@ describe('semanaCorridaToResults', () => {
     expect(mensual.some((r) => r.label === 'Semana corrida estimada en 4 semanas')).toBe(true);
   });
 });
+
+it('no permite más días de descanso que días en la semana', () => {
+  expect(() => calculateSemanaCorrida({ remuneracionVariableSemanal: 50_000, domingosYFestivos: 8 })).toThrow();
+});
+
+it('normaliza valores no finitos de sueldoBaseSemanalOpcional', () => {
+  const calcular = (sueldoBaseSemanalOpcional: number) => calculateSemanaCorrida({
+    remuneracionVariableSemanal: 100_000,
+    diasDebioTrabajar: 5,
+    domingosYFestivos: 1,
+    sueldoBaseSemanalOpcional,
+  });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

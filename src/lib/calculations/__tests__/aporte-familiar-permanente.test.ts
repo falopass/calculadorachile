@@ -74,3 +74,10 @@ describe('calculateAporteFamiliarPermanente', () => {
     expect(r.plazoCobroMeses).toBe(9);
   });
 });
+
+it('normaliza valores no finitos de cargas', () => {
+  const calcular = (cargas: number) =>
+    calculateAporteFamiliarPermanente({ cargas, grupoSSyOO: true, madreSUF: false });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

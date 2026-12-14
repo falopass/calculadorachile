@@ -31,6 +31,13 @@ describe('generador de RUT', () => {
     for (const rut of ruts) expect(calculateValidadorRut({ rut }).esValido).toBe(true);
   });
 
+  it('completa rangos estrechos sin duplicados y rechaza lotes imposibles', () => {
+    const rango = { minimo: 5_000_000, maximo: 5_000_002, random: () => 0 };
+    expect(new Set(generarRuts({ ...rango, cantidad: 3 })).size).toBe(3);
+    expect(() => generarRuts({ ...rango, cantidad: 4 })).toThrow();
+    expect(() => generarRuts({ cantidad: 1, minimo: NaN })).toThrow();
+  });
+
   it('respeta el tope por lote y valida el rango', () => {
     expect(generarRuts({ cantidad: 10_000, random: seeded(1) }).length).toBeLessThanOrEqual(500);
     expect(() => generarRuts({ cantidad: 1, minimo: 20_000_000, maximo: 10_000_000 })).toThrow();

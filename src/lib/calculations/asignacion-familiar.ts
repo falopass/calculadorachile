@@ -2,6 +2,7 @@
 // Cálculo de Asignación Familiar por Tramo Chile 2026
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { ASIGNACION_FAMILIAR_2026 } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -56,8 +57,8 @@ export function calculateAsignacionFamiliar(
 ): AsignacionFamiliarResult {
   const { sueldoBruto, numeroHijos, tramo: tramoForzado } = input;
 
-  const sueldoValido = Math.max(0, sueldoBruto);
-  const hijosValidos = Math.max(0, Math.round(numeroHijos));
+  const sueldoValido = Math.max(0, coerceNumber(sueldoBruto));
+  const hijosValidos = Math.max(0, Math.round(coerceNumber(numeroHijos)));
 
   const tramo = tramoForzado ?? determinarTramo(sueldoValido);
 

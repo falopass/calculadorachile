@@ -99,7 +99,7 @@ function safeNonNegative(value: number): number {
 function cuotaFrancesaExacta(principal: number, tasaMensualDecimal: number, cuotas: number): number {
   if (principal <= 0 || cuotas <= 0) return 0;
   if (tasaMensualDecimal === 0) return principal / cuotas;
-  return (principal * tasaMensualDecimal) / (1 - Math.pow(1 + tasaMensualDecimal, -cuotas));
+  return (principal * tasaMensualDecimal) / -Math.expm1(-cuotas * Math.log1p(tasaMensualDecimal));
 }
 
 /**

@@ -123,3 +123,15 @@ describe('calculateFeriadoProgresivo', () => {
     expect(r.aniosEmpleadorActual).toBe(0);
   });
 });
+
+it('incluye el trienio siguiente al completar la base', () => {
+  const r = calculateFeriadoProgresivo({ aniosEmpleadorActual: 10 });
+  expect(r.baseCalculo).toContain('faltan 3 para el primer día');
+});
+
+it('normaliza valores no finitos de aniosEmpleadorActual', () => {
+  const calcular = (aniosEmpleadorActual: number) =>
+    calculateFeriadoProgresivo({ aniosEmpleadorActual, aniosEmpleadoresAnteriores: 10 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

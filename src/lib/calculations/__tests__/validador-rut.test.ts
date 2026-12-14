@@ -122,3 +122,7 @@ describe('validadorRutToResults', () => {
     expect(rows[0].textValue).toContain('Formato');
   });
 });
+
+it.each(['12..345.678-5', '1234.5678-5', '12.345.678-.5'])('rechaza puntos mal ubicados en %s', (rut) => {
+  expect(calculateValidadorRut({ rut }).parseable).toBe(false);
+});

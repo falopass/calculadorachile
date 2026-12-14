@@ -2,11 +2,12 @@
 // Simulador de Crédito Hipotecario Chile 2026
 // ============================================
 
+import { formatUF } from '@/lib/formatters';
 import { UF } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
 export interface CreditoHipotecarioInput {
-  /** Monto del crédito en UF */
+  /** Valor de la propiedad en UF antes de descontar el pie. */
   montoUF: number;
   /** Plazo del crédito en años (típicamente 20-30) */
   plazoAnos: number;
@@ -222,16 +223,17 @@ export function calculateCreditoHipotecario(input: CreditoHipotecarioInput): Cre
   const valorUF = input.valorUF ?? UF.valor;
 
   // Validaciones de rango (mensajes orientados a la UI)
-  if (montoUF < 0) {
+  if (!Number.isFinite(valorUF) || valorUF <= 0) throw new Error('Valor de UF inválido.');
+  if (!Number.isFinite(montoUF) || montoUF < 0) {
     throw new Error('El monto en UF no puede ser negativo.');
   }
-  if (plazoAnos < 1 || plazoAnos > 50) {
+  if (!Number.isInteger(plazoAnos) || plazoAnos < 1 || plazoAnos > 50) {
     throw new Error('El plazo debe estar entre 1 y 50 años.');
   }
-  if (tasaAnual < 0 || tasaAnual > 100) {
+  if (!Number.isFinite(tasaAnual) || tasaAnual < 0 || tasaAnual > 100) {
     throw new Error('La tasa anual debe estar entre 0% y 100%.');
   }
-  if (pieUF < 0) {
+  if (!Number.isFinite(pieUF) || pieUF < 0) {
     throw new Error('El pie no puede ser negativo.');
   }
   if (pieUF >= montoUF) {
@@ -247,24 +249,12 @@ export function calculateCreditoHipotecario(input: CreditoHipotecarioInput): Cre
   // Tasa mensual expresada como decimal
   const tasaMensual = tasaAnual / 100 / 12;
 
-  // Cálculo del dividendo usando amortización francesa
-  let dividendoMensualUF: number;
-
-  if (tasaMensual === 0) {
-    // Sin interés: dividendo es simplemente la división del capital
-    dividendoMensualUF = montoFinanciarUF / plazoMeses;
-  } else {
-    // PMT = P × [r(1+r)^n] / [(1+r)^n - 1]
-    const factor = Math.pow(1 + tasaMensual, plazoMeses);
-    dividendoMensualUF = montoFinanciarUF * (tasaMensual * factor) / (factor - 1);
-  }
-
-  // Redondeo a 2 decimales UF: todos los derivados (totalPago, CLP,
-  // intereses, costoTotal) se calculan SOBRE este valor redondeado para
-  // que el resultado sea internamente consistente. Antes los derivados
-  // usaban el valor sin redondear y los expuestos quedaban
-  // inconsistentes (ej: dividendoMensualUF * plazoMeses ≠ totalPagoUF).
-  dividendoMensualUF = Math.round(dividendoMensualUF * 100) / 100;
+  // 1 − (1 + r)^−n sin perder el denominador cuando r es casi cero.
+  const cuotaExacta =
+    tasaMensual === 0
+      ? montoFinanciarUF / plazoMeses
+      : (montoFinanciarUF * tasaMensual) / -Math.expm1(-plazoMeses * Math.log1p(tasaMensual));
+  const dividendoMensualUF = Math.round(cuotaExacta * 100) / 100;
 
   // Calcular capacidad de endeudamiento (máximo 25% del ingreso)
   let capacidadEndeudamiento: number | undefined;
@@ -305,7 +295,7 @@ export function calculateCreditoHipotecario(input: CreditoHipotecarioInput): Cre
 
   for (let mes = 1; mes <= plazoMeses; mes++) {
     const interes = saldo * tasaMensual;
-    const capital = dividendoMensualUF - interes;
+    const capital = mes === plazoMeses ? saldo : cuotaExacta - interes;
     const nuevoSaldo = saldo - capital;
 
     const desgravamen = incluyeSeguroDesgravamen
@@ -329,7 +319,7 @@ export function calculateCreditoHipotecario(input: CreditoHipotecarioInput): Cre
     sumaComisiones += comision;
     sumaIntereses += interes;
 
-    flujosCAE.push(-(dividendoMensualUF + totalSeguros + comision));
+    flujosCAE.push(-(cuotaExacta + totalSeguros + comision));
 
     if (calcularTablaAmortizacion) {
       tabla.push({
@@ -428,13 +418,12 @@ export function calculateCreditoHipotecario(input: CreditoHipotecarioInput): Cre
     ahorroPrepago = montoPrepago * tasaMensual * mesesRestantes;
   }
 
-  // Totales
-  const totalPagoUF = dividendoMensualUF * plazoMeses;
-  const totalInteresesUF = totalPagoUF - montoFinanciarUF;
+  // Totales derivados de los mismos flujos exactos de la tabla de amortización
+  const totalInteresesUF = tasaMensual === 0 ? 0 : Math.max(0, sumaIntereses);
+  const totalPagoUF = montoFinanciarUF + totalInteresesUF;
   const costoTotal = totalPagoUF / montoFinanciarUF;
   void sumaSeguros;
   void sumaComisiones;
-  void sumaIntereses;
 
   // Conversiones a CLP
   const montoFinanciarCLP = montoFinanciarUF * valorUF;
@@ -610,6 +599,23 @@ export function creditoHipotecarioToResults(result: CreditoHipotecarioResult): C
       value: result.ahorroPrepago,
       format: 'UF',
     });
+  }
+
+  const tabla = result.tablaAmortizacion;
+  if (tabla) {
+    for (let inicio = 0; inicio < tabla.length; inicio += 12) {
+      const filas = tabla.slice(inicio, inicio + 12);
+      results.push({
+        label: `Saldo al cierre del año ${inicio / 12 + 1}`,
+        value: filas[filas.length - 1].saldoFinal,
+        format: 'UF',
+        note: {
+          text: filas
+            .map((f) => `Mes ${f.mes}: capital ${formatUF(f.capital)}, interés ${formatUF(f.interes)}, saldo ${formatUF(f.saldoFinal)}.`)
+            .join(' '),
+        },
+      });
+    }
   }
 
   return results;

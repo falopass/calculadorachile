@@ -3,6 +3,7 @@
 // Cuenta Individual de Cesantía (CIC) + Fondo de Cesantía Solidario
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { SEGURO_CESANTIA_BENEFICIOS } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -87,17 +88,16 @@ export function calculateSeguroCesantia(
   input: SeguroCesantiaInput,
 ): SeguroCesantiaResult {
   const tipo = input.tipoContrato === 'plazo-fijo' ? 'plazo-fijo' : 'indefinido';
-  const promedio = Math.max(0, input.remuneracionPromedio ?? 0);
+  const promedio = Math.max(0, coerceNumber(input.remuneracionPromedio));
   // Solo plazo fijo puede tener una base FCS distinta (10 vs 5 meses);
   // en indefinido ambas bases son la de los últimos 10 meses.
   const promedioFCS = Math.max(
     0,
-    (tipo === 'plazo-fijo' ? input.remuneracionPromedioFCS : 0) ||
-      input.remuneracionPromedio ||
-      0,
+    (tipo === 'plazo-fijo' ? coerceNumber(input.remuneracionPromedioFCS) : 0) ||
+      promedio,
   );
-  const cotizaciones = Math.max(0, Math.round(input.cotizaciones ?? 0));
-  const saldoInformado = Math.max(0, input.saldoCIC ?? 0);
+  const cotizaciones = Math.max(0, Math.floor(coerceNumber(input.cotizaciones)));
+  const saldoInformado = Math.max(0, coerceNumber(input.saldoCIC));
 
   const minCotCIC =
     tipo === 'indefinido'
@@ -111,6 +111,7 @@ export function calculateSeguroCesantia(
     input.ultimas3Continuas === true;
 
   const motivosNoAplica: string[] = [];
+  if (promedio <= 0) motivosNoAplica.push('Ingrese una remuneración promedio positiva.');
   if (!cumpleCIC) {
     motivosNoAplica.push(
       `La Cuenta Individual exige ${minCotCIC} cotizaciones pagadas (declaró ${cotizaciones}).`,
@@ -149,7 +150,7 @@ export function calculateSeguroCesantia(
 
   // El FCS aplica solo si el saldo no cubre 5 pagos (o no se informó).
   const fcsAplica =
-    cumpleFCS && (saldoInformado === 0 ? true : !cicCubre5Pagos);
+    cumpleFCS && promedioFCS > 0 && !cicCubre5Pagos;
 
   const pagos: PagoCesantia[] = [];
   let saldoRestanteCIC = saldoInformado;
@@ -168,15 +169,16 @@ export function calculateSeguroCesantia(
         desdeFCS: total - desdeCIC,
       });
     }
-  } else if (cumpleCIC && saldoInformado > 0) {
+  } else if (cumpleCIC && promedio > 0 && saldoInformado > 0) {
     // CIC: pagos decrecientes hasta agotar el saldo, máx. 13.
     for (let i = 0; i < BENEFICIOS.cic.maxPagos && saldoRestanteCIC > 0; i++) {
       const bruto = Math.round((pctCIC(i) / 100) * promedio);
       const pago = Math.min(bruto, saldoRestanteCIC);
+      if (pago === 0) break;
       saldoRestanteCIC -= pago;
       pagos.push({ numero: i + 1, total: pago, desdeCIC: pago, desdeFCS: 0 });
     }
-  } else if (cumpleCIC) {
+  } else if (cumpleCIC && promedio > 0) {
     // Sin saldo informado y sin FCS: estimación del primer pago.
     esEstimacionSinSaldo = true;
     const pago = Math.round((pctCIC(0) / 100) * promedio);

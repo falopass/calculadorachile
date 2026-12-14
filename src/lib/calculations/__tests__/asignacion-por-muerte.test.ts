@@ -56,3 +56,10 @@ describe('calculateAsignacionPorMuerte', () => {
     expect(r.reembolso).toBe(500000);
   });
 });
+
+it('normaliza valores no finitos de gastosFunerarios', () => {
+  const calcular = (gastosFunerarios: number) =>
+    calculateAsignacionPorMuerte({ regimen: 'ips-antiguo', gastosFunerarios, valorUF: UF });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

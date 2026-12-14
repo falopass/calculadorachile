@@ -19,7 +19,10 @@ import { aproximar } from './promedio-notas';
 
 /** Promedio NEM: promedio de los promedios anuales, a 2 decimales (DEMRE). */
 export function promedioNem(anuales: number[]): number {
-  const v = anuales.filter((n) => n > 0);
+  const v = anuales.filter((n) => n !== 0);
+  if (v.some((n) => !Number.isFinite(n) || n < NEM_MIN || n > NEM_MAX)) {
+    throw new Error('Cada promedio anual debe estar entre 4,0 y 7,0.');
+  }
   if (v.length === 0) return 0;
   return aproximar(v.reduce((s, n) => s + n, 0) / v.length, 2);
 }
@@ -27,7 +30,7 @@ export function promedioNem(anuales: number[]): number {
 /** Convierte el promedio NEM (4,00–7,00) a puntaje con la tabla oficial 2027. */
 export function puntajeNem(promedio: number, grupo: GrupoNem): number {
   const p = aproximar(promedio, 2);
-  if (p < NEM_MIN || p > NEM_MAX) {
+  if (!Number.isFinite(p) || p < NEM_MIN || p > NEM_MAX) {
     throw new Error('El promedio NEM debe estar entre 4,00 y 7,00.');
   }
   return NEM_TABLAS_2027[grupo][Math.round((p - NEM_MIN) * 100)];

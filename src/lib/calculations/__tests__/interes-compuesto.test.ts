@@ -145,3 +145,14 @@ describe('calculateInteresCompuesto', () => {
     ).toThrow(/aporte/i);
   });
 });
+
+it('conserva el capital con una tasa positiva cercana a cero', () => {
+  const r = calculateInteresCompuesto({
+    capitalInicial: 0,
+    aporteMensual: 100_000,
+    anos: 1,
+    frecuencia: 'mensual',
+    tasaAnual: 1e-15,
+  });
+  expect(r.montoFinal).toBe(1_200_000);
+});

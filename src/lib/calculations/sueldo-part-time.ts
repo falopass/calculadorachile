@@ -3,6 +3,7 @@
 // Ingreso mínimo proporcional a jornadas ≤ 30 horas
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { INGRESO_MINIMO, JORNADA_LEGAL } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -47,9 +48,9 @@ export function calculateSueldoPartTime(
 ): SueldoPartTimeResult {
   const horas = Math.min(
     JORNADA_LEGAL.actual,
-    Math.max(0, input.horasSemanales ?? 0),
+    Math.max(0, coerceNumber(input.horasSemanales)),
   );
-  const pactado = Math.max(0, input.sueldoPactado ?? 0);
+  const pactado = Math.max(0, coerceNumber(input.sueldoPactado));
   const imm = INGRESO_MINIMO.mensual;
   const jornadaMax = JORNADA_LEGAL.actual;
 
@@ -67,7 +68,9 @@ export function calculateSueldoPartTime(
   const valorHora =
     horas > 0 ? Math.round(((sueldoBase / 30) * 28) / (horas * 4)) : 0;
 
-  const baseCalculo = esJornadaParcial
+  const baseCalculo = horas === 0
+    ? 'Indica las horas semanales pactadas.'
+    : esJornadaParcial
     ? `IMM proporcional: $${imm.toLocaleString('es-CL')} × ${horas} h / ${jornadaMax} h = $${minimoLegal.toLocaleString('es-CL')}.`
     : esJornadaIntermedia
       ? `Jornada intermedia (${horas} h, más de 30 y menos de ${jornadaMax}): corresponde el ingreso mínimo íntegro.`

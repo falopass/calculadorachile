@@ -46,7 +46,7 @@ export interface CreditoConsumoResult {
   /** Cuota mensual del sistema francés, redondeada al peso. */
   cuotaMensual: number;
   gastosOperacionales: number;
-  /** Suma de las cuotas: cuotaMensual × plazoMeses. */
+  /** Suma de cuotas con ajuste de redondeo si no hay interés. */
   totalCuotas: number;
   /** totalCuotas − montoCredito. */
   totalIntereses: number;
@@ -73,7 +73,7 @@ export interface CreditoConsumoResult {
  */
 function cuotaFrancesa(principal: number, i: number, n: number): number {
   if (i === 0) return principal / n;
-  return (principal * i) / (1 - Math.pow(1 + i, -n));
+  return (principal * i) / -Math.expm1(-n * Math.log1p(i));
 }
 
 /**
@@ -113,7 +113,7 @@ export function calculateCreditoConsumo(
   const uf = valorUF > 0 ? valorUF : UF.valor;
 
   const cuotaMensual = Math.round(cuotaFrancesa(monto, tasa / 100, plazo));
-  const totalCuotas = cuotaMensual * plazo;
+  const totalCuotas = tasa === 0 ? monto : Math.max(monto, cuotaMensual * plazo);
   const totalIntereses = totalCuotas - monto;
   const costoTotal = totalCuotas + gastos;
   const tasaAnual = tasa * 12;

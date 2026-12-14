@@ -21,3 +21,19 @@ describe('calculadora-fracciones', () => {
     ).toThrow();
   });
 });
+
+describe('calculadora-fracciones — precisión (auditoría 2026-12)', () => {
+  it('productos fuera del rango entero exacto avisan en vez de simplificar mal', () => {
+    expect(() =>
+      calculateCalculadoraFracciones({ numerador1: 999_999_999, denominador1: 999_999_998, operacion: 'multiplicacion', numerador2: 999_999_997, denominador2: 999_999_996 }),
+    ).toThrow(/demasiado grandes/);
+    expect(() =>
+      calculateCalculadoraFracciones({ numerador1: 999_999_999, denominador1: 999_999_998, operacion: 'suma', numerador2: 1, denominador2: 999_999_997 }),
+    ).toThrow(/demasiado grandes/);
+  });
+
+  it('números grandes pero seguros siguen calculándose exacto', () => {
+    const r = calculateCalculadoraFracciones({ numerador1: 1_000_000, denominador1: 3, operacion: 'multiplicacion', numerador2: 3, denominador2: 1_000_000 });
+    expect(r.resultado).toEqual({ numerador: 1, denominador: 1 });
+  });
+});

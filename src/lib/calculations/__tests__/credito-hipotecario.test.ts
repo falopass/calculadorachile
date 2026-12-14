@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateCreditoHipotecario, type CreditoHipotecarioInput } from '../credito-hipotecario';
+import { calculateCreditoHipotecario, creditoHipotecarioToResults, type CreditoHipotecarioInput } from '../credito-hipotecario';
 import { UF } from '@/lib/values/constants';
 
 describe('calculateCreditoHipotecario', () => {
@@ -75,10 +75,11 @@ describe('calculateCreditoHipotecario', () => {
   });
 
   describe('totales y costos', () => {
-    it('debería calcular el total pagado correctamente', () => {
-      const result = calculateCreditoHipotecario(inputBase);
-      const esperado = result.dividendoMensualUF * result.plazoMeses;
-      expect(result.totalPagoUF).toBeCloseTo(esperado, 2);
+    it('debería calcular el total pagado consistente con la tabla de amortización', () => {
+      const result = calculateCreditoHipotecario({ ...inputBase, calcularTablaAmortizacion: true });
+      expect(result.totalPagoUF).toBeCloseTo(result.montoFinanciarUF + result.totalInteresesUF, 2);
+      const interesTabla = result.tablaAmortizacion!.reduce((acc, row) => acc + row.interes, 0);
+      expect(Math.abs(result.totalInteresesUF - interesTabla)).toBeLessThan(1.5);
     });
 
     it('debería calcular los intereses totales', () => {
@@ -174,4 +175,38 @@ describe('calculateCreditoHipotecario', () => {
       expect(result.dividendoMensualUF).toBeGreaterThan(0);
     });
   });
+});
+
+it.each([0, 4.5])('extingue el saldo sin acumular redondeos al %s%%', (tasaAnual) => {
+  const r = calculateCreditoHipotecario({
+    montoUF: 1000,
+    pieUF: 0,
+    plazoAnos: 20,
+    tasaAnual,
+    calcularTablaAmortizacion: true,
+  });
+  expect(r.tablaAmortizacion?.at(-1)?.saldoFinal).toBe(0);
+  const cierre = creditoHipotecarioToResults(r).at(-1);
+  expect(cierre?.label).toBe('Saldo al cierre del año 20');
+  expect(cierre?.note?.text).toContain('Mes 240:');
+  if (tasaAnual === 0) {
+    expect(r.totalInteresesUF).toBe(0);
+    expect(r.totalPagoUF).toBe(1000);
+  }
+});
+
+it('conserva el capital con una tasa positiva cercana a cero', () => {
+  const r = calculateCreditoHipotecario({
+    montoUF: 1200,
+    plazoAnos: 1,
+    tasaAnual: 1e-15,
+  });
+  expect(r.dividendoMensualUF).toBe(100);
+});
+
+it('rechaza plazos fraccionarios, tasas no finitas y valores de UF inválidos', () => {
+  const base = { montoUF: 1000, plazoAnos: 20, tasaAnual: 4.5 };
+  for (const cambio of [{ plazoAnos: 1.5 }, { tasaAnual: NaN }, { valorUF: 0 }]) {
+    expect(() => calculateCreditoHipotecario({ ...base, ...cambio })).toThrow();
+  }
 });

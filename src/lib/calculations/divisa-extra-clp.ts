@@ -135,7 +135,7 @@ export function divisaExtraClpToResults(r: DivisaExtraClpResult): CalculatorResu
       : `${r.resultado.toLocaleString('es-CL', { maximumFractionDigits: cfg.cripto ? 8 : 2 })} ${r.codigo}`;
   return [
     r.direccion === 'a_clp'
-      ? { label: `${r.monto.toLocaleString('es-CL')} ${r.codigo} en pesos chilenos`, value: r.resultado, format: 'CLP', highlight: true }
+      ? { label: `${r.monto.toLocaleString('es-CL', { maximumFractionDigits: cfg.cripto ? 8 : 2 })} ${r.codigo} en pesos chilenos`, value: r.resultado, format: 'CLP', highlight: true }
       : {
           label: `$${r.monto.toLocaleString('es-CL')} en ${cfg.plural}`,
           value: r.resultado,

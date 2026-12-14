@@ -228,3 +228,17 @@ describe('calculateSeguroCesantia — requisitos', () => {
     expect(r.cumpleCIC).toBe(true);
   });
 });
+
+it('no inventa giros por promedio cero ni anticipa la décima cotización', () => {
+  const base = { ...elegibleFCS, tipoContrato: 'indefinido', remuneracionPromedio: 0 } as const;
+  expect(calculateSeguroCesantia(base).pagos).toEqual([]);
+  expect(calculateSeguroCesantia({ ...base, saldoCIC: 100, causalFCS: false }).pagos).toEqual([]);
+  expect(calculateSeguroCesantia({ ...base, remuneracionPromedio: 500_000, cotizaciones: 9.9 }).aplica).toBe(false);
+});
+
+it('normaliza valores no finitos de remuneracionPromedio', () => {
+  const calcular = (remuneracionPromedio: number) =>
+    calculateSeguroCesantia({ tipoContrato: 'indefinido', remuneracionPromedio, saldoCIC: 0, ...elegibleFCS });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

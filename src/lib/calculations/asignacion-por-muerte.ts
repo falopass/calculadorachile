@@ -3,6 +3,7 @@
 // ChileAtiende ficha 5300 (IPS)
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import {
   BENEFICIO_MORTUORIO,
   INGRESO_MINIMO,
@@ -43,8 +44,9 @@ export function calculateAsignacionPorMuerte(
   input: AsignacionPorMuerteInput,
 ): AsignacionPorMuerteResult {
   const regimen = input.regimen;
-  const gastos = Math.max(0, input.gastosFunerarios ?? 0);
-  const valorUF = input.valorUF ?? UF.valor;
+  const gastos = Math.max(0, coerceNumber(input.gastosFunerarios));
+  const valorUF =
+    input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
 
   const tope =
     regimen === 'ips-antiguo'

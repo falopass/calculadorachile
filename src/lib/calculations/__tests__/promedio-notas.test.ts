@@ -63,3 +63,10 @@ describe('calculatePromedioNotas', () => {
     expect(() => calculatePromedioNotas({ ...base, notas: [5, 6], pesos: [60, 0] })).toThrow();
   });
 });
+
+it('rechaza notas inválidas y pesos que se redondean a cero', () => {
+  for (const nota of [-1, NaN]) {
+    expect(() => calculatePromedioNotas({ ...base, notas: [5, nota] })).toThrow();
+  }
+  expect(() => calculatePromedioNotas({ ...base, notas: [5], pesos: [0.00001] })).toThrow();
+});

@@ -2,6 +2,7 @@
 // Estimación del subsidio al agua potable en Chile
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import type { CalculatorResult } from '@/types/calculator';
 
 export interface SubsidioAguaInput {
@@ -17,6 +18,7 @@ export interface SubsidioAguaInput {
 export interface SubsidioAguaResult {
   consumoM3: number;
   consumoSubsidiado: number;
+  consumoPorPersona?: number;
   subsidioPct: number;
   montoSubsidioEstimado: number;
   montoPagarEstimado: number;
@@ -37,13 +39,13 @@ export interface SubsidioAguaResult {
  * tarifa nacional por m³.
  */
 export function calculateSubsidioAgua(input: SubsidioAguaInput): SubsidioAguaResult {
-  const consumo = Math.max(0, input.consumoM3);
-  const montoCuenta = Math.max(0, Math.round(input.montoCuenta));
+  const consumo = Math.max(0, coerceNumber(input.consumoM3));
+  const montoCuenta = Math.max(0, Math.round(coerceNumber(input.montoCuenta)));
   const usaCoberturaEspecial = input.seguridadesYOportunidades === true;
   const topeM3 = usaCoberturaEspecial ? 15 : 13;
   const subsidioPct = usaCoberturaEspecial
     ? 100
-    : Math.min(85, Math.max(25, input.porcentajeAsignado));
+    : Math.min(85, Math.max(25, coerceNumber(input.porcentajeAsignado, 25)));
   const consumoSubsidiado = Math.min(consumo, topeM3);
   const proporcionCubierta = consumo > 0 ? consumoSubsidiado / consumo : 0;
   const montoSubsidioEstimado = Math.round(
@@ -52,6 +54,7 @@ export function calculateSubsidioAgua(input: SubsidioAguaInput): SubsidioAguaRes
 
   return {
     consumoM3: consumo,
+    consumoPorPersona: consumo / Math.max(1, Math.floor(coerceNumber(input.numeroPersonas, 1))),
     consumoSubsidiado,
     subsidioPct,
     montoSubsidioEstimado,
@@ -75,6 +78,7 @@ export function subsidioAguaToResults(result: SubsidioAguaResult): CalculatorRes
       value: result.montoSubsidioEstimado,
       format: 'CLP',
     },
+    { label: 'Consumo por persona (m³, informativo)', value: result.consumoPorPersona ?? 0, format: 'number' },
     { label: 'Monto de la cuenta', value: result.montoCuenta, format: 'CLP' },
     { label: 'Porcentaje asignado', value: result.subsidioPct, format: 'percentage' },
     {

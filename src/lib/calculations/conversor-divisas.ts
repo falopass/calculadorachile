@@ -3,6 +3,7 @@
 // ============================================
 
 import { DOLAR, EURO } from '@/lib/values/constants';
+import { formatCLP2 } from '@/lib/formatters';
 import type { CalculatorResult } from '@/types/calculator';
 
 export interface ConversorDivisasInput {
@@ -130,12 +131,17 @@ export function conversorDivisasToResults(
 ): CalculatorResult[] {
   return [
     {
-      label: 'Resultado',
+      label: result.direccion,
       value: result.resultado,
       format: result.resultadoEnCLP ? 'CLP' : 'number',
       highlight: true,
     },
-    { label: 'Monto Original', value: result.monto, format: 'number' },
-    { label: 'Tasa de Cambio', value: result.tasaCambio, format: 'CLP' },
+    { label: 'Monto Original', value: result.monto, format: result.resultadoEnCLP ? 'number' : 'CLP' },
+    {
+      label: `CLP por 1 ${result.moneda}`,
+      value: result.tasaCambio,
+      format: 'text',
+      textValue: formatCLP2(result.tasaCambio),
+    },
   ];
 }

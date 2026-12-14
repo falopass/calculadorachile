@@ -165,3 +165,10 @@ describe('calculateSubsidioUnificadoEmpleo — requisitos', () => {
     expect(r.totalEstimadoTrabajador).toBe(600000);
   });
 });
+
+it('normaliza valores no finitos de rentaBruta', () => {
+  const calcular = (rentaBruta: number) =>
+    calculateSubsidioUnificadoEmpleo({ ...baseInput, rentaBruta });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

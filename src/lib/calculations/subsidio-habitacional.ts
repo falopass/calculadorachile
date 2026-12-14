@@ -24,6 +24,7 @@ export interface SubsidioHabitacionalInput {
    * Acepta alias histórico `valorPropiedad` solo si no se pasa UF.
    */
   valorPropiedadUF?: number;
+  valorUF?: number;
   /** @deprecated Usar valorPropiedadUF. Si se pasa y no hay UF, se interpreta como UF (UI). */
   valorPropiedad?: number;
   /** Ahorro disponible en UF. */
@@ -112,11 +113,16 @@ function pickUF(
 export function calculateSubsidioHabitacional(
   input: SubsidioHabitacionalInput,
 ): SubsidioHabitacionalResult {
+  const valorUF =
+    input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
   const errores: string[] = [];
-  const valorUF = UF.valor;
+
   const valorPropiedadUF = pickUF(input.valorPropiedadUF, input.valorPropiedad);
   const ahorroUF = pickUF(input.ahorroUF, input.ahorro);
   const tramo = input.tramo || 'tramo1';
+  if (!['tramo1', 'tramo2', 'tramo3'].includes(tramo)) {
+    return emptyResult(valorPropiedadUF, ahorroUF, tramo, ['Selecciona un tramo válido.']);
+  }
   const esZonaExtrema = Boolean(input.esZonaExtrema);
 
   const tipoRaw = input.tipoSubsidio;
@@ -189,6 +195,7 @@ export function calculateSubsidioHabitacional(
       `Ahorro insuficiente: requiere ${ahorroRequeridoUF} UF, tiene ${ahorroUF.toFixed(2)} UF.`,
     );
   }
+  if (valorPropiedadUF <= 0) errores.push('Ingrese un valor de propiedad positivo en UF.');
   if (valorPropiedadUF > montoMaximoPropiedadUF) {
     errores.push(
       `Propiedad excede el tope ${montoMaximoPropiedadUF} UF para ${tipoSubsidio.toUpperCase()} ${tramo}${esZonaExtrema ? ' (zona extrema)' : ''}.`,
@@ -249,7 +256,8 @@ export function subsidioHabitacionalToResults(
 ): CalculatorResult[] {
   const rows: CalculatorResult[] = [
     {
-      label: 'Subsidio Total (UF)',
+      label: result.cumpleRequisitos ? 'Subsidio Total (UF)' : 'Subsidio de referencia (no cumple requisitos)',
+      ...(result.errores.length ? { note: { text: result.errores.join(' ') } } : {}),
       value: result.subsidioBaseUF,
       format: 'UF',
       highlight: true,
@@ -306,10 +314,5 @@ export function subsidioHabitacionalToResults(
     },
   ];
 
-  // Exponer errores como montos 0 con labels no rompe el shell; el shell
-  // solo muestra resultados numéricos. Los errores van en la lista de
-  // resultados como 0 con label descriptivo no es ideal. Dejamos el
-  // resultado numérico; el disclaimer de la página cubre “referencial”.
-  void result.errores;
   return rows;
 }

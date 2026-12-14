@@ -59,3 +59,20 @@ describe('capacidad-credito-hipotecario', () => {
     ).toThrow();
   });
 });
+
+it('conserva el capital con una tasa positiva cercana a cero', () => {
+  const r = calculateCapacidadCreditoHipotecario({
+    ...base,
+    plazoAnos: 1,
+    tasaAnual: 1e-15,
+  });
+  expect(r.creditoMaximoUF).toBe(150);
+});
+
+it('el redondeo a centésimas de UF no excede el margen en pesos ni descarta créditos válidos', () => {
+  const r = calculateCapacidadCreditoHipotecario({ ...base, otrasDeudasMensuales: 100 });
+  expect(r.dividendoMaximoCLP).toBe(499_900);
+  expect(r.dividendoMaximoUF).toBe(12.49);
+  expect(r.creditoMaximoUF).toBeGreaterThanOrEqual(2247.52);
+  expect(r.dividendoResultanteCLP).toBeLessThanOrEqual(r.dividendoMaximoCLP);
+});

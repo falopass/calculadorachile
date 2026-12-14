@@ -69,3 +69,10 @@ describe('calculateSubsidioElectrico', () => {
     expect(r.montoSemestral).toBe(0);
   });
 });
+
+it('normaliza valores no finitos de integrantes', () => {
+  const calcular = (integrantes: number) =>
+    calculateSubsidioElectrico({ ...baseInput, integrantes });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

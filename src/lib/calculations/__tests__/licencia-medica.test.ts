@@ -62,3 +62,10 @@ describe('calculateLicenciaMedica', () => {
     expect(r.diasPagados).toBe(7);
   });
 });
+
+it('normaliza valores no finitos de remuneracionNetaPromedio', () => {
+  const calcular = (remuneracionNetaPromedio: number) =>
+    calculateLicenciaMedica({ remuneracionNetaPromedio, diasLicencia: 15 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

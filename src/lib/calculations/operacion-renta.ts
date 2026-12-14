@@ -3,7 +3,7 @@
 // ============================================
 
 import { IMPUESTO_SEGUNDA_CATEGORIA_2026, UTM } from '@/lib/values/constants';
-import { contextoHonorarios, getRetencionHonorarios } from '@/lib/values/honorarios-anio';
+import { contextoHonorarios, formatTasa, getRetencionHonorarios } from '@/lib/values/honorarios-anio';
 import type { CalculatorResult } from '@/types/calculator';
 
 export interface OperacionRentaInput {
@@ -47,6 +47,10 @@ export interface OperacionRentaResult {
  *
  * Base legal: Art. 42 N°2, 43 N°1 LIR.
  */
+function montoValido(valor: number | undefined): number {
+  return typeof valor === 'number' && Number.isFinite(valor) && valor > 0 ? valor : 0;
+}
+
 export function calculateOperacionRenta(input: OperacionRentaInput): OperacionRentaResult {
   const {
     ingresosAnuales,
@@ -56,10 +60,11 @@ export function calculateOperacionRenta(input: OperacionRentaInput): OperacionRe
     anioComercial,
   } = input;
 
-  const ingresos = Math.max(0, ingresosAnuales);
-  const gastos = Math.max(0, Math.min(gastosAnuales, ingresos));
-  const cotizaciones = Math.max(0, cotizacionesObligatorias);
-  const ahorro = Math.max(0, ahorroPrevisional);
+  // NaN/±Infinity/negativos → 0 (antes NaN se propagaba a todo el resultado).
+  const ingresos = montoValido(ingresosAnuales);
+  const gastos = Math.min(montoValido(gastosAnuales), ingresos);
+  const cotizaciones = montoValido(cotizacionesObligatorias);
+  const ahorro = montoValido(ahorroPrevisional);
 
   const rentaBruta = ingresos;
   const rentaTributable = Math.max(0, rentaBruta - gastos - cotizaciones - ahorro);
@@ -95,7 +100,11 @@ export function calculateOperacionRenta(input: OperacionRentaInput): OperacionRe
     anioComercial !== undefined
       ? { anio: anioComercial, tasa: getRetencionHonorarios(anioComercial) }
       : contextoHonorarios();
-  const retencionSugerida = Math.round(rentaBruta * (tasaRetencion / 100));
+  // Mismo cálculo al peso que la boleta (enteros en puntos base: 15,25% → 1525),
+  // para que los ,5 exactos suban como en el SII y no se pierdan por coma flotante.
+  const retencionSugerida = Math.round(
+    (Math.round(rentaBruta) * Math.round(tasaRetencion * 100)) / 10_000,
+  );
 
   return {
     rentaBruta: Math.round(rentaBruta),
@@ -160,7 +169,7 @@ export function operacionRentaToResults(result: OperacionRentaResult): Calculato
       format: 'percentage',
     },
     {
-      label: `Retención Sugerida (${result.tasaRetencion}% — ${result.anioRetencion})`,
+      label: `Retención Sugerida (${formatTasa(result.tasaRetencion)} — ${result.anioRetencion})`,
       value: result.retencionSugerida,
       format: 'CLP',
     },

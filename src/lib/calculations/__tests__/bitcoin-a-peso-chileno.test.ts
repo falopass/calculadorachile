@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateBitcoinAPesoChileno } from '../bitcoin-a-peso-chileno';
+import { bitcoinAPesoChilenoToResults, calculateBitcoinAPesoChileno } from '../bitcoin-a-peso-chileno';
 
 describe('bitcoin-a-peso-chileno', () => {
   it('convierte con la referencia fechada si no hay tasa disponible', () => {
@@ -13,4 +13,9 @@ describe('bitcoin-a-peso-chileno', () => {
     const r = calculateBitcoinAPesoChileno({ monto: 1, direccion: 'a_clp', tasaDisponible: { valor: 1e12, origen: 'mercado' } });
     expect(r.origen).toBe('referencia');
   });
+});
+
+it('muestra el monto original con precisión de satoshis', () => {
+  const r = calculateBitcoinAPesoChileno({ monto: 0.00001234, direccion: 'a_clp' });
+  expect(bitcoinAPesoChilenoToResults(r)[0].label).toContain('0,00001234 BTC');
 });

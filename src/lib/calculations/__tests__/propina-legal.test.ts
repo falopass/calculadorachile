@@ -78,3 +78,16 @@ describe('calculatePropinaLegal', () => {
     expect(r.porcentaje).toBe(100);
   });
 });
+
+it('respeta el 0% y liquida el consumo en pesos enteros', () => {
+  const r = calculatePropinaLegal({ montoConsumo: 100.8, incluyePropina: true, porcentajePropina: 0 });
+  expect(r.propina).toBe(0);
+  expect(r.total).toBe(101);
+});
+
+it('normaliza valores no finitos de montoConsumo', () => {
+  const calcular = (montoConsumo: number) =>
+    calculatePropinaLegal({ montoConsumo, incluyePropina: false });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

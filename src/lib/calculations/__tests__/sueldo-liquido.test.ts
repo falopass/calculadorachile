@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateSueldoLiquido, type SueldoLiquidoInput } from '../sueldo-liquido';
+import { calculateSueldoLiquido, sueldoLiquidoToResults, type SueldoLiquidoInput } from '../sueldo-liquido';
 import { loadCalculationFn } from '../load-calculator';
 import { getCalculatorBySlug } from '@/data/calculators';
 import {
@@ -404,4 +404,37 @@ describe('calculateSueldoLiquido', () => {
       expect(result.liquido).toBe(result.bruto - result.totalDescuentos);
     });
   });
+});
+
+it('invierte con bonos mayores a descuentos y con descuentos fijos sobre el objetivo', () => {
+  const base = { afp: 'uno', saludTipo: 'fonasa', calculoInverso: true } as const;
+  const r = calculateSueldoLiquido({ ...base, sueldoBruto: 500_000, bonoColacion: 200_000 });
+  expect(r.bruto).toBeLessThan(500_000);
+  expect(Math.abs(r.liquido - 500_000)).toBeLessThanOrEqual(1);
+  const conDeuda = calculateSueldoLiquido({ ...base, sueldoBruto: 0, prestamoEmpleador: 500_000 });
+  expect(Math.abs(conDeuda.liquido)).toBeLessThanOrEqual(1);
+});
+
+it('suma comisiones y colación al costo sin cargar la asignación familiar', () => {
+  const r = calculateSueldoLiquido({
+    sueldoBruto: 600_000, afp: 'uno', saludTipo: 'fonasa',
+    comisiones: 40_000, bonoColacion: 50_000, asignacionFamiliar: 10_000,
+  });
+  const costo = sueldoLiquidoToResults(r).find((row) => row.label.startsWith('Costo total'));
+  expect(costo?.value).toBe(690_000 + r.aportesEmpleador.total);
+});
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateSueldoLiquido({ sueldoBruto, afp: 'uno', saludTipo: 'fonasa' });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});
+
+it('cuadra los totales con las partidas en pesos de la liquidación', () => {
+  const r = calculateSueldoLiquido({ sueldoBruto: 553_558, afp: 'uno', saludTipo: 'fonasa' });
+  const a = r.aportesEmpleador;
+  expect(r.totalDescuentos).toBe(57_902 + 38_749 + 3_321);
+  expect(r.liquido).toBe(553_558 - r.totalDescuentos);
+  expect(a.total).toBe(a.sis + a.seguroCesantia + a.mutual + a.reformaPrevisional);
 });

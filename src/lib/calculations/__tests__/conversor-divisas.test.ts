@@ -6,7 +6,7 @@
 // ============================================
 
 import { describe, it, expect } from 'vitest';
-import { calculateConversorDivisas } from '../conversor-divisas';
+import { calculateConversorDivisas, conversorDivisasToResults } from '../conversor-divisas';
 import { DOLAR, EURO } from '@/lib/values/constants';
 
 describe('calculateConversorDivisas', () => {
@@ -112,4 +112,17 @@ describe('calculateConversorDivisas', () => {
     expect(eur.resultado).toBe(Math.round(50 * liveEuro));
     expect(eur.tasaCambio).not.toBeCloseTo(EURO.valor, 2);
   });
+});
+
+it('identifica la moneda de destino y conserva centavos en la tasa', () => {
+  const r = calculateConversorDivisas({
+    monto: 90_050,
+    moneda: 'usd',
+    direccion: 'desde_clp',
+    valorDolar: 900.5,
+  });
+  const filas = conversorDivisasToResults(r);
+  expect(filas[0].label).toBe('USD desde CLP');
+  expect(filas[1].format).toBe('CLP');
+  expect(filas[2].textValue).toBe('$900,50');
 });

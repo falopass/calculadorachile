@@ -51,16 +51,16 @@ export function aproximar(valor: number, decimales: number): number {
 export function calculatePromedioNotas(input: PromedioNotasInput): PromedioNotasResult {
   const pares = input.notas
     .map((nota, i) => ({ nota, peso: input.pesos[i] ?? 0 }))
-    .filter((p) => p.nota > 0);
+    .filter((p) => p.nota !== 0);
 
   if (pares.length === 0) {
     throw new Error('Ingresa al menos una nota.');
   }
   for (const { nota, peso } of pares) {
-    if (nota < ESCALA_NOTAS.minima || nota > ESCALA_NOTAS.maxima) {
+    if (!Number.isFinite(nota) || nota < ESCALA_NOTAS.minima || nota > ESCALA_NOTAS.maxima) {
       throw new Error('Cada nota debe estar entre 1,0 y 7,0.');
     }
-    if (peso < 0 || peso > 100) {
+    if (!Number.isFinite(peso) || peso < 0 || peso > 100) {
       throw new Error('Cada ponderación debe estar entre 0% y 100%.');
     }
   }
@@ -76,6 +76,7 @@ export function calculatePromedioNotas(input: PromedioNotasInput): PromedioNotas
       throw new Error('Si usas ponderaciones, asigna un % a cada nota ingresada.');
     }
     pesoAcumulado = aproximar(pares.reduce((s, p) => s + p.peso, 0), 4);
+    if (pesoAcumulado === 0) throw new Error('La ponderación acumulada es demasiado pequeña.');
     if (pesoAcumulado > 100) {
       throw new Error('Las ponderaciones no pueden sumar más de 100%.');
     }

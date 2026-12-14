@@ -73,3 +73,10 @@ describe('calculatePensionAlimenticia', () => {
     expect(result.porcentajeMinimoPorHijo).toBe(0);
   });
 });
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculatePensionAlimenticia({ sueldoBruto, numeroHijos: 1, tieneOtroIngreso: false });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

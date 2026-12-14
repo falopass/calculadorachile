@@ -106,3 +106,19 @@ describe('calculateCreditoAutomotriz', () => {
     expect(r.totalPago).toBe(r.dividendoMensual * r.plazoMeses);
   });
 });
+
+it.each([1_000_000, 2_000_000])('conserva el capital %s a tasa cero', (monto) => {
+  const r = calculateCreditoAutomotriz({ valorVehiculo: monto, pie: 0, tasaAnual: 0, plazoMeses: 3 });
+  expect(r.totalPago).toBe(monto);
+  expect(r.totalIntereses).toBe(0);
+});
+
+it('conserva el capital con una tasa positiva cercana a cero', () => {
+  const r = calculateCreditoAutomotriz({
+    valorVehiculo: 1_200_000,
+    pie: 0,
+    tasaAnual: 1e-15,
+    plazoMeses: 12,
+  });
+  expect(r.dividendoMensual).toBe(100_000);
+});

@@ -172,9 +172,9 @@ export function calculatePrenatalPostnatal(
   const fpp = parseFecha(input.fechaProbableParto, 'Fecha probable de parto');
   const partoReal = Boolean(input.fechaParto && input.fechaParto.trim());
   const parto = partoReal ? parseFecha(input.fechaParto, 'Fecha del parto') : fpp;
-  const hijos = Math.round(input.numeroHijos ?? 1);
-  if (!Number.isFinite(hijos) || hijos < 1 || hijos > 8) {
-    throw new Error('El número de hijos del parto debe estar entre 1 y 8.');
+  const hijos = input.numeroHijos ?? 1;
+  if (!Number.isInteger(hijos) || hijos < 1 || hijos > 8) {
+    throw new Error('El número de hijos del parto debe ser un entero entre 1 y 8.');
   }
 
   const inicioPrenatal = sumarDias(fpp, -DIAS_PRENATAL);

@@ -13,6 +13,7 @@ import type { CalculatorResult } from '@/types/calculator';
 export interface ReajusteArriendoInput {
   arriendoActual: number;
   arriendoEnUF: boolean;
+  valorUF?: number;
   /**
    * Variación IPC anual en porcentaje (modo manual). Si se entregan
    * `mesInicial` + `mesFinal` válidos se usa la serie oficial INE y
@@ -20,9 +21,7 @@ export interface ReajusteArriendoInput {
    */
   variacionIPC?: number;
   /**
-   * Meses desde el último reajuste. La Ley 18.101 / 21.461 permite
-   * reajustar máximo cada 6 meses (en arriendos en CLP) y prorrateado
-   * según el período transcurrido.
+   * Meses desde el último reajuste para el prorrateo manual.
    */
   mesesDesdeUltimoReajuste: number;
   /**
@@ -62,17 +61,7 @@ export interface ReajusteArriendoResult {
 /**
  * Calcula el reajuste de arriendo por UF o IPC.
  *
- * Bugs históricos:
- *  - `mesesDesdeUltimoReajuste` se recibía pero no se usaba: se aplicaba
- *    el IPC anual completo aunque hubieran pasado 3 meses. La Ley 21.461
- *    exige proporcionalidad según el período (mín. 6 meses entre
- *    reajustes en arriendos CLP).
- *  - Si `arriendoEnUF=true` igual sumaba IPC sobre la UF, doble
- *    reajuste. Los arriendos en UF se ajustan automáticamente por la
- *    variación de la UF y NO se les suma IPC.
- *
- * Base legal: Ley 18.101 (Arrendamiento de Predios Urbanos),
- *             Ley 21.461 (transparencia y reajuste).
+ * El contrato determina la periodicidad. En UF no se suma IPC adicional.
  */
 export function calculateReajusteArriendo(
   input: ReajusteArriendoInput,
@@ -86,8 +75,9 @@ export function calculateReajusteArriendo(
   } = input;
   let variacionIPC = input.variacionIPC ?? 0;
 
-  const valorUF = UF.valor;
-  const meses = Math.max(0, Math.min(mesesDesdeUltimoReajuste, 24));
+  const valorUF = input.valorUF ?? UF.valor;
+  if (!Number.isFinite(valorUF) || valorUF <= 0) throw new Error('Valor de UF inválido.');
+  let meses = Math.max(0, Math.min(mesesDesdeUltimoReajuste, 60));
 
   const arriendoActualCLP = arriendoEnUF ? arriendoActual * valorUF : arriendoActual;
   const arriendoActualUF = arriendoEnUF ? arriendoActual : arriendoActual / valorUF;
@@ -113,12 +103,16 @@ export function calculateReajusteArriendo(
     // de ambos meses, sin prorrateo lineal. Reemplaza al IPC anual
     // manual siempre que ambos meses existan en la serie.
     variacionSerieIne = variacionIpcEntreMeses(mesInicial, mesFinal);
+    const [inicio, fin] = [mesInicial, mesFinal].map((mes) => {
+      const [anio, numero] = mes.split('-').map(Number);
+      return anio * 12 + numero;
+    });
+    if (fin < inicio) throw new Error('El mes final no puede ser anterior al último reajuste.');
+    meses = fin - inicio;
     factorReajuste = variacionSerieIne.factor;
     variacionIPC = Math.round(variacionSerieIne.variacionExactaPct * 100) / 100;
   } else {
-    // En CLP: proporcional al tiempo transcurrido. La ley permite
-    // reajustar como máximo cada 6 meses; si han pasado menos meses,
-    // se prorratea linealmente.
+    // El modo manual prorratea linealmente hasta una variación anual.
     if (meses >= 12) {
       factorReajuste = 1 + variacionIPC / 100;
     } else {
@@ -166,6 +160,7 @@ export function reajusteArriendoToResults(
     {
       label: 'Nuevo Arriendo',
       value: result.nuevoArriendoCLP,
+      ...(result.motivoSinReajuste ? { note: { text: result.motivoSinReajuste } } : {}),
       format: 'CLP',
       highlight: true,
     },
@@ -190,30 +185,33 @@ export function reajusteArriendoToResults(
       value: result.arriendoActual,
       format: 'CLP',
     },
-    {
-      label: 'Variación IPC',
-      value: result.variacionIPC,
-      format: 'percentage',
-      ...(result.mesInicial && result.mesFinal
-        ? {
-            note: {
-              text: `Serie oficial del INE (base 2023=100), ${result.mesInicial} → ${result.mesFinal}.`,
-              source: { name: 'INE — Calculadora del IPC', url: IPC_FUENTE_URL },
-            },
-          }
-        : {}),
-    },
-    {
-      label: 'Meses desde último reajuste',
-      value: result.mesesDesdeUltimoReajuste,
-      format: 'number',
-    },
-    {
-      label: 'Valor UF',
-      value: result.valorUF,
-      format: 'CLP',
-    },
   ];
-
+  if (!result.motivoSinReajuste) {
+    results.push(
+      {
+        label: 'Variación IPC',
+        value: result.variacionIPC,
+        format: 'percentage',
+        ...(result.mesInicial && result.mesFinal
+          ? {
+              note: {
+                text: `Serie oficial del INE (base 2023=100), ${result.mesInicial} → ${result.mesFinal}.`,
+                source: { name: 'INE — Calculadora del IPC', url: IPC_FUENTE_URL },
+              },
+            }
+          : {}),
+      },
+      {
+        label: 'Meses desde último reajuste',
+        value: result.mesesDesdeUltimoReajuste,
+        format: 'number',
+      },
+    );
+  }
+  results.push({
+    label: 'Valor UF',
+    value: result.valorUF,
+    format: 'CLP',
+  });
   return results;
 }

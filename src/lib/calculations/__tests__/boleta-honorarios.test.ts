@@ -326,3 +326,123 @@ describe('Boleta Honorarios 2027 — parámetro explícito `anio` (2026/2027/202
     expect(rowsLB.some((x) => x.label.includes('2027 (16%)') && x.value === 1_000_000)).toBe(true);
   });
 });
+
+describe('Boleta Honorarios — redondeo al peso como el SII (auditoría 2026-12)', () => {
+  // Ejemplos publicados por el SII (sii.cl/destacados/boletas_honorarios/ejemplos_bh.html):
+  // retención = bruto × tasa al peso (≥ $0,50 sube) y total = bruto − retención.
+  it.each([
+    [555_555, 2025, 80_555, 475_000],
+    [555_555, 2026, 84_722, 470_833],
+    [1_666_666, 2025, 241_667, 1_424_999],
+    [1_666_666, 2026, 254_167, 1_412_499],
+    [250_000, 2025, 36_250, 213_750],
+    [250_000, 2026, 38_125, 211_875],
+    [100_000, 2026, 15_250, 84_750],
+  ])('SII: bruto %i en %i retiene %i y deja %i', (bruto, ano, retencion, liquido) => {
+    const r = calculateBoletaHonorarios({ montoBruto: bruto, ano });
+    expect(r.retencion).toBe(retencion);
+    expect(r.montoLiquido).toBe(liquido);
+  });
+
+  it('fracción exacta de $0,50 sube la retención y el líquido no suma $1 de más', () => {
+    // $555.000 × 15,25% = $84.637,5 → $84.638; antes el líquido salía $470.363 (total $555.001).
+    const r = calculateBoletaHonorarios({ montoBruto: 555_000, ano: 2026 });
+    expect(r.retencion).toBe(84_638);
+    expect(r.montoLiquido).toBe(470_362);
+    // $200 × 15,25% = $30,5 → $31 · $50 × 17% = $8,5 → $9 · $1.000 × 13,75% = $137,5 → $138
+    expect(calculateBoletaHonorarios({ montoBruto: 200, ano: 2026 })).toMatchObject({ retencion: 31, montoLiquido: 169 });
+    expect(calculateBoletaHonorarios({ montoBruto: 50, ano: 2028 })).toMatchObject({ retencion: 9, montoLiquido: 41 });
+    expect(calculateBoletaHonorarios({ montoBruto: 1_000, ano: 2024 })).toMatchObject({ retencion: 138, montoLiquido: 862 });
+  });
+
+  it('retención + líquido = bruto al peso en todo el calendario y la comparativa', () => {
+    for (const ano of [2023, 2024, 2025, 2026, 2027, 2028]) {
+      for (let bruto = 0; bruto <= 20_000; bruto += 7) {
+        const r = calculateBoletaHonorarios({ montoBruto: bruto, ano });
+        expect(r.retencion + r.montoLiquido).toBe(r.montoBruto);
+        const c = r.comparativa2026vs2027;
+        expect(c.retencion2026 + c.liquido2026).toBe(c.bruto2026);
+        expect(c.retencion2027 + c.liquido2027).toBe(c.bruto2027);
+      }
+    }
+  });
+
+  it('líquido→bruto entrega un bruto entero que deja EXACTAMENTE el líquido pedido', () => {
+    for (const anio of [2026, 2027, 2028] as const) {
+      for (const liquido of [1, 2, 41, 169, 500_000, 470_362, 999_999, 12_345_678, 987_654_321]) {
+        const r = calculateBoletaHonorarios({ montoBruto: liquido, anio, modo: 'liquido-a-bruto' });
+        expect(Number.isInteger(r.montoBruto)).toBe(true);
+        expect(r.montoLiquido).toBe(liquido);
+        expect(r.retencion + r.montoLiquido).toBe(r.montoBruto);
+        // Al emitir esa boleta (bruto→líquido) se recibe el mismo líquido, al peso.
+        expect(calculateBoletaHonorarios({ montoBruto: r.montoBruto, anio }).montoLiquido).toBe(liquido);
+      }
+    }
+    // $500.000 líquidos en 2026 → $500.000 ÷ 0,8475 = $589.970,5 → $589.971 (retención $89.971)
+    expect(calculateBoletaHonorarios({ montoBruto: 500_000, anio: 2026, modo: 'liquido-a-bruto' })).toMatchObject({
+      montoBruto: 589_971,
+      retencion: 89_971,
+      montoLiquido: 500_000,
+    });
+  });
+
+  it('montos con decimales se llevan al peso antes de aplicar la tasa', () => {
+    const r = calculateBoletaHonorarios({ montoBruto: 100_000.4, ano: 2026 });
+    expect(r).toMatchObject({ montoBruto: 100_000, retencion: 15_250, montoLiquido: 84_750 });
+    const r2 = calculateBoletaHonorarios({ montoBruto: 84_749.6, ano: 2026, modo: 'liquido-a-bruto' });
+    expect(r2).toMatchObject({ montoBruto: 100_000, montoLiquido: 84_750 });
+  });
+
+  it.each([Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, -1])(
+    'monto no válido (%s) → todo en cero, sin NaN ni Infinity',
+    (montoBruto) => {
+      for (const modo of ['bruto-a-liquido', 'liquido-a-bruto'] as const) {
+        const r = calculateBoletaHonorarios({ montoBruto, ano: 2026, modo, moneda: 'UF' });
+        expect(r).toMatchObject({ montoBruto: 0, retencion: 0, montoLiquido: 0, montoUF: 0 });
+        const rows = boletaHonorariosToResults(r);
+        expect(rows.every((row) => typeof row.value !== 'number' || Number.isFinite(row.value))).toBe(true);
+      }
+    },
+  );
+
+  it('monto mínimo SII ($1) y montos muy altos siguen cuadrando', () => {
+    expect(calculateBoletaHonorarios({ montoBruto: 1, ano: 2026 })).toMatchObject({ retencion: 0, montoLiquido: 1 });
+    const alto = calculateBoletaHonorarios({ montoBruto: 123_456_789_012, ano: 2027 });
+    expect(alto.retencion).toBe(19_753_086_242);
+    expect(alto.retencion + alto.montoLiquido).toBe(alto.montoBruto);
+  });
+
+  it('año no finito usa el año vigente; año con decimales se trunca', () => {
+    const r = calculateBoletaHonorarios({ montoBruto: 1_000_000, ano: 2027.9 });
+    expect(r.ano).toBe(2027);
+    expect(r.tasaRetencion).toBe(16);
+    const n = calculateBoletaHonorarios({ montoBruto: 1_000_000, ano: Number.NaN });
+    expect(Number.isFinite(n.ano)).toBe(true);
+    expect(n.tasaRetencion).toBe(contextoHonorarios().tasa);
+  });
+
+  it('valorUF inválido (0/NaN) no produce Infinity en el equivalente UF', () => {
+    for (const valorUF of [0, Number.NaN, -1]) {
+      const r = calculateBoletaHonorarios({ montoBruto: 800_000, ano: 2026, moneda: 'UF', valorUF });
+      expect(Number.isFinite(r.montoUF!)).toBe(true);
+      expect(r.montoUF!).toBeGreaterThan(0);
+    }
+  });
+
+  it('desglose informativo suma exactamente la retención para cualquier monto', () => {
+    for (const ano of [2025, 2026, 2027, 2028]) {
+      for (const bruto of [1, 3, 4, 199, 555_000, 555_555, 1_666_666, 2_345_678]) {
+        const r = calculateBoletaHonorarios({ montoBruto: bruto, ano, desgloseCotizaciones: true, calcularPPM: true });
+        const suma = Object.values(r.desgloseRetencion!).reduce((s, v) => s + v, 0);
+        expect(suma).toBe(r.retencion);
+        expect(Object.values(r.desgloseRetencion!).every((v) => v >= 0)).toBe(true);
+        expect(r.ppmAsociado).toBe(r.desgloseRetencion!.impuestoRenta);
+      }
+    }
+  });
+
+  it('la etiqueta de retención usa la tasa en formato chileno (15,25%)', () => {
+    const rows = boletaHonorariosToResults(calculateBoletaHonorarios({ montoBruto: 100_000, ano: 2026 }));
+    expect(rows.some((row) => row.label === 'Retención 2026 (15,25%)')).toBe(true);
+  });
+});

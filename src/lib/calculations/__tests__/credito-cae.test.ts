@@ -305,3 +305,18 @@ describe('calculateCreditoCAE 2.0 — modo rebaja_tgr_prepago', () => {
     expect(rows.some((x) => x.label.includes('TGR') && x.advisory === true)).toBe(true);
   });
 });
+
+it('conserva el capital con una tasa positiva cercana a cero', () => {
+  const r = calculateCreditoCAE({
+    montoCredito: 1_200_000,
+    tasaAnual: 1e-15,
+    plazoMeses: 12,
+  });
+  expect(r.dividendoMensual).toBe(100_000);
+});
+
+it.each([241, Infinity])('rechaza plazos fuera del simulador antes de generar el calendario (%s)', (cuotasRestantes) => {
+  expect(() =>
+    calculateCreditoCAE({ modo: 'deuda_vigente', montoCredito: 1_000_000, cuotasRestantes }),
+  ).toThrow(/240/);
+});

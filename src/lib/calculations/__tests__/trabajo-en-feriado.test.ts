@@ -65,3 +65,10 @@ describe('calculateTrabajoEnFeriado', () => {
     expect(r.diasDescanso).toBe(0);
   });
 });
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateTrabajoEnFeriado({ sueldoBruto, jornadaSemanal: 42, horasTrabajadas: 8, compensaConDescanso: false });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

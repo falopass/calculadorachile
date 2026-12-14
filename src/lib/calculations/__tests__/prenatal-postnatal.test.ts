@@ -229,3 +229,7 @@ describe('Subsidio maternal (DFL 44, arts. 8, 16 y 17)', () => {
     expect(r.subsidio?.postnatal).toBe(2_064_395);
   });
 });
+
+it.each([0.9, 1.5, 8.1, NaN, Infinity])('rechaza cantidades de hijos inválidas (%s)', (numeroHijos) => {
+  expect(() => calculatePrenatalPostnatal({ fechaProbableParto: '2027-03-15', numeroHijos })).toThrow();
+});

@@ -3,6 +3,7 @@
 // 5ª convocatoria — descuento semestral jul–dic 2026
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { SUBSIDIO_ELECTRICO } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -47,7 +48,7 @@ export interface SubsidioElectricoResult {
 export function calculateSubsidioElectrico(
   input: SubsidioElectricoInput,
 ): SubsidioElectricoResult {
-  const integrantes = Math.max(1, Math.round(input.integrantes ?? 1));
+  const integrantes = Math.max(1, Math.round(coerceNumber(input.integrantes, 1)));
 
   const motivosNoAplica: string[] = [];
   if (input.alDiaPago !== true) {
