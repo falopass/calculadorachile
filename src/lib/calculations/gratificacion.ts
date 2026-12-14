@@ -2,6 +2,7 @@
 // Cálculo de Gratificación Legal Chile 2026
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { GRATIFICACION, INGRESO_MINIMO } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -12,6 +13,7 @@ export interface GratificacionInput {
 }
 
 export interface GratificacionResult {
+  tipoGratificacion?: GratificacionInput['tipoGratificacion'];
   sueldoBruto: number;
   mesesTrabajados: number;
   gratificacionMensual: number;
@@ -39,7 +41,8 @@ export interface GratificacionResult {
  * @returns Desglose completo de la gratificación
  */
 export function calculateGratificacion(input: GratificacionInput): GratificacionResult {
-  const { sueldoBruto, mesesTrabajados } = input;
+  const sueldoBruto = Math.max(0, coerceNumber(input.sueldoBruto));
+  const mesesTrabajados = coerceNumber(input.mesesTrabajados);
 
   // Método 1: 25% de la remuneración mensual
   const gratificacion25Porciento = sueldoBruto * (GRATIFICACION.porcentaje / 100);
@@ -63,8 +66,9 @@ export function calculateGratificacion(input: GratificacionInput): Gratificacion
     gratificacion25Porciento <= gratificacionTopeMensual ? '25%' : '4.75 IMM';
 
   return {
+    tipoGratificacion: input.tipoGratificacion,
     sueldoBruto,
-    mesesTrabajados,
+    mesesTrabajados: meses,
     gratificacionMensual: Math.round(gratificacionMensual),
     gratificacionAnual: Math.round(gratificacionAnual),
     gratificacionProporcional: Math.round(gratificacionProporcional),
@@ -82,13 +86,13 @@ export function gratificacionToResults(result: GratificacionResult): CalculatorR
       label: 'Gratificación Mensual',
       value: result.gratificacionMensual,
       format: 'CLP',
-      highlight: true,
+      highlight: result.tipoGratificacion !== 'anual',
     },
     {
       label: 'Gratificación Proporcional',
       value: result.gratificacionProporcional,
       format: 'CLP',
-      highlight: true,
+      highlight: result.tipoGratificacion === 'anual',
     },
     {
       label: 'Gratificación Anual',

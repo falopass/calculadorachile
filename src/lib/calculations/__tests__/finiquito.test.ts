@@ -464,3 +464,15 @@ describe('Finiquito 2.0 — fechas exactas, zona extrema, renta variable 3m y de
     }
   });
 });
+
+it('ajusta el aniversario al último día de febrero sin generar días negativos', () => {
+  expect(calcularAntiguedadExacta('2025-08-31', '2027-02-28')).toEqual({ anios: 1, meses: 6, dias: 0 });
+  expect(calcularAntiguedadExacta('2025-08-31', '2027-03-01')).toEqual({ anios: 1, meses: 6, dias: 1 });
+});
+
+it('normaliza valores no finitos de ultimoSueldo', () => {
+  const calcular = (ultimoSueldo: number) =>
+    calculateFiniquito({ ultimoSueldo, causaTermino: 'renuncia' });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

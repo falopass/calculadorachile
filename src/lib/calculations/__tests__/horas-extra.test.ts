@@ -88,3 +88,19 @@ describe('calculateHorasExtra', () => {
     expect(result).not.toHaveProperty('topeLegal.horasSemanal');
   });
 });
+
+it('cotiza solo la parte de horas extra bajo cada tope', () => {
+  const base = { valorUF: 40_000, horasExtra: 10, calcularImpactoCotizaciones: true };
+  const r = calculateHorasExtra({ ...base, sueldoBruto: 3_590_000 });
+  expect(r.impactoCotizaciones?.afp).toBe(1_000);
+  expect(r.impactoCotizaciones?.salud).toBeCloseTo(700);
+  expect(r.impactoCotizaciones?.seguroCesantia).toBeGreaterThan(0);
+  expect(calculateHorasExtra({ ...base, sueldoBruto: 5_408_000 }).impactoCotizaciones?.total).toBe(0);
+});
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateHorasExtra({ sueldoBruto, horasExtra: 0 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

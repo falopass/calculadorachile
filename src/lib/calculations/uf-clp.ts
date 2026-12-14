@@ -3,6 +3,7 @@
 // ============================================
 
 import { UF } from '@/lib/values/constants';
+import { formatCLP2 } from '@/lib/formatters';
 import type { CalculatorResult } from '@/types/calculator';
 
 export interface UFCLPInput {
@@ -31,7 +32,7 @@ export function calculateUFCLP(input: UFCLPInput): UFCLPResult {
   const { monto, direccion } = input;
   const valorUF = input.valorUF ?? UF.valor;
 
-  if (valorUF <= 0) {
+  if (!Number.isFinite(valorUF) || valorUF <= 0) {
     throw new Error('Valor de UF inválido. Actualiza la página e intenta de nuevo.');
   }
 
@@ -78,7 +79,8 @@ export function ufclpToResults(result: UFCLPResult): CalculatorResult[] {
   results.push({
     label: 'Valor UF actual',
     value: result.valorUF,
-    format: 'CLP',
+    format: 'text',
+    textValue: formatCLP2(result.valorUF),
   });
 
   return results;

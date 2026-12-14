@@ -40,9 +40,16 @@ const precedence: Record<string, number> = { '+':1, '-':1, '*':2, '/':2, neg:3, 
 const rightAssoc = new Set(['^','neg']);
 function applyFunc(name: string, value: number, degrees: boolean): number {
   const x = degrees ? value * Math.PI / 180 : value;
+  // Las inversas devuelven un ángulo: en modo grados se entrega en grados
+  // (antes asin(1) daba 1,5708 aunque la calculadora trabaja en grados).
+  const ang = (rad: number) => (degrees ? rad * 180 / Math.PI : rad);
   switch (name) {
-    case 'sin': return Math.sin(x); case 'cos': return Math.cos(x); case 'tan': return Math.tan(x);
-    case 'asin': return Math.asin(value); case 'acos': return Math.acos(value); case 'atan': return Math.atan(value);
+    case 'sin': return Math.sin(x); case 'cos': return Math.cos(x);
+    case 'tan':
+      // tan(90°), tan(270°)…: coseno nulo → indefinida (no 1,6·10^16).
+      if (Math.abs(Math.cos(x)) < 1e-12) throw new Error('Resultado no definido.');
+      return Math.tan(x);
+    case 'asin': return ang(Math.asin(value)); case 'acos': return ang(Math.acos(value)); case 'atan': return ang(Math.atan(value));
     case 'ln': return Math.log(value); case 'log': return Math.log10(value); case 'sqrt': return Math.sqrt(value); case 'abs': return Math.abs(value);
     default: throw new Error('Función no soportada.');
   }
@@ -70,14 +77,30 @@ export function evaluateScientific(expression: string, opts: { degrees?: boolean
     if (!Number.isFinite(r)) throw new Error('Resultado no definido.');
     values.push(r);
   };
+  // Empuja un operador respetando precedencia y asociatividad. También se usa
+  // para la multiplicación implícita: 2^3(2) = (2^3)·2 = 16, no 2^(3·2).
+  const pushOperator = (symbol: string) => {
+    while (ops.length) {
+      const top = ops[ops.length-1];
+      if (top.type === 'lparen') break;
+      const topPrec = top.type === 'func' ? 5 : precedence[top.value];
+      const prec = precedence[symbol];
+      if (topPrec > prec || (topPrec === prec && !rightAssoc.has(symbol))) applyTop(); else break;
+    }
+    ops.push({ type: 'op', value: symbol });
+  };
   let expectValue = true;
   for (const token of tokens) {
     if (token.type === 'num') {
-      if (!expectValue) ops.push({ type: 'op', value: '*' });
+      if (!expectValue) pushOperator('*');
       values.push(token.value); expectValue = false;
-    } else if (token.type === 'func') { ops.push(token); expectValue = true; }
+    } else if (token.type === 'func') {
+      // Multiplicación implícita también antes de una función: 2sin(30) = 2 × sin(30).
+      if (!expectValue) pushOperator('*');
+      ops.push(token); expectValue = true;
+    }
     else if (token.type === 'lparen') {
-      if (!expectValue) ops.push({ type: 'op', value: '*' });
+      if (!expectValue) pushOperator('*');
       ops.push(token); expectValue = true;
     } else if (token.type === 'rparen') {
       while (ops.length && ops[ops.length-1].type !== 'lparen') applyTop();
@@ -90,15 +113,13 @@ export function evaluateScientific(expression: string, opts: { degrees?: boolean
       values.push(v/100); expectValue = false;
     } else {
       let symbol = token.value;
-      if (symbol === '-' && expectValue) symbol = 'neg';
-      while (ops.length) {
-        const top = ops[ops.length-1];
-        if (top.type === 'lparen') break;
-        const topPrec = top.type === 'func' ? 5 : precedence[top.value];
-        const prec = precedence[symbol];
-        if (topPrec > prec || (topPrec === prec && !rightAssoc.has(symbol))) applyTop(); else break;
+      if (symbol === '-' && expectValue) {
+        // Menos unario prefijo: no tiene operando izquierdo, así que no debe
+        // aplicar operadores pendientes (antes 2^-3 fallaba con «Expresión incompleta»).
+        ops.push({ type: 'op', value: 'neg' }); expectValue = true; continue;
       }
-      ops.push({ type: 'op', value: symbol }); expectValue = true;
+      if (expectValue) throw new Error('Expresión incompleta.');
+      pushOperator(symbol); expectValue = true;
     }
   }
   while (ops.length) {

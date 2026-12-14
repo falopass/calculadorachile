@@ -2,6 +2,7 @@
 // Pago o descanso por trabajar un domingo o festivo
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { HORAS_EXTRA, JORNADA_LEGAL } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -38,10 +39,10 @@ export interface TrabajoEnFeriadoResult {
  * - Trabajador no exceptuado (art. 35/37): las horas se pagan como extraordinarias.
  */
 export function calculateTrabajoEnFeriado(input: TrabajoEnFeriadoInput): TrabajoEnFeriadoResult {
-  const sueldo = Math.max(0, input.sueldoBruto);
-  const jornadaSemanal = Math.min(45, Math.max(1, input.jornadaSemanal ?? JORNADA_LEGAL.actual));
-  const horasTrabajadas = Math.max(0, input.horasTrabajadas);
-  const recargo = Math.max(HORAS_EXTRA.recargo_normal, input.recargo ?? HORAS_EXTRA.recargo_normal);
+  const sueldo = Math.max(0, coerceNumber(input.sueldoBruto));
+  const jornadaSemanal = Math.min(45, Math.max(1, coerceNumber(input.jornadaSemanal, JORNADA_LEGAL.actual)));
+  const horasTrabajadas = Math.max(0, coerceNumber(input.horasTrabajadas));
+  const recargo = Math.max(HORAS_EXTRA.recargo_normal, coerceNumber(input.recargo, HORAS_EXTRA.recargo_normal));
   const compensaConDescanso = input.compensaConDescanso ?? true;
 
   const valorHoraExacto = ((sueldo / 30) * 28) / (jornadaSemanal * 4);

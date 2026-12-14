@@ -3,6 +3,7 @@
 // $22.601 por carga; $45.202 si es persona con discapacidad
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { SUBSIDIO_FAMILIAR } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -41,10 +42,10 @@ export interface SubsidioFamiliarSufResult {
 export function calculateSubsidioFamiliarSuf(
   input: SubsidioFamiliarSufInput,
 ): SubsidioFamiliarSufResult {
-  const causantes = Math.max(0, Math.round(input.causantes ?? 0));
+  const causantes = Math.max(0, Math.round(coerceNumber(input.causantes)));
   const causantesDiscapacidad = Math.max(
     0,
-    Math.round(input.causantesDiscapacidad ?? 0),
+    Math.round(coerceNumber(input.causantesDiscapacidad)),
   );
   const rsh60 = input.rsh60 === true;
 

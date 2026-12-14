@@ -171,7 +171,8 @@ export function calculateBonoMujerTrabajadora(
     input.edad !== undefined && Number.isFinite(input.edad) && input.edad > 0
       ? Math.floor(input.edad)
       : null;
-  const cumpleEdad = edad === null || (edad >= BTM_EDAD_MIN && edad <= BTM_EDAD_MAX);
+  const cumpleEdad =
+    input.edad === undefined || (edad !== null && edad >= BTM_EDAD_MIN && edad <= BTM_EDAD_MAX);
 
   const tramos =
     modalidadPago === 'mensual' ? BTM_TRAMOS_MENSUAL_2026 : BTM_TRAMOS_ANUAL_2026;
@@ -195,6 +196,7 @@ export function calculateBonoMujerTrabajadora(
 
   const avisos: string[] = [];
 
+  if (!cumpleEdad && edad === null) avisos.push('Ingresa una edad válida para verificar el beneficio.');
   if (!cumpleEdad && edad !== null) {
     if (edad < BTM_EDAD_MIN) {
       avisos.push(
@@ -395,13 +397,15 @@ export function bonoMujerTrabajadoraToResults(
     format: 'percentage',
   });
 
-  if (!result.cumpleEdad && result.edad !== null) {
+  if (!result.cumpleEdad) {
     results.push({
       label: 'Verificación orientativa de edad (25–59 años)',
       value: 0,
       format: 'text',
       advisory: true,
-      textValue: `Edad ingresada (${result.edad} años) fuera del rango legal BTM (25 a 59 años y 11 meses)`,
+      textValue: result.edad === null
+        ? 'Ingresa una edad válida para verificar el beneficio.'
+        : `Edad ingresada (${result.edad} años) fuera del rango legal BTM (25 a 59 años y 11 meses)`,
       note: {
         text: 'El BTM exige entre 25 años y 59 años con 11 meses. Para revisar el nuevo régimen vigente desde octubre de 2026, prueba la ',
         linkText: 'calculadora del Subsidio Unificado de Empleo (SUE)',

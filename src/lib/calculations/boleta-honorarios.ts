@@ -8,7 +8,12 @@ import {
   RETENCION_HONORARIOS_DISTRIBUCION,
   type AnioRetencionHonorarios,
 } from '@/lib/values/constants';
-import { anioEnCalendario, contextoHonorarios, getRetencionHonorarios } from '@/lib/values/honorarios-anio';
+import {
+  anioEnCalendario,
+  contextoHonorarios,
+  formatTasa,
+  getRetencionHonorarios,
+} from '@/lib/values/honorarios-anio';
 import type { CalculatorResult } from '@/types/calculator';
 
 /** Años vigentes/próximos del calendario gradual Ley 21.133 (15,25% → 16,00% → 17,00%). */
@@ -95,23 +100,91 @@ export interface BoletaHonorariosResult {
   montoUF?: number;
 }
 
+/** Tasa en puntos base enteros (15,25% → 1525) para operar sin ruido de coma flotante. */
+function tasaEnPuntosBase(tasaPct: number): number {
+  return Math.round(tasaPct * 100);
+}
+
+/**
+ * Monto × tasa redondeado al peso: fracciones < $0,50 se desprecian y las de
+ * $0,50 o más suben al peso siguiente (Ley 18.267 art. 21; ejemplos SII:
+ * $1.666.666 × 14,5% = $241.666,57 → $241.667; $555.000 × 15,25% = $84.637,5 → $84.638).
+ * Se opera en enteros (monto × puntos base) para que los ,5 exactos no se
+ * pierdan por representación binaria (0,1525 no es exacto en IEEE-754).
+ */
+function aplicarTasaAlPeso(montoEntero: number, puntosBase: number): number {
+  return Math.round((montoEntero * puntosBase) / 10_000);
+}
+
+/**
+ * Retención SII de un bruto entero. El líquido SIEMPRE es `bruto − retención`
+ * (como en la boleta del SII), así `retención + líquido === bruto` al peso.
+ */
+function retencionAlPeso(bruto: number, tasaPct: number): number {
+  return aplicarTasaAlPeso(bruto, tasaEnPuntosBase(tasaPct));
+}
+
+/**
+ * Bruto entero cuya boleta deja EXACTAMENTE `liquido` (líquido = bruto − retención
+ * al peso). Parte de líquido ÷ (1 − tasa), la cuenta del simulador del SII, y
+ * corrige ±$1 si el redondeo de la retención lo desplaza. f(b) = b − ret(b) es
+ * no decreciente con saltos de 0 o 1 (tasa < 50%), así que todo líquido entero
+ * tiene un bruto exacto. Iteraciones acotadas: en montos fuera del rango entero
+ * seguro de IEEE-754 se devuelve la aproximación sin bucle infinito.
+ */
+function brutoParaLiquido(liquido: number, tasaPct: number): number {
+  const bp = tasaEnPuntosBase(tasaPct);
+  const neto = (b: number) => b - aplicarTasaAlPeso(b, bp);
+  let bruto = Math.round((liquido * 10_000) / (10_000 - bp));
+  for (let i = 0; i < 8 && neto(bruto) < liquido; i++) bruto += 1;
+  for (let i = 0; i < 8 && bruto > 0 && neto(bruto) > liquido; i++) bruto -= 1;
+  return bruto;
+}
+
+/** Normaliza el monto de entrada a pesos enteros ≥ 0 (NaN/±Infinity/negativos → 0). */
+function montoEnPesos(monto: number): number {
+  if (typeof monto !== 'number' || !Number.isFinite(monto) || monto <= 0) return 0;
+  return Math.round(monto);
+}
+
 function calcularParAnio(
   monto: number,
   modo: 'bruto-a-liquido' | 'liquido-a-bruto',
   retencionAutomatica: boolean,
   tasaPct: number,
 ): { bruto: number; retencion: number; liquido: number } {
-  const bruto =
-    modo === 'liquido-a-bruto' && retencionAutomatica
-      ? Math.round(monto / (1 - tasaPct / 100))
-      : monto;
-  const retencionRaw = retencionAutomatica ? bruto * (tasaPct / 100) : 0;
-  const liquidoRaw = bruto - retencionRaw;
-  return {
-    bruto: Math.round(bruto),
-    retencion: Math.round(retencionRaw),
-    liquido: Math.round(liquidoRaw),
-  };
+  if (!retencionAutomatica) {
+    return { bruto: monto, retencion: 0, liquido: monto };
+  }
+  const bruto = modo === 'liquido-a-bruto' ? brutoParaLiquido(monto, tasaPct) : monto;
+  const retencion = retencionAlPeso(bruto, tasaPct);
+  return { bruto, retencion, liquido: bruto - retencion };
+}
+
+/**
+ * Reparte la retención (ya redondeada al peso) entre sus componentes
+ * informativos con el método del mayor resto, para que la suma de las filas
+ * del desglose sea exactamente la retención mostrada (sin descuadres de $1).
+ */
+function repartirRetencion(
+  bruto: number,
+  retencion: number,
+  porcentajes: readonly number[],
+): number[] {
+  const crudos = porcentajes.map((pct) => (bruto * tasaEnPuntosBase(pct)) / 10_000);
+  const partes = crudos.map(Math.floor);
+  let resto = retencion - partes.reduce((s, v) => s + v, 0);
+  const orden = crudos
+    .map((c, i) => ({ i, frac: c - Math.floor(c) }))
+    .sort((a, b) => b.frac - a.frac || a.i - b.i);
+  // Con porcentajes que suman la tasa total, 0 ≤ resto ≤ nº de componentes.
+  for (let k = 0; k < orden.length && resto > 0; k++) {
+    partes[orden[k].i] += 1;
+    resto -= 1;
+  }
+  // Salvaguarda si la tabla no sumara la tasa total: el ajuste va al primer componente.
+  if (resto !== 0 && partes.length > 0) partes[0] = Math.max(0, partes[0] + resto);
+  return partes;
 }
 
 /**
@@ -141,13 +214,22 @@ export function calculateBoletaHonorarios(input: BoletaHonorariosInput): BoletaH
     calcularCostoEmpleador = false,
   } = input;
 
-  const anioEfectivo = anio ?? ano ?? contextoHonorarios().anio;
-  const monto = Math.max(0, montoBruto);
+  const anioPedido = anio ?? ano;
+  // Año no finito (NaN/Infinity) → año vigente en Chile; decimales → año entero.
+  const anioEfectivo =
+    typeof anioPedido === 'number' && Number.isFinite(anioPedido)
+      ? Math.trunc(anioPedido)
+      : contextoHonorarios().anio;
+  // La boleta se emite en pesos enteros: NaN/±Infinity/negativos → 0; decimales → al peso.
+  const monto = montoEnPesos(montoBruto);
 
   // Tasa según año (Ley 21.133) — calendario en constants.
   const tasaRetencion = getRetencionHonorarios(anioEfectivo);
 
-  const valorUF = input.valorUF ?? UF.valor;
+  const valorUF =
+    typeof input.valorUF === 'number' && Number.isFinite(input.valorUF) && input.valorUF > 0
+      ? input.valorUF
+      : UF.valor;
 
   const { bruto, retencion, liquido: montoLiquido } = calcularParAnio(
     monto,
@@ -180,17 +262,33 @@ export function calculateBoletaHonorarios(input: BoletaHonorariosInput): BoletaH
 
   const distribucion =
     RETENCION_HONORARIOS_DISTRIBUCION[anioEnCalendario(anioEfectivo) as AnioRetencionHonorarios];
-  const desgloseRetencion = distribucion && retencionAutomatica ? {
-    impuestoRenta: Math.round(bruto * (distribucion.impuesto_renta / 100)),
-    afp: Math.round(bruto * (distribucion.afp / 100)),
-    salud: Math.round(bruto * (distribucion.salud / 100)),
-    seguroInvalidezSobrevivencia: Math.round(bruto * (distribucion.sis / 100)),
-    accidentesTrabajo: Math.round(bruto * (distribucion.accidentes_trabajo / 100)),
-  } : undefined;
+  // Reparto al peso por mayor resto: la suma de componentes = retención exacta.
+  const partes =
+    distribucion && retencionAutomatica
+      ? repartirRetencion(bruto, retencion, [
+          distribucion.impuesto_renta,
+          distribucion.afp,
+          distribucion.salud,
+          distribucion.sis,
+          distribucion.accidentes_trabajo,
+        ])
+      : undefined;
+  const desgloseRetencion = partes
+    ? {
+        impuestoRenta: partes[0],
+        afp: partes[1],
+        salud: partes[2],
+        seguroInvalidezSobrevivencia: partes[3],
+        accidentesTrabajo: partes[4],
+      }
+    : undefined;
 
-  const ppmAsociado = calcularPPM && distribucion
-    ? Math.round(bruto * (distribucion.impuesto_renta / 100))
-    : 0;
+  // Mismo valor que la fila «Impuesto Renta» del desglose (no se recalcula aparte).
+  const ppmAsociado =
+    calcularPPM && distribucion
+      ? (desgloseRetencion?.impuestoRenta ??
+        aplicarTasaAlPeso(bruto, tasaEnPuntosBase(distribucion.impuesto_renta)))
+      : 0;
 
   const costoEmpleador = calcularCostoEmpleador ? bruto : 0;
   const montoUF = moneda === 'UF' ? Math.round((bruto / valorUF) * 100) / 100 : undefined;
@@ -246,7 +344,8 @@ export function boletaHonorariosToResults(result: BoletaHonorariosResult): Calcu
 
   {
     results.push({
-      label: `Retención ${result.ano} (${result.tasaRetencion}%)`,
+      // Tasa en formato chileno (15,25%), igual que el selector de año y las FAQ.
+      label: `Retención ${result.ano} (${formatTasa(result.tasaRetencion)})`,
       value: result.retencion,
       format: 'CLP',
     });

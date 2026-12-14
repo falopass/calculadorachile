@@ -96,12 +96,11 @@ export function calculateInteresCompuesto(
   const periodosTotales = m * anos;
   const aportePorPeriodo = aporteMensual * (12 / m);
 
-  const factor = Math.pow(1 + tasaPorPeriodo, periodosTotales);
+  const crecimiento = Math.expm1(periodosTotales * Math.log1p(tasaPorPeriodo));
   const valorFuturo =
     tasaPorPeriodo === 0
       ? capitalInicial + aportePorPeriodo * periodosTotales
-      : capitalInicial * factor +
-        aportePorPeriodo * ((factor - 1) / tasaPorPeriodo);
+      : capitalInicial * (1 + crecimiento) + aportePorPeriodo * (crecimiento / tasaPorPeriodo);
 
   const totalAportes = aportePorPeriodo * periodosTotales;
   const totalAportado = capitalInicial + totalAportes;

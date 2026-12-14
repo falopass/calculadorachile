@@ -145,3 +145,18 @@ describe('calculateCreditoConsumo', () => {
     expect(r.montoUF).toBe(Math.round((1_000_000 / UF.valor) * 100) / 100);
   });
 });
+
+it.each([1_000_000, 2_000_000])('conserva el capital %s a tasa cero', (monto) => {
+  const r = calculateCreditoConsumo({ montoCredito: monto, tasaMensual: 0, plazoMeses: 3 });
+  expect(r.totalCuotas).toBe(monto);
+  expect(r.totalIntereses).toBe(0);
+});
+
+it('conserva el capital con una tasa positiva cercana a cero', () => {
+  const r = calculateCreditoConsumo({
+    montoCredito: 1_200_000,
+    tasaMensual: 1e-15,
+    plazoMeses: 12,
+  });
+  expect(r.cuotaMensual).toBe(100_000);
+});

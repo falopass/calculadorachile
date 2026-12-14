@@ -15,3 +15,7 @@ describe('conversor-numeros-romanos', () => {
     expect(() => aRomano(4000)).toThrow();
   });
 });
+
+it.each(['1.5', '1..234', '1e3', '0x10'])('rechaza arábigos mal formados (%s)', (valor) => {
+  expect(() => calculateConversorNumerosRomanos({ direccion: 'arabigo-a-romano', valor })).toThrow();
+});

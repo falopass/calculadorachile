@@ -73,3 +73,26 @@ describe('calculateComparadorAFP', () => {
     expect(r.desgloseAFP).toHaveLength(7);
   });
 });
+
+it('usa la UF recibida en el tope de la base', () => {
+  const base = { afpActual: 'habitat', anosPension: 10, valorUF: 40_000 } as const;
+  const alto = calculateComparadorAFP({ ...base, sueldoBruto: 6_000_000 });
+  const tope = calculateComparadorAFP({ ...base, sueldoBruto: 3_600_000 });
+  expect(alto.costoAnualActual).toBe(tope.costoAnualActual);
+  expect(alto.costoAnualActual).toBe(548_640);
+});
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateComparadorAFP({ sueldoBruto, afpActual: 'habitat', anosPension: 30 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});
+
+it('desempata por comisión y calcula el ahorro con los costos publicados', () => {
+  const base = { afpActual: 'habitat', anosPension: 1 } as const;
+  expect(calculateComparadorAFP({ ...base, sueldoBruto: 0 }).mejorAFP).toBe(AFP.uno.nombre);
+  const r = calculateComparadorAFP({ ...base, sueldoBruto: 553_554 });
+  expect(r.desgloseAFP[0].ahorroVsActual).toBe(r.ahorroAnual);
+  expect(() => calculateComparadorAFP({ ...base, sueldoBruto: 1, afpActual: 'x' as 'uno' })).toThrow('AFP válida');
+});

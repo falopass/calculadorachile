@@ -3,7 +3,7 @@
 // --------------------------------------------
 // Base legal:
 // - Código del Trabajo Arts. 67 (15 días hábiles/año; 20 días en zona extrema:
-//   regiones XV, XI, XII y Provincia de Palena), 73 (feriado proporcional),
+//   regiones XI, XII y Provincia de Palena), 73 (feriado proporcional),
 //   159, 161 (necesidades de la empresa), 162 (aviso previo), 163 (indemnización
 //   por años de servicio, fracción > 6 meses = 1 año, tope 11 años desde 14-ago-1981),
 //   168 (recargos judiciales), 172 (tope 90 UF y promedio últimas 3 remuneraciones
@@ -12,6 +12,7 @@
 //   de AFC sobre la indemnización por años de servicio solo en causal Art. 161).
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import {
   INDEMNIZACION,
   VACACIONES,
@@ -32,7 +33,7 @@ import { calculateVacaciones } from './vacaciones';
  */
 export type RecargoArt168 = 0 | 30 | 50 | 80 | 100;
 
-/** Art. 67 inc. 2 CdT: 20 días hábiles anuales en XV, XI, XII y provincia de Palena. */
+/** Art. 67 inc. 2 CdT: 20 días hábiles anuales en XI, XII y provincia de Palena. */
 export const DIAS_FERIADO_ZONA_EXTREMA = 20;
 
 /** Art. 7° transitorio CdT: tope de 11 años aplica a contratos desde el 14-ago-1981. */
@@ -65,7 +66,7 @@ export interface FiniquitoInput {
   fechaIngreso?: string;
   /** Fecha exacta de término del contrato (AAAA-MM-DD). */
   fechaTermino?: string;
-  /** true para regiones XV, XI, XII y Provincia de Palena (20 días hábiles/año, Art. 67 CdT). */
+  /** true para regiones XI, XII y Provincia de Palena (20 días hábiles/año, Art. 67 CdT). */
   zonaExtrema?: boolean;
   /** Promedio mensual de renta variable (compatibilidad). */
   sueldoVariablePromedio?: number;
@@ -192,13 +193,13 @@ export function calcularAntiguedadExacta(
 
   let anios = y2 - y1;
   let meses = m2 - m1;
-  let dias = d2 - d1;
-
+  // Art. 48 Código Civil. El aniversario se ajusta al último día del mes corto.
+  const aniversario = Math.min(d1, new Date(Date.UTC(y2, m2, 0)).getUTCDate());
+  let dias = d2 - aniversario;
   if (dias < 0) {
     meses -= 1;
-    // Último día del mes inmediatamente anterior al mes de término.
-    const diasMesAnterior = new Date(Date.UTC(y2, m2 - 1, 0)).getUTCDate();
-    dias += diasMesAnterior;
+    const ultimoAnterior = new Date(Date.UTC(y2, m2 - 1, 0)).getUTCDate();
+    dias = d2 + ultimoAnterior - Math.min(d1, ultimoAnterior);
   }
 
   if (meses < 0) {
@@ -282,7 +283,7 @@ function calcularIndemnizacionAvisoPrevio(
 /**
  * Feriado proporcional (Art. 67 y Art. 73 CdT).
  * - Normal: 15 días hábiles anuales (1,25 días/mes).
- * - Zona extrema (XV, XI, XII y provincia de Palena): 20 días hábiles anuales (20/12 días/mes).
+ * - Zona extrema (XI, XII y provincia de Palena): 20 días hábiles anuales (20/12 días/mes).
  * Proyecta los días hábiles desde el día siguiente al término sumando sábados,
  * domingos y feriados nacionales (DT: w3-article-60200, ORD. 826/13) usando `calculateVacaciones`.
  */
@@ -357,33 +358,32 @@ function clampRecargo(pct: number): RecargoArt168 {
  */
 export function calculateFiniquito(input: FiniquitoInput): FiniquitoResult {
   const {
-    ultimoSueldo,
-    añosTrabajados = 0,
-    mesesTrabajados = 0,
-    diasVacacionesPendientes = 0,
     causaTermino,
     tieneGratificacion = true,
-    horasExtraPromedio = 0,
-    bonosHabituales = 0,
-    diasTrabajadosUltimoMes = 0,
     fechaInicio,
     fechaIngreso,
     fechaTermino,
     zonaExtrema = false,
-    sueldoVariablePromedio = 0,
     remuneracionMes1,
     remuneracionMes2,
     remuneracionMes3,
-    aporteEmpleadorAfc = 0,
-    valorUF = UF.valor,
     incluyeAvisoPrevio = false,
     recargoArt168Pct = 0,
-    vacacionesAniosAnteriores = 0,
-    sueldoPromedio = 0,
-    diasAdicionalesConvenio = 0,
   } = input;
+  const ultimoSueldo = Math.max(0, coerceNumber(input.ultimoSueldo));
+  const añosTrabajados = Math.max(0, coerceNumber(input.añosTrabajados));
+  const mesesTrabajados = Math.max(0, coerceNumber(input.mesesTrabajados));
+  const diasVacacionesPendientes = Math.max(0, coerceNumber(input.diasVacacionesPendientes));
+  const horasExtraPromedio = Math.max(0, coerceNumber(input.horasExtraPromedio));
+  const bonosHabituales = Math.max(0, coerceNumber(input.bonosHabituales));
+  const diasTrabajadosUltimoMes = Math.max(0, coerceNumber(input.diasTrabajadosUltimoMes));
+  const sueldoVariablePromedio = Math.max(0, coerceNumber(input.sueldoVariablePromedio));
+  const aporteEmpleadorAfc = Math.max(0, coerceNumber(input.aporteEmpleadorAfc));
+  const vacacionesAniosAnteriores = Math.max(0, coerceNumber(input.vacacionesAniosAnteriores));
+  const sueldoPromedio = Math.max(0, coerceNumber(input.sueldoPromedio));
+  const diasAdicionalesConvenio = Math.max(0, coerceNumber(input.diasAdicionalesConvenio));
 
-  const uf = valorUF > 0 ? valorUF : UF.valor;
+  const uf = input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
 
   // 1. Fechas exactas (si se entregan fechaIngreso/fechaInicio y fechaTermino válidas)
   const ingresoIso = fechaValida(fechaIngreso) ?? fechaValida(fechaInicio);
@@ -458,16 +458,13 @@ export function calculateFiniquito(input: FiniquitoInput): FiniquitoResult {
     tieneGratificacion,
   );
 
-  const sueldoPendiente = calcularSueldoPendiente(
-    sueldoBaseCalculo,
-    diasTrabajadosUltimoMes,
-  );
+  const sueldoPendiente = calcularSueldoPendiente(sueldoBaseCalculo, diasTrabajadosUltimoMes);
 
   const horasExtraPendientes = horasExtraPromedio || 0;
   const bonosPendientes = bonosHabituales || 0;
 
   // 6. Recargo Art. 168 sobre la indemnización por años (no sobre el sueldo)
-  const recargoPct = clampRecargo(recargoArt168Pct);
+  const recargoPct = clampRecargo(coerceNumber(recargoArt168Pct));
   const multaArt168 = indemnizacion * (recargoPct / 100);
 
   const vacacionesPendientesAniosAnteriores =

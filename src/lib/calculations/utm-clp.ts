@@ -32,6 +32,10 @@ export function calculateUTMCLP(input: UtmClpInput): UtmClpResult {
   const { monto, direccion } = input;
   const valorUtm = input.valorUTM ?? UTM.valor;
 
+  if (!Number.isFinite(valorUtm) || valorUtm <= 0) {
+    throw new Error('Valor de UTM inválido. Actualiza la página e intenta de nuevo.');
+  }
+
   let montoConvertido: number;
 
   if (direccion === 'utm-a-clp') {

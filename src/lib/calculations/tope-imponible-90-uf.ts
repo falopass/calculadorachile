@@ -3,6 +3,7 @@
 // AFP/Salud 90 UF — Seguro de Cesantía 135,2 UF
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import {
   AFP_OBLIGATORIA_PCT,
   SALUD,
@@ -45,8 +46,9 @@ export interface TopeImponibleResult {
 export function calculateTopeImponible(
   input: TopeImponibleInput,
 ): TopeImponibleResult {
-  const valorUF = input.valorUF ?? UF.valor;
-  const sueldo = Math.max(0, input.sueldoImponible ?? 0);
+  const valorUF =
+    input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF) ? input.valorUF : UF.valor;
+  const sueldo = Math.max(0, coerceNumber(input.sueldoImponible));
 
   const topeAfpSaludCLP = Math.round(TOPE_IMPOSITIVO.afp_salud * valorUF);
   const topeCesantiaCLP = Math.round(

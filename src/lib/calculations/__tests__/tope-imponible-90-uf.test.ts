@@ -53,3 +53,10 @@ describe('calculateTopeImponible', () => {
     );
   });
 });
+
+it('normaliza valores no finitos de sueldoImponible', () => {
+  const calcular = (sueldoImponible: number) =>
+    calculateTopeImponible({ sueldoImponible, valorUF: UF });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

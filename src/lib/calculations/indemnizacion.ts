@@ -3,6 +3,7 @@
 // (art. 163, sustitutiva del aviso previo art. 161-162, recargos art. 168 y 171)
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { INDEMNIZACION, RECARGO_ART_168, RECARGO_ART_171, UF } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 import { añosArt163SinTope, calcularAñosIndemnizacion } from './finiquito';
@@ -136,27 +137,27 @@ export function recargoValido(
  */
 export function calculateIndemnizacion(input: IndemnizacionInput): IndemnizacionResult {
   const {
-    ultimoSueldo,
-    añosTrabajados,
-    mesesTrabajados = 0,
     incluyeGratificacion,
-    gratificacionMensual = 0,
-    otrasRemuneracionesMensuales = 0,
     causal = 'art161',
     avisoPrevio30Dias = true,
     simularSentencia = false,
   } = input;
+  const ultimoSueldo = Math.max(0, coerceNumber(input.ultimoSueldo));
+  const añosTrabajados = Math.max(0, coerceNumber(input.añosTrabajados));
+  const mesesTrabajados = Math.max(0, coerceNumber(input.mesesTrabajados));
+  const gratificacionMensual = Math.max(0, coerceNumber(input.gratificacionMensual));
+  const otrasRemuneracionesMensuales = Math.max(0, coerceNumber(input.otrasRemuneracionesMensuales));
 
   // Sin UF en vivo se usa el snapshot, con su fecha.
-  const usaSnapshot = !(input.valorUF && input.valorUF > 0);
+  const usaSnapshot = !(input.valorUF && input.valorUF > 0 && Number.isFinite(input.valorUF));
   const valorUF = usaSnapshot ? UF.valor : (input.valorUF as number);
   const ufFecha = usaSnapshot ? UF.fecha_actualizacion : input.ufFecha;
 
   // Base de cálculo: sueldo + gratificación mensual + otros pagos mensuales (art. 172).
   const baseCalculo =
-    Math.max(0, ultimoSueldo) +
-    (incluyeGratificacion ? Math.max(0, gratificacionMensual) : 0) +
-    Math.max(0, otrasRemuneracionesMensuales);
+    ultimoSueldo +
+    (incluyeGratificacion ? gratificacionMensual : 0) +
+    otrasRemuneracionesMensuales;
 
   // Tope legal de la base (art. 172).
   const topeUF = INDEMNIZACION.tope_uf_mensual;

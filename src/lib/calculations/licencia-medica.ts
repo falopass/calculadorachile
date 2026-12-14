@@ -3,6 +3,7 @@
 // (SUSESO / Dirección del Trabajo)
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { INGRESO_MINIMO } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -50,8 +51,8 @@ export interface LicenciaMedicaResult {
 export function calculateLicenciaMedica(
   input: LicenciaMedicaInput,
 ): LicenciaMedicaResult {
-  const neta = Math.max(0, input.remuneracionNetaPromedio ?? 0);
-  const dias = Math.max(0, Math.round(input.diasLicencia ?? 0));
+  const neta = Math.max(0, coerceNumber(input.remuneracionNetaPromedio));
+  const dias = Math.max(0, Math.round(coerceNumber(input.diasLicencia)));
 
   const baseDiaria = neta / 30;
   const minimoDiario = (INGRESO_MINIMO.no_remuneracional * 0.5) / 30;

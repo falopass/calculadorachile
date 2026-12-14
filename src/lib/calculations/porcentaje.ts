@@ -143,7 +143,9 @@ export function calculatePorcentaje(input: PorcentajeInput): PorcentajeResult {
 
   switch (tipo) {
     case 'porcentaje-de': {
-      return { ...base, principal: Math.round(valorA * (porcentaje / 100)) };
+      // a × p ÷ 100 (no a × (p/100)): 25 × 0,58 = 14,499… en coma flotante
+      // redondeaba a 14; 25 × 58 ÷ 100 = 14,5 exacto → 15.
+      return { ...base, principal: Math.round((valorA * porcentaje) / 100) };
     }
 
     case 'que-porcentaje': {
@@ -208,7 +210,7 @@ export function calculatePorcentaje(input: PorcentajeInput): PorcentajeResult {
       if (modoOferta === 'segunda_unidad_50') {
         const precio = Math.max(0, Math.round(valorA));
         const pctSegunda = Math.min(Math.max(input.descuentoSegundaUnidad ?? 50, 0), 100);
-        const precioSegunda = Math.round(precio * (1 - pctSegunda / 100));
+        const precioSegunda = Math.round((precio * (100 - pctSegunda)) / 100);
         const precioNormalTotal = precio * 2;
         const totalOferta = precio + precioSegunda;
         const ahorro = precioNormalTotal - totalOferta;
@@ -282,8 +284,9 @@ export function calculatePorcentaje(input: PorcentajeInput): PorcentajeResult {
       const precio = Math.round(valorA);
       const p1 = Math.min(Math.max(porcentaje, 0), 100);
       const p2 = Math.min(Math.max(descuentoAdicional, 0), 100);
-      const intermedio = Math.round(precio * (1 - p1 / 100));
-      const final = Math.round(intermedio * (1 - p2 / 100));
+      // precio × (100 − p) ÷ 100 evita perder los ,5 exactos por coma flotante.
+      const intermedio = Math.round((precio * (100 - p1)) / 100);
+      const final = Math.round((intermedio * (100 - p2)) / 100);
       const ahorro = precio - final;
       return {
         ...base,
@@ -296,7 +299,7 @@ export function calculatePorcentaje(input: PorcentajeInput): PorcentajeResult {
 
     case 'aumento': {
       const precio = Math.round(valorA);
-      const final = Math.round(precio * (1 + porcentaje / 100));
+      const final = Math.round((precio * (100 + porcentaje)) / 100);
       return {
         ...base,
         principal: final,
@@ -323,7 +326,7 @@ export function porcentajeToResults(result: PorcentajeResult): CalculatorResult[
   switch (result.tipo) {
     case 'porcentaje-de':
       results.push({
-        label: `${result.porcentaje ?? 0}% de ${result.valorA.toLocaleString('es-CL')}`,
+        label: `${(result.porcentaje ?? 0).toLocaleString('es-CL')}% de ${result.valorA.toLocaleString('es-CL')}`,
         value: result.principal ?? 0,
         format: 'CLP',
         highlight: true,
@@ -390,7 +393,7 @@ export function porcentajeToResults(result: PorcentajeResult): CalculatorResult[
           value: result.porcentajeResultado ?? 0,
           format: 'percentage',
           note: {
-            text: `En una promoción ${promo}, llevas ${unidades} unidades y el descuento real por unidad es ${result.porcentajeResultado ?? 0}%. Según el Decreto 38 y SERNAC, los comercios deben informar el Precio por Unidad de Medida (PPUM) sobre el costo efectivo de la promoción.`,
+            text: `En una promoción ${promo}, llevas ${unidades} unidades y el descuento real por unidad es ${(result.porcentajeResultado ?? 0).toLocaleString('es-CL')}%. Según el Decreto 38 y SERNAC, los comercios deben informar el Precio por Unidad de Medida (PPUM) sobre el costo efectivo de la promoción.`,
             source: { name: 'SERNAC — Reglamento PPUM', url: FUENTE_SERNAC_PPUM },
           },
         });
@@ -400,7 +403,7 @@ export function porcentajeToResults(result: PorcentajeResult): CalculatorResult[
       if (result.modoOferta === 'segunda_unidad_50') {
         const pctSegunda = result.descuentoSegundaUnidad ?? 50;
         results.push({
-          label: `Precio efectivo por unidad (2ª al ${pctSegunda}%)`,
+          label: `Precio efectivo por unidad (2ª al ${pctSegunda.toLocaleString('es-CL')}%)`,
           value: result.principal ?? 0,
           format: 'CLP',
           highlight: true,
@@ -411,7 +414,7 @@ export function porcentajeToResults(result: PorcentajeResult): CalculatorResult[
           format: 'CLP',
         });
         results.push({
-          label: `Precio de la 2ª unidad (${pctSegunda}% dcto.)`,
+          label: `Precio de la 2ª unidad (${pctSegunda.toLocaleString('es-CL')}% dcto.)`,
           value: result.intermedio ?? 0,
           format: 'CLP',
         });
@@ -425,7 +428,7 @@ export function porcentajeToResults(result: PorcentajeResult): CalculatorResult[
           value: result.porcentajeResultado ?? 0,
           format: 'percentage',
           note: {
-            text: `Una segunda unidad con ${pctSegunda}% de descuento equivale a ${result.porcentajeResultado ?? 0}% real sobre el par (no ${pctSegunda}% sobre toda la compra). Revisa el PPUM efectivo en góndola.`,
+            text: `Una segunda unidad con ${pctSegunda.toLocaleString('es-CL')}% de descuento equivale a ${(result.porcentajeResultado ?? 0).toLocaleString('es-CL')}% real sobre el par (no ${pctSegunda.toLocaleString('es-CL')}% sobre toda la compra). Revisa el PPUM efectivo en góndola.`,
             source: { name: 'SERNAC — Reglamento PPUM', url: FUENTE_SERNAC_PPUM },
           },
         });
@@ -462,7 +465,7 @@ export function porcentajeToResults(result: PorcentajeResult): CalculatorResult[
             text:
               result.mejorOpcion === 'empate'
                 ? `Ambas opciones tienen el mismo Precio por Unidad de Medida (PPUM) por ${unidad}.`
-                : `La Opción ${result.mejorOpcion} ahorra ${(result.diferenciaUnidadMedida ?? 0).toLocaleString('es-CL')} pesos por ${unidad} (${result.porcentajeResultado ?? 0}% menos que la otra opción).`,
+                : `La Opción ${result.mejorOpcion} ahorra ${(result.diferenciaUnidadMedida ?? 0).toLocaleString('es-CL')} pesos por ${unidad} (${(result.porcentajeResultado ?? 0).toLocaleString('es-CL')}% menos que la otra opción).`,
             source: { name: 'SERNAC — Reglamento PPUM', url: FUENTE_SERNAC_PPUM },
           },
         });
@@ -502,7 +505,7 @@ export function porcentajeToResults(result: PorcentajeResult): CalculatorResult[
       });
       if (result.intermedio !== undefined) {
         results.push({
-          label: `Precio tras el primer descuento (${result.porcentaje ?? 0}%)`,
+          label: `Precio tras el primer descuento (${(result.porcentaje ?? 0).toLocaleString('es-CL')}%)`,
           value: result.intermedio,
           format: 'CLP',
         });

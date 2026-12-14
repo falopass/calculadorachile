@@ -3,6 +3,7 @@
 // Beneficio único por 50 años de matrimonio (Ley 20.506)
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import {
   BODAS_ORO,
   getMontoBodasOro,
@@ -40,14 +41,13 @@ export interface BonoBodasOroInput {
 export interface BonoBodasOroResult {
   anosMatrimonio: number;
   aplica: boolean;
-  /** Bono por cada cónyuge vivo. */
+  /** Cuota menor cuando el total es impar. */
   montoPorConyuge: number;
-  /** Bono total del matrimonio (2 × monto por cónyuge). */
+  /** Total del matrimonio o cuota individual estimada en viudez. */
   montoTotal: number;
-  /**
-   * Parte del cónyuge fallecido a la que puede optar el sobreviviente
-   * (solo cuando situacionConyuges = 'viudez-en-plazo'). 0 en los demás casos.
-   */
+  esViudez?: boolean;
+  cuotaMayor?: number;
+  /** Campo histórico. No se suma una herencia al bono individual. */
   parteConyugeFallecido: number;
   baseCalculo: string;
   motivosNoAplica: string[];
@@ -67,11 +67,11 @@ const ANOS_REQUERIDOS = BODAS_ORO.anios_requeridos;
  *    residencia acreditada en hogares de larga estadía.
  *  - 80% más vulnerable según RSH; residencia en Chile 4 de los
  *    últimos 5 años.
- *  - Viudez dentro del plazo: el sobreviviente cobra su parte y puede
- *    optar a la parte del cónyuge fallecido.
+ *  - Viudez dentro del plazo: solo corresponde la cuota del sobreviviente
+ *    (https://www.bcn.cl/leychile/navegar?i=1024068).
  */
 export function calculateBonoBodasOro(input: BonoBodasOroInput): BonoBodasOroResult {
-  const anos = Math.max(0, Math.round(input.anosMatrimonio ?? 0));
+  const anos = Math.max(0, Math.floor(coerceNumber(input.anosMatrimonio)));
   const situacion = input.situacionConyuges;
   const monto = getMontoBodasOro(input.fecha ?? new Date());
 
@@ -94,7 +94,7 @@ export function calculateBonoBodasOro(input: BonoBodasOroInput): BonoBodasOroRes
   if (input.perteneceAl80Vulnerable !== true) {
     motivosNoAplica.push('Debe pertenecer al 80% más vulnerable según RSH.');
   }
-  if (input.convivenSinSeparacion !== true) {
+  if (situacion === 'ambos-vivos' && input.convivenSinSeparacion !== true) {
     motivosNoAplica.push(
       'Los cónyuges no deben estar separados ni divorciados y deben convivir en el mismo hogar (o acreditar residencia en hogares de larga estadía).',
     );
@@ -109,14 +109,14 @@ export function calculateBonoBodasOro(input: BonoBodasOroInput): BonoBodasOroRes
 
   const esViudez = situacion === 'viudez-en-plazo';
   const montoPorConyuge = aplica ? monto.montoPorConyugeCLP : 0;
-  const montoTotal = aplica ? monto.montoTotalCLP : 0;
-  const parteConyugeFallecido = aplica && esViudez ? monto.montoPorConyugeCLP : 0;
-
-  const porConyugeFmt = monto.montoPorConyugeCLP.toLocaleString('es-CL');
+  const cuotaMayor = aplica ? monto.montoTotalCLP - montoPorConyuge : 0;
+  const montoTotal = esViudez ? montoPorConyuge : montoPorConyuge + cuotaMayor;
+  const menor = montoPorConyuge.toLocaleString('es-CL');
+  const mayor = cuotaMayor.toLocaleString('es-CL');
   const baseCalculo = aplica
     ? esViudez
-      ? `Su parte es $${porConyugeFmt}; puede optar además a la parte del cónyuge fallecido ($${porConyugeFmt}) porque el fallecimiento ocurrió dentro del plazo legal (Ley 20.506).`
-      : `Pago único de $${porConyugeFmt} por cada cónyuge vivo (Ley 20.506).`
+      ? `Solo corresponde la cuota propia (Ley 20.506). Mujer $${mayor}, hombre $${menor}. Se estima la menor.`
+      : `Pago único por matrimonio. Mujer $${mayor}, hombre $${menor}.`
     : motivosNoAplica.join(' ');
 
   return {
@@ -124,7 +124,9 @@ export function calculateBonoBodasOro(input: BonoBodasOroInput): BonoBodasOroRes
     aplica,
     montoPorConyuge,
     montoTotal,
-    parteConyugeFallecido,
+    esViudez,
+    cuotaMayor,
+    parteConyugeFallecido: 0,
     baseCalculo,
     motivosNoAplica,
     montoVigenteDesde: monto.desde,
@@ -138,32 +140,18 @@ export function bonoBodasOroToResults(result: BonoBodasOroResult): CalculatorRes
   const results: CalculatorResult[] = [];
 
   if (result.aplica) {
-    const esViudez = result.parteConyugeFallecido > 0;
     results.push({
-      label: esViudez
-        ? 'Monto que puede recibir (su parte + parte del cónyuge)'
-        : 'Bono total matrimonio',
+      label: result.esViudez ? 'Cuota propia estimada en viudez' : 'Bono total matrimonio',
       value: result.montoTotal,
       format: 'CLP',
       highlight: true,
+      note: { text: result.baseCalculo },
     });
-    results.push({
-      label: 'Su parte del bono',
-      value: result.montoPorConyuge,
-      format: 'CLP',
-    });
-    if (esViudez) {
-      results.push({
-        label: 'Parte del cónyuge fallecido (opcional, en plazo)',
-        value: result.parteConyugeFallecido,
-        format: 'CLP',
-      });
-    } else {
-      results.push({
-        label: 'Bono por cada cónyuge vivo',
-        value: result.montoPorConyuge,
-        format: 'CLP',
-      });
+    if (!result.esViudez) {
+      results.push(
+        { label: 'Cuota mujer', value: result.cuotaMayor ?? result.montoPorConyuge, format: 'CLP' },
+        { label: 'Cuota hombre', value: result.montoPorConyuge, format: 'CLP' },
+      );
     }
   } else {
     results.push({

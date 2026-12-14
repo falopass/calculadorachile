@@ -248,3 +248,10 @@ describe('fix 03-11-2026 (Devin Review de #68)', () => {
     expect(snap.ufFecha).toBe(UF.fecha_actualizacion);
   });
 });
+
+it('normaliza valores no finitos de ultimoSueldo', () => {
+  const calcular = (ultimoSueldo: number) =>
+    calculateIndemnizacion({ ultimoSueldo, añosTrabajados: 5, incluyeGratificacion: false });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

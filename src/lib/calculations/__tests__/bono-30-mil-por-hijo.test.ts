@@ -67,3 +67,10 @@ describe('calculateBono30MilPorHijo', () => {
     expect(r.total).toBe(0);
   });
 });
+
+it('normaliza valores no finitos de ninos', () => {
+  const calcular = (ninos: number) =>
+    calculateBono30MilPorHijo({ ninos, rsh80: true, nacidosEnPeriodo: 0, cuidadoAlternativo: 0 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

@@ -53,3 +53,10 @@ describe('calculateSubsidioFamiliarSuf', () => {
     expect(r.montoMensual).toBe(0);
   });
 });
+
+it('normaliza valores no finitos de causantes', () => {
+  const calcular = (causantes: number) =>
+    calculateSubsidioFamiliarSuf({ causantes, causantesDiscapacidad: 1, rsh60: true });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

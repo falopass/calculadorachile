@@ -63,13 +63,15 @@ export function calculateCapacidadCreditoHipotecario(
   if (dividendoMaximoCLP === 0) {
     throw new Error('Con esos datos tus otras deudas ocupan todo el margen para un dividendo.');
   }
-  const dividendoMaximoUF = dividendoMaximoCLP / valorUF;
+  // El simulador cobra el dividendo redondeado a centésimas de UF.
+  const dividendoMaximoUF = Math.floor((dividendoMaximoCLP * 100) / valorUF) / 100;
+  if (dividendoMaximoUF === 0) throw new Error('El margen es inferior a 0,01 UF.');
 
   // Inverso de la amortización francesa: valor presente de n dividendos.
   const r = tasaAnual / 100 / 12;
   const n = plazoAnos * 12;
   const creditoExacto =
-    r === 0 ? dividendoMaximoUF * n : (dividendoMaximoUF * (1 - Math.pow(1 + r, -n))) / r;
+    r === 0 ? dividendoMaximoUF * n : (dividendoMaximoUF * -Math.expm1(-n * Math.log1p(r))) / r;
   const creditoMaximoUF = Math.floor(creditoExacto * 100) / 100;
 
   const credito = calculateCreditoHipotecario({
@@ -82,7 +84,7 @@ export function calculateCapacidadCreditoHipotecario(
 
   return {
     dividendoMaximoCLP,
-    dividendoMaximoUF: Math.round(dividendoMaximoUF * 100) / 100,
+    dividendoMaximoUF,
     creditoMaximoUF,
     creditoMaximoCLP: Math.round(creditoMaximoUF * valorUF),
     valorViviendaUF,

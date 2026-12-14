@@ -186,7 +186,7 @@ export function calculateArrendarVsComprar(
       tasaMensual === 0
         ? montoCreditoUFExacto / plazoMeses
         : (montoCreditoUFExacto * tasaMensual) /
-          (1 - Math.pow(1 + tasaMensual, -plazoMeses));
+          -Math.expm1(-plazoMeses * Math.log1p(tasaMensual));
   }
 
   const dividendoMensualUF = Math.round(dividendoMensualUFExacto * 100) / 100;

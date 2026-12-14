@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { formatCLP, formatPercentage } from '@/lib/formatters';
+import { formatCLP } from '@/lib/formatters';
 import { TrendingUp, PieChart, BarChart3 } from 'lucide-react';
 
 export interface ChartSegment {
@@ -150,7 +150,7 @@ function PremiumDonutChart({
               {segment.format === 'CLP' 
                 ? formatCLP(segment.value) 
                 : segment.format === 'percentage' 
-                  ? formatPercentage(segment.value) 
+                  ? `${segment.value.toLocaleString('es-CL', { maximumFractionDigits: 2 })}%` 
                   : segment.value.toLocaleString('es-CL')}
             </span>
           </motion.div>
@@ -185,7 +185,7 @@ function PremiumBarChart({ segments, title }: { segments: ChartSegment[]; title:
                   {segment.format === 'CLP' 
                     ? formatCLP(segment.value) 
                     : segment.format === 'percentage' 
-                      ? formatPercentage(segment.value) 
+                      ? `${segment.value.toLocaleString('es-CL', { maximumFractionDigits: 2 })}%` 
                       : segment.value.toLocaleString('es-CL')}
                 </span>
               </div>

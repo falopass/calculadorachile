@@ -115,8 +115,12 @@ export function renderHonorariosEmbed(): string {
       var monto=isFinite(raw)&&raw>0?raw:0;
       var anio=yearEl.value;
       var rate=cfg.rates[anio]||cfg.rates['2026'];
-      var bruto=modo==='liquido-a-bruto'?Math.round(monto/(1-rate/100)):monto;
-      var ret=bruto*(rate/100);
+      var bp=Math.round(rate*100);
+      var retDe=function(b){return Math.round(b*bp/10000);};
+      var m=Math.round(monto);
+      var bruto=m;
+      if(modo==='liquido-a-bruto'){bruto=Math.round(m*10000/(10000-bp));for(var i=0;i<8&&bruto-retDe(bruto)<m;i++)bruto++;for(var j=0;j<8&&bruto>0&&bruto-retDe(bruto)>m;j++)bruto--;}
+      var ret=retDe(bruto);
       var liq=bruto-ret;
       if(modo==='liquido-a-bruto'){
         lblMonto.textContent='Monto líquido deseado (CLP)';

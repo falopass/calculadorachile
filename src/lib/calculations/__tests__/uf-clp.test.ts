@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateUFCLP, type UFCLPInput } from '../uf-clp';
+import { calculateUFCLP, ufclpToResults, type UFCLPInput } from '../uf-clp';
 import { UF } from '@/lib/values/constants';
 
 describe('calculateUFCLP', () => {
@@ -137,4 +137,15 @@ describe('calculateUFCLP', () => {
       expect(result.montoConvertido).toBe(0.001 * valorUFMock);
     });
   });
+});
+
+it.each([0, -1, NaN, Infinity])('rechaza una UF inválida (%s)', (valorUF) => {
+  expect(() =>
+    calculateUFCLP({ monto: 100, direccion: 'clp-a-uf', valorUF }),
+  ).toThrow();
+});
+
+it('conserva los centavos del valor UF mostrado', () => {
+  const r = calculateUFCLP({ monto: 1, direccion: 'uf-a-clp', valorUF: 40_000.25 });
+  expect(ufclpToResults(r).at(-1)?.textValue).toBe('$40.000,25');
 });

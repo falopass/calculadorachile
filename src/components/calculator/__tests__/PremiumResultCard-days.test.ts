@@ -31,3 +31,29 @@ describe('formato chileno de días', () => {
     expect(html).not.toContain('0.5 días');
   });
 });
+
+describe('formato de porcentajes y valores no finitos (auditoría 2026-12)', () => {
+  it('muestra la tasa 15,25% completa y 19% sin decimal de relleno', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(PremiumResultCard, { animate: false, showChart: false, results: [
+        { label: 'Tasa PPM', value: 15.25, format: 'percentage', highlight: true },
+        { label: 'Tasa IVA Chile', value: 19, format: 'percentage' },
+      ] }),
+    );
+    expect(html).toContain('15,25%');
+    expect(html).not.toContain('15,3%');
+    expect(html).toContain('19%');
+    expect(html).not.toContain('19,0%');
+  });
+
+  it('NaN o Infinity no se muestran como $NaN', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(PremiumResultCard, { animate: false, showChart: false, results: [
+        { label: 'Monto', value: Number.NaN, format: 'CLP', highlight: true },
+        { label: 'Otro', value: Number.POSITIVE_INFINITY, format: 'number' },
+      ] }),
+    );
+    expect(html).not.toContain('NaN');
+    expect(html).not.toContain('∞');
+  });
+});

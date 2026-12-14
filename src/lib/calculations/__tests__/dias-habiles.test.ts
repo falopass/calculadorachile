@@ -244,3 +244,7 @@ describe('diasHabilesToResults — formato', () => {
     expect(results[0].note?.source?.url).toContain('idNorma=22740');
   });
 });
+
+it.each(['0000-01-01', '9999-12-31'])('rechaza años fuera de rango desde %s', (fechaInicio) => {
+  expect(() => calculateDiasHabiles({ modo: 'sumar-dias', fechaInicio, diasASumar: 1, incluirSabados: false })).toThrow();
+});

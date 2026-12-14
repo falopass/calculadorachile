@@ -2,6 +2,7 @@
 // Valor de la hora y del día de trabajo
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { HORAS_EXTRA, JORNADA_LEGAL } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -19,8 +20,8 @@ export interface ValorHoraTrabajoResult {
 
 /** Fórmula DT: día = sueldo ÷ 30; hora = sueldo ÷ 30 × 28 ÷ (jornada × 4); extra = hora × 1,5. */
 export function calculateValorHoraTrabajo(input: ValorHoraTrabajoInput): ValorHoraTrabajoResult {
-  const sueldo = Math.max(0, input.sueldoBruto);
-  const jornadaSemanal = Math.min(45, Math.max(1, input.jornadaSemanal ?? JORNADA_LEGAL.actual));
+  const sueldo = Math.max(0, coerceNumber(input.sueldoBruto));
+  const jornadaSemanal = Math.min(45, Math.max(1, coerceNumber(input.jornadaSemanal, JORNADA_LEGAL.actual)));
   const valorHoraExacto = ((sueldo / 30) * 28) / (jornadaSemanal * 4);
 
   return {

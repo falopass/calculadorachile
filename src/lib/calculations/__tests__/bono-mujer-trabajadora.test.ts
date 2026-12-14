@@ -259,3 +259,11 @@ describe('oceano-azul-2027 — metadata, adapter y SEO/YMYL para bono-mujer-trab
     expect(matrix.catalogInputs).toEqual(calc.inputs.map((i) => i.id));
   });
 });
+
+it.each([0, -1, NaN, Infinity])('una edad inválida (%s) no equivale a edad omitida', (edad) => {
+  const r = calculateBonoMujerTrabajadora({ rentaBruta: 250_000, edad });
+  expect(r.cumpleEdad).toBe(false);
+  expect(r.subsidioTrabajadoraTotal).toBe(0);
+  expect(bonoMujerTrabajadoraToResults(r).some((row) => row.textValue?.includes('edad válida'))).toBe(true);
+  expect(calculateBonoMujerTrabajadora({ rentaBruta: 250_000 }).cumpleEdad).toBe(true);
+});

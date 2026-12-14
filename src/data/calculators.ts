@@ -569,7 +569,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         defaultValue: false,
         tooltip:
-          'Aplica en Regiones de Arica y Parinacota (XV), Aysén (XI), Magallanes (XII) y Provincia de Palena: 20 días hábiles anuales en vez de 15.',
+          'Aplica en Regiones de Aysén (XI), Magallanes (XII) y Provincia de Palena: 20 días hábiles anuales en vez de 15 (Art. 67 Código del Trabajo).',
       },
       {
         id: 'aporteEmpleadorAfc',
@@ -1789,7 +1789,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         answer: `Bruto = valor del servicio. Líquido = bruto − retención del año. Ejemplo ${HON.anioSelector}: ${honEjemplo(
           1_000_000,
           HON.anioSelector,
-        )}. Para ir de líquido a bruto, divide el líquido por (1 − tasa).`,
+        )}. Para ir de líquido a bruto, divide el líquido por (1 − tasa) y redondea al peso; la calculadora ajusta ±$1 para que el líquido cuadre exacto.`,
       },
       {
         question: '¿Cómo cambia la retención por año?',
@@ -2353,10 +2353,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     inputs: [
       {
         id: 'arriendoActual',
-        label: 'Arriendo Actual',
+        label: 'Arriendo actual (CLP o UF según selección)',
         type: 'number',
-        unit: 'CLP',
-        placeholder: '$300.000',
+        placeholder: '300000 o 15,5 UF',
         required: true,
         min: 0,
       },
@@ -2393,7 +2392,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         placeholder: '4,1',
         required: false,
         defaultValue: 0,
-        min: 0,
+        min: -100,
         max: 100,
         tooltip: 'Se usa solo si dejas en blanco los meses de la serie del INE.',
       },
@@ -2626,7 +2625,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'julio_2026', label: 'Julio 2026: 1% + SIS 2,00%' },
           { value: 'desde_agosto_2026', label: 'Desde agosto 2026: 3,5% total con SIS incluido' },
         ],
-        defaultValue: 'hasta_julio_2026',
+        defaultValue: 'desde_agosto_2026',
       },
     ],
     faq: [
@@ -2827,13 +2826,13 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     inputs: [
       {
         id: 'montoUF',
-        label: 'Monto del crédito (UF)',
+        label: 'Valor de la propiedad (UF)',
         type: 'number',
         unit: 'UF',
         placeholder: '2000',
         required: true,
         min: 0,
-        tooltip: 'Monto en UF (ej. 2000 UF).',
+        tooltip: 'Valor total de la propiedad antes de descontar el pie.',
       },
       {
         id: 'pieUF',
@@ -3895,7 +3894,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué beneficio tributario tiene?',
         answer:
-          'El APV reduce tu renta imponible hasta en 600 UF anuales. Si ganas $2.000.000 y aportas 100 UF ($4.000.000), pagas impuesto como si ganaras $1.996.000. El beneficio depende de tu tramo: 4% a 40% de lo ahorrado.',
+          'El APV reduce tu renta imponible hasta en 600 UF anuales. Con una renta tributable anual de $24.000.000 y un aporte deducible de $4.000.000, la base anual baja a $20.000.000. El ahorro corresponde a la diferencia de impuesto entre ambas bases.',
       },
       {
         question: '¿Cuánto puedo ahorrar en APV?',
@@ -4155,12 +4154,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     seoTitle: 'Calculadora Bono Bodas de Oro 2026: monto y requisitos',
     seoDescription:
-      'Bono Bodas de Oro 2026: $482.295 por matrimonio desde octubre ($241.147 por cónyuge). Verifica requisitos, plazo de un año y regla de viudez.',
+      'Bono Bodas de Oro 2026: $482.295 por matrimonio ($241.148 mujer y $241.147 hombre). Verifica requisitos, plazo de un año y regla de viudez.',
     faq: [
       {
         question: '¿Cuánto es el Bono Bodas de Oro?',
         answer:
-          'Desde el 1 de octubre de 2026 el bono es $482.295, que se entrega una sola vez en partes iguales: $241.147 para cada cónyuge vivo. El monto se reajusta en octubre de cada año en el 100% de la variación del IPC. Entre el 1 de octubre de 2025 y el 30 de septiembre de 2026 el valor fue $463.166 ($231.583 por cónyuge).',
+          'Desde el 1 de octubre de 2026 el bono es $482.295, que se entrega una sola vez en dos cuotas de $241.148 para la mujer y $241.147 para el hombre. El monto se reajusta en octubre de cada año en el 100% de la variación del IPC. Entre el 1 de octubre de 2025 y el 30 de septiembre de 2026 el valor fue $463.166 ($231.583 por cónyuge).',
       },
       {
         question: '¿Qué requisitos pide el Bono Bodas de Oro?',
@@ -4175,7 +4174,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué pasa si mi cónyuge fallece?',
         answer:
-          'Si habiendo cumplido 50 años de matrimonio tu cónyuge fallece después de esa fecha, puedes optar a su parte del bono siempre que el fallecimiento se produzca dentro del año de plazo que indica la ley para solicitar el beneficio. Si el cónyuge fallece durante la tramitación y el bono ya fue otorgado, su parte constituye herencia.',
+          'Si habiendo cumplido 50 años de matrimonio tu cónyuge fallece después de esa fecha, puedes solicitar únicamente la cuota que te corresponde siempre que el fallecimiento se produzca dentro del año de plazo que indica la ley para solicitar el beneficio. Si el cónyuge fallece durante la tramitación y el bono ya fue otorgado, su parte constituye herencia.',
       },
       {
         question: '¿El monto de la calculadora es el definitivo?',

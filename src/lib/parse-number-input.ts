@@ -4,14 +4,17 @@
  * Una parte entera cero ("0.001") nunca puede ser separador de miles y
  * siempre es decimal. En campos decimales (tasas, UF, notas) un único
  * punto cuya parte decimal no tiene exactamente 3 dígitos también se toma
- * como decimal ("3.500" sigue siendo 3500).
+ * como decimal ("3.500" sigue siendo 3500). Se ignoran $, % y espacios.
  */
 export function parseNumberInput(
   value: string,
   allowDotDecimal = false,
   rejectInvalid = false,
 ): number {
-  const v = value.trim();
+  // Se ignoran el signo $, el % y los espacios (incluidos los no separables que
+  // trae un monto copiado desde el SII o el banco: «$ 1.234.567» → 1234567).
+  // Antes «$100.000» se leía como 0.
+  const v = value.replace(/[\s$%]/g, '');
   const dotMatch = v.match(/^-?(\d*)\.(\d+)$/);
   const integerIsZero =
     dotMatch !== null && (dotMatch[1] === '' || /^0+$/.test(dotMatch[1]));

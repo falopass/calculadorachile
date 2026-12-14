@@ -72,3 +72,10 @@ describe('calculateAsignacionFamiliar', () => {
     expect(r.asignacionMensual).toBe(0);
   });
 });
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateAsignacionFamiliar({ sueldoBruto, numeroHijos: 2 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

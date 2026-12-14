@@ -4,7 +4,7 @@
 // ============================================
 
 import { describe, it, expect } from 'vitest';
-import { calculateSubsidioHabitacional } from '../subsidio-habitacional';
+import { calculateSubsidioHabitacional, subsidioHabitacionalToResults } from '../subsidio-habitacional';
 import {
   SUBSIDIO_HABITACIONAL,
   SUBSIDIO_HABITACIONAL_AHORRO_MINIMO_UF,
@@ -225,4 +225,25 @@ describe('calculateSubsidioHabitacional', () => {
     });
     expect(r.deficitUF).toBeGreaterThanOrEqual(0);
   });
+});
+
+it('exige una vivienda con precio positivo y convierte con la UF informada', () => {
+  const base = { tipoSubsidio: 'ds49', tramo: 'tramo1', ahorroUF: 15, valorUF: 40_000 } as const;
+  expect(calculateSubsidioHabitacional({ ...base, valorPropiedadUF: 0 }).cumpleRequisitos).toBe(false);
+  const r = calculateSubsidioHabitacional({ ...base, valorPropiedadUF: 600 });
+  expect(r.subsidioCLP).toBe(r.subsidioBaseUF * 40_000);
+});
+
+it('expone al usuario el impedimento para postular', () => {
+  const r = calculateSubsidioHabitacional({ tipoSubsidio: 'ds49', tramo: 'tramo1', valorPropiedadUF: 600, ahorroUF: 1 });
+  expect(subsidioHabitacionalToResults(r)[0].note?.text).toContain('Ahorro insuficiente');
+  const invalido = calculateSubsidioHabitacional({ tipoSubsidio: 'ds19', tramo: 'otro' as 'tramo1' });
+  expect(invalido.cumpleRequisitos).toBe(false);
+});
+
+it('normaliza valores no finitos de valorPropiedadUF', () => {
+  const calcular = (valorPropiedadUF: number) =>
+    calculateSubsidioHabitacional({ valorPropiedadUF, ahorroUF: 15, tipoSubsidio: 'ds49', tramo: 'tramo1' });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
 });

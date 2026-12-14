@@ -26,6 +26,7 @@
 // Descuentos (AFP, salud, AFC, impuesto) se delegan a `sueldo-liquido.ts`.
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { AFP } from '@/lib/values/constants';
 import { calculateSueldoLiquido } from './sueldo-liquido';
 import type { CalculatorResult } from '@/types/calculator';
@@ -130,7 +131,7 @@ export interface SueldoDocenteResult {
 
 /** Porcentaje del RBMN por bienios: 3,38% el primero + 3,33% c/u, tope 50%. */
 export function porcentajeBienios(bienios: number): number {
-  const n = Math.max(0, Math.min(Math.trunc(bienios), BIENIOS_MAX));
+  const n = Math.max(0, Math.min(Math.trunc(coerceNumber(bienios)), BIENIOS_MAX));
   if (n === 0) return 0;
   return Math.min(3.38 + 3.33 * (n - 1), 50);
 }
@@ -140,15 +141,15 @@ const TRAMOS_ALTOS: TramoDocente[] = ['avanzado', 'experto1', 'experto2'];
 export function calculateSueldoDocente(input: SueldoDocenteInput): SueldoDocenteResult {
   // La jornada con un mismo empleador no puede exceder 44 horas: las horas
   // excedentes no generan RBMN ni haberes. Se aplican primero las de básica.
-  const hBasica = Math.max(0, Math.min(input.horasBasica, JORNADA_MAX_HORAS));
-  const hMedia = Math.max(0, Math.min(input.horasMedia, JORNADA_MAX_HORAS - hBasica));
+  const hBasica = Math.max(0, Math.min(coerceNumber(input.horasBasica), JORNADA_MAX_HORAS));
+  const hMedia = Math.max(0, Math.min(coerceNumber(input.horasMedia), JORNADA_MAX_HORAS - hBasica));
   const horas = hBasica + hMedia;
   const factorJornada = horas / JORNADA_MAX_HORAS;
 
   const rbmn = Math.round(hBasica * VMHC_2026.basica + hMedia * VMHC_2026.media);
 
   const pct = porcentajeBienios(input.bienios) / 100;
-  const bienios = Math.max(0, Math.min(Math.trunc(input.bienios), BIENIOS_MAX));
+  const bienios = Math.max(0, Math.min(Math.trunc(coerceNumber(input.bienios)), BIENIOS_MAX));
 
   // Asignación de experiencia (bienios, art. 48): solo municipal/SLEP. A
   // docentes de particulares subvencionados el art. 84 no se la extiende.
@@ -157,6 +158,9 @@ export function calculateSueldoDocente(input: SueldoDocenteInput): SueldoDocente
 
   // Asignación por tramo (art. 49): solo docentes incorporados a Carrera Docente.
   const enCarrera = input.tramo !== 'sin-tramo';
+  if (enCarrera && !Object.prototype.hasOwnProperty.call(TRAMO_PROGRESION_MAX, input.tramo)) {
+    throw new Error('Selecciona un tramo docente válido.');
+  }
   const tramoExperiencia = enCarrera ? Math.round(rbmn * pct) : 0;
   const tramoProgresion =
     enCarrera && input.tramo !== 'sin-tramo'
@@ -287,7 +291,7 @@ export function sueldoDocenteToResults(result: SueldoDocenteResult): CalculatorR
 
   r.push(
     { label: 'AFP (10% + comisión)', value: result.descuentos.afp, format: 'CLP' },
-    { label: 'Salud (7%)', value: result.descuentos.salud, format: 'CLP' },
+    { label: 'Salud (7% o plan Isapre)', value: result.descuentos.salud, format: 'CLP' },
     {
       label: 'Seguro cesantía',
       value: result.descuentos.seguroCesantia,

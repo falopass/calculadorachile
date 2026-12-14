@@ -162,8 +162,7 @@ function round3(n: number): number {
 function calcularPMT(monto: number, tasaMensual: number, plazoMeses: number): number {
   if (monto <= 0) return 0;
   if (tasaMensual === 0) return monto / plazoMeses;
-  const factor = Math.pow(1 + tasaMensual, plazoMeses);
-  return (monto * (tasaMensual * factor)) / (factor - 1);
+  return (monto * tasaMensual) / -Math.expm1(-plazoMeses * Math.log1p(tasaMensual));
 }
 
 function construirCalendarioResumido(
@@ -279,6 +278,9 @@ export function calculateCreditoCAE(input: CreditoCAEInput): CreditoCAEResult {
     cuotasRestantes > 0
       ? cuotasRestantes
       : plazoMeses;
+  if (!Number.isFinite(plazoFuente) || plazoFuente > 240) {
+    throw new Error('El plazo de la simulación no puede superar 240 meses.');
+  }
   const plazoValido = Math.max(1, Math.round(plazoFuente));
   const gracia = modo === 'futuro_estudiante' ? Math.max(0, Math.round(mesesGracia)) : 0;
 

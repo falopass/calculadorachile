@@ -108,3 +108,7 @@ describe('calculatePonderadoPaes', () => {
     expect(() => calculatePonderadoPaes({ ...base, promedioNem: 6.39, m2: 0 })).toThrow(/M2/);
   });
 });
+
+it.each([-1, 3.9, 7.1, NaN])('valida cada promedio anual antes de promediar (%s)', (nota) => {
+  expect(() => promedioNem([6, nota, 0, 0])).toThrow();
+});

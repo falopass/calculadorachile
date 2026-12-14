@@ -18,6 +18,7 @@
 //   https://www.bcn.cl/leychile/navegar?idNorma=207436
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import type { CalculatorResult } from '@/types/calculator';
 
 /** Días hábiles de feriado anual básico (art. 67). */
@@ -77,9 +78,9 @@ export interface FeriadoProgresivoResult {
 }
 
 export function calculateFeriadoProgresivo(input: FeriadoProgresivoInput): FeriadoProgresivoResult {
-  const aniosActual = Math.max(0, input.aniosEmpleadorActual ?? 0);
-  const aniosAnteriores = Math.max(0, input.aniosEmpleadoresAnteriores ?? 0);
-  const sueldo = Math.max(0, input.sueldoBruto ?? 0);
+  const aniosActual = Math.max(0, coerceNumber(input.aniosEmpleadorActual));
+  const aniosAnteriores = Math.max(0, coerceNumber(input.aniosEmpleadoresAnteriores));
+  const sueldo = Math.max(0, coerceNumber(input.sueldoBruto));
 
   const aniosAnterioresContables = Math.min(ANIOS_BASE_FERIADO_PROGRESIVO, aniosAnteriores);
   const aniosRestantesBase = Math.max(0, ANIOS_BASE_FERIADO_PROGRESIVO - aniosAnterioresContables);
@@ -114,7 +115,7 @@ export function calculateFeriadoProgresivo(input: FeriadoProgresivoInput): Feria
 
   const baseCalculo =
     aniosNuevosEmpleador <= 0
-      ? `Años contables hacia la base de ${ANIOS_BASE_FERIADO_PROGRESIVO}: ${formatAnios(aniosAnterioresContables)} anteriores + ${formatAnios(aniosActual)} actuales; faltan ${formatAnios(Math.max(0, ANIOS_BASE_FERIADO_PROGRESIVO - aniosAnterioresContables - aniosActual))} para el primer día progresivo.`
+      ? `Años contables hacia la base de ${ANIOS_BASE_FERIADO_PROGRESIVO}: ${formatAnios(aniosAnterioresContables)} anteriores + ${formatAnios(aniosActual)} actuales; faltan ${formatAnios(aniosParaProximoDia)} para el primer día progresivo.`
       : `Base de ${ANIOS_BASE_FERIADO_PROGRESIVO} años: ${formatAnios(aniosAnterioresContables)} anteriores + ${formatAnios(Math.min(aniosActual, aniosRestantesBase))} actuales. Años nuevos con el empleador: ${formatAnios(aniosNuevosEmpleador)} ÷ ${ANIOS_POR_DIA_PROGRESIVO} = ${diasProgresivos} día${diasProgresivos === 1 ? '' : 's'} progresivo${diasProgresivos === 1 ? '' : 's'}.`;
 
   return {

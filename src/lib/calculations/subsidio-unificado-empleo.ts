@@ -3,6 +3,7 @@
 // Vigente desde el 01-10-2026
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import { SUBSIDIO_UNIFICADO_EMPLEO } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -66,7 +67,7 @@ const SUE = SUBSIDIO_UNIFICADO_EMPLEO;
 export function calculateSubsidioUnificadoEmpleo(
   input: SubsidioUnificadoEmpleoInput,
 ): SubsidioUnificadoEmpleoResult {
-  const rb = Math.max(0, input.rentaBruta ?? 0);
+  const rb = Math.max(0, coerceNumber(input.rentaBruta));
   const grupo = input.grupoPrioritario;
   const esPcD = grupo === 'discapacidad';
 

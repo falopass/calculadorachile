@@ -545,7 +545,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     summary:
       'Simula un dividendo mediante amortización financiera desde monto, pie, plazo y tasa declarados.',
     calculationSteps: [
-      'Resta el pie al valor financiado.',
+      'Resta el pie al valor de la propiedad.',
       'Convierte la tasa anual a la periodicidad usada por la simulación.',
       'Calcula la cuota de capital e interés para el plazo informado.',
       'Convierte UF a pesos con el valor disponible y genera desgloses opcionales.',
@@ -738,7 +738,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Resta el pie al precio para obtener el capital financiado.',
       'Convierte la tasa a tasa mensual.',
       'Aplica la fórmula de anualidad al número de cuotas.',
-      'Suma cuotas y pie para mostrar costo financiero estimado.',
+      'Suma las cuotas para mostrar el total del crédito y presenta el pie por separado.',
     ],
     assumptions: ['La tasa permanece fija y no existe cuota final distinta.'],
     limitations: [
@@ -958,7 +958,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Comprueba que los años de matrimonio sean exactamente 50: el plazo para solicitar es de un año desde el 50º aniversario.',
       'Verifica los demás requisitos declarados: 80% más vulnerable según RSH, convivencia sin separación ni divorcio, y residencia en Chile 4 de los últimos 5 años.',
       'Aplica el monto vigente a la fecha del calendario publicado (reajuste de 100% del IPC cada octubre).',
-      'En viudez dentro del plazo, muestra la parte propia y la parte del cónyuge fallecido a la que se puede optar.',
+      'En viudez dentro del plazo, estima únicamente la cuota propia del sobreviviente.',
     ],
     assumptions: [
       'Las respuestas sobre RSH, convivencia y residencia reflejan la situación real acreditable.',
@@ -976,8 +976,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
         '80% más vulnerable RSH y residencia 4/5 años: sí',
       ],
       development: [
-        'Monto vigente desde 1-oct-2026: $241.147 por cónyuge',
-        'Total matrimonio = $241.147 × 2',
+        'Monto vigente desde 1-oct-2026: $241.148 para la mujer y $241.147 para el hombre',
+        'Total matrimonio = $241.148 + $241.147',
       ],
       result: 'Bono único estimado: $482.295 para el matrimonio.',
     },
@@ -2062,7 +2062,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     workedExample: { title: 'Ejemplo: 1-01 a 2-03-2027', inputs: ['Inicio: 2027-01-01', 'Fin: 2027-03-02'], development: ['Diferencia directa: 60 días', 'Calendario: 2 meses y 1 día'], result: '60 días sin incluir inicio; 61 contando ambas fechas.' },
   },
   'calculadora-horas': {
-    summary: 'Suma duraciones y calcula tiempo trabajado neto entre entrada y salida descontando descanso; si la salida es menor asume día siguiente.',
+    summary: 'Suma duraciones y calcula tiempo trabajado neto entre entrada y salida descontando descanso; si la salida es menor o igual, asume día siguiente.',
     calculationSteps: ['Convierte HH:MM a minutos desde medianoche.', 'Suma 1.440 minutos si cruza medianoche.', 'Resta descanso y transforma a horas decimales y HH:MM.'],
     assumptions: ['Formato 24 horas; el descanso se descuenta según lo ingrese el usuario.'],
     limitations: ['No determina horas extraordinarias ni su pago legal.'],

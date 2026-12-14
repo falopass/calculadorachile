@@ -7,7 +7,7 @@
 // ============================================
 
 import { describe, it, expect } from 'vitest';
-import { calculateSubsidioArriendo } from '../subsidio-arriendo';
+import { calculateSubsidioArriendo, subsidioArriendoToResults } from '../subsidio-arriendo';
 
 const UF = 40000;
 
@@ -104,4 +104,21 @@ describe('calculateSubsidioArriendo — especial PM/PcD', () => {
     expect(r.aplica).toBe(false);
     expect(r.motivosNoAplica.length).toBeGreaterThan(0);
   });
+});
+
+it('compara los límites antes de redondear y no paga más que el arriendo', () => {
+  const base = { ...regularBase, arriendoMensual: 440_000, ingresoFamiliar: 280_000 };
+  expect(calculateSubsidioArriendo(base).aplica).toBe(true);
+  const superior = calculateSubsidioArriendo({ ...base, arriendoMensual: 440_001 });
+  expect(superior.aplica).toBe(false);
+  expect(subsidioArriendoToResults(superior)[0].note?.text).toContain('11 UF');
+  expect(calculateSubsidioArriendo({ ...base, ingresoFamiliar: 279_999 }).aplica).toBe(false);
+  expect(calculateSubsidioArriendo({ ...base, arriendoMensual: 100_250 }).subsidioMensualCLP).toBe(100_250);
+});
+
+it('normaliza valores no finitos de arriendoMensual', () => {
+  const calcular = (arriendoMensual: number) =>
+    calculateSubsidioArriendo({ ...regularBase, arriendoMensual, ingresoFamiliar: 800000 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
 });

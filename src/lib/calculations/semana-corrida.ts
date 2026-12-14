@@ -20,6 +20,7 @@
 //   https://dt.gob.cl/portal/1628/w3-article-95845.html
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import type { CalculatorResult } from '@/types/calculator';
 import { FERIADOS_NACIONALES_CALCULO } from '@/lib/feriados';
 
@@ -95,7 +96,7 @@ export function calculateSemanaCorrida(input: SemanaCorridaInput): SemanaCorrida
   const dias = input.diasDebioTrabajar ?? 5;
   const domingosYFestivos = input.domingosYFestivos ?? 1;
   const semanasMes = input.semanasMes ?? 1;
-  const sueldoBase = Math.max(0, input.sueldoBaseSemanalOpcional ?? 0);
+  const sueldoBase = Math.max(0, coerceNumber(input.sueldoBaseSemanalOpcional));
 
   if (!Number.isFinite(variable) || variable < 0) {
     throw new Error('La remuneración variable semanal no puede ser negativa.');
@@ -103,8 +104,8 @@ export function calculateSemanaCorrida(input: SemanaCorridaInput): SemanaCorrida
   if (!Number.isFinite(dias) || dias < 1 || dias > 6) {
     throw new Error('Los días que debió trabajar en la semana deben estar entre 1 y 6.');
   }
-  if (!Number.isFinite(domingosYFestivos) || domingosYFestivos < 0) {
-    throw new Error('Los domingos y festivos de la semana no pueden ser negativos.');
+  if (!Number.isInteger(domingosYFestivos) || domingosYFestivos < 0 || domingosYFestivos > 7) {
+    throw new Error('Indica entre 0 y 7 domingos y festivos por semana.');
   }
   if (!Number.isFinite(semanasMes) || semanasMes < 1 || semanasMes > 5) {
     throw new Error('Las semanas del mes deben estar entre 1 y 5.');

@@ -15,9 +15,15 @@ const ANIOS = Object.keys(RETENCION_HONORARIOS_CALENDARIO)
 
 /** Limita un año al rango del calendario (antes del primero → primero; después del último → último). */
 export function anioEnCalendario(anio: number): AnioHonorarios {
-  if (anio <= ANIOS[0]) return ANIOS[0];
-  if (anio >= ANIOS[ANIOS.length - 1]) return ANIOS[ANIOS.length - 1];
-  return (ANIOS.includes(anio as AnioHonorarios) ? anio : ANIOS[0]) as AnioHonorarios;
+  // NaN (input vacío o corrupto) → año en curso en Chile, nunca el primer año
+  // del calendario (antes devolvía 2023 = 13% en silencio).
+  const n = Number.isNaN(anio) ? partesSantiago(new Date()).year : Math.trunc(anio);
+  if (n <= ANIOS[0]) return ANIOS[0];
+  if (n >= ANIOS[ANIOS.length - 1]) return ANIOS[ANIOS.length - 1];
+  // Años intermedios ausentes del calendario → el último año publicado anterior.
+  let elegido = ANIOS[0];
+  for (const a of ANIOS) if (a <= n) elegido = a;
+  return elegido;
 }
 
 export function getRetencionHonorarios(anio: number = partesSantiago(new Date()).year): number {

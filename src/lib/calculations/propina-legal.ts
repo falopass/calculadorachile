@@ -2,6 +2,7 @@
 // Cálculo de Propina Sugerida 10% Chile 2026
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import type { CalculatorResult } from '@/types/calculator';
 
 export interface PropinaLegalInput {
@@ -48,8 +49,8 @@ export interface PropinaLegalResult {
 export function calculatePropinaLegal(input: PropinaLegalInput): PropinaLegalResult {
   const { montoConsumo, incluyePropina, porcentajePropina = 10 } = input;
 
-  const monto = Math.max(0, montoConsumo);
-  const porcentaje = Math.max(0, Math.min(100, porcentajePropina));
+  const monto = Math.max(0, Math.round(coerceNumber(montoConsumo)));
+  const porcentaje = Math.max(0, Math.min(100, coerceNumber(porcentajePropina, 10)));
   const factor = porcentaje / 100;
 
   let consumo: number;

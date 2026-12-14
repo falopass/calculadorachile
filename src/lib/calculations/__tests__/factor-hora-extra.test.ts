@@ -49,3 +49,16 @@ describe('calculateFactorHoraExtra', () => {
     expect(r.valorHoraExtra).toBeGreaterThan(0);
   });
 });
+
+it('el factor de la jornada no depende del sueldo', () => {
+  const r = calculateFactorHoraExtra({ sueldoBase: 0, jornadaSemanal: 42 });
+  expect(r.factor).toBe(0.0083333);
+  expect(r.valorHoraExtra).toBe(0);
+});
+
+it('normaliza valores no finitos de sueldoBase', () => {
+  const calcular = (sueldoBase: number) =>
+    calculateFactorHoraExtra({ sueldoBase });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

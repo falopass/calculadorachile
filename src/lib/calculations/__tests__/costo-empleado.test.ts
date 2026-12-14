@@ -18,7 +18,7 @@ describe('calculateCostoEmpleado', () => {
     const periodo = calculators
       .find((calculator) => calculator.id === 'costo-empleado-pyme')!
       .inputs.find((input) => input.id === 'periodoCotizacion')!;
-    expect(periodo.defaultValue).toBe('hasta_julio_2026');
+    expect(periodo.defaultValue).toBe('desde_agosto_2026');
     expect(periodo.options).toEqual([
       { value: 'hasta_julio_2026', label: 'Agosto 2025–junio 2026: 1% + SIS 1,62%' },
       { value: 'julio_2026', label: 'Julio 2026: 1% + SIS 2,00%' },
@@ -87,5 +87,37 @@ describe('calculateCostoEmpleado', () => {
     });
     expect(despues.costoTotalMensual).toBeGreaterThan(antes.costoTotalMensual);
     expect(despues.costoTotalMensual - antes.costoTotalMensual).toBe(5_000);
+  });
+});
+
+describe('calculateCostoEmpleado — topes imponibles (auditoría 2026-12)', () => {
+  const valorUF = 40_000; // 90 UF = $3.600.000; 135,2 UF = $5.408.000
+
+  it('cotizaciones del empleador y del trabajador se calculan sobre el tope, no sobre el total', () => {
+    const r = calculateCostoEmpleado({
+      ...baseInput,
+      sueldoBruto: 10_000_000,
+      periodoCotizacion: 'desde_agosto_2026',
+      valorUF,
+    });
+    expect(r.aportesEmpleador.pensionReforma).toBe(Math.round(3_600_000 * 0.035));
+    expect(r.aportesEmpleador.mutual).toBe(Math.round(3_600_000 * 0.0095));
+    expect(r.aportesEmpleador.seguroCesantia).toBe(Math.round(5_408_000 * 0.024));
+    expect(r.descuentosTrabajador.salud).toBe(252_000);
+    expect(r.descuentosTrabajador.seguroCesantia).toBe(Math.round(5_408_000 * 0.006));
+    const aportes = Object.values(r.aportesEmpleador).reduce((a, b) => a + b, 0);
+    expect(r.costoTotalMensual).toBe(10_000_000 + aportes);
+  });
+
+  it('bajo el tope el resultado no cambia', () => {
+    const conUF = calculateCostoEmpleado({ ...baseInput, valorUF });
+    const sinUF = calculateCostoEmpleado(baseInput);
+    expect(conUF.costoTotalMensual).toBe(sinUF.costoTotalMensual);
+  });
+
+  it('sueldo NaN/Infinity → costo 0 sin NaN', () => {
+    for (const sueldoBruto of [Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(calculateCostoEmpleado({ ...baseInput, sueldoBruto }).costoTotalMensual).toBe(0);
+    }
   });
 });

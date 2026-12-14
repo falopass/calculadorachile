@@ -35,8 +35,7 @@ export interface CreditoAutomotrizResult {
 
 function calcularPMT(monto: number, tasaMensual: number, plazoMeses: number): number {
   if (tasaMensual === 0) return monto / plazoMeses;
-  const factor = Math.pow(1 + tasaMensual, plazoMeses);
-  return (monto * (tasaMensual * factor)) / (factor - 1);
+  return (monto * tasaMensual) / -Math.expm1(-plazoMeses * Math.log1p(tasaMensual));
 }
 
 /**
@@ -74,7 +73,10 @@ export function calculateCreditoAutomotriz(
     : 0;
   const dividendoConSeguro = Math.round(dividendoMensual) + seguroMensual;
 
-  const totalPago = Math.round(dividendoMensual) * plazoValido;
+  const totalPago =
+    tasaValida === 0
+      ? montoFinanciar
+      : Math.max(montoFinanciar, Math.round(dividendoMensual) * plazoValido);
   const totalIntereses = totalPago - montoFinanciar;
   const costoTotal = totalPago + seguroMensual * plazoValido;
   const pctIntereses =

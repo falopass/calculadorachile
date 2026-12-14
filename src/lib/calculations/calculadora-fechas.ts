@@ -35,7 +35,7 @@ function parseISO(fecha: string | undefined): Date | null {
   if (!fecha || !/^\d{4}-\d{2}-\d{2}$/.test(fecha.trim())) return null;
   const f = fecha.trim();
   const d = new Date(`${f}T00:00:00Z`);
-  return d.toISOString().slice(0, 10) === f ? d : null;
+  return Number.isFinite(d.getTime()) && d.getUTCFullYear() > 0 && iso(d) === f ? d : null;
 }
 
 function iso(d: Date): string {
@@ -57,8 +57,10 @@ function descomponerCalendario(inicio: Date, fin: Date): { anos: number; meses: 
     const absoluto = mesInicio + n;
     const y = Math.floor(absoluto / 12);
     const m = absoluto % 12;
-    const ultimo = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-    const candidato = new Date(Date.UTC(y, m, Math.min(diaInicio, ultimo)));
+    // Date.UTC interpreta los años 0–99 como 1900–1999.
+    const candidato = new Date(inicio);
+    candidato.setUTCFullYear(y, m + 1, 0);
+    candidato.setUTCDate(Math.min(diaInicio, candidato.getUTCDate()));
     if (candidato.getTime() > fin.getTime()) break;
     meses = n;
     cursor = candidato;
@@ -94,6 +96,9 @@ export function calculateCalculadoraFechas(input: CalculadoraFechasInput): Calcu
       throw new Error('Ingresa una cantidad de días entre 0 y 36.500.');
     }
     const destino = addDays(inicio, input.modo === 'sumar' ? dias : -dias);
+    if (destino.getUTCFullYear() < 1 || destino.getUTCFullYear() > 9999) {
+      throw new Error('La fecha resultante debe estar entre los años 0001 y 9999.');
+    }
     return {
       modo: input.modo,
       fechaInicio: input.fechaInicio.trim(),

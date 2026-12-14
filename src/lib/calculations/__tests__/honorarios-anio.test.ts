@@ -40,3 +40,23 @@ describe('calendario SII de honorarios', () => {
     expect(calculateBoletaHonorarios({ montoBruto: 1_000_000, ano: 2035 }).retencion).toBe(170_000);
   });
 });
+
+describe('anioEnCalendario — entradas no enteras (auditoría 2026-12)', () => {
+  it('año con decimales se trunca en vez de caer al primer año (13%)', () => {
+    expect(getRetencionHonorarios(2026.5)).toBe(15.25);
+    expect(getRetencionHonorarios(2027.99)).toBe(16);
+  });
+
+  it('NaN usa el año en curso en Chile', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-14T15:00:00Z'));
+    expect(getRetencionHonorarios(Number.NaN)).toBe(15.25);
+    vi.setSystemTime(new Date('2027-01-01T03:00:00Z'));
+    expect(getRetencionHonorarios(Number.NaN)).toBe(16);
+  });
+
+  it('±Infinity se acota a los extremos del calendario', () => {
+    expect(getRetencionHonorarios(Number.POSITIVE_INFINITY)).toBe(17);
+    expect(getRetencionHonorarios(Number.NEGATIVE_INFINITY)).toBe(13);
+  });
+});

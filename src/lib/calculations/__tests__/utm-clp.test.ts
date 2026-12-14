@@ -127,3 +127,9 @@ describe('calculateUTMCLP', () => {
     });
   });
 });
+
+it.each([0, -1, NaN, Infinity])('rechaza una UTM inválida (%s)', (valorUTM) => {
+  expect(() =>
+    calculateUTMCLP({ monto: 100, direccion: 'clp-a-utm', valorUTM }),
+  ).toThrow();
+});

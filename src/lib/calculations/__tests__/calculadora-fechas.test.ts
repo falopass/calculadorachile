@@ -30,3 +30,16 @@ it('descompone un aniversario anual aunque el inicio sea 31 de enero', () => {
 });
 
 });
+
+it('respeta los años de cuatro cifras y rechaza fechas fuera de rango', () => {
+  const r = calculateCalculadoraFechas({
+    modo: 'diferencia',
+    fechaInicio: '0098-01-31',
+    fechaFin: '0098-02-28',
+  });
+  expect(r.mesesCompletos).toBe(1);
+  expect(r.diasRestantesMes).toBe(0);
+  for (const fechaInicio of ['0000-01-01', '2026-13-01', '9999-12-31']) {
+    expect(() => calculateCalculadoraFechas({ modo: 'sumar', fechaInicio, dias: 1 })).toThrow(/fecha/);
+  }
+});

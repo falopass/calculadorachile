@@ -2,6 +2,7 @@
 // Feriado proporcional al término del contrato
 // ============================================
 
+import { coerceNumber } from './input-coerce';
 import type { CalculatorResult } from '@/types/calculator';
 import { FERIADOS_NACIONALES_CALCULO } from '@/lib/feriados';
 
@@ -32,7 +33,7 @@ const FERIADOS_NACIONALES_2026 = FERIADOS_NACIONALES_CALCULO;
 function parseFecha(fecha?: string): Date | null {
   if (!fecha || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return null;
   const date = new Date(`${fecha}T00:00:00Z`);
-  return Number.isNaN(date.getTime()) ? null : date;
+  return Number.isNaN(date.getTime()) || claveFecha(date) !== fecha ? null : date;
 }
 
 function claveFecha(date: Date): string {
@@ -79,11 +80,11 @@ function proyectarDiasCorridos(fechaTermino: Date, diasHabiles: number): number 
  * No incorpora feriados regionales ni extraordinarios.
  */
 export function calculateVacaciones(input: VacacionesInput): VacacionesResult {
-  const sueldoBruto = Math.max(0, input.sueldoBruto);
-  const meses = Math.max(0, input.mesesTrabajados);
-  const diasUltimoMes = Math.min(30, Math.max(0, input.diasTrabajadosUltimoMes ?? 0));
+  const sueldoBruto = Math.max(0, coerceNumber(input.sueldoBruto));
+  const meses = Math.max(0, coerceNumber(input.mesesTrabajados));
+  const diasUltimoMes = Math.min(30, Math.max(0, coerceNumber(input.diasTrabajadosUltimoMes)));
   const diasHabilesProporcionales = meses * 1.25 + diasUltimoMes * (1.25 / 30);
-  const diasHabilesPendientes = Math.max(0, input.diasVacacionesPendientes ?? 0);
+  const diasHabilesPendientes = Math.max(0, coerceNumber(input.diasVacacionesPendientes));
   const diasHabilesTotales = diasHabilesProporcionales + diasHabilesPendientes;
   const fechaTermino = parseFecha(input.fechaTermino);
   const diasCorridosIndemnizables = fechaTermino

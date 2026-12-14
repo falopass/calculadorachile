@@ -171,3 +171,15 @@ describe('calculateArrendarVsComprar', () => {
     expect(ufRow?.note?.text).toContain('41.446,78');
   });
 });
+
+it('conserva el capital con una tasa positiva cercana a cero', () => {
+  const r = calculateArrendarVsComprar({
+    valorPropiedadUF: 1200,
+    piePct: 0,
+    plazoHipotecarioAnos: 1,
+    tasaAnualHipotecario: 1e-15,
+    horizonteAnos: 1,
+    arriendoMensualCLP: 0,
+  });
+  expect(r.dividendoMensualUF).toBe(100);
+});

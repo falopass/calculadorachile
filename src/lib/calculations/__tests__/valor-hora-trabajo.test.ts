@@ -23,3 +23,10 @@ describe('calculateValorHoraTrabajo', () => {
     expect(r).toMatchObject({ valorDia: 0, valorHora: 0, valorHoraExtra: 0 });
   });
 });
+
+it('normaliza valores no finitos de sueldoBruto', () => {
+  const calcular = (sueldoBruto: number) =>
+    calculateValorHoraTrabajo({ sueldoBruto, jornadaSemanal: 42 });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
+});

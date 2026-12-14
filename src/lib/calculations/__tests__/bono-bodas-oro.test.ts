@@ -2,14 +2,14 @@
 // Tests de Bono Bodas de Oro (Ley 20.506)
 // ----------------------------------------------
 // Golden montos ChileAtiende ficha 5369: $463.166 ($231.583 por
-// cónyuge) hasta 30-sep-2026; $482.295 ($241.147) desde 1-oct-2026.
+// cónyuge) hasta 30-sep-2026; $482.295 ($241.148 y $241.147) desde 1-oct-2026.
 // Elegibilidad: 50 años exactos de matrimonio (plazo de un año),
 // 80% vulnerable RSH, convivencia sin separación, residencia 4/5
 // años y regla de viudez dentro del plazo.
 // ============================================
 
 import { describe, it, expect } from 'vitest';
-import { calculateBonoBodasOro } from '../bono-bodas-oro';
+import { calculateBonoBodasOro, bonoBodasOroToResults } from '../bono-bodas-oro';
 
 const baseInput = {
   anosMatrimonio: 50,
@@ -32,7 +32,7 @@ describe('calculateBonoBodasOro', () => {
     expect(r.motivosNoAplica).toEqual([]);
   });
 
-  it('desde el 1-oct-2026 paga $482.295 total / $241.147 por cónyuge', () => {
+  it('desde el 1-oct-2026 paga $482.295 total en dos cuotas distintas', () => {
     const r = calculateBonoBodasOro({
       ...baseInput,
       fecha: new Date('2026-10-01T12:00:00'),
@@ -40,6 +40,7 @@ describe('calculateBonoBodasOro', () => {
     expect(r.aplica).toBe(true);
     expect(r.montoPorConyuge).toBe(241147);
     expect(r.montoTotal).toBe(482295);
+    expect(bonoBodasOroToResults(r).slice(1, 3).map((row) => row.value)).toEqual([241148, 241147]);
     expect(r.montoVigenteDesde).toBe('2026-10-01');
   });
 
@@ -98,16 +99,17 @@ describe('calculateBonoBodasOro', () => {
     expect(r.motivosNoAplica.some((m) => m.includes('residencia'))).toBe(true);
   });
 
-  it('viudez dentro del plazo: aplica y puede optar a la parte del cónyuge', () => {
+  it('viudez dentro del plazo: solo corresponde la cuota propia', () => {
     const r = calculateBonoBodasOro({
       ...baseInput,
       situacionConyuges: 'viudez-en-plazo',
+      convivenSinSeparacion: false,
       fecha: new Date('2026-10-01T12:00:00'),
     });
     expect(r.aplica).toBe(true);
-    expect(r.montoTotal).toBe(482295);
-    expect(r.montoPorConyuge).toBe(241147);
-    expect(r.parteConyugeFallecido).toBe(241147);
+    expect(r.montoTotal).toBe(241147);
+    expect(r.parteConyugeFallecido).toBe(0);
+    expect(bonoBodasOroToResults(r)[0].note?.text).toContain('241.148');
   });
 
   it('viudez fuera del plazo: no aplica', () => {
@@ -132,4 +134,16 @@ describe('calculateBonoBodasOro', () => {
     expect(r.aplica).toBe(false);
     expect(r.motivosNoAplica.length).toBeGreaterThanOrEqual(3);
   });
+});
+
+it('cuenta años cumplidos sin anticipar aniversarios', () => {
+  expect(calculateBonoBodasOro({ ...baseInput, anosMatrimonio: 49.9 }).aplica).toBe(false);
+  expect(calculateBonoBodasOro({ ...baseInput, anosMatrimonio: 50.9 }).aplica).toBe(true);
+});
+
+it('normaliza valores no finitos de anosMatrimonio', () => {
+  const calcular = (anosMatrimonio: number) =>
+    calculateBonoBodasOro({ ...baseInput, anosMatrimonio });
+  expect(calcular(NaN)).toEqual(calcular(0));
+  expect(calcular(Infinity)).toEqual(calcular(0));
 });

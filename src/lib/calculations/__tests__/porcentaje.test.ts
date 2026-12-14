@@ -316,3 +316,24 @@ describe('porcentajeToResults', () => {
     }
   });
 });
+
+describe('calculatePorcentaje — redondeo de ,5 exactos (auditoría 2026-12)', () => {
+  it('58% de 25 = 14,5 → 15 (antes 14 por coma flotante)', () => {
+    expect(calculatePorcentaje({ tipo: 'porcentaje-de', valorA: 25, porcentaje: 58 }).principal).toBe(15);
+    expect(calculatePorcentaje({ tipo: 'porcentaje-de', valorA: 50, porcentaje: 29 }).principal).toBe(15);
+  });
+
+  it('descuento y aumento redondean el ,5 exacto hacia arriba', () => {
+    // 25 × (1 − 0,34) = 16,499… → 16 antes; 25 × 66 ÷ 100 = 16,5 → 17.
+    const d = calculatePorcentaje({ tipo: 'descuento', valorA: 25, porcentaje: 34 });
+    expect(d.principal).toBe(17);
+    expect(d.principal! + d.diferencia!).toBe(25);
+    // 50 × 1,13 = 56,499… → 56 antes; 50 × 113 ÷ 100 = 56,5 → 57.
+    expect(calculatePorcentaje({ tipo: 'aumento', valorA: 50, porcentaje: 13 }).principal).toBe(57);
+  });
+
+  it('la etiqueta usa coma decimal chilena', () => {
+    const rows = porcentajeToResults(calculatePorcentaje({ tipo: 'porcentaje-de', valorA: 1000, porcentaje: 12.5 }));
+    expect(rows[0].label.startsWith('12,5% de ')).toBe(true);
+  });
+});

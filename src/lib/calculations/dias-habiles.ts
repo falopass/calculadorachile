@@ -100,7 +100,7 @@ function parseFechaISO(fecha: string | undefined): Date | null {
   const f = fecha.trim();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return null;
   const d = new Date(`${f}T00:00:00Z`);
-  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== f) return null;
+  if (Number.isNaN(d.getTime()) || d.getUTCFullYear() < 1 || d.toISOString().slice(0, 10) !== f) return null;
   return d;
 }
 
@@ -218,6 +218,7 @@ export function calculateDiasHabiles(input: DiasHabilesInput): DiasHabilesResult
     cursor.setTime(cursor.getTime() + MS_DIA);
     if (esHabil(cursor, incluirSabados)) contados += 1;
   }
+  if (cursor.getUTCFullYear() > 9999) throw new Error('La fecha resultante supera el año 9999.');
   const r = recorrerVentana(inicio, cursor, incluirSabados);
   const diasCorridos = diffDias(cursor, inicio);
   return {
