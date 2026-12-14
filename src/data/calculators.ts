@@ -3187,7 +3187,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'fotocopia_legalizada', label: 'Fotocopia legalizada / copia autorizada' },
           { value: 'mandato_escritura', label: 'Mandato general o especial (escritura pública)' },
           { value: 'empresa_en_un_dia', label: 'Firma "Tu Empresa en un Día" (FEA en notaría)' },
-          { value: 'constitucion_sociedad', label: 'Constitución o modificación de sociedad (escritura)' },
+          { value: 'constitucion_sociedad', label: 'Constitución de sociedad (escritura pública)' },
           { value: 'testamento', label: 'Testamento (abierto o cerrado)' },
           { value: 'salvoconducto_mudanza', label: 'Salvoconducto de mudanza' },
           { value: 'protocolizacion', label: 'Protocolización de documentos' },

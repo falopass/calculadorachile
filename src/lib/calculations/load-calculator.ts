@@ -485,6 +485,7 @@ export async function loadCalculationFn(
           cantidadCopias: coerceNumber(inputs.cantidadCopias, 1) || 1,
           modalidadTestamento,
           notariaAdicional: coerceBool(inputs.notariaAdicional) || undefined,
+          ufValor: values?.uf,
         });
         return costoNotariaToResults(result);
       };
