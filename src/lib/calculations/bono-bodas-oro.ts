@@ -94,9 +94,11 @@ export function calculateBonoBodasOro(input: BonoBodasOroInput): BonoBodasOroRes
   if (input.perteneceAl80Vulnerable !== true) {
     motivosNoAplica.push('Debe pertenecer al 80% más vulnerable según RSH.');
   }
-  if (situacion === 'ambos-vivos' && input.convivenSinSeparacion !== true) {
+  if (input.convivenSinSeparacion !== true) {
     motivosNoAplica.push(
-      'Los cónyuges no deben estar separados ni divorciados y deben convivir en el mismo hogar (o acreditar residencia en hogares de larga estadía).',
+      situacion === 'ambos-vivos'
+        ? 'Los cónyuges no deben estar separados ni divorciados y deben convivir en el mismo hogar (o acreditar residencia en hogares de larga estadía).'
+        : 'Al momento del fallecimiento los cónyuges no debían estar separados ni divorciados y debían acreditar convivencia (o residencia en hogar de larga estadía).',
     );
   }
   if (input.residencia4de5 !== true) {

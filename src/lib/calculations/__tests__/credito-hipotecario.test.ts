@@ -75,10 +75,11 @@ describe('calculateCreditoHipotecario', () => {
   });
 
   describe('totales y costos', () => {
-    it('debería calcular el total pagado correctamente', () => {
-      const result = calculateCreditoHipotecario(inputBase);
-      const esperado = result.dividendoMensualUF * result.plazoMeses;
-      expect(result.totalPagoUF).toBeCloseTo(esperado, 2);
+    it('debería calcular el total pagado consistente con la tabla de amortización', () => {
+      const result = calculateCreditoHipotecario({ ...inputBase, calcularTablaAmortizacion: true });
+      expect(result.totalPagoUF).toBeCloseTo(result.montoFinanciarUF + result.totalInteresesUF, 2);
+      const interesTabla = result.tablaAmortizacion!.reduce((acc, row) => acc + row.interes, 0);
+      expect(Math.abs(result.totalInteresesUF - interesTabla)).toBeLessThan(1.5);
     });
 
     it('debería calcular los intereses totales', () => {

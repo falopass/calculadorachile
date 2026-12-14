@@ -1626,7 +1626,7 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateSueldoDocente({
           tipoEmpleador: (inputs.tipoEmpleador as 'municipal' | 'particular') ?? 'municipal',
-          horasBasica: coerceNumber(inputs.horasBasica, 44),
+          horasBasica: coerceNumber(inputs.horasBasica, 0),
           horasMedia: coerceNumber(inputs.horasMedia, 0),
           tramo: (inputs.tramo ?? 'inicial') as
             | 'sin-tramo'

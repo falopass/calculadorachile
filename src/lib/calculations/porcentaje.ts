@@ -95,6 +95,17 @@ export interface PorcentajeResult {
 
 const redondeo = (n: number) => Math.round(n * 100) / 100;
 
+function roundPercentOf(base: number, pct: number): number {
+  if (!Number.isFinite(base) || !Number.isFinite(pct)) return 0;
+  // Escala el porcentaje a enteros (10^-6) para preservar los ,5 exactos en porcentajes decimales
+  // (ej. 9,2% de $375 = 34,5 exacto → 35; 16,4% descuento sobre $375 = 313,5 → 314).
+  if (Math.abs(base) <= 9_000_000_000 && Math.abs(pct) <= 1_000_000) {
+    const scaledPct = Math.round(pct * 1_000_000);
+    return Math.round((base * scaledPct) / 100_000_000);
+  }
+  return Math.round((base * pct) / 100);
+}
+
 function resolveModoOferta(modo: ModoOferta | undefined): ModoOferta {
   if (
     modo === '2x1' ||
@@ -143,9 +154,7 @@ export function calculatePorcentaje(input: PorcentajeInput): PorcentajeResult {
 
   switch (tipo) {
     case 'porcentaje-de': {
-      // a × p ÷ 100 (no a × (p/100)): 25 × 0,58 = 14,499… en coma flotante
-      // redondeaba a 14; 25 × 58 ÷ 100 = 14,5 exacto → 15.
-      return { ...base, principal: Math.round((valorA * porcentaje) / 100) };
+      return { ...base, principal: roundPercentOf(valorA, porcentaje) };
     }
 
     case 'que-porcentaje': {
@@ -210,7 +219,7 @@ export function calculatePorcentaje(input: PorcentajeInput): PorcentajeResult {
       if (modoOferta === 'segunda_unidad_50') {
         const precio = Math.max(0, Math.round(valorA));
         const pctSegunda = Math.min(Math.max(input.descuentoSegundaUnidad ?? 50, 0), 100);
-        const precioSegunda = Math.round((precio * (100 - pctSegunda)) / 100);
+        const precioSegunda = roundPercentOf(precio, 100 - pctSegunda);
         const precioNormalTotal = precio * 2;
         const totalOferta = precio + precioSegunda;
         const ahorro = precioNormalTotal - totalOferta;
@@ -284,9 +293,8 @@ export function calculatePorcentaje(input: PorcentajeInput): PorcentajeResult {
       const precio = Math.round(valorA);
       const p1 = Math.min(Math.max(porcentaje, 0), 100);
       const p2 = Math.min(Math.max(descuentoAdicional, 0), 100);
-      // precio × (100 − p) ÷ 100 evita perder los ,5 exactos por coma flotante.
-      const intermedio = Math.round((precio * (100 - p1)) / 100);
-      const final = Math.round((intermedio * (100 - p2)) / 100);
+      const intermedio = roundPercentOf(precio, 100 - p1);
+      const final = roundPercentOf(intermedio, 100 - p2);
       const ahorro = precio - final;
       return {
         ...base,
@@ -299,7 +307,7 @@ export function calculatePorcentaje(input: PorcentajeInput): PorcentajeResult {
 
     case 'aumento': {
       const precio = Math.round(valorA);
-      const final = Math.round((precio * (100 + porcentaje)) / 100);
+      const final = roundPercentOf(precio, 100 + porcentaje);
       return {
         ...base,
         principal: final,

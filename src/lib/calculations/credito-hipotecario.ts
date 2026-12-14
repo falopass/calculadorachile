@@ -418,14 +418,12 @@ export function calculateCreditoHipotecario(input: CreditoHipotecarioInput): Cre
     ahorroPrepago = montoPrepago * tasaMensual * mesesRestantes;
   }
 
-  // Totales
-  const totalPagoUF =
-    tasaMensual === 0 ? montoFinanciarUF : Math.max(montoFinanciarUF, dividendoMensualUF * plazoMeses);
-  const totalInteresesUF = totalPagoUF - montoFinanciarUF;
+  // Totales derivados de los mismos flujos exactos de la tabla de amortización
+  const totalInteresesUF = tasaMensual === 0 ? 0 : Math.max(0, sumaIntereses);
+  const totalPagoUF = montoFinanciarUF + totalInteresesUF;
   const costoTotal = totalPagoUF / montoFinanciarUF;
   void sumaSeguros;
   void sumaComisiones;
-  void sumaIntereses;
 
   // Conversiones a CLP
   const montoFinanciarCLP = montoFinanciarUF * valorUF;

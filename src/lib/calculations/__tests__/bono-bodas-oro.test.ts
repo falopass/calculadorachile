@@ -99,17 +99,29 @@ describe('calculateBonoBodasOro', () => {
     expect(r.motivosNoAplica.some((m) => m.includes('residencia'))).toBe(true);
   });
 
-  it('viudez dentro del plazo: solo corresponde la cuota propia', () => {
+  it('viudez dentro del plazo (sin separación previa): solo corresponde la cuota propia', () => {
     const r = calculateBonoBodasOro({
       ...baseInput,
       situacionConyuges: 'viudez-en-plazo',
-      convivenSinSeparacion: false,
+      convivenSinSeparacion: true,
       fecha: new Date('2026-10-01T12:00:00'),
     });
     expect(r.aplica).toBe(true);
     expect(r.montoTotal).toBe(241147);
     expect(r.parteConyugeFallecido).toBe(0);
     expect(bonoBodasOroToResults(r)[0].note?.text).toContain('241.148');
+  });
+
+  it('viudez dentro del plazo con separación anterior al fallecimiento: no aplica', () => {
+    const r = calculateBonoBodasOro({
+      ...baseInput,
+      situacionConyuges: 'viudez-en-plazo',
+      convivenSinSeparacion: false,
+      fecha: new Date('2026-10-01T12:00:00'),
+    });
+    expect(r.aplica).toBe(false);
+    expect(r.montoTotal).toBe(0);
+    expect(r.motivosNoAplica.some((m) => m.includes('separados'))).toBe(true);
   });
 
   it('viudez fuera del plazo: no aplica', () => {
