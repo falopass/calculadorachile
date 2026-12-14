@@ -454,14 +454,36 @@ export async function loadCalculationFn(
     }
 
     case 'costo-notaria': {
-      const { calculateCostoNotaria, costoNotariaToResults } = await import('./costo-notaria');
+      const {
+        calculateCostoNotaria,
+        costoNotariaToResults,
+        TIPOS_CON_MONTO_OPCIONAL,
+      } = await import('./costo-notaria');
+      const opcionalSet = new Set<string>(TIPOS_CON_MONTO_OPCIONAL);
       return (inputs) => {
+        const tipo = (inputs.tipo || 'compraventa') as import('./costo-notaria').TipoTramiteNotaria;
+        const monto = opcionalSet.has(tipo)
+          ? coerceNumber(inputs.montoDocumento, 0)
+          : coerceNumber(inputs.valorPropiedad, 0);
+        const zona = (inputs.zona === 'regiones' ? 'regiones' : 'santiago') as import('./costo-notaria').ZonaNotaria;
+        const zonaConservador = (
+          inputs.zonaConservador === 'otras_regiones'
+            ? 'otras_regiones'
+            : inputs.zonaConservador === 'stgo_valpo_vina_sanmiguel'
+              ? 'stgo_valpo_vina_sanmiguel'
+              : undefined
+        ) as import('./costo-notaria').ZonaConservador | undefined;
+        const modalidadTestamento = (
+          inputs.modalidadTestamento === 'cerrado' ? 'cerrado' : 'abierto'
+        ) as import('./costo-notaria').ModalidadTestamento;
         const result = calculateCostoNotaria({
-          valorPropiedad: coerceNumber(inputs.valorPropiedad),
-          tipo: (inputs.tipo || 'compraventa') as import('./costo-notaria').TipoTramiteNotaria,
-          zona: (inputs.zona === 'regiones' ? 'regiones' : 'santiago') as import('./costo-notaria').ZonaNotaria,
+          valorPropiedad: monto,
+          tipo,
+          zona,
+          zonaConservador,
           tasacionFiscal: coerceNumber(inputs.tasacionFiscal, 0) || undefined,
           cantidadCopias: coerceNumber(inputs.cantidadCopias, 1) || 1,
+          modalidadTestamento,
           notariaAdicional: coerceBool(inputs.notariaAdicional) || undefined,
         });
         return costoNotariaToResults(result);

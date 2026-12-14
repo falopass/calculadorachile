@@ -3144,9 +3144,14 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         note: 'Arancel Registro Civil $39.240 (D.E. 690/2026) + impuesto municipal 1,5%',
       },
       {
+        name: 'BCN — Decreto Exento N° 11 (2019)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1129384',
+        note: 'Tarifa oficial 0,26 UF por acto de suscripción en Tu Empresa en un Día',
+      },
+      {
         name: 'Conservador de Bienes Raíces de Santiago',
         url: 'https://conservador.cl/portal/inscripcion_propiedad',
-        note: 'Inscripción 0,2% con tope $264.200 sobre $128.000.000',
+        note: 'Inscripción 0,2% con tope $264.200 (incluye copia) sobre $128.000.000',
       },
     ],
     keywords: [
@@ -3193,29 +3198,45 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'valorPropiedad',
-        label: 'Monto de la operación (precio, capital o cuantía)',
+        label: 'Monto de la operación (precio, crédito o capital)',
         type: 'number',
         unit: 'CLP',
         placeholder: '$100.000.000 (casa) · $8.000.000 (auto)',
+        required: true,
+        min: 1,
+        visibleWhen: {
+          inputId: 'tipo',
+          value: [
+            'compraventa',
+            'traspaso_vehiculo',
+            'hipoteca',
+            'donacion',
+            'constitucion_sociedad',
+          ],
+        },
+        tooltip:
+          'Obligatorio para calcular recargos proporcionales, Conservador de Bienes Raíces/Comercio e impuestos (timbres o 1,5% vehicular).',
+      },
+      {
+        id: 'montoDocumento',
+        label: 'Monto del documento (opcional)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$2.000.000 (finiquito) · $500.000 (arriendo)',
         required: false,
         allowZero: true,
         min: 0,
         visibleWhen: {
           inputId: 'tipo',
           value: [
-            'compraventa',
-            'traspaso_vehiculo',
             'finiquito',
-            'hipoteca',
-            'donacion',
-            'promesa_compraventa',
             'contrato_arriendo',
             'autorizacion_firma',
-            'constitucion_sociedad',
+            'promesa_compraventa',
           ],
         },
         tooltip:
-          'En casa o hipoteca ingresa el precio/crédito; en vehículo el precio de venta; en finiquito, arriendo o firma privada, el monto del documento (opcional).',
+          'Opcional: determina el tramo del Decreto 587 art. 1° N° 5 ($500 a $3.000). Si el documento no tiene cuantía, déjalo vacío.',
       },
       {
         id: 'tasacionFiscal',
@@ -3231,21 +3252,52 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'El impuesto municipal del 1,5% se aplica sobre el mayor valor entre el precio de venta y la tasación fiscal del SII.',
       },
       {
+        id: 'modalidadTestamento',
+        label: 'Modalidad de testamento',
+        type: 'select',
+        required: true,
+        defaultValue: 'abierto',
+        options: [
+          { value: 'abierto', label: 'Testamento abierto (arancel oficial $7.500 + carillas)' },
+          { value: 'cerrado', label: 'Testamento cerrado (arancel oficial $10.000 + carillas)' },
+        ],
+        visibleWhen: { inputId: 'tipo', value: 'testamento' },
+        tooltip:
+          'El Decreto Exento N° 587 art. 1° N° 3 fija $7.500 para testamento abierto y $10.000 para testamento cerrado (se duplica fuera de oficina).',
+      },
+      {
         id: 'zona',
-        label: 'Ubicación de la notaría / Conservador',
+        label: 'Ubicación de la notaría (Decreto 587)',
         type: 'select',
         required: false,
         defaultValue: 'santiago',
         options: [
-          { value: 'santiago', label: 'Santiago (y CBR Stgo / Valparaíso / Viña / San Miguel)' },
-          { value: 'regiones', label: 'Otras regiones de Chile (recargo legal regiones)' },
+          { value: 'santiago', label: 'Santiago (recargo 1‰)' },
+          { value: 'regiones', label: 'Fuera de Santiago — incluye Valparaíso, Viña y regiones (recargo 2‰)' },
         ],
         visibleWhen: {
           inputId: 'tipo',
           value: ['compraventa', 'hipoteca', 'donacion', 'constitucion_sociedad', 'visita_domicilio'],
         },
         tooltip:
-          'El Decreto 587 fija el doble de recargo en escrituras fuera de Santiago (2‰ vs 1‰), y el Decreto 588 fija 0,3% en Conservadores fuera de Santiago, Valparaíso, Viña y San Miguel.',
+          'El Decreto Exento N° 587 aplica recargo del 1‰ en Santiago y del 2‰ (duplo) en todas las notarías fuera de Santiago.',
+      },
+      {
+        id: 'zonaConservador',
+        label: 'Jurisdicción del Conservador (Decreto 588)',
+        type: 'select',
+        required: false,
+        defaultValue: 'stgo_valpo_vina_sanmiguel',
+        options: [
+          { value: 'stgo_valpo_vina_sanmiguel', label: 'Santiago, Valparaíso, Viña del Mar o San Miguel (0,2%)' },
+          { value: 'otras_regiones', label: 'Otros Conservadores de regiones (0,3%)' },
+        ],
+        visibleWhen: {
+          inputId: 'tipo',
+          value: ['compraventa', 'hipoteca', 'donacion', 'constitucion_sociedad'],
+        },
+        tooltip:
+          'El Decreto Exento N° 588 fija 0,2% (tope $258.000; $264.200 con copia) en Santiago, Valparaíso, Viña del Mar y San Miguel, y 0,3% (tope $386.000) en los demás Conservadores.',
       },
       {
         id: 'cantidadCopias',
@@ -3300,7 +3352,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué trámites notariales tienen alternativa gratuita oficial en Chile?',
         answer:
-          'Finiquito laboral y carta de renuncia ($0 en Mi DT con ClaveÚnica), salvoconducto de mudanza ($0 en Comisaría Virtual), carta poder para pensiones o asignación familiar ($0 por ley en notaría, D.E. 587 art. 1° N° 9), constitución de sociedad en Tu Empresa en un Día ($0 con FEA propia o $12.000 firma en notaría), y más de 200 gestiones eliminadas por la Ley 21.582 ("Chao Notarios").',
+          'Finiquito laboral y carta de renuncia ($0 en Mi DT con ClaveÚnica), salvoconducto de mudanza ($0 en Comisaría Virtual), carta poder para pensiones o asignación familiar ($0 por ley en notaría, D.E. 587 art. 1° N° 9), constitución de sociedad en Tu Empresa en un Día ($0 con FEA propia o 0,26 UF por acto ante notario según Decreto Exento N° 11/2019), y más de 200 gestiones eliminadas por la Ley 21.582 ("Chao Notarios").',
       },
     ],
   },

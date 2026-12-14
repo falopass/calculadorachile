@@ -11,6 +11,7 @@
 import React from 'react';
 import Link from 'next/link';
 import {
+  BCN_DECRETO_11_2019_URL,
   BCN_DECRETO_587_URL,
   BCN_DECRETO_588_URL,
   BCN_LEY_21582_URL,
@@ -247,8 +248,18 @@ export default function NotariaArancelTable() {
             >
               finiquitos y renuncias gratis en Mi DT
             </Link>
-            , obtener salvoconductos gratis en Comisaría Virtual y transferir autos directo en el
-            Registro Civil por $9.610 + inscripción e impuesto.
+            , obtener salvoconductos gratis en Comisaría Virtual, transferir autos directo en el
+            Registro Civil por $9.610 + inscripción e impuesto y suscribir sociedades en Tu Empresa
+            en un Día con arancel regulado de 0,26 UF por acto (
+            <a
+              href={BCN_DECRETO_11_2019_URL}
+              target="_blank"
+              rel="noopener"
+              className="font-medium text-[var(--color-primary-600)] hover:underline"
+            >
+              Decreto Exento N° 11/2019
+            </a>
+            , o $0 con FEA propia).
           </li>
           <li>
             <strong className="text-[var(--foreground)]">Cartel visible y reclamos:</strong> toda

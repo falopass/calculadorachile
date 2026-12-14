@@ -2,7 +2,8 @@
 // Tests de calculadora de costos de notaría Chile 2026
 // ----------------------------------------------
 // Verifica aranceles oficiales Decreto Exento N° 587 (notarios),
-// Decreto Exento N° 588 (CBR), Decreto Exento N° 690/2026 (SRCeI),
+// Decreto Exento N° 588 (CBR y Registro de Comercio), Decreto Exento N° 11/2019
+// (Tu Empresa en un Día), Decreto Exento N° 690/2026 (SRCeI),
 // DL 3.063 (1,5% vehículos) y DL 3.475 (timbres hipoteca).
 // ============================================
 
@@ -35,6 +36,19 @@ describe('calculateCostoNotaria', () => {
       expect(r.costoTotal).toBe(r.costoNotarial + r.derechosRegistrales);
     });
 
+    it('soporta combinación Valparaíso / Viña del Mar (notaría regional 2‰ + CBR 0,2%)', () => {
+      const r = calculateCostoNotaria({
+        valorPropiedad: 100_000_000,
+        tipo: 'compraventa',
+        zona: 'regiones',
+        zonaConservador: 'stgo_valpo_vina_sanmiguel',
+      });
+      // Notaría fuera de Santiago (2‰): $2.500 + $200.000 + $3.000 = $205.500
+      expect(r.arancelOficialNotaria).toBe(205_500);
+      // CBR Valparaíso / Viña del Mar (0,2%, D.E. 588 art. 1° N° 1): $2.000 + $200.000 = $202.000
+      expect(r.derechosRegistrales).toBe(202_000);
+    });
+
     it('aplica duplo (2‰) en regiones y tope legal de $128.000.000 en notaría y CBR', () => {
       const stgo = calculateCostoNotaria({
         valorPropiedad: 250_000_000,
@@ -45,6 +59,7 @@ describe('calculateCostoNotaria', () => {
         valorPropiedad: 250_000_000,
         tipo: 'compraventa',
         zona: 'regiones',
+        zonaConservador: 'otras_regiones',
       });
       // Tope $128M: Santiago $2.500 + $128.000 + $3.000 = $133.500; Regiones $2.500 + $256.000 + $3.000 = $261.500
       expect(stgo.arancelOficialNotaria).toBe(133_500);
@@ -61,6 +76,12 @@ describe('calculateCostoNotaria', () => {
         tipo: 'compraventa',
       });
       expect(r.impuestoTimbres).toBe(0);
+    });
+
+    it('marca montoFaltante cuando un trámite dependiente de cuantía recibe monto 0', () => {
+      const r = calculateCostoNotaria({ valorPropiedad: 0, tipo: 'hipoteca' });
+      expect(r.montoFaltante).toBe(true);
+      expect(costoNotariaToResults(r)[0].partial).toBe(true);
     });
   });
 
@@ -103,6 +124,44 @@ describe('calculateCostoNotaria', () => {
       expect(alto.impuestoTimbres).toBe(0);
       expect(alto.alternativaEconomica?.costoEstimado).toBe(0);
     });
+
+    it('ignora notariaAdicional si quedó activado desde otro trámite', () => {
+      const sin = calculateCostoNotaria({ valorPropiedad: 2_000_000, tipo: 'finiquito' });
+      const con = calculateCostoNotaria({
+        valorPropiedad: 2_000_000,
+        tipo: 'finiquito',
+        notariaAdicional: true,
+      });
+      expect(con.notariaAdicional).toBe(false);
+      expect(con.costoNotarial).toBe(sin.costoNotarial);
+      expect(con.costoTotal).toBe(sin.costoTotal);
+    });
+  });
+
+  describe('sociedades y Tu Empresa en un Día', () => {
+    it('Tu Empresa en un Día usa 0,26 UF por acto según Decreto Exento N° 11/2019', () => {
+      const r = calculateCostoNotaria({
+        tipo: 'empresa_en_un_dia',
+        ufValor: 40_000,
+      });
+      expect(r.arancelOficialNotaria).toBe(10_400);
+      expect(r.baseLegal).toContain('Decreto Exento N° 11/2019');
+      expect(r.baseLegalUrl).toContain('idNorma=1129384');
+    });
+
+    it('constitución de sociedad por escritura incluye inscripción del extracto en Registro de Comercio (D.E. 588)', () => {
+      const r = calculateCostoNotaria({
+        valorPropiedad: 10_000_000,
+        tipo: 'constitucion_sociedad',
+        zona: 'santiago',
+        zonaConservador: 'stgo_valpo_vina_sanmiguel',
+        ufValor: 40_000,
+      });
+      // Registro de Comercio D.E. 588: $2.000 + 0,2% × $10M = $22.000
+      expect(r.derechosRegistrales).toBe(22_000);
+      expect(r.costoTotal).toBe(r.costoNotarial + 22_000);
+      expect(r.alternativaEconomica?.costoEstimado).toBe(10_400);
+    });
   });
 
   describe('mutuo hipotecario y donación', () => {
@@ -119,7 +178,17 @@ describe('calculateCostoNotaria', () => {
     });
   });
 
-  describe('trámites diarios, laborales y familiares', () => {
+  describe('testamento y trámites diarios', () => {
+    it('distingue arancel oficial de testamento abierto ($7.500 + carillas) y cerrado ($10.000 + carillas)', () => {
+      const abierto = calculateCostoNotaria({ tipo: 'testamento', modalidadTestamento: 'abierto' });
+      const cerrado = calculateCostoNotaria({ tipo: 'testamento', modalidadTestamento: 'cerrado' });
+      expect(abierto.arancelOficialNotaria).toBe(8_700);
+      expect(cerrado.arancelOficialNotaria).toBe(11_200);
+      expect(cerrado.costoNotarial).toBeGreaterThan(abierto.costoNotarial);
+      expect(abierto.derechosRegistrales).toBe(0);
+      expect(cerrado.derechosRegistrales).toBe(0);
+    });
+
     it('autorización de viaje de menor tiene arancel oficial $1.500 y rango real $6.000–$11.000', () => {
       const r = calculateCostoNotaria({ tipo: 'autorizacion_viaje_menor' });
       expect(r.arancelOficialNotaria).toBe(1_500);
@@ -140,13 +209,6 @@ describe('calculateCostoNotaria', () => {
       expect(r.derechosRegistrales).toBe(0);
     });
 
-    it('testamento no cobra CBR ni impuesto de timbres y cita arancel oficial $7.500 + carillas', () => {
-      const r = calculateCostoNotaria({ valorPropiedad: 0, tipo: 'testamento' });
-      expect(r.arancelOficialNotaria).toBe(8_700);
-      expect(r.derechosRegistrales).toBe(0);
-      expect(r.impuestoTimbres).toBe(0);
-    });
-
     it('cubre todos los 20 trámites del catálogo y produce filas válidas en costoNotariaToResults', () => {
       expect(TRAMITES_NOTARIA_CATALOGO).toHaveLength(20);
       for (const item of TRAMITES_NOTARIA_CATALOGO) {
@@ -163,13 +225,14 @@ describe('calculateCostoNotaria', () => {
     });
   });
 
-  it('notariaAdicional aplica recargo sobre el honorario notarial', () => {
+  it('notariaAdicional aplica recargo sobre el honorario notarial en trámites que lo admiten', () => {
     const sin = calculateCostoNotaria({ valorPropiedad: 100_000_000, tipo: 'compraventa' });
     const con = calculateCostoNotaria({
       valorPropiedad: 100_000_000,
       tipo: 'compraventa',
       notariaAdicional: true,
     });
+    expect(con.notariaAdicional).toBe(true);
     expect(con.costoNotarial).toBeGreaterThan(sin.costoNotarial);
   });
 });

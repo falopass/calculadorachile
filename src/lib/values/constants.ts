@@ -1725,6 +1725,8 @@ export const ARANCEL_NOTARIOS = {
   protocolizacion_clp: 2_000,
   /** Diligencia del notario fuera de oficina (D.E. 587 art. 1° N° 15 y N° 23). */
   diligencia_fuera_oficina_clp: 5_000,
+  /** Suscripción ante notario en Tu Empresa en un Día (D.E. 11/2019 Economía, por acto). */
+  empresa_en_un_dia_suscripcion_uf: 0.26,
   /** Conservador de Bienes Raíces (D.E. 588 art. 1° N° 1). */
   derechos_registrales_base_clp: 2_000,
   derechos_registrales_tasa: 0.2,

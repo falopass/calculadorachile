@@ -2,13 +2,14 @@
 // Calculadora Integral de Costos de Notaría en Chile (2026)
 // ----------------------------------------------
 // Arancel oficial máximo: Decreto Exento N° 587 (03-12-1998, mod. D.E. 201/2020)
-// Conservadores de Bienes Raíces: Decreto Exento N° 588 (03-12-1998, mod. D.E. 200/2020)
+// Conservadores de Bienes Raíces y de Comercio: Decreto Exento N° 588 (03-12-1998, mod. D.E. 200/2020)
+// Firma Tu Empresa en un Día: Decreto Exento N° 11/2019 Ministerio de Economía (0,26 UF por acto)
 // Transferencia vehicular: DL 3.063 / D.S. 2.385 art. 41 N° 7 (1,5%) + D.E. 690/2026 SRCeI
 // Timbres y estampillas: DL 3.475 (exención compraventa art. 24 N° 6; mutuo 0,8% art. 1 N° 3)
 // Referencias de mercado: aranceles públicos 2026 publicados bajo Ley 21.772 (Art. 401 bis N° 4 COT)
 // ============================================
 
-import { ARANCEL_NOTARIOS } from '@/lib/values/constants';
+import { ARANCEL_NOTARIOS, UF } from '@/lib/values/constants';
 import {
   ARANCEL_CAV_2026,
   ARANCEL_DECLARACION_CONSENSUAL_2026,
@@ -22,17 +23,23 @@ export const BCN_DECRETO_587_URL =
   'https://www.bcn.cl/leychile/navegar?idNorma=127917';
 export const BCN_DECRETO_588_URL =
   'https://www.bcn.cl/leychile/navegar?idNorma=127921';
+export const BCN_DECRETO_11_2019_URL =
+  'https://www.bcn.cl/leychile/navegar?idNorma=1129384';
 export const BCN_LEY_21772_URL =
   'https://www.bcn.cl/leychile/navegar?idNorma=1217156';
 export const BCN_LEY_21582_URL =
   'https://www.bcn.cl/leychile/navegar?idNorma=1194022';
 export const CHILEATIENDE_TRANSFERENCIA_URL =
   'https://www.chileatiende.gob.cl/fichas/3409-transferencia-de-dominio-de-vehiculos-motorizados';
+export const CHILEATIENDE_REGISTRO_COMERCIO_URL =
+  'https://www.chileatiende.gob.cl/fichas/6801-inscripcion-de-extracto-de-sociedad-en-el-registro-de-comercio';
 export const CBRS_INSCRIPCION_URL =
   'https://conservador.cl/portal/inscripcion_propiedad';
 export const MI_DT_URL = 'https://midt.dirtrab.cl/';
 
 export type ZonaNotaria = 'santiago' | 'regiones';
+export type ZonaConservador = 'stgo_valpo_vina_sanmiguel' | 'otras_regiones';
+export type ModalidadTestamento = 'abierto' | 'cerrado';
 
 export type TipoTramiteNotaria =
   | 'compraventa'
@@ -55,6 +62,35 @@ export type TipoTramiteNotaria =
   | 'salvoconducto_mudanza'
   | 'protocolizacion'
   | 'visita_domicilio';
+
+/** Trámites cuyo total requiere obligatoriamente un monto/cuantía positiva. */
+export const TIPOS_CON_MONTO_REQUERIDO: readonly TipoTramiteNotaria[] = [
+  'compraventa',
+  'traspaso_vehiculo',
+  'hipoteca',
+  'donacion',
+  'constitucion_sociedad',
+] as const;
+
+/** Trámites privados donde el monto es opcional (sin monto se aplica tramo base o sin cuantía). */
+export const TIPOS_CON_MONTO_OPCIONAL: readonly TipoTramiteNotaria[] = [
+  'finiquito',
+  'contrato_arriendo',
+  'autorizacion_firma',
+  'promesa_compraventa',
+] as const;
+
+/** Únicos trámites que admiten el recargo opcional `notariaAdicional` (15%). */
+export const TIPOS_CON_RECARGO_ADICIONAL: readonly TipoTramiteNotaria[] = [
+  'compraventa',
+  'hipoteca',
+  'donacion',
+  'promesa_compraventa',
+  'constitucion_sociedad',
+] as const;
+
+const RECARGO_ADICIONAL_SET = new Set<TipoTramiteNotaria>(TIPOS_CON_RECARGO_ADICIONAL);
+const MONTO_REQUERIDO_SET = new Set<TipoTramiteNotaria>(TIPOS_CON_MONTO_REQUERIDO);
 
 export interface TramiteNotariaCatalogoItem {
   id: TipoTramiteNotaria;
@@ -79,12 +115,12 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Inmuebles',
     nombre: 'Compraventa de casa o inmueble (escritura pública)',
     arancelOficialResumen: '$2.500 + 1‰ Stgo / 2‰ regiones (tope $128M) + carillas',
-    articuloDecreto587: 'Art. 1° N° 1 y Art. 2°',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 1 y Art. 2°',
     rangoMercadoChile2026: '$130.000 – $350.000+ (según cuantía, redacción e instrucciones)',
     mercadoMin: 130_000,
     mercadoRef: 180_000,
     mercadoMax: 350_000,
-    otrosCobros: 'CBR: 0,2% (tope $264.200 Stgo/Valpo/Viña/San Miguel) o 0,3% (tope $386.000 regiones). Exenta de timbres.',
+    otrosCobros: 'CBR (D.E. 588): 0,2% (tope $258.000 / $264.200 c/copia en Stgo, Valpo, Viña y San Miguel) o 0,3% (tope $386.000 otras regiones). Exenta de timbres.',
     alternativaEconomica: 'Cotizar en 2–3 notarías (el CBR es fijo por comuna).',
     usaMonto: true,
     usaZona: true,
@@ -95,7 +131,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Vehículos',
     nombre: 'Traspaso / compraventa de vehículo usado',
     arancelOficialResumen: '$2.500 + 1‰ sobre tasación SII (tope oficial $10.000)',
-    articuloDecreto587: 'Art. 1° N° 11',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 11',
     rangoMercadoChile2026: '$20.000 – $60.000 (solo gestión notarial)',
     mercadoMin: 20_000,
     mercadoRef: 33_000,
@@ -111,7 +147,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Laboral',
     nombre: 'Firma / ratificación de finiquito laboral',
     arancelOficialResumen: '$500 a $3.000 según monto (tope $3.000 sobre $500.000)',
-    articuloDecreto587: 'Art. 1° N° 5',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 5',
     rangoMercadoChile2026: '$3.000 – $5.000 (hasta $7.000 con custodia)',
     mercadoMin: 3_000,
     mercadoRef: 4_000,
@@ -127,12 +163,12 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Inmuebles',
     nombre: 'Mutuo hipotecario / Hipoteca de vivienda',
     arancelOficialResumen: '$2.500 + 1‰ Stgo / 2‰ regiones (tope $128M) + carillas',
-    articuloDecreto587: 'Art. 1° N° 1 y Art. 2°',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 1 y Art. 2°',
     rangoMercadoChile2026: '$140.000 – $350.000+ (escritura + copias)',
     mercadoMin: 140_000,
     mercadoRef: 200_000,
     mercadoMax: 350_000,
-    otrosCobros: 'CBR 0,2%–0,3% (tope $264.200/$386.000) + Impuesto de Timbres DL 3.475 (0,066%/mes, tope 0,8%).',
+    otrosCobros: 'CBR 0,2%–0,3% (D.E. 588) + Impuesto de Timbres DL 3.475 (0,066%/mes, tope 0,8%).',
     alternativaEconomica: 'Revisar exención DFL 2 o rebaja de timbres en refinanciamiento (Ley 21.236).',
     usaMonto: true,
     usaZona: true,
@@ -143,12 +179,12 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Inmuebles',
     nombre: 'Donación de inmueble (escritura pública)',
     arancelOficialResumen: '$2.500 + 1‰ Stgo / 2‰ regiones (tope $128M) + carillas',
-    articuloDecreto587: 'Art. 1° N° 1 y Art. 2°',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 1 y Art. 2°',
     rangoMercadoChile2026: '$130.000 – $300.000+ (requiere insinuación judicial previa)',
     mercadoMin: 130_000,
     mercadoRef: 180_000,
     mercadoMax: 300_000,
-    otrosCobros: 'CBR 0,2%–0,3%. Sin impuesto de timbres (puede aplicar Ley 16.271 de Herencias y Donaciones).',
+    otrosCobros: 'CBR 0,2%–0,3% (D.E. 588). Sin timbres (puede aplicar Ley 16.271 de Herencias y Donaciones).',
     alternativaEconomica: 'Evaluar tramos exentos por parentesco en Ley 16.271 antes de escriturar.',
     usaMonto: true,
     usaZona: true,
@@ -159,7 +195,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Inmuebles',
     nombre: 'Promesa de compraventa de inmueble',
     arancelOficialResumen: '$2.500 escritura (exenta de recargo 1‰) o hasta $3.000 privada',
-    articuloDecreto587: 'Art. 1° N° 1 inc. 2 / N° 5',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 1 inc. 2 / N° 5',
     rangoMercadoChile2026: '$30.000 – $40.000 (privada) · $60.000 – $150.000 (escritura pública)',
     mercadoMin: 30_000,
     mercadoRef: 60_000,
@@ -175,7 +211,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Trámites diarios',
     nombre: 'Contrato de arriendo (autorización de firmas)',
     arancelOficialResumen: '$500 a $3.000 según cuantía (cualquiera sea el N° de firmas)',
-    articuloDecreto587: 'Art. 1° N° 5',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 5',
     rangoMercadoChile2026: '$10.000 – $25.000 (habitacional/comercial; +$2.000 aval)',
     mercadoMin: 10_000,
     mercadoRef: 14_000,
@@ -191,7 +227,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Trámites diarios',
     nombre: 'Autorización de viaje de menor al extranjero',
     arancelOficialResumen: '$1.500 (incluye 3 copias del documento)',
-    articuloDecreto587: 'Art. 1° N° 8',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 8',
     rangoMercadoChile2026: '$6.000 – $11.000 (1 o ambos padres, con FEA)',
     mercadoMin: 6_000,
     mercadoRef: 8_500,
@@ -207,7 +243,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Trámites diarios',
     nombre: 'Declaración jurada simple',
     arancelOficialResumen: '$500 (con una o más firmas)',
-    articuloDecreto587: 'Art. 1° N° 10',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 10',
     rangoMercadoChile2026: '$3.000 – $6.500 ($6.000–$10.000 con testigos o redacción)',
     mercadoMin: 3_000,
     mercadoRef: 4_000,
@@ -223,7 +259,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Trámites diarios',
     nombre: 'Autorización de firma en documento privado',
     arancelOficialResumen: '$800 sin cuantía · $500 a $3.000 con cuantía',
-    articuloDecreto587: 'Art. 1° N° 5',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 5',
     rangoMercadoChile2026: '$2.000 – $6.000 persona natural (hasta $14.000 contratos con monto alto)',
     mercadoMin: 2_000,
     mercadoRef: 3_500,
@@ -239,7 +275,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Trámites diarios',
     nombre: 'Carta poder simple (o poder compra/venta vehículo)',
     arancelOficialResumen: '$800 ($0 GRATIS para pensiones, montepío y asignación familiar)',
-    articuloDecreto587: 'Art. 1° N° 9',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 9',
     rangoMercadoChile2026: '$4.000 – $8.000 simple · $10.000 – $17.000 poder vehículo',
     mercadoMin: 4_000,
     mercadoRef: 6_000,
@@ -255,7 +291,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Laboral',
     nombre: 'Carta de renuncia laboral voluntaria',
     arancelOficialResumen: '$800 (acto sin apreciación pecuniaria)',
-    articuloDecreto587: 'Art. 1° N° 5 inc. final',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 5 inc. final',
     rangoMercadoChile2026: '$3.000 – $6.500 (2 a 3 ejemplares)',
     mercadoMin: 3_000,
     mercadoRef: 4_000,
@@ -271,7 +307,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Trámites diarios',
     nombre: 'Fotocopia legalizada / copia autorizada',
     arancelOficialResumen: '$500 por documento / copia',
-    articuloDecreto587: 'Art. 1° N° 13 y N° 18',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 13 y N° 18',
     rangoMercadoChile2026: '$1.000 – $2.500 por carilla/hoja',
     mercadoMin: 1_000,
     mercadoRef: 1_500,
@@ -287,7 +323,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Empresas y familia',
     nombre: 'Mandato general o especial (escritura pública)',
     arancelOficialResumen: '$5.000 ($2.500 base + $2.500 recargo único) + carillaje',
-    articuloDecreto587: 'Art. 1° N° 1 inc. 4 y Art. 2°',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 1 inc. 4 y Art. 2°',
     rangoMercadoChile2026: '$20.000 – $70.000 (judicial desde $20.000; general $35.000–$70.000)',
     mercadoMin: 20_000,
     mercadoRef: 40_000,
@@ -301,15 +337,15 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
   {
     id: 'empresa_en_un_dia',
     categoria: 'Empresas y familia',
-    nombre: 'Firma "Tu Empresa en un Día" (FEA en notaría)',
-    arancelOficialResumen: 'Arancel convencional / autorización firma electrónica',
-    articuloDecreto587: 'Ley 20.659 / Art. 401 bis COT',
-    rangoMercadoChile2026: '$12.000 por firma (estándar publicado en notarías RM y regiones)',
+    nombre: 'Firma "Tu Empresa en un Día" (suscripción ante notario)',
+    arancelOficialResumen: '0,26 UF por acto (sin importar N° de comparecientes) · +0,18 UF revisión doc. si procede',
+    articuloDecreto587: 'Decreto Exento N° 11/2019 (Economía)',
+    rangoMercadoChile2026: '0,26 UF oficial (~$10.000–$12.000 por acto en notarías RM y regiones)',
     mercadoMin: 10_000,
     mercadoRef: 12_000,
     mercadoMax: 15_000,
-    otrosCobros: 'Inscripción en Registro de Empresas y Sociedades (RES): $0.',
-    alternativaEconomica: 'Si tienes Firma Electrónica Avanzada (FEA) propia, puedes firmar gratis en tuempresaenundia.cl.',
+    otrosCobros: 'Inscripción en Registro de Empresas y Sociedades (RES): $0. Revisión/incorporación de documentos aparte si procede (0,18 UF / 0,07 UF).',
+    alternativaEconomica: 'Con Firma Electrónica Avanzada (FEA) propia firmas gratis ($0) en tuempresaenundia.cl.',
     usaMonto: false,
     usaZona: false,
     usaCopias: false,
@@ -319,13 +355,13 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Empresas y familia',
     nombre: 'Constitución o modificación de sociedad (escritura pública)',
     arancelOficialResumen: '$2.500 + 1‰ Stgo / 2‰ regiones sobre capital (tope $128M) + carillas',
-    articuloDecreto587: 'Art. 1° N° 1 y Art. 2°',
-    rangoMercadoChile2026: '$120.000 – $250.000+ (escritura + extracto)',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 1 + D.E. 588 (Reg. Comercio)',
+    rangoMercadoChile2026: '$120.000 – $250.000+ (escritura + extracto notarial)',
     mercadoMin: 120_000,
     mercadoRef: 150_000,
     mercadoMax: 250_000,
-    otrosCobros: 'Inscripción Registro de Comercio (CBR) + publicación Diario Oficial (gratis si capital < 5.000 UF).',
-    alternativaEconomica: 'Constituir en Tu Empresa en un Día (tuempresaenundia.cl): solo $12.000 de firma en notaría o $0 con FEA.',
+    otrosCobros: 'Inscripción extracto en Registro de Comercio (CBR, D.E. 588: 0,2% Stgo/Valpo/Viña/San Miguel o 0,3% otras regiones) + Diario Oficial ($0 si capital < 5.000 UF).',
+    alternativaEconomica: 'Tu Empresa en un Día (Ley 20.659): inscripción $0 y suscripción ante notario de solo 0,26 UF (~$10.000–$12.000; $0 con FEA).',
     usaMonto: true,
     usaZona: true,
     usaCopias: false,
@@ -335,11 +371,11 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Empresas y familia',
     nombre: 'Testamento (abierto o cerrado)',
     arancelOficialResumen: '$7.500 abierto · $10.000 cerrado (+ carillaje; duplo a domicilio)',
-    articuloDecreto587: 'Art. 1° N° 3',
-    rangoMercadoChile2026: '$35.000 (con minuta) · $100.000 – $150.000 (abierto/cerrado sin minuta)',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 3',
+    rangoMercadoChile2026: '$35.000 – $135.000 abierto · $100.000 – $180.000 cerrado',
     mercadoMin: 35_000,
     mercadoRef: 100_000,
-    mercadoMax: 150_000,
+    mercadoMax: 180_000,
     otrosCobros: 'Inscripción en Registro Nacional de Testamentos (SRCeI). Sin impuesto de timbres.',
     alternativaEconomica: 'Llevar minuta preparada por abogado reduce el valor de la escritura en notaría.',
     usaMonto: false,
@@ -351,7 +387,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Trámites diarios',
     nombre: 'Salvoconducto de mudanza',
     arancelOficialResumen: '$500 – $800 (declaración / autorización simple)',
-    articuloDecreto587: 'Art. 1° N° 5 / N° 10',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 5 / N° 10',
     rangoMercadoChile2026: '$3.000 – $5.000',
     mercadoMin: 3_000,
     mercadoRef: 3_500,
@@ -367,7 +403,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Empresas y familia',
     nombre: 'Protocolización de documentos',
     arancelOficialResumen: '$2.000 (+ $300 por carilla de copia)',
-    articuloDecreto587: 'Art. 1° N° 17 y Art. 2°',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 17 y Art. 2°',
     rangoMercadoChile2026: '$20.000 – $35.000',
     mercadoMin: 20_000,
     mercadoRef: 25_000,
@@ -383,7 +419,7 @@ export const TRAMITES_NOTARIA_CATALOGO: readonly TramiteNotariaCatalogoItem[] = 
     categoria: 'Empresas y familia',
     nombre: 'Salida de notario a domicilio',
     arancelOficialResumen: '$5.000 (+ movilización; horario nocturno 20:00–08:00 o inhábil: convencional)',
-    articuloDecreto587: 'Art. 1° N° 15 y N° 23',
+    articuloDecreto587: 'D.E. 587 Art. 1° N° 15 y N° 23',
     rangoMercadoChile2026: '$40.000 – $80.000 (radio urbano) · $80.000 – $150.000 (fuera de radio urbano)',
     mercadoMin: 40_000,
     mercadoRef: 60_000,
@@ -485,10 +521,17 @@ export const NOTARIAS_CHILE_EJEMPLOS_2026: readonly NotariaRegionalEjemplo[] = [
 export interface CostoNotariaInput {
   valorPropiedad?: number;
   tipo: TipoTramiteNotaria;
+  /** Jurisdicción de la notaría (Decreto Exento N° 587: Santiago 1‰ vs. fuera de Santiago 2‰). */
   zona?: ZonaNotaria;
+  /** Jurisdicción del Conservador (Decreto Exento N° 588: Stgo/Valpo/Viña/San Miguel 0,2% vs. otras regiones 0,3%). */
+  zonaConservador?: ZonaConservador;
   tasacionFiscal?: number;
   cantidadCopias?: number;
+  /** Modalidad de testamento (D.E. 587 art. 1° N° 3: abierto $7.500 vs. cerrado $10.000). */
+  modalidadTestamento?: ModalidadTestamento;
   notariaAdicional?: boolean;
+  /** Valor de la UF en CLP (opcional; por defecto usa el valor vigente de constants.ts). */
+  ufValor?: number;
 }
 
 export interface AlternativaEconomicaInfo {
@@ -505,14 +548,18 @@ export interface CostoNotariaResult {
   tipoId: TipoTramiteNotaria;
   tipo: string;
   zona: ZonaNotaria;
+  zonaConservador: ZonaConservador;
+  modalidadTestamento?: ModalidadTestamento;
   cantidadCopias: number;
-  /** Arancel oficial máximo según Decreto Exento N° 587 (1998, mod. 2020). */
+  /** Verdadero cuando un trámite que requiere cuantía fue calculado con monto 0. */
+  montoFaltante: boolean;
+  /** Arancel oficial máximo (Decreto Exento N° 587/1998 o D.E. 11/2019 en Empresa en un Día). */
   arancelOficialNotaria: number;
   /** Costo notarial referencial de mercado en Chile (2026). */
   costoNotarial: number;
   costoNotarialMin: number;
   costoNotarialMax: number;
-  /** Derechos del Conservador de Bienes Raíces (D.E. 588) o Inscripción RVM (D.E. 690/2026). */
+  /** Derechos del Conservador de Bienes Raíces / Comercio (D.E. 588) o Inscripción RVM (D.E. 690/2026). */
   derechosRegistrales: number;
   /** Impuesto de Timbres y Estampillas (DL 3.475; solo mutuo hipotecario). */
   impuestoTimbres: number;
@@ -525,9 +572,10 @@ export interface CostoNotariaResult {
   notariaAdicional: boolean;
   /** Total estimado usando tarifa referencial real de notaría 2026 + registros + impuestos. */
   costoTotal: number;
-  /** Total si la notaría aplicara estrictamente el arancel máximo del Decreto 587 (1998). */
+  /** Total si la notaría aplicara estrictamente el arancel oficial máximo. */
   costoTotalArancelOficial: number;
   baseLegal: string;
+  baseLegalUrl: string;
   alternativaEconomica?: AlternativaEconomicaInfo;
 }
 
@@ -550,9 +598,9 @@ function arancelOficialEscrituraConCuantia(monto: number, zona: ZonaNotaria): nu
   return Math.round(ARANCEL_NOTARIOS.escritura_base_clp + baseImponible * (tasaPct / 100) + carillajeBase);
 }
 
-function derechosConservadorInmueble(monto: number, zona: ZonaNotaria): number {
+function derechosConservador(monto: number, zonaConservador: ZonaConservador): number {
   const baseImponible = Math.min(monto, ARANCEL_NOTARIOS.derechos_registrales_tope_cuantia_clp);
-  if (zona === 'regiones') {
+  if (zonaConservador === 'otras_regiones') {
     const raw = Math.round(
       ARANCEL_NOTARIOS.derechos_registrales_base_clp +
         baseImponible * (ARANCEL_NOTARIOS.derechos_registrales_regiones_tasa / 100),
@@ -594,19 +642,25 @@ export function getTramiteNotariaMeta(tipo: TipoTramiteNotaria): TramiteNotariaC
 }
 
 /**
- * Calcula el costo notarial oficial (Decreto Exento N° 587/1998) y el valor referencial
- * cobrado en notarías de Chile (2026), junto con Conservador (D.E. 588), Registro Civil
- * (D.E. 690/2026) e impuestos aplicables (DL 3.475 y DL 3.063).
+ * Calcula el costo notarial oficial (Decreto Exento N° 587/1998 o D.E. 11/2019 en Empresa en un Día)
+ * y el valor referencial cobrado en notarías de Chile (2026), junto con Conservador (D.E. 588),
+ * Registro Civil (D.E. 690/2026) e impuestos aplicables (DL 3.475 y DL 3.063).
  */
 export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaResult {
   const tipo = input.tipo;
   const zona: ZonaNotaria = input.zona ?? 'santiago';
+  const zonaConservador: ZonaConservador =
+    input.zonaConservador ?? (zona === 'regiones' ? 'otras_regiones' : 'stgo_valpo_vina_sanmiguel');
   const valor = Number.isFinite(input.valorPropiedad) ? Math.max(0, Math.round(input.valorPropiedad!)) : 0;
   const tasacion = Number.isFinite(input.tasacionFiscal) ? Math.max(0, Math.round(input.tasacionFiscal!)) : 0;
   const cantidadCopias = Number.isFinite(input.cantidadCopias)
     ? Math.max(1, Math.min(100, Math.round(input.cantidadCopias!)))
     : 1;
-  const notariaAdicional = Boolean(input.notariaAdicional);
+  const modalidadTestamento: ModalidadTestamento | undefined =
+    tipo === 'testamento' ? (input.modalidadTestamento === 'cerrado' ? 'cerrado' : 'abierto') : undefined;
+  const aplicaRecargoAdicional = Boolean(input.notariaAdicional) && RECARGO_ADICIONAL_SET.has(tipo);
+  const ufValor = Number.isFinite(input.ufValor) && input.ufValor! > 0 ? input.ufValor! : UF.valor;
+  const montoFaltante = MONTO_REQUERIDO_SET.has(tipo) && valor <= 0 && (tipo !== 'traspaso_vehiculo' || tasacion <= 0);
 
   const meta = getTramiteNotariaMeta(tipo);
 
@@ -619,6 +673,8 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
   let impuestoTransferencia = 0;
   let baseImponibleVehiculo = 0;
   let certificados = 0;
+  let baseLegal = `Decreto Exento N° 587/1998 (${meta.articuloDecreto587})`;
+  let baseLegalUrl = BCN_DECRETO_587_URL;
   let alternativaEconomica: AlternativaEconomicaInfo | undefined;
 
   switch (tipo) {
@@ -628,7 +684,7 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
       costoNotarialMin = mkt.min;
       costoNotarial = mkt.ref;
       costoNotarialMax = mkt.max;
-      derechosRegistrales = derechosConservadorInmueble(valor, zona);
+      derechosRegistrales = derechosConservador(valor, zonaConservador);
       impuestoTimbres = 0; // Exenta DL 3.475 art. 24 N° 6
       break;
     }
@@ -639,7 +695,7 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
       costoNotarialMin = mkt.min;
       costoNotarial = mkt.ref;
       costoNotarialMax = mkt.max;
-      derechosRegistrales = derechosConservadorInmueble(valor, zona);
+      derechosRegistrales = derechosConservador(valor, zonaConservador);
       impuestoTimbres = Math.round(valor * (ARANCEL_NOTARIOS.timbres_hipoteca_anual / 100));
       break;
     }
@@ -650,7 +706,7 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
       costoNotarialMin = mkt.min;
       costoNotarial = mkt.ref;
       costoNotarialMax = mkt.max;
-      derechosRegistrales = derechosConservadorInmueble(valor, zona);
+      derechosRegistrales = derechosConservador(valor, zonaConservador);
       impuestoTimbres = 0;
       break;
     }
@@ -802,10 +858,14 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
     }
 
     case 'empresa_en_un_dia': {
-      arancelOficialNotaria = ARANCEL_NOTARIOS.autorizacion_firma_sin_cuantia_clp;
-      costoNotarialMin = 10_000;
-      costoNotarial = 12_000;
-      costoNotarialMax = 15_000;
+      // Decreto Exento N° 11/2019 (Ministerio de Economía): 0,26 UF por acto de suscripción
+      // ante el mismo notario, cualquiera sea el número de comparecientes.
+      arancelOficialNotaria = Math.round(ARANCEL_NOTARIOS.empresa_en_un_dia_suscripcion_uf * ufValor);
+      costoNotarialMin = arancelOficialNotaria;
+      costoNotarial = Math.max(arancelOficialNotaria, 12_000);
+      costoNotarialMax = Math.max(arancelOficialNotaria, 15_000);
+      baseLegal = 'Decreto Exento N° 11/2019 (Ministerio de Economía — 0,26 UF por acto)';
+      baseLegalUrl = BCN_DECRETO_11_2019_URL;
       alternativaEconomica = {
         label: 'Alternativa con FEA propia ($0 en notaría)',
         costoEstimado: 0,
@@ -822,11 +882,15 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
       costoNotarialMin = Math.max(120_000, arancelOficialNotaria);
       costoNotarial = Math.max(150_000, arancelOficialNotaria + 45_000);
       costoNotarialMax = Math.max(250_000, arancelOficialNotaria + 120_000);
+      // Inscripción del extracto en el Registro de Comercio del Conservador (Decreto Exento N° 588 art. 1° N° 1).
+      derechosRegistrales = derechosConservador(valor, zonaConservador);
+      const suscripcionResClp = Math.round(ARANCEL_NOTARIOS.empresa_en_un_dia_suscripcion_uf * ufValor);
+      const totalTradicionalBase = costoNotarial + derechosRegistrales;
       alternativaEconomica = {
         label: 'Alternativa oficial: Tu Empresa en un Día (Ley 20.659)',
-        costoEstimado: 12_000,
-        ahorroEstimado: Math.max(0, costoNotarial - 12_000),
-        detalle: 'Crear SpA o Ltda. en el Registro de Empresas y Sociedades cuesta $0 de inscripción y solo ~$12.000 de firma en notaría ($0 con FEA).',
+        costoEstimado: suscripcionResClp,
+        ahorroEstimado: Math.max(0, totalTradicionalBase - suscripcionResClp),
+        detalle: `Inscripción en el Registro de Empresas y Sociedades: $0. Suscripción ante notario regulada en 0,26 UF (${formatCLP(suscripcionResClp)} por acto, D.E. 11/2019), o $0 con FEA propia.`,
         href: '/guias/empresa-en-un-dia-chile',
         linkText: 'Ver guía Empresa en un Día',
       };
@@ -834,11 +898,20 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
     }
 
     case 'testamento': {
-      arancelOficialNotaria =
-        ARANCEL_NOTARIOS.testamento_abierto_clp + 4 * ARANCEL_NOTARIOS.carillaje_pagina_clp;
-      costoNotarialMin = 35_000;
-      costoNotarial = 100_000;
-      costoNotarialMax = 150_000;
+      const baseTestamento =
+        modalidadTestamento === 'cerrado'
+          ? ARANCEL_NOTARIOS.testamento_cerrado_clp
+          : ARANCEL_NOTARIOS.testamento_abierto_clp;
+      arancelOficialNotaria = baseTestamento + 4 * ARANCEL_NOTARIOS.carillaje_pagina_clp;
+      if (modalidadTestamento === 'cerrado') {
+        costoNotarialMin = 100_000;
+        costoNotarial = 150_000;
+        costoNotarialMax = 180_000;
+      } else {
+        costoNotarialMin = 35_000;
+        costoNotarial = 100_000;
+        costoNotarialMax = 135_000;
+      }
       break;
     }
 
@@ -873,7 +946,7 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
     }
   }
 
-  if (notariaAdicional) {
+  if (aplicaRecargoAdicional) {
     const mult = 1 + ARANCEL_NOTARIOS.recargo_notaria_adicional / 100;
     costoNotarial = Math.round(costoNotarial * mult);
     costoNotarialMin = Math.round(costoNotarialMin * mult);
@@ -889,12 +962,28 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
   const costoTotal = Math.round(costoNotarial) + otros;
   const costoTotalArancelOficial = Math.round(arancelOficialNotaria) + otros;
 
+  // Recalcular ahorro en constitución de sociedad si se aplicó recargo adicional.
+  if (tipo === 'constitucion_sociedad' && alternativaEconomica) {
+    alternativaEconomica = {
+      ...alternativaEconomica,
+      ahorroEstimado: Math.max(0, costoTotal - alternativaEconomica.costoEstimado),
+    };
+  }
+
   return {
     valorPropiedad: valor,
     tipoId: tipo,
-    tipo: meta.nombre,
+    tipo:
+      tipo === 'testamento'
+        ? modalidadTestamento === 'cerrado'
+          ? 'Testamento cerrado'
+          : 'Testamento abierto'
+        : meta.nombre,
     zona,
+    zonaConservador,
+    modalidadTestamento,
     cantidadCopias,
+    montoFaltante,
     arancelOficialNotaria: Math.round(arancelOficialNotaria),
     costoNotarial: Math.round(costoNotarial),
     costoNotarialMin: Math.round(costoNotarialMin),
@@ -904,41 +993,55 @@ export function calculateCostoNotaria(input: CostoNotariaInput): CostoNotariaRes
     impuestoTransferencia: Math.round(impuestoTransferencia),
     baseImponibleVehiculo,
     certificados: Math.round(certificados),
-    notariaAdicional,
+    notariaAdicional: aplicaRecargoAdicional,
     costoTotal,
     costoTotalArancelOficial,
-    baseLegal: `Decreto Exento N° 587/1998 (${meta.articuloDecreto587})`,
+    baseLegal,
+    baseLegalUrl,
     alternativaEconomica,
   };
 }
 
 /**
  * Convierte el resultado a formato de CalculatorResult[] con desglose completo
- * (valor referencial real 2026 + arancel oficial máximo Decreto 587 + registros/impuestos).
+ * (valor referencial real 2026 + arancel oficial máximo + registros/impuestos).
  */
 export function costoNotariaToResults(result: CostoNotariaResult): CalculatorResult[] {
+  const isEmpresaDia = result.tipoId === 'empresa_en_un_dia';
   const rows: CalculatorResult[] = [
     {
       label: 'Total estimado (tarifa real notarías Chile 2026)',
       value: result.costoTotal,
       format: 'CLP',
       highlight: true,
+      partial: result.montoFaltante || undefined,
       note: {
-        text: `Incluye referencia notarial (${formatCLP(result.costoNotarialMin)} – ${formatCLP(result.costoNotarialMax)} según aranceles públicos 2026) más registros e impuestos aplicables.`,
+        text: result.montoFaltante
+          ? 'Ingresa el monto de la operación para calcular recargos proporcionales, Conservador e impuestos.'
+          : `Incluye referencia notarial (${formatCLP(result.costoNotarialMin)} – ${formatCLP(result.costoNotarialMax)} según aranceles públicos 2026) más registros e impuestos aplicables.`,
         source: { name: 'Ley 21.772 (Art. 401 bis COT)', url: BCN_LEY_21772_URL },
       },
     },
     {
-      label: 'Arancel oficial máximo notaría (Decreto 587)',
+      label: isEmpresaDia
+        ? 'Arancel oficial notaría (0,26 UF — D.E. 11/2019)'
+        : 'Arancel oficial máximo notaría (Decreto 587)',
       value: result.arancelOficialNotaria,
       format: 'CLP',
       note: {
-        text: `Tope legal del Ministerio de Justicia (${result.baseLegal}). En la práctica muchas notarías cobran redacción, copias o gestión adicional; tienes derecho a exigir el cartel de arancel oficial.`,
-        source: { name: 'BCN — Decreto Exento N° 587', url: BCN_DECRETO_587_URL },
+        text: isEmpresaDia
+          ? 'Tarifa fijada por el Decreto Exento N° 11/2019: 0,26 UF por acto de suscripción ante un mismo notario, sin importar el N° de comparecientes. Revisión/incorporación de documentos tiene tarifa aparte (0,18 UF / 0,07 UF) solo si procede.'
+          : `Tope legal del Ministerio de Justicia (${result.baseLegal}). En la práctica muchas notarías cobran redacción, copias o gestión adicional; tienes derecho a exigir el cartel de arancel oficial.`,
+        source: {
+          name: isEmpresaDia ? 'BCN — Decreto Exento N° 11/2019' : 'BCN — Decreto Exento N° 587',
+          url: result.baseLegalUrl,
+        },
       },
     },
     {
-      label: 'Honorario notarial referencial en Chile (2026)',
+      label: isEmpresaDia
+        ? 'Referencia por acto en notarías de Chile (2026)'
+        : 'Honorario notarial referencial en Chile (2026)',
       value: result.costoNotarial,
       format: 'text',
       textValue: `${formatCLP(result.costoNotarial)} (rango ${formatCLP(result.costoNotarialMin)} – ${formatCLP(result.costoNotarialMax)})`,
@@ -973,16 +1076,29 @@ export function costoNotariaToResults(result: CostoNotariaResult): CalculatorRes
         },
       },
     );
+  } else if (result.tipoId === 'constitucion_sociedad') {
+    const esOtrasRegiones = result.zonaConservador === 'otras_regiones';
+    rows.push({
+      label: 'Inscripción extracto Registro de Comercio (CBR)',
+      value: result.derechosRegistrales,
+      format: 'CLP',
+      note: {
+        text: esOtrasRegiones
+          ? 'Arancel D.E. 588 en regiones fuera de Santiago/Valparaíso/Viña/San Miguel: base $2.000 + 0,3% del capital hasta $128M (tope $386.000). Diario Oficial es $0 si el capital es menor a 5.000 UF.'
+          : 'Arancel D.E. 588 en Santiago, Valparaíso, Viña del Mar y San Miguel: base $2.000 + 0,2% del capital hasta $128M (tope $258.000; ~$264.200 con copia). Diario Oficial es $0 si el capital es menor a 5.000 UF.',
+        source: { name: 'ChileAtiende — Registro de Comercio', url: CHILEATIENDE_REGISTRO_COMERCIO_URL },
+      },
+    });
   } else if (result.derechosRegistrales > 0) {
-    const esRegiones = result.zona === 'regiones';
+    const esOtrasRegiones = result.zonaConservador === 'otras_regiones';
     rows.push({
       label: 'Derechos Conservador de Bienes Raíces (CBR)',
       value: result.derechosRegistrales,
       format: 'CLP',
       note: {
-        text: esRegiones
+        text: esOtrasRegiones
           ? 'Regiones fuera de Santiago/Valparaíso/Viña/San Miguel: base $2.000 + 0,3% hasta $128M (tope $386.000).'
-          : 'Santiago, Valparaíso, Viña del Mar y San Miguel: 0,2% con tope $264.200 (incluye copia).',
+          : 'Santiago, Valparaíso, Viña del Mar y San Miguel: base $2.000 + 0,2% hasta $128M (tope $258.000; $264.200 con copia en CBRS).',
         source: { name: 'BCN — Decreto Exento N° 588', url: BCN_DECRETO_588_URL },
       },
     });
@@ -1010,7 +1126,9 @@ export function costoNotariaToResults(result: CostoNotariaResult): CalculatorRes
 
   if (result.costoTotalArancelOficial !== result.costoTotal) {
     rows.push({
-      label: 'Total aplicando solo arancel oficial (Decreto 587)',
+      label: isEmpresaDia
+        ? 'Total con tarifa oficial D.E. 11/2019 (0,26 UF)'
+        : 'Total aplicando solo arancel oficial (Decreto 587)',
       value: result.costoTotalArancelOficial,
       format: 'CLP',
     });
