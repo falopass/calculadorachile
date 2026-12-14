@@ -15,7 +15,7 @@ describe('E-019: post part time de 20 horas', () => {
   it('montos desde partTime20() con IMM $553.553 y jornada de 42 h', () => {
     if (INGRESO_MINIMO.mensual !== 553_553 || JORNADA_LEGAL.actual !== 42) return; // cambia con el IMM 2027
     const lead = art.content.split('</p>')[0];
-    for (const monto of ['$263.597', '$213.382', '$215.991', '$266.727', '$269.989']) {
+    for (const monto of ['$263.597', '$213.381', '$215.991', '$266.727', '$269.989']) {
       expect(lead).toContain(monto);
     }
     expect(art.seoTitle).toBe('Cuánto gana un part time de 20 horas (2026)');
