@@ -52,6 +52,8 @@ function hasSessionCookie(request: Request): boolean {
 function isBypassedPath(pathname: string): boolean {
   return (
     BYPASS_EXACT_PATHS.has(pathname) ||
+    pathname.startsWith('/ir/') ||
+    pathname.startsWith('/omil-pudahuel/ficha') ||
     pathname.startsWith('/embed/') ||
     pathname.startsWith('/_next/')
   );
