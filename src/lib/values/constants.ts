@@ -1730,7 +1730,8 @@ export const ARANCEL_NOTARIOS = {
   derechos_registrales_tasa: 0.2,
   derechos_registrales_regiones_tasa: 0.3,
   derechos_registrales_tope_cuantia_clp: 128_000_000,
-  derechos_registrales_tope_santiago_clp: 264_200,
+  /** Tope arancelario puro D.E. 588 ($2.000 + 0,2% × $128M = $258.000; $264.200 con copia en CBRS). */
+  derechos_registrales_tope_santiago_clp: 258_000,
   derechos_registrales_tope_regiones_clp: 386_000,
   /** Certificado de multas de tránsito no pagadas SRCeI 2026 (transferencia vehicular). */
   certificado_multas_vehiculo_clp: 1_430,

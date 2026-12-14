@@ -49,7 +49,8 @@ describe('calculateCostoNotaria', () => {
       // Tope $128M: Santiago $2.500 + $128.000 + $3.000 = $133.500; Regiones $2.500 + $256.000 + $3.000 = $261.500
       expect(stgo.arancelOficialNotaria).toBe(133_500);
       expect(reg.arancelOficialNotaria).toBe(261_500);
-      // Tope CBR: $264.200 en Santiago; $386.000 en otras regiones
+      // Tope arancelario puro CBR (D.E. 588): $258.000 en Santiago ($264.200 con copia en CBRS); $386.000 en regiones
+      expect(stgo.derechosRegistrales).toBe(258_000);
       expect(stgo.derechosRegistrales).toBe(ARANCEL_NOTARIOS.derechos_registrales_tope_santiago_clp);
       expect(reg.derechosRegistrales).toBe(ARANCEL_NOTARIOS.derechos_registrales_tope_regiones_clp);
     });
