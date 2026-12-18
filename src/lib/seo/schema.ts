@@ -41,7 +41,7 @@ export function organizationSchema(): Record<string, unknown> {
     '@type': 'Organization',
     '@id': SCHEMA_IDS.organization,
     name: SITE_NAME,
-    alternateName: 'Calcula Chile',
+    alternateName: ['calculadorachile.cl', 'CalculadoraChile'],
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
@@ -53,8 +53,14 @@ export function organizationSchema(): Record<string, unknown> {
     },
     image: { '@id': SCHEMA_IDS.logo },
     description:
-      'Plataforma chilena de calculadoras laborales, tributarias y financieras. Sueldo líquido, finiquito, UF, UTM, IVA, créditos, subsidios y más.',
+      'CalculaChile (calculadorachile.cl) es una plataforma web gratuita e independiente de calculadoras laborales, tributarias, previsionales y financieras para Chile. Funciona directamente en el navegador y no es una aplicación móvil de tiendas.',
     email: CONTACT_EMAIL,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: CONTACT_EMAIL,
+      contactType: 'customer support',
+      availableLanguage: ['Spanish'],
+    },
     foundingDate: '2025',
     areaServed: { '@type': 'Country', name: 'Chile' },
     knowsAbout: [
@@ -123,7 +129,9 @@ export function websiteSchema(): Record<string, unknown> {
     '@id': SCHEMA_IDS.website,
     url: SITE_URL,
     name: SITE_NAME,
-    description: 'Calculadoras laborales, tributarias y financieras de Chile.',
+    alternateName: 'calculadorachile.cl',
+    description:
+      'Plataforma web gratuita de calculadoras laborales, tributarias y financieras de Chile en calculadorachile.cl, de uso directo en el navegador sin descargas ni vínculo con aplicaciones móviles homónimas.',
     inLanguage: 'es-CL',
     publisher: { '@id': SCHEMA_IDS.organization },
     potentialAction: {

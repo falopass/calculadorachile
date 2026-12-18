@@ -140,6 +140,7 @@ const expectedPagePaths = [
   '/categoria',
   '/blog',
   '/guias',
+  '/faq',
   '/dolares-a-pesos-chilenos',
   '/calculadora-cientifica',
   '/cesantia',
