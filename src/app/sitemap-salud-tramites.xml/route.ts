@@ -4,7 +4,7 @@ import { RUTAS_PEAJES } from '@/data/peajes-chile';
 import { SEMANAS_EMBARAZO } from '@/data/semanas-embarazo';
 import { SITE_URL, renderUrlsetXml, SITEMAP_RESPONSE_HEADERS } from '@/lib/seo/sitemap-helpers';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const rutas = [
   '/bono-pad',

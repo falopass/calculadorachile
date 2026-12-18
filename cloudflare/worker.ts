@@ -44,6 +44,37 @@ const LIVE_INDICATOR_PATHS = new Set([
   '/calculadoras/calculadora-conversor-divisas',
 ]);
 
+// Parámetros de atribución puros: no afectan el SSR y se ignoran en la clave
+// de caché del borde. Cualquier otro query param funcional hace bypass en HTML.
+const TRACKING_QUERY_PARAMS = new Set([
+  'fbclid',
+  'gclid',
+  'gbraid',
+  'wbraid',
+  'dclid',
+  'msclkid',
+  'ttclid',
+  'twclid',
+  'srsltid',
+  'mc_cid',
+  'mc_eid',
+  'igshid',
+  '_ga',
+  '_gl',
+]);
+
+function isTrackingQueryParam(name: string): boolean {
+  const lower = name.toLowerCase();
+  return lower.startsWith('utm_') || TRACKING_QUERY_PARAMS.has(lower);
+}
+
+function hasNonTrackingQueryParams(url: URL): boolean {
+  for (const key of url.searchParams.keys()) {
+    if (!isTrackingQueryParam(key)) return true;
+  }
+  return false;
+}
+
 function hasSessionCookie(request: Request): boolean {
   const cookie = request.headers.get('cookie');
   return !!cookie && /(?:^|;\s*)[^=;]*(session|auth|token|sid)[^=;]*=/i.test(cookie);
@@ -126,7 +157,7 @@ function ttlCapSeconds(pathname: string, contentType: string): number {
 function cacheableTtlSeconds(response: Response, url: URL): number | null {
   if (response.status !== 200 || response.headers.has('set-cookie')) return null;
   const contentType = response.headers.get('content-type')?.toLowerCase() ?? '';
-  if (contentType.includes('text/html') && url.search !== '') return null;
+  if (contentType.includes('text/html') && hasNonTrackingQueryParams(url)) return null;
   const originTtl = originTtlSeconds(response.headers);
   if (!originTtl || originTtl < 5) return null;
   return Math.min(originTtl, ttlCapSeconds(url.pathname, contentType));
@@ -141,10 +172,14 @@ function canUseEdgeCache(request: Request, url: URL): boolean {
 }
 
 function buildVersionedCacheKey(url: URL, env: WorkerEnv): Request {
-  const versionId = env?.CF_VERSION_METADATA?.id;
-  if (!versionId) return new Request(url.toString(), { method: 'GET' });
   const keyedUrl = new URL(url.toString());
-  keyedUrl.searchParams.set('__cf_v', versionId);
+  for (const key of [...new Set(keyedUrl.searchParams.keys())]) {
+    if (isTrackingQueryParam(key)) {
+      keyedUrl.searchParams.delete(key);
+    }
+  }
+  const versionId = env?.CF_VERSION_METADATA?.id;
+  if (versionId) keyedUrl.searchParams.set('__cf_v', versionId);
   return new Request(keyedUrl.toString(), { method: 'GET' });
 }
 

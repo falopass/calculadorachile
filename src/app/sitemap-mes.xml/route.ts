@@ -7,7 +7,7 @@ import {
 } from '@/lib/seo/sitemap-helpers';
 
 export const dynamic = 'force-static';
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function GET() {
   const entries: SitemapEntry[] = [

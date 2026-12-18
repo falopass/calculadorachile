@@ -20,7 +20,7 @@ import {
 } from '@/lib/seo/sitemap-helpers';
 
 export const dynamic = 'force-static';
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 /**
  * Parsea una fecha `YYYY-MM-DD` (formato de `Calculator.lastReviewed`)

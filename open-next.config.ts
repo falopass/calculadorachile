@@ -14,5 +14,5 @@ import queueCache from "@opennextjs/cloudflare/overrides/queue/queue-cache";
 // antes de llegar al Durable Object (menos invocaciones DO).
 export default defineCloudflareConfig({
   incrementalCache: r2IncrementalCache,
-  queue: queueCache(doQueue, { regionalCacheTtlSec: 30 }),
+  queue: queueCache(doQueue, { regionalCacheTtlSec: 300 }),
 });
