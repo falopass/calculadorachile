@@ -2,7 +2,7 @@ import { ANIMALES_CHINOS } from '@/lib/astrologia/horoscopo-chino';
 import { MESES_ZODIACO } from '@/lib/astrologia/zodiaco';
 import { renderUrlsetXml, SITEMAP_RESPONSE_HEADERS, SITE_URL } from '@/lib/seo/sitemap-helpers';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const rutas = [
   '/ultimo-sismo-en-chile',

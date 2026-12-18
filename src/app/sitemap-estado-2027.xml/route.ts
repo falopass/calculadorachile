@@ -2,7 +2,7 @@ import { BECAS_ESTADO_2027 } from '@/data/becas-estado-2027';
 import { FONDOS_CONCURSABLES_2027 } from '@/data/fondos-concursables-2027';
 import { SITE_URL, renderUrlsetXml, SITEMAP_RESPONSE_HEADERS } from '@/lib/seo/sitemap-helpers';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const rutas = [
   '/bonos-2027',

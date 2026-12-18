@@ -7,7 +7,7 @@ const info = {
   description: 'Consulta el último sorteo de Kino guardado y su calendario. Compara los catorce números de tu cartón.',
 };
 export const metadata = buildPageMetadata(info);
-export const revalidate = 1800;
+export const revalidate = 3600;
 
 export default function KinoPage() {
   return <ResultadosSorteo juego="kino" info={info} />;

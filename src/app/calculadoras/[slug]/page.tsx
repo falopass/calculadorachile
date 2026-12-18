@@ -52,9 +52,10 @@ interface CalculatorPageProps {
   params: Promise<{ slug: string }>;
 }
 
-// Regenera las páginas de calculadoras cada hora; las tres calculadoras
-// live rehidratan UF/UTM/divisas desde /api/values en el cliente.
-export const revalidate = 1800;
+// Regenera las páginas de calculadoras cada 4 h; las calculadoras live
+// mantienen el cap de edge en cloudflare/worker.ts y rehidratan UF/UTM/divisas
+// desde /api/values en el cliente.
+export const revalidate = 14400;
 
 // Generar rutas estáticas para SSG (catálogo activo: 39 calculadoras).
 export async function generateStaticParams() {
