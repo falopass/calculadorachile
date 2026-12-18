@@ -7,6 +7,11 @@
   },
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Workers Logs: permite auditar revalidaciones ISR y la cola DO (costo R2).
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
   "version_metadata": {
     "binding": "CF_VERSION_METADATA"
   },
