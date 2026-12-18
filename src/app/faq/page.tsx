@@ -22,16 +22,16 @@ import JsonLd from '@/components/seo/JsonLd';
 import { faqPageSchema, breadcrumbSchema, webPageSchema } from '@/lib/seo/schema';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl, CONTACT_EMAIL } from '@/lib/site';
+import { discoverableCalculators } from '@/data/calculators';
 
 const PAGE_TITLE = 'Preguntas frecuentes sobre cálculos en Chile';
 const PAGE_DESC =
-  'Respuestas a las preguntas más buscadas sobre sueldo líquido, finiquito, UF, UTM, IVA y AFP en Chile. Con bases legales y ejemplos numéricos en pesos chilenos.';
+  'Respuestas a las preguntas más buscadas sobre CalculaChile, sueldo líquido, finiquito, UF, UTM, IVA y boletas en Chile, con alcance y fuentes oficiales.';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/faq',
   title: PAGE_TITLE,
   description: PAGE_DESC,
-  noIndex: true,
 });
 
 interface FAQGroup {
@@ -48,7 +48,7 @@ const faqGroups: FAQGroup[] = [
       {
         question: '¿Qué es CalculaChile?',
         answer:
-          'CalculaChile es un sitio web gratuito con 39 calculadoras para Chile: sueldo líquido, finiquito, UF, IVA, créditos hipotecarios, permiso de circulación, subsidios, AFP, boleta de honorarios y más. Cada herramienta publica sus fuentes, fecha de revisión, supuestos y límites; el resultado es una estimación y no reemplaza el trámite o documento aplicable.',
+          `CalculaChile (calculadorachile.cl) es una plataforma web gratuita que funciona directamente en el navegador, sin descargas ni vínculo con aplicaciones móviles homónimas de tiendas. Reúne ${discoverableCalculators.length} calculadoras para Chile: sueldo líquido, finiquito, UF, IVA, créditos hipotecarios, permiso de circulación, subsidios, AFP, boleta de honorarios y más. Cada herramienta publica sus fuentes, fecha de revisión, supuestos y límites; el resultado es una estimación y no reemplaza el trámite o documento aplicable.`,
       },
       {
         question: '¿Las calculadoras son gratuitas?',
@@ -297,7 +297,9 @@ export default function FAQPage() {
                   <h3 className="font-semibold text-[var(--foreground)] mb-1">
                     Todas las calculadoras
                   </h3>
-                  <p className="text-xs text-[var(--foreground-muted)]">39 herramientas</p>
+                  <p className="text-xs text-[var(--foreground-muted)]">
+                    {discoverableCalculators.length} herramientas
+                  </p>
                 </Link>
                 <Link
                   href="/guias"

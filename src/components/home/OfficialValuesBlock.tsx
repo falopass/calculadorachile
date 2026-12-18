@@ -88,16 +88,16 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
         <div className="mt-8 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(320px,390px)] lg:gap-10">
           <div className="max-w-2xl lg:pt-5">
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--foreground-secondary)]">
-              Operaciones básicas y cálculos chilenos
+              Plataforma web gratuita · calculadorachile.cl
             </p>
 
             <h1 className="mt-3 text-3xl font-semibold tracking-[-0.02em] text-[var(--foreground)] md:text-5xl">
               Calculadora online gratis para Chile
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-[var(--foreground-secondary)]">
-              Suma, resta, multiplica y divide en la calculadora básica. Para sueldo líquido,
-              finiquito, UF, IVA y otros cálculos en Chile, usa el buscador o el catálogo
-              especializado.
+              Calcula directo en el navegador, sin registro ni descargar apps: suma, resta,
+              multiplica y divide en la calculadora básica, o usa el buscador y el catálogo para
+              sueldo líquido, finiquito, UF e IVA en Chile.
             </p>
           </div>
 

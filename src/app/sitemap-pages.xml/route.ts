@@ -1,7 +1,7 @@
 // ============================================
 // Sub-sitemap: páginas estáticas + categorías
 // ----------------------------------------------
-// Incluye home, /calculadoras, /blog, /guias, /acerca-de, /metodologia,
+// Incluye home, /calculadoras, /blog, /guias, /faq, /acerca-de, /metodologia,
 // /prensa, /cookies, /widget y todas las páginas de categoría con calculadoras
 // asignadas.
 //
@@ -66,6 +66,11 @@ export async function GET() {
       lastModified: guiasLastModified ?? undefined,
       changeFrequency: 'weekly',
       priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/faq`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
     },
     {
       url: `${SITE_URL}/dolares-a-pesos-chilenos`,
