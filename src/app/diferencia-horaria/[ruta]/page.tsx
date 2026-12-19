@@ -7,7 +7,6 @@ import {
   fechaLargaConDia,
   formatearOffset,
   horaLocalDelCambio,
-  offsetMinutos,
   transicionesOffset,
 } from '@/lib/calculations/tiempo-chile';
 import {
@@ -16,7 +15,6 @@ import {
   type RutaDiferenciaHoraria,
 } from '@/data/diferencia-horaria';
 import PaginaUtilidad, { hoyIsoChile } from '../../utilidades/_components/PaginaUtilidad';
-import RelojesCliente from '../../hora-en-chile/RelojesCliente';
 import ComparadorHorario, { RelojesEnVivo } from './ComparadorHorario';
 
 export const revalidate = 86400;
@@ -127,16 +125,15 @@ export default async function Page({ params }: { params: Params }) {
     dif !== 0 ? `Cuando en Santiago son las 12:00, ${r.enPais} (${r.principal.ciudad}) son las ${horaEn(12, dif)}.` : ''
   } ${r.nota}`.trim();
 
-  const zonas = [
-    { id: 'chile', nombre: 'Santiago, Chile', timeZone: 'America/Santiago', offsetTexto: formatearOffset(offsetMinutos('America/Santiago', ahora)) },
-    ...ciudades.slice(0, 2).map((c) => ({ id: c.timeZone, nombre: c.ciudad, timeZone: c.timeZone, offsetTexto: formatearOffset(offsetMinutos(c.timeZone, ahora)) })),
-  ];
-
   const piloto = r.comparador === true;
   const eventos = piloto ? eventosCambioHora(r, ahora, new Date(ahora.getTime() + 400 * 86_400_000)) : [];
-  const zonasComparador = [
-    { id: 'santiago', nombre: 'Santiago', timeZone: 'America/Santiago' },
-    ...ciudades.map((c) => ({ id: c.timeZone, nombre: c.ciudad.replace(/^Islas /, ''), timeZone: c.timeZone })),
+  const zonas = [
+    { id: 'santiago', nombre: piloto ? 'Santiago' : 'Santiago, Chile', timeZone: 'America/Santiago' },
+    ...(piloto ? ciudades : ciudades.slice(0, 2)).map((c) => ({
+      id: piloto ? c.timeZone : c.ciudad,
+      nombre: piloto ? c.ciudad.replace(/^Islas /, '') : c.ciudad,
+      timeZone: c.timeZone,
+    })),
   ];
 
   const faqs = [
@@ -280,15 +277,11 @@ export default async function Page({ params }: { params: Params }) {
         </>
       }
     >
-      {piloto ? (
-        <>
-          <RelojesEnVivo zonas={zonasComparador} />
-          <div className="mt-6">
-            <ComparadorHorario zonas={zonasComparador} />
-          </div>
-        </>
-      ) : (
-        <RelojesCliente zonas={zonas} renderIso={ahora.toISOString()} />
+      <RelojesEnVivo zonas={zonas} />
+      {piloto && (
+        <div className="mt-6">
+          <ComparadorHorario zonas={zonas} />
+        </div>
       )}
     </PaginaUtilidad>
   );
