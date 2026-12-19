@@ -1,7 +1,7 @@
 'use client';
 
 // ============================================
-// Piloto CTR 2026-12 (/diferencia-horaria/chile-espana)
+// Relojes para todas las rutas y conversor para Chile–España
 // --------------------------------------------
 // Relojes y conversor de fecha y hora que no dependen de la hora del
 // render: el HTML del servidor no trae hora ni día (la página tiene caché
@@ -66,8 +66,12 @@ export function RelojesEnVivo({ zonas }: { zonas: ZonaComparador[] }) {
             <p className={i === 0 ? 'text-sm font-semibold text-neutral-300' : 'text-sm font-semibold text-neutral-600'}>
               {z.nombre}
             </p>
-            <p className="mt-2 font-mono text-4xl font-bold tabular-nums">{reloj ? reloj.hora : '--:--'}</p>
-            <p className={i === 0 ? 'mt-1 text-sm text-neutral-300' : 'mt-1 text-sm text-neutral-600'}>
+            <p className="mt-2 font-mono text-4xl font-bold tabular-nums sm:text-2xl md:text-4xl">
+              {reloj ? reloj.hora : '--:--:--'}
+            </p>
+            <p
+              className={`mt-1 min-h-10 text-sm sm:min-h-[3.75rem] md:min-h-10 ${i === 0 ? 'text-neutral-300' : 'text-neutral-600'}`}
+            >
               {reloj && offset ? `${reloj.dia} · ${offset}` : 'Cargando la hora local…'}
             </p>
           </li>

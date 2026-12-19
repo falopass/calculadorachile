@@ -22,10 +22,7 @@ export interface RutaDiferenciaHoraria {
   seoTitle?: string;
   /** H1 propio; si falta, «Diferencia horaria entre Chile y {país}». */
   h1?: string;
-  /**
-   * Piloto CTR 2026-12: comparador de fecha y hora, tabla de cambios de
-   * horario y relojes sin fecha en el HTML del servidor.
-   */
+  /** Piloto CTR 2026-12: comparador de fecha y hora y tabla de cambios de horario. */
   comparador?: boolean;
 }
 
