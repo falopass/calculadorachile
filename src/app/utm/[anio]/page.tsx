@@ -4,6 +4,7 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
 import { UF_UTM_REVISADO, ULTIMO_ANIO_UF_UTM, UTM_ACTUALIZADA, aniosUtm, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
 import PaginaUtilidad from '../../utilidades/_components/PaginaUtilidad';
+import { getMesRef } from '@/lib/meses';
 
 export const revalidate = 604800;
 export const dynamicParams = true;
@@ -46,6 +47,13 @@ export default async function Page({ params }: { params: Params }) {
   const anterior = anios[indice + 1];
   const siguiente = anios[indice - 1];
   const ultimo = r.meses[r.meses.length - 1];
+  // Cada fila enlaza a su calendario mensual (conversión de UTM, UF por día y
+  // feriados) cuando existe /mes/<mes>-<año>.
+  const mesSlug = (nombre: string) => {
+    const slug = `${nombre}-${anio}`;
+    return getMesRef(slug) ? slug : null;
+  };
+  const ultimoMesSlug = r.parcial ? mesSlug(ultimo.nombre) : null;
 
   const respuesta = r.parcial
     ? `En ${ultimo.nombre} de ${anio}, la UTM equivale a ${formatCLP(ultimo.utm)} y la UTA a ${formatCLP(ultimo.uta)} según el SII. La tabla muestra solo los meses publicados. Para convertir un monto a pesos chilenos, multiplica la cantidad de UTM por el valor del mes correspondiente.`
@@ -114,6 +122,15 @@ export default async function Page({ params }: { params: Params }) {
         </>
       }
     >
+      {ultimoMesSlug ? (
+        <p className="mb-4 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-700">
+          ¿Necesitas pasar la UTM de {ultimo.nombre} de {anio} a pesos?{' '}
+          <Link href={`/mes/${ultimoMesSlug}`} className="font-semibold text-[var(--color-primary-600)] underline underline-offset-4">
+            Convierte la UTM de {ultimo.nombre} {anio} y revisa la UF por día
+          </Link>
+          .
+        </p>
+      ) : null}
       <div className="overflow-x-auto rounded-2xl border border-neutral-200">
         <table className="min-w-full text-sm">
           <caption className="sr-only">UTM y UTA {anio} por mes</caption>
@@ -125,13 +142,24 @@ export default async function Page({ params }: { params: Params }) {
             </tr>
           </thead>
           <tbody>
-            {r.meses.map((m) => (
+            {r.meses.map((m) => {
+              const slugMes = mesSlug(m.nombre);
+              return (
               <tr key={m.mes} className="border-b border-neutral-100">
-                <td className="px-3 py-1.5 capitalize">{m.nombre}</td>
+                <td className="px-3 py-1.5 capitalize">
+                  {slugMes ? (
+                    <Link href={`/mes/${slugMes}`} className="underline underline-offset-2" title={`UTM ${m.nombre} ${anio} en pesos`}>
+                      {m.nombre}
+                    </Link>
+                  ) : (
+                    m.nombre
+                  )}
+                </td>
                 <td className="px-3 py-1.5 font-semibold tabular-nums">{formatCLP(m.utm)}</td>
                 <td className="px-3 py-1.5 tabular-nums">{formatCLP(m.uta)}</td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </div>

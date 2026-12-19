@@ -289,7 +289,7 @@ export default async function GuiaPage({ params }: PageProps) {
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary-100)] bg-[var(--accent-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)]">
                 <BookOpen className="h-3.5 w-3.5" />
-                Guía pillar · {guia.categoryLabel}
+                Guía · {guia.categoryLabel}
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs text-[var(--foreground-muted)]">
                 <Clock className="h-3.5 w-3.5" />

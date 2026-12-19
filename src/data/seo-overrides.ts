@@ -315,11 +315,12 @@ export const seoOverrides: Record<
   },
 
   // --- CONVERSIONES E INDICADORES ECONÓMICOS ---
+  // Piloto CTR 2026-12: title estático (sin cifra); la UF del día va en la meta.
   'calculadora-uf-clp': {
-    seoTitle: 'Convertidor UF a pesos chilenos: tabla y cálculo inverso',
+    seoTitle: 'Calculadora de UF a pesos y de pesos a UF | Tabla de montos', // 59
     seoDescription:
-      'Convierte UF a pesos chilenos o pesos a UF. Revisa el valor de referencia y la tabla de 1 a 6.500 UF para estimar tu arriendo o dividendo en Chile.',
-    ogDescription: 'Conversor de UF a pesos y de pesos a UF con tabla de equivalencias en Chile.',
+      'Calcula UF a pesos y pesos a UF con el valor diario de la UF. Revisa la tabla de montos de 1 a 6.500 UF para arriendos, dividendos y contratos en Chile.', // 152
+    ogDescription: 'Convierte UF a pesos y pesos a UF, con tabla de montos de 1 a 6.500 UF.',
   },
 
   // Bonus CTR 2026-12 (Bing 28d: «calculadora ipc» 2.860 imp, CTR 0,14 %, pos. 6,1).
@@ -385,10 +386,9 @@ export const seoOverrides: Record<
   },
 
   'peso-mexicano-a-peso-chileno': {
-    // Mismo gate que E-050: sin «hoy» si source=fallback/unknown o observación >3 días hábiles
-    get seoTitle() {
-      return seoDivisaViaje('MXN').seoTitle;
-    },
+    // Piloto CTR 2026-12: title estático; la tasa sigue en la meta con el
+    // mismo gate que E-050 (sin «hoy» si source=fallback/unknown o >3 días hábiles).
+    seoTitle: 'Peso mexicano a chileno | Convierte MXN y CLP', // 45, sin sufijo de marca (TITLE_SIN_SUFIJO)
     get seoDescription() {
       return seoDivisaViaje('MXN').seoDescription;
     },
@@ -566,10 +566,10 @@ export const seoOverrides: Record<
   },
 
   'calculadora-horas': {
-    seoTitle: 'Calculadora de horas trabajadas y minutos con colación',
+    seoTitle: 'Calcula tus horas trabajadas con colación y turno nocturno', // 58
     seoDescription:
-      'Suma horas y minutos o calcula las horas trabajadas entre entrada y salida. Descuenta la colación y compara turnos de día y de noche en Chile.',
-    ogDescription: 'Calcula horas y minutos por turno, con colación y cruces de medianoche.',
+      'Calcula horas trabajadas entre entrada y salida, descuenta la colación y resuelve turnos nocturnos que cruzan medianoche. También suma horas y minutos.', // 151
+    ogDescription: 'Ingresa entrada, salida y colación: obtén las horas trabajadas, incluso en turnos de noche.',
   },
 
   'calculadora-porcentaje': {

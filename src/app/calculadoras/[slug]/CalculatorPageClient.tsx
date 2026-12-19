@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { AUTHOR } from '@/lib/seo/author';
 import PremiumCalculatorShell from '@/components/calculator/PremiumCalculatorShell';
 import SeoStructuredData from '@/components/calculator/SeoStructuredData';
-import CalculatorPageLayout from '@/components/calculator/CalculatorPageLayout';
+import CalculatorPageLayout, {
+  type CalculatorDataDate,
+} from '@/components/calculator/CalculatorPageLayout';
 import LiveValuesSection from '@/components/calculator/LiveValuesSection';
 import RelatedCalculators, {
   type RelatedCalculatorsProps,
@@ -50,6 +52,8 @@ interface CalculatorPageClientProps {
   // Se calculan en el servidor: importar el catálogo aquí lo mete entero en el JS del cliente.
   clusterLinks: ClusterLink[];
   related: RelatedCalculatorsProps['calculators'];
+  /** Fecha del dato (UF, cotización) separada de la revisión editorial. */
+  dataDate?: CalculatorDataDate;
 }
 
 function buildSeoIntro(calculator: import('@/types/calculator').Calculator): string {
@@ -177,11 +181,35 @@ export default function CalculatorPageClient({
   quickAnswer,
   clusterLinks,
   related,
+  dataDate,
 }: CalculatorPageClientProps) {
   const { calculateFn, missing } = useCalculationFn(calculator.id);
 
   const seoIntroText = buildSeoIntro(calculator);
   const title = quickAnswer?.h1 ?? calculator.name;
+  const shortAnswersPlacement = quickAnswer?.shortAnswersPlacement ?? 'top';
+  const shortAnswersBlock =
+    quickAnswer?.shortAnswers && quickAnswer.shortAnswers.length > 0 ? (
+      <div className="mb-6 max-w-3xl space-y-4">
+        {quickAnswer.shortAnswers.map((qa) => (
+          <div key={qa.question}>
+            <h2 className="text-base font-semibold text-[var(--foreground)]">{qa.question}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--foreground-secondary)] sm:text-base">
+              {qa.answer}
+            </p>
+            <p className="mt-1 text-xs text-[var(--foreground-muted)]">
+              Fuente:{' '}
+              {qa.sources.map((src, i) => (
+                <span key={src.href + i}>
+                  {i > 0 && ' · '}
+                  <QuickAnswerTextLink link={src} />
+                </span>
+              ))}
+            </p>
+          </div>
+        ))}
+      </div>
+    ) : null;
 
   if (missing) {
     return (
@@ -190,6 +218,7 @@ export default function CalculatorPageClient({
         description={calculator.description}
         calculatorId={calculator.id}
         lastReviewed={calculator.lastReviewed}
+        dataDate={dataDate}
       >
         {canonicalUrl && (
           <SeoStructuredData
@@ -242,6 +271,7 @@ export default function CalculatorPageClient({
       description={calculator.description}
       calculatorId={calculator.id}
       lastReviewed={calculator.lastReviewed}
+      dataDate={dataDate}
     >
       {canonicalUrl && (
         <SeoStructuredData
@@ -265,27 +295,7 @@ export default function CalculatorPageClient({
         </p>
       )}
 
-      {quickAnswer?.shortAnswers && quickAnswer.shortAnswers.length > 0 && (
-        <div className="mb-6 max-w-3xl space-y-4">
-          {quickAnswer.shortAnswers.map((qa) => (
-            <div key={qa.question}>
-              <h2 className="text-base font-semibold text-[var(--foreground)]">{qa.question}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-[var(--foreground-secondary)] sm:text-base">
-                {qa.answer}
-              </p>
-              <p className="mt-1 text-xs text-[var(--foreground-muted)]">
-                Fuente:{' '}
-                {qa.sources.map((src, i) => (
-                  <span key={src.href + i}>
-                    {i > 0 && ' · '}
-                    <QuickAnswerTextLink link={src} />
-                  </span>
-                ))}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
+      {shortAnswersPlacement === 'top' && shortAnswersBlock}
 
       {quickAnswer?.topTable && (
         <section
@@ -424,10 +434,17 @@ export default function CalculatorPageClient({
 
       <PremiumCalculatorShell calculator={calculator} calculateFn={calculateFn} />
 
+      {shortAnswersPlacement === 'after-calculator' && shortAnswersBlock && (
+        <div className="mt-8 md:mt-10">{shortAnswersBlock}</div>
+      )}
+
       <CalculatorReferenceContent calculator={calculator} />
 
       {quickAnswer?.example && (
-        <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:mt-10 md:p-6">
+        <section
+          id={quickAnswer.example.id}
+          className="mt-8 scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:mt-10 md:p-6"
+        >
           <h2 className="text-lg font-semibold text-[var(--foreground)] md:text-xl">
             {quickAnswer.example.title ?? 'Ejemplos calculados'}
           </h2>

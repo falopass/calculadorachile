@@ -126,7 +126,7 @@ export default async function OgImage({
               color: '#a7f3d0',
             }}
           >
-            Guía pillar · {guia.categoryLabel}
+            Guía · {guia.categoryLabel}
           </div>
         </div>
 

@@ -2,6 +2,50 @@
   "fuente": "mindicador.cl/api/uf/2027",
   "fuenteOficialReferencia": "Banco Central de Chile (serie UF); Mindicador actúa como espejo público usado por el pipeline de valores del repo",
   "unidad": "CLP",
-  "actualizadoEl": "2026-11-30",
-  "serie": []
+  "actualizadoEl": "2026-12-19",
+  "complementoOficial": {
+    "descripcion": "Valores del 1 al 9 de enero de 2027 publicados por el SII antes de que Mindicador abra la serie 2027; el pipeline los conserva y los reemplaza fecha a fecha si Mindicador entrega el mismo día.",
+    "fuente": "SII, Circular N° 51 del 9 de diciembre de 2026 (UF del 10-12-2026 al 09-01-2027) y tabla UF 2027 del SII",
+    "url": "https://www.sii.cl/normativa_legislacion/circulares/2026/circu51.pdf",
+    "tablaAnual": "https://www.sii.cl/valores_y_fechas/uf/uf2027.htm",
+    "verificadoEl": "2026-12-19"
+  },
+  "serie": [
+    {
+      "fecha": "2027-01-01",
+      "valor": 41686.55
+    },
+    {
+      "fecha": "2027-01-02",
+      "valor": 41694.59
+    },
+    {
+      "fecha": "2027-01-03",
+      "valor": 41702.64
+    },
+    {
+      "fecha": "2027-01-04",
+      "valor": 41710.69
+    },
+    {
+      "fecha": "2027-01-05",
+      "valor": 41718.74
+    },
+    {
+      "fecha": "2027-01-06",
+      "valor": 41726.79
+    },
+    {
+      "fecha": "2027-01-07",
+      "valor": 41734.84
+    },
+    {
+      "fecha": "2027-01-08",
+      "valor": 41742.9
+    },
+    {
+      "fecha": "2027-01-09",
+      "valor": 41750.95
+    }
+  ]
 }

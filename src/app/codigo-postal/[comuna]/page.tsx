@@ -20,6 +20,12 @@ export const revalidate = 604800;
 
 type Props = { params: Promise<{ comuna: string }> };
 
+/**
+ * Piloto CTR 2026-12: comunas cuyo snippet explica cómo buscar el código
+ * exacto por calle y número (la búsqueda se hace en CorreosChile).
+ */
+const PILOTO_BUSQUEDA_POR_CALLE = new Set(['talca']);
+
 export function generateStaticParams() {
   return TOP_COMUNAS_POSTALES.map((comuna) => ({ comuna }));
 }
@@ -29,18 +35,30 @@ async function getPage(params: Props['params']) {
   const comuna = getComunaPostal(slug);
   if (!comuna) notFound();
   const path = '/codigo-postal/' + comuna.slug;
-  const title = 'Código postal de ' + comuna.nombre;
-  const description =
-    'El código postal de referencia de ' +
-    comuna.nombre +
-    ' es ' +
-    comuna.codigoPostal +
-    '. Busca el código exacto de tu calle y número en CorreosChile.';
-  return { comuna, path, title, description };
+  const piloto = PILOTO_BUSQUEDA_POR_CALLE.has(comuna.slug);
+  const title = piloto
+    ? `Código postal de ${comuna.nombre}: cómo buscarlo por calle y número`
+    : 'Código postal de ' + comuna.nombre;
+  const description = piloto
+    ? `El código postal de referencia de ${comuna.nombre} es ${comuna.codigoPostal}. El código exacto de tu calle y número se busca en el sitio oficial de CorreosChile: aquí te explicamos cómo.`
+    : 'El código postal de referencia de ' +
+      comuna.nombre +
+      ' es ' +
+      comuna.codigoPostal +
+      '. Busca el código exacto de tu calle y número en CorreosChile.';
+  return { comuna, path, title, description, piloto };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { comuna, path } = await getPage(params);
+  const { comuna, path, piloto } = await getPage(params);
+  if (piloto) {
+    return buildPageMetadata({
+      path,
+      title: `Código postal de ${comuna.nombre} | Cómo buscarlo por calle y número`,
+      description: `Código de referencia de ${comuna.nombre}: ${comuna.codigoPostal}. El de tu calle y número exactos se busca en CorreosChile; te mostramos los pasos y el enlace oficial.`,
+      ogDescription: `Código postal de ${comuna.nombre}: ${comuna.codigoPostal}. Busca el de tu calle y número en CorreosChile.`,
+    });
+  }
   // Bonus CTR 2026-12 (GSC 28d: «codigo postal copiapo» 385 imp, «san antonio» 233,
   // «peñalolen» 205, pos. 6,8–8, CTR < 0,5 %): el código va en el title del snippet.
   return buildPageMetadata({
@@ -52,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CodigoPostalComunaPage({ params }: Props) {
-  const { comuna, path, title, description } = await getPage(params);
+  const { comuna, path, title, description, piloto } = await getPage(params);
   const permiso = getComunaBySlug(comuna.slug);
   const tienePrt = PLANTAS_REVISION_TECNICA.some((entry) => entry.slug === comuna.slug);
   const faq = [
@@ -94,7 +112,27 @@ export default async function CodigoPostalComunaPage({ params }: Props) {
             Código comunal de 7 dígitos solo referencial. Cada calle y número de {comuna.nombre}{' '}
             tiene un código postal propio verificable en correos.cl.
           </p>
-          <CopyPostalCode codigo={comuna.codigoPostal} />
+          {piloto ? (
+            <>
+              <div className="flex flex-wrap items-start gap-3">
+                <CopyPostalCode codigo={comuna.codigoPostal} />
+                <a
+                  href={CORREOS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-[var(--accent)] px-4 py-2 font-semibold text-[var(--accent)]"
+                >
+                  Buscar por calle y número en CorreosChile
+                </a>
+              </div>
+              <p className="mt-2 text-sm text-[var(--foreground-secondary)]">
+                CalculaChile no busca direcciones: el código exacto de tu calle y número lo entrega el
+                buscador oficial de CorreosChile (comuna, calle y número).
+              </p>
+            </>
+          ) : (
+            <CopyPostalCode codigo={comuna.codigoPostal} />
+          )}
           <dl className="mt-4 space-y-2 text-sm">
             <div>
               <dt className="font-semibold">Región</dt>

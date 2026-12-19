@@ -18,7 +18,7 @@ import {
   SALUD,
   TOPE_IMPOSITIVO,
 } from '@/lib/values/constants';
-import { formatCLP, formatUF } from '@/lib/formatters';
+import { formatCLP, formatCLP2, formatUF } from '@/lib/formatters';
 import { calculators } from '../calculators';
 import { calculatePensionAlimenticia } from '@/lib/calculations/pension-alimenticia';
 import { calculateCostoNotaria } from '@/lib/calculations/costo-notaria';
@@ -623,7 +623,16 @@ describe('getQuickAnswer', () => {
       ufFecha: '2026-10-29T03:00:00.000Z',
       ufFresca: true,
     })!;
-    expect(fresca.h1).toBe('Convertidor UF a pesos hoy: valor UF Chile y tabla');
+    expect(fresca.h1).toBe('Calculadora de UF a pesos y de pesos a UF, con tabla de montos');
+    expect(fresca.shortAnswersPlacement).toBe('after-calculator');
+    expect(fresca.example!.id).toBe('tabla-uf-pesos');
+    const ambos = fresca.topTable!.rows;
+    expect(ambos[0]).toEqual(['1 UF a pesos', formatCLP2(CTX.uf)]);
+    expect(ambos.at(-1)![0]).toBe(`${formatCLP(10_000_000)} a UF`);
+    expect(fresca.topTable!.links).toContainEqual({
+      text: 'Ver tabla de 1 a 6.500 UF',
+      href: '#tabla-uf-pesos',
+    });
     const rows = fresca.example!.rows;
     expect(rows).toHaveLength(20);
     const fila1000 = rows.find((r) => r[0] === '1.000 UF')!;
