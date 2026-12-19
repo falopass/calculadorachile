@@ -55,7 +55,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
   it.each([
     ['calculadora-sueldo-part-time', /Sueldo part time 2026: 20 h = \$[\d.]+ y 30 h = \$[\d.]+/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
-    ['calculadora-uf-clp', /Convertidor UF a pesos chilenos/],
+    ['calculadora-uf-clp', /^Calculadora de UF a pesos y de pesos a UF \| Tabla de montos$/],
     ['calculadora-horas', /horas trabajadas/],
     ['calculadora-porcentaje', /porcentaje/],
     ['calculadora-cuenta-luz', /cuenta de luz/],
@@ -169,17 +169,20 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
 
 describe('metadata de indicadores en vivo', () => {
   it.each([
-    ['2026-11-19T03:00:00Z', 'Valor UF hoy: $40.901,94 (19-11-2026) | 1 UF a pesos'],
-    ['2026-11-19T02:59:59Z', 'Valor UF: $40.901,94 (18-11-2026) | 1 UF a pesos (CLP)'],
-  ])('UF observada a las %s se etiqueta según el día de Santiago', async (date, title) => {
+    ['2026-11-19T03:00:00Z', '19-11-2026'],
+    ['2026-11-19T02:59:59Z', '18-11-2026'],
+  ])('UF observada a las %s se etiqueta según el día de Santiago', async (date, fecha) => {
     vi.setSystemTime(new Date('2026-11-19T03:05:00Z'));
     vi.mocked(getCurrentValues).mockResolvedValue(indicatorValues(date));
     const slug = 'calculadora-uf-clp';
 
     const metadata = await calculatorMetadata({ params: Promise.resolve({ slug }) });
 
-    expect(metadata.title).toEqual({ absolute: title });
-    expect(metadata.description).toContain('1 UF a pesos chilenos');
+    // Piloto CTR 2026-12: title estático; la cifra y su fecha van en la meta.
+    expect(metadata.title).toEqual({
+      absolute: 'Calculadora de UF a pesos y de pesos a UF | Tabla de montos',
+    });
+    expect(metadata.description).toContain(`1 UF a pesos chilenos (${fecha})`);
     expect(metadata.description).toContain('$40.901,94');
     expect(metadata.description?.length).toBeGreaterThanOrEqual(135);
     expect(metadata.description?.length).toBeLessThanOrEqual(155);
@@ -231,7 +234,7 @@ describe('metadata CTR Bonus Ronda 2 (diciembre 2026)', () => {
   const FECHA_R2 = '2026-12-13T15:00:00Z';
 
   it.each([
-    ['peso-mexicano-a-peso-chileno', /Peso mexicano a peso chileno: 1 MXN = \$[\d.]+,\d{2}/],
+    ['peso-mexicano-a-peso-chileno', /^Peso mexicano a chileno \| Convierte MXN y CLP$/],
     ['peso-argentino-a-chileno', /Peso argentino a peso chileno: 1 ARS = \$[\d.]+,\d{2}/],
     ['real-brasileno-a-peso-chileno', /Real brasileño a peso chileno: 1 BRL = \$[\d.]+,\d{2}/],
     ['sol-peruano-a-peso-chileno', /Sol peruano a peso chileno: 1 PEN = \$[\d.]+,\d{2}/],
@@ -301,8 +304,9 @@ describe('metadata CTR Bonus Ronda 2 (diciembre 2026)', () => {
 
   it('divisas derivan la tasa del snapshot BCCh, nunca escrita a mano', () => {
     vi.setSystemTime(new Date(FECHA_R2));
+    // Piloto CTR 2026-12: el title de MXN es estático; la tasa queda en la meta.
     const mxn = seoOverrides['peso-mexicano-a-peso-chileno'];
-    expect(mxn.seoTitle).toContain(formatCLP2(PESO_MEXICANO.valor));
+    expect(mxn.seoTitle).toBe('Peso mexicano a chileno | Convierte MXN y CLP');
     expect(mxn.seoDescription).toContain(formatCLP(Math.round(100 * PESO_MEXICANO.valor)));
     expect(mxn.seoDescription).toContain('tipo de cambio nominal del Banco Central');
     expect(mxn.seoTitle.toLowerCase()).not.toContain('hoy');

@@ -77,6 +77,16 @@ export interface CalculatorResult {
   note?: CalculatorResultNote;
 }
 
+/**
+ * Monto rápido: un botón que completa varios inputs de una vez
+ * (p. ej. «2.500 MXN» o «$1.000.000 → UF»). Solo se muestra en las
+ * calculadoras que lo declaran.
+ */
+export interface CalculatorPreset {
+  label: string;
+  values: Record<string, string | number | boolean>;
+}
+
 export interface FAQItem {
   question: string;
   answer: string;
@@ -170,4 +180,6 @@ export interface Calculator {
    * supuestos y límites sin presentar la estimación como asesoría.
    */
   methodology?: CalculatorMethodology;
+  /** Montos rápidos sobre el formulario (opcional). */
+  presets?: CalculatorPreset[];
 }

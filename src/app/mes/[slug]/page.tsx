@@ -11,6 +11,7 @@ import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/seo/schema
 import { absoluteUrl } from '@/lib/site';
 import { formatCLP, formatCLP2 } from '@/lib/formatters';
 import { calculators } from '@/data/calculators';
+import { aniosUtm } from '@/data/uf-utm-historico';
 import {
   descripcionMes,
   diaSemana,
@@ -64,6 +65,12 @@ export default async function MesPage({ params }: Props) {
   const seoTitle = tituloSeoMes(data);
   const url = absoluteUrl(`/mes/${slug}`);
   const tasaHonorariosLabel = formatTasa(data.retencionHonorarios);
+  const esEnero2027 = data.year === 2027 && data.month === 1;
+  const cobertura = data.ufCobertura;
+  const ufParcial = cobertura && !cobertura.completa ? cobertura : undefined;
+  const diaNum = (fecha: string) => Number(fecha.slice(8, 10));
+  const tablaUtmAnual = aniosUtm().includes(data.year) ? `/utm/${data.year}` : null;
+  const ufPrimerDia = data.ufDias[0];
 
   const calcSlugs = [
     ...new Set([
@@ -108,8 +115,14 @@ export default async function MesPage({ params }: Props) {
     },
   ];
 
+  const ufResumenTexto =
+    ufParcial && ufPrimerDia && data.ufResumen
+      ? `, la UF publicada va del ${diaNum(ufParcial.desde)} al ${diaNum(ufParcial.hasta)} de ${data.nombre} (${formatCLP2(ufPrimerDia.valor)} a ${formatCLP2(data.ufResumen.valor)})`
+      : data.ufResumen
+        ? `, la UF registrada al ${fechaLarga(data.ufResumen.fecha)} es ${formatCLP2(data.ufResumen.valor)}`
+        : '';
   const resumenMes = data.utm
-    ? `En ${data.nombre} de ${data.year} la UTM oficial del SII es ${formatCLP(data.utm)}${data.ufResumen ? `, la UF registrada al ${fechaLarga(data.ufResumen.fecha)} es ${formatCLP2(data.ufResumen.valor)}` : ''}, hay ${data.feriados.length} feriado(s) legal(es) confirmado(s) y rige retención de boletas de ${tasaHonorariosLabel}.`
+    ? `En ${data.nombre} de ${data.year} la UTM oficial del SII es ${formatCLP(data.utm)}${ufResumenTexto}, hay ${data.feriados.length} feriado(s) legal(es) confirmado(s) y rige retención de boletas de ${tasaHonorariosLabel}.`
     : `${tituloMes(data)} en Chile incluye ${data.feriados.length} feriado(s) legal(es) confirmado(s), retención de boletas de honorarios de ${tasaHonorariosLabel} (Ley 21.133) y vencimientos tributarios del SII. La UF y la UTM del mes se incorporan automáticamente al ser publicadas por el Banco Central y el SII.`;
 
   const schemas = [
@@ -127,6 +140,102 @@ export default async function MesPage({ params }: Props) {
     faqPageSchema(faq),
   ];
 
+  const ufSection = (
+    <section
+      id="uf-dia-a-dia"
+      className={`mx-auto max-w-6xl scroll-mt-24 ${ufParcial ? 'mt-8' : 'mt-12'}`}
+    >
+      <h2 className="text-2xl font-bold">
+        UF día a día en {data.nombre} de {data.year}
+      </h2>
+      {ufParcial && (
+        <p className="mt-2 text-sm text-[var(--foreground-secondary)]">
+          Valores confirmados del {fechaLarga(ufParcial.desde)} al {fechaLarga(ufParcial.hasta)} de{' '}
+          {data.year}. Del {diaNum(ufParcial.pendienteDesde!)} al {diaNum(ufParcial.finMes)} de{' '}
+          {data.nombre}, la UF queda pendiente de la próxima publicación del SII, que se hace el
+          día 9 con el IPC del mes anterior.
+        </p>
+      )}
+      {data.ufDias.length ? (
+        <div className="mt-4 overflow-x-auto rounded-2xl border bg-[var(--surface)]">
+          <table className="w-full text-sm">
+            <caption className="sr-only">
+              Valor diario de la UF en {data.nombre} de {data.year}
+            </caption>
+            <thead>
+              <tr className="text-left">
+                <th scope="col" className="p-3">Fecha</th>
+                <th scope="col" className="p-3">Día</th>
+                <th scope="col" className="p-3">Valor UF</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.ufDias.map((d) => (
+                <tr key={d.fecha} className="border-t">
+                  <td className="p-3">{fechaLarga(d.fecha)}</td>
+                  <td className="p-3 capitalize">{diaSemana(d.fecha)}</td>
+                  <td className="p-3 font-semibold tabular-nums">{formatCLP2(d.valor)}</td>
+                </tr>
+              ))}
+              {ufParcial && (
+                <tr className="border-t bg-amber-50">
+                  <td className="p-3">
+                    {diaNum(ufParcial.pendienteDesde!)} al {diaNum(ufParcial.finMes)} de{' '}
+                    {data.nombre}
+                  </td>
+                  <td className="p-3">—</td>
+                  <td className="p-3 text-[var(--foreground-secondary)]">
+                    Pendiente de publicación SII
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm text-[var(--foreground-secondary)]">
+          <p>
+            El Banco Central de Chile publica la serie diaria de la UF el día 9 de cada mes para
+            el período que va del día 10 al día 9 del mes siguiente. Apenas se publique la serie
+            oficial de {data.nombre} de {data.year}, aparecerá completa en esta tabla.
+          </p>
+          <p className="mt-2">
+            <Link
+              href="/calculadoras/calculadora-uf-clp"
+              className="font-medium text-[var(--accent)] hover:underline"
+            >
+              Consultar el valor de la UF hoy y convertir a pesos →
+            </Link>
+          </p>
+        </div>
+      )}
+      {cobertura && (
+        <p className="mt-2 text-xs text-[var(--foreground-muted)]">
+          Fuente oficial:{' '}
+          <a
+            href={cobertura.fuente.url}
+            target="_blank"
+            rel="noopener"
+            className="font-medium text-[var(--accent)] hover:underline"
+          >
+            {cobertura.fuente.label}
+          </a>
+          .{' '}
+          {ufParcial && (
+            <Link href="/calculadoras/calculadora-uf-clp" className="text-[var(--accent)] hover:underline">
+              Convertir UF a pesos con el valor del día
+            </Link>
+          )}
+        </p>
+      )}
+      <p className="mt-2 text-xs text-[var(--foreground-muted)]">
+        Serie UF incorporada al repositorio desde mindicador.cl, espejo público utilizado por el
+        pipeline de valores, y complementada con los valores ya publicados por el SII; la serie
+        oficial de referencia es el Banco Central de Chile.
+      </p>
+    </section>
+  );
+
   return (
     <>
       <JsonLd id="mes-schemas" data={schemas} />
@@ -143,9 +252,11 @@ export default async function MesPage({ params }: Props) {
             <CalendarDays className="h-4 w-4" /> Calendario mensual oficial Chile
           </div>
           <h1 className="heading-display text-3xl md:text-5xl">
-            {data.utm
-              ? `${title}: UTM ${formatCLP(data.utm)}, UF y feriados`
-              : `${title}: feriados, boletas ${tasaHonorariosLabel} y plazos SII`}
+            {data.utm && esEnero2027
+              ? `UTM enero 2027 en pesos: ${formatCLP(data.utm)}, calculadora y UF por día`
+              : data.utm
+                ? `${title}: UTM ${formatCLP(data.utm)}, UF y feriados`
+                : `${title}: feriados, boletas ${tasaHonorariosLabel} y plazos SII`}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-[var(--foreground-secondary)]">
             {descripcionMes(data)}
@@ -189,23 +300,44 @@ export default async function MesPage({ params }: Props) {
         </header>
 
         <section className="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-            <p className="text-xs uppercase text-[var(--foreground-muted)]">UF del mes</p>
-            <p className="mt-2 text-2xl font-bold tabular-nums">
-              {data.ufResumen ? formatCLP2(data.ufResumen.valor) : 'Por publicar'}
-            </p>
-            <p className="mt-1 text-xs text-[var(--foreground-muted)]">
-              {data.ufResumen
-                ? `Valor para el ${fechaLarga(data.ufResumen.fecha)}`
-                : 'BCCh publica el día 9 del mes previo'}
-            </p>
-            <Link
-              href="/calculadoras/calculadora-uf-clp"
-              className="mt-2 inline-block text-xs font-medium text-[var(--accent)] hover:underline"
-            >
-              {data.ufResumen ? 'Convertir UF a pesos →' : 'Ver valor UF hoy →'}
-            </Link>
-          </div>
+          {ufParcial && ufPrimerDia ? (
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p className="text-xs uppercase text-[var(--foreground-muted)]">
+                UF del {diaNum(ufParcial.desde)} al {diaNum(ufParcial.hasta)} de {data.nombre}
+              </p>
+              <p className="mt-2 text-2xl font-bold tabular-nums">
+                {formatCLP2(ufPrimerDia.valor)}
+              </p>
+              <p className="mt-1 text-xs text-[var(--foreground-muted)]">
+                Valor del {fechaLarga(ufPrimerDia.fecha)}. Del {diaNum(ufParcial.pendienteDesde!)}{' '}
+                al {diaNum(ufParcial.finMes)}: pendiente de la próxima publicación del SII.
+              </p>
+              <a
+                href="#uf-dia-a-dia"
+                className="mt-2 inline-block text-xs font-medium text-[var(--accent)] hover:underline"
+              >
+                Ver los {data.ufDias.length} valores diarios →
+              </a>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <p className="text-xs uppercase text-[var(--foreground-muted)]">UF del mes</p>
+              <p className="mt-2 text-2xl font-bold tabular-nums">
+                {data.ufResumen ? formatCLP2(data.ufResumen.valor) : 'Por publicar'}
+              </p>
+              <p className="mt-1 text-xs text-[var(--foreground-muted)]">
+                {data.ufResumen
+                  ? `Valor para el ${fechaLarga(data.ufResumen.fecha)}`
+                  : 'BCCh publica el día 9 del mes previo'}
+              </p>
+              <Link
+                href="/calculadoras/calculadora-uf-clp"
+                className="mt-2 inline-block text-xs font-medium text-[var(--accent)] hover:underline"
+              >
+                {data.ufResumen ? 'Convertir UF a pesos →' : 'Ver valor UF hoy →'}
+              </Link>
+            </div>
+          )}
 
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <p className="text-xs uppercase text-[var(--foreground-muted)]">UTM</p>
@@ -221,6 +353,14 @@ export default async function MesPage({ params }: Props) {
             >
               {data.utm ? 'Convertir UTM a pesos →' : 'Ver UTM vigente →'}
             </Link>
+            {tablaUtmAnual && (
+              <Link
+                href={tablaUtmAnual}
+                className="mt-1 block text-xs font-medium text-[var(--accent)] hover:underline"
+              >
+                Valores UTM y UTA de {data.year} →
+              </Link>
+            )}
           </div>
 
           {data.uta ? (
@@ -263,6 +403,8 @@ export default async function MesPage({ params }: Props) {
         {data.utm ? (
           <ConversorUtmMes periodo={`${data.nombre} de ${data.year}`} valorUTM={data.utm} />
         ) : null}
+
+        {ufParcial && ufSection}
 
         <div className="mx-auto mt-4 max-w-5xl">
           <DisclaimerYMYL organismo="los organismos oficiales citados en cada tarjeta" />
@@ -449,53 +591,7 @@ export default async function MesPage({ params }: Props) {
           </aside>
         </div>
 
-        <section className="mx-auto mt-12 max-w-6xl">
-          <h2 className="text-2xl font-bold">
-            UF día a día en {data.nombre} de {data.year}
-          </h2>
-          {data.ufDias.length ? (
-            <div className="mt-4 overflow-x-auto rounded-2xl border bg-[var(--surface)]">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-left">
-                    <th className="p-3">Fecha</th>
-                    <th className="p-3">Día</th>
-                    <th className="p-3">Valor UF</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.ufDias.map((d) => (
-                    <tr key={d.fecha} className="border-t">
-                      <td className="p-3">{fechaLarga(d.fecha)}</td>
-                      <td className="p-3 capitalize">{diaSemana(d.fecha)}</td>
-                      <td className="p-3 font-semibold tabular-nums">{formatCLP2(d.valor)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm text-[var(--foreground-secondary)]">
-              <p>
-                El Banco Central de Chile publica la serie diaria de la UF el día 9 de cada mes para
-                el período que va del día 10 al día 9 del mes siguiente. Apenas se publique la serie
-                oficial de {data.nombre} de {data.year}, aparecerá completa en esta tabla.
-              </p>
-              <p className="mt-2">
-                <Link
-                  href="/calculadoras/calculadora-uf-clp"
-                  className="font-medium text-[var(--accent)] hover:underline"
-                >
-                  Consultar el valor de la UF hoy y convertir a pesos →
-                </Link>
-              </p>
-            </div>
-          )}
-          <p className="mt-2 text-xs text-[var(--foreground-muted)]">
-            Serie UF incorporada al repositorio desde mindicador.cl, espejo público utilizado por el
-            pipeline de valores; la serie oficial de referencia es el Banco Central de Chile.
-          </p>
-        </section>
+        {!ufParcial && ufSection}
 
         <section className="mx-auto mt-12 max-w-3xl rounded-2xl border bg-[var(--surface)] p-6">
           <h2 className="text-2xl font-bold">Preguntas frecuentes</h2>

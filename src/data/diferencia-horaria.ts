@@ -18,6 +18,15 @@ export interface RutaDiferenciaHoraria {
   principal: CiudadZona;
   otras: CiudadZona[];
   nota: string;
+  /** Title propio (sin sufijo de marca si supera 60 con él). */
+  seoTitle?: string;
+  /** H1 propio; si falta, «Diferencia horaria entre Chile y {país}». */
+  h1?: string;
+  /**
+   * Piloto CTR 2026-12: comparador de fecha y hora, tabla de cambios de
+   * horario y relojes sin fecha en el HTML del servidor.
+   */
+  comparador?: boolean;
 }
 
 export const RUTAS_DIFERENCIA_HORARIA: RutaDiferenciaHoraria[] = [
@@ -28,6 +37,9 @@ export const RUTAS_DIFERENCIA_HORARIA: RutaDiferenciaHoraria[] = [
     principal: { ciudad: 'Madrid', timeZone: 'Europe/Madrid' },
     otras: [{ ciudad: 'Islas Canarias', timeZone: 'Atlantic/Canary' }],
     nota: 'España cambia de hora el último domingo de marzo y el último de octubre, en sentido inverso a Chile, por lo que la diferencia varía entre 4 y 6 horas durante el año.',
+    seoTitle: 'Hora en Chile y España | Convierte entre Santiago y Madrid',
+    h1: 'Hora en Chile y España: convierte entre Santiago y Madrid',
+    comparador: true,
   },
   {
     slug: 'chile-mexico',

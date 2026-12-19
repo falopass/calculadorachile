@@ -573,6 +573,12 @@ export default function PremiumCalculatorShell({
     });
   }, []);
 
+  const applyPreset = useCallback((values: Record<string, string | number | boolean>) => {
+    Object.keys(values).forEach((id) => touchedFields.current.add(id));
+    setInputValues((prev) => ({ ...prev, ...values }));
+    setErrors({});
+  }, []);
+
   const handleSubmit = useCallback(
     (event: React.FormEvent<HTMLFormElement>) => {
       event.preventDefault();
@@ -748,6 +754,40 @@ export default function PremiumCalculatorShell({
 
       {/* Body */}
       <form className="p-5 md:p-6" method="post" onSubmit={handleSubmit} noValidate>
+        {/* Montos rápidos (solo calculadoras que los declaran) */}
+        {calculator.presets && calculator.presets.length > 0 && (
+          <div className="mb-5" role="group" aria-labelledby={`${calculator.id}-presets`}>
+            <p
+              id={`${calculator.id}-presets`}
+              className="mb-2 text-xs font-medium text-[var(--foreground-muted)]"
+            >
+              Montos rápidos
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {calculator.presets.map((preset) => {
+                const active = Object.entries(preset.values).every(
+                  ([id, value]) => String(inputValues[id]) === String(value),
+                );
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => applyPreset(preset.values)}
+                    className={`min-h-[44px] rounded-full border px-4 text-sm font-medium transition-colors ${
+                      active
+                        ? 'border-[var(--color-primary-500)] bg-[var(--color-primary-50)] text-[var(--color-primary-700)] dark:bg-[var(--color-primary-500)]/15 dark:text-[var(--color-primary-300)]'
+                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--foreground-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--foreground)]'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Inputs esenciales */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {essentialInputs.map((input) => (

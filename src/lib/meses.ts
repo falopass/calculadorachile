@@ -60,9 +60,29 @@ export interface VencimientoMes {
   articulos?: string[];
 }
 
+/**
+ * Tramo de la UF diaria ya publicado para el mes. La UF de los días 10 al 9 del
+ * mes siguiente se publica el día 9 (BCCh/SII), así que al inicio de un mes la
+ * serie puede cubrir solo hasta el día 9.
+ */
+export interface UfCoberturaMes {
+  /** Primer día con valor publicado (YYYY-MM-DD). */
+  desde: string;
+  /** Último día con valor publicado (YYYY-MM-DD). */
+  hasta: string;
+  /** true si la serie llega al último día del mes. */
+  completa: boolean;
+  /** Primer día del mes aún sin valor publicado (solo si no está completa). */
+  pendienteDesde?: string;
+  /** Último día del mes (YYYY-MM-DD). */
+  finMes: string;
+  fuente: { label: string; url: string };
+}
+
 export interface MesData extends MesRef {
   ufDias: { fecha: string; valor: number }[];
   ufResumen?: { fecha: string; valor: number };
+  ufCobertura?: UfCoberturaMes;
   utm?: number;
   uta?: number;
   /** Tasa legal de retención de boletas de honorarios vigente ese año (Ley 21.133). */
@@ -471,15 +491,60 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
   return out;
 }
 
+/**
+ * Fuente oficial específica de la UF publicada para un mes. Los días 1 al 9 de
+ * un mes vienen en la circular del SII del día 9 del mes anterior.
+ */
+const FUENTES_UF_SII: Record<string, { label: string; url: string }> = {
+  '2027-01': {
+    label: 'SII, Circular N° 51 del 9 de diciembre de 2026 (UF del 10-12-2026 al 09-01-2027)',
+    url: 'https://www.sii.cl/normativa_legislacion/circulares/2026/circu51.pdf',
+  },
+};
+
+export function fuenteUfSiiAnio(year: number): { label: string; url: string } {
+  return {
+    label: `SII, valores de la UF ${year}`,
+    url: `https://www.sii.cl/valores_y_fechas/uf/uf${year}.htm`,
+  };
+}
+
+function coberturaUfMes(
+  year: number,
+  month: number,
+  ufDias: { fecha: string; valor: number }[],
+): UfCoberturaMes | undefined {
+  if (ufDias.length === 0) return undefined;
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const finMes = iso(year, month, lastDay);
+  const desde = ufDias[0].fecha;
+  const hasta = ufDias[ufDias.length - 1].fecha;
+  const completa = hasta >= finMes;
+  const prefix = `${year}-${String(month).padStart(2, '0')}`;
+  return {
+    desde,
+    hasta,
+    completa,
+    pendienteDesde: completa ? undefined : addDaysISO(hasta, 1),
+    finMes,
+    fuente: FUENTES_UF_SII[prefix] ?? fuenteUfSiiAnio(year),
+  };
+}
+
 function pendientesDelMes(
   year: number,
   month: number,
   faltan: { uf: boolean; utm: boolean; sueldoMinimo: boolean },
+  ufCobertura?: UfCoberturaMes,
 ): string[] {
   const out: string[] = [];
   if (faltan.uf)
     out.push(
       'UF diaria: el Banco Central publica los valores del mes el día 9 del mes anterior según el IPC del INE; se incorporarán automáticamente al publicarse.',
+    );
+  if (ufCobertura && !ufCobertura.completa && ufCobertura.pendienteDesde)
+    out.push(
+      `UF diaria del ${Number(ufCobertura.pendienteDesde.slice(8, 10))} al ${Number(ufCobertura.finMes.slice(8, 10))} de ${MESES_NOMBRES[month - 1]}: la publican el Banco Central y el SII el día 9 de ${MESES_NOMBRES[month - 1]}, con el IPC del mes anterior; se agregará al publicarse.`,
     );
   if (faltan.utm)
     out.push(
@@ -567,6 +632,7 @@ export function getMesData(ref: MesRef): MesData {
   const utm = utmDelMes(ref.year, ref.month);
   const sueldo = sueldoMinimoMes(ref.year, ref.month);
   const lastUf = ufDias.at(-1);
+  const ufCobertura = coberturaUfMes(ref.year, ref.month, ufDias);
   const updatedAt = [ufArchivo?.actualizadoEl, UTM_MENSUAL_ARCHIVO.actualizadoEl, '2026-12-01']
     .filter(Boolean)
     .sort()
@@ -575,6 +641,7 @@ export function getMesData(ref: MesRef): MesData {
     ...ref,
     ufDias,
     ufResumen: lastUf,
+    ufCobertura,
     utm,
     uta: utm ? utm * 12 : undefined,
     retencionHonorarios: retencionHonorariosAnio(ref.year),
@@ -587,11 +654,16 @@ export function getMesData(ref: MesRef): MesData {
     feriadosPendientes: feriados.pendientes,
     calendario: construirCalendarioMes(ref.year, ref.month),
     vencimientos: vencimientosDelMes(ref.year, ref.month),
-    pendientes: pendientesDelMes(ref.year, ref.month, {
-      uf: ufDias.length === 0,
-      utm: utm === undefined,
-      sueldoMinimo: !sueldo,
-    }),
+    pendientes: pendientesDelMes(
+      ref.year,
+      ref.month,
+      {
+        uf: ufDias.length === 0,
+        utm: utm === undefined,
+        sueldoMinimo: !sueldo,
+      },
+      ufCobertura,
+    ),
     updatedAt,
   };
 }
@@ -638,7 +710,9 @@ const HITO_DESC_2027: Partial<Record<number, string>> = {
  */
 export function tituloSeoMes(data: MesData): string {
   if (data.utm && data.year === 2027 && data.month === 1) {
-    return `UTM enero 2027: ${formatCLP(data.utm)}, UF y boletas ${formatTasaCL(data.retencionHonorarios)}`;
+    // Plan de clics 2026-12-19: «utm enero 2027» cayó de pos. 4,6 a 8,1. El
+    // title promete la tarea completa (convertir y ver la UF por día).
+    return 'UTM enero 2027 en pesos | Calculadora y UF por día';
   }
   if (data.utm) {
     return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)}, UF y feriados en Chile`;
@@ -658,7 +732,10 @@ export function descripcionMes(data: MesData): string {
         : 'sin feriados nacionales confirmados';
 
   if (data.utm && data.year === 2027 && data.month === 1) {
-    return `UTM enero 2027: ${formatCLP(data.utm)} según el SII. Consulta la UF, el feriado de Año Nuevo, los plazos F29 y la retención de boletas de honorarios del ${formatTasaCL(data.retencionHonorarios)}.`;
+    const uf = data.ufCobertura
+      ? `la UF diaria del ${Number(data.ufCobertura.desde.slice(8, 10))} al ${Number(data.ufCobertura.hasta.slice(8, 10))} de enero`
+      : 'la UF';
+    return `UTM enero 2027: ${formatCLP(data.utm)} según el SII. Convierte UTM a pesos y revisa ${uf}, Año Nuevo, plazos F29 y boletas al ${formatTasaCL(data.retencionHonorarios)}.`;
   }
   if (data.utm && data.ufResumen) {
     return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)} (SII), UF ${formatCLP2(data.ufResumen.valor)}, ${feriadosText} y plazos F29 en Chile. Convierte UF y UTM a pesos.`;

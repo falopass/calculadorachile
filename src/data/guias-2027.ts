@@ -350,8 +350,13 @@ export const guias2027: Guia[] = [
         'Feriado, trabajo y vacaciones',
         `<p>Ni Viernes Santo ni Sábado Santo son feriados irrenunciables para el comercio según la regla general; la apertura depende del tipo de trabajador, turno y autorización aplicable. Para organizar descanso, revisa la <a href="/guias/feriados-chile-2027">guía completa de feriados 2027</a> y el <a href="/mes/marzo-2027">calendario de marzo 2027</a>.</p>`,
       ),
+      section(
+        'cuantos-dias',
+        '¿Cuántos días faltan para Semana Santa 2027?',
+        `<p>Para saber cuántos días faltan, usa el <a href="/calculadoras/calculadora-fechas">contador de días entre fechas</a>: elige «Días entre dos fechas», ingresa la fecha de hoy y el <strong>2027-03-26</strong> (Viernes Santo). Si tu objetivo es el domingo de Pascua, usa el 2027-03-28.</p><p>Con la regla legal, el descanso iría del viernes 26 al domingo 28 de marzo de 2027: un fin de semana de tres días para quienes no trabajan esos feriados. Confírmalo con el calendario oficial antes de reservar pasajes o pedir días.</p>`,
+      ),
     ],
-    relatedCalculators: [],
+    relatedCalculators: ['calculadora-fechas'],
     relatedArticles: [],
     sources: [
       {

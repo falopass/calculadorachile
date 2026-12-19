@@ -31,10 +31,22 @@ describe('meses', () => {
     expect(siguienteDiaHabil('2026-12-25')).toBe('2026-12-28');
   });
 
-  it('incorpora la UTM publicada de enero de 2027 sin extrapolar otros indicadores', () => {
+  it('incorpora la UTM y la UF publicadas de enero de 2027 sin extrapolar otros indicadores', () => {
     const enero = mesesDisponibles.find((m) => m.slug === 'enero-2027');
     const data = getMesData(enero!);
-    expect(data.ufDias).toHaveLength(0);
+    // SII, Circular N° 51 (09-12-2026) y tabla UF 2027: solo del 1 al 9 de enero.
+    expect(data.ufDias).toHaveLength(9);
+    expect(data.ufDias[0]).toEqual({ fecha: '2027-01-01', valor: 41686.55 });
+    expect(data.ufDias.at(-1)).toEqual({ fecha: '2027-01-09', valor: 41750.95 });
+    expect(data.ufCobertura).toMatchObject({
+      desde: '2027-01-01',
+      hasta: '2027-01-09',
+      completa: false,
+      pendienteDesde: '2027-01-10',
+      finMes: '2027-01-31',
+    });
+    expect(data.ufCobertura?.fuente.url).toContain('sii.cl');
+    expect(data.pendientes.join(' ')).toContain('UF diaria del 10 al 31 de enero');
     expect(data.utm).toBe(73239);
     expect(data.uta).toBe(878868);
     expect(resumenUtmAnio(2027)?.meses[0]).toMatchObject({
@@ -79,6 +91,12 @@ describe('meses', () => {
     ).toBe(true);
   });
 
+  it('marca la UF de diciembre de 2026 como serie completa', () => {
+    const diciembre = getMesData(mesesDisponibles.find((m) => m.slug === 'diciembre-2026')!);
+    expect(diciembre.ufCobertura?.completa).toBe(true);
+    expect(diciembre.ufCobertura?.pendienteDesde).toBeUndefined();
+  });
+
   it('genera títulos query-first y descripciones sin "pendiente" para meses 2026', () => {
     const diciembre = mesesDisponibles.find((m) => m.slug === 'diciembre-2026')!;
     const noviembre = mesesDisponibles.find((m) => m.slug === 'noviembre-2026')!;
@@ -106,8 +124,11 @@ describe('meses', () => {
         (v) => v.titulo.includes('patente comercial') && v.fecha === '2027-01-31',
       ),
     ).toBe(true);
-    expect(tituloSeoMes(enero)).toContain('boletas 16%');
+    expect(tituloSeoMes(enero)).toBe('UTM enero 2027 en pesos | Calculadora y UF por día');
+    expect(tituloSeoMes(enero).length).toBeLessThanOrEqual(60);
     expect(descripcionMes(enero)).toContain('16%');
+    expect(descripcionMes(enero)).toContain('UF diaria del 1 al 9 de enero');
+    expect(descripcionMes(enero).length).toBeLessThanOrEqual(155);
     expect(descripcionMes(enero).toLowerCase()).not.toContain('pendiente');
 
     const agosto = getMesData(mesesDisponibles.find((m) => m.slug === 'agosto-2027')!);

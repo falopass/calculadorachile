@@ -40,7 +40,7 @@ import {
   formatDDMMYYYY,
   type LiveKind,
 } from '@/lib/seo/live-value-title';
-import { UTM_SII_2026 } from '@/lib/values/constants';
+import { PESO_MEXICANO, UTM_SII_2026 } from '@/lib/values/constants';
 import { getQuickAnswer } from '@/data/calculator-quick-answers';
 import { calculateUTMCLP } from '@/lib/calculations/utm-clp';
 import { calculateUFCLP } from '@/lib/calculations/uf-clp';
@@ -99,7 +99,19 @@ interface LiveIndicator {
 }
 
 /** Slugs cuyo title no lleva el sufijo " | CalculaChile" (E-018). */
-const TITLE_SIN_SUFIJO = new Set(['calculadora-uf-clp']);
+const TITLE_SIN_SUFIJO = new Set(['calculadora-uf-clp', 'peso-mexicano-a-peso-chileno']);
+
+/**
+ * Piloto CTR 2026-12: estos conversores mantienen el title estático del
+ * override aunque haya dato vivo; la cifra del día va solo en la meta.
+ */
+const TITLE_ESTATICO_CON_DATO_VIVO = new Set(['calculadora-uf-clp']);
+
+/** «2026-12-18» → «18-12-2026». */
+function isoADdMmAaaa(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : iso;
+}
 
 function extractLiveIndicator(
   kind: LiveKind,
@@ -272,7 +284,9 @@ export async function generateMetadata({ params }: CalculatorPageProps): Promise
         new Date(indicator.date),
         new Date(),
       );
-      if (liveTitle) titleClean = liveTitle;
+      if (liveTitle && !TITLE_ESTATICO_CON_DATO_VIVO.has(calculator.slug)) {
+        titleClean = liveTitle;
+      }
       liveDesc =
         kind === 'utm'
           ? buildLiveValueDescriptionWithCalendar(
@@ -418,10 +432,24 @@ export default async function CalculatorPage({ params }: CalculatorPageProps) {
     };
   })();
 
+  // Fecha del dato separada de la revisión editorial (piloto CTR UF y MXN).
+  const dataDate = ufTableProps
+    ? {
+        label: 'Dato',
+        value: `UF del ${isoADdMmAaaa(ufTableProps.ufFechaISO)} · ${ufTableProps.sourceLabel}`,
+      }
+    : calculator.slug === 'peso-mexicano-a-peso-chileno' && PESO_MEXICANO.fecha_actualizacion
+      ? {
+          label: 'Cotización',
+          value: `tipo de cambio del Banco Central del ${isoADdMmAaaa(PESO_MEXICANO.fecha_actualizacion)} (referencial)`,
+        }
+      : undefined;
+
   return (
     <>
       <CalculatorPageClient
         calculator={calculator}
+        dataDate={dataDate}
         canonicalUrl={canonicalUrl}
         ogImageUrl={ogImageUrl}
         guideUrl={guideUrl}

@@ -13,6 +13,30 @@ interface CalculatorPageLayoutProps {
   calculatorId: string;
   /** Fecha ISO (YYYY-MM-DD) de la última revisión de fórmulas/constantes. */
   lastReviewed?: string;
+  /**
+   * Fecha del dato usado (UF del día, cotización BCCh), distinta de la
+   * revisión editorial. Si existe, el hero muestra ambas por separado.
+   */
+  dataDate?: CalculatorDataDate;
+}
+
+export interface CalculatorDataDate {
+  /** Etiqueta corta, p. ej. «Dato» o «Cotización». */
+  label: string;
+  /** Texto ya formateado, p. ej. «UF del 19-12-2026 · Banco Central de Chile». */
+  value: string;
+}
+
+const MESES = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+/** «2026-12-19» → «19 de diciembre de 2026», sin depender de la zona horaria. */
+function fechaLargaIso(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  return `${Number(m[3])} de ${MESES[Number(m[2]) - 1]} de ${m[1]}`;
 }
 
 /**
@@ -27,6 +51,7 @@ const CalculatorPageLayout = memo(function CalculatorPageLayout({
   title,
   description,
   lastReviewed,
+  dataDate,
 }: CalculatorPageLayoutProps) {
   return (
     <div className="min-w-0 overflow-x-clip bg-[var(--background)]">
@@ -85,8 +110,25 @@ const CalculatorPageLayout = memo(function CalculatorPageLayout({
           >
             {description}
           </p>
-          {lastReviewed && (
-            <LastReviewed date={lastReviewed} className="mt-3 block" />
+          {dataDate ? (
+            <p className="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-xs text-[var(--foreground-muted)]">
+              <span>
+                {dataDate.label}: {dataDate.value}
+              </span>
+              {lastReviewed && (
+                <>
+                  <span aria-hidden>·</span>
+                  <span>
+                    Revisión editorial:{' '}
+                    <time dateTime={lastReviewed} itemProp="dateModified">
+                      {fechaLargaIso(lastReviewed)}
+                    </time>
+                  </span>
+                </>
+              )}
+            </p>
+          ) : (
+            lastReviewed && <LastReviewed date={lastReviewed} className="mt-3 block" />
           )}
         </div>
       </section>

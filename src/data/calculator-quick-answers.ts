@@ -84,7 +84,10 @@ import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { calculateUTMCLP } from '@/lib/calculations/utm-clp';
 import { calculateUFCLP } from '@/lib/calculations/uf-clp';
 import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
-import { isDivisaViajePresentableComoHoy } from '@/lib/calculations/divisa-viaje-clp';
+import {
+  calculateDivisaViajeClp,
+  isDivisaViajePresentableComoHoy,
+} from '@/lib/calculations/divisa-viaje-clp';
 import { isPesoArgentinoPresentableComoHoy } from '@/lib/calculations/peso-argentino-clp';
 import { calculateFactorHoraExtra } from '@/lib/calculations/factor-hora-extra';
 import { calculateTopeImponible } from '@/lib/calculations/tope-imponible-90-uf';
@@ -201,8 +204,15 @@ export interface QuickAnswer {
     answer: string;
     sources: QuickAnswerLink[];
   }[];
+  /**
+   * Dónde van las respuestas cortas: bajo el lead (por defecto) o después
+   * de la calculadora, para que el formulario quede en el primer pantallazo.
+   */
+  shortAnswersPlacement?: 'top' | 'after-calculator';
   /** Ejemplo representativo renderizado como tabla con caption. */
   example?: {
+    /** Ancla opcional para enlazar la tabla desde arriba. */
+    id?: string;
     title?: string;
     caption: string;
     headers: string[];
@@ -1697,10 +1707,33 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
               ...reajuste,
             ];
       const conLaUF = fecha ? `con la UF del ${fecha}` : `con una UF de ${formatCLP2(uf)}`;
+      const aUF = (pesos: number) =>
+        calculateUFCLP({ monto: pesos, direccion: 'clp-a-uf', valorUF: uf }).montoConvertido;
       return {
-        h1: 'Convertidor UF a pesos hoy: valor UF Chile y tabla',
+        // Piloto CTR 2026-12: H1 alineado al title (ambos sentidos + tabla).
+        h1: 'Calculadora de UF a pesos y de pesos a UF, con tabla de montos',
         anchorId: 'valor-uf-pesos-chilenos',
         ...withLinks(leadParts),
+        // El formulario y la conversión en ambos sentidos quedan arriba.
+        shortAnswersPlacement: 'after-calculator',
+        topTable: {
+          id: 'uf-ambos-sentidos',
+          title: 'UF a pesos y pesos a UF',
+          caption: `Calculado ${conLaUF}${fecha ? ` (${formatCLP2(uf)})` : ''}. Para otro monto usa la calculadora; la tabla completa va de 1 a 6.500 UF.`,
+          links: [
+            { text: 'Ver tabla de 1 a 6.500 UF', href: '#tabla-uf-pesos' },
+            { text: 'Ir a la calculadora', href: '#calculator-form' },
+          ],
+          headers: ['Conversión', 'Resultado'],
+          rows: [
+            ['1 UF a pesos', formatCLP2(uf)],
+            ['10 UF a pesos', formatCLP(aPesos(10))],
+            ['100 UF a pesos', formatCLP(aPesos(100))],
+            [`${formatCLP(100_000)} a UF`, `${formatNum(aUF(100_000), 2)} UF`],
+            [`${formatCLP(1_000_000)} a UF`, `${formatNum(aUF(1_000_000), 2)} UF`],
+            [`${formatCLP(10_000_000)} a UF`, `${formatNum(aUF(10_000_000), 2)} UF`],
+          ],
+        },
         shortAnswers: [
           {
             question: '¿Cuál es el valor de la UF hoy en Chile?',
@@ -1760,6 +1793,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           },
         ],
         example: {
+          id: 'tabla-uf-pesos',
+          title: 'Tabla de montos: UF a pesos',
           caption: `Tabla de UF a pesos ${fecha ? `con la UF del ${fecha}: ${formatCLP2(uf)}` : `con una UF de ${formatCLP2(uf)}`}${ctx.ufFresca ? ' (Banco Central de Chile)' : ''}. Montos redondeados al peso. La UF cambia todos los días.`,
           headers: ['Monto en UF', 'Equivalente en pesos'],
           rows,
@@ -2442,13 +2477,42 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         fresh: isDivisaViajePresentableComoHoy('COP'),
       });
 
-    case 'peso-mexicano-clp':
-      return respuestaDivisa('pesos mexicanos', PESO_MEXICANO.serie, {
+    case 'peso-mexicano-clp': {
+      // Piloto CTR 2026-12: respuesta propia (H1 y montos de viaje) sin tocar
+      // respuestaDivisa, que comparten las demás monedas.
+      const base = respuestaDivisa('pesos mexicanos', PESO_MEXICANO.serie, {
         iso: 'MXN',
         valor: PESO_MEXICANO.valor,
         fechaYmd: PESO_MEXICANO.fecha_actualizacion,
         fresh: isDivisaViajePresentableComoHoy('MXN'),
       });
+      if (!(PESO_MEXICANO.valor > 0)) {
+        return { ...base, h1: 'Peso mexicano a chileno: convierte MXN y CLP' };
+      }
+      const [y, m, d] = PESO_MEXICANO.fecha_actualizacion.split('-');
+      const fechaCotizacion = `${d}-${m}-${y}`;
+      const aClp = (monto: number) =>
+        calculateDivisaViajeClp({ codigo: 'MXN', monto, aClp: true }).resultado;
+      const aMxn = (monto: number) =>
+        calculateDivisaViajeClp({ codigo: 'MXN', monto, aClp: false }).resultado;
+      return {
+        ...base,
+        h1: 'Peso mexicano a chileno: convierte MXN y CLP',
+        topTable: {
+          id: 'montos-mxn-clp',
+          title: '2.500, 6.500 y 15.000 pesos mexicanos en pesos chilenos',
+          caption: `Cotización BCCh del ${fechaCotizacion}: 1 MXN = ${formatCLP2(PESO_MEXICANO.valor)} (referencial). Casas de cambio y tarjetas cobran otro precio y comisión.`,
+          headers: ['Monto', 'Equivalente'],
+          rows: [
+            ...[2_500, 6_500, 15_000].map((monto) => [
+              `${formatNum(monto, 0)} MXN`,
+              formatCLP(aClp(monto)),
+            ]),
+            [formatCLP(100_000), `${formatNum(aMxn(100_000), 2)} MXN`],
+          ],
+        },
+      };
+    }
 
     case 'boliviano-clp':
       return respuestaDivisa('bolivianos', BOLIVIANO.serie, {
@@ -2577,6 +2641,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ];
       });
       return {
+        h1: 'Calcula tus horas trabajadas con colación y turno nocturno',
         ...withLinks([
           'Para calcular horas trabajadas, resta la hora de entrada de la hora de salida y descuenta la colación o descanso. Si el turno cruza medianoche, la calculadora suma 24 horas antes de hacer la diferencia. La jornada laboral legal tiene reglas propias en la ',
           { text: 'Dirección del Trabajo', href: 'https://www.dt.gob.cl/portal/1626/w3-propertyname-806.html' },
@@ -3420,7 +3485,14 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
 
 const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
   'trabajo-en-feriado': {
-    lead: `El pago por trabajar un festivo depende de si corresponde descanso compensatorio o remuneración con recargo. La calculadora distingue ambas opciones: si se paga con recargo, aplica como mínimo un ${HORAS_EXTRA.recargo_normal}% sobre la hora ordinaria y lo multiplica por las horas trabajadas. Si se compensa con descanso, no suma un pago adicional.`,
+    h1: 'Trabajo en feriado o domingo: cuánto te pagan o qué descanso te toca',
+    ...withLinks([
+      `El pago por trabajar un festivo depende de si corresponde descanso compensatorio o remuneración con recargo. La calculadora distingue ambas opciones: si se paga con recargo, aplica como mínimo un ${HORAS_EXTRA.recargo_normal}% sobre la hora ordinaria y lo multiplica por las horas trabajadas. Si se compensa con descanso, no suma un pago adicional. El viernes 25 de diciembre de 2026 y el viernes 1 de enero de 2027 son feriados irrenunciables para los dependientes del comercio (Ley 19.973): no se pueden trabajar ni con recargo, salvo en rubros exceptuados como restaurantes, cines, bencineras, aeropuertos o farmacias de turno. Revisa quién trabaja y qué corresponde en las guías del `,
+      { text: 'feriado irrenunciable del 25 de diciembre', href: '/blog/feriado-irrenunciable-25-diciembre-2026' },
+      ' y del ',
+      { text: 'feriado irrenunciable del 1 de enero de 2027', href: '/blog/feriado-irrenunciable-1-enero-2027' },
+      '.',
+    ]),
   },
   'permiso-circulacion': {
     lead: `El permiso de un vehículo liviano se estima con la tasación fiscal del SII, no con su precio comercial. Se aplica la escala progresiva con la UTM de enero usada por el simulador, de ${formatCLP(PERMISO_CIRCULACION.utmEneroCLP)}, y el permiso mínimo cuando corresponde. La rebaja para eléctricos e híbridos exige figurar en la nómina elegible del SII. Confirma el monto por código SII o en tu municipalidad.`,

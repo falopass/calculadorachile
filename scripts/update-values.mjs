@@ -396,7 +396,19 @@ async function updateUfDiarias() {
       .sort((a, b) => a.fecha.localeCompare(b.fecha));
     const filePath = UF_DIARIA_PATHS[year];
     const previous = await readJsonIfExists(filePath);
-    if (JSON.stringify(previous?.serie ?? []) === JSON.stringify(serie)) continue;
+    // Fusión por fecha: Mindicador manda en cada día que entrega, pero una
+    // respuesta vacía o parcial (p. ej. /uf/2027 antes del 1 de enero) no borra
+    // los valores ya publicados por el SII/BCCh que el repo guarda.
+    const porFecha = new Map(
+      (Array.isArray(previous?.serie) ? previous.serie : [])
+        .filter((x) => typeof x?.fecha === 'string' && typeof x?.valor === 'number')
+        .map((x) => [x.fecha, x.valor]),
+    );
+    for (const x of serie) porFecha.set(x.fecha, x.valor);
+    const merged = [...porFecha]
+      .map(([fecha, valor]) => ({ fecha, valor }))
+      .sort((a, b) => a.fecha.localeCompare(b.fecha));
+    if (JSON.stringify(previous?.serie ?? []) === JSON.stringify(merged)) continue;
     await fs.writeFile(
       filePath,
       JSON.stringify(
@@ -406,14 +418,15 @@ async function updateUfDiarias() {
             'Banco Central de Chile (serie UF); Mindicador actúa como espejo público usado por el pipeline de valores del repo',
           unidad: 'CLP',
           actualizadoEl: new Date().toISOString().slice(0, 10),
-          serie,
+          ...(previous?.complementoOficial ? { complementoOficial: previous.complementoOficial } : {}),
+          serie: merged,
         },
         null,
         2,
       ) + '\n',
       'utf8',
     );
-    console.log(`[uf-diaria] ${year}: ${serie.length} observaciones escritas`);
+    console.log(`[uf-diaria] ${year}: ${merged.length} observaciones escritas`);
   }
 }
 

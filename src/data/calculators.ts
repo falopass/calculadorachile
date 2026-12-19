@@ -779,12 +779,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'uf-clp',
     name: 'Conversor UF ↔ CLP',
     description:
-      'Convierte entre UF y pesos chilenos con el valor de UF del snapshot/API del sitio (Banco Central / Mindicador). Sin histórico inventado ni proyecciones.',
+      'Pasa de UF a pesos chilenos o de pesos a UF con el valor diario de la UF, y revisa la tabla de montos de 1 a 6.500 UF para arriendos, dividendos y contratos.',
     slug: 'calculadora-uf-clp',
     category: 'conversiones',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-22',
+    lastReviewed: '2026-12-19',
     sources: [
       {
         name: 'Banco Central — indicadores diarios',
@@ -829,6 +829,13 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         ],
       },
     ],
+    presets: [
+      { label: '1 UF a pesos', values: { monto: 1, direccion: 'uf-a-clp' } },
+      { label: '10 UF a pesos', values: { monto: 10, direccion: 'uf-a-clp' } },
+      { label: '100 UF a pesos', values: { monto: 100, direccion: 'uf-a-clp' } },
+      { label: '$1.000.000 a UF', values: { monto: 1_000_000, direccion: 'clp-a-uf' } },
+      { label: '$10.000.000 a UF', values: { monto: 10_000_000, direccion: 'clp-a-uf' } },
+    ],
     faq: [
       {
         question: '¿Qué es la UF?',
@@ -838,7 +845,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué valor de UF usa esta calculadora?',
         answer:
-          'Usa el valor de UF disponible en el sitio (API /api/values con prioridad Banco Central → Mindicador → snapshot local). El resultado muestra ese valor de referencia; para operaciones formales usa el valor oficial del día en el Banco Central.',
+          'Usa el valor diario de la UF publicado por el Banco Central de Chile; si esa consulta no responde, toma una réplica pública o el último valor guardado, y la fecha del dato aparece bajo el título. Para escrituras, créditos o contratos, usa el valor oficial del día de la operación.',
       },
       {
         question: '¿Cómo se convierte UF a pesos?',
@@ -1227,7 +1234,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-11-16',
+    lastReviewed: '2026-12-19',
     seoTitle: 'Trabajar en feriado 2026: cuánto te deben pagar en Chile',
     seoDescription:
       'Calcula el pago por trabajar un festivo o domingo: valor hora DT con jornada 42 h, recargo mínimo 50% o día de descanso compensatorio (art. 38).',
@@ -1334,6 +1341,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         question: '¿Cuáles son los feriados irrenunciables?',
         answer:
           'Según la Ley 19.973, el 1 de mayo, el 18 y 19 de septiembre, el 25 de diciembre y el 1 de enero son feriados obligatorios e irrenunciables para los trabajadores del comercio. La DT aclara que quienes tienen derecho a ellos no pueden trabajar esos días aunque se ofrezca un recargo. Hay excepciones (restaurantes, cines, bencineras, farmacias de turno, entre otros), que deben recibir esos descansos al menos una vez cada dos años.',
+      },
+      {
+        question: '¿Puedo trabajar el 25 de diciembre de 2026 o el 1 de enero de 2027?',
+        answer:
+          'Si eres dependiente del comercio (tienda, supermercado, mall), no: el viernes 25 de diciembre de 2026 y el viernes 1 de enero de 2027 son irrenunciables y no se pueden pactar ni con recargo. Si trabajas en un rubro exceptuado (restaurante, cine, bencinera, aeropuerto, casino o farmacia de turno), puedes tener turno, pero te corresponde un día de descanso compensatorio por el festivo (art. 38) y al menos uno de esos feriados libre cada dos años con el mismo empleador. El 24 y el 31 de diciembre el comercio no puede trabajar después de las 20:00 (art. 24).',
       },
       {
         question: '¿Cómo se calcula el valor de la hora?',
@@ -6329,12 +6341,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'peso-mexicano-clp',
     name: 'Peso mexicano a peso chileno',
     description:
-      'Convierte pesos mexicanos a pesos chilenos (y al revés) con el tipo de cambio nominal diario del Banco Central de Chile (serie F072.CLP.MXN.N.O.D, referencial).',
+      'Convierte pesos mexicanos (MXN) a pesos chilenos (CLP) y al revés con el tipo de cambio nominal del Banco Central de Chile. Elige 2.500, 6.500 o 15.000 MXN o ingresa tu monto.',
     slug: 'peso-mexicano-a-peso-chileno',
     category: 'conversiones',
     featured: false,
     phase: 1,
-    lastReviewed: '2026-11-18',
+    lastReviewed: '2026-12-19',
     sources: [
       {
         name: 'BCCh — Tipo de cambio nominal peso mexicano',
@@ -6367,6 +6379,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'clp_a_mxn', label: 'CLP → pesos mexicanos' },
         ],
       },
+    ],
+    presets: [
+      { label: '2.500 MXN', values: { monto: 2_500, direccion: 'mxn_a_clp' } },
+      { label: '6.500 MXN', values: { monto: 6_500, direccion: 'mxn_a_clp' } },
+      { label: '15.000 MXN', values: { monto: 15_000, direccion: 'mxn_a_clp' } },
     ],
     seoTitle: 'Peso mexicano a peso chileno: tipo de cambio BCCh',
     seoDescription:
@@ -10427,12 +10444,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'calculadora-horas',
     name: 'Calculadora de Horas y Minutos',
     description:
-      'Suma horas y minutos o calcula horas trabajadas entre entrada y salida, descontando colación y considerando turnos que cruzan medianoche.',
+      'Calcula las horas trabajadas entre la entrada y la salida, descuenta la colación y resuelve turnos nocturnos que cruzan medianoche. También suma dos tiempos en horas y minutos.',
     slug: 'calculadora-horas',
     category: 'hogar',
     featured: true,
     phase: 3,
-    lastReviewed: '2026-11-30',
+    lastReviewed: '2026-12-19',
     sources: [
       {
         name: 'Dirección del Trabajo — Jornada de trabajo',
@@ -10467,6 +10484,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'text',
         required: false,
         placeholder: '08:30',
+        // defaultValue vacío: el campo se muestra de inmediato (no en «Opciones
+        // avanzadas») sin precalcular un turno que el usuario no ingresó.
+        defaultValue: '',
         visibleWhen: { inputId: 'modo', value: 'trabajadas' },
       },
       {
@@ -10475,6 +10495,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         type: 'text',
         required: false,
         placeholder: '18:00',
+        defaultValue: '',
         visibleWhen: { inputId: 'modo', value: 'trabajadas' },
       },
       {
@@ -10494,6 +10515,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         min: 0,
         max: 10000,
+        defaultValue: 0,
         visibleWhen: { inputId: 'modo', value: 'sumar' },
       },
       {
@@ -10503,6 +10525,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         min: 0,
         max: 59,
+        defaultValue: 0,
         visibleWhen: { inputId: 'modo', value: 'sumar' },
       },
       {
@@ -10512,6 +10535,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         min: 0,
         max: 10000,
+        defaultValue: 0,
         visibleWhen: { inputId: 'modo', value: 'sumar' },
       },
       {
@@ -10521,6 +10545,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         min: 0,
         max: 59,
+        defaultValue: 0,
         visibleWhen: { inputId: 'modo', value: 'sumar' },
       },
     ],
