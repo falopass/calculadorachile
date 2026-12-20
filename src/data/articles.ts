@@ -45,6 +45,9 @@ import { ARTICULOS_CAMINO2_OLA1 } from './articles-camino2-ola1';
 import { ARTICULOS_CAMINO2_OLA2 } from './articles-camino2-ola2';
 import { ARTICULOS_CAMINO2_OLA3 } from './articles-camino2-ola3';
 import { ARTICULOS_CAMINO2_OLA4 } from './articles-camino2-ola4';
+import { ARTICULOS_Q1_2027_OLA1 } from './articles-q1-2027-ola1';
+import { ARTICULOS_Q1_2027_OLA2 } from './articles-q1-2027-ola2';
+import { ARTICULOS_Q1_2027_OLA3 } from './articles-q1-2027-ola3';
 
 const ALIMENTOS_EJEMPLO = calculatePensionAlimenticia({
   sueldoBruto: 1_000_000,
@@ -7921,6 +7924,10 @@ ${tablaFcsHtml()}
   ...ARTICULOS_CAMINO2_OLA2,
   ...ARTICULOS_CAMINO2_OLA3,
   ...ARTICULOS_CAMINO2_OLA4,
+  // Expansión Q1 2027 (SE Ranking Chile + Noticias Dic 2026)
+  ...ARTICULOS_Q1_2027_OLA1,
+  ...ARTICULOS_Q1_2027_OLA2,
+  ...ARTICULOS_Q1_2027_OLA3,
 ];
 
 export const RETIRED_ARTICLE_REDIRECTS = {

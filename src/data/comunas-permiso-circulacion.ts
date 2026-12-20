@@ -1,7 +1,7 @@
 // ============================================
 // Directorio oficial de comunas — Permiso de Circulación 2027
 // ----------------------------------------------
-// Fuente de verdad para el hub `/permiso-circulacion`, las 30 páginas
+// Fuente de verdad para el hub `/permiso-circulacion`, las páginas
 // estáticas `/permiso-circulacion/[comuna]` y `/sitemap-comunas.xml`.
 //
 // Reglas YMYL:
@@ -39,7 +39,7 @@ export interface RevisionTecnicaMes2027 {
   mesAdelanto: string;
 }
 
-export const COMUNAS_UPDATED_AT = '2026-12-03';
+export const COMUNAS_UPDATED_AT = '2026-12-19';
 
 export const OFICIAL_URLS_PERMISO = {
   siiTasacion: 'https://www.sii.cl/destacados/tasacion_vehiculos/2026/index.html',
@@ -610,6 +610,48 @@ export const COMUNAS_PERMISO_CIRCULACION: readonly ComunaPermisoCirculacion[] = 
     comunasVecinas: ['puerto-montt', 'valdivia', 'temuco'],
     notaLocal:
       'Coyhaique es capital regional en zona extrema y no tiene restricción vehicular RM ni pórticos TAG. Al renovar el permiso de circulación 2027 en la Municipalidad de Coyhaique (plazo 31 de marzo, 1 o 2 cuotas en marzo y agosto), verifica SOAP 2027 vigente, Revisión Técnica al día y ausencia de multas anotadas en el Registro Civil.',
+  },
+  {
+    slug: 'osorno',
+    nombre: 'Osorno',
+    region: 'Región de Los Lagos',
+    regionNumero: 'X',
+    portalMunicipalUrl: 'https://www.municipalidadosorno.cl/',
+    portalMunicipalLabel: 'Portal oficial Municipalidad de Osorno',
+    tieneRestriccionVehicularRM: false,
+    tieneAutopistasTag: false,
+    zonaExtrema: false,
+    comunasVecinas: ['puerto-montt', 'valdivia', 'temuco'],
+    notaLocal:
+      'Si el año pasado pagaste en Puerto Montt o Valdivia y ahora quieres renovar en Osorno, solicita el traslado con tu permiso anterior. Antes de pagar, comprueba que la patente coincida con la del SOAP y que la revisión técnica esté vigente.',
+  },
+  {
+    slug: 'copiapo',
+    nombre: 'Copiapó',
+    region: 'Región de Atacama',
+    regionNumero: 'III',
+    portalMunicipalUrl: 'https://copiapo.cl/',
+    portalMunicipalLabel: 'Portal oficial Municipalidad de Copiapó',
+    tieneRestriccionVehicularRM: false,
+    tieneAutopistasTag: false,
+    zonaExtrema: false,
+    comunasVecinas: ['la-serena', 'coquimbo', 'antofagasta'],
+    notaLocal:
+      'Si pagas el permiso de tu auto particular en dos cuotas en Copiapó, conserva el comprobante de marzo y vuelve al mismo municipio para pagar la segunda en agosto. Revisa los puntos de atención que publica la municipalidad para cada campaña.',
+  },
+  {
+    slug: 'punta-arenas',
+    nombre: 'Punta Arenas',
+    region: 'Región de Magallanes y de la Antártica Chilena',
+    regionNumero: 'XII',
+    portalMunicipalUrl: 'https://www.puntaarenas.cl/',
+    portalMunicipalLabel: 'Portal oficial Municipalidad de Punta Arenas',
+    tieneRestriccionVehicularRM: false,
+    tieneAutopistasTag: false,
+    zonaExtrema: true,
+    comunasVecinas: ['coyhaique', 'puerto-montt', 'osorno'],
+    notaLocal:
+      'Si adquiriste el vehículo en la Zona Franca de Punta Arenas, consulta a la Dirección de Tránsito cómo acreditar su inscripción y tasación antes de pagar. Para renovar un auto particular, revisa también las multas anotadas y la vigencia del SOAP.',
   },
 ];
 

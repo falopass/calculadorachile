@@ -430,7 +430,7 @@ export default async function ComunaPermisoCirculacionPage({ params }: Props) {
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Ver las 30 comunas de Chile
+              Ver las 39 comunas de Chile
             </Link>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -18,7 +18,7 @@ describe('sitemap salud y trámites', () => {
       return destino.pathname;
     });
 
-    expect(rutas).toHaveLength(190);
+    expect(rutas).toHaveLength(200);
     expect(new Set(rutas).size).toBe(rutas.length);
     expect(rutas).toEqual(
       expect.arrayContaining([
@@ -51,6 +51,14 @@ describe('sitemap salud y trámites', () => {
         '/finanzas/impuesto-aduana-chile',
         '/movilidad',
         '/movilidad/tarifa-metro-bip',
+        '/equipaje-aerolineas',
+        '/equipaje-aerolineas/latam',
+        '/equipaje-aerolineas/jetsmart',
+        '/equipaje-aerolineas/sky',
+        '/finanzas/calculadora-puntos-cmr-latam-pass',
+        '/utiles-escolares-2027',
+        '/salud/arancel-fonasa-isapres-2027',
+        '/licencia-de-conducir-2027',
         '/bono-pad/parto',
         '/bono-pad/vasectomia',
         '/deposito-a-plazo/banco-estado',
