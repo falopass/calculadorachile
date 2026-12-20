@@ -532,7 +532,7 @@ export function creditoCAEToResults(result: CreditoCAEResult): CalculatorResult[
               : 'Tu cuota pactada ya es igual o inferior al 10% de tu renta bruta promedio de los últimos 12 meses.',
             source: {
               name: 'Comisión Ingresa — Rebaja al 10%',
-              url: 'https://portal.ingresa.cl/como-pagar/beneficios-para-pagar/rebaja-de-cuotas-al-10-de-la-renta/',
+              url: 'https://portal.ingresa.cl/como-pagar/beneficios-del-pago-al-dia/cuotas-10-de-tu-renta',
             },
           },
         },

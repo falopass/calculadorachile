@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { COMMISSIONS_URL, CONTACT_EMAIL, SITE_NAME } from '@/lib/site';
 import { discoverableCalculators } from '@/data/calculators';
+import { mesActualHref } from '@/lib/meses';
 
 type FooterLink = { href: string; label: string };
 type FooterGroup = { title: string; links: FooterLink[]; viewAll?: FooterLink };
@@ -83,7 +84,6 @@ const moreLinks: FooterLink[] = [
   { href: '/escala-de-notas', label: 'Escala de notas' },
   { href: '/puntajes-de-corte', label: 'Puntajes PAES' },
   { href: '/hora-en-chile', label: 'Hora en Chile' },
-  { href: '/mes/actual', label: 'Calendario del mes' },
   { href: '/codigo-postal', label: 'Códigos postales' },
   { href: '/conversor', label: 'Conversor de unidades' },
   { href: '/ultimo-sismo-en-chile', label: 'Último sismo' },
@@ -98,6 +98,12 @@ const linkClass =
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  // Enlace directo al mes vigente (hora de Chile): `/mes/actual` responde 307 y
+  // enlazarlo desde el footer sumaba un redirect interno en cada página.
+  const mesLink: FooterLink = { href: mesActualHref(), label: 'Calendario del mes' };
+  const footerMoreLinks = moreLinks.flatMap((link) =>
+    link.href === '/hora-en-chile' ? [link, mesLink] : [link],
+  );
 
   return (
     <footer
@@ -113,7 +119,7 @@ export default function Footer() {
           >
             <img
               src="/logo-calculator-icon.png"
-              alt=""
+              alt="CalculadoraChile"
               width={28}
               height={28}
               draggable={false}
@@ -169,7 +175,7 @@ export default function Footer() {
             />
           </summary>
           <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-6">
-            {moreLinks.map((link) => (
+            {footerMoreLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
                   {link.label}

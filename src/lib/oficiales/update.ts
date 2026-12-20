@@ -139,11 +139,16 @@ function fallbackValue(key: IndicadorOficialKey): { valor: number; fecha: string
     dolar: FALLBACK_VALUES.dolar.observado,
     euro: FALLBACK_VALUES.euro,
     pesoArgentino: FALLBACK_VALUES.pesoArgentino,
-    ipcMensual: (FALLBACK_VALUES as unknown as { ipcMensual?: number }).ipcMensual,
+    ipcMensual: FALLBACK_VALUES.ipcMensual ?? undefined,
   };
   const valor = map[key];
   if (typeof valor !== 'number' || !Number.isFinite(valor)) return null;
-  return { valor, fecha: observed[key] ?? observed.dolarObservado ?? FALLBACK_VALUES.asOf };
+  // El IPC mensual solo vale con su propio período; nunca con la fecha de otra serie.
+  const fecha = key === 'ipcMensual'
+    ? observed.ipcMensual
+    : (observed[key] ?? observed.dolarObservado ?? FALLBACK_VALUES.asOf);
+  if (!fecha) return null;
+  return { valor, fecha };
 }
 
 async function serieRecienteBCentral(

@@ -78,7 +78,7 @@ export const BANCOS_DAP = [
   {
     slug: 'tenpo',
     nombre: 'Tenpo',
-    href: 'https://soporte.tenpo.cl/hc/es-419/articles/57867724417307--Qu%C3%A9-productos-bancarios-encontrar%C3%A9-en-Tenpo',
+    href: 'https://www.tenpo.cl/',
     detalle:
       'El depósito a plazo se habilita al migrar tu cuenta a Tenpo Bank. Revisa dentro de tu aplicación si ya tienes activo el producto y la tasa ofrecida ese día.',
   },

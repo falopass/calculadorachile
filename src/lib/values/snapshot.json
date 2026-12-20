@@ -21,7 +21,8 @@
     "solPeruano": "2026-12-18",
     "pesoColombiano": "2026-12-18",
     "pesoMexicano": "2026-12-18",
-    "boliviano": "2026-12-18"
+    "boliviano": "2026-12-18",
+    "ipcMensual": "2026-11-01"
   },
   "sources": {
     "uf": "bcentral",

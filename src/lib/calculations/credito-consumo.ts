@@ -18,7 +18,7 @@ import tmcSnapshot from '@/lib/values/tmc-snapshot.json';
 const TMC = tmcSnapshot;
 
 const TMC_FUENTE_URL =
-  'https://www.cmfchile.cl/portal/principal/613/w3-propertyvalue-19272.html';
+  'https://www.cmfchile.cl/portal/estadisticas/626/w4-propertyvalue-30141.html';
 
 export interface CreditoConsumoInput {
   /** Monto del crédito en CLP. */

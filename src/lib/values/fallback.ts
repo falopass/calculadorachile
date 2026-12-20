@@ -43,6 +43,8 @@ export const FALLBACK_VALUES = {
   euro: fallbackEuro,
   /** Solo interno: nunca renderizar como "valor de hoy" (E-050). */
   pesoArgentino: (snapshot as { pesoArgentino?: number }).pesoArgentino ?? 0,
+  /** Variación mensual del IPC (%); su período está en `observedAsOf.ipcMensual`. */
+  ipcMensual: (snapshot as { ipcMensual?: number | null }).ipcMensual ?? null,
   /** ISO date del último valor (lo reportado por la fuente). */
   asOf: snapshot.asOf,
   /** Día de observación por indicador (no el `asOf` del job). */

@@ -1325,8 +1325,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
               'El empleador está obligado por el artículo 54 del Código del Trabajo a entregar un comprobante (liquidación de sueldo) junto con cada pago, en formato papel o digital (portal de RR.HH. o correo). Un formato estándar de liquidación de sueldo incluye: datos del trabajador y empleador, haberes imponibles, haberes no imponibles, total haberes, descuentos legales (AFP, salud, cesantía, IUSC), otros descuentos y alcance líquido a pagar.',
             sources: [
               {
-                text: 'Dirección del Trabajo — Liquidación de remuneraciones',
-                href: 'https://www.dt.gob.cl/portal/1628/w3-article-60198.html',
+                text: 'Dirección del Trabajo — Comprobante de pago de remuneraciones (Ord. 4794/325)',
+                href: 'https://www.dt.gob.cl/legislacion/1624/w3-article-60920.html',
               },
             ],
           },
@@ -2647,7 +2647,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         h1: 'Calcula tus horas trabajadas con colación y turno nocturno',
         ...withLinks([
           'Para calcular horas trabajadas, resta la hora de entrada de la hora de salida y descuenta la colación o descanso. Si el turno cruza medianoche, la calculadora suma 24 horas antes de hacer la diferencia. La jornada laboral legal tiene reglas propias en la ',
-          { text: 'Dirección del Trabajo', href: 'https://www.dt.gob.cl/portal/1626/w3-propertyname-806.html' },
+          { text: 'Dirección del Trabajo', href: 'https://www.dt.gob.cl/portal/1628/w3-article-60058.html' },
           '; esta herramienta hace la aritmética horaria. Con las horas semanales pactadas puedes estimar tu ',
           { text: 'sueldo part time', href: '/calculadoras/calculadora-sueldo-part-time' },
           '.',

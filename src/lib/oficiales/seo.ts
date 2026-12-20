@@ -112,7 +112,7 @@ export const INDICATOR_PAGES: Record<string, IndicatorPageConfig> = {
     tituloConValor: (v, f) => `TMC: ${v} (${fechaCorta(f)})`,
     descripcion: (v, f, fuente) => baseDescripcion('Tasa Máxima Convencional', v, f, fuente),
     respuesta: (v, f) => `La TMC del tramo de operaciones no reajustables entre 200 y 5.000 UF publicada por la CMF es ${v}, vigente desde ${fechaCorta(f)}.`,
-    unidadTexto: 'tasa anual', fuenteUrl: 'https://www.cmfchile.cl/institucional/estadisticas/tasas_int_g.php',
+    unidadTexto: 'tasa anual', fuenteUrl: 'https://best.cmfchile.cl/datos/tasas',
     keywords: ['tasa máxima convencional', 'tmc chile', 'tasa máxima crédito consumo'],
     contexto: 'La TMC es un límite legal de interés para operaciones de crédito según su tipo, monto y reajustabilidad. La tasa final de un crédito puede ser menor y debe revisarse en la liquidación de la institución.',
     metodologia: 'La página identifica el tramo de operaciones no reajustables entre 200 y 5.000 UF, muestra la tasa publicada por la CMF y conserva la vigencia informada por la fuente.',
@@ -125,18 +125,20 @@ export const INDICATOR_PAGES: Record<string, IndicatorPageConfig> = {
 };
 
 function fallbackIndicator(key: IndicadorOficialKey): IndicadorOficial | null {
-  const values: Partial<Record<IndicadorOficialKey, { valor: number; unidad: string }>> = {
-    euro: { valor: FALLBACK_VALUES.euro, unidad: 'CLP por euro' },
-    ipcMensual: { valor: (FALLBACK_VALUES as unknown as { ipcMensual?: number }).ipcMensual ?? Number.NaN, unidad: '% mensual' },
+  const observed = FALLBACK_VALUES.observedAsOf as Record<string, string | undefined>;
+  const values: Partial<Record<IndicadorOficialKey, { valor: number; unidad: string; fecha?: string }>> = {
+    euro: { valor: FALLBACK_VALUES.euro, unidad: 'CLP por euro', fecha: observed.euro ?? FALLBACK_VALUES.asOf },
+    // El IPC es mensual: solo se usa con su propio período observado, nunca
+    // con la fecha de otra serie ni la del job (evita rotular mal el mes).
+    ipcMensual: { valor: FALLBACK_VALUES.ipcMensual ?? Number.NaN, unidad: '% mensual', fecha: observed.ipcMensual },
   };
   const item = values[key];
-  if (!item || !Number.isFinite(item.valor)) return null;
-  const observed = FALLBACK_VALUES.observedAsOf as Record<string, string | undefined>;
+  if (!item || !Number.isFinite(item.valor) || !item.fecha) return null;
   return {
     key,
     valor: item.valor,
     unidad: item.unidad,
-    fecha: observed[key] ?? observed.euro ?? FALLBACK_VALUES.asOf,
+    fecha: item.fecha,
     fuente: 'fallback',
     fuenteNombre: 'snapshot local de último valor válido',
     fuenteUrl: 'https://calculadorachile.cl/metodologia',
