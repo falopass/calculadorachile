@@ -97,7 +97,9 @@ describe('Ola 1 Q1 2027: guías y artículos', () => {
       expect(GUIAS_Q1_2027_OLA1.filter((other) => other.slug === guia.slug)).toHaveLength(1);
     }
     for (const article of ARTICULOS_Q1_2027_OLA1) {
-      expect(articles.filter((other) => other.slug === article.slug && other !== article)).toEqual([]);
+      // `articles` deriva de articleCatalog vía .map(), así que la identidad de objeto no se
+      // preserva: la unicidad se verifica contando apariciones del slug en el catálogo compuesto.
+      expect(articles.filter((other) => other.slug === article.slug)).toHaveLength(1);
       expect(ARTICULOS_Q1_2027_OLA1.filter((other) => other.slug === article.slug)).toHaveLength(1);
       expect(article.slug in RETIRED_ARTICLE_REDIRECTS).toBe(false);
     }
