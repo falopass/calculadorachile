@@ -12,7 +12,8 @@ import InternalResourceLinks, {
   OFFICIAL_DATA_LINKS,
 } from '@/components/seo/InternalResourceLinks';
 import { buildPageMetadata } from '@/lib/seo/metadata';
-import { getCurrentValues } from '@/lib/api/current-values';
+import { fechaIndicadorSantiago, getCurrentValues } from '@/lib/api/current-values';
+import { reconciliarUfDelDia } from '@/lib/values/uf-diaria';
 
 /**
  * Página principal — Server Component.
@@ -49,8 +50,10 @@ export const revalidate = 3600;
 export default async function HomePage() {
   // SSR seed: últimos valores vivos persistidos en R2 por /api/values
   // (sin fetch a fuentes en render estático — el Data Cache falla en el
-  // Worker). El cliente rehidrata desde /api/values con anti-retroceso.
-  const { values } = await getCurrentValues();
+  // Worker). Conciliamos la UF con la serie diaria oficial en hora de Chile
+  // para que portada, /uf-hoy y /uf/[segmento] muestren el mismo valor del día.
+  const raw = await getCurrentValues();
+  const { values, dates } = reconciliarUfDelDia(raw, new Date());
   return (
     <>
       <OfficialValuesBlock
@@ -60,7 +63,9 @@ export default async function HomePage() {
           dolar: values.dolar,
           euro: values.euro,
           lastUpdated: values.updatedAt,
-          ufFecha: values.ufFecha,
+          ufFecha: values.ufFecha ?? fechaIndicadorSantiago(dates.uf),
+          utmFecha: values.utmFecha ?? fechaIndicadorSantiago(dates.utm),
+          dolarFecha: values.dolarFecha ?? fechaIndicadorSantiago(dates.dolar),
           source: values.source,
           freshness: values.freshness,
         }}

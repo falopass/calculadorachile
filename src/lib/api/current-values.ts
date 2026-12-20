@@ -35,6 +35,10 @@ export interface ValuesResponse {
    * y aditivo: los consumidores anteriores lo ignoran.
    */
   ufFecha?: string;
+  /** Día (AAAA-MM-DD, America/Santiago) al que corresponde `utm`. */
+  utmFecha?: string;
+  /** Día (AAAA-MM-DD, America/Santiago) al que corresponde `dolar.observado`. */
+  dolarFecha?: string;
   /** Fuente "predominante" (la que entregó UF). Compatible con la API anterior. */
   source: ValuesSource;
   /** Detalle por campo: útil para diagnóstico. */
@@ -366,6 +370,28 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
       storedEnVivo?.dates.uf,
     ),
   );
+  const utmDate = normalizeIndicatorDate(
+    pickDate(
+      utm.source,
+      cmfUtm?.fecha,
+      bcentral?.fechas.utm,
+      mindicador?.fechas.utm,
+      FALLBACK_VALUES.observedAsOf.utm,
+      utm.viaStored,
+      storedEnVivo?.dates.utm,
+    ),
+  );
+  const dolarDate = normalizeIndicatorDate(
+    pickDate(
+      dolarObs.source,
+      cmfDolar?.fecha,
+      bcentral?.fechas.dolar,
+      mindicador?.fechas.dolar,
+      FALLBACK_VALUES.observedAsOf.dolarObservado,
+      dolarObs.viaStored,
+      storedEnVivo?.dates.dolar,
+    ),
+  );
 
   const current: CurrentValues = {
     values: {
@@ -378,6 +404,8 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
       euro: euro.value,
       updatedAt: new Date().toISOString(),
       ufFecha: fechaIndicadorSantiago(ufDate),
+      utmFecha: fechaIndicadorSantiago(utmDate),
+      dolarFecha: fechaIndicadorSantiago(dolarDate),
       // La "fuente predominante" sigue la del UF, que es la más visible.
       source: uf.source,
       freshness,
@@ -385,28 +413,8 @@ export async function getCurrentValues(opts: { live?: boolean } = {}): Promise<C
     },
     dates: {
       uf: ufDate,
-      utm: normalizeIndicatorDate(
-        pickDate(
-          utm.source,
-          cmfUtm?.fecha,
-          bcentral?.fechas.utm,
-          mindicador?.fechas.utm,
-          FALLBACK_VALUES.observedAsOf.utm,
-          utm.viaStored,
-          storedEnVivo?.dates.utm,
-        ),
-      ),
-      dolar: normalizeIndicatorDate(
-        pickDate(
-          dolarObs.source,
-          cmfDolar?.fecha,
-          bcentral?.fechas.dolar,
-          mindicador?.fechas.dolar,
-          FALLBACK_VALUES.observedAsOf.dolarObservado,
-          dolarObs.viaStored,
-          storedEnVivo?.dates.dolar,
-        ),
-      ),
+      utm: utmDate,
+      dolar: dolarDate,
     },
     indicatorSources: {
       uf: uf.source,

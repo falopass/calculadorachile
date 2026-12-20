@@ -51,12 +51,17 @@ export default async function Page() {
     );
   }
 
-  const respuesta = `La UF hoy, ${fechaLargaIso(uf.fecha)}, vale ${formatCLP2(uf.valor)}.${
-    manana ? ` Mañana (${fechaLargaIso(manana.fecha)}) valdrá ${formatCLP2(manana.valor)}.` : ''
-  }`;
+  const respuesta = uf.desfasado
+    ? `El último valor oficial publicado de la UF (${fechaLargaIso(uf.fecha)}) es ${formatCLP2(uf.valor)}. Aún no hay dato disponible para hoy en la serie local; consulta el valor vigente en el SII.`
+    : `La UF hoy, ${fechaLargaIso(uf.fecha)}, vale ${formatCLP2(uf.valor)}.${
+        manana ? ` Mañana (${fechaLargaIso(manana.fecha)}) valdrá ${formatCLP2(manana.valor)}.` : ''
+      }`;
 
   const faqs = [
-    { question: '¿Cuánto vale la UF hoy?', answer: respuesta },
+    {
+      question: '¿Dónde verificar el valor oficial de la UF?',
+      answer: `El valor mostrado (${formatCLP2(uf.valor)}, vigencia ${fechaLargaIso(uf.fecha)}) proviene de ${uf.fuente.name}. Puedes contrastarlo directamente en la tabla anual de UF del SII. Si una fecha aún no está publicada, el sitio no la proyecta y muestra el último valor oficial con su fecha real.`,
+    },
     {
       question: '¿Por qué ya se sabe el valor de la UF de mañana?',
       answer:
