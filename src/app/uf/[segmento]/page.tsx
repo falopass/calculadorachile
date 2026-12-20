@@ -66,7 +66,9 @@ export async function generateMetadata({ params }: { params: Params }) {
     // Bonus CTR 2026-12 (GSC 28d: «15 uf» 220 imp, «cuanto es 15 uf» 47, pos. ~8): la cifra
     // en pesos responde en la meta; sin UF vigente se mantiene la versión sin monto.
     description: uf
-      ? `${s.monto.toLocaleString('es-CL')} UF son ${formatCLP(Math.round(uf.valor * s.monto))} hoy (${fechaLargaIso(uf.fecha)}), con la UF oficial del día. Convierte otro monto y revisa su evolución.`
+      ? uf.desfasado
+        ? `${s.monto.toLocaleString('es-CL')} UF equivalen a ${formatCLP(Math.round(uf.valor * s.monto))} con el último valor publicado (${fechaLargaIso(uf.fecha)}). Compara fechas y convierte otro monto.`
+        : `${s.monto.toLocaleString('es-CL')} UF son ${formatCLP(Math.round(uf.valor * s.monto))} hoy (${fechaLargaIso(uf.fecha)}), con la UF oficial del día. Convierte otro monto y revisa su evolución.`
       : `Cuánto son ${s.monto.toLocaleString('es-CL')} UF en pesos chilenos hoy, con la UF oficial del día y su evolución en los últimos años.`,
     keywords: [`${s.monto} uf a pesos`, `${s.monto} uf en pesos`, `cuanto es ${s.monto} uf`],
   });
@@ -120,7 +122,16 @@ export default async function Page({ params }: { params: Params }) {
     }: una variación de ${formatPercentage(r.variacionPct, 2)}. El promedio del año fue ${formatCLP2(r.promedio)}.`;
     const diciembre = r.meses.find((m) => m.mes === 12);
     const faqs = [
-      { question: `¿Cuánto valía la UF en ${s.anio}?`, answer: respuesta },
+      {
+        question: `¿Cómo se calcula la variación anual de la UF en ${s.anio}?`,
+        answer: `Se compara el valor del 1 de enero (${formatCLP2(r.apertura)}) con ${
+          r.parcial
+            ? `el último día publicado (${ultimoMes.dias} de ${ultimoMes.nombre}: ${formatCLP2(r.cierre)})`
+            : `el 31 de diciembre (${formatCLP2(r.cierre)})`
+        }: una variación de ${formatPercentage(r.variacionPct, 2)}.${
+          r.parcial ? ' Los días posteriores no se proyectan hasta conocer el próximo IPC del INE.' : ''
+        }`,
+      },
       ...(diciembre
         ? [{ question: `¿Cuál fue la UF al 31 de diciembre de ${s.anio}?`, answer: diciembre.parcial ? `Aún no se publica: el último valor disponible es ${formatCLP2(diciembre.fin)} (día ${diciembre.dias}).` : `La UF del 31 de diciembre de ${s.anio} fue ${formatCLP2(diciembre.fin)}.` }]
         : []),
@@ -183,22 +194,34 @@ export default async function Page({ params }: { params: Params }) {
   const uf = await ufVigente(hoy);
   if (!uf) notFound();
   const total = Math.round(uf.valor * monto);
+  const exacto = Math.round(uf.valor * monto * 100) / 100;
   const historico: { anio: number; valor: number }[] = [];
   for (let a = ULTIMO_ANIO_UF_UTM; a >= ULTIMO_ANIO_UF_UTM - 10; a--) {
     const r = resumenUfAnio(a);
     if (r) historico.push({ anio: a, valor: r.apertura });
   }
   const montoTxt = monto.toLocaleString('es-CL');
-  const respuesta = `${montoTxt} UF equivalen a ${formatCLP(total)} en pesos chilenos con la UF de ${fechaLargaIso(uf.fecha)} (${formatCLP2(uf.valor)}).`;
+  const usoTipico =
+    monto <= 10
+      ? 'Si calculas un seguro, cuota o cobro pactado en UF, revisa primero qué fecha de conversión indica tu contrato.'
+      : monto <= 80
+        ? 'Si calculas un arriendo, colegiatura o plan de isapre, confirma en tu contrato si se usa la UF del día 1, del día 5 o la del día de pago.'
+        : 'Para un pie, reserva, propiedad o dividendo hipotecario, revisa la fecha de conversión fijada en la promesa o escritura; pocos días mueven varios miles de pesos.';
+  const respuesta = uf.desfasado
+    ? `Con la última UF publicada (${fechaLargaIso(uf.fecha)}), ${montoTxt} UF equivalen a ${formatCLP(total)} en pesos chilenos. Multiplica ${montoTxt} por ${formatCLP2(uf.valor)} y redondea ${formatCLP2(exacto)} al peso más cercano. ${usoTipico}`
+    : `El ${fechaLargaIso(uf.fecha)}, ${montoTxt} UF equivalen a ${formatCLP(total)} en pesos chilenos. Multiplica ${montoTxt} por ${formatCLP2(uf.valor)} y redondea ${formatCLP2(exacto)} al peso más cercano. ${usoTipico}`;
   const faqs = [
-    { question: `¿Cuánto son ${montoTxt} UF en pesos?`, answer: respuesta },
     {
-      question: `¿Cómo se calculan ${montoTxt} UF en pesos?`,
-      answer: `Se multiplica ${montoTxt} por el valor de la UF del día y se redondea al peso: ${montoTxt} × ${formatCLP2(uf.valor)} = ${formatCLP(total)}.`,
+      question: `¿Cómo se redondea el cálculo de ${montoTxt} UF a pesos?`,
+      answer: `Al multiplicar ${montoTxt} por ${formatCLP2(uf.valor)} resulta ${formatCLP2(exacto)}, que redondeado al peso más cercano queda en ${formatCLP(total)}. Si un contrato suma varios ítems en UF, conviene convertir el total primero y redondear una sola vez al final.`,
     },
     {
-      question: '¿El monto en pesos cambia todos los días?',
-      answer: 'Sí, porque la UF se reajusta a diario según el IPC. Por eso un arriendo o dividendo pactado en UF se paga con el valor de la UF del día de pago.',
+      question: '¿Qué fecha de UF corresponde usar en un arriendo o dividendo?',
+      answer: 'Depende de lo pactado en el contrato o la escritura. Algunos arriendos y seguros fijan la UF del día 1 o del día 5 del mes, mientras que otros usan la del día efectivo de pago. Revisa esa cláusula antes de transferir.',
+    },
+    {
+      question: '¿La UF también corre los fines de semana y feriados?',
+      answer: `Sí. El Banco Central publica valores diarios corridos entre el día 10 de cada mes y el día 9 del siguiente, incluidos sábados, domingos y feriados. Consulta el valor oficial en el SII si necesitas verificar una fecha puntual.`,
     },
   ];
   const piloto = PILOTO_MONTOS_UF[monto];
@@ -235,12 +258,15 @@ export default async function Page({ params }: { params: Params }) {
       >
         <section className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm" aria-labelledby="uf-monto-valor">
           <h2 id="uf-monto-valor" className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
-            {montoTxt} UF hoy
+            {uf.desfasado ? `${montoTxt} UF (último valor publicado)` : `${montoTxt} UF hoy`}
           </h2>
           <p className="mt-1 text-4xl font-bold tabular-nums text-neutral-950">{formatCLP(total)}</p>
           <p className="mt-1 text-sm text-neutral-600">
             UF de {fechaLargaIso(uf.fecha)}: {formatCLP2(uf.valor)}
-            {uf.desfasado ? ' · último valor disponible' : ''}
+            {uf.desfasado ? ' · último valor publicado' : ''} · Consulta el valor oficial en el{' '}
+            <a href={uf.fuente.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              {uf.fuente.name}
+            </a>
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Link
@@ -368,16 +394,24 @@ export default async function Page({ params }: { params: Params }) {
     >
       <section className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm" aria-labelledby="uf-monto-valor">
         <h2 id="uf-monto-valor" className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
-          {montoTxt} UF hoy
+          {uf.desfasado ? `${montoTxt} UF (último valor publicado)` : `${montoTxt} UF hoy`}
         </h2>
         <p className="mt-1 text-4xl font-bold tabular-nums text-neutral-950">{formatCLP(total)}</p>
         <p className="mt-1 text-sm text-neutral-600">
           UF de {fechaLargaIso(uf.fecha)}: {formatCLP2(uf.valor)}
-          {uf.desfasado ? ' · último valor disponible' : ''}
+          {uf.desfasado ? ' · último valor publicado' : ''} · Consulta el valor oficial en el{' '}
+          <a href={uf.fuente.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            {uf.fuente.name}
+          </a>
         </p>
-        <Link href="/calculadoras/calculadora-uf-clp" className="mt-4 inline-flex font-semibold text-[var(--color-primary-600)] underline underline-offset-4">
-          Convertir otro monto
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
+          <Link href="/calculadoras/calculadora-uf-clp" className="font-semibold text-[var(--color-primary-600)] underline underline-offset-4">
+            Convertir otro monto o elegir fecha
+          </Link>
+          <Link href="/uf-hoy" className="font-semibold text-neutral-700 underline underline-offset-4">
+            Ver UF hoy y de mañana
+          </Link>
+        </div>
       </section>
     </PaginaUtilidad>
   );

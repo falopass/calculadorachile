@@ -16,6 +16,14 @@ export interface DisclaimerYMYLProps {
   className?: string;
 }
 
+function conPreposicionDe(organismo: string): string {
+  const limpio = organismo.trim();
+  if (/^el\s+/i.test(limpio)) {
+    return `del ${limpio.slice(3).trimStart()}`;
+  }
+  return `de ${limpio}`;
+}
+
 export default function DisclaimerYMYL({
   organismo,
   className = '',
@@ -25,7 +33,7 @@ export default function DisclaimerYMYL({
       className={`text-sm text-[var(--foreground-muted)] ${className}`.trim()}
       role="note"
     >
-      Estimación referencial. No reemplaza la determinación oficial de {organismo}.
+      Estimación referencial. No reemplaza la determinación oficial {conPreposicionDe(organismo)}.
     </p>
   );
 }

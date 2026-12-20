@@ -68,6 +68,8 @@ export function currentValuesFromOfficialDocument(doc: OfficialDataDocument): Cu
   }
 
   const ufDate = dateOf(uf);
+  const utmDate = dateOf(utm);
+  const dolarDate = dateOf(dolar);
   return {
     values: {
       uf: uf.valor,
@@ -80,14 +82,16 @@ export function currentValuesFromOfficialDocument(doc: OfficialDataDocument): Cu
       ...(hasDivisasExtra ? { divisasExtra, divisasExtraFecha } : {}),
       updatedAt: doc.generatedAt,
       ufFecha: fechaIndicadorSantiago(ufDate),
+      utmFecha: fechaIndicadorSantiago(utmDate),
+      dolarFecha: fechaIndicadorSantiago(dolarDate),
       source: sourceOf(uf),
       freshness,
       health: getValuesHealth(freshness, FALLBACK_VALUES.asOf),
     },
     dates: {
       uf: ufDate,
-      utm: dateOf(utm),
-      dolar: dateOf(dolar),
+      utm: utmDate,
+      dolar: dolarDate,
     },
     indicatorSources: {
       uf: sourceOf(uf),

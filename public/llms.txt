@@ -2,7 +2,7 @@
 
 > CalculaChile es un sitio chileno de calculadoras laborales, tributarias, previsionales y financieras. Cada cálculo muestra sus supuestos y cita fuentes oficiales: Banco Central de Chile, SII, Dirección del Trabajo, SUSESO, IPS / ChileAtiende, MINVU y Superintendencia de Pensiones. Los indicadores (UF, UTM, dólar observado) se muestran en su valor vigente.
 >
-> Revisión editorial: 13 de diciembre de 2026.
+> Revisión editorial: 20 de diciembre de 2026.
 
 ## Calculadoras principales
 
@@ -133,6 +133,7 @@ Catálogo completo de calculadoras indexables, agrupado por categoría (las mism
 
 ### Datos oficiales en vivo
 
+- [UF hoy](https://calculadorachile.cl/uf-hoy): valor oficial de la UF del día y de mañana (cuando está publicado en la serie diaria del Banco Central entre el día 10 y el día 9 del mes siguiente), tabla de equivalencias en pesos y acceso al histórico anual según el SII.
 - [Euro hoy](https://calculadorachile.cl/euro-hoy): euro observado en pesos chilenos, fecha real y fuente oficial.
 - [IPC del mes](https://calculadorachile.cl/ipc-del-mes): variación mensual oficial del IPC con historia reciente.
 - [Tasa de Política Monetaria hoy](https://calculadorachile.cl/tasa-de-politica-monetaria-hoy): TPM vigente del Banco Central.

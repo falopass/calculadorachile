@@ -21,6 +21,10 @@ export interface LiveValues {
   lastUpdated: string | null;
   /** Día (AAAA-MM-DD) al que corresponde `uf`, si la API lo informa. */
   ufFecha?: string;
+  /** Día (AAAA-MM-DD) al que corresponde `utm`, si la API lo informa. */
+  utmFecha?: string;
+  /** Día (AAAA-MM-DD) al que corresponde `dolar`, si la API lo informa. */
+  dolarFecha?: string;
   source: ValuesSource;
   /** Detalle por campo: útil para diagnóstico. */
   freshness?: {
@@ -66,6 +70,8 @@ export function useLiveValues(options: {
     error: null,
     lastUpdated: initial?.lastUpdated ?? null,
     ufFecha: initial?.ufFecha,
+    utmFecha: initial?.utmFecha,
+    dolarFecha: initial?.dolarFecha,
     source: initial?.source ?? 'fallback',
     freshness: initial?.freshness,
   });
@@ -83,6 +89,8 @@ export function useLiveValues(options: {
         divisasExtraFecha?: string;
         updatedAt: string;
         ufFecha?: string;
+        utmFecha?: string;
+        dolarFecha?: string;
         source: ValuesSource;
         freshness?: LiveValues['freshness'];
       };
@@ -106,6 +114,9 @@ export function useLiveValues(options: {
           // respuesta más vieja.
           lastUpdated: fetchedUfOlder ? prev.lastUpdated : json.updatedAt,
           ufFecha: fetchedUfOlder ? prev.ufFecha : json.ufFecha,
+          utmFecha: json.utmFecha ?? (json.utm === prev.utm ? prev.utmFecha : undefined),
+          dolarFecha:
+            json.dolarFecha ?? (json.dolar.observado === prev.dolar.observado ? prev.dolarFecha : undefined),
           source: fetchedUfOlder ? prev.source : json.source,
           freshness: fetchedUfOlder
             ? json.freshness

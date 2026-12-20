@@ -21,7 +21,9 @@ import BasicCalculator from '@/components/home/BasicCalculator';
  * de `INGRESO_MINIMO` (constante oficial del proyecto).
  */
 export default function OfficialValuesBlock({ initial }: { initial?: Partial<LiveValues> }) {
-  const { uf, utm, dolar, lastUpdated, source } = useLiveValues({ initial });
+  const { uf, utm, dolar, lastUpdated, ufFecha, utmFecha, dolarFecha, source } = useLiveValues({
+    initial,
+  });
 
   const updatedLabel = useMemo(() => {
     if (!lastUpdated) {
@@ -29,18 +31,7 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
         ? 'fecha de respaldo: verifica la fuente oficial'
         : 'fecha no disponible';
     }
-    try {
-      return new Date(lastUpdated).toLocaleDateString('es-CL', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        // Zona fija: SSR (UTC) y el navegador del visitante deben
-        // renderizar el mismo día o React detecta mismatch de hidratación.
-        timeZone: 'America/Santiago',
-      });
-    } catch {
-      return 'fecha no disponible';
-    }
+    return formatFechaSantiago(lastUpdated, 'dia') ?? 'fecha no disponible';
   }, [lastUpdated, source]);
 
   const sourceLabel = useMemo(() => {
@@ -50,11 +41,37 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
     return 'Respaldo local: confirma en la fuente oficial';
   }, [source]);
 
+  const ufDateLabel = useMemo(() => {
+    const formatted = formatFechaSantiago(ufFecha, 'dia');
+    return formatted ? `Vigencia ${formatted}` : 'Vigencia por confirmar';
+  }, [ufFecha]);
+
+  const utmDateLabel = useMemo(() => {
+    const formatted = formatFechaSantiago(utmFecha, 'mes');
+    return formatted ? `Mes ${formatted}` : 'Mes de vigencia por confirmar';
+  }, [utmFecha]);
+
+  const dolarDateLabel = useMemo(() => {
+    const formatted = formatFechaSantiago(dolarFecha, 'dia');
+    return formatted ? `Observado ${formatted}` : 'Fecha de observación por confirmar';
+  }, [dolarFecha]);
+
+  const immDateLabel = useMemo(() => {
+    const formatted = formatFechaSantiago(INGRESO_MINIMO.vigente_desde, 'dia');
+    return formatted
+      ? `Vigente desde ${formatted} (Ley ${INGRESO_MINIMO.ley})`
+      : `Ley ${INGRESO_MINIMO.ley}`;
+  }, []);
+
   const items = [
-    { label: 'UF', value: formatCLP(uf, 2) },
-    { label: 'UTM', value: formatCLP(utm) },
-    { label: 'Dólar observado', value: formatCLP(dolar.observado, 2) },
-    { label: 'Ingreso mínimo de referencia', value: formatCLP(INGRESO_MINIMO.mensual) },
+    { label: 'UF', value: formatCLP(uf, 2), dateLabel: ufDateLabel },
+    { label: 'UTM', value: formatCLP(utm), dateLabel: utmDateLabel },
+    { label: 'Dólar observado', value: formatCLP(dolar.observado, 2), dateLabel: dolarDateLabel },
+    {
+      label: 'Ingreso mínimo de referencia',
+      value: formatCLP(INGRESO_MINIMO.mensual),
+      dateLabel: immDateLabel,
+    },
   ];
 
   return (
@@ -74,7 +91,7 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
               <p className="mt-3 font-mono text-3xl font-medium tracking-[-0.03em] text-[var(--foreground)] md:text-4xl">
                 {item.value}
               </p>
-              <p className="mt-2 text-xs text-[var(--foreground-muted)]">{updatedLabel}</p>
+              <p className="mt-2 text-xs text-[var(--foreground-muted)]">{item.dateLabel}</p>
             </div>
           ))}
         </div>
@@ -82,7 +99,7 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
         {/* min-h: el texto de respaldo ocupa 2 líneas en móvil y el de la
             fuente en vivo 1; reservar 2 evita que la página salte (CLS). */}
         <p className="mt-3 min-h-8 text-xs text-[var(--foreground-muted)] md:min-h-0">
-          {sourceLabel} — {updatedLabel}
+          {sourceLabel} · Consulta: {updatedLabel}
         </p>
 
         <div className="mt-8 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(320px,390px)] lg:gap-10">
@@ -106,6 +123,51 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
       </div>
     </section>
   );
+}
+
+const MESES_CORTOS = [
+  'ene',
+  'feb',
+  'mar',
+  'abr',
+  'may',
+  'jun',
+  'jul',
+  'ago',
+  'sep',
+  'oct',
+  'nov',
+  'dic',
+] as const;
+
+/**
+ * Formatea una fecha ISO (solo día `AAAA-MM-DD` o timestamp completo) en hora
+ * de Chile (`America/Santiago`). Una fecha solo-día se ancla a mediodía UTC
+ * para no correrse al día anterior en UTC-3/UTC-4 ni romper hidratación SSR.
+ * Usa meses fijos para evitar diferencias de puntuación ICU entre servidor y navegador.
+ */
+function formatFechaSantiago(iso: string | null | undefined, mode: 'dia' | 'mes'): string | null {
+  if (!iso) return null;
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T12:00:00.000Z` : iso;
+  try {
+    const parsed = new Date(normalized);
+    if (Number.isNaN(parsed.getTime())) return null;
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Santiago',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(parsed);
+    const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+    const year = get('year');
+    const monthIdx = Number(get('month')) - 1;
+    const day = get('day');
+    const month = MESES_CORTOS[monthIdx];
+    if (!year || !month) return null;
+    return mode === 'mes' ? `${month} ${year}` : `${day} ${month} ${year}`;
+  } catch {
+    return null;
+  }
 }
 
 function formatCLP(value: number, decimals = 0) {
