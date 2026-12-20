@@ -99,7 +99,7 @@ export const guias2027: Guia[] = [
         label: 'Banco Central, series UF',
         url: 'https://www.bcentral.cl/web/banco-central/areas/estadisticas',
       },
-      { label: 'SII, valores UTM', url: 'https://www.sii.cl/valores_y_fechas/utm/utm2026.html' },
+      { label: 'SII, valores UTM', url: 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm' },
     ],
   }),
   base({
@@ -438,8 +438,8 @@ export const guias2027: Guia[] = [
     relatedArticles: [],
     sources: [
       {
-        label: 'NASA, Total Solar Eclipse 2027',
-        url: 'https://science.nasa.gov/eclipses/future-eclipses/2027-solar-eclipse/',
+        label: 'NASA GSFC, trayectoria del eclipse total del 2 de agosto de 2027',
+        url: 'https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html',
       },
     ],
   }),

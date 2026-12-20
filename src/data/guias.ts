@@ -732,7 +732,7 @@ export const guias: Guia[] = [
 <tr><td>IPC general y medidas</td><td><a href="https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor" target="_blank" rel="noopener">INE</a></td><td>Mensual</td></tr>
 <tr><td>Dólar observado y paridades</td><td>Banco Central / Diario Oficial</td><td>Días hábiles</td></tr>
 <tr><td>TPM</td><td><a href="https://www.bcentral.cl/web/banco-central/areas/politica-monetaria/tasa-de-politica-monetaria" target="_blank" rel="noopener">Banco Central</a></td><td>Según Reunión de Política Monetaria</td></tr>
-<tr><td>TMC</td><td><a href="https://www.cmfchile.cl/portal/principal/613/w3-propertyvalue-19272.html" target="_blank" rel="noopener">CMF</a></td><td>Publicaciones por período y tipo de operación</td></tr>
+<tr><td>TMC</td><td><a href="https://www.cmfchile.cl/portal/estadisticas/626/w4-propertyvalue-30141.html" target="_blank" rel="noopener">CMF</a></td><td>Publicaciones por período y tipo de operación</td></tr>
 </tbody></table>
 
 <h3>Fecha y procedencia: qué conservar junto a cada dato</h3>
@@ -1325,7 +1325,7 @@ export const guias: Guia[] = [
     sources: [
       {
         label: 'MINVU — segundo llamado DS1 2026',
-        url: 'https://www.minvu.gob.cl/programa-para-sectores-medios-compra-o-construccion-de-vivienda-segundo-llamado-2026-y-llamado-especial-tramo-4/',
+        url: 'https://www.minvu.gob.cl/postulacion/segundo-llamado-nacional-2026-para-postular-al-subsidio-para-sectores-medios-d-s-1/',
       },
       {
         label: 'MINVU — llamado especial DS1 Tramo 4',

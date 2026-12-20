@@ -180,8 +180,8 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
         url: 'https://previsionsocial.gob.cl/ley-honorarios/preguntas-frecuentes/',
       },
       {
-        label: 'ChileAtiende · Emisión de boleta de honorarios electrónica',
-        url: 'https://www.chileatiende.gob.cl/fichas/10455-emision-de-boleta-de-honorarios-electronica',
+        label: 'ChileAtiende · Boleta de honorarios electrónica',
+        url: 'https://www.chileatiende.gob.cl/fichas/3088',
       },
     ],
     faq: [
@@ -326,7 +326,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
 <p>Si emitiste la boleta el 30 de diciembre de 2026 con 15,25% y la empresa paga el 5 de enero de 2027, el documento sigue siendo válido con 15,25%. No corresponde anular ni reemitir con 16,0% salvo que el cliente rechace contablemente el cierre anual; en tal caso, exige renegociar el bruto si tu acuerdo era por monto líquido.</p>
 
 <h3>3. Prestación de servicios a personas naturales o clientes en el extranjero</h3>
-<p>Las personas naturales sin giro de primera categoría y los clientes domiciliados fuera de Chile no actúan como agentes retenedores ante el SII. Al emitir la boleta en el portal de ${ext('https://www.chileatiende.gob.cl/fichas/10455-emision-de-boleta-de-honorarios-electronica', 'ChileAtiende / SII')}, debes marcar la opción «El receptor no retiene el impuesto; el contribuyente efectúa el pago provisional mensual». Luego, entre el día 1 y el 20 del mes siguiente (si declaras sin pago o con pago electrónico), presentas el Formulario 29 declarando el 16,0% de PPM voluntario/obligatorio sobre tus ingresos brutos del mes. Puedes estimar tu flujo mensual en nuestra <a href="/calculadoras/calculadora-ppm">calculadora de PPM</a>.</p>
+<p>Las personas naturales sin giro de primera categoría y los clientes domiciliados fuera de Chile no actúan como agentes retenedores ante el SII. Al emitir la boleta en el portal de ${ext('https://www.chileatiende.gob.cl/fichas/3088', 'ChileAtiende / SII')}, debes marcar la opción «El receptor no retiene el impuesto; el contribuyente efectúa el pago provisional mensual». Luego, entre el día 1 y el 20 del mes siguiente (si declaras sin pago o con pago electrónico), presentas el Formulario 29 declarando el 16,0% de PPM voluntario/obligatorio sobre tus ingresos brutos del mes. Puedes estimar tu flujo mensual en nuestra <a href="/calculadoras/calculadora-ppm">calculadora de PPM</a>.</p>
 
 <h3>4. Contratos pactados en UF que cruzan el cambio de año</h3>
 <p>Quienes facturan honorarios mensuales en UF —como arquitectos, abogados, corredores o consultores— enfrentan dos variaciones simultáneas en enero de 2027: la variación diaria de la UF y el salto de la tasa desde 15,25% a 16,0%. Si tu contrato dice «30 UF líquidas», en 2027 debes convertir las 30 UF a pesos con la UF del día acordado y dividir el resultado por 0,84 antes de cargar la boleta en el SII.</p>

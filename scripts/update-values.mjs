@@ -529,6 +529,8 @@ async function main() {
       pesoColombiano: pickObs('pesoColombiano'),
       pesoMexicano: pickObs('pesoMexicano'),
       boliviano: pickObs('boliviano'),
+      // Período del IPC (YYYY-MM-01): lo usa el fallback de /ipc-del-mes.
+      ipcMensual: pickObs('ipcMensual'),
     },
     sources: {
       uf: uf.source,

@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { calculateUFCLP } from '@/lib/calculations/uf-clp';
 import { formatCLP, formatCLP2 } from '@/lib/formatters';
 import { fechaLarga } from '@/lib/feriados';
+import { mesActualHref } from '@/lib/meses';
 import type { UfMananaInfo } from '@/lib/values/uf-diaria';
 import { MONTOS_UF, slugMontoUf } from '@/app/uf/_lib/segmentos';
 
@@ -326,7 +327,7 @@ export default function UfConversionTable({
 
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border)] pt-4 text-xs">
             <Link
-              href="/mes/actual"
+              href={mesActualHref()}
               className="font-medium text-[var(--color-primary-600)] hover:underline"
             >
               Ver UF día a día y calendario del mes →

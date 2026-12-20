@@ -97,7 +97,7 @@ function withLinks(parts: QuickAnswerPart[]): Pick<QuickAnswer, 'lead' | 'leadPa
 const URL_BCN_LEY_20027 = 'https://www.bcn.cl/leychile/navegar?idNorma=240080';
 const URL_BCN_LEY_20634 = 'https://www.bcn.cl/leychile/navegar?idNorma=1044260';
 const URL_INGRESA_REBAJA_10 =
-  'https://portal.ingresa.cl/como-pagar/beneficios-para-pagar/rebaja-de-cuotas-al-10-de-la-renta/';
+  'https://portal.ingresa.cl/como-pagar/beneficios-del-pago-al-dia/cuotas-10-de-tu-renta';
 const URL_TGR_CAE =
   'https://portal-ayuda.tgr.cl/ayuda/convenios-particulares/crear-convenio-de-pago-para-el-credito-de-educacion-superior-con-aval-del-estado-cae';
 

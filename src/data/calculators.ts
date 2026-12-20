@@ -3949,7 +3949,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         name: 'CMF — normativa TMC',
-        url: 'https://www.cmfchile.cl/portal/principal/613/articles-28928_doc_pdf.pdf',
+        url: 'https://www.cmfchile.cl/portal/normativa/624/articles-28928_doc_pdf.pdf',
         note: 'Aplicación de la Tasa Máxima Convencional',
       },
     ],
@@ -4026,7 +4026,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         name: 'SUSESO — Asignación Familiar',
-        url: 'https://www.suseso.cl/606/w3-propertyvalue-571.html',
+        url: 'https://www.suseso.gob.cl/601/w3-propertyvalue-528.html',
         note: 'Beneficiarios, causantes y reconocimiento',
       },
       {
@@ -4214,7 +4214,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     sources: [
       {
         name: 'Comisión Ingresa — Rebaja de cuotas al 10%',
-        url: 'https://portal.ingresa.cl/como-pagar/beneficios-para-pagar/rebaja-de-cuotas-al-10-de-la-renta/',
+        url: 'https://portal.ingresa.cl/como-pagar/beneficios-del-pago-al-dia/cuotas-10-de-tu-renta',
         note: 'Pago, rebaja al 10% de la renta y subsidio estatal',
       },
       {
@@ -9782,7 +9782,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     sources: [
       {
         name: 'CMF — Tasas de Interés Corriente y Máxima Convencional',
-        url: 'https://www.cmfchile.cl/portal/principal/613/w3-propertyvalue-19272.html',
+        url: 'https://www.cmfchile.cl/portal/estadisticas/626/w4-propertyvalue-30141.html',
         note: 'Certificado mensual publicado por la Comisión para el Mercado Financiero',
       },
       {
@@ -10469,8 +10469,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     lastReviewed: '2026-12-19',
     sources: [
       {
-        name: 'Dirección del Trabajo — Jornada de trabajo',
-        url: 'https://www.dt.gob.cl/portal/1626/w3-propertyname-806.html',
+        name: 'Dirección del Trabajo — Límites de la jornada de trabajo',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60058.html',
         note: 'Marco laboral de jornada; la suma horaria es aritmética',
       },
     ],
@@ -10600,11 +10600,6 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         name: 'OMS — Obesidad y sobrepeso',
         url: 'https://www.who.int/es/news-room/fact-sheets/detail/obesity-and-overweight',
         note: 'Rangos de IMC para adultos',
-      },
-      {
-        name: 'MINSAL — Estrategia contra la obesidad',
-        url: 'https://www.minsal.cl/estrategia-contra-la-obesidad/',
-        note: 'Contexto de salud pública en Chile',
       },
     ],
     seoTitle: 'Calculadora IMC online: índice de masa corporal',

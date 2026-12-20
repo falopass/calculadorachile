@@ -19,6 +19,7 @@ import {
   type Feriado,
 } from '@/lib/feriados';
 import { formatCLP, formatCLP2 } from '@/lib/formatters';
+import { partesSantiago } from '@/lib/values/fecha-santiago';
 
 export const MESES_NOMBRES = [
   'enero',
@@ -117,6 +118,18 @@ export function getMesRef(slug: string): MesRef | undefined {
 
 export function mesSlug(year: number, month: number): string {
   return `${MESES_NOMBRES[month - 1]}-${year}`;
+}
+
+/**
+ * Ruta canónica del mes en curso en hora de Chile (p. ej. `/mes/diciembre-2026`).
+ * La usan `/mes/actual` (redirect para bookmarks y tráfico externo) y los enlaces
+ * internos, que apuntan directo al destino para no pasar por un 307.
+ * Si el mes cae fuera del rango publicado, vuelve al índice `/mes`.
+ */
+export function mesActualHref(date: Date = new Date()): string {
+  const hoy = partesSantiago(date);
+  const slug = mesSlug(hoy.year, hoy.month);
+  return getMesRef(slug) ? `/mes/${slug}` : '/mes';
 }
 
 function iso(year: number, month: number, day: number): string {
