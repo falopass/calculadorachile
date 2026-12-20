@@ -24,7 +24,7 @@ import {
 
 const PAGE_TITLE = 'Permiso de Circulación 2027: pagar online por comuna';
 const PAGE_DESCRIPTION =
-  'Paga y verifica tu Permiso de Circulación 2027 en 36 comunas de Chile: portales municipales, precios SII, plazo 31 de marzo y pago atrasado.';
+  'Paga y verifica tu Permiso de Circulación 2027 en 39 comunas de Chile: portales municipales, precios SII, plazo 31 de marzo y pago atrasado.';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/permiso-circulacion',
@@ -93,7 +93,7 @@ export default function PermisoCirculacionHubPage() {
           <h1 className="heading-display text-3xl md:text-5xl">{PAGE_TITLE}</h1>
           <p className="mt-4 text-lg leading-relaxed text-[var(--foreground-secondary)]">
             Accede al portal municipal oficial, requisitos obligatorios 2027 y contexto local de las
-            30 comunas principales de Chile para renovar antes del 31 de marzo.
+            39 comunas principales de Chile para renovar antes del 31 de marzo.
           </p>
         </header>
 
@@ -231,7 +231,7 @@ export default function PermisoCirculacionHubPage() {
           </div>
         </nav>
 
-        {/* Listado de las 30 comunas agrupadas por región */}
+        {/* Listado de las 39 comunas agrupadas por región */}
         <div className="mx-auto mt-10 max-w-6xl space-y-12">
           {regionGroups.map((group) => (
             <section

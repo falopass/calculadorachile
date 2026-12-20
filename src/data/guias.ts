@@ -43,6 +43,9 @@ import { GUIAS_CAMINO2_OLA1 } from './guias-camino2-ola1';
 import { GUIAS_CAMINO2_OLA2 } from './guias-camino2-ola2';
 import { GUIAS_CAMINO2_OLA3 } from './guias-camino2-ola3';
 import { GUIAS_CAMINO2_OLA4 } from './guias-camino2-ola4';
+import { GUIAS_Q1_2027_OLA1 } from './guias-q1-2027-ola1';
+import { GUIAS_Q1_2027_OLA2 } from './guias-q1-2027-ola2';
+import { GUIAS_Q1_2027_OLA3 } from './guias-q1-2027-ola3';
 import { buildCvlistoContentUrl } from '@/lib/cvlisto';
 
 const HON = contextoHonorarios();
@@ -2733,6 +2736,10 @@ export const guias: Guia[] = [
   ...GUIAS_CAMINO2_OLA2,
   ...GUIAS_CAMINO2_OLA3,
   ...GUIAS_CAMINO2_OLA4,
+  // Expansión Q1 2027 (SE Ranking Chile + Noticias Dic 2026)
+  ...GUIAS_Q1_2027_OLA1,
+  ...GUIAS_Q1_2027_OLA2,
+  ...GUIAS_Q1_2027_OLA3,
 ];
 
 // ============================================

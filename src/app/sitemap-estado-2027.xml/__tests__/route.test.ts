@@ -21,7 +21,7 @@ describe('sitemap estado 2027 (Camino 2)', () => {
       return destino.pathname;
     });
 
-    expect(rutas).toHaveLength(44);
+    expect(rutas).toHaveLength(48);
     expect(new Set(rutas).size).toBe(rutas.length);
     expect(rutas).toEqual(
       expect.arrayContaining([
@@ -29,6 +29,10 @@ describe('sitemap estado 2027 (Camino 2)', () => {
         '/bonos-2027/subsidio-electrico-2027',
         '/bonos-2027/bono-marzo-2027',
         '/bonos-2027/pgu-2027',
+        '/bonos-2027/bono-apoyo-ninez-2027',
+        '/reajuste-sector-publico-2027',
+        '/cuentas-de-luz-enero-2027',
+        '/sala-cuna-universal-2027',
         '/fondos-concursables',
         '/becas-2027',
         '/sence',
