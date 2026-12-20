@@ -68,6 +68,8 @@ export interface BecaEstado2027 {
   ogDescription?: string;
   /** Respuesta directa (40–60 palabras) visible arriba de la ficha. */
   respuestaDirecta?: string;
+  /** Bloque H2 opcional bajo la respuesta directa para la duda principal de la ficha. */
+  seccionClave?: { id: string; titulo: string; items: string[] };
 }
 
 export const BECAS_VIGENCIA =
@@ -210,7 +212,18 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       'Aporte de libre disposición en 10 cuotas (6,2 UTM Media; 12,4 UTM Superior). Postulación nueva solo en Media; en Superior opera solo renovación.',
     // Bonus CTR 2026-12 (GSC 28d: «beca presidente de la república 2027» 2.562 imp,
     // CTR 0,47 %, pos. 7,9; sin tilde 418 imp; «… requisitos» 39 imp).
-    seoTitle: 'Beca Presidente de la República 2027: requisitos y monto', // 56
+    // W03 (2026-12-20): la duda dominante es si se postula o se renueva.
+    seoTitle: 'Beca Presidente de la República 2027: postular o renovar', // 56
+    seccionClave: {
+      id: 'postular-o-renovar',
+      titulo: '¿Postulo o renuevo según mi nivel?',
+      items: [
+        'Enseñanza Media, primera vez: postulas en el Portal de Becas JUNAEB con promedio 6,0 o más y Registro Social de Hogares hasta 40%.',
+        'Enseñanza Media, ya eres becario: renuevas en el mismo portal y plazo.',
+        'Educación Superior: solo renuevas, si recibiste la beca en Media. No hay postulación nueva; se exige promedio 5,0 o más y, al entrar a una universidad, PAES promedio 485 o más entre Competencia Lectora y M1.',
+        'Plazo para ambos casos: hasta el 29 de enero de 2027 a las 12:00 horas.',
+      ],
+    },
     seoDescription: `Postula hasta el 29 de enero de 2027 (12:00): 6,2 UTM al año en Media (≈${BPR_MEDIA_CLP}) con nota 6,0 y RSH hasta 40%. Revisa requisitos y renovación.`,
     ogDescription:
       'BPR 2027: 6,2 UTM al año en Media, nota 6,0 y RSH 40%. Postula hasta el 29 de enero.',
@@ -498,7 +511,18 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
     ],
     resumen:
       'Aporte único estatal para estudiantes y egresados de Enseñanza Media Técnico Profesional matriculados en su práctica supervisada.',
-    seoTitle: 'Beca Práctica Técnico Profesional 2027',
+    // W18 (2026-12-20): title con la acción y bloque de validación del liceo.
+    seoTitle: 'Beca Práctica Técnico Profesional 2027: cómo postular',
+    seccionClave: {
+      id: 'que-valida-el-liceo',
+      titulo: '¿Qué debe validar mi liceo?',
+      items: [
+        'Que eres estudiante o egresado de Enseñanza Media Técnico Profesional del establecimiento.',
+        'Que tu práctica profesional está matriculada y supervisada en el periodo de la convocatoria.',
+        'Esa validación la registra el liceo en la plataforma de JUNAEB después de tu postulación: sin ella no se paga la beca.',
+        'Pide al encargado de prácticas o titulación que confirme el registro apenas envíes tu postulación.',
+      ],
+    },
     seoDescription:
       'Cómo postular a la Beca Práctica Técnico Profesional (BPTP) JUNAEB 2027, requisitos EMTP, validación del liceo y pago único.',
   },

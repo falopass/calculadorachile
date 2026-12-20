@@ -13,6 +13,7 @@ import { calculateUFCLP } from '@/lib/calculations/uf-clp';
 import { formatCLP, formatCLP2 } from '@/lib/formatters';
 import { fechaLarga } from '@/lib/feriados';
 import type { UfMananaInfo } from '@/lib/values/uf-diaria';
+import { MONTOS_UF, slugMontoUf } from '@/app/uf/_lib/segmentos';
 
 export interface UfConversionTableProps {
   /** Valor vigente de 1 UF en CLP. */
@@ -49,6 +50,18 @@ const FEATURED_UF_AMOUNTS = [
 ] as const;
 
 const QUICK_TABLE_AMOUNTS = [1, 5, 10, 30, 50, 80, 100, 500, 1000, 3000] as const;
+
+/**
+ * Montos con página propia `/uf/<N>-uf-a-pesos` enlazados desde esta tabla.
+ * 30 UF queda fuera a propósito: su página está en un piloto de CTR activo
+ * (19-12-2026) y no se le cambian las señales de enlazado interno.
+ */
+const MONTOS_EXCLUIDOS_DEL_ENLACE = new Set<number>([30]);
+
+function hrefMontoUf(uf: number): string | null {
+  if (MONTOS_EXCLUIDOS_DEL_ENLACE.has(uf)) return null;
+  return (MONTOS_UF as readonly number[]).includes(uf) ? `/uf/${slugMontoUf(uf)}` : null;
+}
 
 function formatDDMMYYYYFromISO(iso: string): string {
   const [year, month, day] = iso.split('-');
@@ -191,13 +204,22 @@ export default function UfConversionTable({
                 valorUF: ufValue,
               }).montoConvertido;
               const redondeado = Math.round(exacto);
+              const href = hrefMontoUf(uf);
               return (
                 <article
                   key={uf}
                   id={`uf-${uf}-a-pesos`}
                   className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4"
                 >
-                  <h3 className="text-base font-semibold text-[var(--foreground)]">{heading}</h3>
+                  <h3 className="text-base font-semibold text-[var(--foreground)]">
+                    {href ? (
+                      <Link href={href} className="hover:text-[var(--color-primary-600)] hover:underline">
+                        {heading}
+                      </Link>
+                    ) : (
+                      heading
+                    )}
+                  </h3>
                   <p className="mt-2 text-2xl font-bold tabular-nums text-[var(--color-primary-600)]">
                     {uf === 1 ? formatCLP2(exacto) : formatCLP(redondeado)}
                   </p>
@@ -270,13 +292,24 @@ export default function UfConversionTable({
                     direccion: 'uf-a-clp',
                     valorUF: ufValue,
                   }).montoConvertido;
+                  const href = hrefMontoUf(uf);
+                  const label = `${uf.toLocaleString('es-CL')} UF`;
                   return (
                     <tr key={uf} className="border-b border-[var(--border)] last:border-0">
                       <th
                         scope="row"
                         className="py-2.5 pr-4 text-left font-medium text-[var(--foreground-secondary)]"
                       >
-                        {uf.toLocaleString('es-CL')} UF
+                        {href ? (
+                          <Link
+                            href={href}
+                            className="text-[var(--color-primary-600)] hover:underline"
+                          >
+                            {label}
+                          </Link>
+                        ) : (
+                          label
+                        )}
                       </th>
                       <td className="py-2.5 pr-4 text-right font-semibold tabular-nums text-[var(--foreground)]">
                         {formatCLP(Math.round(exacto))}

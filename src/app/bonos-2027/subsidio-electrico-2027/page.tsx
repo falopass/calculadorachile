@@ -7,10 +7,11 @@ import { SimuladorBonos2027 } from '../SimuladorBonos2027';
 
 const ficha = {
   path: '/bonos-2027/subsidio-electrico-2027',
-  title: 'Subsidio Eléctrico 2027: 6ª convocatoria',
+  // W10 (2026-12-20): title y meta para 2027, no atados solo al plazo de diciembre.
+  title: 'Subsidio Eléctrico 2027: requisitos y simulador de descuento',
   tituloVisible: 'Subsidio Eléctrico 2027 — 6ª Convocatoria',
   description:
-    'Verifica si cumples los requisitos de la 6ª convocatoria (7 al 23 de diciembre de 2026) y calcula tu descuento semestral oficial: $18.216, $23.676 o $32.790.',
+    'Requisitos del Subsidio Eléctrico 2027 (6ª convocatoria, postulación del 7 al 23-12-2026) y simula tu descuento semestral: $18.216, $23.676 o $32.790.',
   organismo: 'el Ministerio de Energía y la Superintendencia de Electricidad y Combustibles (SEC)',
   vigencia: 'Postulaciones 7 al 23 de diciembre de 2026 · Descuento desde marzo 2027',
   padres: [{ href: '/bonos-2027', label: 'Bonos 2027' }],
@@ -75,7 +76,7 @@ export default function SubsidioElectrico2027Page() {
 
       <section aria-labelledby="pasos-postulacion" className="max-w-3xl space-y-3">
         <h2 id="pasos-postulacion" className="text-2xl font-bold text-slate-900">
-          Cómo postular paso a paso entre el 7 y el 23 de diciembre de 2026
+          Cómo postular a la 6ª convocatoria (7 al 23 de diciembre de 2026)
         </h2>
         <ol className="list-decimal space-y-2 pl-5 text-slate-800">
           <li>

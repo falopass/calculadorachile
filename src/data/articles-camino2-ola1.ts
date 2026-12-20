@@ -930,6 +930,16 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
   </tbody>
 </table>
 
+<h2>¿Qué nómina me corresponde?</h2>
+
+<p>Ubica tu caso según <strong>cómo recibes hoy tus beneficios</strong>; es el mismo criterio de la tabla anterior:</p>
+<ul>
+  <li><strong>Cobras SUF, Chile Solidario o Seguridades y Oportunidades en el IPS entre el día 15 y fin de mes:</strong> nómina 1.</li>
+  <li><strong>Cobras en el IPS entre el día 1 y el 14, o eres pensionado del IPS con cargas acreditadas:</strong> nómina 2.</li>
+  <li><strong>Eres trabajador dependiente, o pensionado de una AFP, compañía de seguros o caja de compensación, con Asignación Familiar o Maternal:</strong> nómina 3.</li>
+</ul>
+<p><strong>Dato oficial:</strong> el pago en tres nóminas sucesivas y el corte de causantes al 31 de diciembre de 2026 los informa el IPS en ${ext('https://www.aportefamiliar.cl/', 'aportefamiliar.cl')}, donde también puedes consultar con tu RUT si estás en una nómina y en cuál. <strong>Estimación:</strong> las ventanas de fecha de la tabla (quincena de febrero y primera y segunda semana de marzo) siguen el patrón de años anteriores; las fechas exactas de 2027 valen solo cuando el IPS las publique, y el monto definitivo depende del IPC de 2026.</p>
+
 <h2>Qué cargas familiares habilitan exactamente el pago por causante</h2>
 
 <p>Uno de los errores más frecuentes al revisar la nómina de marzo es asumir que cualquier integrante anotado en la Cartola Hogar cuenta como carga familiar para el Aporte Familiar Permanente. En realidad, el IPS solo computa causantes legalmente reconocidos bajo el Sistema Único de Prestaciones Familiares (DFL N° 150) o el Subsidio Familiar (Ley 18.020) al 31 de diciembre de 2026:</p>

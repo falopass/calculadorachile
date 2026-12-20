@@ -100,6 +100,14 @@ export default async function CodigoPostalComunaPage({ params }: Props) {
       crumbs={[{ label: 'Códigos postales', href: '/codigo-postal' }, { label: comuna.nombre }]}
       faq={faq}
     >
+      {comuna.slug === 'chillan-viejo' && (
+        <p className="mb-4 text-sm text-[var(--foreground-secondary)]">
+          <Link className={textLinkClass} href="/codigo-postal/chillan">
+            ¿Buscabas Chillán?
+          </Link>{' '}
+          Chillán y Chillán Viejo son comunas distintas, con códigos postales propios.
+        </p>
+      )}
       <div className="grid gap-6 sm:grid-cols-2">
         <section className={panelClass} aria-labelledby="codigo-de-referencia">
           <h2 id="codigo-de-referencia" className="font-semibold">

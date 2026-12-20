@@ -161,6 +161,23 @@ export default async function BecaEstadoDetallePage(props: Props) {
         </section>
       )}
 
+      {beca.seccionClave && (
+        <section
+          id={beca.seccionClave.id}
+          aria-labelledby={`${beca.seccionClave.id}-titulo`}
+          className="max-w-3xl scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 text-slate-900"
+        >
+          <h2 id={`${beca.seccionClave.id}-titulo`} className="text-lg font-semibold">
+            {beca.seccionClave.titulo}
+          </h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+            {beca.seccionClave.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Tarjetas de datos clave */}
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-white p-4">

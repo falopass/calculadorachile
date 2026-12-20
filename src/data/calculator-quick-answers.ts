@@ -2098,7 +2098,10 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       const tope = calculateTopeImponible({ sueldoImponible: 0, valorUF: ctx.uf });
       return {
         h1: 'Tope imponible 2026–2027: 90 UF en AFP, salud y cesantía',
-        lead: `El tope imponible vigente en 2026 es de ${TOPE_IMPOSITIVO.afp_salud.toLocaleString('es-CL')} UF para AFP y salud (${formatCLP(tope.topeAfpSaludCLP)} con la UF de referencia) y ${TOPE_IMPOSITIVO.seguro_cesantia.toLocaleString('es-CL')} UF para seguro de cesantía (${formatCLP(tope.topeCesantiaCLP)}). Para 2027, la Superintendencia de Pensiones reajusta estos topes en enero–febrero según la variación del Índice de Remuneraciones Reales (IRR) del INE; mientras no se publique la resolución 2027, rigen los topes vigentes.`,
+        ...withLinks([
+          `El tope imponible vigente en 2026 es de ${TOPE_IMPOSITIVO.afp_salud.toLocaleString('es-CL')} UF para AFP y salud (${formatCLP(tope.topeAfpSaludCLP)} con la UF de referencia) y ${TOPE_IMPOSITIVO.seguro_cesantia.toLocaleString('es-CL')} UF para seguro de cesantía (${formatCLP(tope.topeCesantiaCLP)}). Para 2027, la Superintendencia de Pensiones reajusta estos topes en enero–febrero según la variación del Índice de Remuneraciones Reales (IRR) del INE; mientras no se publique la resolución 2027, rigen los topes vigentes. `,
+          { text: '¿Solo quieres convertir 90 UF a pesos?', href: '/calculadoras/calculadora-uf-clp' },
+        ]),
         example: {
           caption: `Topes y bases calculados con UF de ${formatCLP2(ctx.uf)}. Sobre el exceso del tope no se descuentan AFP ni salud.`,
           headers: ['Sueldo imponible', 'Base de cotización', 'Exceso sin cotizar'],
@@ -2795,6 +2798,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ...withLinks([
           'Para promediar notas con porcentajes, multiplica cada nota por su peso, suma los resultados y divide por la suma de los porcentajes usados. Si falta una evaluación, la nota necesaria depende del peso pendiente y del promedio objetivo. La escala chilena de evaluación escolar va de 1,0 a 7,0 según el ',
           { text: 'Decreto 67/2018 del Mineduc', href: 'https://www.bcn.cl/leychile/navegar?idNorma=1127255' },
+          '. Si todas tus notas valen lo mismo, usa la ',
+          { text: 'calculadora de promedio de notas simple', href: '/calculadoras/calculadora-promedio-notas' },
           '.',
         ]),
         topTable: {
@@ -3369,6 +3374,13 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       });
       return {
         anchorId: 'valor-hora-trabajo-chile',
+        shortAnswers: [
+          {
+            question: '¿Cuánto vale mi hora ordinaria y extra?',
+            answer: `Con el sueldo mínimo de ${rows[0][0]} y jornada de ${jornada} horas, tu día vale ${rows[0][1]}, la hora ordinaria ${rows[0][2]} y la hora extra ${rows[0][3]} (recargo mínimo de ${HORAS_EXTRA.recargo_normal}%). Con ${rows[1][0]} brutos, la hora ordinaria vale ${rows[1][2]} y la extra ${rows[1][3]}.`,
+            sources: [{ text: 'Dirección del Trabajo', href: DT_HE_URL }],
+          },
+        ],
         ...withLinks([
           'El valor de tu hora ordinaria depende del sueldo bruto mensual y de la jornada semanal pactada, usando la fórmula de la ',
           { text: 'Dirección del Trabajo', href: DT_HE_URL },
@@ -3527,7 +3539,11 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
         ];
       }),
     },
-    lead: 'Para calcular tu promedio de notas en Chile, suma las notas y divide por la cantidad de notas (promedio simple). Si cada evaluación vale un porcentaje distinto, multiplica cada nota por su ponderación (deben sumar 100%) y suma los resultados (promedio ponderado). La escala va de 1,0 a 7,0 y se aprueba con 4,0 (Decreto 67/2018 Mineduc).',
+    ...withLinks([
+      'Para calcular tu promedio de notas en Chile, suma las notas y divide por la cantidad de notas (promedio simple). Si cada evaluación vale un porcentaje distinto, multiplica cada nota por su ponderación (deben sumar 100%) y suma los resultados (promedio ponderado), o usa la ',
+      { text: 'calculadora de notas con porcentajes', href: '/calculadoras/calculadora-notas-con-porcentajes' },
+      '. La escala va de 1,0 a 7,0 y se aprueba con 4,0 (Decreto 67/2018 Mineduc).',
+    ]),
   },
   'validador-rut': {
     lead: 'Para validar un RUT, ingrésalo con o sin puntos y con guion: el verificador recalcula el dígito con el algoritmo módulo 11 (factores 2 a 7 de derecha a izquierda) y lo compara con el que escribiste. Si no coincide, te muestra el dígito que corresponde y el RUT con formato estándar. Un dígito correcto solo confirma la regla matemática, no que el RUT esté asignado en el Registro Civil.',

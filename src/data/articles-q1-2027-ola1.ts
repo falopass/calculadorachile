@@ -12,11 +12,11 @@
 // ============================================
 
 import type { Article } from './articles';
+import { extLink } from './ext-link';
 
 const FECHA = '2026-12-19';
 
-const ext = (url: string, texto: string) =>
-  `<a href="${url}" target="_blank" rel="noopener noreferrer">${texto}</a>`;
+const ext = extLink;
 
 export const ARTICULOS_Q1_2027_OLA1: Article[] = [
   // ============================================
@@ -84,7 +84,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
     ],
     content: `<p>La Pontificia Universidad Católica de Chile concentra varios de los puntajes de corte más altos del Sistema de Acceso. Antes de que se publiquen los resultados de la PAES Regular el lunes 4 de enero de 2027 a las 08:00, la referencia más útil para estimar tus posibilidades son los ponderados del <strong>último matriculado por vía regular en la Admisión 2026</strong>. Este artículo los ordena por carrera, explica qué pruebas pesan en cada una y muestra con perfiles concretos cuánto falta o sobra para entrar.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><strong>Cómo leer las cifras:</strong> los cortes de esta página corresponden al proceso de admisión anterior. En la postulación de enero de 2027 el corte real puede subir o bajar según cuántas personas postulen con puntajes altos y cuántas vacantes ofrezca cada carrera en la ${ext('Oferta Definitiva del DEMRE', 'https://demre.cl/publicaciones/2027/2027-26-09-24-oferta-carreras-vacantes-ponderaciones-p2027')}.</div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><strong>Cómo leer las cifras:</strong> los cortes de esta página corresponden al proceso de admisión anterior. En la postulación de enero de 2027 el corte real puede subir o bajar según cuántas personas postulen con puntajes altos y cuántas vacantes ofrezca cada carrera en la ${ext('https://demre.cl/publicaciones/2027/2027-26-09-24-oferta-carreras-vacantes-ponderaciones-p2027', 'Oferta Definitiva del DEMRE')}.</div></aside>
 
 <h2>Puntajes de corte UC: tabla de referencia para enero de 2027</h2>
 <p>Estos son los ponderados con que entró el último estudiante matriculado en carreras UC de alta demanda durante la Admisión 2026:</p>
@@ -139,7 +139,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
 <p>Al simular, ten en cuenta tres detalles. Primero, si rendiste la PAES más de una vez, se usa automáticamente tu resultado más alto en cada prueba dentro de los procesos vigentes (Invierno y Regular de 2025 y 2026). Segundo, la habilitación exige que Lectora y M1 promedien al menos 458 puntos, salvo que estés en el décimo superior de notas de tu generación. Tercero, Ingeniería e Ingeniería Comercial UC exigen M2: sin ella no puedes postular a esas carreras, aunque tu ponderado sin M2 parezca alto.</p>
 
 <h2>Talento e Inclusión UC y otras vías de equidad para 2027</h2>
-<p>La UC reserva cupos adicionales para estudiantes de contextos menos favorecidos a través de ${ext('Talento e Inclusión', 'https://admision.uc.cl/vias-de-admision/talento-e-inclusion/')}. Para la Admisión 2027 los requisitos fueron egresar de un colegio municipal, de servicio local o particular subvencionado; pertenecer al 15% superior de la promoción según las notas de 1.º a 3.º medio, o haber completado los programas PENTA UC o el Taller de Razonamiento Matemático; tener una calificación socioeconómica hasta el octavo decil del RSH; postular a un máximo de dos carreras y rendir la PAES. La ampliación del 10% al 15% superior fue uno de los cambios de este año.</p>
+<p>La UC reserva cupos adicionales para estudiantes de contextos menos favorecidos a través de ${ext('https://admision.uc.cl/vias-de-admision/talento-e-inclusion/', 'Talento e Inclusión')}. Para la Admisión 2027 los requisitos fueron egresar de un colegio municipal, de servicio local o particular subvencionado; pertenecer al 15% superior de la promoción según las notas de 1.º a 3.º medio, o haber completado los programas PENTA UC o el Taller de Razonamiento Matemático; tener una calificación socioeconómica hasta el octavo decil del RSH; postular a un máximo de dos carreras y rendir la PAES. La ampliación del 10% al 15% superior fue uno de los cambios de este año.</p>
 <p>Los puntajes mínimos de esta vía son más bajos que el corte regular. Algunos ejemplos publicados para 2027:</p>
 <ul>
 <li><strong>Ingeniería Civil:</strong> 50 vacantes, ponderado mínimo de 800 puntos y M2 de al menos 530.</li>
@@ -273,7 +273,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
 <p>Para reemplazar estos perfiles por el tuyo, ingresa tus resultados en la <a href="/calculadoras/calculadora-puntaje-ponderado-paes">calculadora de puntaje ponderado PAES</a>.</p>
 
 <h2>Aranceles de la Universidad de Chile 2027: lo que paga un estudiante nuevo</h2>
-<p>Además del arancel anual, todo estudiante nuevo paga el <strong>derecho básico de matrícula</strong>, que para 2027 es de $227.400. La ${ext('página de aranceles de la universidad', 'https://uchile.cl/admision-y-matriculas/aranceles-y-credito/aranceles/estudiantes-nuevos')} incluye también Odontología ($10.423.800), Arquitectura ($6.817.500), Enfermería ($7.155.100), Periodismo ($5.711.300) y Bachillerato ($6.854.600), entre otras carreras.</p>
+<p>Además del arancel anual, todo estudiante nuevo paga el <strong>derecho básico de matrícula</strong>, que para 2027 es de $227.400. La ${ext('https://uchile.cl/admision-y-matriculas/aranceles-y-credito/aranceles/estudiantes-nuevos', 'página de aranceles de la universidad')} incluye también Odontología ($10.423.800), Arquitectura ($6.817.500), Enfermería ($7.155.100), Periodismo ($5.711.300) y Bachillerato ($6.854.600), entre otras carreras.</p>
 <p>Para dimensionar el primer año completo, suma ambos cobros. En Medicina son $10.604.500 + $227.400 = <strong>$10.831.900</strong>; en Derecho, $8.027.400; en Psicología, $6.268.600. Si el estudiante tiene gratuidad, la Universidad de Chile está adscrita y ninguno de esos montos se cobra durante la duración nominal de la carrera.</p>
 
 <h2>Pago del arancel en la Universidad de Chile: contado o 10 cuotas</h2>
@@ -282,7 +282,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
 <li><strong>Contado en una cuota, con 5% de descuento</strong> si se paga durante el proceso de matrícula. En Medicina el ahorro es de $530.225; en Derecho, de $390.000.</li>
 <li><strong>Diez cuotas mensuales, de marzo a diciembre.</strong> Requiere firmar un pagaré o un mandato único con aval, que respalda la deuda del año. En Medicina cada cuota sería de $1.060.450; en Derecho, de $780.000.</li>
 </ul>
-<p>Los medios de pago son el portal ${ext('pagoaranceles.uchile.cl', 'https://pagoaranceles.uchile.cl/')} (con Servipag, WebPay o Santander), el pago presencial en sucursales Servipag y el cargo automático a cuenta corriente (PAC) o a tarjeta de crédito (PAT). El derecho básico de matrícula también puede dividirse en dos cuotas pagadas en Servipag.</p>
+<p>Los medios de pago son el portal ${ext('https://pagoaranceles.uchile.cl/', 'pagoaranceles.uchile.cl')} (con Servipag, WebPay o Santander), el pago presencial en sucursales Servipag y el cargo automático a cuenta corriente (PAC) o a tarjeta de crédito (PAT). El derecho básico de matrícula también puede dividirse en dos cuotas pagadas en Servipag.</p>
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">!</span><div class="callout__body"><strong>Si esperas un beneficio del Mineduc:</strong> la universidad recomienda elegir la modalidad en cuotas. La asignación de gratuidad, becas y CAE se conoce alrededor de marzo; cuando llega, las cuotas se recalculan y lo pagado de más se devuelve o abona. Pagar al contado para ganar el 5% y luego recibir gratuidad obliga a esperar una devolución.</div></aside>
 
 <h2>Arancel real y arancel de referencia en la Chile</h2>
@@ -372,7 +372,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
     content: `<p>Dos rebajas de peajes anunciadas en el último trimestre de 2026 cambian el costo de moverse en auto desde enero de 2027: una en la <strong>Ruta 60 CH</strong>, el corredor que une Los Andes con la costa de la Región de Valparaíso, y otra en <strong>Autopista Central</strong>, la concesión urbana más usada de Santiago. Ambas requieren todavía un decreto supremo con toma de razón de la Contraloría, así que conviene distinguir lo anunciado de lo que ya está vigente.</p>
 
 <h2>Peaje Troncal Quillota: la rebaja de 33,5% en horario punta</h2>
-<p>El lunes 14 de diciembre de 2026, el Presidente José Antonio Kast y el biministro de Obras Públicas y Transportes, Louis de Grange, anunciaron un acuerdo con la concesionaria Autopista de Los Andes, del grupo VíasChile, para bajar la tarifa en horario punta del peaje <strong>Troncal Quillota</strong>. Según el ${ext('Ministerio de Obras Públicas', 'https://www.mop.gob.cl/presidente-jose-antonio-kast-anuncia-rebaja-de-335-en-el-peaje-de-quillota-de-la-ruta-60/')}, el recorte es de 33,5% y beneficia a más de 78 mil usuarios que pasan por la plaza en esos horarios.</p>
+<p>El lunes 14 de diciembre de 2026, el Presidente José Antonio Kast y el biministro de Obras Públicas y Transportes, Louis de Grange, anunciaron un acuerdo con la concesionaria Autopista de Los Andes, del grupo VíasChile, para bajar la tarifa en horario punta del peaje <strong>Troncal Quillota</strong>. Según el ${ext('https://www.mop.gob.cl/presidente-jose-antonio-kast-anuncia-rebaja-de-335-en-el-peaje-de-quillota-de-la-ruta-60/', 'Ministerio de Obras Públicas')}, el recorte es de 33,5% y beneficia a más de 78 mil usuarios que pasan por la plaza en esos horarios.</p>
 <div class="table-responsive"><table><thead><tr><th>Tipo de vehículo</th><th>Tarifa punta actual</th><th>Tarifa punta rebajada</th><th>Ahorro por pasada</th></tr></thead><tbody>
 <tr><td>Autos y camionetas</td><td>$8.050</td><td>$5.350</td><td>$2.700</td></tr>
 <tr><td>Camiones y buses de dos ejes</td><td>$14.500</td><td>$9.640</td><td>$4.860</td></tr>
@@ -405,7 +405,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
 <p>La rebaja no implica un pago directo del Estado a la concesionaria. A cambio de los menores ingresos, el plazo de la concesión se extiende en <strong>35 meses</strong>. Es la misma lógica que se usa en otras renegociaciones: el usuario paga menos cada año, pero durante más tiempo. Para quien usa la ruta todos los días, el balance es favorable en el corto plazo; el costo se traslada a quienes la usen al final del nuevo plazo.</p>
 
 <h2>Autopista Central: hasta 25% menos en el TAG</h2>
-<p>La segunda rebaja se anunció el 12 de octubre de 2026 y afecta a la autopista urbana que cruza Santiago de norte a sur por los ejes General Velásquez y Norte-Sur. Según el ${ext('MOP', 'https://www.mop.gob.cl/presidente-jose-antonio-kast-presenta-rebaja-de-hasta-25-en-las-tarifas-del-tag-de-autopista-central')}, el acuerdo baja las tarifas del TAG así:</p>
+<p>La segunda rebaja se anunció el 12 de octubre de 2026 y afecta a la autopista urbana que cruza Santiago de norte a sur por los ejes General Velásquez y Norte-Sur. Según el ${ext('https://www.mop.gob.cl/presidente-jose-antonio-kast-presenta-rebaja-de-hasta-25-en-las-tarifas-del-tag-de-autopista-central', 'MOP')}, el acuerdo baja las tarifas del TAG así:</p>
 <ul>
 <li><strong>Tarifa base, fuera de punta:</strong> 10% menos.</li>
 <li><strong>Tarifa punta y tarifa de saturación:</strong> 25% menos.</li>
@@ -513,7 +513,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
 <li><strong>Primer tramo, 2,3%</strong>, desde el 1 de diciembre de 2026.</li>
 <li><strong>Segundo tramo, 2,3% con resguardo inflacionario</strong>, desde el 1 de septiembre de 2027. Si el IPC supera lo proyectado, esa cuota se ajusta hacia arriba.</li>
 </ul>
-<p>El 15 de diciembre, con el IPC de noviembre en 4,8% a doce meses, el ${ext('Ministerio de Hacienda', 'https://www.hacienda.cl/')} actualizó la estimación del segundo tramo a <strong>2,54%</strong>. Sumados, ambos tramos dan un reajuste nominal de 4,84%; como el segundo se aplica sobre la remuneración ya reajustada, el efecto compuesto es algo mayor.</p>
+<p>El 15 de diciembre, con el IPC de noviembre en 4,8% a doce meses, el ${ext('https://www.hacienda.cl/', 'Ministerio de Hacienda')} actualizó la estimación del segundo tramo a <strong>2,54%</strong>. Sumados, ambos tramos dan un reajuste nominal de 4,84%; como el segundo se aplica sobre la remuneración ya reajustada, el efecto compuesto es algo mayor.</p>
 <div class="numeric-example">
 <h3>Cuánto sube una remuneración con los dos tramos</h3>
 <ul>
@@ -672,7 +672,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
 <p>Dos factores explican la baja. El primero es la entrada de contratos licitados en 2021, 2022 y 2025, con precios cercanos a US$67 por MWh, que reemplazan contratos antiguos de alrededor de US$100 por MWh. El segundo es el tipo de cambio: como esos contratos están en dólares, un peso más fuerte abarata la energía en la boleta. Ambos efectos se suman en el norte, donde las bajas superan el 9%.</p>
 
 <h2>Por qué sube en Los Ríos, Los Lagos y Magallanes</h2>
-<p>En Los Ríos y Los Lagos el problema no es el precio de la energía, sino el camino que recorre. Según el ${ext('Ministerio de Energía', 'https://energia.gob.cl/noticias/nacional/ministra-rincon-confirma-baja-en-las-cuentas-de-electricidad-para-13-regiones-del-pais')}, las alzas se explican por congestión en la transmisión, causada sobre todo por el retraso de la ampliación de la línea <strong>Cautín-Ciruelos de 220 kV</strong>. Mientras esa obra no esté lista, la energía barata del sistema no llega en las mismas condiciones al sur, y el costo de esa limitación se traslada a las boletas de la zona.</p>
+<p>En Los Ríos y Los Lagos el problema no es el precio de la energía, sino el camino que recorre. Según el ${ext('https://energia.gob.cl/noticias/nacional/ministra-rincon-confirma-baja-en-las-cuentas-de-electricidad-para-13-regiones-del-pais', 'Ministerio de Energía')}, las alzas se explican por congestión en la transmisión, causada sobre todo por el retraso de la ampliación de la línea <strong>Cautín-Ciruelos de 220 kV</strong>. Mientras esa obra no esté lista, la energía barata del sistema no llega en las mismas condiciones al sur, y el costo de esa limitación se traslada a las boletas de la zona.</p>
 <p>El informe definitivo dejó las alzas algo menores que las preliminares: Los Ríos pasó de 6,2% a 6% y Los Lagos de 4,9% a 4,7%. Magallanes, cuyo sistema eléctrico opera separado del Sistema Eléctrico Nacional, anota un alza de 2,4%.</p>
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">!</span><div class="callout__body"><strong>Ojo con julio:</strong> una minuta técnica de la CNE estima que, sin nuevas medidas, Los Ríos y Los Lagos volverían a tener alzas cercanas a 3,7% y 3,6% en el segundo semestre de 2027. Entre las soluciones en estudio está un sistema de baterías en la subestación Tineo.</div></aside>
 

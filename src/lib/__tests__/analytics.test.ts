@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 type FakeWindow = {
-  location: { search: string };
+  location: { search: string; origin?: string };
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
   gtagInitialized?: boolean;
@@ -11,10 +11,13 @@ function setupDom(
   opts: { search?: string; cookie?: string; ua?: string; webdriver?: boolean } = {},
 ) {
   const appended: { src: string; async: boolean }[] = [];
-  const win: FakeWindow = { location: { search: opts.search ?? '' } };
+  const win: FakeWindow = {
+    location: { search: opts.search ?? '', origin: 'https://calculadorachile.cl' },
+  };
   vi.stubGlobal('window', win);
   vi.stubGlobal('document', {
     cookie: opts.cookie ?? '',
+    title: 'Calculadora UF | CalculaChile',
     createElement: () => ({ src: '', async: false }),
     head: { appendChild: (el: { src: string; async: boolean }) => appended.push(el) },
   });
@@ -72,14 +75,30 @@ describe('analytics GA4', () => {
       expect(Object.prototype.toString.call(entry)).toBe('[object Arguments]');
     }
     expect(Array.from(entries[1])).toEqual(['config', 'G-PHMWEP3S9T', { send_page_view: false }]);
+    // page_location completo: sin él GA4 deja la página de destino en «(not set)».
     expect(Array.from(entries[2])).toEqual([
       'event',
       'page_view',
-      { page_path: '/calculadoras/calculadora-uf' },
+      {
+        page_location: 'https://calculadorachile.cl/calculadoras/calculadora-uf',
+        page_path: '/calculadoras/calculadora-uf',
+        page_title: 'Calculadora UF | CalculaChile',
+      },
     ]);
 
     initGA('G-PHMWEP3S9T');
     expect(appended).toHaveLength(1);
+  });
+
+  it('calculatorCompleted emite un solo evento (sin el alias duplicado calculator_used)', async () => {
+    vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', 'G-PHMWEP3S9T');
+    const gtag = vi.fn();
+    const { win } = setupDom();
+    win.gtag = gtag;
+    const { trackEvents } = await import('@/lib/analytics');
+    trackEvents.calculatorCompleted('calculadora-iva');
+    expect(gtag).toHaveBeenCalledTimes(1);
+    expect(gtag).toHaveBeenCalledWith('event', 'calculator_completed', { calculator_id: 'calculadora-iva' });
   });
 
   it('analyticsBlocked respeta ?noads, la cookie cc_noads y los navegadores automatizados', async () => {

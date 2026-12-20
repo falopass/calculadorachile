@@ -14,11 +14,11 @@
 // ============================================
 
 import type { Article } from './articles';
+import { extLink } from './ext-link';
 
 const FECHA = '2026-12-19';
 
-const ext = (url: string, texto: string) =>
-  `<a href="${url}" target="_blank" rel="noopener noreferrer">${texto}</a>`;
+const ext = extLink;
 
 export const ARTICULOS_Q1_2027_OLA3: Article[] = [
   // ============================================

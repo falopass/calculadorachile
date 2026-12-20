@@ -650,8 +650,9 @@ export const seoOverrides: Record<
 
   // Bonus CTR 2026-12 R2 (GSC 28d: «calendario revision tecnica 2026» 132 imp,
   // CTR 0,76 %, pos. 4,4): la query empieza por «calendario», el title también.
+  // W19 (2026-12-20): sin cambiar el slug, el title cubre 2026 y 2027.
   'revision-tecnica-chile-2026-calendario-patente': {
-    seoTitle: 'Calendario revisión técnica 2026: mes por dígito de patente', // 59
+    seoTitle: 'Calendario revisión técnica 2026–2027 por dígito de patente', // 59
     seoDescription:
       'Busca el último dígito de tu patente y mira el mes que te toca la revisión técnica 2026. Calendario completo y qué hacer si se te pasó la fecha.', // 144
   },
@@ -880,8 +881,9 @@ export const seoOverrides: Record<
 
   // Bonus CTR 2026-12 (Bing: página 2.414 imp, CTR 0,54 %; «promedio de notas» 386 imp,
   // GSC «calcular promedio de notas» 165 imp, pos. 9,4). Antes: título genérico.
+  // W02 (2026-12-20): la intención dominante es «qué nota necesito para el 4,0».
   'calculadora-promedio-notas': {
-    seoTitle: 'Calcular promedio de notas: simple, ponderado y 4,0', // 51
+    seoTitle: 'Promedio de notas: calcula qué nota necesitas para el 4,0', // 57
     seoDescription:
       'Calcula tu promedio de notas de 1,0 a 7,0 simple o ponderado por porcentajes y descubre qué nota necesitas para aprobar con 4,0. Gratis y al instante.', // 150
     ogDescription: 'Promedio simple o ponderado de 1,0 a 7,0 y la nota que te falta para el 4,0.',
