@@ -243,6 +243,30 @@ export default async function CategoriaPage({ params }: PageProps) {
             )}
           </header>
 
+          {/* W16 (2026-12-20): acceso destacado a la consulta principal de la categoría. */}
+          {cat.id === 'conversiones' && (
+            <section
+              aria-labelledby="conversor-moneda-destacado"
+              className="mb-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6"
+            >
+              <h2
+                id="conversor-moneda-destacado"
+                className="text-lg font-semibold text-[var(--foreground)] md:text-xl"
+              >
+                <Link
+                  href="/calculadoras/calculadora-conversor-divisas"
+                  className="hover:text-[var(--color-primary-600)] hover:underline"
+                >
+                  Conversor de moneda a pesos chilenos
+                </Link>
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+                Convierte dólares y euros a pesos chilenos, y al revés, con el dólar y el euro
+                observados del Banco Central como referencia.
+              </p>
+            </section>
+          )}
+
           {/* Grilla de calculadoras */}
           <section aria-label={`Calculadoras de ${cat.label}`} className="mb-12">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">

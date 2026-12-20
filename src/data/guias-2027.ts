@@ -328,7 +328,8 @@ export const guias2027: Guia[] = [
   }),
   base({
     slug: 'semana-santa-2027-chile',
-    title: 'Semana Santa 2027 en Chile: fechas y feriados',
+    // W01 (2026-12-20): «días libres» es la consulta con más impresiones.
+    title: 'Semana Santa 2027 en Chile: feriados y días libres',
     intent: 'Saber qué días son Viernes Santo y Sábado Santo 2027 y si son feriados en Chile.',
     description:
       'Semana Santa 2027 en Chile: Viernes Santo el 26 y Sábado Santo el 27 de marzo según regla legal, pendientes del calendario oficial.',
@@ -346,6 +347,11 @@ export const guias2027: Guia[] = [
         `<p>La Pascua de Resurrección de 2027 cae el domingo 28 de marzo. Por tanto, según la regla de la Ley 2.977, Viernes Santo corresponde al <strong>26 de marzo</strong> y Sábado Santo al <strong>27 de marzo de 2027</strong>.</p><p>En nuestro calendario editorial siguen marcados como <strong>pendientes</strong> hasta que el Gobierno publique el calendario oficial de feriados 2027. No los trates como fecha confirmada de cierre comercial sin esa publicación.</p>`,
       ),
       section(
+        'dias-libres-segun-jornada',
+        '¿Cuántos días libres tengo según mi jornada?',
+        `<p>Con la regla legal (Viernes Santo el 26 y Sábado Santo el 27 de marzo de 2027, pendientes del calendario oficial), los días libres dependen de tu jornada:</p><table><thead><tr><th>Tu jornada</th><th>Días libres seguidos</th><th>Qué considerar</th></tr></thead><tbody><tr><td>Lunes a viernes</td><td>3 (viernes 26 al domingo 28)</td><td>El viernes es feriado; sábado y domingo ya eran tu descanso.</td></tr><tr><td>Lunes a sábado</td><td>3 (viernes 26 al domingo 28)</td><td>Viernes y sábado son feriados, así que no trabajas ninguno de los dos.</td></tr><tr><td>Turnos o comercio que abre en feriados</td><td>Según tu turno</td><td>Si tu empresa puede funcionar en feriados y te toca trabajar, revisa cómo se compensa en la <a href="/calculadoras/calculadora-trabajo-en-feriado">calculadora de trabajo en feriado</a>.</td></tr></tbody></table><p>Si quieres alargar el descanso con vacaciones, cuenta tus días hábiles con la <a href="/calculadoras/calculadora-dias-habiles">calculadora de días hábiles</a>: el feriado legal se descuenta en días hábiles, por lo que el viernes 26 no se te descuenta.</p>`,
+      ),
+      section(
         'planificar',
         'Feriado, trabajo y vacaciones',
         `<p>Ni Viernes Santo ni Sábado Santo son feriados irrenunciables para el comercio según la regla general; la apertura depende del tipo de trabajador, turno y autorización aplicable. Para organizar descanso, revisa la <a href="/guias/feriados-chile-2027">guía completa de feriados 2027</a> y el <a href="/mes/marzo-2027">calendario de marzo 2027</a>.</p>`,
@@ -356,7 +362,7 @@ export const guias2027: Guia[] = [
         `<p>Para saber cuántos días faltan, usa el <a href="/calculadoras/calculadora-fechas">contador de días entre fechas</a>: elige «Días entre dos fechas», ingresa la fecha de hoy y el <strong>2027-03-26</strong> (Viernes Santo). Si tu objetivo es el domingo de Pascua, usa el 2027-03-28.</p><p>Con la regla legal, el descanso iría del viernes 26 al domingo 28 de marzo de 2027: un fin de semana de tres días para quienes no trabajan esos feriados. Confírmalo con el calendario oficial antes de reservar pasajes o pedir días.</p>`,
       ),
     ],
-    relatedCalculators: ['calculadora-fechas'],
+    relatedCalculators: ['calculadora-fechas', 'calculadora-dias-habiles', 'calculadora-trabajo-en-feriado'],
     relatedArticles: [],
     sources: [
       {

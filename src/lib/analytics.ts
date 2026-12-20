@@ -77,6 +77,12 @@ export function initGA(measurementId: string): void {
 
 /**
  * Envía un evento de pageview a GA4.
+ *
+ * GA4 arma la dimensión de página y la de página de destino con
+ * `page_location` (URL completa), no con `page_path`. Si solo se envía
+ * `page_path`, las navegaciones del App Router heredan la URL del primer
+ * `config` y parte de las sesiones quedan con página de destino
+ * «(not set)». Por eso se envía la URL absoluta, el título y la ruta.
  */
 export function pageview(url: string): void {
   if (typeof window === 'undefined') return;
@@ -86,7 +92,14 @@ export function pageview(url: string): void {
     }
     return;
   }
-  window.gtag('event', 'page_view', { page_path: url });
+  const path = url.startsWith('/') ? url : `/${url}`;
+  const origin = window.location?.origin ?? '';
+  const title = typeof document !== 'undefined' ? document.title : undefined;
+  window.gtag('event', 'page_view', {
+    page_location: `${origin}${path}`,
+    page_path: path,
+    page_title: title || undefined,
+  });
 }
 
 /**
@@ -110,13 +123,11 @@ export const trackEvents = {
 
   /**
    * Cálculo exitoso con resultados (una vez por sesión de inputs).
-   * Embudo plan 90 días: calculator_completed.
-   * `calculator_used` se mantiene como alias histórico en GA4.
+   * Embudo plan 90 días: calculator_completed. Ya no se emite el alias
+   * `calculator_used` en paralelo: duplicaba cada cálculo en GA4.
    */
-  calculatorCompleted: (calculatorId: string) => {
-    event('calculator_completed', { calculator_id: calculatorId });
-    event('calculator_used', { calculator_id: calculatorId });
-  },
+  calculatorCompleted: (calculatorId: string) =>
+    event('calculator_completed', { calculator_id: calculatorId }),
 
   /** @deprecated Preferir calculatorCompleted; se mantiene por compat. */
   calculatorUsed: (calculatorId: string) =>

@@ -2329,6 +2329,9 @@ ${DESEMPLEO_INE_HTML}
     ],
     content: `<p>La revisión técnica anual se hace en el mes que corresponde al <strong>último dígito de la patente</strong>: 9 en enero, 0 en febrero, 1 en abril, 2 en mayo, 3 en junio, 4 en julio, 5 en agosto, 6 en septiembre, 7 en octubre y 8 en noviembre. Marzo y diciembre no tienen dígito asignado. <strong>Al 19 de noviembre de 2026 les queda noviembre a las patentes terminadas en 8</strong>; las del 7 ya pasaron su mes (octubre), y la revisión se puede hacer también en el mes anterior al que corresponde sin que cambie su vigencia (<a href="https://www.bcn.cl/leychile/navegar?idNorma=10183" target="_blank" rel="noopener">Decreto Supremo 156, art. 7</a>). <strong>No hay prórrogas vigentes</strong>: la última, del Decreto 129 del MTT para Coquimbo y la provincia del Huasco, venció el 30 de septiembre de 2026.</p>
 
+<h2>Calendario de revisión técnica 2027 por patente</h2>
+<p>El calendario por dígito no se fija cada año: es una regla permanente del artículo 7 del Decreto Supremo 156. Mientras el MTT no la modifique (puede hacerlo “cuando las circunstancias así lo hagan aconsejable”, dice el mismo artículo), en 2027 se repite el mismo orden: 9 en enero, 0 en febrero, 1 en abril, 2 en mayo, 3 en junio, 4 en julio, 5 en agosto, 6 en septiembre, 7 en octubre y 8 en noviembre, con marzo y diciembre sin dígito. El detalle mes a mes de 2027 está en el <a href="/blog/revision-tecnica-chile-2027-calendario-patente">calendario de revisión técnica 2027</a>.</p>
+
 <h2>Calendario de revisión técnica por dígito de patente</h2>
 <table>
 <thead>
@@ -2375,9 +2378,6 @@ ${DESEMPLEO_INE_HTML}
 
 <h2>Puedes hacerla antes: el mes anterior</h2>
 <p>El artículo 7 del Decreto Supremo 156 permite hacer la revisión que corresponde según el último dígito <strong>también en el mes precedente, sin que eso afecte su vigencia</strong>. Por ejemplo, si tu patente termina en 5 (agosto), puedes hacerla en julio. La norma no contempla una ventana más amplia: si quieres adelantarla más, consulta a la planta antes de ir.</p>
-
-<h2>Calendario 2027: la regla es la misma</h2>
-<p>El calendario por dígito no se fija cada año: es una regla permanente del artículo 7 del Decreto Supremo 156. Mientras el MTT no la modifique (puede hacerlo “cuando las circunstancias así lo hagan aconsejable”, dice el mismo artículo), en 2027 se repite el mismo orden: 9 en enero, 0 en febrero, 1 en abril, 2 en mayo, 3 en junio, 4 en julio, 5 en agosto, 6 en septiembre, 7 en octubre y 8 en noviembre, con marzo y diciembre sin dígito.</p>
 
 <h2>Qué dato usar si la tabla y tu certificado no coinciden</h2>
 <ul>

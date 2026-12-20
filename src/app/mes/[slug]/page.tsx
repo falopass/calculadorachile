@@ -496,6 +496,18 @@ export default async function MesPage({ params }: Props) {
                   )
                   .join('; ')}
                 .
+                {data.year === 2027 && data.month === 3 && (
+                  <>
+                    {' '}
+                    <Link
+                      className="font-semibold text-[var(--accent)] hover:underline"
+                      href="/guias/semana-santa-2027-chile"
+                    >
+                      Semana Santa 2027: cuántos días libres tienes según tu jornada
+                    </Link>
+                    .
+                  </>
+                )}
               </div>
             )}
           </section>

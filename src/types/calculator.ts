@@ -182,4 +182,8 @@ export interface Calculator {
   methodology?: CalculatorMethodology;
   /** Montos rápidos sobre el formulario (opcional). */
   presets?: CalculatorPreset[];
+  /** Rótulo visible del grupo de presets; por defecto «Montos rápidos». */
+  presetsLabel?: string;
+  /** Enlace de siguiente paso que se muestra bajo el resultado (opcional). */
+  postResultLink?: { text: string; href: string };
 }

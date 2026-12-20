@@ -117,6 +117,15 @@ export default function Becas2027Page() {
               junaeb.cl (Portal de Becas)
             </a>
           </p>
+          <p className="mt-2 text-sm">
+            <Link
+              className={claseEnlace}
+              href="/becas-2027/beca-presidente-de-la-republica#postular-o-renovar"
+            >
+              Beca Presidente de la República 2027
+            </Link>
+            : postulas en Enseñanza Media y en Educación Superior solo renuevas.
+          </p>
         </div>
 
         <div className="rounded-2xl border border-blue-300 bg-blue-50 p-5 text-slate-900">

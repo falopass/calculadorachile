@@ -761,7 +761,7 @@ export default function PremiumCalculatorShell({
               id={`${calculator.id}-presets`}
               className="mb-2 text-xs font-medium text-[var(--foreground-muted)]"
             >
-              Montos rápidos
+              {calculator.presetsLabel ?? 'Montos rápidos'}
             </p>
             <div className="flex flex-wrap gap-2">
               {calculator.presets.map((preset) => {
@@ -896,6 +896,16 @@ export default function PremiumCalculatorShell({
             showChart={!SIN_GRAFICO.has(calculator.id)}
           />
           <DisclaimerYMYL organismo={organismo} className="mt-4" />
+          {calculator.postResultLink && (
+            <p className="mt-4 text-sm">
+              <a
+                href={calculator.postResultLink.href}
+                className="font-semibold text-[var(--color-primary-600)] hover:underline"
+              >
+                {calculator.postResultLink.text} →
+              </a>
+            </p>
+          )}
           {isCvlistoCtaCalculator(calculator.id) && (
             <CrossDomainCta
               calculatorId={calculator.id}

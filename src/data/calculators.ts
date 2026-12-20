@@ -937,6 +937,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 'agregar-iva',
       },
     ],
+    // W05 (2026-12-20): atajo visible arriba del formulario según el monto que tiene el usuario.
+    presetsLabel: '¿Qué monto tienes?',
+    presets: [
+      { label: 'Tengo el neto (agregar 19%)', values: { tipo: 'agregar-iva' } },
+      { label: 'Tengo el total (sacar IVA)', values: { tipo: 'quitar-iva' } },
+    ],
     faq: [
       {
         question: '¿Cuánto es el IVA en Chile 2026?',
@@ -7360,6 +7366,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Si la licencia supera los 10 días el subsidio se paga desde el primer día; si es de 10 días o menos, desde el cuarto día.',
       },
     ],
+    // W15 (2026-12-20): presets de las consultas más buscadas (5 y 7 días).
+    presetsLabel: 'Simula una licencia de 5 o 7 días',
+    presets: [
+      { label: 'Licencia de 5 días', values: { diasLicencia: 5 } },
+      { label: 'Licencia de 7 días', values: { diasLicencia: 7 } },
+    ],
     seoTitle: 'Licencia Médica 2026: calcula el subsidio por tus días',
     seoDescription:
       'Calcula el subsidio de licencia médica: monto diario desde la remuneración neta con mínimo legal y pago desde el 1° o 4° día.',
@@ -7473,6 +7485,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Ingrésalo para verificar si cumple el mínimo legal. Déjalo en 0 para ver solo el mínimo proporcional.',
       },
     ],
+    // W14 (2026-12-20): siguiente paso tras el resultado bruto.
+    postResultLink: {
+      text: 'Calcular cuánto me queda líquido',
+      href: '/calculadoras/calculadora-sueldo-liquido',
+    },
     seoTitle: 'Sueldo Part-Time 2026: mínimo legal según horas semanales',
     seoDescription:
       'Calcula el sueldo mínimo para jornada parcial en Chile: proporcional hasta 30 h semanales e íntegro en jornada intermedia.',
@@ -10835,7 +10852,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         note: 'Escala 1,0 a 7,0 y aprobación con 4,0',
       },
     ],
-    seoTitle: 'Calculadora de notas con porcentajes',
+    seoTitle: 'Notas con porcentajes: promedio ponderado y nota para el 4,0',
     seoDescription:
       'Calcula promedio ponderado de notas en escala 1 a 7 según porcentajes. Descubre qué nota necesitas en la evaluación pendiente.',
     keywords: [

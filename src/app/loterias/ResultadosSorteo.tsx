@@ -38,6 +38,11 @@ export default async function ResultadosSorteo({ juego, info }: { juego: JuegoLo
       <p className="mb-4 text-sm leading-6 text-neutral-700"><strong>Calendario habitual.</strong> {formato.calendario} Confirma cambios de horario en el sitio oficial.</p>
       {ultimo ? (
         <>
+          {juego === 'kino' && (
+            <p className="mb-4">
+              <a href="#verificador-carton" className="inline-flex min-h-11 items-center rounded-lg bg-slate-800 px-4 text-sm font-semibold text-white hover:bg-slate-900">Comparar mis 14 números</a>
+            </p>
+          )}
           <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5" aria-labelledby="ultimo-sorteo">
             <p className="text-sm font-semibold text-slate-700">{respaldo || !documento.generadoEn ? 'Resultado de archivo' : desactualizado ? 'Último registro guardado · sin actualización reciente' : 'Último resultado guardado'}</p>
             <h2 id="ultimo-sorteo" className="mt-1 text-xl font-bold">Sorteo N.° {ultimo.numero}</h2>

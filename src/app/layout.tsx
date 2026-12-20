@@ -29,7 +29,7 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_DESCRIPTION =
-  'Calculadoras laborales, tributarias y financieras para Chile. Sueldo líquido, finiquito, UF, UTM, IVA, créditos hipotecarios y más. Gratis, precisas y actualizadas a 2026.';
+  'Calculadoras laborales, tributarias y financieras para Chile. Sueldo líquido, finiquito, UF, UTM, IVA, créditos hipotecarios y más. Gratis, precisas y actualizadas a 2026–2027.';
 
 const OG_IMAGE = {
   url: '/og-image.png',

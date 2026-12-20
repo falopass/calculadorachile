@@ -40,6 +40,8 @@ const GUIDE_CATEGORIES = new Set([
 
 const BROKEN_INTERPOLATION = /\b(?:undefined|NaN|Infinity)\b|\[object Object\]|\$\{/;
 const BALANCED_TAGS = ['p', 'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'div', 'aside', 'h2', 'h3', 'strong'];
+const SAFE_HREF = /^(?:\/|#|https?:\/\/)/;
+const ABSOLUTE_HREF = /^https?:\/\//;
 
 const guideHtml = (slug: string) =>
   GUIAS_Q1_2027_OLA3.find((guia) => guia.slug === slug)!.sections.map((section) => section.html).join('\n');
@@ -161,6 +163,21 @@ describe('Ola 3 Q1 2027: guías y artículos', () => {
 
       expect(visibleStrings(piece.item).filter((value) => BROKEN_INTERPOLATION.test(value))).toEqual([]);
       expect(wordCount(piece.html)).toBeGreaterThanOrEqual(MIN_WORDS);
+    },
+  );
+
+  it.each(pieces.map((piece) => [`${piece.kind} ${piece.slug}`, piece] as const))(
+    '%s: todo href es interno, ancla o URL absoluta y ningún texto de enlace es una URL cruda',
+    (_label, piece) => {
+      const anchors = [...piece.html.matchAll(/<a\s[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((match) => ({
+        href: match[1],
+        text: match[2].replace(/<[^>]+>/g, '').trim(),
+      }));
+      expect(anchors.length).toBeGreaterThan(0);
+      expect(anchors.filter(({ href }) => !SAFE_HREF.test(href)).map(({ href }) => href)).toEqual([]);
+      expect(
+        anchors.filter(({ href, text }) => !ABSOLUTE_HREF.test(href) && ABSOLUTE_HREF.test(text)).map(({ href }) => href),
+      ).toEqual([]);
     },
   );
 });

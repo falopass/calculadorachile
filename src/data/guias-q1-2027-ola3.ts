@@ -14,12 +14,12 @@
 // ============================================
 
 import type { Guia } from './guias';
+import { extLink } from './ext-link';
 
 const PUBLISHED = '2026-12-19';
 const UPDATED = '2026-12-19';
 
-const ext = (label: string, url: string) =>
-  `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+const ext = extLink;
 
 export const GUIAS_Q1_2027_OLA3: Guia[] = [
   // ============================================

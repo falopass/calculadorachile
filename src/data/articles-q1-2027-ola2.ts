@@ -15,11 +15,11 @@
 // ============================================
 
 import type { Article } from './articles';
+import { extLink } from './ext-link';
 
 const FECHA = '2026-12-19';
 
-const ext = (url: string, texto: string) =>
-  `<a href="${url}" target="_blank" rel="noopener noreferrer">${texto}</a>`;
+const ext = extLink;
 
 export const ARTICULOS_Q1_2027_OLA2: Article[] = [
   // ============================================
@@ -85,7 +85,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <div class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><p><strong>Respuesta corta:</strong> el bolso de mano LATAM mide hasta <strong>45 x 35 x 20 cm</strong> y va bajo el asiento. La maleta de cabina mide hasta <strong>55 x 35 x 25 cm</strong> y pesa hasta <strong>12 kg</strong> en Economy (16 kg en Premium Economy). La tarifa Basic nacional solo trae el bolso.</p></div></div>
 
 <h2>Medidas y peso del equipaje de mano LATAM</h2>
-<p>LATAM publica las dimensiones del equipaje incluido en su ${ext('centro de ayuda', 'https://www.latamairlines.com/cl/es/centro-ayuda/preguntas/equipaje/incluido/dimensiones-peso')}. Las medidas se toman con ruedas, manillas y bolsillos exteriores incluidos, y eso es lo que suele fallar: una maleta que el fabricante vende como de 55 cm puede medir 58 cm con las ruedas.</p>
+<p>LATAM publica las dimensiones del equipaje incluido en su ${ext('https://www.latamairlines.com/cl/es/centro-ayuda/preguntas/equipaje/incluido/dimensiones-peso', 'centro de ayuda')}. Las medidas se toman con ruedas, manillas y bolsillos exteriores incluidos, y eso es lo que suele fallar: una maleta que el fabricante vende como de 55 cm puede medir 58 cm con las ruedas.</p>
 <div class="table-responsive"><table>
 <thead><tr><th>Pieza</th><th>Medidas máximas</th><th>Peso máximo</th><th>Dónde va</th></tr></thead>
 <tbody>
@@ -98,7 +98,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <p>Los centímetros lineales de la maleta de bodega son la suma de largo, ancho y alto. Una maleta de 75 x 50 x 30 cm suma 155 cm y cabe; una de 80 x 52 x 32 cm suma 164 cm y paga sobredimensión aunque pese menos de 23 kg.</p>
 
 <h2>Qué incluye cada tarifa LATAM en vuelos dentro de Chile</h2>
-<p>En rutas nacionales, LATAM vende sus pasajes en familias de tarifas. El precio del pasaje cambia mucho entre una y otra, pero lo que define cuánto equipaje llevas es la familia que eliges al comprar. Según la ${ext('página de tarifas domésticas de LATAM', 'https://latamairlines.com/cl/es/centro-ayuda/preguntas/compras/asistencia/tarifas-pasaje-domestico')}, el esquema es este:</p>
+<p>En rutas nacionales, LATAM vende sus pasajes en familias de tarifas. El precio del pasaje cambia mucho entre una y otra, pero lo que define cuánto equipaje llevas es la familia que eliges al comprar. Según la ${ext('https://latamairlines.com/cl/es/centro-ayuda/preguntas/compras/asistencia/tarifas-pasaje-domestico', 'página de tarifas domésticas de LATAM')}, el esquema es este:</p>
 <div class="table-responsive"><table>
 <thead><tr><th>Tarifa</th><th>Bolso de mano</th><th>Maleta de cabina 12 kg</th><th>Maleta de bodega 23 kg</th><th>Elección de asiento</th></tr></thead>
 <tbody>
@@ -154,7 +154,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 
 <h2>Errores comunes que terminan en cobro</h2>
 <p>La mayoría de los cobros en la puerta vienen de tres situaciones. La primera es comprar una Basic pensando que incluye maleta de cabina porque en otro viaje la tenías: la condición se define en cada compra, no por la cuenta del pasajero. La segunda es la mochila grande usada como bolso personal; si no entra en el medidor, se trata como maleta de cabina. La tercera es cambiar de vuelo y bajar de tarifa sin darse cuenta: un cambio puede mantener la familia original o no, según lo que aceptes en la pantalla.</p>
-<p>Si te cobran algo que tu tarifa incluía, guarda la boleta y la tarjeta de embarque. Con ellas puedes reclamar a la aerolínea y, si no responde, al ${ext('SERNAC', 'https://www.sernac.cl/portal/618/w3-article-11834.html')}, que orienta sobre los derechos del pasajero aéreo.</p>
+<p>Si te cobran algo que tu tarifa incluía, guarda la boleta y la tarjeta de embarque. Con ellas puedes reclamar a la aerolínea y, si no responde, al ${ext('https://www.sernac.cl/portal/618/w3-article-11834.html', 'SERNAC')}, que orienta sobre los derechos del pasajero aéreo.</p>
 
 <h2>Viajes con niños y equipaje especial</h2>
 <p>Los menores con asiento propio tienen el mismo equipaje que la tarifa comprada. Los bebés que viajan en brazos normalmente pueden llevar coche plegable o silla de auto sin costo adicional, entregados en la puerta o en el counter; revisa las condiciones de tu ruta al comprar. Los instrumentos musicales, bicicletas y tablas tienen reglas propias y conviene avisarlos con anticipación.</p>
@@ -231,7 +231,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <div class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><p><strong>Respuesta corta:</strong> JetSMART incluye un bolso de <strong>45 x 35 x 25 cm y 10 kg</strong>; la maleta de cabina (55 x 35 x 25 cm, 10 kg) parte en <strong>$12.900</strong> al comprar el pasaje. SKY incluye un bolso de <strong>45 x 35 x 20 cm</strong>; su maleta de cabina de 55 x 35 x 25 cm admite <strong>12 kg</strong>.</p></div></div>
 
 <h2>Equipaje de mano JetSMART: medidas y qué incluye la tarifa</h2>
-<p>JetSMART vende una tarifa base llamada SMART que incluye solo el artículo personal. Todo lo demás es opcional y se agrega en la compra, en la sección Mis viajes o en el aeropuerto. Las condiciones están en su ${ext('página de opcionales', 'https://jetsmart.com/cl/es/opcionales')}.</p>
+<p>JetSMART vende una tarifa base llamada SMART que incluye solo el artículo personal. Todo lo demás es opcional y se agrega en la compra, en la sección Mis viajes o en el aeropuerto. Las condiciones están en su ${ext('https://jetsmart.com/cl/es/opcionales', 'página de opcionales')}.</p>
 <div class="table-responsive"><table>
 <thead><tr><th>Pieza JetSMART</th><th>Medidas</th><th>Peso</th><th>¿Incluida?</th></tr></thead>
 <tbody>
@@ -256,7 +256,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <p>JetSMART también vende paquetes que combinan maleta de cabina, bodega y asiento con descuento frente a comprarlos por separado. Si vas a necesitar dos de los tres, compara el paquete con la suma de los opcionales.</p>
 
 <h2>Equipaje de mano SKY: el cambio de noviembre de 2026</h2>
-<p>SKY modificó sus medidas el 23 de noviembre de 2026. El bolso personal bajó de 45 x 35 x 25 cm a <strong>45 x 35 x 20 cm</strong>, igual que el de LATAM. A cambio, la maleta de cabina de 55 x 35 x 25 cm subió su peso permitido a <strong>12 kg</strong>. Las condiciones vigentes están en la ${ext('página de equipaje de SKY', 'https://www.skyairline.com/es/chile/equipaje')}.</p>
+<p>SKY modificó sus medidas el 23 de noviembre de 2026. El bolso personal bajó de 45 x 35 x 25 cm a <strong>45 x 35 x 20 cm</strong>, igual que el de LATAM. A cambio, la maleta de cabina de 55 x 35 x 25 cm subió su peso permitido a <strong>12 kg</strong>. Las condiciones vigentes están en la ${ext('https://www.skyairline.com/es/chile/equipaje', 'página de equipaje de SKY')}.</p>
 <div class="table-responsive"><table>
 <thead><tr><th>Pieza SKY</th><th>Antes del 23-11-2026</th><th>Desde el 23-11-2026</th></tr></thead>
 <tbody>
@@ -267,7 +267,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <p>Si compraste tu pasaje antes del cambio y viajas en enero o febrero de 2027, aplica la medida nueva de 20 cm. SKY indicó que un bolso que exceda la medida «podría» ser enviado a bodega sin costo en esta etapa de transición, pero esa es una facultad de la aerolínea y no una garantía. Lo seguro es viajar con un bolso que ya cumpla los 20 cm.</p>
 
 <h2>Tarifas SKY y precio del equipaje</h2>
-<p>SKY ordena sus pasajes en familias. La más barata, Basic (antes llamada Zero), incluye solo el bolso personal. Hacia arriba están Light, Standard, Max y Max Flex, que combinan de distinta forma la maleta de cabina, la maleta de bodega y la flexibilidad para cambios. Ojo con Standard: trae bodega, pero no maleta de cabina. El detalle de cada una está en ${ext('Tarifas y servicios de SKY', 'https://www.skyairline.com/es/chile/tarifas-y-servicios')}.</p>
+<p>SKY ordena sus pasajes en familias. La más barata, Basic (antes llamada Zero), incluye solo el bolso personal. Hacia arriba están Light, Standard, Max y Max Flex, que combinan de distinta forma la maleta de cabina, la maleta de bodega y la flexibilidad para cambios. Ojo con Standard: trae bodega, pero no maleta de cabina. El detalle de cada una está en ${ext('https://www.skyairline.com/es/chile/tarifas-y-servicios', 'Tarifas y servicios de SKY')}.</p>
 <div class="table-responsive"><table>
 <thead><tr><th>Tarifa SKY</th><th>Qué agrega</th></tr></thead>
 <tbody>
@@ -304,7 +304,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <p>Para revisar cada aerolínea por separado, mira las fichas de <a href="/equipaje-aerolineas/jetsmart">equipaje JetSMART</a> y <a href="/equipaje-aerolineas/sky">equipaje SKY</a>, que muestran medidas, peso y opcionales en un formato fácil de comparar.</p>
 
 <h2>Qué hacer si te cobran mal</h2>
-<p>Si pagaste un opcional que tu tarifa ya incluía, o te cobraron un precio distinto al informado, pide la boleta en el aeropuerto y guarda la tarjeta de embarque. Primero reclama a la aerolínea por su canal oficial; si no hay respuesta satisfactoria, el ${ext('SERNAC', 'https://www.sernac.cl/portal/618/w3-article-11834.html')} recibe reclamos de pasajeros aéreos. Las condiciones aceptadas al comprar son las que valen, así que una captura de pantalla de lo que incluía tu tarifa ayuda mucho.</p>
+<p>Si pagaste un opcional que tu tarifa ya incluía, o te cobraron un precio distinto al informado, pide la boleta en el aeropuerto y guarda la tarjeta de embarque. Primero reclama a la aerolínea por su canal oficial; si no hay respuesta satisfactoria, el ${ext('https://www.sernac.cl/portal/618/w3-article-11834.html', 'SERNAC')} recibe reclamos de pasajeros aéreos. Las condiciones aceptadas al comprar son las que valen, así que una captura de pantalla de lo que incluía tu tarifa ayuda mucho.</p>
 
 <h2>Viajar con niños en JetSMART o SKY</h2>
 <p>En las aerolíneas de bajo costo, cada pasajero con asiento propio tiene derecho a su propio artículo personal, también los niños. Eso permite repartir el equipaje: si la familia viaja con dos adultos y dos niños, son cuatro bolsos personales sin costo. Con mochilas de 45 x 35 x 25 cm en JetSMART, o de 45 x 35 x 20 cm en SKY, una familia puede cubrir un fin de semana largo sin pagar maleta de cabina.</p>
@@ -382,11 +382,11 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <div class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><p><strong>Respuesta corta:</strong> 1 Fpunto = <strong>$1</strong> al canjear. Una milla LATAM Pass vale lo que rinde en cada canje: precio del pasaje sin tasas dividido por las millas que pide. En los ejemplos de esta nota, entre <strong>$6 y $9 por milla</strong>.</p></div></div>
 
 <h2>Qué cambió con el paso de CMR Puntos a Fpuntos</h2>
-<p>El cambio de nombre no fue solo de marca. Según la información de ${ext('Fpuntos', 'https://fpuntos.cl/')} y de ${ext('Banco Falabella', 'https://www.bancofalabella.cl/fpuntos')}, el programa pasó a una equivalencia simple de un punto por peso al canjear. Los saldos que había se revalorizaron: una gift card que antes pedía 12.000 puntos pasó a costar 20.000 Fpuntos, porque ahora cada punto equivale a $1 y la gift card vale $20.000.</p>
+<p>El cambio de nombre no fue solo de marca. Según la información de ${ext('https://fpuntos.cl/', 'Fpuntos')} y de ${ext('https://www.bancofalabella.cl/fpuntos', 'Banco Falabella')}, el programa pasó a una equivalencia simple de un punto por peso al canjear. Los saldos que había se revalorizaron: una gift card que antes pedía 12.000 puntos pasó a costar 20.000 Fpuntos, porque ahora cada punto equivale a $1 y la gift card vale $20.000.</p>
 <p>Los puntos se pueden usar en las tiendas del grupo, en el catálogo de experiencias, en Viajes Falabella y en la opción de pagar parte de una compra con puntos, que puede cubrir hasta el 95% del precio según la tienda y el producto.</p>
 
 <h2>Cómo se acumulan los Fpuntos</h2>
-<p>La acumulación depende de cómo pagas y de tu categoría. Las reglas generales del ${ext('reglamento de Fpuntos', 'https://fpuntos.cl/reglamento-fpuntos-vigente')} son estas:</p>
+<p>La acumulación depende de cómo pagas y de tu categoría. Las reglas generales del ${ext('https://fpuntos.cl/reglamento-fpuntos-vigente', 'reglamento de Fpuntos')} son estas:</p>
 <div class="table-responsive"><table>
 <thead><tr><th>Medio de pago</th><th>En tiendas del grupo Falabella</th><th>En otros comercios</th></tr></thead>
 <tbody>
@@ -411,7 +411,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <p>Para ver cuánto pagas de verdad al comprar en cuotas con tu tarjeta, usa la <a href="/calculadoras/calculadora-cuotas-tarjeta-credito">calculadora de cuotas de tarjeta de crédito</a>.</p>
 
 <h2>Cómo calcular el valor de una milla LATAM Pass</h2>
-<p>LATAM Pass no publica un precio oficial por milla, porque el valor cambia en cada canje. La propia aerolínea explica en su sitio ${ext('cómo estimar cuánto valen las millas', 'https://web.latampass.latam.com/es_cl/tu-mundo-con-millas/valor-de-las-millas-cuanto-realmente-valen-en-los-viajes')}. La fórmula práctica es esta:</p>
+<p>LATAM Pass no publica un precio oficial por milla, porque el valor cambia en cada canje. La propia aerolínea explica en su sitio ${ext('https://web.latampass.latam.com/es_cl/tu-mundo-con-millas/valor-de-las-millas-cuanto-realmente-valen-en-los-viajes', 'cómo estimar cuánto valen las millas')}. La fórmula práctica es esta:</p>
 <p><strong>Valor por milla = (precio del pasaje en dinero − tasas e impuestos) ÷ millas que pide el canje</strong></p>
 <p>Las tasas se restan porque casi siempre se pagan aparte, tanto si compras con dinero como si canjeas millas. Lo que las millas reemplazan es la tarifa base.</p>
 <div class="numeric-example"><p><strong>Ejemplo 1, vuelo nacional:</strong> un pasaje Santiago–Calama cuesta $129.990 con $24.990 de tasas, o 12.000 millas más tasas. Valor por milla: ($129.990 − $24.990) / 12.000 = $105.000 / 12.000 = <strong>$8,75</strong>.</p>
@@ -420,7 +420,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <p>La regla para decidir es comparar canjes. Si una ruta te da $8,75 por milla y otra $6, las millas rinden más en la primera. Un canje que rinde poco por milla es mejor pagarlo en dinero y guardar las millas para otro mejor.</p>
 
 <h2>Cuándo vencen las millas LATAM Pass</h2>
-<p>Según el ${ext('centro de ayuda de LATAM', 'https://www.latamairlines.com/cl/es/centro-ayuda/preguntas/latam-pass/millas/fecha-vencimiento-millas')}, las millas de socios sin categoría Elite vencen a los <strong>36 meses</strong>. Volar con LATAM renueva el plazo. Los socios Elite tienen condiciones distintas según su categoría.</p>
+<p>Según el ${ext('https://www.latamairlines.com/cl/es/centro-ayuda/preguntas/latam-pass/millas/fecha-vencimiento-millas', 'centro de ayuda de LATAM')}, las millas de socios sin categoría Elite vencen a los <strong>36 meses</strong>. Volar con LATAM renueva el plazo. Los socios Elite tienen condiciones distintas según su categoría.</p>
 <p>Si tienes millas cerca de vencer y ningún viaje en vista, el catálogo de canje de productos y gift cards existe, aunque normalmente rinde menos por milla que un pasaje. Antes de canjear por un producto, aplica la misma fórmula: divide el precio del producto en tienda por las millas que pide. Si el resultado es mucho menor que lo que te rendiría un pasaje, quizás convenga más volar una vez con LATAM para renovar el plazo y guardar las millas para un canje mejor.</p>
 
 <h2>Fpuntos frente a millas: cuál rinde más para viajar</h2>
@@ -534,7 +534,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <div class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><p><strong>Respuesta corta:</strong> la tarifa base es <strong>$49,50 por minuto en Expreso</strong> y <strong>$21,46 en Pehuén y Patagua</strong>, con tope diario de 10 horas. Con la grilla promocional del simulador vigente hasta el 31-12-2026, <strong>7 días en Pehuén cuestan $47.600</strong>.</p></div></div>
 
 <h2>Las dos tablas de precios del aeropuerto</h2>
-<p>Nuevo Pudahuel publica dos referencias distintas, y conviene no confundirlas. La primera es la <strong>tarifa base por minuto</strong>, que aparece en su ${ext('página de tarifas corporativas', 'https://www.nuevopudahuel.cl/tarifas-corporativas?language=es')}. Rige desde el 1 de febrero de 2025, se reajusta por IPC cada 1 de febrero y tiene un tope diario equivalente a 10 horas.</p>
+<p>Nuevo Pudahuel publica dos referencias distintas, y conviene no confundirlas. La primera es la <strong>tarifa base por minuto</strong>, que aparece en su ${ext('https://www.nuevopudahuel.cl/tarifas-corporativas?language=es', 'página de tarifas corporativas')}. Rige desde el 1 de febrero de 2025, se reajusta por IPC cada 1 de febrero y tiene un tope diario equivalente a 10 horas.</p>
 <div class="table-responsive"><table>
 <thead><tr><th>Estacionamiento</th><th>Tarifa base por minuto</th><th>Tope por día (10 horas)</th></tr></thead>
 <tbody>
@@ -543,7 +543,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <tr><td>Patagua</td><td>$21,46</td><td>$12.876</td></tr>
 </tbody>
 </table></div>
-<p>La segunda es la <strong>grilla del simulador</strong> de la ${ext('página de estacionamiento', 'https://www.nuevopudahuel.cl/estacionamiento')}, publicada como vigente hasta el 31 de diciembre de 2026. Usa un precio por minuto distinto y topes que bajan a partir del segundo día, lo que la hace más barata para estadías largas en Pehuén y Patagua.</p>
+<p>La segunda es la <strong>grilla del simulador</strong> de la ${ext('https://www.nuevopudahuel.cl/estacionamiento', 'página de estacionamiento')}, publicada como vigente hasta el 31 de diciembre de 2026. Usa un precio por minuto distinto y topes que bajan a partir del segundo día, lo que la hace más barata para estadías largas en Pehuén y Patagua.</p>
 <div class="table-responsive"><table>
 <thead><tr><th>Estacionamiento</th><th>Por minuto</th><th>Tope día 1</th><th>Tope días siguientes</th></tr></thead>
 <tbody>
@@ -623,7 +623,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <li><strong>Fotografía el ticket y el lugar donde estacionaste.</strong> Así evitas el cobro por ticket perdido y encuentras el auto a la vuelta.</li>
 <li><strong>Revisa el reajuste de febrero.</strong> Si viajas en febrero o marzo de 2027, confirma la tarifa vigente ese mes.</li>
 </ol>
-<p>Si algo falla con el cobro o el auto sufre daños, guarda el ticket y la boleta. El ${ext('SERNAC', 'https://www.sernac.cl/portal/618/w3-propertyvalue-8062.html')} orienta sobre los derechos de los consumidores en estacionamientos, y la Ley 20.967 obliga a los estacionamientos a responder por los daños y robos dentro de sus recintos.</p>
+<p>Si algo falla con el cobro o el auto sufre daños, guarda el ticket y la boleta. El ${ext('https://www.sernac.cl/portal/618/w3-propertyvalue-8062.html', 'SERNAC')} orienta sobre los derechos de los consumidores en estacionamientos, y la Ley 20.967 obliga a los estacionamientos a responder por los daños y robos dentro de sus recintos.</p>
 
 <h2>Cuánto podría subir con el reajuste de febrero de 2027</h2>
 <p>La tarifa base se reajusta por IPC cada 1 de febrero. La concesionaria no había publicado el valor para 2027 al cierre de esta nota, pero se puede estimar el orden de magnitud con un supuesto. Si el IPC acumulado fuera de 3,5%, el minuto en Expreso pasaría de $49,50 a cerca de $51,23 y el de Pehuén y Patagua, de $21,46 a cerca de $22,21.</p>
@@ -709,7 +709,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
       },
     ],
     content: `
-<p>Enero y febrero concentran las vacaciones en Chile, y con ellas vuelven las mismas preguntas: cuántos días corresponden, si el sábado cuenta, qué pasa después de 10 años de trabajo y cuánto se paga si el contrato termina antes de completar el año. Las reglas están en los artículos 67 a 76 del ${ext('Código del Trabajo', 'https://www.bcn.cl/leychile/navegar?idNorma=207436')} y la Dirección del Trabajo las interpreta en sus dictámenes. Esta nota las resume con ejemplos para 2027.</p>
+<p>Enero y febrero concentran las vacaciones en Chile, y con ellas vuelven las mismas preguntas: cuántos días corresponden, si el sábado cuenta, qué pasa después de 10 años de trabajo y cuánto se paga si el contrato termina antes de completar el año. Las reglas están en los artículos 67 a 76 del ${ext('https://www.bcn.cl/leychile/navegar?idNorma=207436', 'Código del Trabajo')} y la Dirección del Trabajo las interpreta en sus dictámenes. Esta nota las resume con ejemplos para 2027.</p>
 
 <div class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><p><strong>Respuesta corta:</strong> son <strong>15 días hábiles</strong> por año trabajado (<strong>20</strong> en Magallanes, Aysén y Palena), el sábado no cuenta, y desde los 10 años de trabajo se suma <strong>un día por cada tres años nuevos</strong>. Al terminar el contrato se paga el <strong>feriado proporcional</strong>: 1,25 días hábiles por mes trabajado.</p></div></div>
 
@@ -731,7 +731,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <p>Para ver qué feriados caen en tus fechas, revisa la <a href="/guias/feriados-chile-2027">guía de feriados de Chile 2027</a> o el contador del <a href="/proximo-feriado">próximo feriado</a>.</p>
 
 <h2>Feriado progresivo: los días extra después de 10 años</h2>
-<p>El artículo 68 agrega un día de feriado por cada tres años nuevos trabajados, una vez que acumulas 10 años de trabajo, para uno o más empleadores, continuos o no. La Dirección del Trabajo lo explica en su ficha sobre el ${ext('feriado progresivo', 'https://www.dt.gob.cl/portal/1628/w3-article-60194.html')}. Hay dos reglas clave:</p>
+<p>El artículo 68 agrega un día de feriado por cada tres años nuevos trabajados, una vez que acumulas 10 años de trabajo, para uno o más empleadores, continuos o no. La Dirección del Trabajo lo explica en su ficha sobre el ${ext('https://www.dt.gob.cl/portal/1628/w3-article-60194.html', 'feriado progresivo')}. Hay dos reglas clave:</p>
 <ul>
 <li><strong>Solo se pueden hacer valer hasta 10 años trabajados con empleadores anteriores.</strong> Si trabajaste 15 años en otras empresas, solo cuentan 10.</li>
 <li><strong>Los años con empleadores anteriores hay que acreditarlos</strong>, por ejemplo con el certificado de cotizaciones de la AFP o con contratos y finiquitos.</li>
@@ -753,7 +753,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 
 <h2>Fraccionar y acumular vacaciones</h2>
 <p>El artículo 70 dice que el feriado debe ser continuo, pero permite fraccionar lo que excede de 10 días hábiles de común acuerdo. En la práctica, puedes tomar 10 días seguidos en verano y dejar los otros 5 para invierno o Fiestas Patrias.</p>
-<p>También se puede <strong>acumular hasta dos períodos consecutivos</strong>, de común acuerdo. Si ya tienes dos períodos acumulados, el empleador debe darte al menos el primero antes de que completes el año que te daría un tercero. La DT trata estas reglas en su ${ext('Ord. 2802/145', 'https://dt.gob.cl/legislacion/1624/w3-article-88844.html')}.</p>
+<p>También se puede <strong>acumular hasta dos períodos consecutivos</strong>, de común acuerdo. Si ya tienes dos períodos acumulados, el empleador debe darte al menos el primero antes de que completes el año que te daría un tercero. La DT trata estas reglas en su ${ext('https://dt.gob.cl/legislacion/1624/w3-article-88844.html', 'Ord. 2802/145')}.</p>
 <ul>
 <li><strong>Fraccionamiento:</strong> al menos 10 días hábiles continuos; el resto, en partes acordadas.</li>
 <li><strong>Acumulación:</strong> máximo dos períodos.</li>
@@ -765,7 +765,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <p>Las vacaciones no se pueden cambiar por dinero mientras sigues trabajando. El artículo 73 solo permite pagarlas cuando el contrato termina.</p>
 
 <h2>Vacaciones proporcionales cuando termina el contrato</h2>
-<p>Si el contrato termina antes de completar un nuevo año, se paga el <strong>feriado proporcional</strong>: la parte del feriado que alcanzaste a ganar en el período incompleto. Se calcula a razón de <strong>1,25 días hábiles por cada mes trabajado</strong>, que es 15 dividido por 12. Luego esos días hábiles se transforman en días corridos, contando desde el día siguiente al término del contrato y sumando sábados, domingos y feriados, como explica la DT en su ficha sobre el ${ext('cálculo del feriado proporcional', 'https://dt.gob.cl/portal/1628/w3-article-60200.html')}.</p>
+<p>Si el contrato termina antes de completar un nuevo año, se paga el <strong>feriado proporcional</strong>: la parte del feriado que alcanzaste a ganar en el período incompleto. Se calcula a razón de <strong>1,25 días hábiles por cada mes trabajado</strong>, que es 15 dividido por 12. Luego esos días hábiles se transforman en días corridos, contando desde el día siguiente al término del contrato y sumando sábados, domingos y feriados, como explica la DT en su ficha sobre el ${ext('https://dt.gob.cl/portal/1628/w3-article-60200.html', 'cálculo del feriado proporcional')}.</p>
 <div class="numeric-example"><p><strong>Caso:</strong> una persona con sueldo de $900.000 deja la empresa 7 meses después de su último aniversario de contrato.</p>
 <ul>
 <li>Días hábiles proporcionales: 7 x 1,25 = <strong>8,75 días hábiles</strong>.</li>
@@ -868,7 +868,7 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
       },
     ],
     content: `
-<p>Quien compra un auto nuevo en Chile paga, además del precio, un impuesto que muchas veces aparece desglosado en la cotización y otras veces va incluido sin explicación: el <strong>impuesto verde</strong>. Se paga una sola vez, antes de la primera inscripción, y su monto depende del precio, del rendimiento de combustible y de las emisiones de óxidos de nitrógeno (NOx) del modelo. Esta nota explica la fórmula oficial del ${ext('SII', 'https://www.sii.cl/portales/reforma_tributaria/impuestoverde.html')}, calcula ejemplos en pesos y cierra con lo que hay que revisar de la patente antes de comprar un auto, nuevo o usado.</p>
+<p>Quien compra un auto nuevo en Chile paga, además del precio, un impuesto que muchas veces aparece desglosado en la cotización y otras veces va incluido sin explicación: el <strong>impuesto verde</strong>. Se paga una sola vez, antes de la primera inscripción, y su monto depende del precio, del rendimiento de combustible y de las emisiones de óxidos de nitrógeno (NOx) del modelo. Esta nota explica la fórmula oficial del ${ext('https://www.sii.cl/portales/reforma_tributaria/impuestoverde.html', 'SII')}, calcula ejemplos en pesos y cierra con lo que hay que revisar de la patente antes de comprar un auto, nuevo o usado.</p>
 
 <div class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><p><strong>Respuesta corta:</strong> impuesto en UTM = <strong>[(35 ÷ rendimiento urbano km/l) + (120 × NOx g/km)] × (precio con IVA × 0,00000006)</strong>. Un auto de $15.000.000 con 15 km/l y 0,04 g/km paga 6,42 UTM: <strong>$467.389</strong> con la UTM de diciembre de 2026.</p></div></div>
 
@@ -958,12 +958,12 @@ export const ARTICULOS_Q1_2027_OLA2: Article[] = [
 <thead><tr><th>Qué revisar</th><th>Dónde</th><th>Para qué sirve</th></tr></thead>
 <tbody>
 <tr><td>Certificado de anotaciones vigentes</td><td>Registro Civil, con ClaveÚnica ($1.560)</td><td>Confirma el dueño actual, prendas, prohibiciones y embargos</td></tr>
-<tr><td>Multas de tránsito impagas</td><td>${ext('Registro Civil, certificado por patente', 'https://www.chileatiende.gob.cl/fichas/3439-certificado-de-multas-de-transito-no-pagadas')}</td><td>Las multas impagas impiden renovar el permiso de circulación</td></tr>
-<tr><td>Revisión técnica</td><td>${ext('Consulta en línea por patente', 'https://www.chileatiende.gob.cl/fichas/86124-consultar-el-estado-de-la-revision-tecnica-de-un-vehiculo-motorizado')}</td><td>Muestra si está vigente y cuándo vence</td></tr>
+<tr><td>Multas de tránsito impagas</td><td>${ext('https://www.chileatiende.gob.cl/fichas/3439-certificado-de-multas-de-transito-no-pagadas', 'Registro Civil, certificado por patente')}</td><td>Las multas impagas impiden renovar el permiso de circulación</td></tr>
+<tr><td>Revisión técnica</td><td>${ext('https://www.chileatiende.gob.cl/fichas/86124-consultar-el-estado-de-la-revision-tecnica-de-un-vehiculo-motorizado', 'Consulta en línea por patente')}</td><td>Muestra si está vigente y cuándo vence</td></tr>
 <tr><td>Permiso de circulación</td><td>Municipalidad donde se pagó</td><td>Indica si está al día y en qué comuna</td></tr>
 </tbody>
 </table></div>
-<p>El ${ext('certificado de anotaciones vigentes', 'https://www.chileatiende.gob.cl/fichas/3370')} es el más importante para un usado: si el auto tiene una prenda o una prohibición de enajenar, la transferencia puede quedar bloqueada. Para un nuevo, sirve para confirmar que la inscripción quedó a tu nombre.</p>
+<p>El ${ext('https://www.chileatiende.gob.cl/fichas/3370', 'certificado de anotaciones vigentes')} es el más importante para un usado: si el auto tiene una prenda o una prohibición de enajenar, la transferencia puede quedar bloqueada. Para un nuevo, sirve para confirmar que la inscripción quedó a tu nombre.</p>
 <p>Para calcular cuánto pagarás de permiso de circulación cada año, revisa la página de <a href="/permiso-circulacion">permiso de circulación</a> o la <a href="/calculadoras/calculadora-permiso-circulacion">calculadora de permiso de circulación</a>. Si compras un usado, la <a href="/calculadoras/calculadora-transferencia-auto-usado">calculadora de transferencia de auto usado</a> estima el impuesto y los gastos de la transferencia.</p>
 
 <h2>Compra de un usado: qué impuesto pagas en vez del verde</h2>
