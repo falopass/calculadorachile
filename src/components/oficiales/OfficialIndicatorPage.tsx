@@ -48,6 +48,7 @@ export default async function OfficialIndicatorPage({ config }: { config: Indica
           description,
           url: absoluteUrl(config.slug),
           inLanguage: 'es-CL',
+          license: 'https://creativecommons.org/licenses/by/4.0/',
           dateModified: indicator.fecha,
           creator: { '@type': 'Organization', name: fuenteNombre, url: indicator.fuenteUrl },
           variableMeasured: { '@type': 'PropertyValue', name: config.nombre, value: indicator.valor, unitText: indicator.unidad },

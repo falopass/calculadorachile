@@ -127,8 +127,9 @@ function buildDatasetSchema(
     description,
     url: absoluteUrl(PAGE_PATH),
     inLanguage: 'es-CL',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
     dateModified: data.actualizadoEn ?? data.fechaObservada ?? undefined,
-    spatialCoverage: { '@type': 'Country', name: 'Chile' },
+    spatialCoverage: { '@type': 'Place', name: 'Chile' },
     creator: {
       '@type': 'Organization',
       name: 'Comisión Nacional de Energía (CNE)',
