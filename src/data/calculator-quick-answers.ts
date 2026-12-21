@@ -2496,7 +2496,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ...withLinks([
           `1 MXN = ${formatCLP2(PESO_MEXICANO.valor)} y 100 MXN equivalen a ${formatCLP(aClp(100))} al ${fechaCotizacion}. Multiplica los pesos mexicanos por el tipo de cambio referencial del `,
           { text: 'Banco Central', href: BCCH_INDICADORES_URL },
-          '. Para pasar de pesos chilenos a mexicanos, divide por la misma tasa. Tu banco puede aplicar una comisión.',
+          ` (serie ${PESO_MEXICANO.serie}). Para pasar de pesos chilenos a mexicanos, divide por la misma tasa. Tu banco puede aplicar una comisión.`,
         ]),
         topTable: {
           id: 'montos-mxn-clp',
