@@ -623,7 +623,8 @@ describe('getQuickAnswer', () => {
       ufFecha: '2026-10-29T03:00:00.000Z',
       ufFresca: true,
     })!;
-    expect(fresca.h1).toBe('Calculadora de UF a pesos y de pesos a UF, con tabla de montos');
+    expect(fresca.h1).toBe('Calculadora UF a pesos chilenos y pesos a UF con tabla');
+    expect(fresca.lead).toContain(`30 UF equivalen a ${formatCLP(Math.round(30 * CTX.uf))}`);
     expect(fresca.shortAnswersPlacement).toBe('after-calculator');
     expect(fresca.example!.id).toBe('tabla-uf-pesos');
     const ambos = fresca.topTable!.rows;

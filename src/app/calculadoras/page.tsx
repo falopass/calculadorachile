@@ -101,6 +101,16 @@ export default function CalculadorasPage() {
             vivienda, pensiones y más. Cada herramienta indica sus fuentes, fecha de revisión,
             supuestos y limitaciones.
           </p>
+          <p className="mt-3 text-sm leading-6">
+            Para cotizar un arriendo, convierte{' '}
+            <Link className="underline underline-offset-4" href="/calculadoras/calculadora-uf-clp">
+              UF a pesos chilenos
+            </Link>
+            . Si viajas a México, calcula el cambio de{' '}
+            <Link className="underline underline-offset-4" href="/calculadoras/peso-mexicano-a-peso-chileno">
+              pesos mexicanos a chilenos
+            </Link>.
+          </p>
         </div>
       </section>
 

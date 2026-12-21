@@ -317,9 +317,9 @@ export const seoOverrides: Record<
   // --- CONVERSIONES E INDICADORES ECONÓMICOS ---
   // Piloto CTR 2026-12: title estático (sin cifra); la UF del día va en la meta.
   'calculadora-uf-clp': {
-    seoTitle: 'Calculadora de UF a pesos y de pesos a UF | Tabla de montos', // 59
+    seoTitle: 'Calculadora UF a pesos chilenos y pesos a UF con tabla',
     seoDescription:
-      'Calcula UF a pesos y pesos a UF con el valor diario de la UF. Revisa la tabla de montos de 1 a 6.500 UF para arriendos, dividendos y contratos en Chile.', // 152
+      'Convierte UF a pesos chilenos o pesos a UF. Revisa cuánto valen 1, 30, 100 y 2.000 UF con la fecha del dato y consulta la tabla para otros montos.',
     ogDescription: 'Convierte UF a pesos y pesos a UF, con tabla de montos de 1 a 6.500 UF.',
   },
 
@@ -388,7 +388,7 @@ export const seoOverrides: Record<
   'peso-mexicano-a-peso-chileno': {
     // Piloto CTR 2026-12: title estático; la tasa sigue en la meta con el
     // mismo gate que E-050 (sin «hoy» si source=fallback/unknown o >3 días hábiles).
-    seoTitle: 'Peso mexicano a chileno | Convierte MXN y CLP', // 45, sin sufijo de marca (TITLE_SIN_SUFIJO)
+    seoTitle: 'Pesos mexicanos a chilenos: conversor de MXN a CLP',
     get seoDescription() {
       return seoDivisaViaje('MXN').seoDescription;
     },
@@ -883,9 +883,9 @@ export const seoOverrides: Record<
   // GSC «calcular promedio de notas» 165 imp, pos. 9,4). Antes: título genérico.
   // W02 (2026-12-20): la intención dominante es «qué nota necesito para el 4,0».
   'calculadora-promedio-notas': {
-    seoTitle: 'Promedio de notas: calcula qué nota necesitas para el 4,0', // 57
+    seoTitle: 'Promedio de notas en Chile: simple o con porcentajes',
     seoDescription:
-      'Calcula tu promedio de notas de 1,0 a 7,0 simple o ponderado por porcentajes y descubre qué nota necesitas para aprobar con 4,0. Gratis y al instante.', // 150
+      'Calcula tu promedio de notas de 1,0 a 7,0 con o sin porcentajes. Compara el promedio simple con el ponderado y averigua qué nota te falta para el 4,0.',
     ogDescription: 'Promedio simple o ponderado de 1,0 a 7,0 y la nota que te falta para el 4,0.',
   },
 
@@ -1006,6 +1006,13 @@ export const seoOverrides: Record<
     ogDescription:
       'Guía 2026 de costos del hogar en Chile: luz BT1, agua, gas, gastos comunes, contribuciones y arriendo.',
   },
+  'semana-santa-2027-chile': {
+    seoTitle: 'Semana Santa 2027 en Chile: fechas, feriados y comercio',
+    seoDescription:
+      'Viernes Santo 26 y Sábado Santo 27 de marzo de 2027 son feriados en Chile. Pascua cae el domingo 28. ¿Abren los supermercados y cuántos días libres hay?',
+    ogDescription: 'Semana Santa en Chile, del 26 al 28 de marzo de 2027. Feriados, turnos y apertura del comercio.',
+  },
+
   // E-027: guía nueva /guias/feriados-chile-2027 (H1 = guia.title).
   'feriados-chile-2027': {
     // Bonus CTR 2026-12 (Bing 28d: «feriados chile 2027» 2.154 imp CTR 0,37 %, «calendario

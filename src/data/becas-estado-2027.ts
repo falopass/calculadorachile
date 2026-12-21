@@ -205,15 +205,12 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
     ],
     fuentes: [
       { label: 'JUNAEB — Beca Presidente de la República', href: 'https://www.junaeb.cl/' },
-      { label: 'ChileAtiende — Beca Presidente de la República', href: 'https://www.chileatiende.gob.cl/' },
+      { label: 'ChileAtiende — Beca Presidente de la República', href: 'https://www.chileatiende.gob.cl/fichas/2086/1/pdf' },
       { label: 'Ayuda Mineduc — Becas de mantención JUNAEB', href: 'https://www.ayudamineduc.cl/' },
     ],
     resumen:
       'Aporte de libre disposición en 10 cuotas (6,2 UTM Media; 12,4 UTM Superior). Postulación nueva solo en Media; en Superior opera solo renovación.',
-    // Bonus CTR 2026-12 (GSC 28d: «beca presidente de la república 2027» 2.562 imp,
-    // CTR 0,47 %, pos. 7,9; sin tilde 418 imp; «… requisitos» 39 imp).
-    // W03 (2026-12-20): la duda dominante es si se postula o se renueva.
-    seoTitle: 'Beca Presidente de la República 2027: postular o renovar', // 56
+    seoTitle: 'Beca Presidente de la República 2027: requisitos y montos',
     seccionClave: {
       id: 'postular-o-renovar',
       titulo: '¿Postulo o renuevo según mi nivel?',
@@ -224,10 +221,11 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
         'Plazo para ambos casos: hasta el 29 de enero de 2027 a las 12:00 horas.',
       ],
     },
-    seoDescription: `Postula hasta el 29 de enero de 2027 (12:00): 6,2 UTM al año en Media (≈${BPR_MEDIA_CLP}) con nota 6,0 y RSH hasta 40%. Revisa requisitos y renovación.`,
+    seoDescription:
+      'La Beca Presidente de la República entrega 6,2 UTM al año en media y 12,4 UTM en educación superior. Revisa los requisitos para postular o renovar.',
     ogDescription:
-      'BPR 2027: 6,2 UTM al año en Media, nota 6,0 y RSH 40%. Postula hasta el 29 de enero.',
-    respuestaDirecta: `La Beca Presidente de la República 2027 entrega 6,2 UTM al año en Enseñanza Media (≈${BPR_MEDIA_CLP}) y 12,4 UTM en Educación Superior (≈${BPR_SUPERIOR_CLP}), en hasta 10 cuotas de marzo a diciembre. Para postular por primera vez debes estar en Media, con promedio 6,0 o más y RSH hasta 40%. Plazo: 29 de enero de 2027 a las 12:00 en junaeb.cl.`,
+      'Beca Presidente de la República 2027. Postulación en enseñanza media y renovación en educación superior.',
+    respuestaDirecta: `En 2027 puedes postular por primera vez a la Beca Presidente de la República si estás en enseñanza media, tienes promedio 6,0 o superior y perteneces al 40% más vulnerable del RSH. El aporte anual es de 6,2 UTM (unos ${BPR_MEDIA_CLP}). En educación superior solo puedes renovar la beca que obtuviste en media.`,
   },
   {
     slug: 'beca-indigena-junaeb',

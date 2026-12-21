@@ -169,7 +169,7 @@ export function buildLiveValueDescription(
   }
   if (kind === 'uf') {
     const fecha = `${String(parts.day).padStart(2, '0')}-${String(parts.month).padStart(2, '0')}-${parts.year}`;
-    return `1 UF a pesos chilenos (${fecha}): ${formatCLP2(value)}. Convierte UF a pesos o pesos a UF y consulta la tabla de 1 a 6.500 UF para arriendos y dividendos.`;
+    return `1 UF a pesos chilenos (${fecha}): ${formatCLP2(value)}. Consulta la tabla de 1 a 6.500 UF o convierte pesos a UF para calcular tu arriendo o dividendo.`;
   }
   return null;
 }

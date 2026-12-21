@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { generateMetadata } from '../[comuna]/page';
+import { SITE_URL } from '@/lib/site';
 import {
   COMUNAS_POSTALES,
   REGIONES_POSTALES,
@@ -27,6 +29,14 @@ describe('directorio postal de Chile', () => {
     for (const slug of TOP_COMUNAS_POSTALES) expect(bySlug.has(slug)).toBe(true);
     for (const { nombre, capital } of REGIONES_POSTALES)
       expect(bySlug.get(capital)?.region).toBe(nombre);
+  });
+
+  it('Talca muestra la referencia comunal y deriva la búsqueda por dirección a CorreosChile', async () => {
+    const meta = await generateMetadata({ params: Promise.resolve({ comuna: 'talca' }) });
+    expect(meta.title).toEqual({ absolute: 'Código postal de Talca: 3460000 y búsqueda por dirección' });
+    expect(meta.description).toContain('El código postal referencial de Talca es 3460000.');
+    expect(meta.description).toContain('calle y número en CorreosChile');
+    expect(meta.alternates?.canonical).toBe(`${SITE_URL}/codigo-postal/talca`);
   });
 
   it('conserva los códigos de referencia de casos representativos', () => {

@@ -24,17 +24,6 @@ export function generateStaticParams() {
   return SEGMENTOS_UF_TOP.map((segmento) => ({ segmento }));
 }
 
-/**
- * Piloto CTR 2026-12: montos con title propio, la tabla anual junto al valor
- * y «Convertir otro monto» destacado. El resto de los montos no cambia.
- */
-const PILOTO_MONTOS_UF: Partial<Record<number, { seoTitle: string; h1: string }>> = {
-  30: {
-    seoTitle: '30 UF a pesos chilenos hoy | Valor y comparación anual',
-    h1: '30 UF a pesos chilenos hoy: valor y comparación anual',
-  },
-};
-
 const ENLACES_UF = [
   { href: '/uf-hoy', label: 'UF hoy', description: 'Valor oficial de hoy y de mañana.' },
   { href: '/calculadoras/calculadora-uf-clp', label: 'Conversor UF a pesos', description: 'Convierte cualquier monto con la UF del día.' },
@@ -57,19 +46,17 @@ export async function generateMetadata({ params }: { params: Params }) {
     });
   }
   const uf = await ufVigente(hoyIsoChile());
-  const valor = uf ? ` = ${formatCLP(Math.round(uf.valor * s.monto))}` : '';
+  const monto = s.monto.toLocaleString('es-CL');
+  const total = uf && formatCLP(Math.round(uf.valor * s.monto));
+  const fecha = uf?.fecha.split('-').reverse().join('-');
   return buildPageMetadata({
     path,
-    title:
-      PILOTO_MONTOS_UF[s.monto]?.seoTitle ??
-      `${s.monto.toLocaleString('es-CL')} UF a pesos chilenos${valor}`.slice(0, 60),
-    // Bonus CTR 2026-12 (GSC 28d: «15 uf» 220 imp, «cuanto es 15 uf» 47, pos. ~8): la cifra
-    // en pesos responde en la meta; sin UF vigente se mantiene la versión sin monto.
+    title: uf
+      ? `${monto} UF a pesos chilenos: ${total} al ${fecha}`
+      : `${monto} UF a pesos chilenos: cálculo y comparación anual`,
     description: uf
-      ? uf.desfasado
-        ? `${s.monto.toLocaleString('es-CL')} UF equivalen a ${formatCLP(Math.round(uf.valor * s.monto))} con el último valor publicado (${fechaLargaIso(uf.fecha)}). Compara fechas y convierte otro monto.`
-        : `${s.monto.toLocaleString('es-CL')} UF son ${formatCLP(Math.round(uf.valor * s.monto))} hoy (${fechaLargaIso(uf.fecha)}), con la UF oficial del día. Convierte otro monto y revisa su evolución.`
-      : `Cuánto son ${s.monto.toLocaleString('es-CL')} UF en pesos chilenos hoy, con la UF oficial del día y su evolución en los últimos años.`,
+      ? `${monto} UF ${s.monto === 1 ? 'equivale' : 'equivalen'} a ${total} con la UF del ${fecha} (${formatCLP2(uf.valor)}). Revisa el cálculo en pesos chilenos, compara años y convierte otro monto.`
+      : `Para convertir ${monto} UF a pesos chilenos, multiplica por la UF de la fecha de pago. Consulta el valor oficial en el SII y compara con años anteriores.`,
     keywords: [`${s.monto} uf a pesos`, `${s.monto} uf en pesos`, `cuanto es ${s.monto} uf`],
   });
 }
@@ -203,13 +190,13 @@ export default async function Page({ params }: { params: Params }) {
   const montoTxt = monto.toLocaleString('es-CL');
   const usoTipico =
     monto <= 10
-      ? 'Si calculas un seguro, cuota o cobro pactado en UF, revisa primero qué fecha de conversión indica tu contrato.'
+      ? 'Si pagas un seguro en UF, revisa en la póliza qué día se convierte la prima a pesos.'
       : monto <= 80
-        ? 'Si calculas un arriendo, colegiatura o plan de isapre, confirma en tu contrato si se usa la UF del día 1, del día 5 o la del día de pago.'
-        : 'Para un pie, reserva, propiedad o dividendo hipotecario, revisa la fecha de conversión fijada en la promesa o escritura; pocos días mueven varios miles de pesos.';
-  const respuesta = uf.desfasado
-    ? `Con la última UF publicada (${fechaLargaIso(uf.fecha)}), ${montoTxt} UF equivalen a ${formatCLP(total)} en pesos chilenos. Multiplica ${montoTxt} por ${formatCLP2(uf.valor)} y redondea ${formatCLP2(exacto)} al peso más cercano. ${usoTipico}`
-    : `El ${fechaLargaIso(uf.fecha)}, ${montoTxt} UF equivalen a ${formatCLP(total)} en pesos chilenos. Multiplica ${montoTxt} por ${formatCLP2(uf.valor)} y redondea ${formatCLP2(exacto)} al peso más cercano. ${usoTipico}`;
+        ? 'Si es un arriendo, revisa si tu contrato usa la UF del primer día del mes o la del día de pago.'
+        : monto < 1000
+          ? 'Si es parte del pie de una vivienda, revisa qué fecha de conversión acordaste en la promesa.'
+          : 'Si cotizas una vivienda, revisa qué fecha fija la escritura para convertir el precio de venta a pesos.';
+  const respuesta = `${montoTxt} UF ${monto === 1 ? 'equivale' : 'equivalen'} a ${formatCLP(total)} en pesos chilenos con la UF de ${fechaLargaIso(uf.fecha)}${uf.desfasado ? ' (último dato disponible)' : ''}. Multiplica ${montoTxt} por ${formatCLP2(uf.valor)} y redondea ${formatCLP2(exacto)} al peso más cercano. ${usoTipico}`;
   const faqs = [
     {
       question: `¿Cómo se redondea el cálculo de ${montoTxt} UF a pesos?`,
@@ -224,119 +211,12 @@ export default async function Page({ params }: { params: Params }) {
       answer: `Sí. El Banco Central publica valores diarios corridos entre el día 10 de cada mes y el día 9 del siguiente, incluidos sábados, domingos y feriados. Consulta el valor oficial en el SII si necesitas verificar una fecha puntual.`,
     },
   ];
-  const piloto = PILOTO_MONTOS_UF[monto];
-  if (piloto) {
-    return (
-      <PaginaUtilidad
-        path={path}
-        migas={[{ name: 'Inicio', path: '/' }, { name: 'UF hoy', path: '/uf-hoy' }, { name: `${montoTxt} UF a pesos` }]}
-        eyebrow="Conversión UF"
-        titulo={piloto.h1}
-        respuesta={respuesta}
-        dateModified={uf.fecha.length === 10 ? uf.fecha : hoy}
-        organismo="el Banco Central de Chile y el SII"
-        fuentes={[uf.fuente]}
-        enlaces={ENLACES_UF}
-        enlacesTitulo="Más sobre UF"
-        faqs={faqs}
-        despues={
-          <section aria-labelledby="uf-otros-montos">
-            <h2 id="uf-otros-montos" className="text-2xl font-bold text-neutral-900">
-              Otros montos
-            </h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {MONTOS_UF.filter((m) => m !== monto).map((m) => (
-                <li key={m}>
-                  <Link href={`/uf/${slugMontoUf(m)}`} className="inline-flex rounded-full border border-neutral-300 px-3 py-1 text-sm text-neutral-800 hover:bg-neutral-50">
-                    {m.toLocaleString('es-CL')} UF
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        }
-      >
-        <section className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm" aria-labelledby="uf-monto-valor">
-          <h2 id="uf-monto-valor" className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
-            {uf.desfasado ? `${montoTxt} UF (último valor publicado)` : `${montoTxt} UF hoy`}
-          </h2>
-          <p className="mt-1 text-4xl font-bold tabular-nums text-neutral-950">{formatCLP(total)}</p>
-          <p className="mt-1 text-sm text-neutral-600">
-            UF de {fechaLargaIso(uf.fecha)}: {formatCLP2(uf.valor)}
-            {uf.desfasado ? ' · último valor publicado' : ''} · Consulta el valor oficial en el{' '}
-            <a href={uf.fuente.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-              {uf.fuente.name}
-            </a>
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Link
-              href="/calculadoras/calculadora-uf-clp"
-              className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-primary-600)] px-5 font-semibold text-white hover:bg-[var(--color-primary-700)]"
-            >
-              Convertir otro monto
-            </Link>
-            <a href="#uf-historico-monto" className="text-sm font-semibold text-[var(--color-primary-600)] underline underline-offset-4">
-              Comparar con años anteriores
-            </a>
-          </div>
-        </section>
-
-        <section className="mt-6" aria-labelledby="uf-historico-monto">
-          <h2 id="uf-historico-monto" className="scroll-mt-24 text-2xl font-bold text-neutral-900">
-            {montoTxt} UF hoy y al 1 de enero de cada año
-          </h2>
-          <p className="mt-2 text-sm text-neutral-600">
-            Cuánto valían {montoTxt} UF en pesos el 1 de enero de cada año y cuánto más cuestan hoy con la UF de{' '}
-            {fechaLargaIso(uf.fecha)}.
-          </p>
-          <div className="mt-3 overflow-x-auto rounded-2xl border border-neutral-200">
-            <table className="min-w-full text-sm">
-              <thead>
-                <tr className="border-b border-neutral-200 bg-neutral-50 text-left text-neutral-700">
-                  <th scope="col" className="px-3 py-2 font-semibold">Año</th>
-                  <th scope="col" className="px-3 py-2 font-semibold">UF al 1 de enero</th>
-                  <th scope="col" className="px-3 py-2 font-semibold">{montoTxt} UF</th>
-                  <th scope="col" className="px-3 py-2 font-semibold">Diferencia con hoy</th>
-                </tr>
-              </thead>
-              <tbody>
-                {historico.map((h) => {
-                  const enPesos = Math.round(h.valor * monto);
-                  const diferencia = total - enPesos;
-                  return (
-                    <tr key={h.anio} className="border-b border-neutral-100">
-                      <td className="px-3 py-1.5">
-                        <Link href={`/uf/${h.anio}`} className="underline underline-offset-2">
-                          {h.anio}
-                        </Link>
-                      </td>
-                      <td className="px-3 py-1.5 tabular-nums">{formatCLP2(h.valor)}</td>
-                      <td className="px-3 py-1.5 tabular-nums">{formatCLP(enPesos)}</td>
-                      <td className="px-3 py-1.5 tabular-nums">
-                        {diferencia >= 0 ? '+' : '−'}
-                        {formatCLP(Math.abs(diferencia))}{' '}
-                        <span className="text-neutral-500">
-                          ({diferencia >= 0 ? '+' : '−'}
-                          {formatPercentage(Math.abs((total / enPesos - 1) * 100), 1)})
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </PaginaUtilidad>
-    );
-  }
-
   return (
     <PaginaUtilidad
       path={path}
       migas={[{ name: 'Inicio', path: '/' }, { name: 'UF hoy', path: '/uf-hoy' }, { name: `${montoTxt} UF a pesos` }]}
       eyebrow="Conversión UF"
-      titulo={`${montoTxt} UF a pesos chilenos`}
+      titulo={`${montoTxt} UF a pesos chilenos: valor y comparación anual`}
       respuesta={respuesta}
       dateModified={uf.fecha.length === 10 ? uf.fecha : hoy}
       organismo="el Banco Central de Chile y el SII"
@@ -345,58 +225,27 @@ export default async function Page({ params }: { params: Params }) {
       enlacesTitulo="Más sobre UF"
       faqs={faqs}
       despues={
-        <>
-          <section aria-labelledby="uf-historico-monto">
-            <h2 id="uf-historico-monto" className="text-2xl font-bold text-neutral-900">
-              {montoTxt} UF en pesos al 1 de enero de cada año
-            </h2>
-            <div className="mt-3 overflow-x-auto rounded-2xl border border-neutral-200">
-              <table className="min-w-full text-sm">
-                <thead>
-                  <tr className="border-b border-neutral-200 bg-neutral-50 text-left text-neutral-700">
-                    <th scope="col" className="px-3 py-2 font-semibold">Año</th>
-                    <th scope="col" className="px-3 py-2 font-semibold">UF al 1 de enero</th>
-                    <th scope="col" className="px-3 py-2 font-semibold">{montoTxt} UF</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {historico.map((h) => (
-                    <tr key={h.anio} className="border-b border-neutral-100">
-                      <td className="px-3 py-1.5">
-                        <Link href={`/uf/${h.anio}`} className="underline underline-offset-2">
-                          {h.anio}
-                        </Link>
-                      </td>
-                      <td className="px-3 py-1.5 tabular-nums">{formatCLP2(h.valor)}</td>
-                      <td className="px-3 py-1.5 tabular-nums">{formatCLP(Math.round(h.valor * monto))}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-          <section aria-labelledby="uf-otros-montos">
-            <h2 id="uf-otros-montos" className="text-2xl font-bold text-neutral-900">
-              Otros montos
-            </h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {MONTOS_UF.filter((m) => m !== monto).map((m) => (
-                <li key={m}>
-                  <Link href={`/uf/${slugMontoUf(m)}`} className="inline-flex rounded-full border border-neutral-300 px-3 py-1 text-sm text-neutral-800 hover:bg-neutral-50">
-                    {m.toLocaleString('es-CL')} UF
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </>
+        <section aria-labelledby="uf-otros-montos">
+          <h2 id="uf-otros-montos" className="text-2xl font-bold text-neutral-900">
+            Otros montos
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {MONTOS_UF.filter((m) => m !== monto).map((m) => (
+              <li key={m}>
+                <Link href={`/uf/${slugMontoUf(m)}`} className="inline-flex rounded-full border border-neutral-300 px-3 py-1 text-sm text-neutral-800 hover:bg-neutral-50">
+                  {m.toLocaleString('es-CL')} UF
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       }
     >
       <section className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm" aria-labelledby="uf-monto-valor">
         <h2 id="uf-monto-valor" className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
           {uf.desfasado ? `${montoTxt} UF (último valor publicado)` : `${montoTxt} UF hoy`}
         </h2>
-        <p className="mt-1 text-4xl font-bold tabular-nums text-neutral-950">{formatCLP(total)}</p>
+        <p className="mt-1 break-words text-3xl font-bold tabular-nums text-neutral-950 sm:text-4xl">{formatCLP(total)}</p>
         <p className="mt-1 text-sm text-neutral-600">
           UF de {fechaLargaIso(uf.fecha)}: {formatCLP2(uf.valor)}
           {uf.desfasado ? ' · último valor publicado' : ''} · Consulta el valor oficial en el{' '}
@@ -404,13 +253,66 @@ export default async function Page({ params }: { params: Params }) {
             {uf.fuente.name}
           </a>
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-          <Link href="/calculadoras/calculadora-uf-clp" className="font-semibold text-[var(--color-primary-600)] underline underline-offset-4">
-            Convertir otro monto o elegir fecha
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Link
+            href="/calculadoras/calculadora-uf-clp"
+            className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-primary-600)] px-5 font-semibold text-white hover:bg-[var(--color-primary-700)]"
+          >
+            Convertir otro monto
           </Link>
-          <Link href="/uf-hoy" className="font-semibold text-neutral-700 underline underline-offset-4">
-            Ver UF hoy y de mañana
+          <Link href="/uf-hoy" className="text-sm font-semibold text-neutral-700 underline underline-offset-4">
+            Consultar UF diaria
           </Link>
+          <a href="#uf-historico-monto" className="text-sm font-semibold text-[var(--color-primary-600)] underline underline-offset-4">
+            Comparar con años anteriores
+          </a>
+        </div>
+      </section>
+
+      <section className="mt-6" aria-labelledby="uf-historico-monto">
+        <h2 id="uf-historico-monto" className="scroll-mt-24 text-2xl font-bold text-neutral-900">
+          {montoTxt} UF al 1 de enero de cada año
+        </h2>
+        <p className="mt-2 text-sm text-neutral-600">
+          Compara el valor de {montoTxt} UF al inicio de cada año con el de{' '}
+          {fechaLargaIso(uf.fecha)}.
+        </p>
+        <div className="mt-3 overflow-x-auto rounded-2xl border border-neutral-200">
+          <table className="min-w-full text-sm">
+            <thead>
+              <tr className="border-b border-neutral-200 bg-neutral-50 text-left text-neutral-700">
+                <th scope="col" className="px-3 py-2 font-semibold">Año</th>
+                <th scope="col" className="px-3 py-2 font-semibold">UF al 1 de enero</th>
+                <th scope="col" className="px-3 py-2 font-semibold">{montoTxt} UF</th>
+                <th scope="col" className="px-3 py-2 font-semibold">Diferencia con el valor indicado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {historico.map((h) => {
+                const enPesos = Math.round(h.valor * monto);
+                const diferencia = total - enPesos;
+                return (
+                  <tr key={h.anio} className="border-b border-neutral-100">
+                    <td className="px-3 py-1.5">
+                      <Link href={`/uf/${h.anio}`} className="underline underline-offset-2">
+                        {h.anio}
+                      </Link>
+                    </td>
+                    <td className="px-3 py-1.5 tabular-nums">{formatCLP2(h.valor)}</td>
+                    <td className="px-3 py-1.5 tabular-nums">{formatCLP(enPesos)}</td>
+                    <td className="px-3 py-1.5 tabular-nums">
+                      {diferencia >= 0 ? '+' : '−'}
+                      {formatCLP(Math.abs(diferencia))}{' '}
+                      <span className="text-neutral-500">
+                        ({diferencia >= 0 ? '+' : '−'}
+                        {formatPercentage(Math.abs((total / enPesos - 1) * 100), 1)})
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
     </PaginaUtilidad>

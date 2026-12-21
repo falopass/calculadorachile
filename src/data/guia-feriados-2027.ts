@@ -172,7 +172,7 @@ ${hayPendientes ? '<p>Esta tabla se actualizará cuando se confirmen las fechas 
       level: 2,
       html: `<p>La mayoría de los feriados nacionales están fijados por ley con fecha cierta (1 de enero, 1 de mayo, 21 de mayo, 25 de diciembre), pero tres grupos dependen del año:</p>
 <ul>
-<li><strong>Semana Santa:</strong> el Viernes y el Sábado Santo se calculan con la Pascua de cada año (${a(BCN_LEY_2977, 'Ley 2.977')}).</li>
+<li><strong><a href="/guias/semana-santa-2027-chile">Semana Santa 2027 y apertura del comercio</a>:</strong> el Viernes y el Sábado Santo se calculan con la Pascua de cada año (${a(BCN_LEY_2977, 'Ley 2.977')}).</li>
 <li><strong>Fiestas Patrias:</strong> el 18 y el 19 de septiembre son fijos, pero el 17 solo es feriado cuando el 18 y el 19 caen sábado y domingo (${a(BCN_LEY_20983, 'Ley 20.983')}).</li>
 <li><strong>Pueblos Indígenas:</strong> se celebra el solsticio de invierno, cuya fecha exacta varía unos días entre un año y otro (${a(BCN_LEY_21357, 'Ley 21.357')}).</li>
 </ul>

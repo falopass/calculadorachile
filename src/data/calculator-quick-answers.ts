@@ -1686,32 +1686,31 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         direccion: 'clp-a-uf',
         valorUF: uf,
       }).montoConvertido;
-      const reajuste: QuickAnswerPart[] = [
-        ' La UF se reajusta cada día, desde el día 10 de un mes hasta el 9 del mes siguiente, según la variación del IPC del mes anterior (',
-        { text: 'metodología del Banco Central', href: BCCH_UF_METODOLOGIA_URL },
-        ').',
+      const conversion: QuickAnswerPart[] = [
+        ' Para pasar pesos a UF, divide por ese valor. Para convertir UF a pesos, multiplica. Por ejemplo, ',
+        { text: '30 UF', href: '/uf/30-uf-a-pesos' },
+        ` equivalen a ${formatCLP(aPesos(30))} y 1.000 UF a ${formatCLP(aPesos(1_000))}.`,
       ];
       const leadParts: QuickAnswerPart[] =
         ctx.ufFresca && fecha
           ? [
-              `Hoy ${fecha} la UF vale ${formatCLP2(uf)} pesos chilenos (1 UF a pesos, según el `,
-              { text: 'Banco Central de Chile', href: BCCH_INDICADORES_URL },
-              `): 1.000 UF son ${formatCLP(aPesos(1_000))}.`,
-              ...reajuste,
-            ]
-          : [
-              // Puede ser Mindicador o el snapshot: no se atribuye al Banco Central.
-              `Valor de referencia: la UF${fecha ? ` del ${fecha}` : ''} es ${formatCLP2(uf)} pesos chilenos (1 UF). Para una operación, revisa el valor oficial del día en el `,
+              `Hoy ${fecha} la UF vale ${formatCLP2(uf)} pesos chilenos según el `,
               { text: 'Banco Central de Chile', href: BCCH_INDICADORES_URL },
               '.',
-              ...reajuste,
+              ...conversion,
+            ]
+          : [
+              `Valor de referencia: la UF${fecha ? ` del ${fecha}` : ''} es ${formatCLP2(uf)} pesos chilenos.`,
+              ...conversion,
+              ' Antes de pagar, confirma la UF del día en el ',
+              { text: 'Banco Central de Chile', href: BCCH_INDICADORES_URL },
+              '.',
             ];
       const conLaUF = fecha ? `con la UF del ${fecha}` : `con una UF de ${formatCLP2(uf)}`;
       const aUF = (pesos: number) =>
         calculateUFCLP({ monto: pesos, direccion: 'clp-a-uf', valorUF: uf }).montoConvertido;
       return {
-        // Piloto CTR 2026-12: H1 alineado al title (ambos sentidos + tabla).
-        h1: 'Calculadora de UF a pesos y de pesos a UF, con tabla de montos',
+        h1: 'Calculadora UF a pesos chilenos y pesos a UF con tabla',
         anchorId: 'valor-uf-pesos-chilenos',
         ...withLinks(leadParts),
         // El formulario y la conversión en ambos sentidos quedan arriba.
@@ -1743,6 +1742,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
                 : `El valor de referencia disponible de la UF${fecha ? ` (${fecha})` : ''} es ${formatCLP2(uf)} pesos chilenos. Para operaciones oficiales, confirma el valor diario en el Banco Central de Chile o el SII.`,
             sources: [
               { text: 'Banco Central, indicadores diarios', href: BCCH_INDICADORES_URL },
+              { text: 'Metodología del Banco Central', href: BCCH_UF_METODOLOGIA_URL },
               { text: 'Guía UF y UTM en Chile', href: '/guias/uf-utm-indicadores-chile' },
             ],
           },
@@ -2481,16 +2481,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       });
 
     case 'peso-mexicano-clp': {
-      // Piloto CTR 2026-12: respuesta propia (H1 y montos de viaje) sin tocar
-      // respuestaDivisa, que comparten las demás monedas.
-      const base = respuestaDivisa('pesos mexicanos', PESO_MEXICANO.serie, {
-        iso: 'MXN',
-        valor: PESO_MEXICANO.valor,
-        fechaYmd: PESO_MEXICANO.fecha_actualizacion,
-        fresh: isDivisaViajePresentableComoHoy('MXN'),
-      });
-      if (!(PESO_MEXICANO.valor > 0)) {
-        return { ...base, h1: 'Peso mexicano a chileno: convierte MXN y CLP' };
+      const h1 = 'Pesos mexicanos a chilenos: conversor de MXN a CLP';
+      if (!isDivisaViajePresentableComoHoy('MXN')) {
+        return { h1, ...respuestaDivisa('pesos mexicanos', PESO_MEXICANO.serie) };
       }
       const [y, m, d] = PESO_MEXICANO.fecha_actualizacion.split('-');
       const fechaCotizacion = `${d}-${m}-${y}`;
@@ -2499,8 +2492,12 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       const aMxn = (monto: number) =>
         calculateDivisaViajeClp({ codigo: 'MXN', monto, aClp: false }).resultado;
       return {
-        ...base,
-        h1: 'Peso mexicano a chileno: convierte MXN y CLP',
+        h1,
+        ...withLinks([
+          `1 MXN = ${formatCLP2(PESO_MEXICANO.valor)} y 100 MXN equivalen a ${formatCLP(aClp(100))} al ${fechaCotizacion}. Multiplica los pesos mexicanos por el tipo de cambio referencial del `,
+          { text: 'Banco Central', href: BCCH_INDICADORES_URL },
+          '. Para pasar de pesos chilenos a mexicanos, divide por la misma tasa. Tu banco puede aplicar una comisión.',
+        ]),
         topTable: {
           id: 'montos-mxn-clp',
           title: '2.500, 6.500 y 15.000 pesos mexicanos en pesos chilenos',
@@ -3540,9 +3537,9 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
       }),
     },
     ...withLinks([
-      'Para calcular tu promedio de notas en Chile, suma las notas y divide por la cantidad de notas (promedio simple). Si cada evaluación vale un porcentaje distinto, multiplica cada nota por su ponderación (deben sumar 100%) y suma los resultados (promedio ponderado), o usa la ',
+      'Con un 5,0, un 6,0 y un 4,5, tu promedio simple es 5,17. Si las pruebas valen 30%, 30% y 40%, respectivamente, el promedio ponderado baja a 5,10. Multiplica cada nota por su porcentaje y suma los resultados, o usa la ',
       { text: 'calculadora de notas con porcentajes', href: '/calculadoras/calculadora-notas-con-porcentajes' },
-      '. La escala va de 1,0 a 7,0 y se aprueba con 4,0 (Decreto 67/2018 Mineduc).',
+      '.',
     ]),
   },
   'validador-rut': {

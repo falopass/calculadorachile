@@ -9,7 +9,7 @@ import { fechaLargaIso, ufManana, ufVigente } from '../uf/_lib/uf-vigente';
 export const revalidate = 3600;
 
 const PATH = '/uf-hoy';
-const EQUIVALENCIAS = [1, 5, 10, 20, 50, 100, 500, 1000];
+const EQUIVALENCIAS = [1, 5, 10, 20, 30, 50, 100, 200, 500, 1000, 2000];
 
 export async function generateMetadata() {
   const hoy = hoyIsoChile();
@@ -19,8 +19,10 @@ export async function generateMetadata() {
   }
   return buildPageMetadata({
     path: PATH,
-    title: `UF hoy: ${formatCLP2(uf.valor)} (${fechaLargaIso(uf.fecha)})`.slice(0, 60),
-    description: `Valor de la UF hoy ${fechaLargaIso(uf.fecha)}: ${formatCLP2(uf.valor)}. UF de mañana, tabla de equivalencias en pesos y valores de todo el mes según la fuente oficial.`,
+    title: `${uf.desfasado ? 'Valor UF' : 'UF hoy'}: ${formatCLP2(uf.valor)} (${fechaLargaIso(uf.fecha)})`.slice(0, 60),
+    description: uf.desfasado
+      ? `Última UF disponible en Chile (${fechaLargaIso(uf.fecha)}): ${formatCLP2(uf.valor)}. Consulta la tabla de equivalencias en pesos y verifica el valor oficial en el SII.`
+      : `Valor de la UF hoy ${fechaLargaIso(uf.fecha)}: ${formatCLP2(uf.valor)}. UF de mañana, tabla de equivalencias en pesos y valores de todo el mes según la fuente oficial.`,
     keywords: ['uf hoy', 'valor uf hoy', 'uf hoy chile', 'unidad de fomento hoy', 'uf mañana'],
     modifiedTime: `${uf.fecha.length === 10 ? uf.fecha : `${uf.fecha}-01`}T12:00:00Z`,
   });
@@ -30,7 +32,7 @@ export default async function Page() {
   const hoy = hoyIsoChile();
   const anio = Number(hoy.slice(0, 4));
   const uf = await ufVigente(hoy);
-  const manana = uf ? ufManana(hoy, uf.valor) : null;
+  const manana = uf && !uf.desfasado ? ufManana(hoy, uf.valor) : null;
   const resumen = resumenUfAnio(anio) ?? resumenUfAnio(anio - 1);
   const utm = resumenUtmAnio(anio);
   const utmMes = utm?.meses.find((m) => m.mes === Number(hoy.slice(5, 7)));
@@ -68,8 +70,8 @@ export default async function Page() {
         'Porque la UF se reajusta cada día según el IPC del mes anterior informado por el INE. Cada día 9, el Banco Central publica los valores diarios que regirán entre el día 10 de ese mes y el día 9 del mes siguiente. Las fechas posteriores al 9 del mes siguiente aún no existen oficialmente hasta el próximo IPC.',
     },
     {
-      question: '¿Cuánto son 100 UF en pesos hoy?',
-      answer: `100 UF equivalen hoy a ${formatCLP(Math.round(uf.valor * 100))}, con la UF de ${formatCLP2(uf.valor)}.`,
+      question: '¿Cuánto son 100 UF en pesos?',
+      answer: `100 UF equivalen a ${formatCLP(Math.round(uf.valor * 100))}, con la UF de ${fechaLargaIso(uf.fecha)} (${formatCLP2(uf.valor)}).`,
     },
     {
       question: '¿En qué se usa la UF?',
@@ -172,7 +174,9 @@ export default async function Page() {
         </h2>
         <div className="grid gap-5 sm:grid-cols-3">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-neutral-500">UF hoy</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
+              {uf.desfasado ? 'Última UF disponible' : 'UF hoy'}
+            </p>
             <p className="mt-1 text-4xl font-bold tabular-nums text-neutral-950">{formatCLP2(uf.valor)}</p>
             <p className="text-sm text-neutral-600">{fechaLargaIso(uf.fecha)}</p>
             {uf.desfasado ? <p className="mt-1 text-xs text-amber-800">Último valor disponible; puede no ser el de hoy.</p> : null}
@@ -199,7 +203,7 @@ export default async function Page() {
         </div>
         <div className="mt-6 overflow-x-auto">
           <table className="min-w-full text-sm">
-            <caption className="text-left font-semibold text-neutral-900">Equivalencias con la UF de hoy</caption>
+            <caption className="text-left font-semibold text-neutral-900">Equivalencias con la UF de {fechaLargaIso(uf.fecha)}</caption>
             <thead>
               <tr className="border-b border-neutral-200 text-left text-neutral-700">
                 <th scope="col" className="px-3 py-2 font-semibold">UF</th>
@@ -209,7 +213,11 @@ export default async function Page() {
             <tbody>
               {EQUIVALENCIAS.map((n) => (
                 <tr key={n} className="border-b border-neutral-100">
-                  <td className="px-3 py-1.5 tabular-nums">{n.toLocaleString('es-CL')} UF</td>
+                  <th scope="row" className="px-3 py-1.5 text-left font-normal tabular-nums">
+                    <Link href={`/uf/${slugMontoUf(n)}`} className="underline underline-offset-4">
+                      {n.toLocaleString('es-CL')} UF a pesos
+                    </Link>
+                  </th>
                   <td className="px-3 py-1.5 font-semibold tabular-nums">{formatCLP(Math.round(n * uf.valor))}</td>
                 </tr>
               ))}

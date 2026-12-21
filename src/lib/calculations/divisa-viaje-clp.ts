@@ -163,7 +163,9 @@ export function seoDivisaViaje(
     const cien = formatCLP(Math.round(100 * c.valor));
     return {
       seoTitle: `${nombre} a peso chileno: 1 ${codigo} = ${tasa}`,
-      seoDescription: `1 ${codigo} = ${tasa} y 100 ${codigo} = ${cien} con el tipo de cambio nominal del Banco Central (referencial). Convierte ${d.nombre} a pesos chilenos gratis.`,
+      seoDescription: codigo === 'MXN'
+        ? `1 MXN = ${tasa} y 100 MXN = ${cien} con el tipo de cambio nominal del Banco Central (referencial). Convierte de MXN a CLP y de pesos chilenos a MXN.`
+        : `1 ${codigo} = ${tasa} y 100 ${codigo} = ${cien} con el tipo de cambio nominal del Banco Central (referencial). Convierte ${d.nombre} a pesos chilenos gratis.`,
       ogDescription: `1 ${codigo} = ${tasa} CLP (tipo de cambio referencial BCCh). Conversor bidireccional gratis.`,
     };
   }
