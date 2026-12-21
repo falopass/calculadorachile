@@ -17,6 +17,7 @@ const seasonalPages = [
   ['calculadoras', 'calculadora-trabajo-en-feriado'],
   ['calculadoras', 'calculadora-vacaciones-proporcionales'],
   ['guias', 'feriados-chile-2027'],
+  ['guias', 'semana-santa-2027-chile'],
   ['guias', 'preparacion-operacion-renta-2027-checklist'],
 ] as const;
 
@@ -58,6 +59,21 @@ describe('Enlazado y CTR estacional 2027', () => {
     });
     expect(metadata.alternates?.canonical).toBe(`${SITE_URL}/${section}/${slug}`);
     expect(metadata.openGraph?.url).toBe(`${SITE_URL}/${section}/${slug}`);
+  });
+
+  it('explica Semana Santa antes del índice y usa fechas verificadas para los demás feriados', () => {
+    const slug = 'semana-santa-2027-chile';
+    const guia = getGuiaBySlug(slug)!;
+    expect(guia.description).toContain('Viernes Santo 26 de marzo');
+    expect(guia.description).toContain('Sábado Santo 27 de marzo');
+    expect(guia.description).toContain('Domingo de Resurrección cae el 28 de marzo');
+    expect(guia.description).toContain('no son irrenunciables');
+    expect(seoOverrides[slug].seoDescription.length).toBeGreaterThanOrEqual(135);
+    expect(seoOverrides[slug].seoDescription.length).toBeLessThanOrEqual(155);
+    const tabla = guia.sections.find(({ id }) => id === 'planificar')!.html;
+    expect(tabla).toContain('viernes 21 de mayo');
+    expect(tabla).toContain('lunes 28 de junio');
+    expect(tabla).not.toContain('21 de junio');
   });
 
   it('distingue el año tributario de las rentas y no promete devoluciones con fecha', () => {

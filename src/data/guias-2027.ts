@@ -1,5 +1,12 @@
 import type { Guia } from './guias';
 import { getMesData, mesesDisponibles, tituloMes } from '@/lib/meses';
+import {
+  BCN_LEY_2977,
+  DT_IRRENUNCIABLES,
+  diaSemana,
+  fechaLarga,
+  feriadosPublicables,
+} from '@/lib/feriados';
 
 const UPDATED = '2026-11-30';
 const PUBLISHED = '2026-11-29';
@@ -8,13 +15,16 @@ function section(id: string, title: string, html: string) {
   return { id, title, level: 2 as const, html };
 }
 
-function base(input: Omit<Guia, 'category' | 'categoryLabel' | 'publishedAt' | 'updatedAt'>): Guia {
+function base(
+  input: Omit<Guia, 'category' | 'categoryLabel' | 'publishedAt' | 'updatedAt'>,
+  updatedAt = UPDATED,
+): Guia {
   return {
     ...input,
     category: 'chile2027',
     categoryLabel: '2027 en Chile',
     publishedAt: PUBLISHED,
-    updatedAt: UPDATED,
+    updatedAt,
   };
 }
 
@@ -59,6 +69,13 @@ function cuadriculaMes2027(month: (typeof meses2027)[number]): string {
 
 const cuadriculas2027 = meses2027.map(cuadriculaMes2027).join('');
 
+const feriadosDespuesDePascua = feriadosPublicables()
+  .filter(({ fecha }) => fecha > '2027-03-28' && fecha < '2027-07-01')
+  .map(({ fecha, nombre, irrenunciable, norma, url }) =>
+    `<tr><th scope="row">${diaSemana(fecha)} ${fechaLarga(fecha)}</th><td>${nombre} (${ext(norma, url)})</td><td>${irrenunciable ? 'Sí, salvo excepciones' : 'No'}</td></tr>`,
+  )
+  .join('');
+
 export const guias2027: Guia[] = [
   base({
     slug: 'calendario-2027-chile',
@@ -93,7 +110,7 @@ export const guias2027: Guia[] = [
     sources: [
       {
         label: 'BCN, Ley 2.977 de feriados',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=3311',
+        url: BCN_LEY_2977,
       },
       {
         label: 'Banco Central, series UF',
@@ -328,11 +345,10 @@ export const guias2027: Guia[] = [
   }),
   base({
     slug: 'semana-santa-2027-chile',
-    // W01 (2026-12-20): «días libres» es la consulta con más impresiones.
-    title: 'Semana Santa 2027 en Chile: feriados y días libres',
-    intent: 'Saber qué días son Viernes Santo y Sábado Santo 2027 y si son feriados en Chile.',
+    title: 'Semana Santa 2027 en Chile: fechas, feriados y comercio',
+    intent: 'Saber qué días son feriados en Semana Santa y si abren los supermercados.',
     description:
-      'Semana Santa 2027 en Chile: Viernes Santo el 26 y Sábado Santo el 27 de marzo según regla legal, pendientes del calendario oficial.',
+      'En Chile, el Viernes Santo 26 de marzo y el Sábado Santo 27 de marzo de 2027 son feriados. El Domingo de Resurrección cae el 28 de marzo. Viernes y sábado no son irrenunciables para el comercio. Los supermercados pueden abrir con horarios propios.',
     keywords: [
       'semana santa 2027',
       'semana santa 2027 chile',
@@ -343,18 +359,28 @@ export const guias2027: Guia[] = [
     sections: [
       section(
         'fechas',
-        'Fechas calculadas por la regla legal',
-        `<p>La Pascua de Resurrección de 2027 cae el domingo 28 de marzo. Por tanto, según la regla de la Ley 2.977, Viernes Santo corresponde al <strong>26 de marzo</strong> y Sábado Santo al <strong>27 de marzo de 2027</strong>.</p><p>En nuestro calendario editorial siguen marcados como <strong>pendientes</strong> hasta que el Gobierno publique el calendario oficial de feriados 2027. No los trates como fecha confirmada de cierre comercial sin esa publicación.</p>`,
+        '¿Abren los supermercados en Semana Santa?',
+        `<p>Si vas a comprar el viernes 26 o el sábado 27, revisa el horario de tu sucursal antes de salir. La ${ext('Dirección del Trabajo', DT_IRRENUNCIABLES)} no incluye estos días entre los feriados irrenunciables del comercio. Cada local puede tener un horario distinto.</p>
+<p>El jueves 25 de marzo es Jueves Santo y no es feriado nacional. La ${ext('Ley 2.977', BCN_LEY_2977)} declara feriados el viernes y el sábado de Semana Santa. Las fechas se calcularon a partir de la Pascua del domingo 28 y siguen pendientes de publicación en el calendario oficial de 2027.</p>`,
       ),
       section(
         'dias-libres-segun-jornada',
         '¿Cuántos días libres tengo según mi jornada?',
-        `<p>Con la regla legal (Viernes Santo el 26 y Sábado Santo el 27 de marzo de 2027, pendientes del calendario oficial), los días libres dependen de tu jornada:</p><table><thead><tr><th>Tu jornada</th><th>Días libres seguidos</th><th>Qué considerar</th></tr></thead><tbody><tr><td>Lunes a viernes</td><td>3 (viernes 26 al domingo 28)</td><td>El viernes es feriado; sábado y domingo ya eran tu descanso.</td></tr><tr><td>Lunes a sábado</td><td>3 (viernes 26 al domingo 28)</td><td>Viernes y sábado son feriados, así que no trabajas ninguno de los dos.</td></tr><tr><td>Turnos o comercio que abre en feriados</td><td>Según tu turno</td><td>Si tu empresa puede funcionar en feriados y te toca trabajar, revisa cómo se compensa en la <a href="/calculadoras/calculadora-trabajo-en-feriado">calculadora de trabajo en feriado</a>.</td></tr></tbody></table><p>Si quieres alargar el descanso con vacaciones, cuenta tus días hábiles con la <a href="/calculadoras/calculadora-dias-habiles">calculadora de días hábiles</a>: el feriado legal se descuenta en días hábiles, por lo que el viernes 26 no se te descuenta.</p>`,
+        `<p>Si tu jornada contempla descanso en domingos y festivos, tendrás tres días seguidos libres, del viernes 26 al domingo 28 de marzo.</p>
+<table><thead><tr><th scope="col">Jornada habitual</th><th scope="col">Qué cambia esa semana</th></tr></thead><tbody>
+<tr><th scope="row">Lunes a viernes</th><td>El viernes es feriado. El sábado y el domingo ya eran días de descanso.</td></tr>
+<tr><th scope="row">Lunes a sábado</th><td>Si descansas los festivos, terminas de trabajar el jueves 25 y vuelves el lunes 29.</td></tr>
+<tr><th scope="row">Turnos en domingos y festivos</th><td>Confirma tu turno y revisa la <a href="/calculadoras/calculadora-trabajo-en-feriado">calculadora de trabajo en feriado</a> si te toca trabajar.</td></tr>
+</tbody></table>
+<p>Si ya tienes libre del viernes al domingo y pides el jueves 25 de vacaciones, puedes juntar cuatro días de descanso. Para comparar otras fechas, usa la <a href="/calculadoras/calculadora-dias-habiles">calculadora de días hábiles</a>.</p>`,
       ),
       section(
         'planificar',
-        'Feriado, trabajo y vacaciones',
-        `<p>Ni Viernes Santo ni Sábado Santo son feriados irrenunciables para el comercio según la regla general; la apertura depende del tipo de trabajador, turno y autorización aplicable. Para organizar descanso, revisa la <a href="/guias/feriados-chile-2027">guía completa de feriados 2027</a> y el <a href="/mes/marzo-2027">calendario de marzo 2027</a>.</p>`,
+        '¿Qué feriados vienen después de Semana Santa?',
+        `<table><caption>Feriados nacionales con fecha verificada de abril a junio de 2027</caption>
+<thead><tr><th scope="col">Fecha</th><th scope="col">Feriado</th><th scope="col">¿Irrenunciable para el comercio?</th></tr></thead>
+<tbody>${feriadosDespuesDePascua}</tbody></table>
+<p>El Día Nacional de los Pueblos Indígenas depende del solsticio de invierno. Su fecha queda pendiente en el <a href="/guias/feriados-chile-2027">calendario de feriados 2027</a>. Para revisar el fin de semana de Pascua, consulta <a href="/mes/marzo-2027">marzo de 2027</a>.</p>`,
       ),
       section(
         'cuantos-dias',
@@ -367,14 +393,14 @@ export const guias2027: Guia[] = [
     sources: [
       {
         label: 'BCN, Ley 2.977 de feriados',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=3311',
+        url: BCN_LEY_2977,
       },
       {
-        label: 'Guía interna de feriados 2027',
-        url: 'https://calculadorachile.cl/guias/feriados-chile-2027',
+        label: 'Dirección del Trabajo, feriados irrenunciables del comercio',
+        url: DT_IRRENUNCIABLES,
       },
     ],
-  }),
+  }, '2026-12-20'),
   base({
     slug: 'proximas-elecciones-chile-2027',
     title: 'Próximas elecciones en Chile: ¿hay elecciones 2027?',

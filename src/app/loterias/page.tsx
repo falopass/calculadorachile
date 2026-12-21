@@ -11,7 +11,7 @@ export const metadata = buildPageMetadata(info);
 
 const paginas = [
   { href: '/loterias/loto', title: 'Resultados del Loto', detalle: 'Último sorteo guardado, comodín y comparación de seis números.' },
-  { href: '/loterias/kino', title: 'Resultados del Kino', detalle: 'Último sorteo guardado y verificación de catorce números.' },
+  { href: '/loterias/kino', title: 'Kino: revisa tu cartón', detalle: 'Compara tus 14 números con el sorteo guardado y consulta cómo confirmar un premio.' },
   { href: '/loterias/probabilidades-impuesto-premios', title: 'Probabilidades e impuestos', detalle: 'Combinaciones exactas por categoría y tratamiento tributario de los premios.' },
 ];
 

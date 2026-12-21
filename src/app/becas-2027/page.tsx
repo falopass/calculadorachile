@@ -124,7 +124,11 @@ export default function Becas2027Page() {
             >
               Beca Presidente de la República 2027
             </Link>
-            : postulas en Enseñanza Media y en Educación Superior solo renuevas.
+            : postulas en enseñanza media y en educación superior solo renuevas. Si vas a
+            postular por primera vez, revisa tu{' '}
+            <Link className={claseEnlace} href="/calculadoras/calculadora-promedio-notas">
+              promedio de notas
+            </Link>.
           </p>
         </div>
 

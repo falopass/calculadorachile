@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { combinaciones } from '@/lib/loterias/probabilidades';
 import { readLoteriasChile } from '@/lib/loterias/store';
 import { ADICIONALES_KINO, JUEGOS, type JuegoLoteria } from '@/lib/loterias/types';
 import LoteriasPage from './LoteriasPage';
@@ -35,7 +36,18 @@ export default async function ResultadosSorteo({ juego, info }: { juego: JuegoLo
 
   return (
     <LoteriasPage {...info} organismo={juego === 'loto' ? 'Polla Chilena de Beneficencia' : 'Lotería de Concepción'}>
-      <p className="mb-4 text-sm leading-6 text-neutral-700"><strong>Calendario habitual.</strong> {formato.calendario} Confirma cambios de horario en el sitio oficial.</p>
+      {juego === 'kino' ? (
+        <p className="mb-4 leading-7">
+          <strong>Calendario habitual del Kino. {formato.calendario}</strong>{' '}
+          Busca el número y la fecha de tu sorteo antes de comparar el cartón. Aquí ves resultados
+          guardados, sin actualización en vivo. Si aún no aparece tu sorteo, revisa el cartón en{' '}
+          <a className="font-semibold text-primary underline underline-offset-4" href={formato.oficial}>
+            Lotería de Concepción
+          </a>.
+        </p>
+      ) : (
+        <p className="mb-4 text-sm leading-6 text-neutral-700"><strong>Calendario habitual.</strong> {formato.calendario} Confirma cambios de horario en el sitio oficial.</p>
+      )}
       {ultimo ? (
         <>
           {juego === 'kino' && (
@@ -83,7 +95,34 @@ export default async function ResultadosSorteo({ juego, info }: { juego: JuegoLo
           )}
         </>
       ) : <p className="rounded-lg bg-neutral-50 p-4 text-neutral-700">Aún no hay resultados guardados. Consulta el resultado en el sitio del operador.</p>}
-      {juego === 'kino' && <p className="mt-5 text-sm leading-6 text-neutral-700">Chanchito Regalón y Combo Marraqueta se retiraron en marzo de 2024. RequeteKino y Súper Combo Marraqueta figuran en el <a className="font-semibold text-primary underline underline-offset-4" href="https://mc.loteria.cl/absolutenm/templates/PyR.aspx?articleid=868&amp;zoneid=47">reglamento de Kino</a>.</p>}
+      {juego === 'kino' && (
+        <section className="mt-6 space-y-3 border-t border-neutral-200 pt-5" aria-labelledby="premios-kino">
+          <h2 id="premios-kino" className="text-xl font-bold">Cómo revisar tu Kino y confirmar un premio</h2>
+          <h3 className="font-semibold">¿Dónde reviso el cartón completo?</h3>
+          <p>
+            Entra a <a className="underline underline-offset-4" href={formato.oficial}>loteria.cl</a>,
+            busca la opción para revisar tu Kino e ingresa el código de barras del cartón en el
+            sitio oficial. Aquí basta con los 14 números separados por espacios o comas.
+          </p>
+          <h3 className="font-semibold">¿Cuántos aciertos tienen premio?</h3>
+          <p>
+            El Kino principal tiene categorías de 10, 11, 12, 13 y 14 aciertos. Si acertaste 11,
+            por ejemplo, consulta el monto para esa categoría en el sorteo de tu cartón. ReKino,
+            RequeteKino y los premios por número de cartón se revisan por separado según el{' '}
+            <a className="underline underline-offset-4" href="https://mc.loteria.cl/absolutenm/templates/PyR.aspx?articleid=868&amp;zoneid=47">
+              reglamento de Lotería
+            </a>.
+          </p>
+          <h3 className="font-semibold">¿Qué calcula el simulador?</h3>
+          <p>
+            Elige «Kino» para ver la probabilidad de cada categoría. Hay una sola combinación
+            con los 14 aciertos entre las{' '}
+            {combinaciones(formato.universo, formato.elegidos).toLocaleString('es-CL')} posibles.
+            Puedes simular sorteos al azar. El simulador no predice números ni determina cuánto
+            te corresponde cobrar.
+          </p>
+        </section>
+      )}
       <Link href="/loterias/probabilidades-impuesto-premios" className="mt-5 inline-block font-semibold text-primary underline underline-offset-4">Consultar probabilidades e impuesto a los premios</Link>
     </LoteriasPage>
   );

@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { generateMetadata as blogMetadata } from '@/app/blog/[slug]/page';
 import { generateMetadata as calculatorMetadata } from '@/app/calculadoras/[slug]/page';
 import { getCurrentValues, type CurrentValues } from '@/lib/api/current-values';
+import { generateMetadata as ufMetadata } from '@/app/uf/[segmento]/page';
+import { metadata as kino } from '@/app/loterias/kino/page';
+import { getBecaBySlug } from '../becas-estado-2027';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { seoOverrides } from '../seo-overrides';
 import { CALCULATOR_CATEGORIES } from '@/lib/calculatorCategories';
@@ -20,6 +23,10 @@ import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios'
 import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 import { getQuickAnswer } from '../calculator-quick-answers';
 
+vi.mock('@/app/uf/_lib/uf-vigente', () => ({
+  ufVigente: async () => ({ valor: 40901.94, fecha: '2026-11-19', desfasado: true }),
+}));
+vi.mock('@/lib/loterias/store', () => ({ readLoteriasChile: vi.fn() }));
 vi.mock('@/lib/api/current-values', () => ({ getCurrentValues: vi.fn() }));
 vi.mock('@/app/calculadoras/[slug]/CalculatorPageClient', () => ({ default: () => null }));
 vi.mock('@/components/calculator/EmbeddedCalculator', () => ({ default: () => null }));
@@ -55,7 +62,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
   it.each([
     ['calculadora-sueldo-part-time', /Sueldo part time 2026: 20 h = \$[\d.]+ y 30 h = \$[\d.]+/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
-    ['calculadora-uf-clp', /^Calculadora de UF a pesos y de pesos a UF \| Tabla de montos$/],
+    ['calculadora-uf-clp', /^Calculadora UF a pesos chilenos y pesos a UF con tabla$/],
     ['calculadora-horas', /horas trabajadas/],
     ['calculadora-porcentaje', /porcentaje/],
     ['calculadora-cuenta-luz', /cuenta de luz/],
@@ -75,7 +82,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
     ['revision-tecnica-chile-2026-calendario-patente', /Calendario revisión técnica 2026–2027 por dígito de patente/],
     ['calculadora-seguro-cesantia', /Simulador seguro de cesantía AFC 2026: primer giro 70%/],
     ['calculadora-ipc', /Calculadora IPC Chile: reajusta montos con datos del INE/],
-    ['calculadora-promedio-notas', /Promedio de notas: calcula qué nota necesitas para el 4,0/],
+    ['calculadora-promedio-notas', /Promedio de notas en Chile: simple o con porcentajes/],
     ['todo-sobre-uf-chile', /UF en Chile: qué es, cómo se reajusta y cómo pasarla a pesos/],
     ['como-cobrar-seguro-cesantia-afc-2026', /Cobrar seguro de cesantía AFC 2026/],
     ['calculadora-asignacion-familiar', /hasta \$22\.601\/carga/],
@@ -93,7 +100,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
         : `${metadata.title} | ${SITE_NAME}`;
 
     expect(title).toMatch(intent);
-    if (['calculadora-licencia-medica', 'calculadora-uf-clp', 'calculadora-horas',
+    if (['calculadora-licencia-medica', 'calculadora-uf-clp', 'calculadora-promedio-notas', 'calculadora-horas',
       'calculadora-porcentaje', 'calculadora-cuenta-luz', 'calculadora-patente-comercial'].includes(slug)) {
       expect(title?.length).toBeGreaterThanOrEqual(50);
       expect(metadata.description?.length).toBeGreaterThanOrEqual(135);
@@ -167,6 +174,38 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
   });
 });
 
+describe('consultas con muchas impresiones y pocos clics', () => {
+  it.each([10, 30, 50, 100, 200, 2000])('fecha el equivalente de %i UF aunque sea de respaldo', async (monto) => {
+    const segmento = `${monto}-uf-a-pesos`;
+    const meta = await ufMetadata({ params: Promise.resolve({ segmento }) });
+    const total = formatCLP(Math.round(monto * 40901.94));
+    expect(meta.title).toEqual({
+      absolute: `${monto.toLocaleString('es-CL')} UF a pesos chilenos: ${total} al 19-11-2026`,
+    });
+    expect(meta.description).toContain(`${total} con la UF del 19-11-2026`);
+    expect(meta.description?.length).toBeGreaterThanOrEqual(135);
+    expect(meta.description?.length).toBeLessThanOrEqual(155);
+    expect(meta.alternates?.canonical).toBe(`${SITE_URL}/uf/${segmento}`);
+  });
+
+  it('Kino distingue el historial del resultado en vivo', () => {
+    expect(kino.title).toEqual({ absolute: 'Resultados del Kino: revisa tu cartón y los premios' });
+    expect(kino.description).toContain('sorteos guardados');
+    expect(kino.description).not.toMatch(/en vivo/i);
+    expect(kino.description?.length).toBeGreaterThanOrEqual(135);
+    expect(kino.description?.length).toBeLessThanOrEqual(155);
+    expect(kino.alternates?.canonical).toBe(`${SITE_URL}/loterias/kino`);
+  });
+
+  it('la BPR distingue postulación en media y renovación en superior', () => {
+    const beca = getBecaBySlug('beca-presidente-de-la-republica')!;
+    expect(beca.seoTitle.length).toBeLessThanOrEqual(60);
+    expect(beca.seoDescription.length).toBeGreaterThanOrEqual(135);
+    expect(beca.seoDescription.length).toBeLessThanOrEqual(155);
+    expect(beca.respuestaDirecta).toContain('En educación superior solo puedes renovar');
+  });
+});
+
 describe('metadata de indicadores en vivo', () => {
   it.each([
     ['2026-11-19T03:00:00Z', '19-11-2026'],
@@ -180,7 +219,7 @@ describe('metadata de indicadores en vivo', () => {
 
     // Piloto CTR 2026-12: title estático; la cifra y su fecha van en la meta.
     expect(metadata.title).toEqual({
-      absolute: 'Calculadora de UF a pesos y de pesos a UF | Tabla de montos',
+      absolute: 'Calculadora UF a pesos chilenos y pesos a UF con tabla',
     });
     expect(metadata.description).toContain(`1 UF a pesos chilenos (${fecha})`);
     expect(metadata.description).toContain('$40.901,94');
@@ -234,7 +273,7 @@ describe('metadata CTR Bonus Ronda 2 (diciembre 2026)', () => {
   const FECHA_R2 = '2026-12-13T15:00:00Z';
 
   it.each([
-    ['peso-mexicano-a-peso-chileno', /^Peso mexicano a chileno \| Convierte MXN y CLP$/],
+    ['peso-mexicano-a-peso-chileno', /^Pesos mexicanos a chilenos: conversor de MXN a CLP$/],
     ['peso-argentino-a-chileno', /Peso argentino a peso chileno: 1 ARS = \$[\d.]+,\d{2}/],
     ['real-brasileno-a-peso-chileno', /Real brasileño a peso chileno: 1 BRL = \$[\d.]+,\d{2}/],
     ['sol-peruano-a-peso-chileno', /Sol peruano a peso chileno: 1 PEN = \$[\d.]+,\d{2}/],
@@ -306,7 +345,7 @@ describe('metadata CTR Bonus Ronda 2 (diciembre 2026)', () => {
     vi.setSystemTime(new Date(FECHA_R2));
     // Piloto CTR 2026-12: el title de MXN es estático; la tasa queda en la meta.
     const mxn = seoOverrides['peso-mexicano-a-peso-chileno'];
-    expect(mxn.seoTitle).toBe('Peso mexicano a chileno | Convierte MXN y CLP');
+    expect(mxn.seoTitle).toBe('Pesos mexicanos a chilenos: conversor de MXN a CLP');
     expect(mxn.seoDescription).toContain(formatCLP(Math.round(100 * PESO_MEXICANO.valor)));
     expect(mxn.seoDescription).toContain('tipo de cambio nominal del Banco Central');
     expect(mxn.seoTitle.toLowerCase()).not.toContain('hoy');

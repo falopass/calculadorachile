@@ -3,9 +3,9 @@ import ResultadosSorteo from '../ResultadosSorteo';
 
 const info = {
   path: '/loterias/kino',
-  // W04 (2026-12-20): la intención es revisar el cartón propio.
-  title: 'Resultados del Kino en Chile: revisa tu cartón',
-  description: 'Consulta el último sorteo de Kino guardado y su calendario. Compara los catorce números de tu cartón.',
+  title: 'Resultados del Kino: revisa tu cartón y los premios',
+  description:
+    'Compara tus 14 números con los sorteos guardados del Kino. Consulta días de sorteo, premios por aciertos y cómo revisar tu cartón en Lotería de Concepción.',
 };
 export const metadata = buildPageMetadata(info);
 export const revalidate = 3600;
