@@ -235,7 +235,7 @@ export function creditoConsumoToResults(
         text: result.superaTMC
           ? 'La tasa anual nominal supera la Tasa Máxima Convencional del tramo: una operación de crédito de dinero no puede pactarse sobre ese límite (Ley 18.010).'
           : 'La tasa anual nominal está dentro del límite de la Tasa Máxima Convencional del tramo (Ley 18.010).',
-        source: { name: 'Ley 18.010 — Ley Chile', url: 'https://www.bcn.cl/leychile/navegar?idNorma=16762' },
+        source: { name: 'Ley 18.010 — Ley Chile', url: 'https://www.bcn.cl/leychile/navegar?idNorma=29438' },
       },
     },
   ];

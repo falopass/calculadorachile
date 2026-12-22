@@ -94,8 +94,8 @@ function withLinks(parts: QuickAnswerPart[]): Pick<QuickAnswer, 'lead' | 'leadPa
 }
 
 // URLs oficiales verificadas
-const URL_BCN_LEY_20027 = 'https://www.bcn.cl/leychile/navegar?idNorma=240080';
-const URL_BCN_LEY_20634 = 'https://www.bcn.cl/leychile/navegar?idNorma=1044260';
+const URL_BCN_LEY_20027 = 'https://www.bcn.cl/leychile/navegar?idNorma=239034';
+const URL_BCN_LEY_20634 = 'https://www.bcn.cl/leychile/navegar?idNorma=1044419';
 const URL_INGRESA_REBAJA_10 =
   'https://portal.ingresa.cl/como-pagar/beneficios-del-pago-al-dia/cuotas-10-de-tu-renta';
 const URL_TGR_CAE =

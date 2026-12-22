@@ -23,7 +23,7 @@ const SP_ORDEN_TRASPASO =
   'https://www.spensiones.cl/portal/institucional/594/w3-article-6965.html';
 const SP_COMPENDIO_TRASPASO =
   'https://www.spensiones.cl/portal/compendio/596/w3-propertyvalue-3630.html';
-const BCN_DL3500 = 'https://www.bcn.cl/leychile/navegar?idNorma=6125';
+const BCN_DL3500 = 'https://www.bcn.cl/leychile/navegar?idNorma=7147';
 const CHILEATIENDE_AFP = 'https://www.chileatiende.gob.cl/fichas/7736';
 const SP_INFOAFP = 'https://www.spensiones.cl/infoafp';
 

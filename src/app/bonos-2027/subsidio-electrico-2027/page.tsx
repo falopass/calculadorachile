@@ -23,7 +23,7 @@ const ficha = {
     },
     {
       label: 'BCN · Ley 21.667 de estabilización tarifaria',
-      href: 'https://www.bcn.cl/leychile/navegar?idNorma=1203129',
+      href: 'https://www.bcn.cl/leychile/navegar?idNorma=1203005',
     },
   ],
 };

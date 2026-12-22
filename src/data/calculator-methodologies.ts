@@ -11,7 +11,8 @@ import { calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liqui
 import { calculateHorasExtra } from '@/lib/calculations/horas-extra';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
 import { calculateMultasTransito } from '@/lib/calculations/multas-transito';
-import { UF } from '@/lib/values/constants';
+import { BENCINA_REFERENCIA, calculateCostoViaje } from '@/lib/calculations/costo-viaje';
+import { UF, UTM } from '@/lib/values/constants';
 import { OCEANO_AZUL_METHODOLOGIES } from '@/data/oceano-azul-2027';
 import {
   CREDITO_CAE_METHODOLOGY_V2,
@@ -36,6 +37,12 @@ const EJ_HORAS_EXTRA = calculateHorasExtra({
   sueldoBruto: 700_000,
   horasExtra: 10,
   jornadaSemanal: 42,
+});
+const EJ_VIAJE_VINA = calculateCostoViaje({
+  rutaPreset: 'santiago-vina',
+  rendimientoKmL: 12,
+  precioCombustible: BENCINA_REFERENCIA.precio,
+  pasajeros: 3,
 });
 const EJ_HIPOTECARIO = calculateCreditoHipotecario({
   montoUF: 2_000,
@@ -668,8 +675,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       ],
       development: [
         'Cálculo valor anual: $30.000.000 × 0,5% = $150.000.',
-        'Verificación de límites: $150.000 supera 1 UTM (aprox. $68.000) y está bajo 8.000 UTM.',
-        'Pago en dos cuotas semestrales: $150.000 / 2 = $75.000 cada cuota.',
+        `Verificación de límites: $150.000 supera 1 UTM (${formatCLP(UTM.valor)}) y está bajo 8.000 UTM.`,
+        'Pago en dos cuotas: $150.000 / 2 = $75.000 cada una; la de enero se reajusta por IPC.',
       ],
       result:
         'Patente comercial anual: $150.000 (pagadera en 2 cuotas de $75.000 en julio y enero).',
@@ -848,16 +855,16 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     workedExample: {
       title: 'Ejemplo: Santiago → Viña del Mar (Ruta 68) con tres pasajeros',
       inputs: [
-        'Ruta: Santiago → Viña del Mar (120 km solo ida, peajes $5.400 horario normal)',
+        `Ruta: Santiago → Viña del Mar (120 km solo ida, peajes ${formatCLP(EJ_VIAJE_VINA.costoPeajes)} horario normal)`,
         'Rendimiento: 12 km/l',
-        'Precio: $1.300 por litro, 3 pasajeros',
+        `Precio: ${formatCLP(BENCINA_REFERENCIA.precio)} por litro, 3 pasajeros`,
       ],
       development: [
         'Litros: 120 ÷ 12 = 10 litros',
-        'Combustible: 10 × $1.300 = $13.000',
-        'Total: $13.000 + $5.400 = $18.400; por pasajero $6.133',
+        `Combustible: 10 × ${formatCLP(BENCINA_REFERENCIA.precio)} = ${formatCLP(EJ_VIAJE_VINA.costoCombustible)}`,
+        `Total: ${formatCLP(EJ_VIAJE_VINA.costoCombustible)} + ${formatCLP(EJ_VIAJE_VINA.costoPeajes)} = ${formatCLP(EJ_VIAJE_VINA.costoTotal)}; por pasajero ${formatCLP(EJ_VIAJE_VINA.costoPorPasajero)}`,
       ],
-      result: 'Costo estimado del viaje solo ida: $18.400 ($153 por km).',
+      result: `Costo estimado del viaje solo ida: ${formatCLP(EJ_VIAJE_VINA.costoTotal)} (${formatCLP(EJ_VIAJE_VINA.costoPorKm)} por km). Ida y vuelta es el doble: ${formatCLP(2 * EJ_VIAJE_VINA.costoTotal)}.`,
     },
   },
   'cuenta-luz': {
@@ -1496,7 +1503,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'La UF usada es la vigente al momento del cálculo; los montos reales varían con la UF.',
     ],
     limitations: [
-      'La postulación regular 2026 cerró el 07-08-2026 y la especial va del 08-09 al 08-10-2026: la estimación no equivale a postular.',
+      'Usa las reglas de los llamados de 2026, cerrados el 07-08-2026 (regular) y el 08-10-2026 (especial). El llamado 2027 puede cambiar montos y requisitos: la estimación no equivale a postular.',
       'El subsidio puede usarse de forma fragmentada en hasta 8 años; la duración mostrada asume meses consecutivos.',
     ],
     workedExample: {
@@ -1942,19 +1949,19 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   },
   aguinaldo: {
     summary:
-      'Estima el aguinaldo de Fiestas Patrias 2026 o el bono de escolaridad del sector público según la Ley 21.806, o una referencia de Navidad 2025; el régimen de pensionados IPS se cita aparte (ChileAtiende).',
+      'Estima el aguinaldo de Fiestas Patrias 2026, el de Navidad 2026 o el bono de escolaridad del sector público con los montos de la ley vigente; el régimen de pensionados IPS se cita aparte (ChileAtiende).',
     calculationSteps: [
-      'Selecciona el monto base del tipo elegido (Fiestas Patrias 2026, escolaridad 2026 o Navidad referencia 2025) desde las constantes oficiales.',
+      'Selecciona el monto base del tipo elegido (Fiestas Patrias 2026, Navidad 2026 o escolaridad 2026) desde las constantes oficiales.',
       'Prorratea por los meses trabajados informados cuando corresponde.',
-      'Advierte cuando el monto de Navidad es solo referencia 2025 porque el reajuste 2026 aún no está publicado.',
+      'Advierte que el monto de Navidad puede subir si el proyecto de reajuste se publica como ley.',
     ],
     assumptions: [
-      'Los montos de Fiestas Patrias y escolaridad 2026 provienen de la Ley 21.806; Navidad usa la referencia 2025 de esa misma ley.',
+      'Los montos provienen de la Ley 21.724, con las cantidades que fijó la Ley 21.806.',
       'El cálculo asume el tramo 1 del sector público salvo que se indique lo contrario en la interfaz.',
     ],
     limitations: [
       'No determina elegibilidad individual ni el tramo exacto según remuneración líquida.',
-      'El aguinaldo de Navidad 2026 del sector público aún no está publicado; la cifra mostrada es referencia 2025.',
+      'El aguinaldo de Navidad 2026 usa la ley vigente; el proyecto de reajuste lo aumenta, pero todavía no es ley.',
       'Pensionados IPS tienen montos distintos publicados en ChileAtiende; esta estimadora no los calcula automáticamente.',
     ],
   },

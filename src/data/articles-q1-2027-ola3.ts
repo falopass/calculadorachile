@@ -300,7 +300,7 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
     sources: [
       { label: 'IPS · Portal Aporte Familiar Permanente', url: 'https://www.aportefamiliar.cl/' },
       { label: 'ChileAtiende · Aporte Familiar Permanente (ficha 38913)', url: 'https://www.chileatiende.gob.cl/fichas/38913-aporte-familiar-permanente' },
-      { label: 'BCN · Ley 20.743, Aporte Familiar Permanente', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1060559' },
+      { label: 'BCN · Ley 20.743, Aporte Familiar Permanente', url: 'https://www.bcn.cl/leychile/navegar?idNorma=1060484' },
       { label: 'ChileAtiende · Pagos por cobrar del IPS', url: 'https://www.chileatiende.gob.cl/fichas/114831-pagos-por-cobrar-del-instituto-de-prevision-social-ips' },
     ],
     faq: [
@@ -348,7 +348,7 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
 <p>La consulta suele habilitarse días antes de que empiece cada grupo. Si entras en enero y el sistema no muestra información, lo más probable es que aún no se haya cargado la nómina, no que hayas perdido el derecho. Vuelve a revisar al inicio de cada ventana de pago. Si no tienes acceso a internet, puedes llamar al <strong>101</strong> de ChileAtiende o acudir a una sucursal con tu cédula de identidad.</p>
 
 <h2>Quiénes reciben el Bono Marzo 2027</h2>
-<p>La regla de la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1060559', 'Ley 20.743')} es que el derecho se mide con la situación del hogar al <strong>31 de diciembre de 2026</strong>. Reciben el pago:</p>
+<p>La regla de la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1060484', 'Ley 20.743')} es que el derecho se mide con la situación del hogar al <strong>31 de diciembre de 2026</strong>. Reciben el pago:</p>
 <ul>
 <li><strong>Personas con cargas que generaron pago de asignación familiar o maternal</strong> en diciembre de 2026. Esto incluye a trabajadores dependientes, independientes que cotizan y pensionados, siempre que su ingreso los ubicara en un tramo con monto mayor a cero.</li>
 <li><strong>Personas que recibían Subsidio Familiar (SUF)</strong> por uno o más causantes. Las madres que cobran SUF por sus hijos reciben además un aporte por sí mismas.</li>

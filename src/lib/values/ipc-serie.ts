@@ -4,7 +4,7 @@
 // Índice general mensual verificado en la Base de
 // Datos Estadísticos del Banco Central de Chile
 // (serie IPC_G_2023) y en el Boletín Estadístico
-// INE N° 336 (06-11-2026, IPC de octubre 2026).
+// INE N° 337 (07-12-2026, IPC de noviembre 2026).
 //
 // Actualización: cuando el INE publique el boletín
 // mensual, agregar el mes nuevo a IPC_SERIE_2023 y
@@ -52,13 +52,17 @@ export const IPC_SERIE_2023: Record<string, number> = {
   '2026-08': 113.15,
   '2026-09': 113.59,
   '2026-10': 114.13,
+  '2026-11': 114.77,
 };
 
 /** Último mes publicado por el INE en la serie. */
-export const IPC_ULTIMO_MES = '2026-10';
+export const IPC_ULTIMO_MES = '2026-11';
+
+/** Mismo mes del año anterior a `IPC_ULTIMO_MES` (reajuste anual). */
+export const IPC_MES_HACE_12 = `${Number(IPC_ULTIMO_MES.slice(0, 4)) - 1}${IPC_ULTIMO_MES.slice(4)}`;
 
 /** Fecha ISO del boletín que publicó `IPC_ULTIMO_MES`. */
-export const IPC_FECHA_PUBLICACION = '2026-11-06';
+export const IPC_FECHA_PUBLICACION = '2026-12-07';
 
 /** Calculadora oficial del IPC del INE. */
 export const IPC_FUENTE_URL = 'https://calculadoraipc.ine.cl/';

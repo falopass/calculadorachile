@@ -22,7 +22,7 @@ const ficha = {
     },
     {
       label: 'BCN · Ley 20.743 Aporte Familiar Permanente',
-      href: 'https://www.bcn.cl/leychile/navegar?idNorma=1060559',
+      href: 'https://www.bcn.cl/leychile/navegar?idNorma=1060484',
     },
   ],
 };

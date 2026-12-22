@@ -106,6 +106,7 @@ import {
 } from '@/lib/calculations/porcentaje';
 import { calculatePromedioNotas } from '@/lib/calculations/promedio-notas';
 import {
+  BENCINA_REFERENCIA,
   calculateCostoViaje,
   FUENTE_MOP_PEAJES,
   RUTAS_VIAJE_PRESET,
@@ -436,7 +437,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
 
     case 'iva': {
       const SII_IVA_URL = 'https://www.sii.cl/destacados/iva/';
-      const DL_825_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=825';
+      const DL_825_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=6369';
       const fuentesIVA: QuickAnswerLink[] = [
         { text: 'SII — Impuesto al Valor Agregado (IVA 19%)', href: SII_IVA_URL },
         { text: 'BCN — Decreto Ley 825 (Ley sobre Impuesto a las Ventas y Servicios)', href: DL_825_URL },
@@ -521,7 +522,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             ],
           ],
           reviewNote:
-            'Fórmulas derivadas de calculateIVA con IVA.tasa (19%, DL 825); no incluye exenciones ni impuestos adicionales. Revisión: 3 de diciembre de 2026.',
+            'Fórmulas derivadas de calculateIVA con IVA.tasa (19%, DL 825); no incluye exenciones ni impuestos adicionales. Revisión: 22 de diciembre de 2026.',
           sources: fuentesIVA,
         },
         example: {
@@ -646,7 +647,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     case 'renta-liquida': {
       const SII_IUSC_URL =
         'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm';
-      const BCN_LIR_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=5989';
+      const BCN_LIR_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=6368';
       const fuentesRLI: QuickAnswerLink[] = [
         { text: 'SII — Impuesto único de segunda categoría', href: SII_IUSC_URL },
         { text: 'BCN — Ley de Impuesto a la Renta, art. 42 N°1', href: BCN_LIR_URL },
@@ -1945,7 +1946,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       return {
         h1: 'Patente comercial municipal: cómo se calcula y cuánto pagar',
         ...withLinks([
-          'La patente comercial se calcula aplicando la tasa de tu municipalidad, entre 2,5 y 5 por mil, sobre el capital propio tributario. El monto anual no puede ser menor a 1 UTM ni mayor a 8.000 UTM y se paga en dos cuotas, en enero y julio. El ',
+          `La patente comercial se calcula aplicando la tasa de tu municipalidad, entre 2,5 y 5 por mil, sobre el capital propio tributario. El monto anual no puede ser menor a 1 UTM (${formatCLP(UTM.valor)}) ni mayor a 8.000 UTM. Se paga una vez al año, al contado en julio o en dos cuotas, en julio y enero. El `,
           { text: 'IVA de tus ventas', href: '/calculadoras/calculadora-iva' },
           ' se calcula por separado.',
         ]),
@@ -2323,7 +2324,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       return withLinks([
         `En el sector privado el aguinaldo no es obligatorio por ley: depende del contrato, del convenio colectivo o de la empresa. En el sector público lo fija la ley de reajuste (`,
         { text: 'Ley 21.806', href: BCN_LEY_21806_URL },
-        `): Fiestas Patrias 2026 es ${formatCLP(AGUINALDO_2026.fiestas_patrias)} en el tramo 1 y el monto de Navidad 2026 aún no está publicado (referencia 2025: ${formatCLP(AGUINALDO_2026.navidad)}). Los pensionados IPS reciben en Navidad 2026 ${formatCLP(ips.navidad_base)} más ${formatCLP(ips.navidad_por_carga)} por carga.`,
+        `): Fiestas Patrias 2026 es ${formatCLP(AGUINALDO_2026.fiestas_patrias)} y Navidad 2026 es ${formatCLP(AGUINALDO_2026.navidad)} en el tramo 1, según el texto vigente. Los pensionados IPS reciben en Navidad 2026 ${formatCLP(ips.navidad_base)} más ${formatCLP(ips.navidad_por_carga)} por carga.`,
       ]);
     }
 
@@ -2814,7 +2815,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
 
     case 'costo-viaje': {
       const rendimientoRef = 12;
-      const precioBencinaRef = 1_300;
+      const precioBencinaRef = BENCINA_REFERENCIA.precio;
       const rows = Object.values(RUTAS_VIAJE_PRESET).map((ruta) => {
         const res = calculateCostoViaje({
           rutaPreset: ruta.id,
@@ -2844,7 +2845,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ]),
         example: {
           title: 'Referencia de viajes en auto desde Santiago (solo ida)',
-          caption: `Cálculo referencial con rendimiento ${rendimientoRef} km/L, bencina a ${formatCLP(precioBencinaRef)}/L y peajes troncales MOP 2026 en horario normal (auto/camioneta).`,
+          caption: `Cálculo referencial con rendimiento ${rendimientoRef} km/L, bencina 93 a ${formatCLP(precioBencinaRef)}/L (promedio CNE en la Región Metropolitana al ${BENCINA_REFERENCIA.fecha}) y peajes troncales MOP 2026 en horario normal (auto/camioneta).`,
           headers: ['Ruta', 'Distancia', 'Peajes 2026', 'Combustible', 'Total solo ida'],
           rows,
         },

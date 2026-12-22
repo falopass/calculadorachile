@@ -1,9 +1,11 @@
-// Boletín 18.940, arts. 1, 2 y 16. Proyecto en tercer trámite al 19-12-2026.
-// https://www.camara.cl/verDoc.aspx?prmID=82118&prmTipo=DOCUMENTO_COMISIONINFORME
+// Boletín 18.940, arts. 1, 2 y 16, aprobados por ambas cámaras sin diferencias
+// (oficios 21.832 y 403/SEC/26). En comisión mixta por otras normas desde el 21-12-2026.
+// https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY
 export const REAJUSTE = {
   diciembrePct: 2.3,
   septiembrePct: 2.3,
-  ipcNoviembrePct: 4.8,
+  /** INE, 12 meses a noviembre de 2026: 114,77 / 109,47. El art. 1 aproxima al segundo decimal. */
+  ipcNoviembrePct: 4.84,
   corteEspecial: 1_007_361,
   corteAguinaldo: 1_109_276,
   topeBruto: 3_673_343,
@@ -15,7 +17,7 @@ export const REAJUSTE = {
 } as const;
 
 function reajustar(monto: number, porcentaje: number) {
-  return Math.round((monto * (1000 + Math.round(porcentaje * 10))) / 1000);
+  return Math.round((monto * (10_000 + Math.round(porcentaje * 100))) / 10_000);
 }
 
 export function simularReajuste(bruto: number, liquido: number, zona = false) {
@@ -28,7 +30,7 @@ export function simularReajuste(bruto: number, liquido: number, zona = false) {
   // Cláusula IPC solo para el segundo aumento general. Cada etapa se redondea al peso.
   const septiembrePct = Math.max(
     REAJUSTE.septiembrePct,
-    REAJUSTE.ipcNoviembrePct - REAJUSTE.diciembrePct,
+    Math.round((REAJUSTE.ipcNoviembrePct - REAJUSTE.diciembrePct) * 100) / 100,
   );
   const septiembre = reajustar(diciembre, septiembrePct);
   const valido = Number.isSafeInteger(liquido) && liquido > 0 && liquido <= base;

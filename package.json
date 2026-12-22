@@ -17,6 +17,7 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css}\"",
     "test": "vitest",
     "test:run": "vitest run",
+    "test:calculos": "vitest run src/lib src/app/api src/app/embed src/data/__tests__/calculator-quick-answers src/data/__tests__/ejemplos-finiquito-utm --exclude \"src/lib/seo/**\" --exclude \"src/lib/widget/**\" --exclude \"src/lib/__tests__/{analytics,audit-ymyl-catalog,ecosystem-links,partners,share-state}.test.ts\"",
     "test:coverage": "vitest run --coverage",
     "audit:editorial": "node scripts/audit-editorial-content.mjs",
     "audit:seo": "node scripts/audit-seo-indexability.mjs",

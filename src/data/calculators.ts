@@ -14,6 +14,7 @@ import {
 } from '@/lib/values/constants';
 import { calculatorMethodologies } from '@/data/calculator-methodologies';
 import { formatCLP } from '@/lib/formatters';
+import { REAJUSTE } from '@/lib/q1-2027/reajuste-sector-publico';
 import { INDEMNIZACION, RECARGO_ART_168, RECARGO_ART_171, UF } from '@/lib/values/constants';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { topeGratificacion } from '@/lib/values/gratificacion-tope';
@@ -22,7 +23,7 @@ import { calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liqui
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
 import { RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
 import { contextoHonorarios, formatTasa, type AnioHonorarios } from '@/lib/values/honorarios-anio';
-import { IPC_PERIODOS, IPC_ULTIMO_MES } from '@/lib/values/ipc-serie';
+import { IPC_MES_HACE_12, IPC_PERIODOS, IPC_ULTIMO_MES } from '@/lib/values/ipc-serie';
 
 // E-026: cifras de indemnización generadas desde las constantes (nunca a mano).
 const IND = {
@@ -330,7 +331,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         name: 'BCN — Ley de Impuesto a la Renta, art. 42 N°1',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=5989',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=6368',
         note: 'Renta neta de segunda categoría',
       },
       {
@@ -883,7 +884,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'impuestos',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-03',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'SII',
@@ -892,7 +893,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         name: 'BCN — Ley Chile',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=825',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=6369',
         note: 'DL 825 de 1974, Ley de IVA',
       },
     ],
@@ -932,7 +933,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         options: [
           { value: 'agregar-iva', label: 'Agregar IVA 19% (neto → bruto)' },
           { value: 'quitar-iva', label: 'Quitar IVA 19% (bruto → neto)' },
-          { value: 'solo-iva', label: 'Solo IVA 19% (extraer impuesto del total)' },
+          { value: 'solo-iva', label: 'Solo IVA 19% (desde el neto)' },
         ],
         defaultValue: 'agregar-iva',
       },
@@ -2341,7 +2342,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-13',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'INE — Índice de Precios al Consumidor (IPC)',
@@ -2389,7 +2390,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         label: 'Mes del último reajuste (serie oficial INE)',
         type: 'select',
         required: false,
-        defaultValue: '2025-09',
+        defaultValue: IPC_MES_HACE_12,
         options: [{ value: '', label: 'Ingresar % de IPC manualmente' }, ...IPC_PERIODOS],
         tooltip:
           'Si eliges mes inicial y mes final, se aplica la variación exacta de la serie oficial del INE (base 2023 = 100) sin prorrateo lineal.',
@@ -3049,7 +3050,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-09-23',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'SII — Impuesto Territorial',
@@ -3060,6 +3061,16 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         name: 'SII — reajustes y exenciones',
         url: 'https://www.sii.cl/ayudas/ayudas_por_servicios/2242-reajustes_exenciones-2468.html',
         note: 'Montos y tasas vigentes por semestre',
+      },
+      {
+        name: 'SII — Exención de la vivienda principal, 65 años o más',
+        url: 'https://www.sii.cl/destacados/ley_reconstruccion/medidas_tributarias/impuesto_territorial/',
+        note: 'Ley 21.850: requisitos y declaración jurada',
+      },
+      {
+        name: 'SII — Circular N° 45 de 2026',
+        url: 'https://www.sii.cl/normativa_legislacion/circulares/2026/circu45.pdf',
+        note: 'Desde cuándo rige la exención según la fecha de la declaración',
       },
     ],
     seoTitle: 'Contribuciones 2026: calcula por avalúo fiscal',
@@ -3072,6 +3083,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'contribuciones 2026',
       'cuota contribuciones septiembre',
       'exención contribuciones',
+      'exención contribuciones 65 años',
       'impuesto bienes raíces Chile',
     ],
     inputs: [
@@ -3110,12 +3122,17 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuándo se pagan las 4 cuotas?',
         answer:
-          'El calendario habitual de pago es en cuatro cuotas (abril, junio, septiembre y noviembre). La calculadora muestra el monto de una cuota (anual ÷ 4) y también el semestre (anual ÷ 2). Fechas exactas y recargos: TGR / SII del año.',
+          'En 2027 vencen el viernes 30 de abril, el miércoles 30 de junio, el jueves 30 de septiembre y el martes 30 de noviembre. La calculadora muestra el monto de una cuota (anual ÷ 4) y también el semestre (anual ÷ 2). El monto oficial es el del cupón de la TGR.',
       },
       {
         question: '¿Hay exención de contribuciones?',
         answer:
-          'Sí, para uso habitacional: si el avalúo fiscal no supera la exención vigente del semestre (se reajusta por IPC cada 1 de enero y 1 de julio), no se pagan contribuciones. La herramienta muestra la exención vigente aplicada. No modela la alza gradual post-reavalúo ni otras exenciones como la rebaja para adultos mayores.',
+          'Sí, para uso habitacional: si el avalúo fiscal no supera la exención vigente del semestre (se reajusta por IPC cada 1 de enero y 1 de julio), no se pagan contribuciones. La herramienta muestra la exención vigente aplicada. No modela el alza gradual posterior a un reavalúo ni los beneficios para personas mayores, que dependen de la edad y del uso de la vivienda.',
+      },
+      {
+        question: '¿Las personas de 65 años o más pagan contribuciones en 2027?',
+        answer:
+          'Su vivienda principal puede quedar 100% exenta desde el 1 de enero de 2027 (Ley 21.850), pero no es automático: hay que presentar una declaración jurada en el SII, una sola vez, y estar al día en las contribuciones del año anterior y en el aseo municipal. Si la presentas hasta el 31 de diciembre de 2026, la exención rige desde el 1 de enero de 2027; si la presentas durante 2027, rige desde el 1 de enero de 2028.',
       },
       {
         question: '¿Dónde veo mi avalúo fiscal?',
@@ -3138,7 +3155,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-12-14',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'BCN — Decreto Exento N° 587 (1998)',
@@ -3641,7 +3658,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'empresas',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'SII — capital propio para patente',
@@ -3651,7 +3668,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'BCN — Ley de Rentas Municipales',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=18967',
-        note: 'DL 3.063 y reglas de patente municipal',
+        note: 'DL 3.063: tasa y topes (art. 24), período y cuotas (art. 29)',
       },
     ],
     seoTitle: 'Patente Comercial 2026: ¿cuánto pagar? Calcula aquí',
@@ -3678,7 +3695,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         tooltip:
-          'Capital propio declarado al SII (patrimonio inicial ajustado por corrección monetica). No es lo mismo que capital social ni patrimonio neto.',
+          'Capital propio declarado al SII (patrimonio inicial ajustado por corrección monetaria). No es lo mismo que capital social ni patrimonio neto.',
       },
       {
         id: 'actividad',
@@ -3712,7 +3729,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuánto vale una patente comercial en Chile?',
         answer:
-          'La patente comercial se calcula como un porcentaje del capital propio tributario (0,25% a 0,5% según comuna), con un mínimo de 1 UTM y máximo de 8.000 UTM anuales. Para un capital de $10.000.000 en Santiago (0,5%), la patente anual es $50.000. El valor exacto depende de la comuna donde opera el negocio y del tipo de actividad.',
+          'La patente comercial se calcula como un porcentaje del capital propio tributario (0,25% a 0,5% según comuna), con un mínimo de 1 UTM y máximo de 8.000 UTM anuales. Para un capital de $30.000.000 con tasa de 0,5%, la patente anual es $150.000. Con $10.000.000 el 0,5% daría $50.000, menos que 1 UTM, así que se paga el mínimo de 1 UTM. La tasa exacta la fija la municipalidad donde opera el negocio.',
       },
       {
         question: '¿Cómo se calcula la patente municipal?',
@@ -3722,7 +3739,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuándo se paga la patente comercial?',
         answer:
-          'La patente se paga anualmente en dos cuotas: 31 de enero (primer semestre) y 31 de julio (segundo semestre). El pago se hace en la municipalidad donde funciona el negocio. Si inicias actividades a mitad de período, pagas proporcional por los meses restantes.',
+          'Se paga al contado o en dos cuotas iguales, dentro de julio y dentro de enero, en la municipalidad donde funciona el negocio (artículo 29 de la Ley de Rentas Municipales). El período va del 1 de julio al 30 de junio. En enero de 2027 vence la segunda cuota del período julio 2026–junio 2027 y en julio de 2027 parte el período siguiente. Si tu negocio se estableció después del 31 de diciembre, pagas el 50% de la patente de ese período.',
       },
       {
         question: '¿Qué es el capital propio tributario de la patente?',
@@ -4210,7 +4227,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'educacion',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-12-03',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'Comisión Ingresa — Rebaja de cuotas al 10%',
@@ -4224,12 +4241,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         name: 'BCN — Ley 20.027',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=240080',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=239034',
         note: 'Ley del CAE, garantía 90% y prepago desde 10% del capital',
       },
       {
         name: 'BCN — Ley 20.634',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1044260',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1044419',
         note: 'Tasa real UF + 2% anual y tope de cuota 10% de la renta bruta',
       },
     ],
@@ -4415,7 +4432,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Por qué mi cuota en Ingresa puede ser distinta al PMT?',
         answer:
-          'Porque pueden aplicar tope por ingreso (referencia 10% del bruto en regímenes de la Ley 21.605), diferidos, reprogramaciones o subsidios. El PMT es el “dividendo teórico” del capital; la cuota contractual la define Ingresa/acreedor.',
+          'Porque pueden aplicar la rebaja al 10% de tu renta bruta (Ley 20.634), diferidos, reprogramaciones o subsidios. El PMT es el “dividendo teórico” del capital; la cuota contractual la define Ingresa/acreedor.',
       },
       {
         question: '¿Qué pasa si dejo de pagar el CAE? ¿Me embarga la TGR?',
@@ -5048,7 +5065,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vehiculos',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-01',
+    lastReviewed: '2026-12-22',
     seoTitle: 'Costo de viaje en auto: bencina y peajes',
     seoDescription:
       'Calcula bencina y peajes de tu viaje en auto por Chile con rutas precargadas MOP 2026 (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza).',
@@ -5144,11 +5161,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         label: 'Precio del combustible por litro',
         type: 'number',
         unit: 'CLP',
-        placeholder: 'Ej. $1.300 (precio de tu bencinera)',
+        placeholder: 'Ej. $1.500 (precio de tu bencinera)',
         required: true,
         min: 0,
         tooltip:
-          'Los precios cambian cada semana según ENAP/MEPCO y por estación. Revisa promedios en /valor-bencina-hoy e ingresa el valor de tu bomba.',
+          'Los precios cambian según el ciclo ENAP/MEPCO y por estación. Revisa promedios en /valor-bencina-hoy e ingresa el valor de tu bomba.',
       },
       {
         id: 'peajes',
@@ -5186,7 +5203,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cómo calculo cuánta bencina gasto en un viaje?',
         answer:
-          'Divide los kilómetros por el rendimiento de tu auto para obtener los litros y multiplícalos por el precio por litro. Ejemplo: 450 km ÷ 12,5 km/l = 36 litros; a $1.300 por litro son $46.800.',
+          'Divide los kilómetros por el rendimiento de tu auto para obtener los litros y multiplícalos por el precio por litro. Ejemplo: 450 km ÷ 12,5 km/l = 36 litros; a $1.500 por litro son $54.000.',
       },
       {
         question: '¿Por qué tengo que ingresar el precio de la bencina?',
@@ -5196,7 +5213,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cómo divido el costo del viaje entre pasajeros?',
         answer:
-          'La calculadora divide el costo total (combustible más peajes) por el número de pasajeros, incluido el conductor. Con $58.800 entre 3 personas, cada una paga $19.600.',
+          'La calculadora divide el costo total (combustible más peajes) por el número de pasajeros, incluido el conductor. Con $66.000 entre 3 personas, cada una paga $22.000.',
       },
       {
         question: '¿Cuánto cuesta viajar en vacaciones o Fiestas Patrias?',
@@ -6482,18 +6499,23 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'aguinaldo',
     name: 'Aguinaldo Fiestas Patrias / Navidad',
     description:
-      'Estima el aguinaldo de Fiestas Patrias 2026 o el bono de escolaridad del sector público (Ley 21.806), o una referencia de Navidad 2025. El monto Navidad 2026 del sector público aún no está publicado. El bono de vacaciones del sector público es otro beneficio (anualidad 2026); esta calculadora no lo estima. Pensionados IPS: régimen distinto (ChileAtiende).',
+      'Estima el aguinaldo de Fiestas Patrias 2026, el de Navidad 2026 o el bono de escolaridad del sector público con los montos de la ley vigente (Ley 21.724, modificada por la Ley 21.806). El bono de vacaciones del sector público es otro beneficio; esta calculadora no lo estima. Pensionados IPS: régimen distinto (ChileAtiende).',
     slug: 'calculadora-aguinaldo',
     category: 'beneficios',
     noIndex: false,
     featured: false,
     phase: 3,
-    lastReviewed: '2026-11-10',
+    lastReviewed: '2026-12-22',
     sources: [
+      {
+        name: 'Ley 21.724 (BCN)',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1209939',
+        note: 'Texto vigente: aguinaldos de Navidad (art. 2) y Fiestas Patrias (art. 8), y bono de escolaridad (art. 13)',
+      },
       {
         name: 'Ley 21.806 (BCN)',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=1221118',
-        note: 'FP 2026 y escolar 2026; Navidad del art. 2 = referencia 2025',
+        note: 'Fijó los montos vigentes de la Ley 21.724',
       },
       {
         name: 'Diario Oficial CVE 2766382',
@@ -6526,7 +6548,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         options: [
           { value: 'fiestas_patrias', label: 'Fiestas Patrias 2026 (SP tramo 1)' },
-          { value: 'navidad', label: 'Navidad (referencia 2025, SP tramo 1)' },
+          { value: 'navidad', label: 'Navidad 2026 (ley vigente, SP tramo 1)' },
           { value: 'escolar', label: 'Bono escolaridad 2026 (total)' },
         ],
       },
@@ -6555,7 +6577,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Cuánto es el aguinaldo de Navidad 2026 del sector público?',
-        answer: `El monto de Navidad 2026 del sector público lo fija la ley de reajuste del sector público, aún no publicada. Esta calculadora solo ofrece el monto de referencia Navidad 2025 (tramo 1 $${AGUINALDO_2026.navidad.toLocaleString('es-CL')} / tramo 2 $${AGUINALDO_2026.navidad_tramo2_referencia_2025.toLocaleString('es-CL')}, umbral $${AGUINALDO_2026.umbral_liquido.toLocaleString('es-CL')}), que corresponde a la modificación de la Ley 21.724 por la Ley 21.806 (año 2025). No uses esa cifra como Navidad 2026.`,
+        answer: `Con la ley vigente es de ${formatCLP(AGUINALDO_2026.navidad)} si la remuneración líquida de noviembre fue de hasta ${formatCLP(AGUINALDO_2026.umbral_liquido)}, y de ${formatCLP(AGUINALDO_2026.navidad_tramo2)} si la superó, con un tope bruto de ${formatCLP(AGUINALDO_2026.tope_bruto_elegibilidad)} (Ley 21.724, modificada por la Ley 21.806). El proyecto de reajuste lo sube a ${formatCLP(REAJUSTE.navidad[0])} o ${formatCLP(REAJUSTE.navidad[1])} y al 22 de diciembre de 2026 todavía no es ley. Esta calculadora usa el tramo 1 de la ley vigente.`,
       },
       {
         question: '¿Y los pensionados del IPS?',
@@ -8975,7 +8997,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'ChileAtiende — Subsidio de arriendo de vivienda',
@@ -8985,7 +9007,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'MINVU — Subsidio arriendo personas mayores y con discapacidad 2026',
         url: 'https://www.minvu.gob.cl/postulacion/subsidio-de-arriendo-para-personas-mayores-y-personas-con-discapacidad-llamado-de-2026/',
-        note: 'Llamado especial (Res. Ex. N°808): 213 UF, postulación 08-09 al 08-10-2026',
+        note: 'Llamado especial (Res. Ex. N°808): 213 UF, postulación cerrada el 08-10-2026',
+      },
+      {
+        name: 'MINVU — Llamado regular subsidio de arriendo 2026',
+        url: 'https://www.minvu.gob.cl/postulacion/llamado-regular-subsidio-de-arriendo-2026',
+        note: 'Regiones con tope de 13 UF y 4,9 UF, montos y postulación del 07-07 al 07-08-2026',
       },
     ],
     keywords: [
@@ -9004,10 +9031,10 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         defaultValue: 'regular',
         options: [
-          { value: 'regular', label: 'Regular (postulación cerrada el 07-08-2026)' },
+          { value: 'regular', label: 'Regular (último llamado: julio-agosto de 2026)' },
           {
             value: 'especial-pm-pcd',
-            label: 'Especial personas mayores o con discapacidad (08-09 al 08-10-2026)',
+            label: 'Especial personas mayores o con discapacidad (último: sept.-oct. de 2026)',
           },
         ],
       },
@@ -9020,12 +9047,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         tooltip:
-          'Llamado regular: máximo 11 UF, o 13 UF en Arica y Parinacota, Antofagasta, Atacama, RM, Aysén y Magallanes.',
+          'Llamado regular: máximo 11 UF, o 13 UF en Arica y Parinacota, Tarapacá, Antofagasta, Atacama, RM, Aysén y Magallanes.',
       },
       {
         id: 'zonaNorteSurRM',
         label:
-          '¿La vivienda está en Arica y Parinacota, Antofagasta, Atacama, RM, Aysén o Magallanes?',
+          '¿La vivienda está en Arica y Parinacota, Tarapacá, Antofagasta, Atacama, RM, Aysén o Magallanes?',
         type: 'boolean',
         required: false,
         defaultValue: false,
@@ -9065,6 +9092,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'Estima el subsidio de arriendo: 170 UF del llamado regular (tope 4,2 UF/mes) o 213 UF del especial PM/PcD con cobertura hasta 90%.',
     faq: [
       {
+        question: '¿Cuándo se postula al subsidio de arriendo 2027?',
+        answer:
+          'El MINVU todavía no publica las fechas de 2027 (revisado el 22-12-2026). En 2026 el llamado regular recibió postulaciones del 7 de julio al 7 de agosto y el especial para personas mayores y con discapacidad, del 8 de septiembre al 8 de octubre. Ambos están cerrados. Esta calculadora usa las reglas de 2026 hasta que se publique el nuevo llamado.',
+      },
+      {
         question: '¿Cuánto entrega el subsidio de arriendo regular?',
         answer:
           'El llamado regular 2026 entrega 170 UF repartidas mensualmente con un tope de 4,2 UF por mes, usable de forma consecutiva o fragmentada en un máximo de 8 años. El arriendo no puede superar 11 UF y se exige un ahorro mínimo de 4 UF; la familia paga la parte restante del arriendo.',
@@ -9072,7 +9104,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué cambia en algunas regiones?',
         answer:
-          'En todas las comunas de Arica y Parinacota, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes el arriendo máximo sube a 13 UF y el aporte mensual del llamado regular a 4,9 UF.',
+          'En todas las comunas de Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes el arriendo máximo sube a 13 UF y el aporte mensual del llamado regular a 4,9 UF.',
       },
       {
         question: '¿Qué requisitos de ingreso y RSH se piden?',
@@ -9082,12 +9114,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué es el llamado especial para personas mayores y con discapacidad?',
         answer:
-          'Entrega un subsidio único de 213 UF distribuido mensualmente, con cobertura de hasta el 90% del arriendo y sin exigir ahorro mínimo. Aplica a personas sobre 60 años (o que los cumplan en el año) o personas con discapacidad de 18 o más inscritas en el RND. La postulación va del 08-09 al 08-10-2026.',
+          'Entrega un subsidio único de 213 UF distribuido mensualmente, con cobertura de hasta el 90% del arriendo y sin exigir ahorro mínimo. Aplica a personas sobre 60 años (o que los cumplan en el año) o personas con discapacidad de 18 o más inscritas en el RND. El último llamado cerró el 08-10-2026.',
       },
       {
-        question: '¿Aún se puede postular?',
+        question: '¿Qué puedo preparar antes del próximo llamado?',
         answer:
-          'La postulación del llamado regular 2026 finalizó el 07-08-2026. El llamado especial para personas mayores y con discapacidad postula del 08-09 al 08-10-2026. Esta calculadora estima el beneficio, no reemplaza la postulación oficial.',
+          'Según las reglas de 2026: inscripción y datos al día en el Registro Social de Hogares (hasta el 70%), al menos 4 UF en una cuenta de ahorro para la vivienda si postulas al llamado regular, ingresos familiares dentro del rango y, para el especial, 60 años o inscripción en el Registro Nacional de la Discapacidad. No necesitas tener elegida la vivienda para simular el aporte.',
       },
     ],
   },
