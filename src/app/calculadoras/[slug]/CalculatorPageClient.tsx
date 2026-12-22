@@ -559,7 +559,7 @@ export default function CalculatorPageClient({
               </svg>
               Preguntas frecuentes
             </h2>
-            <div className="space-y-4 max-h-[480px] overflow-y-auto pr-1">
+            <div className="space-y-4">
               {calculator.faq.slice(0, 5).map((faq, index) => (
                 <div
                   key={index}
