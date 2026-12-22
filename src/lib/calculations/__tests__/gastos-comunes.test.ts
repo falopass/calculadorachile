@@ -1,67 +1,53 @@
 // ============================================
-// Tests de gastos comunes (estimador, Ley 21.442)
+// Tests del gasto común por prorrateo (Ley 21.442)
 // ============================================
 
 import { describe, it, expect } from 'vitest';
-import { calculateGastosComunes } from '../gastos-comunes';
-import { GASTOS_COMUNES_REFERENCIALES } from '@/lib/values/constants';
+import { calculateGastosComunes, gastosComunesToResults } from '../gastos-comunes';
 
 describe('calculateGastosComunes', () => {
-  it('superficie 50 m² con valor default ($15.000): $750.000 base', () => {
-    const r = calculateGastosComunes({ superficieM2: 50 });
-    expect(r.gastoBaseM2).toBe(50 * GASTOS_COMUNES_REFERENCIALES.precio_m2_clp);
-  });
-
-  it('valorM2 personalizado se respeta', () => {
-    const r = calculateGastosComunes({ superficieM2: 60, valorM2: 12_000 });
-    expect(r.gastoBaseM2).toBe(720_000);
-  });
-
-  it('estacionamientos suman al total', () => {
-    const sin = calculateGastosComunes({ superficieM2: 60 });
-    const con = calculateGastosComunes({
-      superficieM2: 60,
-      incluyeEstacionamiento: true,
-      estacionamientos: 2,
+  it('reparte el total por prorrateo y suma fondo de reserva y consumos propios', () => {
+    expect(
+      calculateGastosComunes({
+        gastoComunTotal: 18_000_000,
+        prorrateo: 0.85,
+        consumosPropios: 25_000,
+      }),
+    ).toMatchObject({
+      gastoComun: 153_000,
+      fondoReserva: 7_650,
+      consumosPropios: 25_000,
+      totalMensual: 185_650,
     });
-    expect(con.gastoEstacionamiento).toBe(
-      2 * GASTOS_COMUNES_REFERENCIALES.estacionamiento_clp,
+  });
+
+  it('usa el recargo de fondo de reserva que fija el condominio', () => {
+    const r = calculateGastosComunes({ gastoComunTotal: 10_000_000, prorrateo: 1, fondoReserva: 10 });
+    expect(r.fondoReserva).toBe(10_000);
+    expect(r.totalMensual).toBe(110_000);
+  });
+
+  it('avisa cuando el fondo de reserva queda bajo el mínimo legal de 5%', () => {
+    const nota = (fondoReserva: number) =>
+      gastosComunesToResults(
+        calculateGastosComunes({ gastoComunTotal: 10_000_000, prorrateo: 1, fondoReserva }),
+      )[0].note!.text;
+    expect(nota(4)).toContain('al menos 5%');
+    expect(nota(5)).not.toContain('al menos 5%');
+  });
+
+  it('los prorrateos que suman 100% cobran el total del condominio', () => {
+    const suma = [40, 35, 25].reduce(
+      (total, prorrateo) =>
+        total + calculateGastosComunes({ gastoComunTotal: 2_000_000, prorrateo }).gastoComun,
+      0,
     );
-    expect(con.totalMensual).toBeGreaterThan(sin.totalMensual);
+    expect(suma).toBe(2_000_000);
   });
 
-  it('extras (piscina + gimnasio + conserje) suman correctamente', () => {
-    const r = calculateGastosComunes({
-      superficieM2: 50,
-      tienePiscina: true,
-      tieneGimnasio: true,
-      tieneConserje: true,
-    });
-    const esperado =
-      GASTOS_COMUNES_REFERENCIALES.piscina_clp +
-      GASTOS_COMUNES_REFERENCIALES.gimnasio_clp +
-      GASTOS_COMUNES_REFERENCIALES.conserje_24h_clp;
-    expect(r.gastoExtras).toBe(esperado);
-  });
-
-  it('total anual = total mensual × 12', () => {
-    const r = calculateGastosComunes({
-      superficieM2: 80,
-      tienePiscina: true,
-      tieneConserje: true,
-    });
-    expect(r.totalAnual).toBe(r.totalMensual * 12);
-  });
-
-  it('sin amenities ni estacionamiento: solo gasto por m²', () => {
-    const r = calculateGastosComunes({ superficieM2: 70 });
-    expect(r.gastoExtras).toBe(0);
-    expect(r.gastoEstacionamiento).toBe(0);
-    expect(r.totalMensual).toBe(r.gastoBaseM2);
-  });
-
-  it('avis legal hace referencia a Ley 21.442', () => {
-    const r = calculateGastosComunes({ superficieM2: 50 });
-    expect(r.aviso).toContain('21.442');
+  it('acota valores negativos, no numéricos y sobre 100%', () => {
+    expect(calculateGastosComunes({ gastoComunTotal: -1, prorrateo: 1 }).totalMensual).toBe(0);
+    expect(calculateGastosComunes({ gastoComunTotal: NaN, prorrateo: 1 }).totalMensual).toBe(0);
+    expect(calculateGastosComunes({ gastoComunTotal: 1_000, prorrateo: 150 }).gastoComun).toBe(1_000);
   });
 });

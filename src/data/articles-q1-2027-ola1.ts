@@ -718,7 +718,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
 <li><strong>Casa en Los Lagos con 200 kWh al mes:</strong> si pagaba unos $52.000, el alza de 4,7% suma alrededor de $2.450 mensuales, unos $14.700 en el semestre, salvo que el subsidio mayor compense parte del aumento.</li>
 </ul>
 </div>
-<p>Para calcular tu boleta con tus kWh y la tarifa de tu comuna, usa la <a href="/calculadoras/calculadora-cuenta-luz">calculadora de cuenta de luz</a>. En la página de <a href="/cuentas-de-luz-enero-2027">cuentas de luz de enero de 2027</a> puedes comparar tu región con el resto del país.</p>
+<p>Para calcular tu boleta con tus kWh y la tarifa de tu región, usa la <a href="/calculadoras/calculadora-cuenta-luz">calculadora de cuenta de luz</a>. En la página de <a href="/cuentas-de-luz-enero-2027">cuentas de luz de enero de 2027</a> puedes comparar tu región con el resto del país.</p>
 
 <h2>Qué cargos de tu boleta cambian y cuáles no</h2>
 <p>La mayoría de los hogares tiene la tarifa BT1a, una tarifa simple en baja tensión. Su boleta se arma con un cargo fijo mensual, un cargo por servicio público, un cargo por transporte de electricidad y el cargo por energía, que es el valor del kWh multiplicado por tu consumo. El ajuste de enero modifica principalmente ese último, porque es donde se traspasa el precio de nudo de los contratos de generación.</p>

@@ -139,13 +139,9 @@ describe('Suite de 5 nuevos route handlers /embed/*', () => {
       html,
       'https://calculadorachile.cl/calculadoras/calculadora-cuenta-luz',
     );
-    const expected = calculateCuentaLuz({
-      consumoKWH: 200,
-      tipoTarifa: 'bt1_residencial',
-      zona: 'central',
-    });
+    const expected = calculateCuentaLuz({ consumoKWH: 200, region: 'Metropolitana' });
     expect(html).toContain(formatCLP(expected.total));
-    expect(html).toContain('Zona Central');
+    expect(html).toContain('<option value="Metropolitana" selected>');
   });
 });
 
@@ -235,7 +231,7 @@ describe('Ejecución vanilla JS real de los 3 widgets interactivos', () => {
     );
   });
 
-  it('cuenta-luz recalcula kWh y zona idéntico a calculateCuentaLuz', async () => {
+  it('cuenta-luz recalcula kWh y región idéntico a calculateCuentaLuz', async () => {
     const res = await getCuentaLuz(new Request('https://calculadorachile.cl/embed/cuenta-luz'));
     runEmbedInDom(await res.text());
 
@@ -243,15 +239,12 @@ describe('Ejecución vanilla JS real de los 3 widgets interactivos', () => {
     kwhEl.value = '350';
     kwhEl.dispatchEvent(new Event('input'));
 
-    const zonaEl = document.getElementById('l-zona') as HTMLSelectElement;
-    zonaEl.value = 'norte';
-    zonaEl.dispatchEvent(new Event('change'));
+    const regionEl = document.getElementById('l-region') as HTMLSelectElement;
+    regionEl.value = 'O’Higgins';
+    regionEl.dispatchEvent(new Event('change'));
 
-    const expected = calculateCuentaLuz({
-      consumoKWH: 350,
-      tipoTarifa: 'bt1_residencial',
-      zona: 'norte',
-    });
+    const expected = calculateCuentaLuz({ consumoKWH: 350, region: 'O’Higgins' });
+    expect(expected.region).toBe('O’Higgins');
     expect(document.getElementById('l-total')?.textContent).toBe(formatCLP(expected.total));
   });
 });

@@ -186,9 +186,9 @@ describe('getQuickAnswer', () => {
     ]);
     expect(getQuickAnswer('promedio-notas', CTX)!.example!.rows.map((row) => row.at(-1)))
       .toEqual(['5,17', '5,10', '5,40']);
-    const sinConsumo = calculateCuentaLuz({ consumoKWH: 0 });
+    const cargoFijoConIva = formatCLP(calculateCuentaLuz({ consumoKWH: 0 }).total);
     expect(getQuickAnswer('cuenta-luz', CTX)!.example!.rows[0]).toEqual([
-      '0 kWh', formatCLP(sinConsumo.cargoFijo), formatCLP(sinConsumo.total),
+      '0 kWh', cargoFijoConIva, cargoFijoConIva,
     ]);
   });
 

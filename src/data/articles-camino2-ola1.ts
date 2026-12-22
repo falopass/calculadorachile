@@ -796,16 +796,16 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
 
 <h2>Impacto real en boletas mensuales: tres ejemplos numéricos</h2>
 
-<p>Para evaluar cuánto alivio concreto aporta el descuento frente a las cuentas típicas de verano y otoño, revisemos tres consumos domiciliarios en Chile usando las cuotas referenciales de la 6ª convocatoria (puedes desglosar tus kWh, cargo fijo y potencia en nuestra <a href="/calculadoras/calculadora-cuenta-luz">calculadora de cuenta de luz</a>).</p>
+<p>Para evaluar cuánto alivio concreto aporta el descuento frente a las cuentas típicas de verano y otoño, revisemos tres consumos domiciliarios en Chile usando las cuotas referenciales de la 6ª convocatoria (puedes estimar tu cuenta con tus kWh y tu región en nuestra <a href="/calculadoras/calculadora-cuenta-luz">calculadora de cuenta de luz</a>).</p>
 
 <div class="numeric-example">
   <h3>Ejemplo A: Persona sola en departamento urbano (1 integrante)</h3>
-  <p>Boleta mensual promedio de ${formatCLP(24_500)} (unos 120 kWh). Con el descuento de la 6ª convocatoria (${formatCLP(18_216)} semestrales, equivalentes a ${formatCLP(3_036)} mensuales en 6 cuotas), la cuenta mensual baja a <strong>${formatCLP(21_464)}</strong>, reduciendo el gasto eléctrico mensual en un 12,4%.</p>
+  <p>Boleta mensual promedio de ${formatCLP(24_500)} (unos 100 kWh). Con el descuento de la 6ª convocatoria (${formatCLP(18_216)} semestrales, equivalentes a ${formatCLP(3_036)} mensuales en 6 cuotas), la cuenta mensual baja a <strong>${formatCLP(21_464)}</strong>, reduciendo el gasto eléctrico mensual en un 12,4%.</p>
 </div>
 
 <div class="numeric-example">
   <h3>Ejemplo B: Pareja con un hijo en vivienda de zona central (3 integrantes)</h3>
-  <p>Boleta mensual promedio de ${formatCLP(46_800)} (aproximadamente 235 kWh). Al aplicarse el tramo de 2 a 3 integrantes (${formatCLP(23_676)} semestrales; ${formatCLP(3_946)} por cuota de 6 meses), la facturación mensual desciende a <strong>${formatCLP(42_854)}</strong>, liberando ${formatCLP(23_676)} de presupuesto familiar durante el primer semestre de 2027.</p>
+  <p>Boleta mensual promedio de ${formatCLP(46_800)} (aproximadamente 200 kWh). Al aplicarse el tramo de 2 a 3 integrantes (${formatCLP(23_676)} semestrales; ${formatCLP(3_946)} por cuota de 6 meses), la facturación mensual desciende a <strong>${formatCLP(42_854)}</strong>, liberando ${formatCLP(23_676)} de presupuesto familiar durante el primer semestre de 2027.</p>
 </div>
 
 <div class="numeric-example">

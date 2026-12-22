@@ -51,7 +51,7 @@ function Int({ href, children }: { href: string; children: ReactNode }) {
 function Table({ head, rows }: { head: string[]; rows: string[][] }) {
   return (
     <div className="mt-4 overflow-x-auto">
-      <table className="w-full min-w-[28rem] text-sm">
+      <table className={head.length > 3 ? 'w-full min-w-[28rem] text-sm' : 'w-full text-sm'}>
         <thead>
           <tr className="border-b border-[var(--border)]">
             {head.map((h) => (

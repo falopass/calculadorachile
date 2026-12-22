@@ -186,7 +186,7 @@ export const WIDGET_CATALOG: readonly WidgetCatalogItem[] = [
     name: 'Estimador rápido Cuenta de Luz (kWh a CLP)',
     shortName: 'Cuenta de luz',
     description:
-      'Estima el monto mensual referencial en CLP según consumo en kWh y zona geográfica con tarifa BT1 residencial e IVA 19%.',
+      'Estima la cuenta mensual en pesos según los kWh y la región, con la tarifa BT1 residencial de la CNE y el IVA.',
     audience: 'Medios de consumo, comunidades de edificios, inmobiliarias y blogs hogar.',
     embedPath: '/embed/cuenta-luz',
     embedUrl: 'https://calculadorachile.cl/embed/cuenta-luz',

@@ -10,10 +10,8 @@ import {
   RETENCION_HONORARIOS_CALENDARIO,
   SALUD,
   SEGURO_CESANTIA,
-  TARIFA_BT1,
-  TARIFA_BT1_CARGO_FIJO,
-  TARIFA_BT1_ZONA,
 } from '@/lib/values/constants';
+import { CARGO_FIJO_LUZ, REGIONES_LUZ, precioKwhLuz } from '@/lib/values/tarifa-luz';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
 import { escapeHtml, renderEmbedShell, safeInlineJson } from './embed-runtime';
 import { getFeriadosSnapshot } from './parametros';
@@ -309,29 +307,24 @@ export function renderReajusteArriendoEmbed(current: CurrentValues | null): {
   };
 }
 
-/** Widget #6: Estimador rápido de cuenta de luz mensual (kWh a CLP referencial). */
+/** Widget #6: Estimador rápido de cuenta de luz mensual por región (kWh a pesos). */
 export function renderCuentaLuzEmbed(): string {
   const defaultKwh = 200;
-  const initial = calculateCuentaLuz({
-    consumoKWH: defaultKwh,
-    tipoTarifa: 'bt1_residencial',
-    zona: 'central',
-  });
+  const regionInicial = 'Metropolitana';
+  const initial = calculateCuentaLuz({ consumoKWH: defaultKwh, region: regionInicial });
 
   const config = {
-    cargoFijo: TARIFA_BT1_CARGO_FIJO.bt1_residencial,
+    cargoFijo: CARGO_FIJO_LUZ,
     ivaTasa: IVA.tasa,
-    zonas: TARIFA_BT1_ZONA,
-    tramos: TARIFA_BT1.tramosConsumo.map((t) => ({
-      max: Number.isFinite(t.maximoKWh) ? t.maximoKWh : null,
-      precio: t.precioCLPKWh,
-    })),
+    precios: Object.fromEntries(
+      REGIONES_LUZ.map((region) => [region, precioKwhLuz(region, initial.periodo)]),
+    ),
   };
 
   const inlineScript = `(function(){
     var cfg=${safeInlineJson(config)};
     var kwhEl=document.getElementById('l-kwh');
-    var zonaEl=document.getElementById('l-zona');
+    var regionEl=document.getElementById('l-region');
     var outTotal=document.getElementById('l-total');
     var outProm=document.getElementById('l-prom');
     var outDesg=document.getElementById('l-desg');
@@ -339,27 +332,16 @@ export function renderCuentaLuzEmbed(): string {
     function recalc(){
       var raw=parseFloat(String(kwhEl.value||'').replace(/[^0-9.]/g,''));
       var consumo=isFinite(raw)&&raw>0?raw:0;
-      var factor=cfg.zonas[zonaEl.value]||1;
-      var restante=consumo, prev=0, energia=0;
-      for(var i=0;i<cfg.tramos.length;i++){
-        if(restante<=0)break;
-        var t=cfg.tramos[i];
-        var ancho=t.max===null?restante:(t.max-prev);
-        var enTramo=Math.min(restante,ancho);
-        energia+=enTramo*(t.precio*factor);
-        restante-=enTramo;
-        if(t.max!==null)prev=t.max;
-      }
+      var precio=cfg.precios[regionEl.value];
+      var energia=Math.round(consumo*precio);
       var sub=cfg.cargoFijo+energia;
-      var iva=sub*(cfg.ivaTasa/100);
-      var total=sub+iva;
-      var prom=consumo>0?energia/consumo:0;
-      outTotal.textContent=fmt(total);
-      outProm.textContent='Energía prom.: '+fmt(prom)+'/kWh · IVA '+cfg.ivaTasa+'% incluido';
+      var iva=Math.round(sub*(cfg.ivaTasa/100));
+      outTotal.textContent=fmt(sub+iva);
+      outProm.textContent='Cada kWh: '+fmt(precio*(1+cfg.ivaTasa/100))+' con IVA';
       outDesg.textContent='Cargo fijo '+fmt(cfg.cargoFijo)+' + energía '+fmt(energia)+' + IVA '+fmt(iva);
     }
     kwhEl.addEventListener('input',recalc);
-    zonaEl.addEventListener('change',recalc);
+    regionEl.addEventListener('change',recalc);
   })();`;
 
   const body = `<main aria-labelledby="w-title"><div class="card">
@@ -373,22 +355,23 @@ export function renderCuentaLuzEmbed(): string {
         <input id="l-kwh" type="number" min="0" step="10" inputmode="numeric" value="${defaultKwh}"/>
       </div>
       <div>
-        <label for="l-zona">Zona referencial</label>
-        <select id="l-zona">
-          <option value="central" selected>Zona Central</option>
-          <option value="norte">Zona Norte</option>
-          <option value="sur">Zona Sur</option>
+        <label for="l-region">Región</label>
+        <select id="l-region">
+          ${REGIONES_LUZ.map(
+            (region) =>
+              `<option value="${escapeHtml(region)}"${region === regionInicial ? ' selected' : ''}>${escapeHtml(region)}</option>`,
+          ).join('')}
         </select>
       </div>
     </div>
     <div class="metric" aria-live="polite">
       <p class="metric-label">Total mensual estimado (referencial)</p>
       <p id="l-total" class="metric-value">${escapeHtml(formatCLP(initial.total))}</p>
-      <p id="l-prom" class="metric-sub">${escapeHtml(`Energía prom.: ${formatCLP(initial.tarifaPromedioKWH)}/kWh · IVA ${IVA.tasa}% incluido`)}</p>
+      <p id="l-prom" class="metric-sub">${escapeHtml(`Cada kWh: ${formatCLP(initial.precioKWH)} con IVA`)}</p>
       <p id="l-desg" class="metric-sub">${escapeHtml(`Cargo fijo ${formatCLP(initial.cargoFijo)} + energía ${formatCLP(initial.cargoEnergia)} + IVA ${formatCLP(initial.iva)}`)}</p>
     </div>
     <div class="footer">
-      <span>Estimación BT1 según tramos CNE (varía por distribuidora).</span>
+      <span>Tarifa BT1 de la CNE desde enero de 2027. Varía por distribuidora.</span>
       <a href="https://calculadorachile.cl/calculadoras/calculadora-cuenta-luz" target="_blank" rel="noopener">Calculadora completa en CalculaChile</a>
     </div>
   </div></main>`;
