@@ -16,6 +16,7 @@ const INE_BOLETIN = (archivo: string) =>
   `https://www.ine.gob.cl/docs/default-source/%C3%ADndice-de-precios-al-consumidor/boletines/espa%C3%B1ol/2026/${archivo}.pdf`;
 const INE_ABRIL = INE_BOLETIN('boletin-%C3%ADndice-de-precios-al-consumidor-abril-2026');
 const INE_OCTUBRE = INE_BOLETIN('boletin-%C3%ADndice-de-precios-al-consumidor-octubre-2026');
+const INE_NOVIEMBRE = INE_BOLETIN('boletin-%C3%ADndice-de-precios-al-consumidor-noviembre-2026');
 const DT_60141 = 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html';
 const LEY_21735 = 'https://www.bcn.cl/leychile/navegar?idNorma=1212060';
 const LEY_21561 = 'https://www.bcn.cl/leychile/navegar?idNorma=1191554';
@@ -329,7 +330,7 @@ export const ARTICULOS_2027: Article[] = [
     description:
       'La Ley 21.830 reajusta el sueldo mínimo desde el 1 de enero de 2027 según el IPC acumulado entre mayo y diciembre de 2026. Qué dice la ley, cuánto va del IPC y cuándo se conocerá el monto oficial.',
     date: '2026-11-17',
-    updatedAt: '2026-11-17',
+    updatedAt: '2026-12-22',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
@@ -354,7 +355,7 @@ export const ARTICULOS_2027: Article[] = [
       {
         question: '¿Cuánto será el sueldo mínimo en enero de 2027?',
         answer:
-          'Todavía no hay un monto oficial. La Ley 21.830 ordena reajustar los $553.553 vigentes según la variación del IPC entre el 1 de mayo y el 31 de diciembre de 2026, y el monto exacto lo fijará un decreto del Ministerio de Hacienda que debe dictarse a más tardar el 15 de enero de 2027. Con el IPC publicado hasta octubre, la variación parcial es de 1,7%, pero faltan noviembre y diciembre.',
+          'Todavía no hay un monto oficial. La Ley 21.830 ordena reajustar los $553.553 vigentes según la variación del IPC entre el 1 de mayo y el 31 de diciembre de 2026, y el monto exacto lo fijará un decreto del Ministerio de Hacienda que debe dictarse a más tardar el 15 de enero de 2027. De mayo a noviembre el IPC subió un 2,3%. Falta el dato de diciembre.',
       },
       {
         question: '¿Desde cuándo rige el nuevo sueldo mínimo?',
@@ -364,7 +365,7 @@ export const ARTICULOS_2027: Article[] = [
       {
         question: '¿Qué pasa si el IPC de mayo a diciembre es negativo?',
         answer:
-          'La ley no trata ese caso de forma expresa: habla de reajustar "conforme a la variación acumulada". Con el IPC publicado hasta octubre la variación es positiva (1,7%), así que el escenario de una baja es improbable, pero el monto final solo lo confirma el decreto.',
+          'La ley no trata ese caso de forma expresa: habla de reajustar "conforme a la variación acumulada". De mayo a noviembre la variación fue positiva (2,3%). El monto final lo confirma el decreto.',
       },
       {
         question: '¿Sube también el mínimo para menores de 18 y mayores de 65?',
@@ -374,16 +375,17 @@ export const ARTICULOS_2027: Article[] = [
     ],
     sources: [
       { label: 'BCN, Ley 21.830 (reajuste del ingreso mínimo)', url: LEY_21830 },
+      { label: 'INE, boletín IPC noviembre 2026', url: INE_NOVIEMBRE },
       { label: 'INE, boletín IPC octubre 2026', url: INE_OCTUBRE },
       { label: 'INE, boletín IPC abril 2026', url: INE_ABRIL },
       { label: 'INE, Índice de Precios al Consumidor', url: INE_IPC },
       { label: 'Dirección del Trabajo, ingreso mínimo mensual', url: DT_60141 },
     ],
-    content: `<p class="article-lead">El sueldo mínimo de Chile va a cambiar el <strong>1 de enero de 2027</strong>, pero a mediados de noviembre de 2026 nadie puede decir todavía cuál será el monto. La ${ext(LEY_21830, 'Ley 21.830')} no fijó una cifra para enero: ordenó reajustar los <strong>$553.553</strong> vigentes según lo que suba el IPC entre mayo y diciembre de 2026. Con los datos que el INE ya publicó, la variación acumulada de mayo a octubre es de <strong>1,7%</strong>. Faltan noviembre y diciembre, y falta el decreto de Hacienda que pondrá el número oficial.</p>
+    content: `<p class="article-lead">El sueldo mínimo de Chile va a cambiar el <strong>1 de enero de 2027</strong>, pero todavía no se conoce el monto oficial. La ${ext(LEY_21830, 'Ley 21.830')} no fijó una cifra para enero: ordenó reajustar los <strong>$553.553</strong> vigentes según lo que suba el IPC entre mayo y diciembre de 2026. De mayo a noviembre el IPC subió un <strong>2,3%</strong>. Faltan el dato de diciembre y el decreto de Hacienda que fijará el monto.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Fecha de corte: 17 de noviembre de 2026</strong><p>Este artículo usa el IPC publicado por el INE hasta octubre de 2026 (boletín del 6 de noviembre). El IPC de noviembre se conocerá en diciembre y el de diciembre a comienzos de enero de 2027. Cuando se publique el decreto con el monto, actualizaremos esta página y las calculadoras.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Fecha de corte: 22 de diciembre de 2026</strong><p>El 7 de diciembre el INE informó que el IPC de noviembre subió un 0,6% mensual y un 4,8% en doce meses. El dato de diciembre se conocerá en enero de 2027. Cuando se publique el decreto con el monto, actualizaremos esta página y las calculadoras.</p></div></aside>
 
-<p>Qué revisamos para escribir esto: el texto de la Ley 21.830 publicado en el Diario Oficial el 22 de junio de 2026, los boletines mensuales del IPC del INE de abril a octubre de 2026 y la información de la Dirección del Trabajo sobre el ingreso mínimo. No incluimos proyecciones de bancos ni de la Encuesta de Expectativas del Banco Central: la ley no las usa, y un pronóstico no es el monto.</p>
+<p>Qué revisamos para escribir esto: el texto de la Ley 21.830 publicado en el Diario Oficial el 22 de junio de 2026, los boletines mensuales del IPC del INE de abril a noviembre de 2026 y la información de la Dirección del Trabajo sobre el ingreso mínimo. No incluimos proyecciones de bancos ni de la Encuesta de Expectativas del Banco Central: la ley no las usa, y un pronóstico no es el monto.</p>
 
 <h2 id="que-dice-la-ley">Qué dice exactamente la Ley 21.830</h2>
 
@@ -406,16 +408,17 @@ export const ARTICULOS_2027: Article[] = [
 <ul>
 <li>Índice de abril de 2026: <strong>112,18</strong> (${ext(INE_ABRIL, 'INE, boletín de abril')}).</li>
 <li>Índice de octubre de 2026: <strong>114,13</strong> (${ext(INE_OCTUBRE, 'INE, boletín de octubre')}).</li>
-<li>Variación mayo–octubre: 114,13 ÷ 112,18 − 1 = <strong>1,74%</strong>.</li>
+<li>Índice de noviembre de 2026: <strong>114,77</strong> (${ext(INE_NOVIEMBRE, 'INE, boletín de noviembre')}).</li>
+<li>Variación mayo–noviembre: (114,77 ÷ 112,18 − 1) × 100 ≈ <strong>2,31%</strong>.</li>
 </ul>
 
-<p>Ese 1,74% es <strong>parcial</strong>. El número que usará el decreto incluye además noviembre y diciembre. Tampoco sabemos todavía cómo redondeará el decreto el resultado: la ley no lo dice, y en otros reajustes los montos se han fijado en pesos enteros.</p>
+<p>Ese 2,31% es <strong>parcial</strong>. El número que usará el decreto incluye también diciembre. Tampoco sabemos todavía cómo redondeará el decreto el resultado: la ley no lo dice, y en otros reajustes los montos se han fijado en pesos enteros.</p>
 
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Una interpretación, no el dato oficial</strong><p>Comparar el índice de diciembre con el de abril es nuestra lectura de "variación acumulada entre el 1 de mayo y el 31 de diciembre". Es la forma habitual de calcular una variación de periodo, pero quien la determina es el INE y quien fija el monto es el decreto de Hacienda. Si el decreto usa otro método, prevalece el decreto.</p></div></aside>
 
 <h2 id="ipc-mes-a-mes">El IPC de 2026 mes a mes</h2>
 
-<p>Estas son las variaciones que el INE publicó para los meses que cuentan para el reajuste. La columna de acumulado en el año sirve para cruzar los datos: entre abril (2,7%) y octubre (4,5%) hay la misma diferencia que muestran los índices.</p>
+<p>Estas son las variaciones que el INE publicó para los meses que cuentan para el reajuste. La columna de acumulado parte en enero. Para medir la variación desde mayo, compara los índices de noviembre y abril.</p>
 
 <div class="table-scroll"><table>
 <caption>IPC 2026, meses del periodo de la Ley 21.830 (INE, base 2023 = 100)</caption>
@@ -428,28 +431,28 @@ export const ARTICULOS_2027: Article[] = [
 <tr><td>Agosto</td><td>0,6%</td><td>3,6%</td><td>Publicado</td></tr>
 <tr><td>Septiembre</td><td>0,4%</td><td>4,0%</td><td>Publicado</td></tr>
 <tr><td>Octubre</td><td>0,5%</td><td>4,5%</td><td>Publicado (índice 114,13)</td></tr>
-<tr><td>Noviembre</td><td>—</td><td>—</td><td>Se publica en diciembre de 2026</td></tr>
+<tr><td>Noviembre</td><td>0,6%</td><td>5,0%</td><td>Publicado (índice 114,77)</td></tr>
 <tr><td>Diciembre</td><td>—</td><td>—</td><td>Se publica en enero de 2027</td></tr>
 </tbody>
 </table></div>
 
-<p>Abril aparece en la tabla solo como punto de partida: su alza de 1,3% ocurrió antes del 1 de mayo y no entra en el reajuste. Es uno de los meses con más inflación del año, por eso el 4,5% acumulado en 2026 es bastante mayor que el 1,74% que cuenta para el sueldo mínimo. Confundir ambas cifras es el error más común en las estimaciones que circulan.</p>
+<p>Abril aparece en la tabla solo como punto de partida: su alza de 1,3% ocurrió antes del 1 de mayo y no entra en el reajuste. Por eso el 5,0% acumulado desde enero hasta noviembre es mayor que el 2,31% del período de mayo a noviembre.</p>
 
 <h2 id="escenarios">Escenarios: cuánto cambiaría según el IPC que falta</h2>
 
-<p>La tabla siguiente no es una proyección. Muestra qué pasaría con el ingreso mínimo si noviembre y diciembre sumaran distintas variaciones, aplicando la cuenta de la sección anterior a los $553.553. Los montos están redondeados al peso y sirven para dimensionar, no para pagar sueldos.</p>
+<p>La tabla aplica tres variaciones hipotéticas del IPC de diciembre a la cuenta anterior. Los resultados se redondean al peso y sirven para comparar escenarios. Para liquidar sueldos, usa el monto que fije el decreto.</p>
 
 <div class="table-scroll"><table>
-<caption>Ejercicio hipotético: ingreso mínimo de enero de 2027 según el IPC de noviembre y diciembre (no oficial)</caption>
-<thead><tr><th scope="col">IPC noviembre + diciembre (supuesto)</th><th scope="col">Variación mayo–diciembre</th><th scope="col">Ingreso mínimo resultante</th><th scope="col">Alza mensual</th></tr></thead>
+<caption>Ejercicio hipotético: ingreso mínimo de enero de 2027 según el IPC de diciembre (no oficial)</caption>
+<thead><tr><th scope="col">IPC diciembre (supuesto)</th><th scope="col">Variación mayo–diciembre</th><th scope="col">Ingreso mínimo resultante</th><th scope="col">Alza mensual</th></tr></thead>
 <tbody>
-<tr><td>0,0%</td><td>1,74%</td><td>$563.175</td><td>$9.622</td></tr>
-<tr><td>0,5%</td><td>2,25%</td><td>$566.000 aprox.</td><td>$12.400 aprox.</td></tr>
-<tr><td>1,0%</td><td>2,76%</td><td>$568.800 aprox.</td><td>$15.300 aprox.</td></tr>
+<tr><td>0,0%</td><td>2,31%</td><td>$566.333</td><td>$12.780</td></tr>
+<tr><td>0,5%</td><td>2,82%</td><td>$569.165</td><td>$15.612</td></tr>
+<tr><td>1,0%</td><td>3,33%</td><td>$571.997</td><td>$18.444</td></tr>
 </tbody>
 </table></div>
 
-<p>La cuenta de la primera fila es 553.553 × 114,13 ÷ 112,18. Las otras dos multiplican además por 1,005 y 1,010. Si el IPC de esos dos meses fuese negativo, el resultado bajaría de la primera fila. La ley no dice qué hacer si la variación total llegara a ser negativa; con 1,74% ya acumulado, ese caso requeriría una caída de precios inusual en dos meses.</p>
+<p>La cuenta de la primera fila es 553.553 × 114,77 ÷ 112,18. Las otras dos multiplican además por 1,005 y 1,010. Si el IPC de diciembre fuese negativo, el resultado sería menor que el de la primera fila. La ley no indica qué hacer si la variación total llega a ser negativa.</p>
 
 <h2 id="a-quien-afecta">A quién le cambia algo en enero</h2>
 
@@ -474,10 +477,10 @@ export const ARTICULOS_2027: Article[] = [
 
 <div class="table-scroll"><table>
 <caption>Hitos del reajuste de enero de 2027</caption>
-<thead><tr><th scope="col">Fecha</th><th scope="col">Hito</th><th scope="col">Estado al 17-11-2026</th></tr></thead>
+<thead><tr><th scope="col">Fecha</th><th scope="col">Hito</th><th scope="col">Estado al 22-12-2026</th></tr></thead>
 <tbody>
 <tr><td>6 de noviembre de 2026</td><td>INE publica el IPC de octubre (0,5% mensual)</td><td>Ocurrido</td></tr>
-<tr><td>Diciembre de 2026</td><td>INE publica el IPC de noviembre</td><td>Pendiente</td></tr>
+<tr><td>7 de diciembre de 2026</td><td>INE publica el IPC de noviembre (0,6% mensual)</td><td>Ocurrido</td></tr>
 <tr><td>1 de enero de 2027</td><td>Rige el ingreso mínimo reajustado</td><td>Fijado por ley</td></tr>
 <tr><td>Comienzos de enero de 2027</td><td>INE publica el IPC de diciembre</td><td>Pendiente</td></tr>
 <tr><td>A más tardar el 15 de enero de 2027</td><td>Decreto de Hacienda con los montos</td><td>Pendiente</td></tr>
@@ -491,7 +494,7 @@ export const ARTICULOS_2027: Article[] = [
 
 <p><strong>Si eres trabajador o trabajadora con sueldo mínimo:</strong> en tu liquidación de enero de 2027 el sueldo base debería ser el monto del decreto, no $553.553. Si tu contrato fija un sueldo base igual al mínimo, el cambio es automático por ley; no necesitas firmar un anexo.</p>
 
-<p><strong>Si eres empleador o llevas remuneraciones:</strong> deja preparado el cálculo de enero con el monto como variable y no con una estimación. El costo adicional por trabajador con sueldo mínimo será, en el escenario de la primera fila de la tabla, de unos $9.600 brutos al mes más las cotizaciones de cargo del empleador. Revisa también los contratos part time de 30 horas o menos, porque su piso proporcional cambia en la misma proporción.</p>
+<p><strong>Si eres empleador o llevas remuneraciones:</strong> deja preparado el cálculo de enero con el monto como variable y no con una estimación. El costo adicional por trabajador con sueldo mínimo sería, en el escenario de la primera fila de la tabla, de $12.780 brutos al mes más las cotizaciones de cargo del empleador. Revisa también los contratos part time de 30 horas o menos, porque su piso proporcional cambia en la misma proporción.</p>
 
 <p><strong>Si pagas o recibes una pensión de alimentos fijada en ingresos mínimos:</strong> la Ley 14.908 fija el piso de la pensión para un hijo en 40% del ingreso mínimo remuneracional, de modo que ese piso también sube desde enero. La <a href="/calculadoras/calculadora-pension-alimenticia">calculadora de pensión alimenticia</a> toma el valor vigente.</p>
 
@@ -505,7 +508,7 @@ export const ARTICULOS_2027: Article[] = [
     description:
       'Línea de tiempo 2027 del sueldo en Chile: reajuste automático del ingreso mínimo en enero por IPC, proyecto para julio y alza de la cotización del empleador a 4,25% en agosto. Qué cambia en tu liquidación y qué no.',
     date: '2026-11-26',
-    updatedAt: '2026-11-26',
+    updatedAt: '2026-12-22',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
@@ -555,16 +558,16 @@ export const ARTICULOS_2027: Article[] = [
         url: LEY_21735,
       },
       { label: 'BCN LeyChile — Ley 21.561 (reducción gradual de la jornada)', url: LEY_21561 },
-      { label: 'INE, boletín IPC octubre 2026', url: INE_OCTUBRE },
+      { label: 'INE, boletín IPC noviembre 2026', url: INE_NOVIEMBRE },
       { label: 'Dirección del Trabajo, ingreso mínimo mensual', url: DT_60141 },
     ],
     content: `<p class="article-lead">El año 2027 trae tres hitos confirmados por ley para el sueldo en Chile: el reajuste automático del ingreso mínimo en enero, un nuevo reajuste que se negociará para julio y el alza de la cotización del empleador en agosto. Ninguno de ellos está definido aún en montos completos —el ingreso mínimo de enero espera su decreto y el de julio su proyecto de ley—, pero las fechas y las reglas ya están escritas. Esta es la línea de tiempo, con lo que cambia en la liquidación y lo que se mantiene igual.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Fecha de corte: 26 de noviembre de 2026</strong><p>Este artículo usa el texto de la ${ext(LEY_21830, 'Ley 21.830')}, el artículo cuarto transitorio de la ${ext(LEY_21735, 'Ley 21.735')} y el IPC del INE publicado hasta octubre de 2026. Cuando salga el decreto con el monto de enero actualizaremos esta página.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Fecha de corte: 22 de diciembre de 2026</strong><p>Este artículo usa el texto de la ${ext(LEY_21830, 'Ley 21.830')}, el artículo cuarto transitorio de la ${ext(LEY_21735, 'Ley 21.735')} y el IPC del INE publicado hasta noviembre de 2026. Cuando salga el decreto con el monto de enero actualizaremos esta página.</p></div></aside>
 
 <h2 id="enero-reajuste-minimo">Enero: el sueldo mínimo se reajusta por IPC</h2>
 
-<p>El 1 de enero de 2027 el ingreso mínimo mensual deja de ser $553.553. La Ley 21.830 ordena reajustarlo "conforme a la variación acumulada por el Índice de Precios al Consumidor, determinada e informada por el Instituto Nacional de Estadísticas entre el 1 de mayo de 2026 y el 31 de diciembre de 2026". A mediados de noviembre la variación parcial de mayo a octubre es de 1,7%, pero faltan dos meses y, sobre todo, falta el decreto: el Ministerio de Hacienda tiene plazo hasta el <strong>15 de enero de 2027</strong> para fijar los valores oficiales.</p>
+<p>El 1 de enero de 2027 el ingreso mínimo mensual deja de ser $553.553. La Ley 21.830 ordena reajustarlo "conforme a la variación acumulada por el Índice de Precios al Consumidor, determinada e informada por el Instituto Nacional de Estadísticas entre el 1 de mayo de 2026 y el 31 de diciembre de 2026". De mayo a noviembre el IPC subió un 2,3%. Faltan el dato de diciembre y el decreto. El Ministerio de Hacienda tiene plazo hasta el <strong>15 de enero de 2027</strong> para fijar los valores oficiales.</p>
 
 <p>Por eso no publicamos un monto estimado como si fuera real. Cualquier cifra que circule antes del decreto —incluidas las nuestras— es una proyección. Lo que sí se puede hacer hoy es simular escenarios con la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</a> ingresando el bruto que estimes, o revisar el detalle del cálculo del reajuste en el artículo sobre el <a href="/blog/sueldo-minimo-2027-reajuste-simular-liquido">reajuste del sueldo mínimo de enero 2027</a>.</p>
 
