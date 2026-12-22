@@ -583,8 +583,8 @@ export const seoOverrides: Record<
   'calculadora-cuenta-luz': {
     seoTitle: 'Calculadora de cuenta de luz en Chile: de kWh a pesos',
     seoDescription:
-      'Estima tu cuenta de luz en Chile según el consumo mensual en kWh, la zona y la tarifa. Compara ejemplos BT1 con cargo fijo, energía e IVA en pesos.',
-    ogDescription: 'De kWh a pesos: estima la cuenta de luz por zona y tarifa, con cargo fijo e IVA.',
+      'Calcula tu cuenta de luz en Chile: pasa tus kWh a pesos con la tarifa BT1 de tu región, antes y después de enero de 2027, con cargo fijo e IVA.',
+    ogDescription: 'De kWh a pesos: estima tu cuenta de luz por región, con cargo fijo e IVA.',
   },
 
   'calculadora-intereses-mora': {

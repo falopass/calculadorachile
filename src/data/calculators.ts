@@ -24,6 +24,8 @@ import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipoteca
 import { RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
 import { contextoHonorarios, formatTasa, type AnioHonorarios } from '@/lib/values/honorarios-anio';
 import { IPC_MES_HACE_12, IPC_PERIODOS, IPC_ULTIMO_MES } from '@/lib/values/ipc-serie';
+import { calculateCuentaLuz } from '@/lib/calculations/cuenta-luz';
+import { PERIODOS_LUZ, REGIONES_LUZ, type PeriodoLuz } from '@/lib/values/tarifa-luz';
 
 // E-026: cifras de indemnización generadas desde las constantes (nunca a mano).
 const IND = {
@@ -41,6 +43,11 @@ const IND = {
     }).indemnizacionTotal,
   ),
 };
+
+// Valor del kWh y cargo fijo con IVA desde la cuenta tipo de la CNE (nunca a mano).
+const valorKwh = (periodo: PeriodoLuz, region = 'Metropolitana') =>
+  formatCLP(calculateCuentaLuz({ consumoKWH: 0, region, periodo }).precioKWH);
+const CARGO_FIJO_LUZ_CON_IVA = formatCLP(calculateCuentaLuz({ consumoKWH: 0 }).total);
 
 // E-014: FAQ del tope generada desde las constantes.
 const TOPE_GRATIFICACION = topeGratificacion();
@@ -5231,17 +5238,22 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'cuenta-luz',
     name: 'Calculadora Cuenta de Luz (Tarifa BT1)',
     description:
-      'Estima tu cuenta de luz según consumo kWh, zona y tipo de tarifa. Incluye cargo fijo, energía e IVA.',
+      'Estima tu cuenta de luz según los kWh del mes y tu región, con la tarifa BT1 de la CNE. Incluye cargo fijo, energía e IVA.',
     slug: 'calculadora-cuenta-luz',
     category: 'hogar',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-22',
     sources: [
       {
-        name: 'Comisión Nacional de Energía — tarifas eléctricas',
-        url: 'https://www.cne.cl/tarificacion/electrica/',
-        note: 'Procesos y pliegos tarifarios regulados',
+        name: 'CNE: precios de electricidad desde enero de 2027',
+        url: 'https://www.cne.cl/tarificacion/electrica/precio-nudo-promedio/fijaciones-2027/',
+        note: 'Cuenta tipo de 180 kWh por región, tarifa BT1',
+      },
+      {
+        name: 'Enel Distribución: tarifas de suministro',
+        url: 'https://www.enel.cl/es/clientes/tarifas-y-regulacion/tarifas.html',
+        note: 'Cargo fijo residencial de diciembre de 2026',
       },
     ],
     keywords: [
@@ -5249,60 +5261,61 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'tarifa BT1',
       'costo electricidad Chile',
       'consumo kWh',
-      'cuenta electrica',
+      'valor del kWh',
+      'cargo fijo de la luz',
     ],
     inputs: [
       {
         id: 'consumoKWH',
         label: 'Consumo (kWh)',
         type: 'number',
-        placeholder: '250',
+        placeholder: '180',
         required: true,
         min: 0,
-        tooltip:
-          'Consumo mensual en kWh. Aparece en tu boleta. Un hogar promedio consume 200-300 kWh.',
+        tooltip: 'Los kWh consumidos en el mes. Aparecen en tu boleta.',
       },
       {
-        id: 'tipoTarifa',
-        label: 'Tipo de Tarifa',
+        id: 'region',
+        label: 'Región',
         type: 'select',
         required: true,
-        options: [
-          { value: 'bt1_residencial', label: 'Residencial' },
-          { value: 'bt1_comercial', label: 'Comercial' },
-          { value: 'bt1_industrial', label: 'Industrial' },
-        ],
-        tooltip:
-          'BT1 residencial es la más común. Comercial e industrial tienen tarifas diferentes.',
+        defaultValue: 'Metropolitana',
+        options: REGIONES_LUZ.map((region) => ({ value: region, label: region })),
+        tooltip: 'El valor del kWh cambia en cada región.',
       },
       {
-        id: 'zona',
-        label: 'Zona',
+        id: 'periodo',
+        label: 'Tarifa',
         type: 'select',
         required: true,
-        options: [
-          { value: 'norte', label: 'Norte' },
-          { value: 'central', label: 'Central' },
-          { value: 'sur', label: 'Sur' },
-        ],
-        tooltip: 'La zona ajusta el precio de referencia de cada tramo de consumo.',
+        defaultValue: '2027-1',
+        options: Object.entries(PERIODOS_LUZ).map(([value, label]) => ({ value, label })),
+        tooltip: 'La CNE fija la tarifa cada semestre. La próxima cambia en julio de 2027.',
       },
     ],
     faq: [
       {
         question: '¿Cómo se calcula la cuenta de luz?',
         answer:
-          'La calculadora separa los kWh del mes por tramos y aplica a cada tramo la tarifa de referencia ajustada por zona y tipo de cliente. Suma la energía y el cargo fijo y luego agrega el IVA.',
+          'Se multiplican los kWh del mes por el valor del kWh, se suma el cargo fijo y al total se le agrega el 19% de IVA. Aquí el valor del kWh sale de la cuenta tipo de 180 kWh que la CNE informa para cada región con la tarifa BT1, la residencial más común.',
+      },
+      {
+        question: '¿Cuánto cuesta el kWh en Chile?',
+        answer: `Con IVA, cerca de ${valorKwh('2027-1')} en la Región Metropolitana desde enero de 2027 (${valorKwh('2026-2')} hasta diciembre de 2026) y ${valorKwh('2027-1', 'Promedio nacional')} en el promedio del país. Es el valor que sale de la cuenta tipo de la CNE para la tarifa BT1, sin contar el cargo fijo.`,
+      },
+      {
+        question: '¿Cómo calculo el valor del kWh con mi boleta?',
+        answer:
+          'Resta el cargo fijo al total del mes y divide el resultado por los kWh que consumiste. Antes deja fuera los saldos anteriores, los convenios de pago y los descuentos.',
+      },
+      {
+        question: '¿Cuánto es el cargo fijo de la luz?',
+        answer: `Depende de la distribuidora. En Enel es de ${CARGO_FIJO_LUZ_CON_IVA} al mes con IVA, según su tarifa de diciembre de 2026. Se paga aunque el consumo sea de 0 kWh y aparece en una línea aparte de la boleta.`,
       },
       {
         question: '¿Por qué el total puede ser distinto al de mi boleta?',
         answer:
-          'La simulación usa valores de referencia por zona, no el pliego exacto de tu distribuidora. Compara el mismo período de consumo y revisa si la boleta incluye saldos anteriores o descuentos.',
-      },
-      {
-        question: '¿Por qué aparece un cobro si consumí 0 kWh?',
-        answer:
-          'Con 0 kWh el cargo por energía es cero. La estimación mantiene el cargo fijo mensual de la tarifa seleccionada y el IVA correspondiente.',
+          'La CNE informa un promedio por región, pero cada comuna y cada distribuidora tienen su propia tarifa. Además, la boleta puede sumar saldos anteriores, convenios de pago o intereses, y restar el subsidio eléctrico.',
       },
       {
         question: '¿Cómo calculo los kWh del mes con el medidor?',
@@ -5821,72 +5834,92 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'gastos-comunes',
     name: 'Calculadora Gastos Comunes',
     description:
-      'Estima tus gastos comunes mensuales según superficie, estacionamiento y amenities del edificio.',
+      'Calcula tu gasto común del mes con el total del condominio, el prorrateo de tu unidad, el fondo de reserva y tus consumos propios.',
     slug: 'calculadora-gastos-comunes',
     category: 'hogar',
     noIndex: true,
     featured: false,
     phase: 3,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'BCN — Ley 21.442',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=1174663',
-        note: 'Nueva Ley de Copropiedad Inmobiliaria',
+        note: 'Copropiedad inmobiliaria: prorrateo (arts. 3 y 6) y fondo de reserva (art. 39)',
+      },
+      {
+        name: 'ComunidadFeliz: estudio de gasto común en la Región Metropolitana 2024–2026',
+        url: 'https://www.comunidadfeliz.cl/estudio-gasto-comun-rm-2024-2026',
+        note: 'Promedio de mercado por comuna; no es una fuente oficial',
       },
     ],
-    keywords: ['gastos comunes', 'condominio Chile', 'gasto común m²', 'departamento gastos'],
+    keywords: ['gastos comunes', 'prorrateo gastos comunes', 'fondo de reserva', 'condominio Chile'],
     inputs: [
       {
-        id: 'superficieM2',
-        label: 'Superficie (m²)',
+        id: 'gastoComunTotal',
+        label: 'Gasto común total del condominio',
         type: 'number',
-        placeholder: '65',
+        unit: 'CLP',
+        placeholder: '18.000.000',
         required: true,
         min: 0,
+        tooltip: 'La suma de los gastos comunes del mes. Aparece en el aviso de cobro.',
       },
       {
-        id: 'incluyeEstacionamiento',
-        label: '¿Incluye estacionamiento?',
-        type: 'boolean',
-        required: false,
-        defaultValue: false,
-      },
-      {
-        id: 'estacionamientos',
-        label: 'N° de Estacionamientos',
+        id: 'prorrateo',
+        label: 'Prorrateo de tu unidad (%)',
         type: 'number',
-        placeholder: '1',
+        unit: 'percent',
+        placeholder: '0,85',
+        required: true,
+        min: 0,
+        max: 100,
+        tooltip:
+          'Está en el reglamento de copropiedad y en el aviso de cobro. Si la bodega o el estacionamiento van aparte, súmalos.',
+      },
+      {
+        id: 'fondoReserva',
+        label: 'Fondo de reserva (%)',
+        type: 'number',
+        unit: 'percent',
+        placeholder: '5',
+        defaultValue: 5,
         required: false,
         min: 0,
+        max: 100,
+        tooltip: 'Recargo sobre el gasto común. La ley pide al menos 5%.',
       },
       {
-        id: 'tienePiscina',
-        label: '¿Piscina?',
-        type: 'boolean',
+        id: 'consumosPropios',
+        label: 'Consumos propios',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '25.000',
         required: false,
-        defaultValue: false,
-      },
-      {
-        id: 'tieneGimnasio',
-        label: '¿Gimnasio?',
-        type: 'boolean',
-        required: false,
-        defaultValue: false,
-      },
-      {
-        id: 'tieneConserje',
-        label: '¿Conserje 24h?',
-        type: 'boolean',
-        required: false,
-        defaultValue: false,
+        min: 0,
+        tooltip: 'Agua caliente, calefacción u otros consumos que te cobra la administración.',
       },
     ],
     faq: [
       {
         question: '¿Cómo se calculan los gastos comunes?',
         answer:
-          'Se calculan según la superficie de tu departamento (m² × tarifa), más cargos por estacionamientos y amenities (piscina, gimnasio, conserje). La tarifa promedio es de $12.000-$18.000 por m².',
+          'Se multiplica el gasto común total del condominio por el prorrateo de tu unidad. A ese monto se le suma el fondo de reserva, de al menos 5%, y los consumos propios que cobre la administración, como el agua caliente o la calefacción.',
+      },
+      {
+        question: '¿Qué es el prorrateo y quién lo fija?',
+        answer:
+          'Es el porcentaje que te corresponde en los bienes comunes. Lo fija el reglamento de copropiedad según el avalúo fiscal de cada unidad (Ley 21.442, artículo 3). Pagas en esa proporción, salvo que el reglamento establezca otra forma.',
+      },
+      {
+        question: '¿Cuánto se paga de gasto común en promedio?',
+        answer:
+          'En la Región Metropolitana, $156.645 al mes entre enero y octubre de 2026, según un estudio de ComunidadFeliz en 23 comunas. El promedio va de $61.302 en San Bernardo a $365.312 en Vitacura. Es un dato de mercado, no una cifra oficial.',
+      },
+      {
+        question: '¿Paga el dueño o el arrendatario?',
+        answer:
+          'Ante el condominio responde el dueño: la deuda sigue siempre a la propiedad (Ley 21.442, artículo 6). El contrato de arriendo puede acordar que la pague el arrendatario.',
       },
     ],
   },

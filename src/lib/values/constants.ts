@@ -804,21 +804,6 @@ export const SUBSIDIO_HABITACIONAL = {
 };
 
 // ============================================
-// Tarifa Eléctrica BT1 (Residencial) - aproximado 2026
-// Tras Ley 21.667 (descongelamiento de tarifas), las tarifas BT1
-// están entre $165 y $220 /kWh promedio según consumo y zona.
-// ============================================
-export const TARIFA_BT1 = {
-  cargoFijoCLP: 2800,
-  precioEnergiaCLPKWh: 180,
-  tramosConsumo: [
-    { maximoKWh: 150, precioCLPKWh: 165 },
-    { maximoKWh: 300, precioCLPKWh: 185 },
-    { maximoKWh: Infinity, precioCLPKWh: 220 },
-  ],
-};
-
-// ============================================
 // Bono Bodas de Oro (Ley 20.506)
 // Beneficio único entregado a parejas que cumplen 50 años de
 // matrimonio. Pago fijo por cada cónyuge, reajustado por el IPS.
@@ -1336,19 +1321,6 @@ export const RETENCION_HONORARIOS_CALENDARIO = {
 } as const;
 
 /**
- * Tarifas referenciales del mercado para gastos comunes en
- * condominios. NO son legales — la Ley 21.442 fija prorrateo según
- * coeficiente de copropiedad, no precio por m².
- */
-export const GASTOS_COMUNES_REFERENCIALES = {
-  precio_m2_clp: 15000,
-  estacionamiento_clp: 35000,
-  piscina_clp: 15000,
-  gimnasio_clp: 10000,
-  conserje_24h_clp: 20000,
-};
-
-/**
  * Tarifas referenciales mercado de seguros vehiculares para crédito
  * automotriz. Solo para estimación.
  */
@@ -1365,39 +1337,6 @@ export const SEGURO_VEHICULAR = {
 export const CREDITO_CAE = {
   tasa_anual_legal: 2.0,
   garantia_estatal: 90,
-};
-
-/**
- * Tarifa BT1 elemento por elemento (post-Ley 21.667 de
- * descongelamiento de tarifas eléctricas, abril 2024).
- *
- * Fuente: CNE (Comisión Nacional de Energía) – Decreto Tarifario.
- *
- * Recargos por tipo de tarifa BT1 sobre la base residencial:
- */
-export const TARIFA_BT1_RECARGOS = {
-  bt1_residencial: 1.0,
-  bt1_comercial: 1.2,
-  bt1_industrial: 1.35,
-};
-
-/**
- * Ajuste por zona geográfica de la tarifa BT1.
- * Las tarifas reales varían por distribuidora.
- */
-export const TARIFA_BT1_ZONA = {
-  norte: 1.05,
-  central: 1.0,
-  sur: 1.1,
-};
-
-/**
- * Cargo fijo BT1 según tipo (CLP/mes, post-2024).
- */
-export const TARIFA_BT1_CARGO_FIJO = {
-  bt1_residencial: 2800,
-  bt1_comercial: 3920,
-  bt1_industrial: 5040,
 };
 
 /**

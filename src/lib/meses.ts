@@ -708,7 +708,7 @@ const HITO_DESC_2027: Partial<Record<number, string>> = {
   4: ', Operación Renta F22 y contribuciones',
   5: ', permiso de taxis y buses (31 may)',
   6: ', feriado trasladado y 2ª cuota contribuciones',
-  7: ', 2ª cuota de patente comercial',
+  7: ', 1ª cuota de patente comercial',
   8: ', alza cotización empleador a 4,25% (Ley 21.735)',
   9: ', Fiestas Patrias y 3ª cuota contribuciones',
   10: ', feriado trasladado 11 oct',

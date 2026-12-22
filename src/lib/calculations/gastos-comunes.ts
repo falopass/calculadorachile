@@ -1,105 +1,81 @@
 // ============================================
-// Estimador de Gastos Comunes Chile 2026
+// Gasto común de una unidad por prorrateo (Ley 21.442)
 // ============================================
 
 import type { CalculatorResult } from '@/types/calculator';
-import { GASTOS_COMUNES_REFERENCIALES } from '@/lib/values/constants';
+import { formatPercentage } from '@/lib/formatters';
+
+/** Recargo mínimo sobre el gasto común para el fondo de reserva (Ley 21.442, art. 39). */
+export const FONDO_RESERVA_MINIMO = 5;
+
+const LEY_21442 = 'https://www.bcn.cl/leychile/navegar?idNorma=1174663';
 
 export interface GastosComunesInput {
-  /** Superficie útil del departamento o casa en m². */
-  superficieM2: number;
-  /** Valor por m² mensual (referencial). Default: $15.000/m². */
-  valorM2?: number;
-  incluyeEstacionamiento?: boolean;
-  estacionamientos?: number;
-  tienePiscina?: boolean;
-  tieneGimnasio?: boolean;
-  tieneConserje?: boolean;
+  /** Gasto común total del condominio en el mes. */
+  gastoComunTotal: number;
+  /** Porcentaje de la unidad en los bienes comunes, según el reglamento de copropiedad. */
+  prorrateo: number;
+  /** Porcentaje de recargo para el fondo de reserva. */
+  fondoReserva?: number;
+  /** Consumos de la unidad que cobra la administración, como el agua caliente. */
+  consumosPropios?: number;
 }
 
 export interface GastosComunesResult {
-  gastoBaseM2: number;
-  gastoEstacionamiento: number;
-  gastoExtras: number;
+  prorrateo: number;
+  tasaFondoReserva: number;
+  gastoComun: number;
+  fondoReserva: number;
+  consumosPropios: number;
   totalMensual: number;
-  totalAnual: number;
-  /** Aviso: es una estimación, no un cálculo legal exacto. */
-  aviso: string;
 }
 
-/**
- * Costos referenciales (definidos en constants.ts).
- */
-const COSTOS_EXTRAS = {
-  piscina: GASTOS_COMUNES_REFERENCIALES.piscina_clp,
-  gimnasio: GASTOS_COMUNES_REFERENCIALES.gimnasio_clp,
-  conserje: GASTOS_COMUNES_REFERENCIALES.conserje_24h_clp,
-};
-
-/** Costo aproximado por estacionamiento. */
-const COSTO_ESTACIONAMIENTO = GASTOS_COMUNES_REFERENCIALES.estacionamiento_clp;
-
-const AVISO_LEGAL =
-  'Esta calculadora entrega una ESTIMACIÓN basada en valores promedio. La Ley 21.442 (Nueva Ley de Copropiedad Inmobiliaria, vigente desde abril 2024) regula la distribución de gastos comunes según el coeficiente de prorrateo de cada unidad establecido en el reglamento de copropiedad — no fija montos. Consulta tu administración para conocer los gastos reales de tu condominio.';
+const entre = (valor: number, maximo: number) =>
+  Number.isFinite(valor) ? Math.min(maximo, Math.max(0, valor)) : 0;
 
 /**
- * Estima los gastos comunes mensuales de un departamento o casa
- * en condominio.
- *
- * Bug histórico: el archivo se llamaba "calculadora" pero es un
- * ESTIMADOR (los gastos reales se calculan por prorrateo según el
- * reglamento de copropiedad). Se actualiza la referencia legal a la
- * Ley 21.442 (2024) que reemplazó a la Ley 19.537.
- *
- * Base legal: Ley 21.442 (Nueva Ley de Copropiedad Inmobiliaria).
+ * Cada unidad paga en proporción a su derecho en los bienes comunes (art. 6),
+ * que fija el reglamento de copropiedad según el avalúo fiscal (art. 3). Sobre
+ * ese monto se recarga el fondo de reserva (art. 39).
  */
 export function calculateGastosComunes(input: GastosComunesInput): GastosComunesResult {
-  const {
-    superficieM2,
-    valorM2 = GASTOS_COMUNES_REFERENCIALES.precio_m2_clp,
-    incluyeEstacionamiento = false,
-    estacionamientos = 0,
-    tienePiscina = false,
-    tieneGimnasio = false,
-    tieneConserje = false,
-  } = input;
-
-  const superficie = Math.max(0, superficieM2);
-  const valorPorM2 = Math.max(0, valorM2);
-  const numEstacionamientos = incluyeEstacionamiento
-    ? Math.max(0, Math.round(estacionamientos))
-    : 0;
-
-  const gastoBaseM2 = Math.round(superficie * valorPorM2);
-  const gastoEstacionamiento = Math.round(numEstacionamientos * COSTO_ESTACIONAMIENTO);
-
-  let gastoExtras = 0;
-  if (tienePiscina) gastoExtras += COSTOS_EXTRAS.piscina;
-  if (tieneGimnasio) gastoExtras += COSTOS_EXTRAS.gimnasio;
-  if (tieneConserje) gastoExtras += COSTOS_EXTRAS.conserje;
-
-  const totalMensual = gastoBaseM2 + gastoEstacionamiento + gastoExtras;
-  const totalAnual = totalMensual * 12;
+  const prorrateo = entre(input.prorrateo, 100);
+  const tasaFondoReserva = entre(input.fondoReserva ?? FONDO_RESERVA_MINIMO, 100);
+  const gastoComun = Math.round((entre(input.gastoComunTotal, Infinity) * prorrateo) / 100);
+  const fondoReserva = Math.round((gastoComun * tasaFondoReserva) / 100);
+  const consumosPropios = Math.round(entre(input.consumosPropios ?? 0, Infinity));
 
   return {
-    gastoBaseM2,
-    gastoEstacionamiento,
-    gastoExtras,
-    totalMensual,
-    totalAnual,
-    aviso: AVISO_LEGAL,
+    prorrateo,
+    tasaFondoReserva,
+    gastoComun,
+    fondoReserva,
+    consumosPropios,
+    totalMensual: gastoComun + fondoReserva + consumosPropios,
   };
 }
 
-/**
- * Convierte el resultado a formato de CalculatorResult[]
- */
 export function gastosComunesToResults(result: GastosComunesResult): CalculatorResult[] {
   return [
-    { label: 'Total Mensual (estimado)', value: result.totalMensual, format: 'CLP', highlight: true },
-    { label: 'Total Anual (estimado)', value: result.totalAnual, format: 'CLP' },
-    { label: 'Gasto Base (m²)', value: result.gastoBaseM2, format: 'CLP' },
-    { label: 'Gasto Estacionamiento', value: result.gastoEstacionamiento, format: 'CLP' },
-    { label: 'Gasto Extras', value: result.gastoExtras, format: 'CLP' },
+    {
+      label: 'Total del mes',
+      value: result.totalMensual,
+      format: 'CLP',
+      highlight: true,
+      note: {
+        text:
+          result.tasaFondoReserva < FONDO_RESERVA_MINIMO
+            ? `La ley pide un fondo de reserva de al menos ${FONDO_RESERVA_MINIMO}% del gasto común.`
+            : 'Sin deudas anteriores, intereses ni multas. El monto oficial es el del aviso de cobro.',
+        source: { name: 'Ley 21.442', url: LEY_21442 },
+      },
+    },
+    { label: 'Gasto común según tu prorrateo', value: result.gastoComun, format: 'CLP' },
+    {
+      label: `Fondo de reserva (${formatPercentage(result.tasaFondoReserva, 1)})`,
+      value: result.fondoReserva,
+      format: 'CLP',
+    },
+    { label: 'Consumos propios', value: result.consumosPropios, format: 'CLP' },
   ];
 }
