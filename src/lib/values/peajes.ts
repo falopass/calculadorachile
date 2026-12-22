@@ -5,6 +5,7 @@
 // `tarifa2027` se carga solo con el tarifario del MOP o de la concesionaria (nunca con prensa ni
 // proyectando el IPC). Cada ruta pasa a 2027 cuando TODAS sus plazas la tienen, para no sumar
 // tarifas de dos años distintos.
+// Fuentes consultadas el 22-12-2026.
 // MOP: https://concesiones.mop.gob.cl/peajes-y-porticos/
 // ============================================
 
@@ -68,10 +69,14 @@ export const HASTA_TEMUCO = [
   plaza('Púa', 3600),
 ];
 export const HASTA_FREIRE = [...HASTA_TEMUCO, plaza('Quepe', 3600)];
-export const HASTA_LANCO = [...HASTA_FREIRE, plaza('Lanco', 3600)];
+
+// Temuco–Río Bueno, troncales desde el 01-01-2027 (autos y camionetas).
+// https://www.temuco-riobueno.cl/tarifas/
+// https://www.temuco-riobueno.cl/wp-content/uploads/2026/12/TRB_Aviso_Tarifas_2027.pdf
+export const HASTA_LANCO = [...HASTA_FREIRE, plaza('Lanco', 3600, 3600, [3800, 3800])];
 export const HASTA_PUERTO_MONTT = [
   ...HASTA_LANCO,
-  plaza('La Unión', 3600),
+  plaza('La Unión', 3600, 3600, [3800, 3800]),
   plaza('Cuatro Vientos', 3600),
   plaza('Bypass Puerto Montt', 1100),
 ];

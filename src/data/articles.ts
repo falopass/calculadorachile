@@ -6899,6 +6899,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <p>El IVA de diciembre de 2026 se paga hasta el <strong>martes 12 de enero de 2027</strong>. Si eres facturador electrónico y pagas en sii.cl, tienes hasta el <strong>miércoles 20 de enero</strong>, y si declaras sin pago, hasta el <strong>jueves 28 de enero</strong>. Cada mes funciona igual: el IVA de un mes se declara y paga al mes siguiente en el <strong>Formulario 29 (F29)</strong> del Servicio de Impuestos Internos (SII).</p>
 
 <h2>Fechas para pagar el IVA en 2027, mes a mes</h2>
+<p>Estas fechas se calcularon con las reglas generales. Al 22 de diciembre de 2026, el <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario tributario del SII</a> solo muestra 2026. Confirma el vencimiento de tu declaración antes de pagar.</p>
 <table>
 <thead><tr><th>IVA del mes</th><th>Plazo general</th><th>Facturador electrónico que paga en sii.cl</th><th>Declaración sin pago</th></tr></thead>
 <tbody>
@@ -6916,7 +6917,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <tr><td>Noviembre 2027</td><td>Lunes 13 de diciembre</td><td>Lunes 20 de diciembre</td><td>Martes 28 de diciembre</td></tr>
 </tbody>
 </table>
-<p>Las fechas aplican la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">regla de plazos del SII</a> a los fines de semana y feriados de 2027. Al 22 de diciembre de 2026 el <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario del SII</a> todavía no publica 2027: confirma ahí tu fecha antes de pagar. Si pagas con cargo automático en cuenta (PEC), el SII fija el vencimiento un día antes.</p>
+<p>Las fechas aplican la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">regla de plazos del SII</a> a los fines de semana y feriados de 2027. Si pagas con cargo automático en cuenta (PEC), el SII fija el vencimiento un día antes.</p>
 
 <h2>Los tres plazos del F29: día 12, día 20 y día 28</h2>
 <p>El SII distingue tres situaciones. La diferencia no está en el tamaño de la empresa, sino en el medio de declaración, si hay pago y si emites documentos electrónicos.</p>

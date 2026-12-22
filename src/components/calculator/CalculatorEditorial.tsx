@@ -14,6 +14,7 @@ import {
   VERIFICACION_VALORES,
 } from '@/lib/values/constants';
 import { buildCvlistoUrl } from '@/lib/cvlisto';
+import utmMensual from '@/lib/values/utm-mensual.json';
 import { IPC_PERIODOS, variacionIpcEntreMeses } from '@/lib/values/ipc-serie';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
 import { calculateContribuciones } from '@/lib/calculations/contribuciones';
@@ -277,23 +278,34 @@ const olClass =
   'mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base';
 const h3Class = 'mt-6 text-base font-semibold text-[var(--foreground)]';
 
-const UTM_ROWS_2026 = Object.entries(UTM_SII_2026).map(([mes, valor]) => [
-  MESES_ES_CL[Number(mes) - 1],
-  formatCLP(valor),
-  formatCLP(valor * 12),
-]);
+const filasUTM = (valores: Readonly<Record<number, number>>) =>
+  Object.entries(valores).map(([mes, valor]) => [
+    MESES_ES_CL[Number(mes) - 1],
+    formatCLP(valor),
+    formatCLP(valor * 12),
+  ]);
 
 const EDITORIAL: Record<string, EditorialContent> = {
   'utm-clp': {
     bottom: (
-      <Section title="Valores UTM y UTA 2026, mes a mes">
+      <Section title="Valores mensuales de la UTM y la UTA">
         <p className={pClass}>
-          Esta tabla reúne los valores mensuales publicados por el{' '}
+          El <Ext href={VERIFICACION_VALORES.utm.fuente}>SII</Ext> ya publicó estos valores para 2027.
+        </p>
+        <SimpleTable
+          headers={['Mes de 2027', '1 UTM', '1 UTA (12 UTM)']}
+          rows={filasUTM(utmMensual.series['2027'])}
+        />
+        <p className={pClass}>
+          Para comparar, estos son los valores de 2026 publicados por el{' '}
           <Ext href="https://www.sii.cl/valores_y_fechas/utm/utm2026.htm">SII</Ext>. Una UTA
           equivale a 12 UTM del mismo mes. Para convertir un monto con el valor vigente, usa el
           conversor de esta página y revisa siempre la fecha del indicador mostrada arriba.
         </p>
-        <SimpleTable headers={['Mes', '1 UTM', '1 UTA (12 UTM)']} rows={UTM_ROWS_2026} />
+        <SimpleTable
+          headers={['Mes de 2026', '1 UTM', '1 UTA (12 UTM)']}
+          rows={filasUTM(UTM_SII_2026)}
+        />
       </Section>
     ),
   },

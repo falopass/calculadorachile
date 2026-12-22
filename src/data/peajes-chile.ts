@@ -118,10 +118,10 @@ const RUTAS: readonly Omit<RutaPeajes, 'anio'>[] = [
     slug: 'santiago-los-andes',
     destino: 'Los Andes',
     recorrido:
-      'Ruta 57 por la Autopista Los Libertadores (Las Canteras y Chacabuco). Las tarifas mostradas aplican con TAG habilitado o en vía manual.',
+      'Ruta 57 por la Autopista Los Libertadores (Las Canteras y Chacabuco). Tarifas con TAG habilitado o pago manual, vigentes hasta el 31 de enero de 2027.',
     km: 90,
     plazas: LOS_LIBERTADORES,
-    fuente: 'https://www.autopistaloslibertadores.cl/tarifas/',
+    fuente: 'https://www.autopistaloslibertadores.cl/wp-content/uploads/sites/11/2026/01/LIBERTADORES_LUN_25x16-cm_ajuste2-2026.pdf',
   },
 ];
 

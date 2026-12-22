@@ -8,12 +8,14 @@ import { CUPO_DIAS_ADMINISTRATIVOS } from '@/lib/calculations/dias-administrativ
 import {
   UTA_2026,
   UTM,
+  VERIFICACION_VALORES,
   AGUINALDO_2026,
   AGUINALDO_PENSIONADOS_IPS_2026,
   INGRESO_MINIMO,
 } from '@/lib/values/constants';
 import { calculatorMethodologies } from '@/data/calculator-methodologies';
-import { formatCLP } from '@/lib/formatters';
+import { formatCLP, formatCLP2 } from '@/lib/formatters';
+import utmMensual from '@/lib/values/utm-mensual.json';
 import { REAJUSTE } from '@/lib/q1-2027/reajuste-sector-publico';
 import { INDEMNIZACION, RECARGO_ART_168, RECARGO_ART_171, UF } from '@/lib/values/constants';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
@@ -95,6 +97,8 @@ const honEjemplo = (bruto: number, ano: AnioHonorarios) => {
   return `$${bruto.toLocaleString('es-CL')} bruto → ${formatCLP(r.retencion)} de retención → ${formatCLP(r.montoLiquido)} líquidos`;
 };
 
+const UTM_ENERO_2027 = utmMensual.series['2027']['1'];
+
 const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
   {
     id: 'sueldo-liquido',
@@ -109,7 +113,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     sources: [
       {
         name: 'SII — Impuesto 2ª categoría',
-        url: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+        url: VERIFICACION_VALORES.impuestoUnico.fuente,
         note: 'Tabla IUSC mensual',
       },
       {
@@ -348,7 +352,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     sources: [
       {
         name: 'SII — Impuesto 2ª categoría',
-        url: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+        url: VERIFICACION_VALORES.impuestoUnico.fuente,
         note: 'La renta líquida es la base del IUSC mensual',
       },
       {
@@ -826,8 +830,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         note: 'Serie histórica oficial',
       },
       {
-        name: 'SII — Valores de la UF 2026',
-        url: 'https://www.sii.cl/valores_y_fechas/uf/uf2026.htm',
+        name: 'SII — Valores de la UF 2027',
+        url: VERIFICACION_VALORES.uf.fuente,
         note: 'Tabla oficial de valores diarios',
       },
       {
@@ -1877,8 +1881,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     lastReviewed: '2026-11-09',
     sources: [
       {
-        name: 'SII — Valores UTM y UTA 2026',
-        url: 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm',
+        name: 'SII — Valores UTM y UTA 2027',
+        url: VERIFICACION_VALORES.utm.fuente,
         note: 'El SII fija el valor mensual de la UTM',
       },
       {
@@ -1936,7 +1940,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Cuál es el valor de la UTA?',
-        // Generada desde el snapshot de la UTM; el SII define UTA = UTM × 12 (utm2026.htm).
+        // Generada desde el snapshot de la UTM; el SII define UTA = UTM × 12.
         // Sin mes: el snapshot puede conservar una UTM anterior con fecha nueva si falla la fuente.
         answer: `La UTA (Unidad Tributaria Anual) equivale a 12 UTM, según el SII. Por ejemplo, con una UTM de ${formatCLP(UTM.valor)}, la UTA es ${formatCLP(UTA_2026)}. El valor vigente de la UTM aparece al inicio de esta página.`,
       },
@@ -5531,7 +5535,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'impuesto-segunda-categoria',
     name: 'Impuesto Segunda Categoría 2026',
     description:
-      'Calcula tu impuesto de segunda categoría según sueldo mensual y tramo progresivo. Actualizado con tramos 2026.',
+      'Calcula tu impuesto de segunda categoría según sueldo mensual y tramo progresivo. Incluye los tramos del SII de 2026 y enero de 2027.',
     slug: 'calculadora-impuesto-segunda-categoria',
     category: 'impuestos',
     featured: false,
@@ -5541,6 +5545,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'SII — Impuesto Único 2026',
         url: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+        note: 'Tablas mensuales de 2026',
+      },
+      {
+        name: 'SII — Impuesto Único 2027',
+        url: VERIFICACION_VALORES.impuestoUnico.fuente,
         note: 'Tablas mensuales vigentes',
       },
       {
@@ -5587,13 +5596,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Cuáles son los tramos del impuesto?',
-        answer:
-          'Tramos mensuales 2026: 0% hasta 13,5 UTM, 4% de 13,5 a 30 UTM, 8% de 30 a 50 UTM, 13,5% de 50 a 70 UTM, 23% de 70 a 90 UTM, 30,4% de 90 a 120 UTM, 35% de 120 a 310 UTM y 40% sobre 310 UTM. Con la UTM de noviembre de 2026 ($72.440), el tramo exento llega a $977.940 (SII).',
+        answer: `Tramos mensuales de 2026 y enero de 2027: 0% hasta 13,5 UTM, 4% de 13,5 a 30 UTM, 8% de 30 a 50 UTM, 13,5% de 50 a 70 UTM, 23% de 70 a 90 UTM, 30,4% de 90 a 120 UTM, 35% de 120 a 310 UTM y 40% sobre 310 UTM. Con la UTM de enero de 2027 (${formatCLP(UTM_ENERO_2027)}), el tramo exento llega a ${formatCLP2(13.5 * UTM_ENERO_2027)} (SII).`,
       },
       {
         question: '¿Cómo se calcula el impuesto mensual?',
         answer:
-          'El empleador lo retiene cada mes: al sueldo imponible le resta AFP, salud y cesantía, expresa el resultado en UTM del mes y aplica factor y rebaja del tramo. Con AFP Habitat, Fonasa y contrato indefinido, $800.000 brutos dejan una base de $649.040 (unas 9 UTM con la UTM de noviembre de 2026), exenta. Con $2.000.000 brutos la base es $1.622.600 (unas 22,4 UTM), en el tramo de 4%.',
+          'El empleador lo retiene cada mes: al sueldo imponible le resta AFP, salud y cesantía, expresa el resultado en UTM del mes y aplica factor y rebaja del tramo. Con AFP Habitat, Fonasa y contrato indefinido, $800.000 brutos dejan una base de $649.040 (8,9 UTM en enero de 2027, aproximadamente), exenta. Con $2.000.000 brutos la base es $1.622.600 (unas 22,2 UTM), en el tramo de 4%.',
       },
       {
         question: '¿El impuesto se devuelve?',

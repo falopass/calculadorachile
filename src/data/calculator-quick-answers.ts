@@ -33,6 +33,7 @@ import {
   CONTRIBUCIONES_BIENES_RAICES,
   TOPE_IMPOSITIVO,
   UTM,
+  VERIFICACION_VALORES,
   INDEMNIZACION,
   SEGURO_CESANTIA_BENEFICIOS,
   AGUINALDO_2026,
@@ -286,7 +287,14 @@ function withLinks(parts: QuickAnswerPart[]): Pick<QuickAnswer, 'lead' | 'leadPa
   };
 }
 
-const SII_UTM_URL = 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm';
+const tablaUtmSii = (anio?: number) =>
+  anio ? `https://www.sii.cl/valores_y_fechas/utm/utm${anio}.htm` : VERIFICACION_VALORES.utm.fuente;
+
+function tablaImpuestoSii(ctx: QuickAnswerContext) {
+  const fecha = ctx.utmFresca?.date ?? ctx.utmFecha;
+  const anio = fecha?.match(/^([0-9]{4})-/)?.[1] ?? UTM.fecha_actualizacion.slice(0, 4);
+  return `https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto${anio}.htm`;
+}
 const BCN_CODIGO_TRABAJO_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=207436';
 const DT_ORD_596_URL = 'https://dt.gob.cl/legislacion/1624/w3-article-124097.html';
 const BCCH_INDICADORES_URL =
@@ -315,7 +323,6 @@ function respuestaDivisa(
 const BCCH_UF_METODOLOGIA_URL =
   'https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf';
 const BCCH_UF_SERIE_URL = 'https://si3.bcentral.cl/Indicadoressiete/secure/Serie.aspx?gcode=UF';
-const SII_UF_URL = 'https://www.sii.cl/valores_y_fechas/uf/uf2026.htm';
 /** Montos de la tabla UF a pesos (E-018: búsquedas "N uf a pesos" en GSC). */
 const UF_MONTOS_TABLA = [
   1, 10, 24, 30, 50, 80, 90, 100, 200, 400, 500, 1_000, 1_100, 1_200, 2_000, 2_500, 3_000, 5_000,
@@ -368,7 +375,7 @@ export function buildUTMLeadParts(
   if (!utmFresca || !parts) {
     return [
       'Una UTM vale el monto que fija el ',
-      { text: 'SII', href: SII_UTM_URL },
+      { text: 'SII', href: tablaUtmSii() },
       ' para cada mes y rige del primer al último día de ese mes. Se reajusta cada mes según el IPC, y 12 UTM forman 1 UTA.',
     ];
   }
@@ -377,7 +384,7 @@ export function buildUTMLeadParts(
   const uta = calculateUTMCLP({ monto: 12, direccion: 'utm-a-clp', valorUTM: utmFresca.value });
   return [
     `Una UTM vale ${formatCLP(utmFresca.value)} en ${mes} de ${parts.year}: es el valor que fija el `,
-    { text: 'SII', href: SII_UTM_URL },
+    { text: 'SII', href: tablaUtmSii(parts.year) },
     ` y rige del 1 al ${ultimoDia} de ${mes}. Se reajusta cada mes según el IPC, y 12 UTM forman 1 UTA (${formatCLP(Math.round(uta.montoConvertido))}).`,
   ];
 }
@@ -657,8 +664,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'renta-liquida': {
-      const SII_IUSC_URL =
-        'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm';
+      const SII_IUSC_URL = tablaImpuestoSii(ctx);
       const BCN_LIR_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=6368';
       const fuentesRLI: QuickAnswerLink[] = [
         { text: 'SII — Impuesto único de segunda categoría', href: SII_IUSC_URL },
@@ -1312,7 +1318,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         },
         {
           text: 'SII — Impuesto único de segunda categoría',
-          href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+          href: tablaImpuestoSii(ctx),
         },
         {
           text: 'AFC — Seguro de cesantía',
@@ -1349,7 +1355,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             sources: [
               {
                 text: 'SII — Impuesto único de segunda categoría',
-                href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+                href: tablaImpuestoSii(ctx),
               },
             ],
           },
@@ -1675,9 +1681,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             sources: [
               {
                 text: 'SII, tabla oficial UTM y UTA',
-                href: partsFresca
-                  ? `https://www.sii.cl/valores_y_fechas/utm/utm${partsFresca.year}.htm`
-                  : SII_UTM_URL,
+                href: tablaUtmSii(partsFresca?.year),
               },
               { text: 'Guía UF y UTM en Chile', href: '/guias/uf-utm-indicadores-chile' },
             ],
@@ -1688,9 +1692,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             sources: [
               {
                 text: 'SII, valores UTM y UTA',
-                href: partsFresca
-                  ? `https://www.sii.cl/valores_y_fechas/utm/utm${partsFresca.year}.htm`
-                  : SII_UTM_URL,
+                href: tablaUtmSii(partsFresca?.year),
               },
               { text: 'Calendario UTM por mes', href: '/mes' },
             ],
@@ -1799,7 +1801,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             answer:
               'En la tabla oficial de valores diarios de la UF del Servicio de Impuestos Internos, organizada por año y mes, y en la serie histórica del Banco Central de Chile. Para una escritura, un crédito o un contrato, usa siempre el valor del día exacto de la operación.',
             sources: [
-              { text: 'SII, valores de la UF 2026', href: SII_UF_URL },
+              { text: 'SII, valores de la UF 2027', href: VERIFICACION_VALORES.uf.fuente },
+              { text: 'SII, valores de la UF 2026', href: 'https://www.sii.cl/valores_y_fechas/uf/uf2026.htm' },
               { text: 'Banco Central, serie de la UF', href: BCCH_UF_SERIE_URL },
             ],
           },
@@ -2106,9 +2109,13 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         shortAnswers: [
           {
             question: '¿Cuánto sube la hora docente en 2027?',
-            answer: `Sube en la misma fecha y porcentaje que los sueldos del sector público. El proyecto en trámite (boletín 18.940-05) contempla ${formatPercentage(REAJUSTE.diciembrePct)} desde el 1 de diciembre de 2026 y ${formatPercentage(REAJUSTE.septiembrePct)} desde el 1 de septiembre de 2027. Al 22 de diciembre de 2026 todavía no es ley, por eso el simulador usa los valores vigentes.`,
+            answer: `Sube en la misma fecha y porcentaje que los sueldos del sector público. El proyecto (boletín 18.940-05) contempla un ${formatPercentage(REAJUSTE.diciembrePct)} desde diciembre de 2026 y un ${formatPercentage(REAJUSTE.septiembrePct)} base desde septiembre de 2027, más el ajuste por inflación que corresponda. Al 22 de diciembre de 2026 sigue en comisión mixta. El simulador usa los valores vigentes.`,
             sources: [
               { text: 'Dirección del Trabajo, hora docente', href: DT_HORA_DOCENTE_URL },
+              {
+                text: 'Cámara, comisión mixta del reajuste',
+                href: 'https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta/',
+              },
               { text: 'Reajuste del sector público 2027', href: '/reajuste-sector-publico-2027' },
             ],
           },
@@ -2935,7 +2942,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       const rows = Object.values(RUTAS_VIAJE_PRESET).map((ruta) => {
         const ida = viaje(ruta.id, false);
         return [
-          ruta.nombre,
+          `${ruta.nombre} · ${ruta.anioPeajes}`,
           `${ida.distanciaTotal} km`,
           formatCLP(ida.costoPeajes),
           formatCLP(ida.costoCombustible),
@@ -2958,7 +2965,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ]),
         example: {
           title: 'Cuánto cuesta viajar en auto desde Santiago: ida e ida y vuelta',
-          caption: `Cálculo referencial con rendimiento de ${rendimientoRef} km/L, bencina a ${formatCLP(BENCINA_REFERENCIA.precio)}/L y peajes troncales MOP ${ANIO_PEAJES_VIAJE} en horario normal (auto o camioneta).`,
+          caption: `Cálculo referencial con rendimiento de ${rendimientoRef} km/L, bencina 93 a ${formatCLP(BENCINA_REFERENCIA.precio)}/L (promedio CNE en la Región Metropolitana al ${BENCINA_REFERENCIA.fecha}) y peajes troncales en horario normal para auto o camioneta. El año indica el tarifario de cada ruta.`,
           headers: ['Ruta', 'Km de ida', 'Peajes de ida', 'Bencina de ida', 'Total ida', 'Ida y vuelta'],
           rows,
           sources: [

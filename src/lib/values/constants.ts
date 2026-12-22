@@ -718,6 +718,9 @@ export const TOPE_IMPOSITIVO = {
  * Noviembre 2026: exento hasta $977.940 (13,5 UTM de $72.440); factor 0,04,
  * cantidad a rebajar $39.117,60 (= 0,54 UTM); tramo 310+ factor 0,4, rebaja
  * $2.812.120,80 (= 38,82 UTM).
+ * Enero 2027 (revisado el 22-12-2026): mismos factores y rebajas en UTM.
+ * https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2027.htm
+ * https://www.sii.cl/valores_y_fechas/utm/utm2027.htm
  */
 export const IMPUESTO_SEGUNDA_CATEGORIA = {
   tramos: [
@@ -1837,8 +1840,8 @@ export const VERIFICACION_VALORES: Record<string, VerificacionValor> = {
   uf: {
     valor: 'UF',
     constante: 'UF (en vivo vía /api/values; respaldo snapshot.json)',
-    verificadoAl: '2026-10-16',
-    fuente: 'https://www.sii.cl/valores_y_fechas/uf/uf2026.htm',
+    verificadoAl: '2026-12-22',
+    fuente: 'https://www.sii.cl/valores_y_fechas/uf/uf2027.htm',
     calculadoras: [
       'uf-clp',
       'sueldo-liquido',
@@ -1854,8 +1857,8 @@ export const VERIFICACION_VALORES: Record<string, VerificacionValor> = {
   utm: {
     valor: 'UTM',
     constante: 'UTM (en vivo vía /api/values; respaldo snapshot.json)',
-    verificadoAl: '2026-10-16',
-    fuente: 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm',
+    verificadoAl: '2026-12-22',
+    fuente: 'https://www.sii.cl/valores_y_fechas/utm/utm2027.htm',
     calculadoras: [
       'utm-clp',
       'impuesto-segunda-categoria',
@@ -1935,8 +1938,8 @@ export const VERIFICACION_VALORES: Record<string, VerificacionValor> = {
   impuestoUnico: {
     valor: 'Tramos del Impuesto Único de Segunda Categoría',
     constante: 'IMPUESTO_SEGUNDA_CATEGORIA',
-    verificadoAl: '2026-10-16',
-    fuente: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+    verificadoAl: '2026-12-22',
+    fuente: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2027.htm',
     calculadoras: [
       'impuesto-segunda-categoria',
       'sueldo-liquido',
