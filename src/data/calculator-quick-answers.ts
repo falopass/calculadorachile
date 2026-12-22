@@ -413,7 +413,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ? `Calcular boleta de honorarios ${hon.anio} y ${hon.siguiente}`
         : `Calcular boleta de honorarios ${hon.anio} (retención ${formatTasa(hon.tasa)})`;
       const intro = hon.modoCambioDeAnio
-        ? `En ${hon.anio} la retención de la boleta de honorarios es ${formatTasa(hon.tasa)} del monto bruto y desde el 1 de enero de ${hon.siguiente} es ${tasaSel}. Se aplica la tasa del año en que emites la boleta, aunque el trabajo sea del año anterior (`
+        ? `En ${hon.anio} la retención de la boleta de honorarios es ${formatTasa(hon.tasa)} del monto bruto y desde el 1 de enero de ${hon.siguiente} es ${formatTasa(hon.tasaSiguiente!)}. Se aplica la tasa del año en que emites la boleta, aunque el trabajo sea del año anterior (`
         : `En ${hon.anio} la retención de la boleta de honorarios es ${formatTasa(hon.tasa)} del monto bruto${
             hon.siguiente ? ` y en ${hon.siguiente} será ${formatTasa(hon.tasaSiguiente!)}` : ''
           }, según el calendario de la Ley 21.133 (`;
