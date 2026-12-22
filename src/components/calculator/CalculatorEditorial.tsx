@@ -756,10 +756,15 @@ const EDITORIAL: Record<string, EditorialContent> = {
         <p className="text-sm leading-relaxed text-[var(--foreground)] md:text-base">
           <strong>
             Cuotas 2027: 30 de abril, 30 de junio, 30 de septiembre y 30 de noviembre.
-          </strong>{' '}
-          ¿Tienes 65 años o más? Tu vivienda principal puede quedar 100 % exenta:{' '}
+          </strong>
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--foreground)] md:text-base">
+          ¿Tienes 65 años o más? Para pedir la exención del 100 % de las contribuciones de tu
+          vivienda principal desde enero de 2027, presenta la{' '}
+          <Ext href={SII_EXENCION_65}>declaración jurada en el SII</Ext>{' '}
+          <strong>hasta el 31 de diciembre de 2026</strong>.{' '}
           <a href="#exencion-65" className={aClass}>
-            revisa los requisitos y los plazos
+            Revisa los requisitos de la Ley 21.850
           </a>
           .
         </p>

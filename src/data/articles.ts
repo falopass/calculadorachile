@@ -4084,7 +4084,7 @@ ${DESEMPLEO_INE_HTML}
       {
         question: '¿Qué subsidios MINVU hay en 2026?',
         answer:
-          'Los programas no son equivalentes: DS49 apoya compra o construcción para familias vulnerables; DS1 tiene tres tramos para sectores medios; DS19 opera dentro de proyectos de integración y no es un bono universal; y DS52 apoya el arriendo. Al 13 de julio de 2026, el primer llamado DS1 ya cerró y el llamado regular DS52 está abierto hasta el 7 de agosto.',
+          'Los programas no son equivalentes: DS49 apoya compra o construcción para familias vulnerables; DS1 tiene tres tramos para sectores medios; DS19 opera dentro de proyectos de integración y no es un bono universal; y DS52 apoya el arriendo. El primer llamado DS1 de 2026 cerró el 30 de junio y el llamado regular DS52 cerró el 7 de agosto.',
       },
       {
         question: '¿Cómo simular mi subsidio de vivienda en Chile?',
@@ -4099,12 +4099,12 @@ ${DESEMPLEO_INE_HTML}
       {
         question: '¿Cuándo se abren las postulaciones a subsidios MINVU 2026?',
         answer:
-          'Cada programa publica llamados, cierres y modalidades distintas en minvu.gob.cl y en el SERVIU regional. El primer llamado nacional DS1 de 2026 cerró el 30 de junio. El DS52 regular está abierto del 7 de julio al 7 de agosto. Los procesos DS49 y las inscripciones DS19 pueden ser regionales, colectivos o ligados a proyectos; no existe una fecha semestral única para todos.',
+          'Cada programa publica llamados, cierres y modalidades distintas en minvu.gob.cl y en el SERVIU regional. El primer llamado nacional DS1 de 2026 cerró el 30 de junio. El DS52 regular recibió postulaciones del 7 de julio al 7 de agosto de 2026. Los procesos DS49 y las inscripciones DS19 pueden ser regionales, colectivos o ligados a proyectos; no existe una fecha semestral única para todos.',
       },
     ],
     content: `<p class="article-lead">“Subsidio de vivienda” no describe un solo trámite. El DS49 financia soluciones para familias vulnerables; el DS1 separa sectores medios en tres tramos; el DS19 organiza viviendas dentro de proyectos de integración; y el DS52 ayuda a pagar arriendo. Confundirlos puede hacer que una familia inmovilice el ahorro equivocado, espere una convocatoria inexistente o reserve una propiedad que no admite su beneficio.</p>
 
-<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Estado comprobado al 13 de julio de 2026</strong><p>El primer llamado nacional DS1 de 2026 cerró el 30 de junio. El llamado regular al subsidio de arriendo DS52 está abierto entre el 7 de julio y el 7 de agosto. Los llamados DS49 dependen de modalidad, región y proyecto; varios procesos 2026 publicados por MINVU ya figuran cerrados. No pagues a un intermediario que ofrezca “cupos” fuera de un llamado oficial.</p></div></aside>
+<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Llamados de 2026</strong><p>El primer llamado nacional DS1 de 2026 cerró el 30 de junio. El <a href="https://www.minvu.gob.cl/postulacion/llamado-regular-subsidio-de-arriendo-2026/" target="_blank" rel="noopener">llamado regular del DS52</a> cerró el 7 de agosto y el MINVU ya publicó los resultados (consulta del 22 de diciembre de 2026). Los llamados DS49 dependen de modalidad, región y proyecto; varios procesos 2026 publicados por MINVU ya figuran cerrados. No pagues a un intermediario que ofrezca “cupos” fuera de un llamado oficial.</p></div></aside>
 
 <h2>Comparación rápida: qué problema resuelve cada programa</h2>
 <table>
@@ -4165,8 +4165,8 @@ ${DESEMPLEO_INE_HTML}
 </ul>
 <p>Antes de firmar, verifica el proyecto en MINVU o SERVIU, pide el comprobante de inscripción, identifica el tipo de cupo y separa el precio de la vivienda de gastos operacionales. Una sala de ventas no puede reemplazar la resolución que acredita el proyecto.</p>
 
-<h2>DS52: llamado de arriendo abierto hasta el 7 de agosto</h2>
-<p>El llamado regular 2026 del subsidio de arriendo está abierto desde el 7 de julio hasta el 7 de agosto, en línea con ClaveÚnica o presencialmente en oficinas SERVIU. Entrega un total de 170 UF, aplicado mensualmente con un máximo general de 4,2 UF para arriendos de hasta 11 UF. En Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes, el aporte mensual puede llegar a 4,9 UF y el arriendo a 13 UF.</p>
+<h2>DS52: el llamado regular de arriendo cerró el 7 de agosto</h2>
+<p>El llamado regular 2026 del subsidio de arriendo recibió postulaciones desde el 7 de julio hasta el 7 de agosto, en línea con ClaveÚnica o presencialmente en oficinas SERVIU. Entrega un total de 170 UF, aplicado mensualmente con un máximo general de 4,2 UF para arriendos de hasta 11 UF. En Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes, el aporte mensual puede llegar a 4,9 UF y el arriendo a 13 UF.</p>
 <p>Los requisitos anunciados incluyen:</p>
 <ul>
 <li>RSH hasta el 70% y una sola postulación por registro en el llamado.</li>
