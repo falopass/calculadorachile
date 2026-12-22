@@ -285,7 +285,7 @@ export const seoOverrides: Record<
   },
 
   'calculadora-trabajo-en-feriado': {
-    seoTitle: 'Trabajo en feriado: calcula tu pago o descanso',
+    seoTitle: '¿Cuánto pagan por trabajar un feriado en Chile? Calcúlalo', // 57
     seoDescription:
       'Calcula el pago por trabajar un feriado o domingo en Chile según tu jornada. Revisa el valor hora y el descanso compensatorio que corresponda.',
   },

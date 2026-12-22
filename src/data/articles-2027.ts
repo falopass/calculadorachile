@@ -2169,7 +2169,7 @@ export const ARTICULOS_2027: Article[] = [
     description:
       'Qué pagos llegan en diciembre de 2026: aguinaldo de Navidad ($29.055 pensionados, $71.206/$37.666 sector público), PGU, SUF, asignación familiar anual de independientes y subsidio eléctrico, con fechas y fuentes.',
     date: '2026-11-27',
-    updatedAt: '2026-11-27',
+    updatedAt: '2026-12-22',
     category: 'beneficios',
     readingTime: 11,
     seoTitle: 'Pagos diciembre 2026: aguinaldo, PGU, SUF y calendario IPS',
@@ -2253,6 +2253,7 @@ export const ARTICULOS_2027: Article[] = [
       },
     ],
     content: `<p class="article-lead">Diciembre es el mes con más pagos del año para los beneficiarios del sistema previsional chileno: además de la pensión o el sueldo de siempre, cae el aguinaldo de Navidad, la asignación familiar anual de los independientes y la cuota mensual del subsidio eléctrico. Este artículo ordena qué se paga, cuánto es y cómo revisar tu fecha exacta. Fecha de corte: <strong>27 de noviembre de 2026</strong>.</p>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>¿Buscas los pagos de enero de 2027?</strong><p>Revisa <a href="/blog/bonos-beneficios-2027-calendario-ips#enero-2027">qué se paga en enero de 2027 y cómo ver tu fecha con el RUT</a>.</p></div></aside>
 <p>El alcance es deliberado: cubre los pagos que llegan en diciembre por ley o por calendario del IPS, sin repetir el detalle de los aguinaldos, que ya tienen sus propios artículos. Tampoco hay un "bono de Navidad" del Gobierno anunciado para 2026 —lo explicamos más abajo— y el aguinaldo del sector privado no existe como obligación legal general, con excepciones que sí están en la ley.</p>
 
 <h2>Resumen: los pagos de diciembre 2026</h2>

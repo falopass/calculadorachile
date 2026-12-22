@@ -16,6 +16,7 @@ import {
   simularBonoMarzo2027,
   simularPgu2027,
 } from '@/lib/estado-2027/bonos-2027';
+import { REAJUSTE } from '@/lib/q1-2027/reajuste-sector-publico';
 import {
   ASIGNACION_FAMILIAR_2026,
   INGRESO_MINIMO,
@@ -359,9 +360,9 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
     description:
       'Calendario 2027 de bonos del IPS y ChileAtiende: Subsidio Eléctrico 6ª convocatoria, Bono Marzo, PGU 65+ en septiembre, SUE, SUF y qué montos esperan decreto IPC.',
     date: '2026-12-08',
-    updatedAt: '2026-12-08',
+    updatedAt: '2026-12-22',
     category: 'beneficios',
-    readingTime: 10,
+    readingTime: 12,
     keywords: [
       'bonos 2027 chile',
       'calendario bonos ips 2027',
@@ -402,8 +403,29 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
         label: 'Portal Subsidio Eléctrico · Ministerio de Energía',
         url: 'https://www.subsidioelectrico.cl/',
       },
+      {
+        label: 'ChileAtiende · Fecha de pago de una pensión u otros beneficios (trámite 5212)',
+        url: 'https://www.chileatiende.gob.cl/fichas/5212-fecha-de-pago-de-una-pension-u-otros-beneficios',
+      },
+      {
+        label: 'Superintendencia de Pensiones · Compendio, pago de la PGU',
+        url: 'https://www.spensiones.cl/portal/institucional/594/w3-article-15954.html',
+      },
+      {
+        label: 'BCN Ley Chile · Ley N° 21.830 Ingreso mínimo y asignación familiar',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1225354',
+      },
+      {
+        label: 'BCN Ley Chile · Decreto 159 de Hacienda, fechas de pago del sector público',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1014615',
+      },
     ],
     faq: [
+      {
+        question: '¿Cuándo pagan la PGU en enero de 2027?',
+        answer:
+          'No hay un día único. Si recibes una pensión de AFP o de una compañía de seguros, la PGU llega el mismo día que esa pensión. En los demás casos el IPS asigna una fecha a cada persona, que puedes ver con tu RUN en el trámite 5212 de ChileAtiende o llamando al 101.',
+      },
       {
         question: '¿Qué bonos 2027 se pagan de forma automática sin necesidad de postular?',
         answer:
@@ -434,6 +456,71 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
 <p class="article-lead">Organizar el presupuesto familiar para 2027 en Chile exige distinguir tres tipos de hitos: los beneficios que ya tienen <strong>plazos abiertos en diciembre de 2026</strong> (como la 6ª convocatoria del Subsidio Eléctrico), las transferencias automáticas que se <strong>reajustan por IPC el 1 de febrero de 2027</strong> (Bono Marzo y PGU) y el gran cambio previsional de <strong>septiembre de 2027</strong> que extiende el monto máximo de la PGU a todas las personas de 65 años o más.</p>
 
 <p>En muchos portales circulan montos proyectados para 2027 presentados como si fueran definitivos. Aquí separamos con rigor qué cifras ya cuentan con decreto o ley vigente y qué montos dependen todavía de la inflación de cierre de 2026 que publicará el INE en enero. Para cruzar tu caso particular de inmediato, puedes abrir el <a href="/bonos-2027">simulador interactivo de Bonos 2027</a>.</p>
+
+<h2 id="enero-2027">Qué se paga en enero de 2027 y cómo ver tu fecha con el RUT</h2>
+
+<p>En enero llegan los pagos de todos los meses y <strong>todavía con los montos de 2026</strong>, porque la PGU se reajusta el 1 de febrero. El día cambia según la persona y se consulta con el RUT. Al 22 de diciembre no encontramos un calendario oficial del IPS para enero; por eso aquí no verás un día por beneficio.</p>
+
+<div class="table-scroll"><table>
+  <caption>Pagos de enero de 2027: monto y cómo saber el día</caption>
+  <thead>
+    <tr><th scope="col">Pago</th><th scope="col">Monto en enero</th><th scope="col">Cuándo llega</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>${ext('https://www.chileatiende.gob.cl/fichas/102077-pension-garantizada-universal-pgu', 'PGU')}</td>
+      <td>Hasta ${formatCLP(PGU_2027_REF.montoBaseFeb2026CLP)}, o hasta ${formatCLP(PGU_2027_REF.montoMaximoFeb2026CLP)} desde los ${PGU_2027_REF.edadUmbralAntesSep2027} años</td>
+      <td>Si recibes una pensión de AFP o de aseguradora, ${ext('https://www.spensiones.cl/portal/institucional/594/w3-article-15954.html', 'el mismo día que esa pensión')}. Si no, en la fecha que te asigna el IPS.</td>
+    </tr>
+    <tr>
+      <td>${ext('https://www.chileatiende.gob.cl/fichas/33112-subsidio-familiar-suf', 'SUF')}</td>
+      <td>${formatCLP(SUBSIDIO_FAMILIAR.montoPorCausanteCLP)} por carga, o ${formatCLP(SUBSIDIO_FAMILIAR.montoDiscapacidadCLP)} si tiene discapacidad</td>
+      <td>En la fecha que te asigna el IPS.</td>
+    </tr>
+    <tr>
+      <td>Asignación familiar</td>
+      <td>${formatCLP(ASIGNACION_FAMILIAR_2026.tramoA.montoPorCargaCLP)}, ${formatCLP(ASIGNACION_FAMILIAR_2026.tramoB.montoPorCargaCLP)} o ${formatCLP(ASIGNACION_FAMILIAR_2026.tramoC.montoPorCargaCLP)} por carga, según tu tramo</td>
+      <td>Junto con el sueldo o la pensión.</td>
+    </tr>
+    <tr>
+      <td>Subsidio eléctrico (${SUBSIDIO_ELECTRICO.convocatoria}ª convocatoria)</td>
+      <td>Descuento de ${SUBSIDIO_ELECTRICO.tramos.map((t) => formatCLP(t.cuotaCLP)).join(' / ')} para 1, 2 a 3, o 4 y más integrantes</td>
+      <td>5ª de ${SUBSIDIO_ELECTRICO.cuotas} cuotas, dentro de la boleta de la luz.</td>
+    </tr>
+    <tr>
+      <td>Sueldo del sector público</td>
+      <td>Tu remuneración habitual</td>
+      <td>Entre el 18 y el 24, según el ministerio (${ext('https://www.bcn.cl/leychile/navegar?idNorma=1014615', 'Decreto 159')}). El 23 y el 24 caen en fin de semana: confirma el día con tu servicio.</td>
+    </tr>
+    <tr>
+      <td>Bono de vacaciones del sector público</td>
+      <td>Pendiente: el proyecto de reajuste propone ${formatCLP(REAJUSTE.vacaciones[0])} o ${formatCLP(REAJUSTE.vacaciones[1])}</td>
+      <td>A más tardar en enero.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>El reajuste del sector público aún no es ley: el 21 de diciembre ${ext('https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta', 'pasó a comisión mixta')}. Puedes revisar los montos del proyecto en el <a href="/reajuste-sector-publico-2027">simulador del reajuste 2027</a>.</p>
+
+<h3>Cómo ver tu fecha de pago</h3>
+
+<ol class="steps">
+  <li><strong>Entra con tu RUN</strong> a la ${ext('https://www.chileatiende.gob.cl/fichas/5212-fecha-de-pago-de-una-pension-u-otros-beneficios', 'consulta de fecha de pago de ChileAtiende')} (trámite 5212). Muestra cuándo y cómo será tu próximo pago.</li>
+  <li><strong>Para más información</strong>, pulsa «Más detalle» e ingresa tu ClaveÚnica.</li>
+  <li><strong>Sin internet</strong>, llama al 101 (lunes a jueves de 8:00 a 20:00; viernes de 8:00 a 18:00) o ve a una sucursal con tu cédula.</li>
+</ol>
+
+<p>La consulta también sirve para la pensión básica solidaria de invalidez, el aporte previsional solidario de invalidez y el subsidio de discapacidad para menores de 18 años. Si todavía te muestra el pago de diciembre, repítela a comienzos de enero.</p>
+
+<h3>Qué no se paga en enero</h3>
+
+<ul>
+  <li><strong>Bono Marzo:</strong> en 2026 los pagos empezaron el 16 de febrero. Las fechas de 2027 aún no se publican.</li>
+  <li><strong>Reajuste de la PGU:</strong> se aplica desde febrero.</li>
+  <li><strong>Subsidio eléctrico de la 6ª convocatoria:</strong> el descuento comienza con la facturación de marzo.</li>
+</ul>
+
+<p>Lo que sí cambia el 1 de enero es el <a href="/blog/sueldo-minimo-2027-reajuste-simular-liquido">sueldo mínimo</a> y, con él, los tramos de ingreso de la asignación familiar. El monto por carga no sube. El decreto con las cifras debe dictarse a más tardar el 15 de enero, según la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1225354', 'Ley 21.830')}.</p>
 
 <h2>Calendario consolidado de beneficios del IPS y del Estado (dic 2026 – dic 2027)</h2>
 
