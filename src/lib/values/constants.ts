@@ -1032,8 +1032,8 @@ export const BECAS_EDUCACION_SUPERIOR_2027 = {
  * Regular (ChileAtiende ficha 29888, Res. Ex. N°809 de 2026):
  * https://www.chileatiende.gob.cl/fichas/29888-subsidio-de-arriendo-de-vivienda
  * subsidio total 170 UF entregado mensualmente con tope 4,2 UF
- * (4,9 UF en Arica y Parinacota, Antofagasta, Atacama, RM, Aysén y
- * Magallanes, donde el arriendo máximo es 13 UF; en el resto 11 UF),
+ * (4,9 UF en Arica y Parinacota, Tarapacá, Antofagasta, Atacama, RM,
+ * Aysén y Magallanes, donde el arriendo máximo es 13 UF; en el resto 11 UF),
  * usable en máximo 8 años; ahorro mínimo 4 UF; RSH ≤ 70%; ingreso
  * familiar 7–25 UF (+8 UF de ingreso máximo por integrante sobre el
  * tercero). Postulación regular 2026 finalizó el 07-08-2026.

@@ -3,6 +3,7 @@ import type { CalculatorMethodology } from '@/types/calculator';
 import { formatCLP } from '@/lib/formatters';
 import { topeGratificacion } from '@/lib/values/gratificacion-tope';
 import { calculatePPM } from '@/lib/calculations/ppm';
+import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
 import { calculateVacaciones } from '@/lib/calculations/vacaciones';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { INDEMNIZACION } from '@/lib/values/constants';
@@ -11,7 +12,12 @@ import { calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liqui
 import { calculateHorasExtra } from '@/lib/calculations/horas-extra';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
 import { calculateMultasTransito } from '@/lib/calculations/multas-transito';
-import { UF } from '@/lib/values/constants';
+import {
+  ANIO_PEAJES_VIAJE,
+  BENCINA_REFERENCIA,
+  calculateCostoViaje,
+} from '@/lib/calculations/costo-viaje';
+import { INGRESO_MINIMO, JORNADA_LEGAL, UF, UTM } from '@/lib/values/constants';
 import { OCEANO_AZUL_METHODOLOGIES } from '@/data/oceano-azul-2027';
 import {
   CREDITO_CAE_METHODOLOGY_V2,
@@ -29,6 +35,8 @@ const EJ_HON_INVERSO = calculateBoletaHonorarios({
   ano: 2026,
 });
 
+const EJ_PART_TIME_30 = calculateSueldoPartTime({ horasSemanales: 30 });
+
 const EJ_PPM = calculatePPM({ ingresosBrutosAnuales: 24_000_000, actividad: 'comercio' });
 
 // Ejemplos editoriales derivados con los mismos módulos que usa la calculadora.
@@ -36,6 +44,12 @@ const EJ_HORAS_EXTRA = calculateHorasExtra({
   sueldoBruto: 700_000,
   horasExtra: 10,
   jornadaSemanal: 42,
+});
+const EJ_VIAJE_VINA = calculateCostoViaje({
+  rutaPreset: 'santiago-vina',
+  rendimientoKmL: 12,
+  precioCombustible: BENCINA_REFERENCIA.precio,
+  pasajeros: 3,
 });
 const EJ_HIPOTECARIO = calculateCreditoHipotecario({
   montoUF: 2_000,
@@ -668,8 +682,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       ],
       development: [
         'Cálculo valor anual: $30.000.000 × 0,5% = $150.000.',
-        'Verificación de límites: $150.000 supera 1 UTM (aprox. $68.000) y está bajo 8.000 UTM.',
-        'Pago en dos cuotas semestrales: $150.000 / 2 = $75.000 cada cuota.',
+        `Verificación de límites: $150.000 supera 1 UTM (${formatCLP(UTM.valor)}) y está bajo 8.000 UTM.`,
+        'Pago en dos cuotas: $150.000 / 2 = $75.000 cada una; la de enero se reajusta por IPC.',
       ],
       result:
         'Patente comercial anual: $150.000 (pagadera en 2 cuotas de $75.000 en julio y enero).',
@@ -829,16 +843,15 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     },
   },
   'costo-viaje': {
-    summary:
-      'Estima el gasto de un viaje en auto en Chile con ruta personalizada o rutas frecuentes MOP 2026 (Viña del Mar, La Serena, Concepción, Pucón, Valdivia y Mendoza), calculando litros, combustible, peajes/TAG, costo por km y reparto entre pasajeros.',
+    summary: `Estima el gasto de un viaje en auto en Chile, de ida o de ida y vuelta, con ruta personalizada o rutas frecuentes MOP ${ANIO_PEAJES_VIAJE} (Viña del Mar, La Serena, Concepción, Pucón, Valdivia y Mendoza), calculando litros, combustible, peajes/TAG, costo por km y reparto entre pasajeros.`,
     calculationSteps: [
-      'Determina distancia y peajes desde la ruta precargada MOP 2026 (con horario normal o punta en Ruta 68) o desde los valores ingresados por el usuario.',
+      `Determina distancia y peajes desde la ruta precargada MOP ${ANIO_PEAJES_VIAJE} (con horario normal o punta en Ruta 68) o desde los valores ingresados por el usuario.`,
       'Distancia total = km del trayecto × 2 si es ida y vuelta.',
       'Litros = distancia total ÷ rendimiento (km/l); costo combustible = litros × precio por litro.',
       'Costo total = combustible + peajes/TAG (× 2 en ida y vuelta); divide por pasajeros y por kilómetro.',
     ],
     assumptions: [
-      'Rendimiento constante durante todo el trayecto y peajes referenciales MOP 2026 para categoría 1 (auto/camioneta).',
+      `Rendimiento constante durante todo el trayecto y peajes referenciales MOP ${ANIO_PEAJES_VIAJE} para categoría 1 (auto/camioneta).`,
       'El precio del combustible lo declara el usuario; los peajes y distancia del preset son siempre sobrescribibles.',
     ],
     limitations: [
@@ -848,16 +861,16 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     workedExample: {
       title: 'Ejemplo: Santiago → Viña del Mar (Ruta 68) con tres pasajeros',
       inputs: [
-        'Ruta: Santiago → Viña del Mar (120 km solo ida, peajes $5.400 horario normal)',
+        `Ruta: Santiago → Viña del Mar (120 km solo ida, peajes ${formatCLP(EJ_VIAJE_VINA.costoPeajes)} horario normal)`,
         'Rendimiento: 12 km/l',
-        'Precio: $1.300 por litro, 3 pasajeros',
+        `Precio: ${formatCLP(BENCINA_REFERENCIA.precio)} por litro, 3 pasajeros`,
       ],
       development: [
         'Litros: 120 ÷ 12 = 10 litros',
-        'Combustible: 10 × $1.300 = $13.000',
-        'Total: $13.000 + $5.400 = $18.400; por pasajero $6.133',
+        `Combustible: 10 × ${formatCLP(BENCINA_REFERENCIA.precio)} = ${formatCLP(EJ_VIAJE_VINA.costoCombustible)}`,
+        `Total: ${formatCLP(EJ_VIAJE_VINA.costoCombustible)} + ${formatCLP(EJ_VIAJE_VINA.costoPeajes)} = ${formatCLP(EJ_VIAJE_VINA.costoTotal)}; por pasajero ${formatCLP(EJ_VIAJE_VINA.costoPorPasajero)}`,
       ],
-      result: 'Costo estimado del viaje solo ida: $18.400 ($153 por km).',
+      result: `Costo estimado del viaje solo ida: ${formatCLP(EJ_VIAJE_VINA.costoTotal)} (${formatCLP(EJ_VIAJE_VINA.costoPorKm)} por km). Ida y vuelta es el doble: ${formatCLP(2 * EJ_VIAJE_VINA.costoTotal)}.`,
     },
   },
   'cuenta-luz': {
@@ -1191,10 +1204,10 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       title: 'Ejemplo: jornada parcial de 30 horas',
       inputs: ['Horas semanales: 30', 'Sueldo pactado: no informado'],
       development: [
-        'Jornada parcial (≤ 30 h): mínimo = $553.553 × 30 / 42',
-        'Mínimo legal proporcional = $395.395',
+        `Jornada parcial (≤ 30 h): mínimo = ${formatCLP(INGRESO_MINIMO.mensual)} × 30 / ${JORNADA_LEGAL.actual}`,
+        `Mínimo legal proporcional = ${formatCLP(EJ_PART_TIME_30.minimoLegal)}`,
       ],
-      result: 'Ingreso mínimo proporcional: $395.395; valor hora referencial $3.075.',
+      result: `Ingreso mínimo proporcional: ${formatCLP(EJ_PART_TIME_30.minimoLegal)}; valor hora referencial ${formatCLP(EJ_PART_TIME_30.valorHora)}.`,
     },
   },
   'subsidio-unificado-empleo': {
@@ -1496,7 +1509,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'La UF usada es la vigente al momento del cálculo; los montos reales varían con la UF.',
     ],
     limitations: [
-      'La postulación regular 2026 cerró el 07-08-2026 y la especial va del 08-09 al 08-10-2026: la estimación no equivale a postular.',
+      'Usa las reglas de los llamados de 2026, cerrados el 07-08-2026 (regular) y el 08-10-2026 (especial). El llamado 2027 puede cambiar montos y requisitos: la estimación no equivale a postular.',
       'El subsidio puede usarse de forma fragmentada en hasta 8 años; la duración mostrada asume meses consecutivos.',
     ],
     workedExample: {
@@ -2162,7 +2175,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   },
   'calculadora-transferencia-auto-usado': {
     summary:
-      'Calcula el costo total de transferir un vehículo usado en Chile en 2026: impuesto municipal del 1,5% sobre el mayor valor entre precio de venta y tasación fiscal SII (DL 3.063 art. 41 N° 7), inscripción RVM ($39.240) y contrato según modalidad.',
+      'Calcula el costo total de transferir un vehículo usado en Chile: impuesto municipal del 1,5% sobre el mayor valor entre precio de venta y tasación fiscal SII (DL 3.063 art. 41 N° 7), inscripción RVM ($39.240) y contrato según modalidad.',
     calculationSteps: [
       'Determina la base imponible = máx(precio de compraventa, tasación fiscal SII).',
       'Calcula impuesto municipal de transferencia = 1,5% × base imponible.',

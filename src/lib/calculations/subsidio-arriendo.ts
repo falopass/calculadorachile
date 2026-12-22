@@ -12,7 +12,7 @@ export interface SubsidioArriendoInput {
   modalidad: string;
   /** Arriendo mensual pactado (CLP). */
   arriendoMensual: number;
-  /** Comuna en Arica y Parinacota, Antofagasta, Atacama, RM, Aysén o Magallanes. */
+  /** Comuna en Arica y Parinacota, Tarapacá, Antofagasta, Atacama, RM, Aysén o Magallanes. */
   zonaNorteSurRM: boolean;
   /** Ingreso familiar mensual (CLP). */
   ingresoFamiliar: number;

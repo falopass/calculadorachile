@@ -94,8 +94,8 @@ function withLinks(parts: QuickAnswerPart[]): Pick<QuickAnswer, 'lead' | 'leadPa
 }
 
 // URLs oficiales verificadas
-const URL_BCN_LEY_20027 = 'https://www.bcn.cl/leychile/navegar?idNorma=240080';
-const URL_BCN_LEY_20634 = 'https://www.bcn.cl/leychile/navegar?idNorma=1044260';
+const URL_BCN_LEY_20027 = 'https://www.bcn.cl/leychile/navegar?idNorma=239034';
+const URL_BCN_LEY_20634 = 'https://www.bcn.cl/leychile/navegar?idNorma=1044419';
 const URL_INGRESA_REBAJA_10 =
   'https://portal.ingresa.cl/como-pagar/beneficios-del-pago-al-dia/cuotas-10-de-tu-renta';
 const URL_TGR_CAE =
@@ -373,7 +373,7 @@ export const CREDITO_CAE_METHODOLOGY_V2: CalculatorMethodology = {
 };
 
 export const CREDITO_CAE_SEO_OVERRIDE_V2: SeoOverridePatch = {
-  seoTitle: 'Simulador CAE 2026: cuota UF, rebaja 10% y prepago', // 50 chars
+  seoTitle: 'Simulador CAE 2027: cuota UF, rebaja 10% y prepago', // 50 chars
   seoDescription:
     'Simulador CAE en UF + 2% (Ley 20.634): calcula cuota futura, deuda vigente con calendario, rebaja al 10% de renta, prepago mínimo y aviso TGR.',
 };
@@ -399,7 +399,7 @@ export function buildCreditoCaeQuickAnswerV2(
   });
 
   return {
-    h1: 'Simulador CAE 2026: cuota en UF, rebaja al 10% y prepago',
+    h1: 'Simulador CAE 2027: cuota en UF, rebaja al 10% y prepago',
     ...withLinks([
       'El Crédito con Aval del Estado (CAE) opera en UF con tasa real fija de ',
       { text: 'UF + 2% anual (Ley 20.634)', href: URL_BCN_LEY_20634 },

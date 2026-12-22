@@ -20,7 +20,7 @@ async function cargarRuta({ params }: Props) {
     path: `/peajes-chile/${ruta.slug}`,
     title: `Peajes de Santiago a ${ruta.destino}`,
     description: ruta.recorrido,
-    vigencia: 'Tarifas 2026 para autos y camionetas',
+    vigencia: `Tarifas ${ruta.anio} para autos y camionetas`,
     fuentes: [MOP_PEAJES, { href: ruta.fuente, label: 'Tarifario del tramo' }],
     organismo: 'cada concesionaria',
     padres: [
@@ -83,9 +83,9 @@ export default async function RutaPage(props: Props) {
           </tfoot>
         </table>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed">
-          Tarifas de referencia 2026 para autos y camionetas. El escenario punta aplica en plazas
-          con tarifa diferenciada (como Ruta 68, accesos Ruta 5 Norte o F-90 durante salidas y
-          retornos masivos). No incluye pórticos urbanos de Santiago previos al enlace de salida.
+          Tarifas de referencia {ruta.anio} para autos y camionetas. El escenario punta aplica en
+          plazas con tarifa diferenciada (como Ruta 68, accesos Ruta 5 Norte o F-90 durante salidas
+          y retornos masivos). No incluye pórticos urbanos de Santiago previos al enlace de salida.
         </p>
       </section>
       <SimuladorRuta km={ruta.km} tarifas={ruta.plazas.map(({ tarifa }) => tarifa)} />

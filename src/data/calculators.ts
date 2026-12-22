@@ -20,9 +20,15 @@ import { topeGratificacion } from '@/lib/values/gratificacion-tope';
 import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liquido';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
+import {
+  ANIO_PEAJES_VIAJE,
+  BENCINA_REFERENCIA,
+  RUTAS_VIAJE_PRESET,
+  calculateCostoViaje,
+} from '@/lib/calculations/costo-viaje';
 import { RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
 import { contextoHonorarios, formatTasa, type AnioHonorarios } from '@/lib/values/honorarios-anio';
-import { IPC_PERIODOS, IPC_ULTIMO_MES } from '@/lib/values/ipc-serie';
+import { IPC_MES_HACE_12, IPC_PERIODOS, IPC_ULTIMO_MES } from '@/lib/values/ipc-serie';
 
 // E-026: cifras de indemnización generadas desde las constantes (nunca a mano).
 const IND = {
@@ -40,6 +46,15 @@ const IND = {
     }).indemnizacionTotal,
   ),
 };
+
+// Costo de viaje: FAQ derivada del módulo y de los peajes cargados en `values/peajes.ts`.
+const RUTA_VINA = RUTAS_VIAJE_PRESET['santiago-vina'];
+const VIAJE_VINA = calculateCostoViaje({
+  rutaPreset: 'santiago-vina',
+  rendimientoKmL: 12,
+  precioCombustible: BENCINA_REFERENCIA.precio,
+  idaYVuelta: true,
+});
 
 // E-014: FAQ del tope generada desde las constantes.
 const TOPE_GRATIFICACION = topeGratificacion();
@@ -883,7 +898,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'impuestos',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-03',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'SII',
@@ -892,11 +907,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         name: 'BCN — Ley Chile',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=825',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=6369',
         note: 'DL 825 de 1974, Ley de IVA',
       },
     ],
-    seoTitle: 'Calculadora IVA Chile 2026: neto y bruto al instante',
+    seoTitle: 'Calculadora IVA Chile 2027: neto y bruto al instante',
     seoDescription:
       'Agrega o quita el IVA del 19% en segundos. Ejemplo: $100.000 neto = $119.000 con IVA. Gratis, sin registro. Datos SII / DL 825.',
     keywords: [
@@ -904,7 +919,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'calculadora de IVA',
       'calcular IVA',
       'calculadora IVA chile',
-      'IVA Chile 2026',
+      'IVA Chile 2027',
       'agregar IVA',
       'quitar IVA',
       '19% IVA',
@@ -932,7 +947,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         options: [
           { value: 'agregar-iva', label: 'Agregar IVA 19% (neto → bruto)' },
           { value: 'quitar-iva', label: 'Quitar IVA 19% (bruto → neto)' },
-          { value: 'solo-iva', label: 'Solo IVA 19% (extraer impuesto del total)' },
+          { value: 'solo-iva', label: 'Solo IVA 19% (desde el neto)' },
         ],
         defaultValue: 'agregar-iva',
       },
@@ -945,9 +960,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     faq: [
       {
-        question: '¿Cuánto es el IVA en Chile 2026?',
+        question: '¿Cuánto es el IVA en Chile en 2027?',
         answer:
-          'El IVA general es 19% (DL 825). Hay exenciones y regímenes especiales (educación, salud, exportadores, etc.): esta calculadora usa la tasa general del 19%.',
+          'El IVA general es 19% (DL 825), la misma tasa de 2026. Hay exenciones y regímenes especiales (educación, salud, exportadores, etc.): esta calculadora usa la tasa general del 19%.',
       },
       {
         question: 'Ejemplo: $100.000 neto ¿cuánto es con IVA?',
@@ -965,7 +980,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Es lo mismo que retención de boleta de honorarios?',
-        answer: `No. El IVA 19% grava ventas/servicios afectos. La retención de boleta de honorarios 2026 (${tasaHonorarios(getRetencionHonorarios(2026))}) es otro régimen (Ley 21.133). Usa la calculadora de boleta de honorarios para ese caso.`,
+        answer: `No. El IVA 19% grava ventas/servicios afectos. La retención de boleta de honorarios 2027 (${tasaHonorarios(getRetencionHonorarios(2027))}) es otro régimen (Ley 21.133). Usa la calculadora de boleta de honorarios para ese caso.`,
       },
     ],
   },
@@ -1374,7 +1389,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-11-16',
+    lastReviewed: '2026-12-22',
     seoTitle: 'Valor hora de trabajo: calcula cuánto vale tu hora en Chile',
     seoDescription:
       'Calcula el valor de tu hora ordinaria, tu día y tu hora extra desde el sueldo mensual con la fórmula DT: sueldo ÷ 30 × 28 ÷ (jornada × 4).',
@@ -1587,7 +1602,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-11-25',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'DT — Feriado progresivo',
@@ -1657,7 +1672,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Para estimar el valor por día de feriado (sueldo ÷ 30) si los días se indemnizan.',
       },
     ],
-    seoTitle: 'Calculadora Feriado Progresivo 2026: días por antigüedad',
+    seoTitle: 'Calculadora Feriado Progresivo 2027: días por antigüedad',
     seoDescription:
       'Calcula tus días de feriado progresivo en Chile: tras 10 años trabajados sumas 1 día hábil por cada 3 años nuevos con tu empleador (art. 68).',
     faq: [
@@ -1912,14 +1927,14 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
   },
   {
     id: 'gratificacion-legal',
-    name: 'Gratificación Legal 2026',
+    name: 'Gratificación Legal',
     description:
       'Calcula tu gratificación legal según el Art. 50 del Código del Trabajo. Conoce el tope anual de 4.75 IMM y cómo afecta tu sueldo.',
     slug: 'calculadora-gratificacion-legal',
     category: 'beneficios',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-10-29',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'DT — gratificación del artículo 47',
@@ -1950,6 +1965,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     keywords: [
       'gratificación legal',
       'calculadora gratificación',
+      'tope de gratificación 2027',
       '25% remuneración',
       '4.75 IMM',
       'Art. 47 Código del Trabajo',
@@ -2341,7 +2357,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-13',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'INE — Índice de Precios al Consumidor (IPC)',
@@ -2362,6 +2378,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     keywords: [
       'reajuste arriendo',
       'calculo ipc arriendo',
+      'calcular ipc arriendo 2027',
+      'calculadora ipc arriendo',
       'aumento arriendo',
       'IPC arriendo',
       'UF arriendo',
@@ -2389,7 +2407,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         label: 'Mes del último reajuste (serie oficial INE)',
         type: 'select',
         required: false,
-        defaultValue: '2025-09',
+        defaultValue: IPC_MES_HACE_12,
         options: [{ value: '', label: 'Ingresar % de IPC manualmente' }, ...IPC_PERIODOS],
         tooltip:
           'Si eliges mes inicial y mes final, se aplica la variación exacta de la serie oficial del INE (base 2023 = 100) sin prorrateo lineal.',
@@ -3049,7 +3067,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-09-23',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'SII — Impuesto Territorial',
@@ -3061,17 +3079,29 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         url: 'https://www.sii.cl/ayudas/ayudas_por_servicios/2242-reajustes_exenciones-2468.html',
         note: 'Montos y tasas vigentes por semestre',
       },
+      {
+        name: 'SII — Exención de la vivienda principal, 65 años o más',
+        url: 'https://www.sii.cl/destacados/ley_reconstruccion/medidas_tributarias/impuesto_territorial/',
+        note: 'Ley 21.850: requisitos y declaración jurada',
+      },
+      {
+        name: 'SII — Circular N° 45 de 2026',
+        url: 'https://www.sii.cl/normativa_legislacion/circulares/2026/circu45.pdf',
+        note: 'Desde cuándo rige la exención según la fecha de la declaración',
+      },
     ],
-    seoTitle: 'Contribuciones 2026: calcula por avalúo fiscal',
+    seoTitle: 'Contribuciones 2027: calcula por avalúo fiscal',
     seoDescription:
-      'Estima tus contribuciones (impuesto territorial) 2026 según avalúo SII y destino. Cuotas abr/jun/sep/nov y exención UTM. Gratis.',
+      'Estima tus contribuciones 2027 (impuesto territorial) según el avalúo fiscal y el destino: exención habitacional, tasas del SII y las cuatro cuotas del año.',
     keywords: [
       'contribuciones',
       'impuesto territorial',
       'avalúo fiscal',
-      'contribuciones 2026',
-      'cuota contribuciones septiembre',
+      'contribuciones 2027',
+      'valor contribuciones 2027',
+      'cuota contribuciones abril 2027',
       'exención contribuciones',
+      'exención contribuciones 65 años',
       'impuesto bienes raíces Chile',
     ],
     inputs: [
@@ -3110,12 +3140,17 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuándo se pagan las 4 cuotas?',
         answer:
-          'El calendario habitual de pago es en cuatro cuotas (abril, junio, septiembre y noviembre). La calculadora muestra el monto de una cuota (anual ÷ 4) y también el semestre (anual ÷ 2). Fechas exactas y recargos: TGR / SII del año.',
+          'En 2027 vencen el viernes 30 de abril, el miércoles 30 de junio, el jueves 30 de septiembre y el martes 30 de noviembre. La calculadora muestra el monto de una cuota (anual ÷ 4) y también el semestre (anual ÷ 2). El monto oficial es el del cupón de la TGR.',
       },
       {
         question: '¿Hay exención de contribuciones?',
         answer:
-          'Sí, para uso habitacional: si el avalúo fiscal no supera la exención vigente del semestre (se reajusta por IPC cada 1 de enero y 1 de julio), no se pagan contribuciones. La herramienta muestra la exención vigente aplicada. No modela la alza gradual post-reavalúo ni otras exenciones como la rebaja para adultos mayores.',
+          'Sí, para uso habitacional: si el avalúo fiscal no supera la exención vigente del semestre (se reajusta por IPC cada 1 de enero y 1 de julio), no se pagan contribuciones. La herramienta muestra la exención vigente aplicada. No modela el alza gradual posterior a un reavalúo ni los beneficios para personas mayores, que dependen de la edad y del uso de la vivienda.',
+      },
+      {
+        question: '¿Las personas de 65 años o más pagan contribuciones en 2027?',
+        answer:
+          'Su vivienda principal puede quedar 100% exenta desde el 1 de enero de 2027 (Ley 21.850), pero no es automático: hay que presentar una declaración jurada en el SII, una sola vez, y estar al día en las contribuciones del año anterior y en el aseo municipal. Quienes la presentaron hasta el 31 de diciembre de 2026 quedan exentos en 2027; si se presenta durante 2027, la exención rige desde el 1 de enero de 2028.',
       },
       {
         question: '¿Dónde veo mi avalúo fiscal?',
@@ -3131,14 +3166,14 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
   },
   {
     id: 'costo-notaria',
-    name: 'Costos de Notaría en Chile 2026',
+    name: 'Costos de Notaría en Chile 2027',
     description:
       'Calcula el costo oficial (Decreto Exento N° 587) y el valor real en notarías de Chile para traspaso de vehículo, finiquito, compraventa de casa, arriendo, viaje de menor y 20 trámites.',
     slug: 'calculadora-costo-notaria',
     category: 'vivienda',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-12-14',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'BCN — Decreto Exento N° 587 (1998)',
@@ -3156,7 +3191,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         note: 'Modernización de notarios y publicidad obligatoria de aranceles (Art. 401 bis COT)',
       },
       {
-        name: 'ChileAtiende — Transferencia de vehículos (2026)',
+        name: 'ChileAtiende — Transferencia de vehículos',
         url: 'https://www.chileatiende.gob.cl/fichas/3409-transferencia-de-dominio-de-vehiculos-motorizados',
         note: 'Arancel Registro Civil $39.240 (D.E. 690/2026) + impuesto municipal 1,5%',
       },
@@ -3173,7 +3208,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     keywords: [
       'costo notaría Chile',
-      'arancel notarios Chile 2026',
+      'arancel notarios Chile 2027',
+      'valores notariales 2027',
       'traspaso vehículo notaría',
       'firmar finiquito notaría',
       'compraventa casa notaría',
@@ -3211,7 +3247,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'visita_domicilio', label: 'Salida de notario a domicilio' },
         ],
         tooltip:
-          'Elige el trámite para ver tanto el arancel oficial máximo (Decreto 587) como el rango real cobrado en notarías de Chile en 2026.',
+          'Elige el trámite para ver tanto el arancel oficial máximo (Decreto 587) como el rango que cobran las notarías de Chile (listados publicados en 2026).',
       },
       {
         id: 'valorPropiedad',
@@ -3347,7 +3383,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     faq: [
       {
-        question: '¿Cuánto cuesta transferir un auto en notaría en Chile en 2026?',
+        question: '¿Cuánto cuesta transferir un auto en notaría en Chile en 2027?',
         answer:
           'Debes sumar 4 ítems: 1) impuesto municipal del 1,5% sobre el mayor valor entre el precio y la tasación fiscal SII (DL 3.063 art. 41 N° 7); 2) inscripción en el Registro Civil ($39.240 vigente desde abril 2026, Decreto Exento N° 690); 3) certificados oficiales (CAV $1.560 + multas $1.430); y 4) honorarios de la notaría (arancel oficial máximo Decreto 587: $10.000, aunque en la práctica cobran $20.000–$60.000). Si lo haces directo en el Registro Civil solo pagas $9.610 de declaración consensual en vez del honorario notarial.',
       },
@@ -3641,7 +3677,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'empresas',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'SII — capital propio para patente',
@@ -3651,20 +3687,20 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'BCN — Ley de Rentas Municipales',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=18967',
-        note: 'DL 3.063 y reglas de patente municipal',
+        note: 'DL 3.063: tasa y topes (art. 24), período y cuotas (art. 29)',
       },
     ],
-    seoTitle: 'Patente Comercial 2026: ¿cuánto pagar? Calcula aquí',
+    seoTitle: 'Patente comercial 2027: ¿cuánto pagar? Calcula aquí',
     seoDescription:
-      'Calcula tu patente comercial 2026 con capital propio tributario y tasa de tu comuna. Desde 1 UTM hasta 8.000 UTM. Pago anual, opción 2 cuotas. Gratis.',
+      'Calcula tu patente comercial con capital propio tributario y tasa de tu comuna. Desde 1 UTM hasta 8.000 UTM al año, al contado o en 2 cuotas. Gratis.',
     keywords: [
       'patente comercial',
       'patente municipal',
       'valor patente comercial',
       'cálculo patente comercial',
       'cálculo patente municipal',
-      'valor patente municipal 2026',
-      'cuando se pagan las patentes comerciales 2026',
+      'valor patente municipal 2027',
+      'cuando se pagan las patentes comerciales 2027',
       'capital propio tributario patente',
       'costo patente Chile',
       'tasa municipal',
@@ -3678,7 +3714,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         tooltip:
-          'Capital propio declarado al SII (patrimonio inicial ajustado por corrección monetica). No es lo mismo que capital social ni patrimonio neto.',
+          'Capital propio declarado al SII (patrimonio inicial ajustado por corrección monetaria). No es lo mismo que capital social ni patrimonio neto.',
       },
       {
         id: 'actividad',
@@ -3712,7 +3748,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuánto vale una patente comercial en Chile?',
         answer:
-          'La patente comercial se calcula como un porcentaje del capital propio tributario (0,25% a 0,5% según comuna), con un mínimo de 1 UTM y máximo de 8.000 UTM anuales. Para un capital de $10.000.000 en Santiago (0,5%), la patente anual es $50.000. El valor exacto depende de la comuna donde opera el negocio y del tipo de actividad.',
+          'La patente comercial se calcula como un porcentaje del capital propio tributario (0,25% a 0,5% según comuna), con un mínimo de 1 UTM y máximo de 8.000 UTM anuales. Para un capital de $30.000.000 con tasa de 0,5%, la patente anual es $150.000. Con $10.000.000 el 0,5% daría $50.000, menos que 1 UTM, así que se paga el mínimo de 1 UTM. La tasa exacta la fija la municipalidad donde opera el negocio.',
       },
       {
         question: '¿Cómo se calcula la patente municipal?',
@@ -3722,7 +3758,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuándo se paga la patente comercial?',
         answer:
-          'La patente se paga anualmente en dos cuotas: 31 de enero (primer semestre) y 31 de julio (segundo semestre). El pago se hace en la municipalidad donde funciona el negocio. Si inicias actividades a mitad de período, pagas proporcional por los meses restantes.',
+          'Se paga al contado o en dos cuotas iguales, dentro de julio y dentro de enero, en la municipalidad donde funciona el negocio (artículo 29 de la Ley de Rentas Municipales). El período va del 1 de julio al 30 de junio. En enero de 2027 vence la segunda cuota del período julio 2026–junio 2027 y en julio de 2027 parte el período siguiente. Si tu negocio se estableció después del 31 de diciembre, pagas el 50% de la patente de ese período.',
       },
       {
         question: '¿Qué es el capital propio tributario de la patente?',
@@ -4210,7 +4246,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'educacion',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-12-03',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'Comisión Ingresa — Rebaja de cuotas al 10%',
@@ -4224,21 +4260,26 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         name: 'BCN — Ley 20.027',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=240080',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=239034',
         note: 'Ley del CAE, garantía 90% y prepago desde 10% del capital',
       },
       {
         name: 'BCN — Ley 20.634',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1044260',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1044419',
         note: 'Tasa real UF + 2% anual y tope de cuota 10% de la renta bruta',
       },
+      {
+        name: 'Comisión Ingresa — Fechas del proceso CAE 2027',
+        url: 'https://portal.ingresa.cl/como-postular/fechas-de-postulacion',
+        note: 'Postulación, preselección y resultados del proceso 2027',
+      },
     ],
-    seoTitle: 'Simulador CAE 2026: cuota UF, 10% y prepago',
+    seoTitle: 'Simulador CAE 2027: cuota UF, 10% y prepago',
     seoDescription:
       'Simula tu CAE en UF + 2%: futuro estudiante, deuda vigente con amortización, rebaja al 10% de renta (Ley 20.634), prepago y aviso TGR.',
     keywords: [
       'calculadora CAE',
-      'simulador CAE 2026',
+      'simulador CAE 2027',
       'cuota CAE',
       'crédito aval estado',
       'dividendo CAE',
@@ -4415,7 +4456,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Por qué mi cuota en Ingresa puede ser distinta al PMT?',
         answer:
-          'Porque pueden aplicar tope por ingreso (referencia 10% del bruto en regímenes de la Ley 21.605), diferidos, reprogramaciones o subsidios. El PMT es el “dividendo teórico” del capital; la cuota contractual la define Ingresa/acreedor.',
+          'Porque pueden aplicar la rebaja al 10% de tu renta bruta (Ley 20.634), diferidos, reprogramaciones o subsidios. El PMT es el “dividendo teórico” del capital; la cuota contractual la define Ingresa/acreedor.',
       },
       {
         question: '¿Qué pasa si dejo de pagar el CAE? ¿Me embarga la TGR?',
@@ -4426,6 +4467,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         question: '¿Ingresos sobre $5 millones: sin convenio?',
         answer:
           'Según comunicados TGR de abril 2026, el cobro a morosos con ingresos mensuales superiores a $5 millones se orientó a acciones más directas, sin acceso a los convenios pensados para ingresos menores. Las reglas exactas y actualizaciones: TGR.',
+      },
+      {
+        question: '¿Cuándo se sabe quién obtuvo el CAE 2027?',
+        answer:
+          'La postulación cerró el 5 de noviembre de 2026. Según Ingresa, la nómina de preseleccionados se publica el 14 de enero de 2027 y la de seleccionados, el 11 de marzo de 2027. Estar preseleccionado no asegura el crédito: debes matricularte en una institución que participe en el sistema.',
       },
       {
         question: '¿Es lo mismo que el FES?',
@@ -4453,7 +4499,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vehiculos',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-12-13',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'SERNAC — Carga Anual Equivalente',
@@ -4465,8 +4511,13 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         url: 'https://www.cmfchile.cl/transparencia/documentos/Decreto_1512_Creditos_Universales_201511.pdf',
         note: 'Precio y cálculo de la CAE en créditos de consumo',
       },
+      {
+        name: 'CMF — Tasa de interés corriente y máxima convencional',
+        url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/15/44624/01/2918444.pdf',
+        note: 'Certificado 12/2026: máximo 30,03% anual entre 200 y 5.000 UF, en pesos a 90 días o más',
+      },
     ],
-    seoTitle: 'Crédito Automotriz 2026: simula cuota y pie',
+    seoTitle: 'Crédito automotriz 2027: simula cuota y pie',
     seoDescription:
       'Simula cuota de auto en Chile: pie %, tasa, plazo, intereses y CAE aproximada. Compara antes de firmar. Gratis.',
     keywords: [
@@ -4475,7 +4526,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'cuota auto chile',
       'pie auto',
       'CAE crédito automotriz',
-      'tasa crédito auto 2026',
+      'tasa crédito auto 2027',
     ],
     inputs: [
       {
@@ -4507,7 +4558,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         max: 40,
         defaultValue: 12,
         tooltip:
-          'Usa la tasa de la cotización del banco/financiera. En 2026 los rangos de mercado suelen ser de un dígito a teen según perfil; no hay tasa única.',
+          'Usa la tasa anual que aparece en tu cotización. Si te la dan mensual, multiplícala por 12. No hay una tasa única: depende de tu perfil, del plazo y de si el auto es nuevo o usado.',
       },
       {
         id: 'plazoMeses',
@@ -4556,6 +4607,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         question: '¿Qué tasa debo poner?',
         answer:
           'La de tu cotización formal. Las tasas de mercado varían por perfil, nuevo/usado y plazo; no inventes un “promedio nacional” como oferta.',
+      },
+      {
+        question: '¿Cuál es la tasa máxima que me pueden cobrar?',
+        answer:
+          'La tasa máxima convencional que publica la CMF cada mes. Desde el 15 de diciembre de 2026 es 30,03% anual para créditos en pesos de más de 200 y hasta 5.000 UF a 90 días o más, y 34,02% entre 50 y 200 UF. Es un techo legal, no una tasa de referencia: compara ofertas por su CAE.',
       },
       {
         question: '¿SOAP y seguro del crédito son lo mismo?',
@@ -5048,10 +5104,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vehiculos',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-01',
-    seoTitle: 'Costo de viaje en auto: bencina y peajes',
-    seoDescription:
-      'Calcula bencina y peajes de tu viaje en auto por Chile con rutas precargadas MOP 2026 (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza).',
+    lastReviewed: '2026-12-22',
+    seoTitle: 'Costo de viaje en auto ida y vuelta: bencina y peajes',
+    seoDescription: `Calcula bencina y peajes de tu viaje en auto por Chile, de ida o ida y vuelta, con rutas precargadas MOP ${ANIO_PEAJES_VIAJE} (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza).`,
     sources: [
       {
         name: 'CNE — estadísticas de hidrocarburos',
@@ -5059,9 +5114,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         note: 'No existe un precio oficial único en bomba; consulta precios promedio en /valor-bencina-hoy e ingresa el valor de tu estación',
       },
       {
-        name: 'MOP — peajes y pórticos de concesiones 2026',
+        name: `MOP — peajes y pórticos de concesiones ${ANIO_PEAJES_VIAJE}`,
         url: 'https://concesiones.mop.gob.cl/peajes-y-porticos/',
-        note: 'Peajes referenciales 2026 de rutas precargadas (auto/camioneta categoría 1), sobrescribibles manualmente',
+        note: `Peajes referenciales ${ANIO_PEAJES_VIAJE} de rutas precargadas (auto/camioneta categoría 1), sobrescribibles manualmente`,
       },
       {
         name: 'MOP Vialidad — distancias entre ciudades',
@@ -5071,6 +5126,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     keywords: [
       'costo viaje en auto',
+      'calcular costo viaje en auto ida y vuelta',
       'calcular bencina viaje',
       'cuánto gasto en bencina',
       'peajes santiago viña del mar',
@@ -5100,8 +5156,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
             label: 'Santiago → Mendoza (Ruta 57 / Los Libertadores · 354 km)',
           },
         ],
-        tooltip:
-          'Precarga distancia MOP Vialidad y peajes troncales referenciales 2026. Puedes sobrescribir distancia o peajes en cualquier momento.',
+        tooltip: `Precarga distancia MOP Vialidad y peajes troncales referenciales ${ANIO_PEAJES_VIAJE}. Puedes sobrescribir distancia o peajes en cualquier momento.`,
       },
       {
         id: 'horarioPeaje',
@@ -5111,11 +5166,16 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: 'normal',
         visibleWhen: { inputId: 'rutaPreset', value: 'santiago-vina' },
         options: [
-          { value: 'normal', label: 'Horario normal ($5.400 ida · Lo Prado + Zapata)' },
-          { value: 'punta', label: 'Horario punta ($8.000 ida · viernes/domingo/festivos)' },
+          {
+            value: 'normal',
+            label: `Horario normal (${formatCLP(RUTA_VINA.peajesNormalCLP)} ida · Lo Prado + Zapata)`,
+          },
+          {
+            value: 'punta',
+            label: `Horario punta (${formatCLP(RUTA_VINA.peajesPuntaCLP)} ida · viernes/domingo/festivos)`,
+          },
         ],
-        tooltip:
-          'Aplica a los peajes troncales Lo Prado y Zapata de Ruta 68 (tarifario MOP 2026 categoría 1).',
+        tooltip: `Aplica a los peajes troncales Lo Prado y Zapata de Ruta 68 (tarifario MOP ${RUTA_VINA.anioPeajes} categoría 1).`,
       },
       {
         id: 'distanciaKm',
@@ -5144,11 +5204,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         label: 'Precio del combustible por litro',
         type: 'number',
         unit: 'CLP',
-        placeholder: 'Ej. $1.300 (precio de tu bencinera)',
+        placeholder: 'Ej. $1.500 (precio de tu bencinera)',
         required: true,
         min: 0,
         tooltip:
-          'Los precios cambian cada semana según ENAP/MEPCO y por estación. Revisa promedios en /valor-bencina-hoy e ingresa el valor de tu bomba.',
+          'Los precios cambian según el ciclo ENAP/MEPCO y por estación. Revisa promedios en /valor-bencina-hoy e ingresa el valor de tu bomba.',
       },
       {
         id: 'peajes',
@@ -5186,7 +5246,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cómo calculo cuánta bencina gasto en un viaje?',
         answer:
-          'Divide los kilómetros por el rendimiento de tu auto para obtener los litros y multiplícalos por el precio por litro. Ejemplo: 450 km ÷ 12,5 km/l = 36 litros; a $1.300 por litro son $46.800.',
+          'Divide los kilómetros por el rendimiento de tu auto para obtener los litros y multiplícalos por el precio por litro. Ejemplo: 450 km ÷ 12,5 km/l = 36 litros; a $1.500 por litro son $54.000.',
+      },
+      {
+        question: '¿Cuánto cuesta ir y volver de Santiago a Viña del Mar en auto?',
+        answer: `Unos ${formatCLP(VIAJE_VINA.costoTotal)}: ${formatCLP(VIAJE_VINA.costoCombustible)} en bencina (240 km a 12 km por litro) y ${formatCLP(VIAJE_VINA.costoPeajes)} en los cuatro pasos por Lo Prado y Zapata en horario normal, con tarifas ${RUTA_VINA.anioPeajes}. En horario punta los peajes suben a ${formatCLP(2 * RUTA_VINA.peajesPuntaCLP)} ida y vuelta. La bencina está calculada a ${formatCLP(BENCINA_REFERENCIA.precio)} por litro, el promedio de la 93 en la Región Metropolitana según la CNE al ${BENCINA_REFERENCIA.fecha}.`,
       },
       {
         question: '¿Por qué tengo que ingresar el precio de la bencina?',
@@ -5196,7 +5260,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cómo divido el costo del viaje entre pasajeros?',
         answer:
-          'La calculadora divide el costo total (combustible más peajes) por el número de pasajeros, incluido el conductor. Con $58.800 entre 3 personas, cada una paga $19.600.',
+          'La calculadora divide el costo total (combustible más peajes) por el número de pasajeros, incluido el conductor. Con $66.000 entre 3 personas, cada una paga $22.000.',
       },
       {
         question: '¿Cuánto cuesta viajar en vacaciones o Fiestas Patrias?',
@@ -6976,7 +7040,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-11-24',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'ChileAtiende — Seguro de Cesantía',
@@ -7021,6 +7085,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'afc pagos',
       'cuenta individual cesantía',
       'cuánto paga el seguro de cesantía',
+      'simulador afc',
+      'simular seguro de cesantía 2027',
     ],
     inputs: [
       {
@@ -7097,7 +7163,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Déjalo en 0 si no lo sabes: la calculadora estimará el primer pago o el esquema del Fondo Solidario.',
       },
     ],
-    seoTitle: 'Simular seguro de cesantía 2026: pagos CIC y FCS',
+    seoTitle: 'Simular seguro de cesantía 2027: pagos CIC y FCS',
     seoDescription:
       'Simula cuánto te paga el seguro de cesantía: CIC hasta 13 cuotas (70% inicial) y Fondo Solidario con mínimos y máximos vigentes.',
     faq: [
@@ -7119,7 +7185,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuáles son los montos del Fondo Solidario?',
         answer:
-          'Contrato indefinido: 70/60/45/40/35% del promedio, con mínimos de $301.201 a $150.602 y máximos de $1.004.003 a $502.002. Plazo fijo u obra: 60/40/35/30/30%, con mínimos de $258.161 a $129.085 y máximos de $860.574 a $430.288. Valores vigentes hasta el 28-02-2027.',
+          'Contrato indefinido: 70/60/45/40/35% del promedio, con mínimos de $301.201 a $150.602 y máximos de $1.004.003 a $502.002. Plazo fijo u obra: 60/40/35/30/30%, con mínimos de $258.161 a $129.085 y máximos de $860.574 a $430.288. Valores vigentes hasta el 28-02-2027; después se actualizan.',
       },
       {
         question: '¿Puede haber más de 5 pagos del Fondo Solidario?',
@@ -7306,7 +7372,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-10-29',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'SUSESO — Subsidio por incapacidad laboral',
@@ -7372,14 +7438,24 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       { label: 'Licencia de 5 días', values: { diasLicencia: 5 } },
       { label: 'Licencia de 7 días', values: { diasLicencia: 7 } },
     ],
-    seoTitle: 'Licencia Médica 2026: calcula el subsidio por tus días',
+    seoTitle: 'Licencia Médica 2027: calcula el subsidio por tus días',
     seoDescription:
       'Calcula el subsidio de licencia médica: monto diario desde la remuneración neta con mínimo legal y pago desde el 1° o 4° día.',
     faq: [
       {
+        question: '¿Si tengo 3 días de licencia médica cuántos me pagan?',
+        answer:
+          'Ninguno, si es una licencia aislada de origen común: los 3 días caen en el período de carencia. Tu empleador solo los paga si lo dice tu contrato, un convenio colectivo o un fallo arbitral.',
+      },
+      {
         question: '¿Si tengo 5 días de licencia médica cuántos me pagan?',
         answer:
           'Si es una licencia aislada de origen común, con 5 días te pagan 2 días: los 3 primeros días son de carencia y el subsidio corre desde el 4.º día, salvo que la licencia total dure 11 días o más.',
+      },
+      {
+        question: '¿Si tengo 6 días de licencia médica cuántos me pagan?',
+        answer:
+          'Si es una licencia aislada de origen común, con 6 días te pagan 3 días: se descuentan los 3 primeros por carencia y el subsidio cubre del 4.º al 6.º día.',
       },
       {
         question: '¿Si tengo 7 días de licencia médica cuántos me pagan?',
@@ -7395,6 +7471,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         question: '¿Si tengo 10 días de licencia médica cuántos me pagan?',
         answer:
           'Si es una licencia aislada de origen común, con 10 días te pagan 7 días. En licencias de 10 días o menos hay 3 días de carencia; si la licencia llega a 11 días o más, se pagan todos desde el día 1.',
+      },
+      {
+        question: '¿Si tengo 15 días de licencia médica cuántos me pagan?',
+        answer:
+          'Los 15 días. Cuando la licencia dura 11 días o más no hay carencia y el subsidio se paga desde el primer día.',
       },
       {
         question: '¿Cómo se calcula el monto diario de la licencia?',
@@ -7432,7 +7513,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-10-29',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'Dirección del Trabajo — Jornada parcial e ingreso mínimo',
@@ -7490,7 +7571,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       text: 'Calcular cuánto me queda líquido',
       href: '/calculadoras/calculadora-sueldo-liquido',
     },
-    seoTitle: 'Sueldo Part-Time 2026: mínimo legal según horas semanales',
+    seoTitle: 'Sueldo part time en Chile: mínimo legal según tus horas',
     seoDescription:
       'Calcula el sueldo mínimo para jornada parcial en Chile: proporcional hasta 30 h semanales e íntegro en jornada intermedia.',
     faq: [
@@ -8975,7 +9056,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'ChileAtiende — Subsidio de arriendo de vivienda',
@@ -8985,7 +9066,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'MINVU — Subsidio arriendo personas mayores y con discapacidad 2026',
         url: 'https://www.minvu.gob.cl/postulacion/subsidio-de-arriendo-para-personas-mayores-y-personas-con-discapacidad-llamado-de-2026/',
-        note: 'Llamado especial (Res. Ex. N°808): 213 UF, postulación 08-09 al 08-10-2026',
+        note: 'Llamado especial (Res. Ex. N°808): 213 UF, postulación cerrada el 08-10-2026',
+      },
+      {
+        name: 'MINVU — Llamado regular subsidio de arriendo 2026',
+        url: 'https://www.minvu.gob.cl/postulacion/llamado-regular-subsidio-de-arriendo-2026',
+        note: 'Regiones con tope de 13 UF y 4,9 UF, montos y postulación del 07-07 al 07-08-2026',
       },
     ],
     keywords: [
@@ -8994,7 +9080,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'subsidio arriendo minvu',
       '170 uf arriendo',
       'subsidio arriendo adultos mayores',
-      'aporte arriendo 2026',
+      'subsidio de arriendo 2027',
+      'postulación subsidio arriendo 2027',
     ],
     inputs: [
       {
@@ -9004,10 +9091,10 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         defaultValue: 'regular',
         options: [
-          { value: 'regular', label: 'Regular (postulación cerrada el 07-08-2026)' },
+          { value: 'regular', label: 'Regular (último llamado: julio-agosto de 2026)' },
           {
             value: 'especial-pm-pcd',
-            label: 'Especial personas mayores o con discapacidad (08-09 al 08-10-2026)',
+            label: 'Especial personas mayores o con discapacidad (último: sept.-oct. de 2026)',
           },
         ],
       },
@@ -9020,12 +9107,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         tooltip:
-          'Llamado regular: máximo 11 UF, o 13 UF en Arica y Parinacota, Antofagasta, Atacama, RM, Aysén y Magallanes.',
+          'Llamado regular: máximo 11 UF, o 13 UF en Arica y Parinacota, Tarapacá, Antofagasta, Atacama, RM, Aysén y Magallanes.',
       },
       {
         id: 'zonaNorteSurRM',
         label:
-          '¿La vivienda está en Arica y Parinacota, Antofagasta, Atacama, RM, Aysén o Magallanes?',
+          '¿La vivienda está en Arica y Parinacota, Tarapacá, Antofagasta, Atacama, RM, Aysén o Magallanes?',
         type: 'boolean',
         required: false,
         defaultValue: false,
@@ -9060,10 +9147,15 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         defaultValue: false,
       },
     ],
-    seoTitle: 'Subsidio de Arriendo 2026: calcula el aporte mensual en UF',
+    seoTitle: 'Subsidio de arriendo 2027: monto, requisitos y fechas',
     seoDescription:
       'Estima el subsidio de arriendo: 170 UF del llamado regular (tope 4,2 UF/mes) o 213 UF del especial PM/PcD con cobertura hasta 90%.',
     faq: [
+      {
+        question: '¿Cuándo se postula al subsidio de arriendo 2027?',
+        answer:
+          'El MINVU todavía no publica las fechas de 2027 (revisado el 22-12-2026). En 2026 el llamado regular recibió postulaciones del 7 de julio al 7 de agosto y el especial para personas mayores y con discapacidad, del 8 de septiembre al 8 de octubre. Ambos están cerrados. Esta calculadora usa las reglas de 2026 hasta que se publique el nuevo llamado.',
+      },
       {
         question: '¿Cuánto entrega el subsidio de arriendo regular?',
         answer:
@@ -9072,7 +9164,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué cambia en algunas regiones?',
         answer:
-          'En todas las comunas de Arica y Parinacota, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes el arriendo máximo sube a 13 UF y el aporte mensual del llamado regular a 4,9 UF.',
+          'En todas las comunas de Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes el arriendo máximo sube a 13 UF y el aporte mensual del llamado regular a 4,9 UF.',
       },
       {
         question: '¿Qué requisitos de ingreso y RSH se piden?',
@@ -9082,12 +9174,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué es el llamado especial para personas mayores y con discapacidad?',
         answer:
-          'Entrega un subsidio único de 213 UF distribuido mensualmente, con cobertura de hasta el 90% del arriendo y sin exigir ahorro mínimo. Aplica a personas sobre 60 años (o que los cumplan en el año) o personas con discapacidad de 18 o más inscritas en el RND. La postulación va del 08-09 al 08-10-2026.',
+          'Entrega un subsidio único de 213 UF distribuido mensualmente, con cobertura de hasta el 90% del arriendo y sin exigir ahorro mínimo. Aplica a personas sobre 60 años (o que los cumplan en el año) o personas con discapacidad de 18 o más inscritas en el RND. El último llamado cerró el 08-10-2026.',
       },
       {
-        question: '¿Aún se puede postular?',
+        question: '¿Qué puedo preparar antes del próximo llamado?',
         answer:
-          'La postulación del llamado regular 2026 finalizó el 07-08-2026. El llamado especial para personas mayores y con discapacidad postula del 08-09 al 08-10-2026. Esta calculadora estima el beneficio, no reemplaza la postulación oficial.',
+          'Según las reglas de 2026: inscripción y datos al día en el Registro Social de Hogares (hasta el 70%), al menos 4 UF en una cuenta de ahorro para la vivienda si postulas al llamado regular, ingresos familiares dentro del rango y, para el especial, 60 años o inscripción en el Registro Nacional de la Discapacidad. No necesitas tener elegida la vivienda para simular el aporte.',
       },
     ],
   },
@@ -10149,14 +10241,14 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
   },
   {
     id: 'sueldo-docente',
-    name: 'Sueldo Docente 2026 (Carrera Docente)',
+    name: 'Sueldo Docente (Carrera Docente)',
     description:
       'Estima la liquidación mensual de un profesional de la educación en Carrera Docente: RBMN por nivel de enseñanza, asignación de experiencia por bienios, asignación de tramo, BRP por título y mención, y la asignación por alumnos prioritarios, con AFP, salud, cesantía e impuesto.',
     slug: 'calculadora-sueldo-docente',
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-11-22',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'Dirección del Trabajo — Hora cronológica docente',
@@ -10181,13 +10273,14 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     keywords: [
       'sueldo docente',
-      'simulador sueldo docente 2026 chile',
+      'simulador sueldo carrera docente 2027',
+      'valor hora docente 2027',
       'calculadora sueldo profesor',
       'carrera docente',
       'RBMN',
       'asignación de tramo',
       'BRP docente',
-      'aumento de sueldo docente 2026',
+      'reajuste sueldo docente 2027',
       'cuánto gana un profesor en chile',
     ],
     inputs: [
@@ -10336,10 +10429,15 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         tooltip: 'Indefinido: 0,6% de cesantía a tu cargo. Plazo fijo: 0% trabajador.',
       },
     ],
-    seoTitle: 'Calculadora sueldo docente 2026: Carrera Docente',
+    seoTitle: 'Sueldo docente 2027: simulador y valor hora por nivel',
     seoDescription:
-      'Simula tu sueldo docente en Chile: RBMN, bienios, tramo, BRP y asignación por alumnos prioritarios con valores oficiales jun-2026, más AFP, salud e impuesto.',
+      'Valor hora docente: $19.992 en básica y $21.034 en media. Simula tu sueldo líquido con bienios, tramo, BRP y alumnos prioritarios de Carrera Docente.',
     faq: [
+      {
+        question: '¿Cuánto vale la hora docente en 2027?',
+        answer:
+          'Rigen $19.992 para prebásica, básica y especial, y $21.034 para media, desde el 1 de junio de 2026 (Dirección del Trabajo). La hora docente sube en la misma fecha y porcentaje que los sueldos del sector público, y al 22 de diciembre de 2026 la nueva ley de reajuste aún no se publica.',
+      },
       {
         question: '¿Cómo se calcula el sueldo base docente (RBMN)?',
         answer:
@@ -10351,7 +10449,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Cada bienio (dos años de servicio) suma un porcentaje sobre la RBMN: 3,38% el primero y 3,33% cada uno adicional, con tope de 50% al llegar a 15 bienios (30 años). La asignación de tramo repite el mismo porcentaje como componente de experiencia.',
       },
       {
-        question: '¿Cuánto paga la BRP en 2026?',
+        question: '¿Cuánto paga la BRP?',
         answer:
           'La Bonificación de Reconocimiento Profesional paga hasta $351.263 mensuales por título profesional y $117.091 por mención, a 30 o más horas semanales; con menos horas es proporcional (valores desde junio de 2026).',
       },
@@ -11107,13 +11205,13 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'calculadora-transferencia-auto-usado',
     name: 'Calculadora de Transferencia de Auto Usado',
     description:
-      'Estima el costo total de transferir un vehículo usado en Chile en 2026: impuesto municipal del 1,5% sobre el mayor valor entre precio y tasación SII, arancel de inscripción Registro Civil ($39.240) y contrato.',
+      'Estima el costo total de transferir un vehículo usado en Chile en 2027: impuesto municipal del 1,5% sobre el mayor valor entre precio y tasación SII, arancel de inscripción Registro Civil ($39.240) y contrato.',
     slug: 'calculadora-transferencia-auto-usado',
     category: 'vehiculos',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-01',
-    seoTitle: 'Transferencia de auto usado 2026: 1,5% y arancel',
+    lastReviewed: '2026-12-22',
+    seoTitle: 'Transferencia de auto usado 2027: 1,5% y arancel',
     seoDescription:
       'Calcula el impuesto de transferencia 1,5% (DL 3.063), arancel de inscripción $39.240 y declaración consensual $9.610 (D.E. 690/2026) o notaría en Chile.',
     sources: [
@@ -11135,14 +11233,14 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'SII — Tasación fiscal de vehículos 2026',
         url: 'https://www.sii.cl/destacados/tasacion_vehiculos/2026/',
-        note: 'Consulta oficial de la tasación fiscal vigente del vehículo',
+        note: 'Tasación fiscal vigente; el SII fija la de 2027 en enero',
       },
     ],
     keywords: [
       'calculadora transferencia auto usado',
       'cuanto cuesta transferir un auto en chile',
       'impuesto 1,5 transferencia vehiculo',
-      'arancel registro civil transferencia auto 2026',
+      'arancel registro civil transferencia auto 2027',
       'transferencia vehiculo notaria vs registro civil',
     ],
     inputs: [
@@ -11215,9 +11313,14 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           'Según el artículo 41 N° 7 del DL 3.063 (Ley de Rentas Municipales), el impuesto de 1,5% se aplica sobre el mayor valor entre el precio de compraventa declarado y la tasación fiscal vigente del SII.',
       },
       {
-        question: '¿Cuánto cobra el Registro Civil por transferir un auto usado en 2026?',
+        question: '¿Cuánto cobra el Registro Civil por transferir un auto usado en 2027?',
         answer:
-          'Conforme al Decreto Exento N° 690/2026 del Ministerio de Justicia, la inscripción en el Registro de Vehículos Motorizados cuesta $39.240 y la declaración consensual ante Oficial Civil cuesta $9.610 (total $48.850 en aranceles), más el 1,5% de impuesto municipal y el Certificado de Anotaciones Vigentes ($1.560 referencial).',
+          'Mientras no se publique un nuevo decreto rige el Decreto Exento N° 690/2026 del Ministerio de Justicia: la inscripción en el Registro de Vehículos Motorizados cuesta $39.240 y la declaración consensual ante Oficial Civil cuesta $9.610 (total $48.850 en aranceles), más el 1,5% de impuesto municipal y el Certificado de Anotaciones Vigentes ($1.560 referencial).',
+      },
+      {
+        question: '¿Qué tasación fiscal se usa si transfiero en enero de 2027?',
+        answer:
+          'La que esté vigente al celebrar el contrato, porque el impuesto se paga en ese momento (DL 3.063, art. 41 N° 7). El SII fija las tasaciones de cada año en enero: confirma el valor en su sitio el mismo día en que firmes. Si el precio de venta es mayor que la tasación, el cambio no te afecta.',
       },
       {
         question: '¿Es más barato transferir en el Registro Civil, notaría o digital?',

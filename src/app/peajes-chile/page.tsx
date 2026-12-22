@@ -3,13 +3,15 @@ import { formatCLP } from '@/lib/formatters';
 import { MOP_PEAJES, RUTAS_PEAJES } from '@/data/peajes-chile';
 import { Pagina, Tarjetas } from '@/app/tramites/_components/pagina';
 
+// Mientras alguna ruta siga con el tarifario anterior, la portada no anuncia el año nuevo.
+const anio = Math.min(...RUTAS_PEAJES.map((ruta) => ruta.anio));
+
 const ficha = {
   path: '/peajes-chile',
   title: 'Peajes en Chile por ruta y costo de bencina',
-  description:
-    'Consulta tarifas 2026 para autos y camionetas en diez rutas desde Santiago y simula el costo de ida o ida y vuelta.',
+  description: `Consulta tarifas ${anio} para autos y camionetas en diez rutas desde Santiago y simula el costo de ida o ida y vuelta.`,
   organismo: 'cada concesionaria',
-  vigencia: 'Tarifas 2026',
+  vigencia: `Tarifas ${anio}`,
   fuentes: [MOP_PEAJES],
   padres: [{ href: '/movilidad', label: 'Movilidad' }],
 };

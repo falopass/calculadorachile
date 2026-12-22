@@ -60,7 +60,7 @@ function indicatorValues(date: string): CurrentValues {
 
 describe('metadata de páginas con alta impresión y bajo CTR', () => {
   it.each([
-    ['calculadora-sueldo-part-time', /Sueldo part time 2026: 20 h = \$[\d.]+ y 30 h = \$[\d.]+/],
+    ['calculadora-sueldo-part-time', /Sueldo part time en Chile \d{4}: calcula 20, 30 o tus horas/],
     ['calculadora-licencia-medica', /cuántos días me pagan/],
     ['calculadora-uf-clp', /^Calculadora UF a pesos chilenos y pesos a UF con tabla$/],
     ['calculadora-horas', /horas trabajadas/],
@@ -68,19 +68,19 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
     ['calculadora-cuenta-luz', /cuenta de luz/],
     ['calculadora-patente-comercial', /Patente comercial/],
     ['sueldo-minimo-2026-calcular-liquido', /Sueldo mínimo Chile 2026: \$553\.553 bruto y \$[\d.]+ líquido/],
-    ['calculadora-iva', /Calculadora IVA Chile 2026: sacar, agregar o quitar 19%/],
+    ['calculadora-iva', /Calculadora IVA Chile 2027: sacar, agregar o quitar 19%/],
     ['calculadora-utm-clp', /UTM \w+ 2026: \$[\d.]+ \| UTM a pesos/],
     ['calculadora-sueldo-liquido', /Sueldo líquido 2026: liquidación \$750\.000→\$[\d.]+/],
     ['calculadora-renta-liquida', /Renta Líquida Imponible vs sueldo líquido/],
     ['calculadora-ppm', /Calculadora PPM Chile 2026–2027: tasas y F29/],
     ['calculadora-horas-extra', /Calculadora horas extra: monto total 50%\/100%/],
     ['calculadora-factor-hora-extra', /Factor hora extra 40, 42, 44 y 45 h: tabla DT/],
-    ['calculadora-contribuciones', /Contribuciones 2026: calcula cuánto pagas por tu casa/],
+    ['calculadora-contribuciones', /Contribuciones 2027: calcula cuánto pagas por tu casa/],
     ['horas-extra-jornada-42-horas-chile-2026', /Ley 40 y 42 horas: normativa de horas extra/],
     ['calculadora-vacaciones-proporcionales', /6 meses = 7,5 días/],
     ['calculadora-gratificacion-legal', /Tope de gratificación/],
     ['revision-tecnica-chile-2026-calendario-patente', /Calendario revisión técnica 2026–2027 por dígito de patente/],
-    ['calculadora-seguro-cesantia', /Simulador seguro de cesantía AFC 2026: primer giro 70%/],
+    ['calculadora-seguro-cesantia', /Simulador seguro de cesantía AFC 2027: primer giro 70%/],
     ['calculadora-ipc', /Calculadora IPC Chile: reajusta montos con datos del INE/],
     ['calculadora-promedio-notas', /Promedio de notas en Chile: simple o con porcentajes/],
     ['todo-sobre-uf-chile', /UF en Chile: qué es, cómo se reajusta y cómo pasarla a pesos/],
@@ -378,7 +378,7 @@ describe('metadata CTR Bonus Ronda 2 (diciembre 2026)', () => {
       formatCLP(CONTRIBUCIONES_BIENES_RAICES.exencionHabitacional),
     );
     expect(override.seoDescription).toContain('4 cuotas');
-    expect(override.seoTitle).toContain('Contribuciones 2026');
+    expect(override.seoTitle).toContain('Contribuciones 2027');
   });
 
   it('sueldo líquido nombra la liquidación y deriva el ejemplo del motor', () => {
@@ -408,16 +408,16 @@ describe('metadata CTR Bonus Ronda 2 (diciembre 2026)', () => {
 
 describe('metadata SEO Ronda 6 (ola 4, segundo bloque GSC)', () => {
   it.each([
-    ['calculadora-costo-notaria', /Costos de notaría en Chile 2026/],
+    ['calculadora-costo-notaria', /Costos de notaría en Chile 2027/],
     ['calculadora-fechas', /días entre fechas/],
-    ['calculadora-valor-hora-trabajo', /Valor hora de trabajo Chile 2026/],
-    ['calculadora-costo-viaje', /Costo de viaje en auto Chile 2026/],
-    ['calculadora-credito-automotriz', /Simulador de crédito automotriz 2026/],
+    ['calculadora-valor-hora-trabajo', /¿Cuánto vale la hora y el día de trabajo en Chile\? \d{4}/],
+    ['calculadora-costo-viaje', /Costo de viaje en auto ida y vuelta: bencina y peajes \d{4}/],
+    ['calculadora-credito-automotriz', /Simulador de crédito automotriz 2027/],
     ['calculadora-nota-para-aprobar', /Qué nota necesito en el examen para aprobar con 4,0/],
-    ['calculadora-gratificacion-legal', /Tope de gratificación legal 2026/],
+    ['calculadora-gratificacion-legal', /Tope de gratificación legal \d{4}/],
     ['calculadora-vacaciones-proporcionales', /Vacaciones proporcionales Chile: 6 meses = 7,5 días/],
     ['calculadora-asignacion-familiar', /Asignación familiar 2026 Chile: hasta \$22\.601\/carga/],
-    ['calculadora-reajuste-arriendo', /Reajuste de arriendo Chile 2026/],
+    ['calculadora-reajuste-arriendo', /Reajuste de arriendo Chile 2027/],
     ['calculadora-pension-alimenticia', /Pensión alimenticia Chile 2026/],
   ] as const)('calculadora %s cumple longitudes CTR (50–60 / 135–155 / OG ≤ 120)', async (slug, intent) => {
     vi.setSystemTime(new Date('2026-12-13T15:00:00Z'));
@@ -441,7 +441,7 @@ describe('metadata SEO Ronda 6 (ola 4, segundo bloque GSC)', () => {
 
   it('guía hogar-servicios-basicos-chile cumple longitudes CTR y canonical', () => {
     const override = seoOverrides['hogar-servicios-basicos-chile'];
-    expect(override.seoTitle).toMatch(/Servicios básicos en Chile 2026/);
+    expect(override.seoTitle).toMatch(/Servicios básicos en Chile 2027/);
     expect(override.seoTitle.length).toBeGreaterThanOrEqual(50);
     expect(override.seoTitle.length).toBeLessThanOrEqual(60);
     expect(override.seoDescription.length).toBeGreaterThanOrEqual(135);

@@ -1,0 +1,88 @@
+// ============================================
+// Peajes interurbanos: tarifas por plaza (autos y camionetas)
+// ----------------------------------------------
+// Única fuente de montos para /peajes-chile y la calculadora de costo de viaje.
+// `tarifa2027` se carga solo con el tarifario del MOP o de la concesionaria (nunca con prensa ni
+// proyectando el IPC). Cada ruta pasa a 2027 cuando TODAS sus plazas la tienen, para no sumar
+// tarifas de dos años distintos.
+// MOP: https://concesiones.mop.gob.cl/peajes-y-porticos/
+// ============================================
+
+/** [normal, punta] en CLP. */
+type Tarifa = readonly [normal: number, punta: number];
+
+export interface Plaza {
+  nombre: string;
+  tarifa: Tarifa;
+  tarifa2027?: Tarifa;
+}
+
+const plaza = (
+  nombre: string,
+  normal: number,
+  punta = normal,
+  tarifa2027?: Tarifa,
+): Plaza => ({ nombre, tarifa: [normal, punta], tarifa2027 });
+
+/** Suma una ruta con un solo tarifario e informa de qué año es. */
+export function tarifarioVigente(plazas: readonly Plaza[]) {
+  const completa2027 = plazas.every(({ tarifa2027 }) => tarifa2027);
+  const vigentes = completa2027
+    ? plazas.map((item) => ({ ...item, tarifa: item.tarifa2027 ?? item.tarifa }))
+    : plazas;
+  return {
+    anio: completa2027 ? 2027 : 2026,
+    plazas: vigentes,
+    normal: vigentes.reduce((suma, { tarifa }) => suma + tarifa[0], 0),
+    punta: vigentes.reduce((suma, { tarifa }) => suma + tarifa[1], 0),
+  };
+}
+
+export const RUTA_68 = [plaza('Lo Prado', 2700, 4000), plaza('Zapata', 2700, 4000)];
+
+// 2027: tarifario oficial de Nueva Aconcagua, vigente del 01-01-2027 al 31-12-2027.
+// https://www.nuevaaconcagua.cl/wp-content/uploads/sites/13/2026/12/Grafica-Tarifario-Nueva-Aconcagua-2027.pdf
+export const ACCESOS_RUTA_5_NORTE = [
+  plaza('Lo Marcoleta', 181, 362, [190, 380]),
+  plaza('Buenaventura', 218, 436, [229, 458]),
+  plaza('La Montaña', 397, 794, [416, 832]),
+  plaza('Lo Pinto', 486, 972, [510, 1020]),
+];
+export const HASTA_LA_SERENA = [
+  plaza('Lampa', 900, 900, [900, 900]),
+  plaza('Las Vegas', 2900, 2900, [3100, 3100]),
+  plaza('Túnel El Melón', 2900, 2900, [3100, 3100]),
+  plaza('Pichidangui', 2900, 2900, [3100, 3100]),
+  plaza('Troncal Sur · Puerto Oscuro', 4250),
+  plaza('Troncal Norte · Cerrillos Bajos', 4250),
+];
+
+export const ANGOSTURA = plaza('Nueva Angostura', 3800);
+export const HASTA_TALCA = [ANGOSTURA, plaza('Quinta', 3800), plaza('Río Claro', 3300)];
+export const HASTA_CHILLAN = [...HASTA_TALCA, plaza('Retiro', 3300)];
+export const HASTA_CONCEPCION = [...HASTA_CHILLAN, plaza('Agua Amarilla', 4400)];
+export const HASTA_TEMUCO = [
+  ...HASTA_CHILLAN,
+  plaza('Santa Clara', 3400),
+  plaza('Las Maicas', 3400),
+  plaza('Púa', 3600),
+];
+export const HASTA_FREIRE = [...HASTA_TEMUCO, plaza('Quepe', 3600)];
+export const HASTA_LANCO = [...HASTA_FREIRE, plaza('Lanco', 3600)];
+export const HASTA_PUERTO_MONTT = [
+  ...HASTA_LANCO,
+  plaza('La Unión', 3600),
+  plaza('Cuatro Vientos', 3600),
+  plaza('Bypass Puerto Montt', 1100),
+];
+
+// F-90, 2027: rige desde el 10-01-2027 (el valor mayor es de temporada alta y fines de semana largos).
+// https://www.litoralcentral.cl/wp-content/uploads/2026/12/LC_Aviso_Tarifas_2027.pdf
+export const TRONCAL_F90 = plaza('Troncal F-90', 1950, 2900, [2050, 3050]);
+
+// Autopista Los Libertadores: el tarifario rige hasta el 31-01-2027; actualizar el 1 de febrero.
+// https://www.autopistaloslibertadores.cl/tarifas/
+export const LOS_LIBERTADORES = [
+  plaza('Las Canteras', 1400, 1400, [1400, 1400]),
+  plaza('Chacabuco', 3300, 3300, [3300, 3300]),
+];

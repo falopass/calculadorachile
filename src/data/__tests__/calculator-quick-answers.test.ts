@@ -98,6 +98,7 @@ const IDS = [
   'credito-cae',
   'patente-comercial',
   'sueldo-part-time',
+  'sueldo-docente',
   'factor-hora-extra',
   'tope-imponible-90-uf',
   'sueldo-casa-particular',
