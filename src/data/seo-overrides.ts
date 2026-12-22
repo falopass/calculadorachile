@@ -31,6 +31,7 @@ import { getRetencionHonorarios, formatTasa as tasaHonorarios } from '@/lib/valu
 import { formatCLP, formatPercentage } from '@/lib/formatters';
 import {
   AFP,
+  AGUINALDO_2026,
   AGUINALDO_PENSIONADOS_IPS_2026,
   ASIGNACION_FAMILIAR_2026,
   CONTRIBUCIONES_BIENES_RAICES,
@@ -239,9 +240,9 @@ export const seoOverrides: Record<
     ogDescription: `Tramos de asignación familiar 2026 (Ley 21.830): ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}, ${formatCLP(ASIGNACION_FAMILIAR.tramoB.montoPorCargaCLP)} o ${formatCLP(ASIGNACION_FAMILIAR.tramoC.montoPorCargaCLP)} por carga reconocida.`,
   },
   'calculadora-aguinaldo': {
-    // Ventana diciembre: monto IPS Navidad desde constantes; SP 2026 sin ley publicada.
+    // Ventana diciembre: montos IPS y sector público de la ley vigente, desde constantes.
     seoTitle: 'Aguinaldo de Navidad 2026: monto IPS y sector público', // 53
-    seoDescription: `Navidad 2026 IPS: ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_base)} + ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_por_carga)} por carga. Sector público: el monto 2026 espera la ley de reajuste; calcula con la referencia 2025.`, // 135
+    seoDescription: `Navidad 2026 IPS: ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_base)} + ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_por_carga)} por carga. Sector público: ${formatCLP(AGUINALDO_2026.navidad)} o ${formatCLP(AGUINALDO_2026.navidad_tramo2)} con la ley vigente, según tu sueldo líquido de noviembre.`, // 138
   },
   // --- TRIBUTARIO Y HONORARIOS ---
   'vacaciones-feriado-legal-chile': {

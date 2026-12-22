@@ -12,7 +12,7 @@ Catálogo: **91 calculadoras** (85 indexables, 6 `noIndex`) y **91 módulos** co
 
 Verifica `package.json` antes de asumir versiones. Next.js 15 (App Router), React 19, TypeScript 5, Tailwind 3, Vitest 3 + jsdom; Geist Sans/Mono; AdSense + GA4; datos de BCentral/Mindicador con fallback local; Cloudflare Workers vía OpenNext (Workers Builds desde `main`). Dependencias nuevas: necesidad demostrada; Three.js/GSAP/Lenis: decisión explícita. Stack y comandos: [`docs/entorno.md`](docs/entorno.md).
 
-Comandos: `npm run dev`, `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm test`, `npm run test:run`, `npm run test:coverage`.
+Comandos: `npm run dev`, `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm test`, `npm run test:run`, `npm run test:calculos` (la única que corre en CI: cálculos y valores vigentes), `npm run test:coverage`.
 
 ## Regla de oro YMYL
 

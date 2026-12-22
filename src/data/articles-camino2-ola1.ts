@@ -723,7 +723,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
       },
       {
         label: 'BCN Ley Chile · Ley N° 21.667 sobre estabilización de tarifas eléctricas',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1203129',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1203005',
       },
     ],
     faq: [
@@ -756,7 +756,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
     content: `
 <p class="article-lead">La <strong>6ª convocatoria del Subsidio Eléctrico</strong>, correspondiente al descuento del <strong>primer semestre de 2027</strong>, mantiene sus postulaciones abiertas entre el <strong>7 y el 23 de diciembre de 2026</strong>. Los montos oficiales suben respecto del segundo semestre de 2026 y alcanzan <strong>${formatCLP(18_216)}</strong> para hogares unipersonales, <strong>${formatCLP(23_676)}</strong> para grupos de 2 a 3 integrantes y <strong>${formatCLP(32_790)}</strong> para hogares de 4 o más personas, con resultados y descuento directo en boletas a partir de <strong>marzo de 2027</strong>.</p>
 
-<p>Creado al amparo de la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1203129', 'Ley N° 21.667')} para amortiguar el descongelamiento de las tarifas residenciales, este subsidio no entrega dinero en efectivo ni depósitos en CuentaRUT: el Ministerio de Energía instruye a cada empresa distribuidora o cooperativa eléctrica para descontar la rebaja directamente de la facturación mensual de electricidad. Puedes verificar en segundos si cumples todos los filtros en nuestro <a href="/bonos-2027/subsidio-electrico-2027">evaluador de la 6ª convocatoria</a>.</p>
+<p>Creado al amparo de la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1203005', 'Ley N° 21.667')} para amortiguar el descongelamiento de las tarifas residenciales, este subsidio no entrega dinero en efectivo ni depósitos en CuentaRUT: el Ministerio de Energía instruye a cada empresa distribuidora o cooperativa eléctrica para descontar la rebaja directamente de la facturación mensual de electricidad. Puedes verificar en segundos si cumples todos los filtros en nuestro <a href="/bonos-2027/subsidio-electrico-2027">evaluador de la 6ª convocatoria</a>.</p>
 
 <h2>Montos oficiales 6ª convocatoria vs 5ª convocatoria</h2>
 
@@ -901,7 +901,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
       },
       {
         label: 'BCN Ley Chile · Ley N° 20.743 que crea el Aporte Familiar Permanente',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1060559',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1060484',
       },
       {
         label: 'Subsecretaría de Previsión Social · Aporte Familiar Permanente',
@@ -936,7 +936,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
       },
     ],
     content: `
-<p class="article-lead">El <strong>Aporte Familiar Permanente 2027</strong> —conocido popularmente como <strong>Bono Marzo</strong>— es un beneficio estatal anual y automático establecido por la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1060559', 'Ley N° 20.743')} que <strong>no requiere postulación</strong>. Para el ciclo 2027, el derecho se define según las cargas familiares o la pertenencia a subsistemas sociales acreditadas al <strong>31 de diciembre de 2026</strong>, y el monto exacto se actualizará el <strong>1 de febrero de 2027</strong> aplicando el 100% de la variación anual del IPC 2026 sobre la base verificada de <strong>${formatCLP(BONO_MARZO_2027_BASE.montoBase2026CLP)}</strong>.</p>
+<p class="article-lead">El <strong>Aporte Familiar Permanente 2027</strong> —conocido popularmente como <strong>Bono Marzo</strong>— es un beneficio estatal anual y automático establecido por la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1060484', 'Ley N° 20.743')} que <strong>no requiere postulación</strong>. Para el ciclo 2027, el derecho se define según las cargas familiares o la pertenencia a subsistemas sociales acreditadas al <strong>31 de diciembre de 2026</strong>, y el monto exacto se actualizará el <strong>1 de febrero de 2027</strong> aplicando el 100% de la variación anual del IPC 2026 sobre la base verificada de <strong>${formatCLP(BONO_MARZO_2027_BASE.montoBase2026CLP)}</strong>.</p>
 
 <p>Si quieres saber cuántos aportes te corresponden, verificar la regla de la madre causante de SUF o estimar distintos escenarios de inflación antes del anuncio oficial de febrero, abre directamente nuestro <a href="/bonos-2027/bono-marzo-2027">simulador de Bono Marzo 2027</a>.</p>
 
@@ -1112,7 +1112,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
       },
       {
         label: 'BCN Ley Chile · Ley N° 21.561 (Reducción de jornada laboral)',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1190878',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1191554',
       },
       {
         label: 'ChileAtiende · Aportes del empleador al sistema de pensiones (Ley 21.735)',
@@ -1147,7 +1147,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
       },
     ],
     content: `
-<p class="article-lead">Quienes administran liquidaciones de sueldo o revisan sus descuentos mes a mes en Chile enfrentan en 2027 un calendario escalonado de ajustes legales: en <strong>enero</strong> llega el reajuste legal del salario mínimo (${ext('https://www.bcn.cl/leychile/navegar?idNorma=1225354', 'norma 21.830')}) junto a la revisión anual de los techos imponibles por parte de la Superintendencia de Pensiones; durante todo el año sigue vigente la <strong>jornada legal de 42 horas semanales</strong> (${ext('https://www.bcn.cl/leychile/navegar?idNorma=1190878', 'Ley N° 21.561')}); y el <strong>1 de agosto de 2027</strong> la cotización patronal de la reforma previsional sube de 3,5% a <strong>4,25%</strong>.</p>
+<p class="article-lead">Quienes administran liquidaciones de sueldo o revisan sus descuentos mes a mes en Chile enfrentan en 2027 un calendario escalonado de ajustes legales: en <strong>enero</strong> llega el reajuste legal del salario mínimo (${ext('https://www.bcn.cl/leychile/navegar?idNorma=1225354', 'norma 21.830')}) junto a la revisión anual de los techos imponibles por parte de la Superintendencia de Pensiones; durante todo el año sigue vigente la <strong>jornada legal de 42 horas semanales</strong> (${ext('https://www.bcn.cl/leychile/navegar?idNorma=1191554', 'Ley N° 21.561')}); y el <strong>1 de agosto de 2027</strong> la cotización patronal de la reforma previsional sube de 3,5% a <strong>4,25%</strong>.</p>
 
 <p>A continuación detallamos qué parámetros están completamente vigentes, cómo se reajustan los que aún esperan resolución en enero–febrero de 2027 y cómo impactan en tres liquidaciones de sueldo reales.</p>
 

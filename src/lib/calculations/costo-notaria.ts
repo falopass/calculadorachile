@@ -28,7 +28,7 @@ export const BCN_DECRETO_11_2019_URL =
 export const BCN_LEY_21772_URL =
   'https://www.bcn.cl/leychile/navegar?idNorma=1217156';
 export const BCN_LEY_21582_URL =
-  'https://www.bcn.cl/leychile/navegar?idNorma=1194022';
+  'https://www.bcn.cl/leychile/navegar?idNorma=1194043';
 export const CHILEATIENDE_TRANSFERENCIA_URL =
   'https://www.chileatiende.gob.cl/fichas/3409-transferencia-de-dominio-de-vehiculos-motorizados';
 export const CHILEATIENDE_REGISTRO_COMERCIO_URL =

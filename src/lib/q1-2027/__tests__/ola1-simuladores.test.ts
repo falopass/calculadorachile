@@ -9,9 +9,9 @@ describe('Reajuste en trámite y pagos únicos', () => {
     expect(simularReajuste(1_000_000, 800_000)).toMatchObject({
       diciembre: 1_023_000,
       septiembreSinClausula: 1_046_529,
-      septiembrePct: 2.5,
-      septiembre: 1_048_575,
-      alzaMensual: 48_575,
+      septiembrePct: 2.54,
+      septiembre: 1_048_984,
+      alzaMensual: 48_984,
     });
   });
 

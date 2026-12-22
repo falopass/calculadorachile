@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import {
   ASIGNACION_FAMILIAR_2026,
+  CONTRIBUCIONES_BIENES_RAICES,
   INDEMNIZACION,
   INGRESO_MINIMO,
   RECARGO_ART_168,
@@ -13,7 +14,8 @@ import {
   VERIFICACION_VALORES,
 } from '@/lib/values/constants';
 import { buildCvlistoUrl } from '@/lib/cvlisto';
-import { formatCLP } from '@/lib/formatters';
+import { formatCLP, formatPercentage } from '@/lib/formatters';
+import { calculateContribuciones } from '@/lib/calculations/contribuciones';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { MESES_ES_CL } from '@/lib/seo/live-value-title';
@@ -57,9 +59,18 @@ function Int({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({
+  id,
+  title,
+  children,
+}: {
+  /** Ancla opcional para enlazar la sección. */
+  id?: string;
+  title: string;
+  children: ReactNode;
+}) {
   return (
-    <section className={sectionClass}>
+    <section id={id} className={id ? `${sectionClass} scroll-mt-24` : sectionClass}>
       <h2 className={h2Class}>{title}</h2>
       {children}
     </section>
@@ -133,7 +144,7 @@ const DT_INDEMNIZACION = 'https://www.dt.gob.cl/portal/1628/w3-article-60604.htm
 const DT_PLAZO = 'https://www.dt.gob.cl/portal/1628/w3-article-60613.html';
 const DT_FERIADO = 'https://www.dt.gob.cl/legislacion/1624/w3-propertyvalue-150384.html';
 
-const SII_CUOTAS = 'https://www.sii.cl/preguntas_frecuentes/aval_contrib_bbrr/001_165_0310.htm';
+const TGR_CUOTAS = 'https://ayuda.tgr.gob.cl/ayuda/pagar/pagar-contribuciones';
 const SII_TASAS =
   'https://www.sii.cl/ayudas/ayudas_por_servicios/2242-reajustes_exenciones-2468.html';
 const CVLISTO_FINIQUITO = buildCvlistoUrl({
@@ -142,6 +153,21 @@ const CVLISTO_FINIQUITO = buildCvlistoUrl({
   calculatorId: 'finiquito',
 });
 const TGR = 'https://www.tgr.cl/tramites/contribuciones/';
+
+// Contribuciones 2027 (verificado 22-12-2026). Cifras desde
+// CONTRIBUCIONES_BIENES_RAICES y calculateContribuciones.
+const SII_EXENCION_65 =
+  'https://www.sii.cl/destacados/ley_reconstruccion/medidas_tributarias/impuesto_territorial/';
+const SII_NOTICIA_65 = 'https://www.sii.cl/noticias/2026/111126noti01pcr.htm';
+const SII_CIRCULAR_45 =
+  'https://www.sii.cl/normativa_legislacion/circulares/2026/circu45.pdf';
+const CAMARA_REAJUSTE_PUBLICO =
+  'https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta';
+const CONTRIB = CONTRIBUCIONES_BIENES_RAICES;
+const CONTRIB_100M = calculateContribuciones({
+  avaluoFiscal: 100_000_000,
+  destino: 'habitacional',
+});
 
 // Licencia médica (E-020, verificado 29-10-2026)
 const DT_CARENCIA = 'https://www.dt.gob.cl/consultas/1613/w3-article-95277.html';
@@ -726,42 +752,110 @@ const EDITORIAL: Record<string, EditorialContent> = {
     top: (
       <aside className="mb-6 rounded-2xl border border-[var(--color-primary-600)] bg-[var(--surface)] p-5 md:p-6">
         <p className="text-sm leading-relaxed text-[var(--foreground)] md:text-base">
-          <strong>4.ª cuota 2026: vence el lunes 30 de noviembre.</strong> Puedes pagarla en el
-          sitio de la <Ext href={TGR}>Tesorería General de la República</Ext> con tu rol de avalúo o
-          tu RUT. <Ext href={SII_CUOTAS}>Fuente: SII</Ext>
+          <strong>
+            Cuotas 2027: 30 de abril, 30 de junio, 30 de septiembre y 30 de noviembre.
+          </strong>{' '}
+          ¿Tienes 65 años o más? Tu vivienda principal puede quedar 100 % exenta:{' '}
+          <a href="#exencion-65" className={aClass}>
+            revisa los requisitos y los plazos
+          </a>
+          .
         </p>
       </aside>
     ),
     bottom: (
       <>
-        <Section title="¿Cuándo se pagan las contribuciones?">
+        <Section title="¿Cuándo se pagan las contribuciones en 2027?">
+          <SimpleTable
+            headers={['Cuota', 'Vence', 'Semestre']}
+            rows={[
+              ['1.ª cuota', 'Viernes 30 de abril de 2027', 'Primero'],
+              ['2.ª cuota', 'Miércoles 30 de junio de 2027', 'Primero'],
+              ['3.ª cuota', 'Jueves 30 de septiembre de 2027', 'Segundo'],
+              ['4.ª cuota', 'Martes 30 de noviembre de 2027', 'Segundo'],
+            ]}
+          />
           <p className={pClass}>
-            Las contribuciones se pagan en cuatro cuotas al año. La cuarta cuota de 2026 vence el
-            lunes 30 de noviembre (<Ext href={SII_CUOTAS}>SII</Ext>). Las otras tres vencen el 30 de
-            abril, el 30 de junio y el 30 de septiembre. Si la fecha cae en fin de semana o feriado,
-            se paga el día hábil siguiente sin recargo (<Ext href={SII_CUOTAS}>SII</Ext>).
+            En 2027 los cuatro vencimientos caen en día hábil. Hasta el último día hábil de abril
+            también puedes pagar el año completo, sin el reajuste del segundo semestre (
+            <Ext href={TGR_CUOTAS}>TGR</Ext>).
+          </p>
+        </Section>
+
+        <Section id="exencion-65" title="Exención de contribuciones para personas de 65 años o más">
+          <p className={pClass}>
+            Desde el 1 de enero de 2027 la vivienda principal de una persona de 65 años o más puede
+            quedar 100 % exenta, incluidos sus estacionamientos y bodegas. No es automático: se pide
+            con una <Ext href={SII_EXENCION_65}>declaración jurada en el SII</Ext>, una sola vez, y
+            después se renueva sola mientras cumplas los requisitos (
+            <Ext href={SII_NOTICIA_65}>SII</Ext>).
+          </p>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base">
+            <li>Ser persona natural y tener 65 años o más.</li>
+            <li>Usar la propiedad como vivienda principal.</li>
+            <li>
+              Estar al día en las contribuciones del año anterior y en los derechos de aseo
+              municipal.
+            </li>
+            <li>
+              Si hay más de un dueño, tener al menos el 50 % de los derechos (25 % si la heredaste
+              de tu cónyuge o conviviente civil).
+            </li>
+          </ul>
+          <SimpleTable
+            headers={['Cuándo presentas la declaración', 'Desde cuándo rige']}
+            rows={[
+              ['Hasta el 31 de diciembre de 2026', '1 de enero de 2027'],
+              ['Durante 2027', '1 de enero de 2028'],
+            ]}
+          />
+          <p className={pClass}>
+            Fuente: <Ext href={SII_CIRCULAR_45}>SII, Circular N° 45 de 2026</Ext>. Un proyecto de ley
+            permitiría presentarla hasta el 30 de junio de 2027 y quedar exento desde el 1 de enero
+            de ese año. Al 22 de diciembre de 2026 sigue en el Congreso, en{' '}
+            <Ext href={CAMARA_REAJUSTE_PUBLICO}>comisión mixta</Ext>; mientras no se publique, valen
+            los plazos de la tabla.
+          </p>
+          <p className={pClass}>
+            La rebaja para personas mayores de menores ingresos (BAM), de 50 % o 100 %, es otro
+            beneficio: el SII la asigna solo, sin solicitud (<Ext href={SII_NOTICIA_65}>SII</Ext>).
           </p>
         </Section>
 
         <Section title="Cómo se calcula tu cuota">
           <p className={pClass}>
             El monto depende del avalúo fiscal de tu propiedad, que fija el SII. En las viviendas,
-            la parte del avalúo hasta $61.711.570 está exenta desde el 1 de julio de 2026. Sobre el
-            resto se aplica una tasa anual de 0,893 % hasta un avalúo de $220.398.431, y de 1,042 %
-            sobre lo que exceda ese monto (<Ext href={SII_TASAS}>SII</Ext>). El total anual se
-            divide en cuatro cuotas.
+            la parte del avalúo hasta {formatCLP(CONTRIB.exencionHabitacional)} está exenta (
+            {CONTRIB.periodoLabel}). Sobre el resto se aplica una tasa anual de{' '}
+            {formatPercentage(CONTRIB.tasaHabitacionalBaja, 3)} hasta un avalúo de{' '}
+            {formatCLP(CONTRIB.umbralCambioTasa)}, y de {formatPercentage(CONTRIB.tasaGeneral, 3)}{' '}
+            sobre lo que exceda ese monto, más una sobretasa de{' '}
+            {formatPercentage(CONTRIB.sobretasaFiscal, 3)} (<Ext href={SII_TASAS}>SII</Ext>). El total
+            anual se divide en cuatro cuotas. El SII reajusta por IPC la exención y el límite cada 1
+            de enero y 1 de julio.
           </p>
           <p className={pClass}>
             Ingresa el avalúo fiscal en la calculadora de arriba para ver tu cuota estimada. El
             monto oficial es el que informa la TGR en tu cupón de pago.
           </p>
           <p className={pClass}>
-            <strong>Ejemplo:</strong> una vivienda con avalúo fiscal de $100.000.000.
+            <strong>Ejemplo:</strong> una vivienda con avalúo fiscal de{' '}
+            {formatCLP(CONTRIB_100M.avaluoFiscal)}.
           </p>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base">
-            <li>Parte afecta: $100.000.000 − $61.711.570 = $38.288.430.</li>
-            <li>Impuesto anual: $38.288.430 × 0,893 % = $341.916.</li>
-            <li>Cuota trimestral aproximada: $341.916 ÷ 4 = $85.479.</li>
+            <li>
+              Parte afecta: {formatCLP(CONTRIB_100M.avaluoFiscal)} −{' '}
+              {formatCLP(CONTRIB.exencionHabitacional)} = {formatCLP(CONTRIB_100M.avaluoAfecto)}.
+            </li>
+            <li>
+              Impuesto anual: {formatCLP(CONTRIB_100M.avaluoAfecto)} ×{' '}
+              {formatPercentage(CONTRIB.tasaHabitacionalBaja, 3)} ={' '}
+              {formatCLP(CONTRIB_100M.contribucionAnual)}.
+            </li>
+            <li>
+              Cada cuota: {formatCLP(CONTRIB_100M.contribucionAnual)} ÷ 4 ={' '}
+              {formatCLP(CONTRIB_100M.contribucionCuota)}.
+            </li>
           </ol>
           <p className={pClass}>
             <em>
@@ -791,10 +885,6 @@ const EDITORIAL: Record<string, EditorialContent> = {
           <Faq
             items={[
               {
-                q: '¿Cuándo se pagan las contribuciones?',
-                a: 'En cuatro cuotas al año. La cuarta cuota de 2026 vence el lunes 30 de noviembre, según el SII.',
-              },
-              {
                 q: '¿Cómo pago las contribuciones por rol?',
                 a: 'En el sitio de la TGR, con el rol de avalúo de la propiedad: lo ingresas, eliges la cuota y pagas en línea.',
               },
@@ -807,7 +897,7 @@ const EDITORIAL: Record<string, EditorialContent> = {
           <p className={pClass}>
             Lee más:{' '}
             <Int href="/blog/contribuciones-cuarta-cuota-noviembre-2026">
-              Cuarta cuota de contribuciones 2026
+              Cómo pagar una cuota de contribuciones y qué hacer si está atrasada
             </Int>
           </p>
         </Section>
@@ -1169,8 +1259,9 @@ const EDITORIAL: Record<string, EditorialContent> = {
                 <>
                   No. El bono de vacaciones es distinto del aguinaldo de Navidad. El texto vigente
                   (Ley 21.724, art. 23, anualidad 2026) está explicado en el{' '}
-                  <Int href="/blog/aguinaldo-navidad-pensionados-2026">artículo de Navidad</Int>. No
-                  uses los $112.915 o $56.457 como el bono de enero de 2027.
+                  <Int href="/blog/aguinaldo-navidad-pensionados-2026">artículo de Navidad</Int>.
+                  Para 2027, el proyecto de reajuste lo sube a $118.109 o $59.054 y todavía no es
+                  ley.
                 </>
               ),
             },

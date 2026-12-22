@@ -1139,7 +1139,7 @@ export const guias: Guia[] = [
       },
       {
         label: 'Ley 21.735 (Reforma Previsional)',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1208948',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1212060',
       },
       { label: 'D.L. 3.500', url: 'https://www.bcn.cl/leychile/navegar?idNorma=7147' },
     ],
@@ -1149,7 +1149,7 @@ export const guias: Guia[] = [
         title: 'El sistema previsional chileno',
         level: 2,
         html: `<p>La pregunta “¿cuánto recibiré de pensión?” no se responde multiplicando el último sueldo por un porcentaje. La pensión contributiva depende del saldo acumulado, los meses efectivamente cotizados, la rentabilidad neta, la edad al pensionarse, las personas beneficiarias y la modalidad elegida. La edad legal es 60 años para las mujeres y 65 para los hombres, pero cumplirla no obliga a pensionarse de inmediato.</p>
-<p>Desde la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1208948" target="_blank" rel="noopener">Ley 21.735</a>, conviven cuatro capas que conviene separar:</p>
+<p>Desde la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1212060" target="_blank" rel="noopener">Ley 21.735</a>, conviven cuatro capas que conviene separar:</p>
 <ol class="steps">
 <li><strong>Ahorro individual obligatorio:</strong> el 10% imponible del trabajador entra a su cuenta AFP. Ese dinero y su rentabilidad financian la parte contributiva individual.</li>
 <li><strong>Seguro Social Previsional:</strong> recibe parte de la nueva cotización del empleador y financia prestaciones definidas por ley. No es una segunda cuenta AFP ni todo el aporte patronal queda disponible para retiro individual.</li>
@@ -1661,7 +1661,7 @@ export const guias: Guia[] = [
       'tribunales familia',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-22',
     readingTime: 20,
     relatedCalculators: [
       'calculadora-pension-alimenticia',
@@ -1812,7 +1812,7 @@ export const guias: Guia[] = [
 <tbody>
 <tr><td>Fiestas Patrias 2026 — sector público (Ley 21.806)</td><td>Septiembre</td><td><strong>$91.682</strong> o <strong>$63.645</strong> según líquido de agosto (umbral $1.060.493)</td></tr>
 <tr><td>Fiestas Patrias 2026 — pensionados IPS</td><td>Septiembre</td><td><strong>$25.280</strong> base + <strong>$12.969</strong> por carga (corte 31 ago 2026)</td></tr>
-<tr><td>Navidad — sector público (<strong>referencia 2025</strong>)</td><td>Diciembre</td><td><strong>$71.206</strong> / <strong>$37.666</strong> (Ley 21.806 art. 2 n°1 modifica Ley 21.724 art. 2 / DO CVE 2766382). El monto Navidad 2026 del sector público lo fija la ley de reajuste, aún no publicada.</td></tr>
+<tr><td>Navidad 2026 — sector público</td><td>Diciembre</td><td><strong>$71.206</strong> / <strong>$37.666</strong> según la ley vigente (Ley 21.724 art. 2, modificado por la Ley 21.806 / DO CVE 2766382). El proyecto de reajuste lo sube a $74.481 / $39.399 y todavía no es ley.</td></tr>
 <tr><td>Navidad 2026 — pensionados IPS</td><td>Diciembre</td><td><strong>$29.055</strong> base + <strong>$16.415</strong> por carga (<a href="https://www.chileatiende.gob.cl/fichas/30171-aguinaldo-de-navidad-para-pensionados-ips" target="_blank" rel="noopener">ChileAtiende</a>)</td></tr>
 <tr><td>Bono de escolaridad 2026 — sector público</td><td>Marzo y junio</td><td><strong>$89.164</strong> total (2 cuotas de $44.582)</td></tr>
 </tbody>
@@ -1917,7 +1917,7 @@ export const guias: Guia[] = [
       { label: 'FUAS — proceso 2026', url: 'https://fuas.cl/preguntas-frecuentes.html' },
       {
         label: 'Ley 20.027 (CAE original)',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=240080',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=239034',
       },
     ],
     sections: [
@@ -1925,7 +1925,7 @@ export const guias: Guia[] = [
         id: 'estado-2026',
         title: 'CAE 2026: qué está vigente hoy',
         level: 2,
-        html: `<p>El Crédito con Garantía Estatal sigue vigente en noviembre de 2026. Es una línea de crédito entregada por una institución financiera para financiar parte del arancel de educación superior, regulada por la <a href="https://www.bcn.cl/leychile/navegar?idNorma=240080" target="_blank" rel="noopener">Ley 20.027</a> y administrada por Comisión Ingresa. El aval del Estado y de la institución educacional protege al acreedor frente al incumplimiento; <strong>no convierte el crédito en beca ni elimina la obligación del estudiante</strong>.</p>
+        html: `<p>El Crédito con Garantía Estatal sigue vigente en noviembre de 2026. Es una línea de crédito entregada por una institución financiera para financiar parte del arancel de educación superior, regulada por la <a href="https://www.bcn.cl/leychile/navegar?idNorma=239034" target="_blank" rel="noopener">Ley 20.027</a> y administrada por Comisión Ingresa. El aval del Estado y de la institución educacional protege al acreedor frente al incumplimiento; <strong>no convierte el crédito en beca ni elimina la obligación del estudiante</strong>.</p>
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Ciclo 2027: FUAS ya cerró</strong><p>La postulación a beneficios estudiantiles para el año académico 2027 —incluido el CAE— se realizó por FUAS entre el 1 y el 22 de octubre de 2026, con extensión hasta el 6 de noviembre. Los resultados de preasignación se publican en enero de 2027 en beneficiosestudiantiles.cl e ingresa.cl. Quien no postuló en ese período debe revisar si se habilita un segundo período FUAS a comienzos de 2027.</p></div></aside>
 <p>El proyecto que propone reemplazar el CAE por el FES no está vigente como ley. Mientras no exista una ley publicada y reglas de implementación, los contratos, pagos, beneficios y cobranzas del CAE siguen funcionando bajo el régimen actual.</p>`,
       },
@@ -2081,15 +2081,15 @@ export const guias: Guia[] = [
       },
       {
         label: 'DL 3063 — Rentas Municipales (patente)',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=29842',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=18967',
       },
       {
         label: 'Ley 21.133 — Calendario cotización honorarios',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1191726',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1128420',
       },
       {
         label: 'Ley 21.713 — Cumplimiento de obligaciones tributarias',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1208656',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1207746',
       },
       { label: 'Dirección del Trabajo', url: 'https://www.dt.gob.cl' },
     ],
@@ -2615,7 +2615,7 @@ export const guias: Guia[] = [
         id: 'jornada-40-horas',
         title: '¿La jornada de 40 horas cambia mis vacaciones?',
         level: 2,
-        html: `<p>No. Las vacaciones se cuentan en <strong>días hábiles</strong>, no en horas: sigues con los mismos 15 días hábiles (20 en Magallanes, Aysén y Palena) más tus días progresivos, cualquiera sea tu jornada (<a href="https://www.dt.gob.cl/consultas/1613/w3-article-60177.html" target="_blank" rel="noopener">DT</a>). La reducción de la jornada completa que la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1190878" target="_blank" rel="noopener">Ley 21.561</a> programa para 2028 no agrega ni quita días de feriado.</p>
+        html: `<p>No. Las vacaciones se cuentan en <strong>días hábiles</strong>, no en horas: sigues con los mismos 15 días hábiles (20 en Magallanes, Aysén y Palena) más tus días progresivos, cualquiera sea tu jornada (<a href="https://www.dt.gob.cl/consultas/1613/w3-article-60177.html" target="_blank" rel="noopener">DT</a>). La reducción de la jornada completa que la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1191554" target="_blank" rel="noopener">Ley 21.561</a> programa para 2028 no agrega ni quita días de feriado.</p>
 <p>Lo que sí conviene revisar es la <strong>remuneración durante el feriado</strong>: se paga con la remuneración íntegra del período (art. 71), así que si tu sueldo cambia con la nueva jornada, ese es el monto que verás en la liquidación de vacaciones.</p>`,
       },
       {

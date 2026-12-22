@@ -581,7 +581,7 @@ export const HORAS_EXTRA = {
  *  - Desde 26-04-2026: 42 h. ← VIGENTE al 29-10-2026.
  *  - Desde 26-04-2028: 40 h.
  * Fuentes: DT https://dt.gob.cl/portal/1626/w3-article-129225.html ;
- * BCN https://www.bcn.cl/leychile/navegar?idNorma=1190878
+ * BCN https://www.bcn.cl/leychile/navegar?idNorma=1191554
  *
  * `JORNADA_LEGAL.actual` ya no es un número fijo: es un getter que lee
  * `calendario` con la fecha de hoy en Chile, así que el 26-04-2028 pasa
@@ -1032,8 +1032,8 @@ export const BECAS_EDUCACION_SUPERIOR_2027 = {
  * Regular (ChileAtiende ficha 29888, Res. Ex. N°809 de 2026):
  * https://www.chileatiende.gob.cl/fichas/29888-subsidio-de-arriendo-de-vivienda
  * subsidio total 170 UF entregado mensualmente con tope 4,2 UF
- * (4,9 UF en Arica y Parinacota, Antofagasta, Atacama, RM, Aysén y
- * Magallanes, donde el arriendo máximo es 13 UF; en el resto 11 UF),
+ * (4,9 UF en Arica y Parinacota, Tarapacá, Antofagasta, Atacama, RM,
+ * Aysén y Magallanes, donde el arriendo máximo es 13 UF; en el resto 11 UF),
  * usable en máximo 8 años; ahorro mínimo 4 UF; RSH ≤ 70%; ingreso
  * familiar 7–25 UF (+8 UF de ingreso máximo por integrante sobre el
  * tercero). Postulación regular 2026 finalizó el 07-08-2026.
@@ -1225,11 +1225,11 @@ export const IMPUESTO_SEGUNDA_CATEGORIA_2026 = {
  *  - Tramo 1: $91.682 (líquido ago ≤ $1.060.493)
  *  - Tramo 2: $63.645 (líquido ago superior; tope bruta permanente ≤ $3.511.800)
  *
- * Navidad — `navidad` es el **monto de referencia Navidad 2025** (tramo 1
- * $71.206; tramo 2 $37.666; umbral $1.060.493). Ley 21.806 art. 2 n°1
- * modifica Ley 21.724 art. 2 (cambia «año 2024» → «año 2025»). **No** es
- * el monto Navidad 2026 del sector público: ese lo fija la ley de reajuste,
- * aún no publicada. Nunca presentar `navidad` como cifra 2026.
+ * Navidad — la Ley 21.724 art. 2 concede el aguinaldo «al 1 de diciembre de
+ * cada anualidad» y ordena pagarlo «en diciembre de cada año». Montos vigentes
+ * (Ley 21.806 art. 2 n°1): tramo 1 $71.206; tramo 2 $37.666; umbral $1.060.493.
+ * Rigen para Navidad 2026 hasta que se publique la nueva ley de reajuste
+ * (boletín 18.940-05: $74.481 / $39.399; ver `REAJUSTE` en `q1-2027`).
  *
  * Bono de escolaridad 2026: $89.164 total (2×$44.582).
  *
@@ -1240,14 +1240,11 @@ export const IMPUESTO_SEGUNDA_CATEGORIA_2026 = {
 export const AGUINALDO_2026 = {
   fiestas_patrias: 91_682,
   fiestas_patrias_tramo2: 63_645,
-  /** Monto de referencia Navidad 2025 (tramo 1). NO es Navidad 2026 SP. */
   navidad: 71_206,
-  navidad_tramo2_referencia_2025: 37_666,
+  navidad_tramo2: 37_666,
   umbral_liquido: 1_060_493,
   tope_bruto_elegibilidad: 3_511_800,
   escolar: 89_164,
-  /** Flag para UI/tests: `navidad` es referencia 2025, no monto 2026. */
-  navidad_es_referencia_2025: true as const,
 };
 
 /**
