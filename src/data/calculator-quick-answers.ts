@@ -100,6 +100,7 @@ import { calculateSeguroCesantia } from '@/lib/calculations/seguro-cesantia';
 import { calculateCalculadoraFechas } from '@/lib/calculations/calculadora-fechas';
 import { calculateCalculadoraHoras, formatHorasMinutos } from '@/lib/calculations/calculadora-horas';
 import { calculateCuentaLuz } from '@/lib/calculations/cuenta-luz';
+import { FUENTE_TARIFA_LUZ, KWH_CUENTA_TIPO, PERIODOS_LUZ } from '@/lib/values/tarifa-luz';
 import { calculateIMC } from '@/lib/calculations/imc';
 import {
   calculatePorcentaje,
@@ -658,7 +659,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     case 'renta-liquida': {
       const SII_IUSC_URL =
         'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm';
-      const BCN_LIR_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=5989';
+      const BCN_LIR_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=6368';
       const fuentesRLI: QuickAnswerLink[] = [
         { text: 'SII — Impuesto único de segunda categoría', href: SII_IUSC_URL },
         { text: 'BCN — Ley de Impuesto a la Renta, art. 42 N°1', href: BCN_LIR_URL },
@@ -2430,7 +2431,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       return withLinks([
         `En el sector privado el aguinaldo no es obligatorio por ley: depende del contrato, del convenio colectivo o de la empresa. En el sector público lo fija la ley de reajuste (`,
         { text: 'Ley 21.806', href: BCN_LEY_21806_URL },
-        `): Fiestas Patrias 2026 es ${formatCLP(AGUINALDO_2026.fiestas_patrias)} en el tramo 1 y el monto de Navidad 2026 aún no está publicado (referencia 2025: ${formatCLP(AGUINALDO_2026.navidad)}). Los pensionados IPS reciben en Navidad 2026 ${formatCLP(ips.navidad_base)} más ${formatCLP(ips.navidad_por_carga)} por carga.`,
+        `): Fiestas Patrias 2026 es ${formatCLP(AGUINALDO_2026.fiestas_patrias)} y Navidad 2026 es ${formatCLP(AGUINALDO_2026.navidad)} en el tramo 1, según el texto vigente. Los pensionados IPS reciben en Navidad 2026 ${formatCLP(ips.navidad_base)} más ${formatCLP(ips.navidad_por_carga)} por carga.`,
       ]);
     }
 
@@ -2692,21 +2693,24 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'cuenta-luz': {
-      const rows = [0, 100, 250, 400].map((consumoKWH) => {
-        const cuenta = calculateCuentaLuz({ consumoKWH, zona: 'central', tipoTarifa: 'bt1_residencial' });
-        return [`${consumoKWH} kWh`, formatCLP(cuenta.subtotal), formatCLP(cuenta.total)];
-      });
+      const tipo = calculateCuentaLuz({ consumoKWH: KWH_CUENTA_TIPO });
+      const rows = [0, 100, KWH_CUENTA_TIPO, 250, 400].map((consumoKWH) => [
+        `${consumoKWH} kWh`,
+        formatCLP(calculateCuentaLuz({ consumoKWH, periodo: '2026-2' }).total),
+        formatCLP(calculateCuentaLuz({ consumoKWH, periodo: '2027-1' }).total),
+      ]);
       return {
         ...withLinks([
-          'Para estimar tu cuenta de luz, suma el cargo fijo y el costo de la energía por tramos de consumo. Al subtotal se le agrega el ',
+          `Desde enero de 2027, cada kWh cuesta cerca de ${formatCLP(tipo.precioKWH)} con IVA en la Región Metropolitana. Una cuenta de ${KWH_CUENTA_TIPO} kWh queda en ${formatCLP(tipo.total)}, con cargo fijo e `,
           { text: 'IVA', href: '/calculadoras/calculadora-iva' },
-          '. Usa los kWh del mes, no la lectura acumulada del medidor.',
+          ' incluidos. Usa los kWh del mes que aparecen en tu boleta, no la lectura acumulada del medidor.',
         ]),
         example: {
-          title: '¿Cuánto cuesta consumir 100, 250 o 400 kWh al mes?',
-          caption: 'Tarifa BT1 residencial de referencia para la zona central. Incluye cargo fijo, sin subsidios ni saldos anteriores. La tarifa de tu distribuidora puede variar.',
-          headers: ['Consumo', 'Sin IVA', 'Total con IVA'],
+          title: `¿Cuánto cuesta consumir 100, ${KWH_CUENTA_TIPO}, 250 o 400 kWh al mes?`,
+          caption: 'Región Metropolitana, tarifa BT1, con cargo fijo e IVA. Sin subsidios ni saldos anteriores. Tu distribuidora puede cobrar algo distinto.',
+          headers: ['Consumo', PERIODOS_LUZ['2026-2'], PERIODOS_LUZ['2027-1']],
           rows,
+          sources: [{ text: 'CNE', href: FUENTE_TARIFA_LUZ }],
         },
       };
     }

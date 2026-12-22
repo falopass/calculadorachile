@@ -137,7 +137,7 @@ ${filasCalendario}
       level: 2,
       html: `<p>Dos de los feriados más consultados en el segundo semestre son los de julio y agosto:</p>
 <ul>
-<li><strong>16 de julio — Día de la Virgen del Carmen:</strong> es feriado religioso nacional en Chile desde 2007 en virtud de la ${a('https://www.bcn.cl/leychile/navegar?idNorma=257363', 'Ley 20.148')} (que reemplazó al feriado de Corpus Christi). Es fecha fija inamovible (no se traslada a lunes) y <strong>no es irrenunciable</strong>. Revisa el detalle mensual en <a href="/mes/julio-2027">julio 2027 en Chile</a>.</li>
+<li><strong>16 de julio — Día de la Virgen del Carmen:</strong> es feriado religioso nacional en Chile desde 2007 en virtud de la ${a('https://www.bcn.cl/leychile/navegar?idNorma=257080', 'Ley 20.148')} (que reemplazó al feriado de Corpus Christi). Es fecha fija inamovible (no se traslada a lunes) y <strong>no es irrenunciable</strong>. Revisa el detalle mensual en <a href="/mes/julio-2027">julio 2027 en Chile</a>.</li>
 <li><strong>15 de agosto — Asunción de la Virgen:</strong> es feriado religioso nacional establecido en la ${a(BCN_LEY_2977, 'Ley 2.977')}. Tampoco se traslada a lunes ni tiene carácter de irrenunciable. Revisa el calendario completo de ese mes en <a href="/mes/agosto-2027">agosto 2027 en Chile</a>.</li>
 </ul>
 <p>Si quieres saber en tiempo real si hoy o el próximo lunes es festivo y cuántos días faltan para el siguiente descanso legal, revisa nuestra página en vivo de <a href="/proximo-feriado">próximo feriado en Chile</a>.</p>`,

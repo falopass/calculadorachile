@@ -116,7 +116,7 @@ export const ANIO_PEAJES_VIAJE = Math.min(
  * Bencina 93 promedio en la Región Metropolitana (CNE, Bencina en Línea). Solo para la tabla y los
  * ejemplos: el cálculo siempre usa el precio que ingresa la persona.
  */
-export const BENCINA_REFERENCIA = { precio: 1_507, fecha: '20 de diciembre de 2026' };
+export const BENCINA_REFERENCIA = { precio: 1_507, fecha: '22 de diciembre de 2026' };
 
 export interface CostoViajeInput {
   /** Distancia por tramo (solo ida). Si se usa una rutaPreset, es opcional y permite sobreescribir el preset. */

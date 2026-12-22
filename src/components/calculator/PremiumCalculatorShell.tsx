@@ -307,6 +307,7 @@ function NumberField({
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const needsDecimal = inputNeedsDecimal(input);
+  const prefix = getInputPrefix(input);
   const display =
     draft ??
     (input.allowZero && value === 0
@@ -328,11 +329,11 @@ function NumberField({
         onChange(input.id, input.allowZero && e.target.value.trim() === '' ? '' : parseNumberInput(e.target.value, needsDecimal, input.rejectInvalidNumber));
       }}
       onBlur={() => setDraft(null)}
-      placeholder={input.placeholder}
+      placeholder={prefix ? input.placeholder?.replace(/^\$\s*/, '') : input.placeholder}
       required={input.required}
       min={input.min}
       max={input.max}
-      prefix={getInputPrefix(input)}
+      prefix={prefix}
       suffix={getInputSuffix(input)}
       error={error}
     />

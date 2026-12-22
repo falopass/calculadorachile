@@ -581,7 +581,7 @@ export const HORAS_EXTRA = {
  *  - Desde 26-04-2026: 42 h. ← VIGENTE al 29-10-2026.
  *  - Desde 26-04-2028: 40 h.
  * Fuentes: DT https://dt.gob.cl/portal/1626/w3-article-129225.html ;
- * BCN https://www.bcn.cl/leychile/navegar?idNorma=1190878
+ * BCN https://www.bcn.cl/leychile/navegar?idNorma=1191554
  *
  * `JORNADA_LEGAL.actual` ya no es un número fijo: es un getter que lee
  * `calendario` con la fecha de hoy en Chile, así que el 26-04-2028 pasa
@@ -801,21 +801,6 @@ export const SUBSIDIO_HABITACIONAL = {
      */
     tramo3: { ingresoMaximoUF: 90, subsidioMaximoUF: 270 },
   },
-};
-
-// ============================================
-// Tarifa Eléctrica BT1 (Residencial) - aproximado 2026
-// Tras Ley 21.667 (descongelamiento de tarifas), las tarifas BT1
-// están entre $165 y $220 /kWh promedio según consumo y zona.
-// ============================================
-export const TARIFA_BT1 = {
-  cargoFijoCLP: 2800,
-  precioEnergiaCLPKWh: 180,
-  tramosConsumo: [
-    { maximoKWh: 150, precioCLPKWh: 165 },
-    { maximoKWh: 300, precioCLPKWh: 185 },
-    { maximoKWh: Infinity, precioCLPKWh: 220 },
-  ],
 };
 
 // ============================================
@@ -1225,11 +1210,11 @@ export const IMPUESTO_SEGUNDA_CATEGORIA_2026 = {
  *  - Tramo 1: $91.682 (líquido ago ≤ $1.060.493)
  *  - Tramo 2: $63.645 (líquido ago superior; tope bruta permanente ≤ $3.511.800)
  *
- * Navidad — `navidad` es el **monto de referencia Navidad 2025** (tramo 1
- * $71.206; tramo 2 $37.666; umbral $1.060.493). Ley 21.806 art. 2 n°1
- * modifica Ley 21.724 art. 2 (cambia «año 2024» → «año 2025»). **No** es
- * el monto Navidad 2026 del sector público: ese lo fija la ley de reajuste,
- * aún no publicada. Nunca presentar `navidad` como cifra 2026.
+ * Navidad — la Ley 21.724 art. 2 concede el aguinaldo «al 1 de diciembre de
+ * cada anualidad» y ordena pagarlo «en diciembre de cada año». Montos vigentes
+ * (Ley 21.806 art. 2 n°1): tramo 1 $71.206; tramo 2 $37.666; umbral $1.060.493.
+ * Rigen para Navidad 2026 hasta que se publique la nueva ley de reajuste
+ * (boletín 18.940-05: $74.481 / $39.399; ver `REAJUSTE` en `q1-2027`).
  *
  * Bono de escolaridad 2026: $89.164 total (2×$44.582).
  *
@@ -1240,14 +1225,11 @@ export const IMPUESTO_SEGUNDA_CATEGORIA_2026 = {
 export const AGUINALDO_2026 = {
   fiestas_patrias: 91_682,
   fiestas_patrias_tramo2: 63_645,
-  /** Monto de referencia Navidad 2025 (tramo 1). NO es Navidad 2026 SP. */
   navidad: 71_206,
-  navidad_tramo2_referencia_2025: 37_666,
+  navidad_tramo2: 37_666,
   umbral_liquido: 1_060_493,
   tope_bruto_elegibilidad: 3_511_800,
   escolar: 89_164,
-  /** Flag para UI/tests: `navidad` es referencia 2025, no monto 2026. */
-  navidad_es_referencia_2025: true as const,
 };
 
 /**
@@ -1339,19 +1321,6 @@ export const RETENCION_HONORARIOS_CALENDARIO = {
 } as const;
 
 /**
- * Tarifas referenciales del mercado para gastos comunes en
- * condominios. NO son legales — la Ley 21.442 fija prorrateo según
- * coeficiente de copropiedad, no precio por m².
- */
-export const GASTOS_COMUNES_REFERENCIALES = {
-  precio_m2_clp: 15000,
-  estacionamiento_clp: 35000,
-  piscina_clp: 15000,
-  gimnasio_clp: 10000,
-  conserje_24h_clp: 20000,
-};
-
-/**
  * Tarifas referenciales mercado de seguros vehiculares para crédito
  * automotriz. Solo para estimación.
  */
@@ -1368,39 +1337,6 @@ export const SEGURO_VEHICULAR = {
 export const CREDITO_CAE = {
   tasa_anual_legal: 2.0,
   garantia_estatal: 90,
-};
-
-/**
- * Tarifa BT1 elemento por elemento (post-Ley 21.667 de
- * descongelamiento de tarifas eléctricas, abril 2024).
- *
- * Fuente: CNE (Comisión Nacional de Energía) – Decreto Tarifario.
- *
- * Recargos por tipo de tarifa BT1 sobre la base residencial:
- */
-export const TARIFA_BT1_RECARGOS = {
-  bt1_residencial: 1.0,
-  bt1_comercial: 1.2,
-  bt1_industrial: 1.35,
-};
-
-/**
- * Ajuste por zona geográfica de la tarifa BT1.
- * Las tarifas reales varían por distribuidora.
- */
-export const TARIFA_BT1_ZONA = {
-  norte: 1.05,
-  central: 1.0,
-  sur: 1.1,
-};
-
-/**
- * Cargo fijo BT1 según tipo (CLP/mes, post-2024).
- */
-export const TARIFA_BT1_CARGO_FIJO = {
-  bt1_residencial: 2800,
-  bt1_comercial: 3920,
-  bt1_industrial: 5040,
 };
 
 /**

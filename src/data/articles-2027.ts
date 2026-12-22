@@ -1974,7 +1974,7 @@ export const ARTICULOS_2027: Article[] = [
 <li><strong>El pago es anual, no mensual.</strong> Las cotizaciones se calculan sobre el 80% del total de honorarios del año en la declaración anual; lo retenido durante el año es solo un pago provisional.</li>
 <li><strong>Hay cobertura, pero distinta.</strong> Las cotizaciones dan acceso a licencias médicas y previsión, pero el cálculo se hace sobre la base anual de honorarios, no sobre una remuneración imponible mensual.</li>
 </ul>
-<p>La jornada de 42 horas tampoco aplica: la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1190878" target="_blank" rel="noopener">Ley 21.561</a> modificó el Código del Trabajo, que solo rige a dependientes. Un honorario puede pactar las horas que quiera; si en la práctica hay horario fijo y subordinación, vuelve la discusión del falso independiente.</p>
+<p>La jornada de 42 horas tampoco aplica: la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1191554" target="_blank" rel="noopener">Ley 21.561</a> modificó el Código del Trabajo, que solo rige a dependientes. Un honorario puede pactar las horas que quiera; si en la práctica hay horario fijo y subordinación, vuelve la discusión del falso independiente.</p>
 
 <div class="numeric-example"><div class="numeric-example__title">Ejemplo hipotético: misma renta de $1.000.000, tres escenarios</div><ul><li><strong>Indefinido:</strong> cotizaciones del trabajador ≈ 10% AFP + 7% salud + 0,6% AFC sobre el imponible; líquido cercano a $820.000 según AFP. Con feriado legal, posible indemnización y AFC.</li><li><strong>Plazo fijo:</strong> el descuento AFC del trabajador desaparece (lo paga el empleador), así que el líquido sube levemente respecto del indefinido. Pero el vínculo caduca: máximo 1 año total salvo profesionales/técnicos titulados (2 años).</li><li><strong>Honorarios:</strong> boleta por $1.000.000 con retención 15,25% → $847.500 en el mes. Sin feriado ni AFC, y el saldo de cotizaciones se ajusta en la Operación Renta siguiente.</li></ul></div>
 
@@ -2023,7 +2023,7 @@ export const ARTICULOS_2027: Article[] = [
       },
       {
         label: 'BCN LeyChile — Ley 21.561 (jornada máxima de 42 horas)',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1190878',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1191554',
       },
     ],
   },

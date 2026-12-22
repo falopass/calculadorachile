@@ -273,7 +273,7 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
   const push = (v: VencimientoMes) => out.push(v);
   const lrm = {
     label: 'BCN, Ley de Rentas Municipales art. 15',
-    url: 'https://www.bcn.cl/leychile/navegar?idNorma=3707',
+    url: 'https://www.bcn.cl/leychile/navegar?idNorma=18967',
   };
   const permiso = {
     fuente: lrm,
@@ -310,12 +310,12 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
     push({
       fecha: '2027-01-31',
       estado: 'confirmado',
-      titulo: 'Primera cuota de patente comercial 2027',
+      titulo: 'Segunda cuota de la patente comercial 2026–2027',
       detalle:
-        'Vencimiento ordinario del primer semestre de la patente municipal comercial, industrial o profesional (DL 3.063, art. 29).',
+        'Vence la segunda cuota del período julio 2026–junio 2027 de la patente comercial, industrial o profesional (DL 3.063, art. 29). El 31 de enero de 2027 cae domingo: paga antes o confirma el último día con tu municipalidad.',
       fuente: {
         label: 'BCN, Ley de Rentas Municipales art. 29',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=3707',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=18967',
       },
       calculadoras: ['calculadora-patente-comercial'],
       articulos: ['patente-comercial-2027-calcular'],
@@ -394,12 +394,12 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
     push({
       fecha: '2027-07-31',
       estado: 'confirmado',
-      titulo: 'Segunda cuota de patente comercial 2027',
+      titulo: 'Primera cuota o pago al contado de la patente comercial 2027–2028',
       detalle:
-        'Vencimiento ordinario del segundo semestre de la patente municipal comercial, industrial o profesional (DL 3.063, art. 29).',
+        'Parte el período julio 2027–junio 2028 de la patente comercial, industrial o profesional. Se paga al contado o en dos cuotas, en julio y enero (DL 3.063, art. 29).',
       fuente: {
         label: 'BCN, Ley de Rentas Municipales art. 29',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=3707',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=18967',
       },
       calculadoras: ['calculadora-patente-comercial'],
       articulos: ['patente-comercial-2027-calcular'],
@@ -472,7 +472,7 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
     push({
       estado: 'confirmado',
       titulo: 'Aguinaldo de Navidad del sector público',
-      detalle: `Beneficio permanente que se paga en diciembre. El texto vigente fija ${formatCLP(AGUINALDO_2026.navidad)} o ${formatCLP(AGUINALDO_2026.navidad_tramo2_referencia_2025)} según la remuneración líquida de noviembre; puede cambiar si se publica una nueva ley de reajuste 2026.`,
+      detalle: `Beneficio permanente que se paga en diciembre. El texto vigente fija ${formatCLP(AGUINALDO_2026.navidad)} o ${formatCLP(AGUINALDO_2026.navidad_tramo2)} según la remuneración líquida de noviembre; puede subir si el proyecto de reajuste se publica como ley.`,
       fuente: {
         label: 'BCN, Ley 21.724 y modificación Ley 21.806',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=1209939',
@@ -708,7 +708,7 @@ const HITO_DESC_2027: Partial<Record<number, string>> = {
   4: ', Operación Renta F22 y contribuciones',
   5: ', permiso de taxis y buses (31 may)',
   6: ', feriado trasladado y 2ª cuota contribuciones',
-  7: ', 2ª cuota de patente comercial',
+  7: ', 1ª cuota de patente comercial',
   8: ', alza cotización empleador a 4,25% (Ley 21.735)',
   9: ', Fiestas Patrias y 3ª cuota contribuciones',
   10: ', feriado trasladado 11 oct',

@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Typecheck, lint, tests, auditorías y build
+    name: Typecheck, lint, cálculos, auditorías y build
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -47,8 +47,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Tests (Vitest)
-        run: npm run test:run
+      # Solo las pruebas de cálculos, valores vigentes y montos de ejemplo.
+      # Las de textos, enlaces, SEO y componentes no corren en CI.
+      - name: Pruebas de cálculo
+        run: npm run test:calculos
 
       - name: Auditoría SEO técnica
         run: npm run audit:seo

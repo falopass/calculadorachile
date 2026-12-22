@@ -18,9 +18,11 @@ import { IPC_PERIODOS, variacionIpcEntreMeses } from '@/lib/values/ipc-serie';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
 import { calculateContribuciones } from '@/lib/calculations/contribuciones';
 import { calculateReajusteArriendo } from '@/lib/calculations/reajuste-arriendo';
+import { calculateCuentaLuz } from '@/lib/calculations/cuenta-luz';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { MESES_ES_CL } from '@/lib/seo/live-value-title';
+import { FUENTE_TARIFA_LUZ, KWH_CUENTA_TIPO, REGIONES_LUZ } from '@/lib/values/tarifa-luz';
 
 /**
  * Contenido editorial visible por calculadora (texto, tablas y preguntas
@@ -97,7 +99,7 @@ function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
 function SimpleTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
     <div className="mt-4 overflow-x-auto">
-      <table className="w-full min-w-[28rem] text-sm">
+      <table className={headers.length > 3 ? 'w-full min-w-[28rem] text-sm' : 'w-full text-sm'}>
         <thead>
           <tr className="border-b border-[var(--border)]">
             {headers.map((h) => (
@@ -1326,8 +1328,9 @@ const EDITORIAL: Record<string, EditorialContent> = {
                 <>
                   No. El bono de vacaciones es distinto del aguinaldo de Navidad. El texto vigente
                   (Ley 21.724, art. 23, anualidad 2026) está explicado en el{' '}
-                  <Int href="/blog/aguinaldo-navidad-pensionados-2026">artículo de Navidad</Int>. No
-                  uses los $112.915 o $56.457 como el bono de enero de 2027.
+                  <Int href="/blog/aguinaldo-navidad-pensionados-2026">artículo de Navidad</Int>.
+                  Para 2027, el proyecto de reajuste lo sube a $118.109 o $59.054 y todavía no es
+                  ley.
                 </>
               ),
             },
@@ -1391,6 +1394,31 @@ const EDITORIAL: Record<string, EditorialContent> = {
           />
         </Section>
       </>
+    ),
+  },
+  'cuenta-luz': {
+    bottom: (
+      <Section id="valor-kwh" title="Cuánto vale el kWh en cada región">
+        <p className={pClass}>
+          Valores desde enero de 2027 para un hogar con tarifa BT1, según la cuenta de{' '}
+          {KWH_CUENTA_TIPO} kWh que informa la <Ext href={FUENTE_TARIFA_LUZ}>CNE</Ext>. El total
+          incluye cargo fijo e IVA.
+        </p>
+        <SimpleTable
+          headers={['Región', 'kWh con IVA', `Cuenta de ${KWH_CUENTA_TIPO} kWh`]}
+          rows={REGIONES_LUZ.map((region) => {
+            const cuenta = calculateCuentaLuz({ consumoKWH: KWH_CUENTA_TIPO, region });
+            return [region, formatCLP(cuenta.precioKWH), formatCLP(cuenta.total)];
+          })}
+        />
+        <p className={pClass}>
+          Es el promedio de cada región: el valor cambia según la comuna y la distribuidora. Revisa{' '}
+          <Int href="/blog/cuentas-de-luz-enero-2027-regiones-baja-sube">
+            en qué regiones baja y en cuáles sube la luz en enero
+          </Int>
+          .
+        </p>
+      </Section>
     ),
   },
   'vacaciones-proporcionales': {

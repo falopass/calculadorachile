@@ -14,9 +14,8 @@ import { formatCLP, formatPercentage } from '@/lib/formatters';
 import { VARIACION_LUZ, type RegionLuz } from '@/lib/q1-2027/cuentas-luz-2027';
 import { CONTRIBUCIONES_BIENES_RAICES, IVA, SUBSIDIO_HABITACIONAL } from '@/lib/values/constants';
 import { IPC_MES_HACE_12, IPC_ULTIMO_MES, variacionIpcEntreMeses } from '@/lib/values/ipc-serie';
+import { FUENTE_TARIFA_LUZ, cuentaTipoLuz } from '@/lib/values/tarifa-luz';
 
-const CNE_2027 =
-  'https://www.cne.cl/tarificacion/electrica/precio-nudo-promedio/fijaciones-2027/';
 const ENEL_TARIFAS = 'https://www.enel.cl/es/clientes/tarifas-y-regulacion/tarifas.html';
 const CHILEATIENDE_LUZ = 'https://www.chileatiende.gob.cl/fichas/124375-subsidio-electrico';
 const SISS_TARIFAS = 'https://www.siss.gob.cl/589/w3-propertyvalue-9034.html';
@@ -37,17 +36,16 @@ const LEY_21046_NORMA_TECNICA = 'https://www.bcn.cl/leychile/navegar?idNorma=114
 const LEY_21442 = 'https://www.bcn.cl/leychile/navegar?idNorma=1174663';
 const LEY_21461 = 'https://www.bcn.cl/leychile/navegar?idNorma=1178004';
 
-/** Cuenta tipo BT1 de 180 kWh, sin IVA, desde enero de 2027 (CNE, precio de nudo promedio). */
-const LUZ_180_KWH_NETA: [RegionLuz, number][] = [
-  ['Promedio nacional', 37_286],
-  ['Metropolitana', 35_556],
-  ['Antofagasta', 35_377],
-  ['Valparaíso', 39_029],
-  ['Biobío', 38_303],
-  ['La Araucanía', 41_063],
-  ['Los Ríos', 41_186],
-  ['Los Lagos', 41_047],
-  ['Aysén', 41_994],
+/** Regiones que muestra la tabla de la guía. El valor de cada una está en `tarifa-luz.ts`. */
+const REGIONES_TABLA: RegionLuz[] = [
+  'Metropolitana',
+  'Antofagasta',
+  'Valparaíso',
+  'Biobío',
+  'La Araucanía',
+  'Los Ríos',
+  'Los Lagos',
+  'Aysén',
 ];
 
 /** Enel, tarifa residencial BT1 de Santiago, con IVA. Totales de su pliego mensual. */
@@ -103,7 +101,7 @@ const signo = (pct: number) =>
   `${pct > 0 ? '+' : '−'}${formatPercentage(Math.abs(pct), 1)}`;
 
 const luz180 = (region: RegionLuz) =>
-  Math.round(LUZ_180_KWH_NETA.find(([nombre]) => nombre === region)![1] * (1 + IVA.tasa / 100));
+  Math.round(cuentaTipoLuz(region, '2027-1') * (1 + IVA.tasa / 100));
 const cuentaAgua = (ciudad: string, m3: number) => {
   const tarifa = AGUA_CIUDADES.find((item) => item.ciudad === ciudad)!;
   return Math.round(tarifa.fijo + m3 * (tarifa.agua + tarifa.alcantarillado));
@@ -137,7 +135,7 @@ export const guiaHogarServicios: Guia = {
   title: 'Servicios básicos en Chile 2027: cuáles son y cuánto se paga al mes',
   intent: '¿Cuáles son los servicios básicos de una casa y cuánto se paga al mes en Chile?',
   description:
-    'Cuánto se paga al mes de luz, agua y gas en Chile, qué subsidios existen, qué incluyen los gastos comunes y qué dice la ley sobre el arriendo.',
+    'Cuánto se paga al mes de luz, agua y gas en Chile, qué subsidios existen, qué incluyen los gastos comunes y qué dice la ley sobre contribuciones y arriendo.',
   category: 'finanzas',
   categoryLabel: 'Finanzas del hogar',
   keywords: [
@@ -159,6 +157,7 @@ export const guiaHogarServicios: Guia = {
     'calculadora-cuenta-luz',
     'calculadora-subsidio-electrico',
     'calculadora-subsidio-agua',
+    'calculadora-gastos-comunes',
     'calculadora-contribuciones',
     'calculadora-reajuste-arriendo',
     'calculadora-subsidio-arriendo',
@@ -174,7 +173,7 @@ export const guiaHogarServicios: Guia = {
     'subsidios-minvu-2026-guia',
   ],
   sources: [
-    { label: 'CNE: fijación de precios de electricidad de enero de 2027', url: CNE_2027 },
+    { label: 'CNE: fijación de precios de electricidad de enero de 2027', url: FUENTE_TARIFA_LUZ },
     { label: 'Enel Distribución: tarifas de suministro', url: ENEL_TARIFAS },
     { label: 'ChileAtiende: Subsidio Eléctrico', url: CHILEATIENDE_LUZ },
     { label: 'SISS: tarifas vigentes de agua por empresa', url: SISS_TARIFAS },
@@ -210,10 +209,10 @@ ${tabla(
       id: 'cuenta-luz',
       title: 'Cuánto se paga de luz al mes',
       level: 2,
-      html: `<p>Desde enero de 2027, una cuenta de 180 kWh con IVA cuesta <strong>${formatCLP(LUZ_RM)}</strong> en la Región Metropolitana y ${formatCLP(luz180('Promedio nacional'))} en el promedio del país. Es el consumo de referencia que usa la ${ext(CNE_2027, 'Comisión Nacional de Energía')} para un hogar con tarifa BT1, la residencial más común.</p>
+      html: `<p>Desde enero de 2027, una cuenta de 180 kWh con IVA cuesta <strong>${formatCLP(LUZ_RM)}</strong> en la Región Metropolitana y ${formatCLP(luz180('Promedio nacional'))} en el promedio del país. Es el consumo de referencia que usa la ${ext(FUENTE_TARIFA_LUZ, 'Comisión Nacional de Energía')} para un hogar con tarifa BT1, la residencial más común.</p>
 ${tabla(
   ['Región', 'Cuenta de 180 kWh con IVA', 'Cambio en enero de 2027'],
-  LUZ_180_KWH_NETA.slice(1).map(([region]) => [region, formatCLP(luz180(region)), signo(VARIACION_LUZ[region])]),
+  REGIONES_TABLA.map((region) => [region, formatCLP(luz180(region)), signo(VARIACION_LUZ[region])]),
 )}
 <p>Las 16 regiones están en ${int('/cuentas-de-luz-enero-2027', 'cuentas de luz de enero de 2027')}.</p>
 <h3>Cuánto pagas según tu consumo</h3>
@@ -222,7 +221,7 @@ ${tabla(
   ['Consumo del mes', 'Cuenta con IVA'],
   LUZ_ENEL.cuentas.map(([kwh, total]) => [`${kwh} kWh`, formatCLP(total)]),
 )}
-<p>Tu consumo aparece en la boleta en kWh. Si lo multiplicas por el valor del kWh de tu comuna y sumas el cargo fijo, tienes una buena estimación de la cuenta.</p>
+<p>Tu consumo aparece en la boleta en kWh. Con ese dato y tu región, la ${int('/calculadoras/calculadora-cuenta-luz', 'calculadora de cuenta de luz')} estima el total.</p>
 <h3>¿Cuánto es el mínimo que se paga de luz?</h3>
 <p>El cargo fijo: ${formatCLP(LUZ_ENEL.cargoFijo)} al mes en Enel. Se paga aunque no consumas nada. Cada distribuidora tiene el suyo y aparece como una línea aparte en la boleta.</p>
 <h3>¿Cuánto gasta una persona en luz al mes?</h3>
@@ -295,7 +294,7 @@ ${tabla(
 <li><strong>Uso o consumo:</strong> servicios colectivos de calefacción, agua potable, gas, electricidad y telecomunicaciones.</li>
 </ul>
 <h3>Cuánto te toca pagar y en qué plazo</h3>
-<p>Cada unidad paga en proporción a su derecho sobre los bienes comunes, salvo que el reglamento del edificio fije otra forma. No existe un valor legal por metro cuadrado. Otras reglas de la misma ley:</p>
+<p>Cada unidad paga en proporción a su derecho sobre los bienes comunes, salvo que el reglamento del edificio fije otra forma. No existe un valor legal por metro cuadrado. Con el total del condominio y tu prorrateo puedes sacar tu parte en la ${int('/calculadoras/calculadora-gastos-comunes', 'calculadora de gastos comunes')}. Otras reglas de la misma ley:</p>
 <ul>
 <li>Se paga dentro de los diez días siguientes a la emisión del aviso de cobro, salvo que el reglamento diga otra cosa.</li>
 <li>El interés por atraso no puede superar 50% del interés corriente bancario.</li>

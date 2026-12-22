@@ -96,7 +96,7 @@ export function ReajustePublicoClient() {
             <Resultado
               filas={[
                 ['Diciembre 2026 (+' + formatPercentage(REAJUSTE.diciembrePct) + ')', formatCLP(r.diciembre)],
-                ['Septiembre 2027 (+' + formatPercentage(r.septiembrePct) + ')', formatCLP(r.septiembre)],
+                ['Septiembre 2027 (+' + formatPercentage(r.septiembrePct, 2) + ')', formatCLP(r.septiembre)],
                 ['Bono de término de conflicto', formatCLP(r.especial)],
                 ['Aguinaldo de Navidad 2026', formatCLP(r.navidad)],
                 ['Bono de vacaciones 2027', formatCLP(r.vacaciones)],

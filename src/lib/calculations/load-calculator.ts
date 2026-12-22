@@ -756,12 +756,8 @@ export async function loadCalculationFn(
       return (inputs) => {
         const result = calculateCuentaLuz({
           consumoKWH: coerceNumber(inputs.consumoKWH),
-          tipoTarifa: inputs.tipoTarifa as
-            | 'bt1_residencial'
-            | 'bt1_comercial'
-            | 'bt1_industrial'
-            | undefined,
-          zona: inputs.zona as 'norte' | 'central' | 'sur' | undefined,
+          region: inputs.region as string | undefined,
+          periodo: inputs.periodo as string | undefined,
         });
         return cuentaLuzToResults(result);
       };
@@ -850,16 +846,14 @@ export async function loadCalculationFn(
     }
 
     case 'gastos-comunes': {
-      const { calculateGastosComunes, gastosComunesToResults } = await import('./gastos-comunes');
+      const { FONDO_RESERVA_MINIMO, calculateGastosComunes, gastosComunesToResults } =
+        await import('./gastos-comunes');
       return (inputs) => {
         const result = calculateGastosComunes({
-          superficieM2: coerceNumber(inputs.superficieM2),
-          valorM2: coerceNumber(inputs.valorM2, 0) || undefined,
-          incluyeEstacionamiento: coerceBool(inputs.incluyeEstacionamiento) || undefined,
-          estacionamientos: coerceNumber(inputs.estacionamientos, 0) || undefined,
-          tienePiscina: coerceBool(inputs.tienePiscina) || undefined,
-          tieneGimnasio: coerceBool(inputs.tieneGimnasio) || undefined,
-          tieneConserje: coerceBool(inputs.tieneConserje) || undefined,
+          gastoComunTotal: coerceNumber(inputs.gastoComunTotal),
+          prorrateo: coerceNumber(inputs.prorrateo),
+          fondoReserva: coerceNumber(inputs.fondoReserva, FONDO_RESERVA_MINIMO),
+          consumosPropios: coerceNumber(inputs.consumosPropios, 0),
         });
         return gastosComunesToResults(result);
       };

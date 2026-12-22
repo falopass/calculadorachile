@@ -23,7 +23,7 @@ const ficha = {
     },
     {
       label: 'BCN · Ley 21.667 de estabilización tarifaria',
-      href: 'https://www.bcn.cl/leychile/navegar?idNorma=1203129',
+      href: 'https://www.bcn.cl/leychile/navegar?idNorma=1203005',
     },
   ],
 };
@@ -108,7 +108,7 @@ export default function SubsidioElectrico2027Page() {
             {
               href: '/calculadoras/calculadora-cuenta-luz',
               label: 'Calculadora de Cuenta de Luz',
-              descripcion: 'Estima tu consumo mensual en kWh y el impacto del subsidio en tu boleta.',
+              descripcion: 'Pasa tus kWh a pesos con la tarifa de tu región.',
             },
             {
               href: '/tramites/simulador-tramo-rsh',

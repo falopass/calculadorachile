@@ -1,97 +1,59 @@
 // ============================================
-// Tests de cuenta de luz BT1 (Ley 21.667)
+// Tests de cuenta de luz BT1 por región
 // ----------------------------------------------
-// Verifica el cobro por tramos progresivos, el recargo por tipo
-// (residencial vs comercial vs industrial), el ajuste por zona
-// y la suma del IVA.
+// Con 180 kWh el resultado debe ser la cuenta tipo de la CNE más IVA.
 // ============================================
 
 import { describe, it, expect } from 'vitest';
 import { calculateCuentaLuz } from '../cuenta-luz';
-import {
-  IVA,
-  TARIFA_BT1_CARGO_FIJO,
-  TARIFA_BT1_RECARGOS,
-  TARIFA_BT1_ZONA,
-} from '@/lib/values/constants';
+import { VARIACION_LUZ } from '@/lib/q1-2027/cuentas-luz-2027';
+import { REGIONES_LUZ, cuentaTipoLuz } from '@/lib/values/tarifa-luz';
 
 describe('calculateCuentaLuz', () => {
-  it('consumo cero solo cobra cargo fijo + IVA', () => {
-    const r = calculateCuentaLuz({ consumoKWH: 0 });
-    expect(r.cargoEnergia).toBe(0);
-    expect(r.cargoFijo).toBe(TARIFA_BT1_CARGO_FIJO.bt1_residencial);
-    expect(r.iva).toBe(Math.round(r.cargoFijo * (IVA.tasa / 100)));
+  it.each([
+    ['Metropolitana', 44_061, 42_312],
+    ['Antofagasta', 47_308, 42_099],
+    ['Valparaíso', 50_781, 46_445],
+    ['Los Ríos', 46_236, 49_011],
+    ['Los Lagos', 46_643, 48_846],
+  ])('180 kWh en %s: %i hasta diciembre y %i desde enero', (region, diciembre, enero) => {
+    const total = (periodo: string) => calculateCuentaLuz({ consumoKWH: 180, region, periodo }).total;
+    expect(total('2026-2')).toBe(diciembre);
+    expect(total('2027-1')).toBe(enero);
   });
 
-  it('total = subtotal + IVA 19%', () => {
+  it('las cuentas tipo cumplen la variación oficial de enero de 2027', () => {
+    expect(REGIONES_LUZ).toHaveLength(17);
+    for (const region of REGIONES_LUZ) {
+      const variacion = cuentaTipoLuz(region, '2027-1') / cuentaTipoLuz(region, '2026-2') - 1;
+      expect(Math.round(variacion * 1000) / 10, region).toBe(VARIACION_LUZ[region]);
+    }
+  });
+
+  it('sin consumo cobra solo el cargo fijo con IVA', () => {
+    expect(calculateCuentaLuz({ consumoKWH: 0 })).toMatchObject({
+      cargoEnergia: 0,
+      cargoFijo: 620,
+      total: 738,
+    });
+  });
+
+  it('suma energía, cargo fijo e IVA', () => {
     const r = calculateCuentaLuz({ consumoKWH: 250 });
-    expect(r.total).toBe(r.subtotal + r.iva);
-    expect(r.iva).toBeCloseTo(r.subtotal * 0.19, -1);
-  });
-
-  it('subtotal = cargo fijo + cargo energía', () => {
-    const r = calculateCuentaLuz({ consumoKWH: 200 });
     expect(r.subtotal).toBe(r.cargoFijo + r.cargoEnergia);
+    expect(r.iva).toBe(Math.round(r.subtotal * 0.19));
+    expect(r.total).toBe(r.subtotal + r.iva);
+    expect(r.precioKWH).toBe(231);
   });
 
-  it('aplica tramos progresivos (consumo alto paga más por kWh)', () => {
-    const bajo = calculateCuentaLuz({ consumoKWH: 100 });
-    const alto = calculateCuentaLuz({ consumoKWH: 500 });
-    // Tarifa promedio aumenta porque entra en tramos más caros.
-    expect(alto.tarifaPromedioKWH).toBeGreaterThan(bajo.tarifaPromedioKWH);
+  it('usa la Metropolitana desde enero de 2027 si faltan la región o el período', () => {
+    const base = calculateCuentaLuz({ consumoKWH: 180 });
+    expect(base).toMatchObject({ region: 'Metropolitana', periodo: '2027-1' });
+    expect(calculateCuentaLuz({ consumoKWH: 180, region: 'central', periodo: 'x' })).toEqual(base);
   });
 
-  it('comercial cobra más que residencial al mismo consumo', () => {
-    const res = calculateCuentaLuz({
-      consumoKWH: 200,
-      tipoTarifa: 'bt1_residencial',
-    });
-    const com = calculateCuentaLuz({
-      consumoKWH: 200,
-      tipoTarifa: 'bt1_comercial',
-    });
-    expect(com.cargoEnergia).toBeGreaterThan(res.cargoEnergia);
-    expect(TARIFA_BT1_RECARGOS.bt1_comercial).toBeGreaterThan(
-      TARIFA_BT1_RECARGOS.bt1_residencial,
-    );
-  });
-
-  it('zona sur cobra más que zona central (factor zona)', () => {
-    const central = calculateCuentaLuz({ consumoKWH: 200, zona: 'central' });
-    const sur = calculateCuentaLuz({ consumoKWH: 200, zona: 'sur' });
-    expect(sur.cargoEnergia).toBeGreaterThan(central.cargoEnergia);
-    expect(TARIFA_BT1_ZONA.sur).toBeGreaterThan(TARIFA_BT1_ZONA.central);
-  });
-
-  it('cargo fijo industrial > comercial > residencial', () => {
-    const r1 = calculateCuentaLuz({
-      consumoKWH: 100,
-      tipoTarifa: 'bt1_residencial',
-    });
-    const r2 = calculateCuentaLuz({
-      consumoKWH: 100,
-      tipoTarifa: 'bt1_comercial',
-    });
-    const r3 = calculateCuentaLuz({
-      consumoKWH: 100,
-      tipoTarifa: 'bt1_industrial',
-    });
-    expect(r2.cargoFijo).toBeGreaterThan(r1.cargoFijo);
-    expect(r3.cargoFijo).toBeGreaterThan(r2.cargoFijo);
-  });
-
-  it('desgloseTramos suma el cargoEnergia total', () => {
-    const r = calculateCuentaLuz({ consumoKWH: 400 });
-    const sumaTramos = r.desgloseTramos.reduce(
-      (acc, t) => acc + t.subtotal,
-      0,
-    );
-    expect(sumaTramos).toBeCloseTo(r.cargoEnergia, -1);
-  });
-
-  it('consumo negativo se acota a 0', () => {
-    const r = calculateCuentaLuz({ consumoKWH: -50 });
-    expect(r.consumoKWH).toBe(0);
-    expect(r.cargoEnergia).toBe(0);
+  it('un consumo negativo o no numérico cuenta como 0', () => {
+    expect(calculateCuentaLuz({ consumoKWH: -50 }).cargoEnergia).toBe(0);
+    expect(calculateCuentaLuz({ consumoKWH: NaN }).cargoEnergia).toBe(0);
   });
 });

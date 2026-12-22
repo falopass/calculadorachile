@@ -18,6 +18,8 @@ import {
   calculateCostoViaje,
 } from '@/lib/calculations/costo-viaje';
 import { INGRESO_MINIMO, JORNADA_LEGAL, UF, UTM } from '@/lib/values/constants';
+import { calculateCuentaLuz } from '@/lib/calculations/cuenta-luz';
+import { CARGO_FIJO_LUZ, KWH_CUENTA_TIPO, cuentaTipoLuz } from '@/lib/values/tarifa-luz';
 import { OCEANO_AZUL_METHODOLOGIES } from '@/data/oceano-azul-2027';
 import {
   CREDITO_CAE_METHODOLOGY_V2,
@@ -51,6 +53,7 @@ const EJ_VIAJE_VINA = calculateCostoViaje({
   precioCombustible: BENCINA_REFERENCIA.precio,
   pasajeros: 3,
 });
+const EJ_LUZ = calculateCuentaLuz({ consumoKWH: KWH_CUENTA_TIPO });
 const EJ_HIPOTECARIO = calculateCreditoHipotecario({
   montoUF: 2_000,
   plazoAnos: 25,
@@ -874,24 +877,33 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     },
   },
   'cuenta-luz': {
-    summary: 'Estima una cuenta desde consumo eléctrico y cargos unitarios ingresados.',
+    summary:
+      'Multiplica tus kWh por el valor del kWh de tu región y suma el cargo fijo y el IVA. El valor del kWh sale de la cuenta tipo que informa la CNE.',
     calculationSteps: [
-      'Multiplica los kWh consumidos por el precio unitario declarado.',
-      'Agrega cargo fijo y otros componentes disponibles.',
-      'Suma los conceptos para mostrar el total estimado.',
+      `Toma la cuenta tipo de ${KWH_CUENTA_TIPO} kWh sin IVA de tu región y le resta el cargo fijo.`,
+      `Divide ese monto por ${KWH_CUENTA_TIPO} para obtener el valor del kWh.`,
+      'Multiplica el valor del kWh por tu consumo, suma el cargo fijo y agrega el 19% de IVA.',
     ],
     assumptions: [
-      'La lectura y las tarifas ingresadas corresponden al mismo período y distribuidora.',
+      'Hogar con tarifa BT1, sin subsidio ni saldos anteriores.',
+      `Cargo fijo de ${formatCLP(CARGO_FIJO_LUZ)} sin IVA: el de Enel Distribución en diciembre de 2026.`,
     ],
     limitations: [
-      'No descarga la tarifa de la empresa ni valida la boleta.',
-      'Subsidios, franjas, reliquidaciones, impuestos y cargos regulados pueden variar.',
+      'Usa el promedio de cada región. La tarifa exacta depende de la comuna y de la distribuidora.',
+      'No incluye subsidio eléctrico, convenios de pago, intereses ni otros cobros de la boleta.',
     ],
     workedExample: {
-      title: 'Ejemplo ilustrativo de consumo',
-      inputs: ['Consumo: 180 kWh', 'Precio ingresado: $180/kWh', 'Cargo fijo ingresado: $1.500'],
-      development: ['Energía = 180 × $180 = $32.400', 'Subtotal = $32.400 + $1.500'],
-      result: 'Estimación simple: $33.900 antes de otros cargos de la boleta.',
+      title: `Ejemplo: ${KWH_CUENTA_TIPO} kWh en la Región Metropolitana desde enero de 2027`,
+      inputs: [
+        `Consumo: ${KWH_CUENTA_TIPO} kWh`,
+        `Cuenta tipo de la CNE sin IVA: ${formatCLP(cuentaTipoLuz('Metropolitana', '2027-1'))}`,
+        `Cargo fijo sin IVA: ${formatCLP(CARGO_FIJO_LUZ)}`,
+      ],
+      development: [
+        `Energía: ${formatCLP(EJ_LUZ.subtotal)} − ${formatCLP(EJ_LUZ.cargoFijo)} = ${formatCLP(EJ_LUZ.cargoEnergia)}, unos ${formatCLP(EJ_LUZ.cargoEnergia / KWH_CUENTA_TIPO)} por kWh sin IVA`,
+        `IVA: ${formatCLP(EJ_LUZ.subtotal)} × 19% = ${formatCLP(EJ_LUZ.iva)}`,
+      ],
+      result: `Total: ${formatCLP(EJ_LUZ.total)} al mes. Cada kWh cuesta cerca de ${formatCLP(EJ_LUZ.precioKWH)} con IVA.`,
     },
   },
   'impuesto-herencia': {
@@ -1955,19 +1967,19 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   },
   aguinaldo: {
     summary:
-      'Estima el aguinaldo de Fiestas Patrias 2026 o el bono de escolaridad del sector público según la Ley 21.806, o una referencia de Navidad 2025; el régimen de pensionados IPS se cita aparte (ChileAtiende).',
+      'Estima el aguinaldo de Fiestas Patrias 2026, el de Navidad 2026 o el bono de escolaridad del sector público con los montos de la ley vigente; el régimen de pensionados IPS se cita aparte (ChileAtiende).',
     calculationSteps: [
-      'Selecciona el monto base del tipo elegido (Fiestas Patrias 2026, escolaridad 2026 o Navidad referencia 2025) desde las constantes oficiales.',
+      'Selecciona el monto base del tipo elegido (Fiestas Patrias 2026, Navidad 2026 o escolaridad 2026) desde las constantes oficiales.',
       'Prorratea por los meses trabajados informados cuando corresponde.',
-      'Advierte cuando el monto de Navidad es solo referencia 2025 porque el reajuste 2026 aún no está publicado.',
+      'Advierte que el monto de Navidad puede subir si el proyecto de reajuste se publica como ley.',
     ],
     assumptions: [
-      'Los montos de Fiestas Patrias y escolaridad 2026 provienen de la Ley 21.806; Navidad usa la referencia 2025 de esa misma ley.',
+      'Los montos provienen de la Ley 21.724, con las cantidades que fijó la Ley 21.806.',
       'El cálculo asume el tramo 1 del sector público salvo que se indique lo contrario en la interfaz.',
     ],
     limitations: [
       'No determina elegibilidad individual ni el tramo exacto según remuneración líquida.',
-      'El aguinaldo de Navidad 2026 del sector público aún no está publicado; la cifra mostrada es referencia 2025.',
+      'El aguinaldo de Navidad 2026 usa la ley vigente; el proyecto de reajuste lo aumenta, pero todavía no es ley.',
       'Pensionados IPS tienen montos distintos publicados en ChileAtiende; esta estimadora no los calcula automáticamente.',
     ],
   },

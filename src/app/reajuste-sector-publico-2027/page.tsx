@@ -16,15 +16,15 @@ const ficha = {
     'Simula el reajuste del sector público en dos etapas, el bono de término de conflicto, el aguinaldo de Navidad y las vacaciones según tu renta.',
   ogDescription: 'Revisa los tramos de sueldo, aguinaldos y bonos del proyecto de reajuste para 2027.',
   organismo: 'la Dirección de Presupuestos y la unidad de personal de tu servicio',
-  vigencia: 'Proyecto de reajuste · Boletín 18.940 · Revisión del 19 de diciembre de 2026',
+  vigencia: 'Proyecto de reajuste · Boletín 18.940 · Revisión del 22 de diciembre de 2026',
   fuentes: [
     {
-      label: 'Senado · Tercer trámite del reajuste',
-      href: 'https://www.senado.cl/comunicaciones/noticias/tercer-tramite-reajuste-para-el-sector-publico',
+      label: 'Cámara · El reajuste pasó a comisión mixta, 21 de diciembre',
+      href: 'https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta/',
     },
     {
-      label: 'Cámara · Informe del proyecto, artículos 1, 2 y 16',
-      href: 'https://www.camara.cl/verDoc.aspx?prmID=82118&prmTipo=DOCUMENTO_COMISIONINFORME',
+      label: 'Cámara · Texto aprobado del proyecto, artículos 1, 2 y 16',
+      href: 'https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY',
     },
     {
       label: 'Cámara · Montos de aguinaldos y vacaciones',
@@ -74,9 +74,10 @@ export default function ReajustePublicoPage() {
     <Pagina ficha={ficha}>
       <JsonLd data={[{ ...aplicacion, '@type': 'WebApplication' }, faqPageSchema(preguntas)]} />
       <aside className="rounded-lg border-l-4 border-amber-600 bg-amber-50 p-4 text-amber-950">
-        <strong>En tercer trámite en la Cámara al 19 de diciembre de 2026.</strong> El Senado
-        aprobó el proyecto con cambios. Los montos simulados aún dependen del texto final
-        y de su publicación en el Diario Oficial.
+        <strong>En comisión mixta desde el 21 de diciembre de 2026: todavía no hay fecha de pago.</strong>{' '}
+        La Cámara y el Senado ya aprobaron el mismo reajuste, los aguinaldos y el bono; falta
+        resolver otras normas del proyecto. Estos montos se pagan cuando la ley se publique en
+        el Diario Oficial.
       </aside>
       <ReajustePublicoClient />
 
@@ -88,8 +89,9 @@ export default function ReajustePublicoPage() {
           El acuerdo contempla un {formatPercentage(REAJUSTE.diciembrePct)} desde el 1 de
           diciembre de 2026 y otro {formatPercentage(REAJUSTE.septiembrePct)} desde el 1 de
           septiembre de 2027. El artículo 1 añade a la segunda etapa la parte del IPC anual
-          de noviembre que exceda el {formatPercentage(REAJUSTE.diciembrePct + REAJUSTE.septiembrePct)}. El INE informó un {formatPercentage(REAJUSTE.ipcNoviembrePct)},
-          por lo que la simulación con cláusula usa un {formatPercentage(ejemplo.septiembrePct)} en septiembre.
+          de noviembre que exceda el {formatPercentage(REAJUSTE.diciembrePct + REAJUSTE.septiembrePct)}. El INE informó un 4,8%,
+          que con dos decimales es {formatPercentage(REAJUSTE.ipcNoviembrePct, 2)}. Por eso la simulación con
+          cláusula usa un {formatPercentage(ejemplo.septiembrePct, 2)} en septiembre, la misma cifra que calculó Hacienda.
         </p>
         <p>
           Aplicamos cada porcentaje al sueldo vigente en esa etapa y redondeamos al peso.

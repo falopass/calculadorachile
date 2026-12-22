@@ -12,27 +12,26 @@ describe('calculateAguinaldo', () => {
     });
     expect(r.montoBase).toBe(AGUINALDO_2026.fiestas_patrias);
     expect(r.montoProporcional).toBe(AGUINALDO_2026.fiestas_patrias);
-    expect(r.esReferenciaNavidad2025).toBe(false);
+    expect(r.conAumentoEnTramite).toBe(false);
     expect(r.advertencia).toBeUndefined();
   });
 
-  it('Navidad usa referencia 2025 y advierte que 2026 SP no está publicada', () => {
+  it('Navidad 2026 usa la ley vigente y advierte del aumento en trámite', () => {
     const r = calculateAguinaldo({
       tipo: 'navidad',
       sueldoBruto: 800_000,
       mesesTrabajados: 12,
       esSectorPublico: true,
     });
-    expect(AGUINALDO_2026.navidad_es_referencia_2025).toBe(true);
-    expect(r.montoBase).toBe(AGUINALDO_2026.navidad);
-    expect(r.esReferenciaNavidad2025).toBe(true);
-    expect(r.tipo).toContain('referencia 2025');
-    expect(r.advertencia).toMatch(/referencia Navidad 2025/i);
-    expect(r.advertencia).toMatch(/aún no publicada/i);
-    expect(r.advertencia).not.toMatch(/Navidad 2026 del sector público es \$/);
+    expect(r.montoBase).toBe(71_206);
+    expect(AGUINALDO_2026.navidad_tramo2).toBe(37_666);
+    expect(r.conAumentoEnTramite).toBe(true);
+    expect(r.tipo).toBe('Navidad 2026 (ley vigente)');
+    expect(r.advertencia).toContain('$74.481');
+    expect(r.advertencia).toMatch(/todavía no es ley/i);
   });
 
-  it('6 meses Navidad pagan ~50% de la referencia 2025', () => {
+  it('6 meses Navidad pagan ~50% del monto vigente', () => {
     const r = calculateAguinaldo({
       tipo: 'navidad',
       sueldoBruto: 800_000,
@@ -60,10 +59,10 @@ describe('calculateAguinaldo', () => {
       esSectorPublico: true,
     });
     expect(r.montoBase).toBe(AGUINALDO_2026.escolar);
-    expect(r.esReferenciaNavidad2025).toBe(false);
+    expect(r.conAumentoEnTramite).toBe(false);
   });
 
-  it('toResults etiqueta la base Navidad como referencia 2025', () => {
+  it('toResults etiqueta la base de Navidad con la ley vigente', () => {
     const r = calculateAguinaldo({
       tipo: 'navidad',
       sueldoBruto: 0,
@@ -71,9 +70,9 @@ describe('calculateAguinaldo', () => {
       esSectorPublico: true,
     });
     const rows = aguinaldoToResults(r);
-    expect(rows.some((x) => /referencia Navidad 2025/i.test(x.label))).toBe(true);
+    expect(rows.some((x) => /Navidad 2026, ley vigente/i.test(x.label))).toBe(true);
     const highlight = rows.find((x) => x.highlight);
-    expect(highlight?.note?.text).toMatch(/referencia Navidad 2025/i);
+    expect(highlight?.note?.text).toMatch(/todavía no es ley/i);
     expect(rows.every((x) => x.label !== 'Nota')).toBe(true);
   });
 
