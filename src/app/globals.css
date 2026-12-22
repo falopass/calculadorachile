@@ -685,20 +685,24 @@ body {
   box-shadow: var(--shadow-xs);
 }
 
-/* Contenedor opcional para tablas anchas en mobile */
-.prose .table-scroll {
+/* Contenedor de cada tabla (lo agrega `envolverTablas` si el contenido no lo trae) */
+.prose .table-scroll,
+.prose .table-responsive {
   display: block;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin: 1.75rem 0;
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
   box-shadow: var(--shadow-xs);
 }
 
-.prose .table-scroll > table {
+.prose .table-scroll > table,
+.prose .table-responsive > table {
   margin: 0;
+  border: 0;
   box-shadow: none;
   border-radius: 0;
   /* Dentro del scroll las celdas no parten palabras ni cifras. */
@@ -749,6 +753,25 @@ body {
 .prose tbody td strong {
   color: var(--foreground);
   font-weight: 600;
+}
+
+/* En teléfono: menos relleno y encabezados normales para que quepan más columnas */
+@media (max-width: 639px) {
+  .prose thead th,
+  .prose tbody td {
+    padding: 0.625rem 0.5rem;
+    line-height: 1.5;
+  }
+
+  .prose thead th:first-child,
+  .prose tbody td:first-child {
+    padding-left: 0.75rem;
+  }
+
+  .prose thead th {
+    letter-spacing: normal;
+    text-transform: none;
+  }
 }
 
 /* ---- Inline code ---- */

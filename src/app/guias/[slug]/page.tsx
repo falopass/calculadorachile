@@ -48,6 +48,7 @@ import {
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { autoInterlinkGuideSections } from '@/lib/seo/auto-interlink';
 import { absoluteUrl } from '@/lib/site';
+import { envolverTablas } from '@/lib/tablas-html';
 import { AUTHOR, AUTHOR_INITIALS } from '@/lib/seo/author';
 import { guias, getGuiaBySlug, type Guia } from '@/data/guias';
 import { calculators } from '@/data/calculators';
@@ -369,11 +370,11 @@ export default async function GuiaPage({ params }: PageProps) {
           {/* Contenido */}
           <div className="order-2 min-w-0 lg:col-span-8 lg:col-start-5">
             {/* Hero card: intent */}
-            <div className="mb-10 rounded-2xl border border-[var(--color-primary-100)] bg-[var(--accent-muted)] p-6 md:p-8">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">
-                En resumen
+            <div className="mb-6 rounded-2xl border border-[var(--color-primary-100)] bg-[var(--accent-muted)] p-4 md:p-6">
+              <p className="mb-1 text-sm font-semibold text-[var(--accent)]">
+                Qué responde esta guía
               </p>
-              <p className="text-lg font-medium leading-relaxed text-[var(--foreground)] md:text-xl">
+              <p className="text-base font-medium leading-relaxed text-[var(--foreground)] md:text-lg">
                 {guia.intent}
               </p>
             </div>
@@ -440,7 +441,7 @@ export default async function GuiaPage({ params }: PageProps) {
                     {/* Estilos tipográficos: globals.css `.prose` (sin plugin typography). */}
                     <div
                       className="prose min-w-0 max-w-none"
-                      dangerouslySetInnerHTML={{ __html: section.html }}
+                      dangerouslySetInnerHTML={{ __html: envolverTablas(section.html) }}
                     />
                   </section>
                 ) : (
@@ -450,7 +451,7 @@ export default async function GuiaPage({ params }: PageProps) {
                     </h3>
                     <div
                       className="prose min-w-0 max-w-none"
-                      dangerouslySetInnerHTML={{ __html: section.html }}
+                      dangerouslySetInnerHTML={{ __html: envolverTablas(section.html) }}
                     />
                   </div>
                 );
