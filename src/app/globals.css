@@ -380,6 +380,11 @@ body {
   box-shadow: var(--shadow-xs);
 }
 
+/* Aviso escrito como texto corrido: sin cuerpo propio, flex parte el título en sílabas. */
+.prose .callout:not(:has(> .callout__body)) {
+  display: block;
+}
+
 .prose .callout > .callout__icon {
   flex-shrink: 0;
   width: 1.5rem;
