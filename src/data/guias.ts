@@ -582,7 +582,7 @@ export const guias: Guia[] = [
 <p>Una vez firmado el finiquito, el siguiente paso suele ser volver a postular. CVListo tiene una guía para <a href="${buildCvlistoContentUrl('despido-48-horas', { origen: 'finiquito', placement: 'blog_inline' })}" target="_blank" rel="noopener noreferrer">adaptar el CV en las primeras 48 horas tras un despido</a>.</p>
 <p>Las preguntas de foros laborales se utilizaron para identificar errores reales —gratificación duplicada, seis meses redondeados, cuenta AFC completa y firma sin reserva—, pero las reglas de esta guía se comprobaron en Código del Trabajo, Dirección del Trabajo y AFC. Contenido revisado al 13 de julio de 2026.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Alcance YMYL</strong><p>Esta guía enseña a revisar un cálculo; no determina la causal ni reemplaza asesoría jurídica. Si hay despido discutido, cotizaciones impagas, tutela de derechos, fuero, embarazo, accidente laboral o montos relevantes, obtén orientación antes de que venza el plazo judicial.</p></div></aside>`,
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Qué cubre esta guía</strong><p>Esta guía enseña a revisar un cálculo; no determina la causal ni reemplaza asesoría jurídica. Si hay despido discutido, cotizaciones impagas, tutela de derechos, fuero, embarazo, accidente laboral o montos relevantes, obtén orientación antes de que venza el plazo judicial.</p></div></aside>`,
       },
     ],
   },
@@ -929,8 +929,8 @@ export const guias: Guia[] = [
 <h3>Checklist mensual</h3>
 <ol class="steps"><li>Clasifica la operación: factura afecta, factura exenta o boleta de honorarios.</li><li>Emite con fecha, RUT y descripción correctos.</li><li>Confirma quién retiene o paga PPM.</li><li>Declara F29 dentro del calendario SII aplicable a tu modalidad.</li><li>Concilia registro de compras/ventas, boletas y pagos.</li><li>Guarda respaldo de gastos efectivos o proyecta el 30% presunto.</li><li>Reserva caja para impuesto y cotizaciones; el líquido no es utilidad libre.</li></ol>
 <p>Calcula bruto y líquido con la <a href="/calculadoras/calculadora-boleta-honorarios">calculadora de boleta</a>, IVA con la <a href="/calculadoras/calculadora-iva">calculadora de IVA</a> y el escenario anual con la <a href="/calculadoras/calculadora-operacion-renta">calculadora de Operación Renta</a>. Cada herramienta responde una etapa distinta.</p>
-<p>Contenido verificado al 21 de noviembre de 2026 con DL 825, SII, Ley 21.133 y Subsecretaría de Previsión Social. Preguntas de comunidades se usaron para detectar la falsa división de la retención, dudas bruto/líquido y boleteo subordinado; no como fuente tributaria.</p>
-<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Alcance YMYL</strong><p>Una sociedad, exportación de servicios, cliente extranjero, plataforma digital o combinación de sueldo y honorarios puede requerir análisis específico. Prevalecen tu régimen, documentos y las instrucciones vigentes del SII.</p></div></aside>
+<p>Contenido verificado al 21 de noviembre de 2026 con DL 825, SII, Ley 21.133 y Subsecretaría de Previsión Social.</p>
+<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Una sociedad, exportación de servicios, cliente extranjero, plataforma digital o combinación de sueldo y honorarios puede requerir análisis específico. Prevalecen tu régimen, documentos y las instrucciones vigentes del SII.</p></div></aside>
 <p>Para encargar la entrega de antecedentes, pregunta al servicio si acepta un <a href="/guias/poder-simple-chile-modelo">poder simple para presentar documentos</a>.</p>`,
       },
     ],

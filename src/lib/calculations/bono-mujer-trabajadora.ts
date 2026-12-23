@@ -416,7 +416,7 @@ export function bonoMujerTrabajadoraToResults(
   }
 
   results.push({
-    label: 'Disclaimer YMYL y transición al SUE (Ley 21.808)',
+    label: 'Si postulas por primera vez (Ley 21.808)',
     value: 0,
     format: 'text',
     advisory: true,

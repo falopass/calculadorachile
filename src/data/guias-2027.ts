@@ -7,6 +7,8 @@ import {
   fechaLarga,
   feriadosPublicables,
 } from '@/lib/feriados';
+import { formatCLP } from '@/lib/formatters';
+import { UTM } from '@/lib/values/constants';
 
 const UPDATED = '2026-11-30';
 const PUBLISHED = '2026-11-29';
@@ -348,7 +350,7 @@ export const guias2027: Guia[] = [
     title: 'Semana Santa 2027 en Chile: fechas, feriados y comercio',
     intent: 'Saber qué días son feriados en Semana Santa y si abren los supermercados.',
     description:
-      'En Chile, el Viernes Santo 26 de marzo y el Sábado Santo 27 de marzo de 2027 son feriados. El Domingo de Resurrección cae el 28 de marzo. Viernes y sábado no son irrenunciables para el comercio. Los supermercados pueden abrir. Los horarios de 2027 aún no se publican. Si evitas la carne el viernes, puedes preparar pescado o legumbres.',
+      'En Chile, el Viernes Santo 26 de marzo y el Sábado Santo 27 de marzo de 2027 son feriados. El Domingo de Resurrección cae el 28 de marzo. Viernes y sábado no son irrenunciables para el comercio. Los supermercados pueden abrir y todavía no publican sus horarios. La Iglesia pide no comer carne el viernes; el sábado no hay esa obligación.',
     keywords: [
       'semana santa 2027',
       'semana santa 2027 chile',
@@ -444,7 +446,10 @@ export const guias2027: Guia[] = [
       section(
         'voto',
         '¿Es obligatorio votar y cuánto es la multa?',
-        `<p>En Chile el voto es obligatorio en las elecciones generales y segundas vueltas. En primarias es voluntario (${ext('Constitución, art. 15', 'https://www.bcn.cl/leychile/navegar?idNorma=242302')}). La ${ext('Ley 18.700, art. 139 bis', 'https://www.bcn.cl/leychile/navegar?idNorma=1108229')} establece una multa de <strong>0,5 a 1,5 UTM</strong> para el ciudadano que no vote, salvo las excepciones legales. Si te citan, presenta los antecedentes que acrediten tu impedimento ante el juzgado de policía local. Guarda, por ejemplo, el certificado médico si estabas enfermo.</p>
+        `<p>En Chile el voto es obligatorio en las elecciones generales y segundas vueltas. En primarias es voluntario (${ext('Constitución, art. 15', 'https://www.bcn.cl/leychile/navegar?idNorma=242302')}). La ${ext('Ley 18.700, art. 139 bis', 'https://www.bcn.cl/leychile/navegar?idNorma=1108229')} establece una multa de <strong>0,5 a 1,5 UTM</strong> para el ciudadano que no vote. Con la UTM actual son entre ${formatCLP(UTM.valor * 0.5)} y ${formatCLP(UTM.valor * 1.5)}. El monto lo decide el juzgado de policía local.</p>
+<p>No pagas la multa si ese día:</p>
+<ul><li>estabas enfermo;</li><li>estabas fuera de Chile o a más de 200 kilómetros de tu local de votación;</li><li>cumpliste funciones electorales, por ejemplo como vocal de mesa;</li><li>tienes discapacidad certificada o pensión de invalidez;</li><li>tuviste otro impedimento grave que puedas probar ante el juzgado.</li></ul>
+<p>Guarda el respaldo, como el certificado médico o el pasaje. A los extranjeros con derecho a voto ${ext('no se les multa', 'https://www.bcn.cl/portal/leyfacil/recurso/como-votar')}, y quienes están inscritos para votar fuera de Chile ${ext('no están obligados a hacerlo', 'https://www.consulado.gob.cl/comunidades/ciudadania/voto-en-el-exterior/cuando-son-las-proximas-elecciones')}.</p>
 <p>Reglas consultadas el 23 de diciembre de 2026. Antes de organizar un viaje revisa las fechas y los plazos en ${ext('Servel', 'https://www.servel.cl/')}.</p>`,
       ),
       section(
