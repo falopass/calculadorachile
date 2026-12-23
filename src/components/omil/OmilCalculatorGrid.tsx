@@ -49,6 +49,11 @@ const OMIL_CALCULATORS: readonly OmilCalcItem[] = [
     subtitle: 'Valor de la hora ordinaria y recargo mínimo del 50%.',
   },
   {
+    slug: 'calculadora-vacaciones-proporcionales',
+    title: 'Vacaciones',
+    subtitle: 'Días que te corresponden y cuánto te pagan por ellos si termina tu contrato.',
+  },
+  {
     slug: 'calculadora-subsidio-unificado-empleo',
     title: 'Subsidio al empleo',
     subtitle: 'Requisitos y montos estimados de los incentivos al empleo formal.',
