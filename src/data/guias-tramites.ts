@@ -29,8 +29,9 @@ export const guiasTramites: Guia[] = [
         id: 'equifax',
         title: 'Qué pedir para saber si tienes una deuda informada',
         level: 2,
+        modelo: 'mensaje',
         html: `<p>Escribe a <strong>contactanos@equifax.cl</strong> o acude a una sucursal de <a href="${equifax}">Equifax</a>. Pide el informe de la Ley 19.628. Puedes copiar este mensaje y esperar las instrucciones para acreditar tu identidad antes de enviar documentos.</p>
-<blockquote>Quiero ejercer mi derecho de acceso del artículo 12 de la Ley 19.628. Solicito el informe gratuito de mis datos comerciales, con el origen de cada anotación. ¿Cómo valido mi identidad por un canal seguro?</blockquote>
+<blockquote contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mensaje para Equifax">Quiero ejercer mi derecho de acceso del artículo 12 de la Ley 19.628. Solicito el informe gratuito de mis datos comerciales, con el origen de cada anotación. ¿Cómo valido mi identidad por un canal seguro?</blockquote>
 <p>Busca el nombre del acreedor, la obligación y su vencimiento. Si el documento solo dice quién revisó tu RUT, pediste el registro de consultas. Que un banco te haya consultado no significa que estés en mora.</p>
 <table class="tabla-breve"><thead><tr><th scope="col">Dónde mirar</th><th scope="col">Qué incluye y cuánto cuesta</th></tr></thead><tbody>
 <tr><th scope="row"><a href="${equifax}">Equifax (DICOM)</a></th><td>Datos comerciales que mantiene la empresa sobre ti, como morosidades y protestos. Acceso gratuito cada seis meses. Los informes comerciales que vende son productos aparte.</td></tr>
@@ -65,9 +66,10 @@ export const guiasTramites: Guia[] = [
         id: 'deuda-pagada',
         title: 'Ya pagué y la deuda sigue apareciendo',
         level: 2,
+        modelo: 'mensaje',
         html: `<p><strong>Si aparece en la CMF</strong>, compara la fecha del pago con el corte del informe. Si el saldo está equivocado, pide la rectificación a la entidad que lo informó. Guarda el folio para recurrir a la <a href="${cmf}">CMF</a> si corresponde.</p>
 <p><strong>Si es una morosidad comercial</strong>, reúne el comprobante, el número de operación y la anotación. Pide al acreedor que avise al registro y solicita la aclaración directamente al registro con esos antecedentes. Si el acreedor intervino en el pago, tiene hasta siete días hábiles para avisar. Ese plazo es para el aviso, no una garantía de que todos los informes cambien ese día.</p>
-<blockquote>La obligación [número] con [acreedor] quedó pagada el [fecha]. Adjunto el comprobante. Solicito corregir la anotación de mora y confirmar a qué registro se comunicó el pago.</blockquote>
+<blockquote contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mensaje para corregir una deuda pagada">La obligación [número] con [acreedor] quedó pagada el [fecha]. Adjunto el comprobante. Solicito corregir la anotación de mora y confirmar a qué registro se comunicó el pago.</blockquote>
 <p>Los <a href="${datos}">artículos 18 y 19 de la Ley 19.628</a> impiden comunicar la deuda comercial una vez pagada o extinguida. Si sigue impaga, el límite para comunicarla es de <strong>cinco años desde que se hizo exigible</strong>. Cuenta desde que podían exigirte el pago, no desde la última llamada de cobranza. El fin de la publicación por sí solo no extingue la deuda.</p>
 <p>Fuentes consultadas el 23 de diciembre de 2026. La nueva ley de datos personales cambiará estas reglas el 15 de octubre de 2027, fecha que fijó la <a href="${aplazamiento}">Ley 21.855</a>.</p>`,
       },
@@ -101,8 +103,9 @@ export const guiasTramites: Guia[] = [
         id: 'tramite',
         title: 'Para presentar documentos en un banco o servicio',
         level: 2,
+        modelo: 'documento',
         html: `<p>Pregunta si la sucursal acepta una carta o tiene un formulario propio. Si solo necesitas entregar antecedentes para un <a href="/guias/credito-hipotecario-chile">crédito hipotecario</a>, deja fuera la firma del contrato.</p>
-<blockquote><p><strong>Poder simple para presentar documentos</strong><br>[Comuna], [fecha]</p>
+<blockquote contenteditable="true" role="textbox" aria-multiline="true" aria-label="Modelo de poder para un trámite"><p><strong>Poder simple para presentar documentos</strong><br>[Comuna], [fecha]</p>
 <p>Yo, [nombre completo], RUN [RUN], autorizo a [nombre completo], RUN [RUN], a presentar en [institución y sucursal] los siguientes documentos [lista] para el trámite [nombre y folio] y a recibir el comprobante de ingreso.</p>
 <p>Esta autorización vale por una sola gestión hasta [fecha]. No permite contratar productos, solicitar créditos ni retirar dinero.</p>
 <p>Firma de quien autoriza __________________<br>Nombre y teléfono [datos]</p></blockquote>`,
@@ -111,7 +114,8 @@ export const guiasTramites: Guia[] = [
         id: 'retiro',
         title: 'Para retirar un documento o una encomienda',
         level: 2,
-        html: `<blockquote><p><strong>Poder simple para retiro</strong><br>[Comuna], [fecha]</p>
+        modelo: 'documento',
+        html: `<blockquote contenteditable="true" role="textbox" aria-multiline="true" aria-label="Modelo de poder para retirar documentos o encomiendas"><p><strong>Poder simple para retiro</strong><br>[Comuna], [fecha]</p>
 <p>Yo, [nombre completo], RUN [RUN], autorizo a [nombre completo], RUN [RUN], a retirar en mi nombre [documento o encomienda], identificado con [folio o número de envío], en [institución y dirección de la sucursal]. Puede firmar únicamente la constancia de recepción.</p>
 <p>El poder termina al retirar lo indicado o el [fecha], lo que ocurra primero.</p>
 <p>Firma de quien autoriza __________________<br>Nombre y teléfono [datos]</p></blockquote>
@@ -121,8 +125,9 @@ export const guiasTramites: Guia[] = [
         id: 'junta',
         title: 'Para que alguien te represente en una junta',
         level: 2,
+        modelo: 'documento',
         html: `<p>Pide la convocatoria y revisa quién puede representar a un integrante. Si solo quieres que asista y escuche, elimina la autorización para votar.</p>
-<blockquote><p><strong>Poder simple para una junta</strong><br>[Comuna], [fecha]</p>
+<blockquote contenteditable="true" role="textbox" aria-multiline="true" aria-label="Modelo de poder para una junta"><p><strong>Poder simple para una junta</strong><br>[Comuna], [fecha]</p>
 <p>Yo, [nombre completo], RUN [RUN], en calidad de [socio o integrante] de [organización], autorizo a [nombre completo], RUN [RUN], a representarme en la junta de [fecha, hora y lugar].</p>
 <p>Podrá registrar mi asistencia, intervenir y votar exclusivamente en estos puntos de la tabla [temas e instrucciones de voto]. No podrá delegar este poder. La autorización termina al concluir esa sesión.</p>
 <p>Firma de quien autoriza __________________<br>Nombre y teléfono [datos]</p></blockquote>`,

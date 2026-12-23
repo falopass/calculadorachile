@@ -6557,7 +6557,7 @@ ${DESEMPLEO_INE_HTML}
     title: 'Part time de 20 horas en Chile: sueldo líquido, gratificación y reglas',
     description: `Con 20 horas semanales el mínimo legal es ${formatCLP(PT20.pt.minimoLegal)}. Cuánto queda líquido según tu AFP, con y sin gratificación, y qué reglas tiene el contrato part time.`,
     date: '2026-10-29',
-    updatedAt: '2026-11-19',
+    updatedAt: '2026-12-23',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',

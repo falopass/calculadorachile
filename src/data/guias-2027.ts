@@ -431,12 +431,12 @@ export const guias2027: Guia[] = [
 <table class="tabla-breve"><caption>Calendario ordinario por ley, sujeto a confirmación de Servel</caption>
 <thead><tr><th scope="col">Fecha</th><th scope="col">Qué se vota</th></tr></thead><tbody>
 <tr><th scope="row">2027</th><td>Sin elección general ordinaria.</td></tr>
-<tr><th scope="row">11 junio 2028</th><td>Posibles primarias para alcaldes y gobernadores regionales.</td></tr>
-<tr><th scope="row">29 octubre 2028</th><td>Alcaldes, concejales, gobernadores y consejeros regionales.</td></tr>
-<tr><th scope="row">26 noviembre 2028</th><td>Segunda vuelta solo en las regiones donde haga falta elegir gobernador.</td></tr>
-<tr><th scope="row">1 julio 2029</th><td>Posibles primarias presidenciales y parlamentarias.</td></tr>
-<tr><th scope="row">18 noviembre 2029</th><td>Presidente, toda la Cámara de Diputadas y Diputados y los senadores de las regiones que renuevan sus escaños.</td></tr>
-<tr><th scope="row">16 diciembre 2029</th><td>Segunda vuelta presidencial si corresponde.</td></tr>
+<tr><th scope="row">11 jun. 2028</th><td>Posibles primarias para alcaldes y gobernadores regionales.</td></tr>
+<tr><th scope="row">29 oct. 2028</th><td>Alcaldes, concejales, gobernadores y consejeros regionales.</td></tr>
+<tr><th scope="row">26 nov. 2028</th><td>Segunda vuelta solo en las regiones donde haga falta elegir gobernador.</td></tr>
+<tr><th scope="row">1 jul. 2029</th><td>Posibles primarias presidenciales y parlamentarias.</td></tr>
+<tr><th scope="row">18 nov. 2029</th><td>Presidente, toda la Cámara de Diputadas y Diputados y los senadores de las regiones que renuevan sus escaños.</td></tr>
+<tr><th scope="row">16 dic. 2029</th><td>Segunda vuelta presidencial si corresponde.</td></tr>
 <tr><th scope="row">2030</th><td>Sin elección general ordinaria. El cambio de mando corresponde a la elección del año anterior.</td></tr>
 </tbody></table>
 <p>La ${ext('Ley 18.695', 'https://www.bcn.cl/leychile/navegar?idNorma=251693')} fija las municipales cada cuatro años, el último domingo de octubre. Las regionales coinciden con ellas. Si compiten más de dos candidatos a gobernador y ninguno llega al 40% de los votos válidos, los dos primeros pasan a segunda vuelta el cuarto domingo siguiente (${ext('Ley 19.175, art. 98 bis', 'https://www.bcn.cl/leychile/navegar?idNorma=243771')}). Para alcalde basta la primera mayoría.</p>

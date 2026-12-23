@@ -58,6 +58,8 @@ export interface GuiaSection {
   level: 2 | 3;
   /** HTML serializado del cuerpo de la sección. Usar entidades para `<` y `>`. */
   html: string;
+  /** El primer `blockquote` es un texto para completar: agrega botones para copiarlo o imprimirlo. */
+  modelo?: 'documento' | 'mensaje';
 }
 
 export interface Guia {
