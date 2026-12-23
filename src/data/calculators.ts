@@ -10995,7 +10995,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         note: 'Escala 1,0 a 7,0 y aprobación con 4,0',
       },
     ],
-    seoTitle: 'Ponderar notas por porcentaje y saber cuánto te falta',
+    seoTitle: 'Calcular notas por porcentaje y saber cuánto te falta',
     seoDescription:
       'Pon cada nota con su porcentaje y mira tu promedio de 1,0 a 7,0 mientras escribes. Avisa si no suman 100% y dice qué nota necesitas en lo que queda.',
     keywords: [
