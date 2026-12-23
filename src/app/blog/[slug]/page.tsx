@@ -158,6 +158,12 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   const introHtml = introEnd > 0 ? contentHtml.slice(0, introEnd) : '';
   const bodyHtml = introEnd > 0 ? contentHtml.slice(introEnd) : contentHtml;
 
+  const origenCvlisto = resolveCvlistoContentOrigen({
+    relatedCalculators: article.relatedCalculators,
+    relatedGuia: article.relatedGuia,
+    category: article.category,
+  });
+
   const relatedGuiaSlug = article.relatedGuia;
   const relatedGuia = relatedGuiaSlug ? guias.find((g) => g.slug === relatedGuiaSlug) : undefined;
 
@@ -235,6 +241,17 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             <DisclaimerYMYL organismo={article.disclaimerOrganismo} className="mt-4" />
           )}
 
+          {/* CTA laboral → CVListo: justo al terminar el texto, antes de las referencias */}
+          {origenCvlisto && origenCvlisto !== 'default' && (
+            <CrossDomainCta
+              origen={origenCvlisto}
+              contentId={`blog:${article.slug}`}
+              placement="blog_inline"
+              className="mt-8"
+              compact
+            />
+          )}
+
           <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6">
             <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--foreground)]">
               <BookOpen className="h-5 w-5 text-[var(--accent)]" />
@@ -289,25 +306,17 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             </section>
           )}
 
-          {/* CTA laboral → CVListo (solo contenido de empleo / finiquito / sueldo) */}
-          {(() => {
-            const origen = resolveCvlistoContentOrigen({
-              relatedCalculators: article.relatedCalculators,
-              relatedGuia: article.relatedGuia,
-              category: article.category,
-            });
-            if (!origen) return null;
-            return (
-              <div className="mt-10">
-                <CrossDomainCta
-                  origen={origen}
-                  contentId={`blog:${article.slug}`}
-                  placement="blog_footer"
-                  compact
-                />
-              </div>
-            );
-          })()}
+          {/* Contenido de beneficios sin tema laboral claro: la invitación queda al final */}
+          {origenCvlisto === 'default' && (
+            <div className="mt-10">
+              <CrossDomainCta
+                origen={origenCvlisto}
+                contentId={`blog:${article.slug}`}
+                placement="blog_footer"
+                compact
+              />
+            </div>
+          )}
 
           {/* CTA pyme → Sitiazo (solo contenido de patente comercial) */}
           {article.relatedCalculators?.includes('calculadora-patente-comercial') && (

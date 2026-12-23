@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { buildCvlistoUrl } from '@/lib/cvlisto';
+import { buildCvlistoAccionUrl } from '@/lib/cvlisto';
 import { formatCLP } from '@/lib/formatters';
 import { SEGURO_CESANTIA_BENEFICIOS } from '@/lib/values/constants';
 
@@ -25,7 +25,7 @@ function filasFcs(t: (typeof FCS)['indefinido'] | (typeof FCS)['plazoFijo']): st
     formatCLP(t.maximos[i]),
   ]);
 }
-const CVLISTO = buildCvlistoUrl({ origen: 'cesantia', placement: 'guia_footer' });
+const CVLISTO = buildCvlistoAccionUrl('crear', { origen: 'cesantia', placement: 'guia_footer' });
 
 const h2 = 'text-xl font-bold text-[var(--foreground)] md:text-2xl';
 const h3 = 'mt-5 text-base font-semibold text-[var(--foreground)]';

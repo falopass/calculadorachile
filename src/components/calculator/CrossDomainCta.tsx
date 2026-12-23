@@ -3,11 +3,11 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import {
-  buildCvlistoCartaUrl,
-  buildCvlistoUrl,
+  buildCvlistoAccionUrl,
   getCvlistoCtaCopy,
   getCvlistoCtaCopyByOrigen,
   isCvlistoCtaCalculator,
+  type CvlistoAccion,
   type CvlistoOrigen,
   type CvlistoPlacement,
 } from '@/lib/cvlisto';
@@ -78,10 +78,8 @@ export default function CrossDomainCta({
     calculatorId: fromCalc ? calculatorId : undefined,
     experiment,
   };
-  const href = buildCvlistoUrl(urlOptions);
-  const cartaHref = buildCvlistoCartaUrl(urlOptions);
 
-  const handleClick = (link: 'cv' | 'carta') => {
+  const handleClick = (link: CvlistoAccion) => {
     trackEvents.employmentCtaClicked({
       calculatorId: trackingId,
       origin: copy.origen,
@@ -94,49 +92,42 @@ export default function CrossDomainCta({
 
   return (
     <aside
-      className={`rounded-xl border border-[var(--border)] ${
-        compact ? 'p-4' : 'p-4 md:p-5'
+      className={`rounded-xl border border-[var(--color-primary-200)] bg-[var(--accent-muted)] ${
+        compact ? 'p-4 md:p-5' : 'p-4 md:p-6'
       } ${className}`}
-      aria-label="Siguiente paso: preparar CV en CVListo"
+      aria-label="Siguiente paso en CVListo"
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--foreground-muted)]">
-        {copy.eyebrow}
-      </p>
-      <h3 className="mt-1 text-sm font-semibold leading-snug text-[var(--foreground)] md:text-base">
+      <p className="text-sm font-medium text-[var(--foreground-secondary)]">{copy.eyebrow}</p>
+      <h3 className="mt-1 text-lg font-semibold leading-snug text-[var(--foreground)]">
         {copy.title}
       </h3>
-      <p
-        className={`mt-1.5 leading-relaxed text-[var(--foreground-secondary)] ${
-          compact ? 'text-xs' : 'text-sm'
-        }`}
-      >
+      <p className="mt-1.5 text-sm leading-relaxed text-[var(--foreground-secondary)]">
         {copy.body}
       </p>
-      <div className="mt-1 flex flex-col sm:flex-row sm:items-center sm:gap-5">
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
         <a
-          href={href}
+          href={buildCvlistoAccionUrl(copy.principal.accion, urlOptions)}
           target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => handleClick('cv')}
-          className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-[var(--color-primary-600)] underline underline-offset-2"
+          rel="noopener"
+          onClick={() => handleClick(copy.principal.accion)}
+          className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-lg bg-[var(--color-primary-600)] px-5 text-base font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary-600)]"
         >
-          {copy.ctaLabel}
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+          {copy.principal.label}
+          <ArrowUpRight className="h-4 w-4" aria-hidden />
         </a>
         <a
-          href={cartaHref}
+          href={buildCvlistoAccionUrl(copy.secundario.accion, urlOptions)}
           target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => handleClick('carta')}
-          className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-[var(--color-primary-600)] underline underline-offset-2"
+          rel="noopener"
+          onClick={() => handleClick(copy.secundario.accion)}
+          className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-[var(--color-primary-600)] underline underline-offset-4 sm:justify-start"
         >
-          Armar la carta de presentación (gratis, sin registro)
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+          {copy.secundario.label}
         </a>
       </div>
-      <p className="mt-1 text-xs text-[var(--foreground-muted)]">
-        CVListo es otro producto del creador de CalculaChile. Score ATS y 1
-        optimización gratis al registrarte con Google; no inventa experiencia.
+      <p className="mt-3 text-xs leading-relaxed text-[var(--foreground-secondary)]">
+        CVListo es del mismo creador de CalculaChile. Con cuenta gratis corrige 3 veces tu CV, sin
+        tarjeta y sin inventar experiencia.
       </p>
     </aside>
   );

@@ -13,7 +13,7 @@ import {
   UTM_SII_2026,
   VERIFICACION_VALORES,
 } from '@/lib/values/constants';
-import { buildCvlistoUrl } from '@/lib/cvlisto';
+import { buildCvlistoAccionUrl } from '@/lib/cvlisto';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
 import { calculateContribuciones } from '@/lib/calculations/contribuciones';
 import { calculateCuentaLuz } from '@/lib/calculations/cuenta-luz';
@@ -150,7 +150,7 @@ const CODIGO_TRABAJO = 'https://www.bcn.cl/leychile/navegar?idNorma=207436';
 const TGR_CUOTAS = 'https://ayuda.tgr.gob.cl/ayuda/pagar/pagar-contribuciones';
 const SII_TASAS =
   'https://www.sii.cl/ayudas/ayudas_por_servicios/2242-reajustes_exenciones-2468.html';
-const CVLISTO_FINIQUITO = buildCvlistoUrl({
+const CVLISTO_FINIQUITO = buildCvlistoAccionUrl('crear', {
   origen: 'finiquito',
   placement: 'guia_footer',
   calculatorId: 'finiquito',
