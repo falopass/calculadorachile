@@ -166,7 +166,7 @@ export const trackEvents = {
     destination?: string;
     experiment?: string;
     message?: string;
-    /** Qué enlace se clickeó dentro del CTA ('cv' | 'carta'). */
+    /** Qué enlace se clickeó dentro del CTA (`CvlistoAccion` en lib/cvlisto.ts). */
     link?: string;
   }) =>
     event('employment_cta_clicked', {
