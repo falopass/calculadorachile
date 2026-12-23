@@ -1447,13 +1447,13 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   },
   'promedio-notas': {
     summary:
-      'Calcula el promedio simple o ponderado de hasta ocho notas en escala de 1,0 a 7,0 (Decreto 67/2018, art. 8) y, si las ponderaciones suman menos de 100%, la nota que se necesita en el porcentaje restante para alcanzar la nota objetivo.',
+      'Calcula el promedio simple o ponderado de tus notas, sin límite de cantidad, en escala de 1,0 a 7,0 (Decreto 67/2018, art. 8). Si los porcentajes suman menos de 100%, calcula también la nota que necesitas en lo que falta para llegar a tu meta.',
     calculationSteps: [
-      'Considera solo las casillas con nota entre 1,0 y 7,0.',
-      'Sin ponderaciones: suma las notas y divide por la cantidad de notas.',
-      'Con ponderaciones: multiplica cada nota por su porcentaje y divide por la suma de porcentajes ingresados.',
-      'Aproxima el promedio a la décima o a la centésima, según elijas, y muestra también el valor exacto.',
-      'Si los porcentajes suman menos de 100%: nota necesaria = (nota objetivo − promedio exacto × % evaluado) ÷ % pendiente.',
+      'Considera solo las casillas con nota entre 1,0 y 7,0. Un 55 se lee como 5,5.',
+      'Sin porcentajes: suma las notas y divide por la cantidad de notas.',
+      'Con porcentajes: multiplica cada nota por su porcentaje y divide por la suma de los porcentajes con nota.',
+      'Aproxima el promedio a la décima, o muestra centésimas si tu ramo no aproxima, y siempre deja a la vista el valor exacto.',
+      'Si falta un porcentaje por evaluar: nota necesaria = (meta − promedio exacto × % evaluado) ÷ % pendiente. Cuando el ramo aproxima a la décima, para un 4,0 basta llegar a 3,95.',
     ],
     assumptions: [
       'La aproximación desde 0,05 hacia arriba es la opción por defecto; el reglamento de tu establecimiento puede fijar otra.',
@@ -1469,10 +1469,11 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       development: [
         'Promedio parcial = (5,0 × 30 + 6,0 × 30 + 2,0 × 20) ÷ 80 = 4,625',
         'Aporte acumulado = 4,625 × 0,80 = 3,7',
-        'Nota necesaria para 4,0 = (4,0 − 3,7) ÷ 0,20 = 1,5',
+        'Si el ramo aproxima 3,95 a 4,0: (3,95 − 3,7) ÷ 0,20 = 1,25, es decir, un 1,3',
+        'Si exige 4,00 exacto: (4,0 − 3,7) ÷ 0,20 = 1,5',
       ],
       result:
-        'Promedio parcial 4,6 (exacto 4,625); necesita un 1,5 en la prueba de 20% para cerrar con 4,0.',
+        'Promedio parcial 4,6 (exacto 4,625); en la prueba de 20% necesita un 1,3, o un 1,5 si el ramo no aproxima.',
     },
   },
   'escala-notas': {
@@ -1621,7 +1622,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     summary:
       'Promedia tus notas de 1° a 4° medio a dos decimales, convierte ese promedio a puntaje de 100 a 1.000 con la tabla oficial del DEMRE 2027 según tu grupo (A, B o C) y estima el puntaje ranking por nivel con los datos históricos de tu colegio (o usa el NEM como estimación conservadora).',
     calculationSteps: [
-      'Calcula el promedio aritmético de los promedios anuales de 1° a 4° medio ingresados y lo aproxima a dos decimales.',
+      'Calcula el promedio aritmético de los promedios anuales de 1° a 4° medio ingresados y lo aproxima a dos decimales. Si escribes tu promedio final, usa ese.',
       'Busca ese promedio en la tabla oficial de transformación NEM del Proceso de Admisión 2027 para el grupo A, B o C.',
       'Si ingresas el promedio (PROM) y el máximo (MAX) de las tres generaciones anteriores de tu colegio, calcula el ranking de cada nivel con Ri = PROM + (NEM − PROM)(1000 − PROM)/(MAX − PROM) y promedia los niveles.',
       'Si no ingresas los datos del colegio, asigna ranking = NEM como estimación conservadora.',
@@ -2118,7 +2119,13 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   },
   'notas-porcentajes': {
     summary: 'Calcula promedio ponderado multiplicando notas por porcentajes y estima la nota necesaria en la parte pendiente.',
-    calculationSteps: ['Suma nota × peso.', 'Divide por la suma de porcentajes evaluados.', 'Si falta porcentaje, estima la nota necesaria para el objetivo.'],
+    calculationSteps: [
+      'Multiplica cada nota por su porcentaje y suma los resultados.',
+      'Divide por la suma de los porcentajes que ya tienen nota.',
+      'Si suman más de 100%, reparte el peso en proporción y avisa cuánto sobra.',
+      'Si falta porcentaje, calcula la nota necesaria para tu meta en lo que queda.',
+      'Una nota sin porcentaje no entra en el promedio hasta que lo escribas.',
+    ],
     assumptions: ['Escala chilena 1,0 a 7,0 y ponderaciones del establecimiento.'],
     limitations: ['El reglamento puede exigir mínimos o redondeos específicos.'],
     workedExample: { title: 'Ejemplo: 5,0 al 40% y 6,0 al 60%', inputs: ['5,0 × 40%', '6,0 × 60%'], development: ['(200 + 360) ÷ 100 = 5,6'], result: 'Promedio ponderado 5,6.' },
@@ -2268,7 +2275,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Aporte de presentación = promedio de presentación × (1 − ponderación del examen).',
       'Umbral efectivo = nota meta − 0,05 si se redondea a la décima (ej. 3,95 → 4,0), o nota meta exacta.',
       'Nota necesaria = (umbral efectivo − aporte de presentación) ÷ ponderación del examen.',
-      'Calcula además las notas necesarias para cerrar con 5,0, 5,5 y 6,0 y el rango posible sacando 1,0 o 7,0.',
+      'Prueba las notas de 1,0 a 7,0 y elige la menor que cumple la meta. Si ni un 7,0 alcanza, o si basta un 1,0, lo dice.',
+      'Calcula además qué necesitas para terminar con 4,0, 5,0 y 6,0.',
     ],
     assumptions: [
       'Escala nacional chilena de 1,0 a 7,0 con aprobación estándar en 4,0.',

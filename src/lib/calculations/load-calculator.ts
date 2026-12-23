@@ -1382,10 +1382,12 @@ export async function loadCalculationFn(
       const { calculatePuntajeNemRanking, puntajeNemRankingToResults } =
         await import('./puntaje-nem-ranking');
       return (inputs) => {
-        const p1 = coerceNumber(inputs.prom1);
-        const p2 = coerceNumber(inputs.prom2);
-        const p3 = coerceNumber(inputs.prom3);
-        const p4 = coerceNumber(inputs.prom4);
+        // Un promedio final ya calculado reemplaza a los cuatro anuales.
+        const promedioFinal = coerceNumber(inputs.promedioNem);
+        const p1 = promedioFinal || coerceNumber(inputs.prom1);
+        const p2 = promedioFinal ? 0 : coerceNumber(inputs.prom2);
+        const p3 = promedioFinal ? 0 : coerceNumber(inputs.prom3);
+        const p4 = promedioFinal ? 0 : coerceNumber(inputs.prom4);
         if (p1 === 0 && p2 === 0 && p3 === 0 && p4 === 0) return [];
         const grupo = inputs.grupoNem === 'b' || inputs.grupoNem === 'c' ? inputs.grupoNem : 'a';
         const result = calculatePuntajeNemRanking({
