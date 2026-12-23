@@ -54,7 +54,7 @@ export default function ModeloAcciones({ seccionId, imprimible }: ModeloAcciones
     'min-h-11 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--accent-muted)]';
 
   return (
-    <div className="mb-6">
+    <div className="mb-6 mt-3">
       <p className="text-sm leading-relaxed text-[var(--foreground-muted)]">
         Puedes escribir sobre el texto para completarlo. Lo que escribas queda solo en esta página.
       </p>
