@@ -608,30 +608,20 @@ export const GUIAS_Q1_2027_OLA2: Guia[] = [
   },
 
   // ============================================
-  // GUÍA 4: AFP y DICOM 2027
+  // GUÍA 4: AFP y cotizaciones
   // ============================================
   {
     slug: 'afp-y-dicom-chile-2027-consultar-afiliacion-certificados',
-    title: 'A qué AFP pertenezco y DICOM gratis: guía 2027',
-    intent:
-      '¿Cómo saber a qué AFP pertenezco, cómo descargo el certificado de cotizaciones de mi AFP y cómo reviso gratis y sin estafas si estoy en DICOM o cuánto debo en el sistema financiero?',
+    title: 'A qué AFP pertenezco y cómo revisar mis cotizaciones',
+    intent: '¿Cómo consulto mi AFP, bajo el certificado y reviso los meses que faltan?',
     description:
-      'Cómo saber a qué AFP perteneces con tu RUT en la Superintendencia de Pensiones, descargar cotizaciones de las 7 AFP y ver gratis tus deudas en CMF y DICOM.',
+      'Consulta tu AFP con el RUT, descarga el certificado de cotizaciones y compara cada mes con tu liquidación de sueldo para detectar pagos pendientes.',
     category: 'previsional',
     categoryLabel: 'Previsión y pensiones',
-    keywords: [
-      'dicom',
-      'a que afp pertenezco',
-      'cotizaciones afp habitat',
-      'certificado de cotizaciones afp modelo',
-      'afp capital',
-      'planvital afp',
-      'informe de deudas cmf',
-      'dicom gratis',
-    ],
+    keywords: ['a que afp pertenezco', 'certificado de cotizaciones', 'cotizaciones impagas'],
     publishedAt: PUBLISHED,
-    updatedAt: UPDATED,
-    readingTime: 13,
+    updatedAt: '2026-12-23',
+    readingTime: 10,
     relatedCalculators: [
       'calculadora-comparador-afp',
       'calculadora-simulador-pension-afp',
@@ -646,11 +636,10 @@ export const GUIAS_Q1_2027_OLA2: Guia[] = [
     sources: [
       { label: 'Superintendencia de Pensiones · Consulta de afiliación', url: 'https://www.spensiones.cl/portal/institucional/597/w3-article-15721.html' },
       { label: 'Superintendencia de Pensiones · Certificado de afiliación', url: 'https://www.spensiones.cl/apps/certificados/formCertificadoAfiliacion.php' },
-      { label: 'CMF · Conoce tu Deuda (Registro de Deuda Consolidada)', url: 'https://conocetudeuda.cmfchile.cl/' },
-      { label: 'CMF · Conoce tu deuda - REDEC', url: 'https://www.cmfchile.cl/portal/principal/623/w4-propertyvalue-49614.html' },
-      { label: 'ChileAtiende · Informe de deudas del sistema financiero', url: 'https://www.chileatiende.gob.cl/fichas/2614' },
-      { label: 'BCN · Ley 19.628 sobre protección de la vida privada', url: 'https://www.bcn.cl/leychile/Navegar?idNorma=141599' },
-      { label: 'Boletín Comercial (CCS) · Derechos del titular', url: 'https://boletincomercial.cl/portalpersonasbic/derechos-titular' },
+      { label: 'AFC · Cotizaciones por tipo de contrato', url: 'https://www.afc.cl/app/uploads/2025/05/4_AFC_diptico_2025-web.pdf#page=2' },
+      { label: 'Superintendencia de Pensiones · Ficha Previsional', url: 'https://www.spensiones.cl/portal/institucional/597/w3-article-15793.html' },
+      { label: 'Superintendencia de Pensiones · Consulta de deuda previsional', url: 'https://www71.spensiones.cl/portal/institucional/597/w3-article-15720.html' },
+      { label: 'ChileAtiende · Reclamos contra una AFP', url: 'https://www.chileatiende.gob.cl/fichas/5254' },
       { label: 'Dirección del Trabajo · Cotizaciones previsionales', url: 'https://www.dt.gob.cl' },
     ],
     sections: [
@@ -665,7 +654,7 @@ export const GUIAS_Q1_2027_OLA2: Guia[] = [
 <li>Haz clic en Buscar y revisa la AFP que aparece.</li>
 <li>Si necesitas un documento para presentar, genera el ${ext('Certificado de Afiliación en PDF', 'https://www.spensiones.cl/apps/certificados/formCertificadoAfiliacion.php')}, que se emite con la información que entregan las AFP.</li>
 </ol>
-<aside class="callout callout--legal"><strong>Desfase de un mes:</strong> la Superintendencia actualiza la información al último día hábil del mes anterior a la consulta. Si te cambiaste de AFP en diciembre de 2026, la consulta puede seguir mostrando la AFP antigua hasta que se procese el traspaso, que demora alrededor de un mes.</aside>
+<aside class="callout callout--legal"><strong>Desfase de un mes:</strong> la Superintendencia actualiza la información al último día hábil del mes anterior a la consulta. Si acabas de cambiarte, revisa la fecha de corte antes de pedir que corrijan el nombre de la administradora.</aside>
 <p>Saber tu AFP importa por tres motivos prácticos: para descargar tus certificados, para revisar la comisión que te cobran cada mes y para decidir si te conviene cambiarte. Si llevas años sin revisar, es posible que estés en la AFP que te asignó la licitación de nuevos afiliados al empezar a trabajar y no en la que elegirías hoy.</p>`,
       },
       {
@@ -673,14 +662,14 @@ export const GUIAS_Q1_2027_OLA2: Guia[] = [
         title: 'Las 7 AFP de Chile y dónde descargar tus cotizaciones',
         level: 2,
         html: `<p>En Chile operan siete administradoras de fondos de pensiones. Todas permiten descargar el certificado de cotizaciones desde su sitio o aplicación, con tu RUT y una clave de acceso propia de la AFP o con ClaveÚnica, según la administradora.</p>
-<div class="table-responsive"><table><thead><tr><th>AFP</th><th>Sitio web</th><th>Cómo entras</th></tr></thead><tbody>
-<tr><td>AFP Capital</td><td>afpcapital.cl</td><td>RUT y clave de la AFP</td></tr>
-<tr><td>AFP Cuprum</td><td>cuprum.cl</td><td>RUT y clave de la AFP</td></tr>
-<tr><td>AFP Habitat</td><td>afphabitat.cl</td><td>RUT y clave de la AFP</td></tr>
-<tr><td>AFP Modelo</td><td>afpmodelo.cl</td><td>RUT y clave de la AFP</td></tr>
-<tr><td>AFP PlanVital</td><td>planvital.cl</td><td>RUT y clave de la AFP</td></tr>
-<tr><td>AFP ProVida</td><td>provida.cl</td><td>RUT y clave de la AFP</td></tr>
-<tr><td>AFP Uno</td><td>afpuno.cl</td><td>RUT y clave de la AFP</td></tr>
+<div class="table-responsive"><table class="tabla-breve"><thead><tr><th>AFP</th><th>Sitio web</th></tr></thead><tbody>
+<tr><td>AFP Capital</td><td>afpcapital.cl</td></tr>
+<tr><td>AFP Cuprum</td><td>cuprum.cl</td></tr>
+<tr><td>AFP Habitat</td><td>afphabitat.cl</td></tr>
+<tr><td>AFP Modelo</td><td>afpmodelo.cl</td></tr>
+<tr><td>AFP PlanVital</td><td>planvital.cl</td></tr>
+<tr><td>AFP ProVida</td><td>provida.cl</td></tr>
+<tr><td>AFP Uno</td><td>afpuno.cl</td></tr>
 </tbody></table></div>
 <p>La clave se pide la primera vez desde el mismo sitio de la AFP, normalmente validando tu identidad con el número de documento de la cédula o con ClaveÚnica. Varias administradoras permiten además descargar certificados desde su aplicación móvil.</p>
 <p>La comisión que cobra cada AFP sobre tu sueldo imponible es distinta y es lo único en que difieren los costos de administración del ahorro obligatorio. Compárala con tu sueldo real en el <a href="/calculadoras/calculadora-comparador-afp">comparador de AFP</a> y revisa el ranking completo en la guía de <a href="/guias/afp-mas-barata-comisiones-chile">AFP más barata y comisiones</a>.</p>`,
@@ -689,16 +678,16 @@ export const GUIAS_Q1_2027_OLA2: Guia[] = [
         id: 'certificado-de-cotizaciones-afp',
         title: 'Certificado de cotizaciones: Habitat, Modelo, Capital y las demás',
         level: 2,
-        html: `<p>El certificado de cotizaciones muestra, mes a mes, qué empleador declaró y pagó cotizaciones a tu nombre, la remuneración imponible informada y el monto ingresado a tu cuenta. Las búsquedas más frecuentes son "cotizaciones AFP Habitat" y "certificado de cotizaciones AFP Modelo", pero el procedimiento es casi idéntico en las siete:</p>
+        html: `<p>El certificado de cotizaciones muestra, mes a mes, qué empleador declaró y pagó cotizaciones a tu nombre, la remuneración imponible informada y el monto ingresado a tu cuenta. En Habitat, Modelo y las demás AFP, busca el certificado de cotizaciones en tu cuenta personal:</p>
 <ol class="steps">
 <li>Ingresa al sitio de tu AFP con RUT y clave.</li>
 <li>Busca la sección de certificados (suele llamarse "Certificados" o "Mis certificados").</li>
 <li>Elige el tipo: <strong>cotizaciones de los últimos 12 meses</strong>, de un período que tú defines o el <strong>histórico</strong> completo.</li>
 <li>Descarga el PDF. La mayoría incluye un código de verificación para que un tercero valide que es auténtico.</li>
 </ol>
-<div class="table-responsive"><table><thead><tr><th>Para qué te lo piden</th><th>Qué certificado conviene</th></tr></thead><tbody>
-<tr><td>Crédito hipotecario o de consumo</td><td>Cotizaciones de los últimos 12 o 24 meses</td></tr>
-<tr><td>Arriendo de una propiedad</td><td>Últimos 12 meses, junto con liquidaciones de sueldo</td></tr>
+<div class="table-responsive"><table class="tabla-breve"><thead><tr><th>Para qué te lo piden</th><th>Qué certificado conviene</th></tr></thead><tbody>
+<tr><td>Crédito hipotecario o de consumo</td><td>Cotizaciones del período que pide el banco</td></tr>
+<tr><td>Arriendo de una propiedad</td><td>El período acordado con quien arrienda, junto con las liquidaciones que te solicite</td></tr>
 <tr><td>Postulación a subsidios habitacionales</td><td>El período que indique la convocatoria</td></tr>
 <tr><td>Revisar lagunas antes de pensionarte</td><td>Histórico completo</td></tr>
 <tr><td>Trabajadores independientes</td><td>Cotizaciones pagadas en la Operación Renta</td></tr>
@@ -714,7 +703,7 @@ export const GUIAS_Q1_2027_OLA2: Guia[] = [
 <li><strong>Lagunas:</strong> meses sin cotizaciones porque estuviste cesante, trabajaste a honorarios sin cotizar o en la informalidad. No se pueden rellenar con cotizaciones atrasadas por tu cuenta, pero conviene identificarlas para estimar su efecto con el <a href="/calculadoras/calculadora-simulador-pension-afp">simulador de pensión AFP</a>.</li>
 <li><strong>Cotizaciones declaradas y no pagadas:</strong> el empleador te descontó la cotización del sueldo y la declaró, pero no la enteró en la AFP. En el certificado suele aparecer como "declarada y no pagada" o con la marca de deuda previsional.</li>
 </ul>
-<p>El empleador debe declarar y pagar las cotizaciones hasta el día 10 del mes siguiente, o hasta el día 13 si lo hace en forma electrónica. Si descubres cotizaciones impagas, la AFP está obligada a iniciar la cobranza, y puedes reclamar en la AFP o ante la ${ext('Dirección del Trabajo', 'https://www.dt.gob.cl')}. Si el contrato terminó, el despido no produce el efecto de poner término al contrato mientras el empleador no pague las cotizaciones adeudadas.</p>
+<p>Si el certificado indica que el empleador declaró la cotización y no la pagó, pide a la AFP el estado de la cobranza. Si el mes simplemente no aparece, revisa primero el período y el empleador con los pasos de abajo.</p>
 <p>Para aumentar el monto de la pensión además de las cotizaciones obligatorias, compara el ahorro voluntario con beneficio tributario en el <a href="/calculadoras/calculadora-simulador-apv">simulador de APV</a>. Los cambios que trae la reforma previsional están en <a href="/blog/reforma-pensiones-2027-que-cambia">reforma de pensiones 2027: qué cambia</a>.</p>`,
       },
       {
@@ -722,101 +711,61 @@ export const GUIAS_Q1_2027_OLA2: Guia[] = [
         title: 'Seguro de Cesantía (AFC): el otro certificado que te pueden pedir',
         level: 2,
         html: `<p>La consulta de afiliación de la Superintendencia también indica si estás incorporado a la <strong>Administradora de Fondos de Cesantía (AFC)</strong>. Es una cuenta distinta de la AFP: financia el Seguro de Cesantía y tiene sus propios certificados, que se descargan en ${ext('afc.cl', 'https://www.afc.cl')} con tu RUT y clave.</p>
-<div class="table-responsive"><table><thead><tr><th>Tipo de contrato</th><th>Aporte del trabajador</th><th>Aporte del empleador</th></tr></thead><tbody>
+<div class="table-responsive"><table class="tabla-breve"><thead><tr><th>Contrato</th><th>Tu aporte</th><th>Empresa</th></tr></thead><tbody>
 <tr><td>Indefinido</td><td>0,6% de la remuneración imponible</td><td>2,4%</td></tr>
 <tr><td>Plazo fijo, por obra o servicio</td><td>No aporta</td><td>3%</td></tr>
 </tbody></table></div>
 <p>El certificado de cotizaciones de la AFC se pide, por ejemplo, para cobrar el seguro después de un despido o para comprobar continuidad laboral en un crédito. Revísalo con el mismo criterio que el de la AFP: cada mes trabajado con contrato debería tener su cotización pagada. Si un empleador no pagó, el trabajador igual puede reclamar y la AFC inicia la cobranza.</p>
+<p>Si el descuento de cesantía no aparece en tu liquidación, mira primero qué tipo de contrato estaba vigente ese mes. Por ejemplo, si pasaste de plazo fijo a indefinido, separa las liquidaciones anteriores al cambio de las posteriores. En las primeras, que no veas un descuento a tu cargo no basta para concluir que la empresa dejó de cotizar. Revisa el aporte del empleador en la cuenta de la AFC.</p>
+<p>Si enviaste una solicitud por una cotización faltante, identifica el destino del pago en el asunto. Escribe «AFC, Seguro de Cesantía» o «AFP, cuenta de pensión», además del mes y del empleador. Así evitas que te respondan con un comprobante de pensión cuando lo que necesitas acreditar es un aporte al seguro.</p>
 <p>Si te quedaste sin trabajo y quieres saber cuánto recibirías, simula los giros con la <a href="/calculadoras/calculadora-seguro-cesantia">calculadora de seguro de cesantía</a>.</p>`,
       },
       {
+        id: 'ficha-previsional',
+        title: 'Qué archivo enviar si te piden acreditar cotizaciones',
+        level: 2,
+        html: `<p>Si el correo dice «acreditar afiliación», basta con identificar la administradora que figura en el certificado. Si pide «acreditar continuidad», pregunta desde qué mes y hasta qué mes quieren ver los pagos. Puede que tengas que descargar más de un archivo si cambiaste de AFP durante ese período.</p>
+<p>Para revisar tu situación antes de pedir los certificados entra con RUN y ClaveÚnica a la ${ext('Ficha Previsional de la Superintendencia de Pensiones', 'https://www.spensiones.cl/portal/institucional/597/w3-article-15793.html')}. Descarga el PDF y ubica el nombre de la administradora, la cantidad de cotizaciones acreditadas y la fecha de la última. Mira también el corte de la información. La ficha recoge los antecedentes disponibles al último día hábil del mes anterior a la consulta.</p>
+<p>Si necesitas demostrar que tu empleador pagó un mes específico, la cantidad total que aparece en la ficha no resuelve la duda. Pide el detalle por período en la AFP. Si la institución te ofrece elegir entre un certificado de saldo y uno de cotizaciones, usa el segundo. El saldo muestra cuánto tienes acumulado y puede variar con la rentabilidad, incluso en meses en que no hiciste aportes.</p>
+<p>Antes de enviar el archivo, ábrelo fuera de la sesión de la AFP. Comprueba que descargaste todas las páginas y que aparecen tu nombre, el período solicitado y la fecha de emisión. Si el receptor quiere validar el documento, conserva el código o enlace de verificación que venga en el original. Una captura recortada puede dejar fuera precisamente esa parte.</p>`,
+      },
+      {
+        id: 'periodo-certificado',
+        title: 'Cómo elegir el período sin dejar fuera el primer mes',
+        level: 2,
+        html: `<p>Si te piden «el último año», pregunta si necesitan el año calendario anterior o los últimos meses con cotizaciones acreditadas. Si estás haciendo el trámite en marzo, esos dos intervalos terminan en meses distintos. Antes de entrar al sitio de la AFP, deja anotados el primer y el último mes que deben aparecer.</p>
+<p>Por ejemplo, si te piden de julio a junio, selecciona julio como inicio y junio del año siguiente como término. Al abrir el PDF revisa ambos extremos. Si solo miras el año que aparece en el nombre del archivo, puedes enviar por error un certificado de enero a diciembre que deja fuera parte del período.</p>
+<p>Si el formulario solo ofrece intervalos predeterminados, revisa en la vista previa cuál cubre los meses solicitados. Si el único que sirve muestra años de información adicional, consulta con la AFP si puede emitir un certificado acotado antes de compartir el historial completo.</p>
+<p>En un trámite de arriendo, por ejemplo, puedes preguntar por escrito «¿Les sirve el certificado de cotizaciones desde [mes inicial] hasta [mes final] o necesitan también las liquidaciones de esos meses?». Así evitas entregar el detalle de tu ahorro para pensión cuando lo que buscan comprobar es que recibes ingresos regulares.</p>`,
+      },
+      {
+        id: 'comparar-liquidaciones',
+        title: 'Cómo revisar dos empleadores o un cambio de trabajo',
+        level: 2,
+        html: `<p>Abre el certificado junto a tus liquidaciones. En una hoja anota el mes trabajado, el RUT de quien te pagó, la renta imponible y el estado que informa la AFP. Reserva una fila por empleador aunque hayas recibido ambos sueldos en la misma cuenta bancaria.</p>
+<p><strong>Ejemplo con dos trabajos.</strong> Terminaste un reemplazo a mitad de abril y empezaste en otra empresa a fines de ese mes. En el certificado aparece abril con el nombre de la empresa nueva. Todavía falta revisar el reemplazo. Busca el RUT de la empresa anterior en la liquidación de abril y compáralo con los demás movimientos del certificado. Si marcas abril como revisado apenas ves una cotización, puedes pasar por alto el pago que falta.</p>
+<p><strong>Ejemplo con un pago posterior.</strong> Tu liquidación corresponde a agosto y ves un movimiento registrado en septiembre. Busca la columna que identifica el período de remuneración. Si dice agosto, anótalo junto a la liquidación de agosto. La fecha en que se registró el dinero sirve para otra pregunta, cuándo entró el pago. No cuentes el mismo movimiento como una cotización de septiembre.</p>
+<p><strong>Si el monto no coincide</strong>, identifica qué estás comparando. El depósito que recibes en la cuenta corriente es el sueldo líquido. La renta imponible es la base sobre la que se calculan las cotizaciones. El aporte que entra a tu cuenta de pensión tampoco incluye la comisión que cobra la AFP. Usa el desglose de la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a> para ubicar cada concepto en la liquidación.</p>
+<p><strong>Si cambiaste de administradora</strong>, empieza por el último mes que reconoces en la anterior y el primero que ves en la actual. Si los certificados no cubren todo el intervalo, pide el detalle del período que falta e indica a qué AFP pertenecías entonces. Conserva los dos documentos mientras aclaran el traspaso. Un movimiento por traspaso de saldo no identifica por sí solo qué empleador pagó cada mes.</p>`,
+      },
+      {
+        id: 'reclamar-cotizaciones',
+        title: 'Qué enviar si falta un pago y cómo comprobar la corrección',
+        level: 2,
+        html: `<p>Entra a la ${ext('Consulta de Deuda Previsional', 'https://www71.spensiones.cl/portal/institucional/597/w3-article-15720.html')} de la Superintendencia. Revisa por separado las deudas que aparecen con la AFP y con la AFC. Si un período no aparece en la consulta y tienes una liquidación con descuento, pide a la administradora que rastree el pago. Guarda el resultado de la consulta con la fecha en que lo obtuviste.</p>
+<p>Si la empresa dice que ya pagó, solicita el comprobante del período discutido. Verifica el RUN del trabajador, el RUT del empleador y el mes al que se imputó el aporte. Si te entregan una planilla con datos de otros trabajadores, pide un respaldo individual para adjuntarlo a tu solicitud sin divulgar información ajena.</p>
+<p>Puedes enviar este texto por el canal de atención de tu administradora. Reemplaza los datos entre corchetes y borra la última frase si no tienes comprobante de pago.</p>
+<blockquote>Solicito revisar la cotización correspondiente a [mes y año] del empleador [razón social y RUT]. En mi liquidación figura un descuento previsional, pero en el certificado emitido el [fecha] aparece [estado o ausencia del movimiento]. Adjunto ambos documentos. Necesito saber si el pago fue recibido, a qué período se asignó y qué gestión falta para acreditarlo. Incluyo el comprobante que me entregó el empleador.</blockquote>
+<p>Si reclamas por varios meses, identifica cada uno en el mismo mensaje. Si hubo más de un empleador, agrupa los meses por empresa. Así podrás revisar si la respuesta cubre todos los pagos pendientes o si se refiere solo al último que consultaste.</p>
+<p>Guarda el número de atención y la respuesta completa. Si el problema está en la actuación de la administradora, revisa el canal de ${ext('consultas y reclamos contra una AFP en ChileAtiende', 'https://www.chileatiende.gob.cl/fichas/5254')}. Describe qué pediste a la AFP, qué respondió y cuál es la diferencia que persiste. Si la empresa reconoce que no pagó, identifica esa situación en la solicitud para que la AFP informe el estado de la cobranza.</p>
+<p>Cuando te avisen que el problema se resolvió, descarga un certificado nuevo para el mismo intervalo que revisaste al principio. Busca el mes y el empleador del reclamo. Comprueba que el aporte figure acreditado y que la renta corresponda a la de tu liquidación. Si todavía ves una diferencia, puedes responder con el folio original y los dos certificados para mostrar exactamente qué cambió y qué sigue pendiente.</p>
+<p>Fuentes consultadas el 23 de diciembre de 2026.</p>`,
+      },
+      {
         id: 'que-es-dicom',
-        title: 'Qué es DICOM y en qué se diferencia del informe de la CMF',
+        title: 'Si también te pidieron un informe comercial',
         level: 2,
-        html: `<p><strong>DICOM</strong> es el nombre comercial del registro de morosidades de <strong>Equifax</strong>, una empresa privada. Reúne deudas impagas y protestos que informan bancos, casas comerciales y otros acreedores, y lo consultan empresas antes de dar un crédito o arrendar. No es un registro del Estado. Junto a él existe el <strong>Boletín Comercial</strong> de la Cámara de Comercio de Santiago, que publica protestos y morosidades.</p>
-<p>Distinto es el <strong>Registro de Deuda Consolidada (REDEC)</strong>, un registro público creado por la Ley 21.680 y administrado por la ${ext('Comisión para el Mercado Financiero', 'https://www.cmfchile.cl/portal/principal/623/w4-propertyvalue-49614.html')}, que rige en plenitud desde el 1 de abril de 2026. Muestra todas tus deudas con las entidades que reportan, <strong>estén al día o en mora</strong>, e incorporó además de los bancos a casas comerciales, cajas de compensación y otros prestamistas grandes.</p>
-<div class="table-responsive"><table><thead><tr><th></th><th>DICOM (Equifax)</th><th>Informe de deudas CMF (REDEC)</th></tr></thead><tbody>
-<tr><td>Quién lo administra</td><td>Empresa privada</td><td>Comisión para el Mercado Financiero</td></tr>
-<tr><td>Qué muestra</td><td>Morosidades y protestos informados</td><td>Todas las deudas, al día y morosas, con montos y tipo de crédito</td></tr>
-<tr><td>Cuánto cuesta consultar lo propio</td><td>Gratis por ley (ver abajo)</td><td>Gratis, sin límite de veces</td></tr>
-<tr><td>Cómo se pide</td><td>Sitio o formulario de Equifax</td><td>Portal Conoce tu Deuda con ClaveÚnica</td></tr>
-<tr><td>Ley principal</td><td>Ley 19.628 y Ley 20.575</td><td>Ley 21.680</td></tr>
-</tbody></table></div>`,
-      },
-      {
-        id: 'como-ver-dicom-gratis',
-        title: 'Cómo ver gratis si estás en DICOM y cuánto debes',
-        level: 2,
-        html: `<p>Hay tres caminos gratuitos y oficiales. Conviene usar al menos dos, porque cada uno muestra una parte distinta de tu situación:</p>
-<h3>1. Informe de deudas de la CMF (el más completo)</h3>
-<ol class="steps">
-<li>Entra a ${ext('Conoce tu Deuda', 'https://conocetudeuda.cmfchile.cl/')} con tu RUT y ClaveÚnica.</li>
-<li>Ingresa el código de verificación que llega al correo registrado en tu ClaveÚnica.</li>
-<li>Revisa institución, tipo de crédito, monto y estado de pago, y descarga el informe.</li>
-</ol>
-<p>Según ${ext('ChileAtiende', 'https://www.chileatiende.gob.cl/fichas/2614')}, la información se actualiza semanalmente con un desfase de 10 a 20 días: una deuda que pagaste ayer puede seguir apareciendo unos días. También se puede pedir en persona con la cédula en la oficina de la CMF o en sucursales ChileAtiende.</p>
-<h3>2. Informe gratuito de Equifax (Ley 20.575)</h3>
-<p>Equifax entrega gratis, <strong>una vez cada cuatro meses</strong>, el informe establecido por la Ley 20.575, solicitándolo en su sitio con tu RUT y el número de documento de la cédula. Ese informe muestra quiénes consultaron tu información comercial. Si en algún paso te piden tarjeta de crédito, estás en un producto pagado y no lo necesitas.</p>
-<h3>3. Derecho de acceso del artículo 12 de la Ley 19.628</h3>
-<p>El ${ext('artículo 12 de la Ley 19.628', 'https://www.bcn.cl/leychile/Navegar?idNorma=141599')} permite exigir a cualquier registro de datos que te informe, de forma absolutamente gratuita, qué datos tiene sobre ti, de dónde provienen y a quién se comunican. En el Boletín Comercial se pide en la sección ${ext('Derechos del Titular', 'https://boletincomercial.cl/portalpersonasbic/derechos-titular')}; en Equifax, por su formulario de contacto, indicando expresamente que se trata del artículo 12 y adjuntando copia de la cédula.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><strong>Ley 21.719:</strong> la nueva ley de protección de datos personales reemplazará buena parte de la Ley 19.628. Su entrada en vigencia, prevista para el 1 de diciembre de 2026, fue postergada al 15 de octubre de 2027; hasta esa fecha siguen rigiendo las reglas descritas aquí.</div></aside>`,
-      },
-      {
-        id: 'reglas-dicom-cinco-anos',
-        title: 'Cuánto dura una deuda en DICOM y qué no pueden publicar',
-        level: 2,
-        html: `<p>La Ley 19.628 pone límites claros a lo que se puede comunicar sobre tus deudas:</p>
-<ul>
-<li><strong>No se pueden comunicar deudas con más de cinco años</strong> desde que se hicieron exigibles.</li>
-<li><strong>No se pueden comunicar deudas pagadas o extinguidas</strong> por otro modo legal. Cuando pagas, el acreedor debe informarlo para que se elimine la anotación.</li>
-<li>Con la Ley 20.575, la información comercial solo puede usarse para evaluar riesgo comercial y crediticio: <strong>no puede exigirse en procesos de selección de personal</strong>, admisión escolar, atención médica de urgencia ni postulación a cargos públicos.</li>
-</ul>
-<p>El REDEC de la CMF sigue una regla parecida: mantiene información de deudas de hasta cinco años y no incluye las prescritas ni las obligaciones suspendidas. Si en algún informe aparece una deuda que no reconoces, puede ser un error del acreedor o una señal de suplantación de identidad: reclama primero ante la entidad que la informó y, si no responde, ante la CMF o el SERNAC según corresponda.</p>
-<div class="numeric-example">
-<h3>Ejemplo: deuda pagada que sigue apareciendo</h3>
-<p>Pagaste el 2 de diciembre de 2026 una cuota atrasada de una tarjeta de una casa comercial. El 9 de diciembre aún figura morosa en el informe CMF. Es esperable por el desfase de 10 a 20 días de la actualización semanal. Si a mediados de enero de 2027 todavía aparece, guarda el comprobante de pago y reclama al acreedor por escrito.</p>
-</div>`,
-      },
-      {
-        id: 'que-hacer-si-estas-en-dicom',
-        title: 'Si estás en DICOM: pasos para ordenar las deudas',
-        level: 2,
-        html: `<p>Aparecer en DICOM no impide trabajar ni abrir una cuenta vista, pero sí dificulta obtener créditos, arrendar o comprar en cuotas. El camino para salir depende de cuántas deudas tienes y de si puedes pagarlas:</p>
-<ol class="steps">
-<li><strong>Haz el inventario completo.</strong> Descarga el informe CMF, que muestra todas tus deudas, y compáralo con el informe de Equifax para saber cuáles están publicadas como morosas.</li>
-<li><strong>Ordena por costo.</strong> Las deudas de tarjetas y avances en efectivo suelen tener las tasas más altas; los créditos hipotecarios, las más bajas. Prioriza pagar o renegociar las más caras.</li>
-<li><strong>Negocia con cada acreedor.</strong> Pide por escrito una propuesta de repactación con el monto total, el número de cuotas y la tasa, y compárala con la tasa máxima convencional vigente antes de firmar.</li>
-<li><strong>Exige el aviso de pago.</strong> Al pagar o repactar, pide un comprobante y verifica después que la anotación desaparezca del registro.</li>
-<li><strong>Si las deudas te superan:</strong> la Superintendencia de Insolvencia y Reemprendimiento (Superir) ofrece un procedimiento gratuito de renegociación para personas deudoras que cumplen los requisitos de la Ley 20.720, con una propuesta conjunta a todos los acreedores. Revisa en su sitio si calificas antes de contratar asesorías pagadas.</li>
-</ol>
-<p>Ordenar las deudas también tiene un efecto previsional indirecto: quien paga intereses altos por años suele dejar de ahorrar para la vejez. Una vez saldadas las deudas caras, el mismo monto mensual puede destinarse a ahorro voluntario y simularse en el <a href="/calculadoras/calculadora-simulador-apv">simulador de APV</a>.</p>`,
-      },
-      {
-        id: 'estafas-limpiar-dicom',
-        title: 'Cuidado con las estafas para "limpiar DICOM"',
-        level: 2,
-        html: `<p>Nadie puede "borrar" una deuda vigente de DICOM a cambio de dinero. Las únicas formas de salir del registro son pagar la deuda, renegociarla con el acreedor o que transcurra el plazo legal de cinco años. Desconfía de:</p>
-<ul>
-<li>Avisos que prometen <strong>limpiar tu DICOM en 24 horas</strong> o "eliminar tu historial".</li>
-<li>Sitios que imitan a Equifax o a la CMF y piden pagar por el informe gratuito.</li>
-<li>Mensajes con enlaces para "revisar tu deuda" que piden la ClaveÚnica fuera de claveunica.gob.cl.</li>
-<li>Ofertas de créditos "sin DICOM" que exigen un pago previo para liberar el préstamo.</li>
-</ul>
-<p>Los informes oficiales se obtienen gratis en conocetudeuda.cmfchile.cl y en los canales propios de Equifax y del Boletín Comercial. Si ya entregaste tu clave en un sitio dudoso, cámbiala de inmediato en el Registro Civil.</p>`,
-      },
-      {
-        id: 'checklist-afp-dicom-2027',
-        title: 'Checklist de inicio de año: AFP y deudas en 15 minutos',
-        level: 2,
-        html: `<ol class="steps">
-<li><strong>Consulta tu AFP</strong> en spensiones.cl con tu RUT.</li>
-<li><strong>Descarga el certificado de cotizaciones</strong> de los últimos 12 meses y revisa que todos los meses trabajados estén pagados.</li>
-<li><strong>Compara la comisión</strong> de tu AFP con las demás en el comparador.</li>
-<li><strong>Descarga tu informe de deudas CMF</strong> con ClaveÚnica y revisa cada línea.</li>
-<li><strong>Pide el informe gratuito de Equifax</strong> si quieres saber quién consultó tus datos.</li>
-<li><strong>Anota en el calendario</strong> volver a revisar en cuatro meses.</li>
-</ol>
-<p>Si piensas cambiarte de administradora, el procedimiento paso a paso está en <a href="/blog/cambio-afp-2026-como-hacerlo">cómo cambiarse de AFP</a>, y el panorama del sistema en la guía de <a href="/guias/afp-pension-chile">AFP y pensiones en Chile</a>.</p>`,
+        html: `<p>El certificado de la AFP acredita cotizaciones. Para revisar deudas personales, consulta <a href="/guias/dicom-gratis-como-saber-si-estoy">cómo saber gratis si estás en DICOM y descargar el informe de la CMF</a>.</p>`,
       },
     ],
   },
