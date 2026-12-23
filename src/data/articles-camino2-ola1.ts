@@ -871,10 +871,10 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
   // ============================================
   {
     slug: 'aporte-familiar-permanente-2027-bono-marzo',
-    title: 'Aporte Familiar Permanente 2027 (Bono Marzo): base, IPC y las 3 nóminas',
-    seoTitle: 'Bono Marzo 2027: montos, fechas y nóminas',
+    title: 'Aporte Familiar Permanente 2027: cuánto es el Bono Marzo y cómo se reajusta',
+    seoTitle: 'Aporte Familiar Permanente 2027: monto del Bono Marzo',
     description:
-      'Guía del Bono Marzo 2027 (Ley 20.743): corte de causantes al 31-12-2026, base 2026 de $66.834, reajuste IPC de febrero 2027, las 3 nóminas de pago y cómo reclamar.',
+      'El Bono Marzo fue de $66.834 por carga o familia en 2026. El monto de 2027 se fija el 1 de febrero con el IPC de 2026. Revisa requisitos y cómo reclamar.',
     date: '2026-12-08',
     updatedAt: '2026-12-08',
     category: 'beneficios',
@@ -936,7 +936,9 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
       },
     ],
     content: `
-<p class="article-lead">El <strong>Aporte Familiar Permanente 2027</strong> —conocido popularmente como <strong>Bono Marzo</strong>— es un beneficio estatal anual y automático establecido por la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1060484', 'Ley N° 20.743')} que <strong>no requiere postulación</strong>. Para el ciclo 2027, el derecho se define según las cargas familiares o la pertenencia a subsistemas sociales acreditadas al <strong>31 de diciembre de 2026</strong>, y el monto exacto se actualizará el <strong>1 de febrero de 2027</strong> aplicando el 100% de la variación anual del IPC 2026 sobre la base verificada de <strong>${formatCLP(BONO_MARZO_2027_BASE.montoBase2026CLP)}</strong>.</p>
+<p class="article-lead">El monto del <strong>Bono Marzo 2027</strong> todavía no es oficial. Parte de los <strong>${formatCLP(BONO_MARZO_2027_BASE.montoBase2026CLP)}</strong> por carga o por familia que se pagaron en 2026, y el <strong>1 de febrero de 2027</strong> sube según la variación del IPC de todo 2026.</p>
+
+<p>Su nombre legal es <strong>Aporte Familiar Permanente</strong> y lo establece la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1060484', 'Ley N° 20.743')}. <strong>No requiere postulación</strong>: el derecho depende de las cargas familiares o de la pertenencia a programas sociales acreditadas al <strong>31 de diciembre de 2026</strong>. Para ver tu grupo de pago, revisa la <a href="/blog/bono-marzo-2027-fecha-de-pago-quienes-reciben-monto">consulta con RUT y las fechas del Bono Marzo</a>.</p>
 
 <p>Si quieres saber cuántos aportes te corresponden, verificar la regla de la madre causante de SUF o estimar distintos escenarios de inflación antes del anuncio oficial de febrero, abre directamente nuestro <a href="/bonos-2027/bono-marzo-2027">simulador de Bono Marzo 2027</a>.</p>
 
