@@ -1,3 +1,4 @@
+import { guiasTramites } from './guias-tramites';
 import {
   contextoHonorarios,
   getRetencionHonorarios,
@@ -57,6 +58,8 @@ export interface GuiaSection {
   level: 2 | 3;
   /** HTML serializado del cuerpo de la sección. Usar entidades para `<` y `>`. */
   html: string;
+  /** El primer `blockquote` es un texto para completar: agrega botones para copiarlo o imprimirlo. */
+  modelo?: 'documento' | 'mensaje';
 }
 
 export interface Guia {
@@ -581,7 +584,7 @@ export const guias: Guia[] = [
 <p>Una vez firmado el finiquito, el siguiente paso suele ser volver a postular. CVListo tiene una guía para <a href="${buildCvlistoContentUrl('despido-48-horas', { origen: 'finiquito', placement: 'blog_inline' })}" target="_blank" rel="noopener noreferrer">adaptar el CV en las primeras 48 horas tras un despido</a>.</p>
 <p>Las preguntas de foros laborales se utilizaron para identificar errores reales —gratificación duplicada, seis meses redondeados, cuenta AFC completa y firma sin reserva—, pero las reglas de esta guía se comprobaron en Código del Trabajo, Dirección del Trabajo y AFC. Contenido revisado al 13 de julio de 2026.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Alcance YMYL</strong><p>Esta guía enseña a revisar un cálculo; no determina la causal ni reemplaza asesoría jurídica. Si hay despido discutido, cotizaciones impagas, tutela de derechos, fuero, embarazo, accidente laboral o montos relevantes, obtén orientación antes de que venza el plazo judicial.</p></div></aside>`,
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Qué cubre esta guía</strong><p>Esta guía enseña a revisar un cálculo; no determina la causal ni reemplaza asesoría jurídica. Si hay despido discutido, cotizaciones impagas, tutela de derechos, fuero, embarazo, accidente laboral o montos relevantes, obtén orientación antes de que venza el plazo judicial.</p></div></aside>`,
       },
     ],
   },
@@ -928,8 +931,9 @@ export const guias: Guia[] = [
 <h3>Checklist mensual</h3>
 <ol class="steps"><li>Clasifica la operación: factura afecta, factura exenta o boleta de honorarios.</li><li>Emite con fecha, RUT y descripción correctos.</li><li>Confirma quién retiene o paga PPM.</li><li>Declara F29 dentro del calendario SII aplicable a tu modalidad.</li><li>Concilia registro de compras/ventas, boletas y pagos.</li><li>Guarda respaldo de gastos efectivos o proyecta el 30% presunto.</li><li>Reserva caja para impuesto y cotizaciones; el líquido no es utilidad libre.</li></ol>
 <p>Calcula bruto y líquido con la <a href="/calculadoras/calculadora-boleta-honorarios">calculadora de boleta</a>, IVA con la <a href="/calculadoras/calculadora-iva">calculadora de IVA</a> y el escenario anual con la <a href="/calculadoras/calculadora-operacion-renta">calculadora de Operación Renta</a>. Cada herramienta responde una etapa distinta.</p>
-<p>Contenido verificado al 21 de noviembre de 2026 con DL 825, SII, Ley 21.133 y Subsecretaría de Previsión Social. Preguntas de comunidades se usaron para detectar la falsa división de la retención, dudas bruto/líquido y boleteo subordinado; no como fuente tributaria.</p>
-<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Alcance YMYL</strong><p>Una sociedad, exportación de servicios, cliente extranjero, plataforma digital o combinación de sueldo y honorarios puede requerir análisis específico. Prevalecen tu régimen, documentos y las instrucciones vigentes del SII.</p></div></aside>`,
+<p>Contenido verificado al 21 de noviembre de 2026 con DL 825, SII, Ley 21.133 y Subsecretaría de Previsión Social.</p>
+<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Una sociedad, exportación de servicios, cliente extranjero, plataforma digital o combinación de sueldo y honorarios puede requerir análisis específico. Prevalecen tu régimen, documentos y las instrucciones vigentes del SII.</p></div></aside>
+<p>Para encargar la entrega de antecedentes, pregunta al servicio si acepta un <a href="/guias/poder-simple-chile-modelo">poder simple para presentar documentos</a>.</p>`,
       },
     ],
   },
@@ -1025,7 +1029,8 @@ export const guias: Guia[] = [
 <li><strong>Menor ingreso:</strong> elimina bonos, horas extra o parte del ingreso variable.</li>
 <li><strong>Propiedad real:</strong> suma seguros, contribuciones, gastos comunes, mantención y traslados.</li>
 </ol>
-<p>Si el hogar solo puede pagar usando cupo de tarjeta o sin fondo de emergencia, el problema no se resuelve alargando el crédito. Un plazo mayor baja el dividendo, pero aumenta el total de intereses y mantiene la exposición a UF por más años.</p>`,
+<p>Si el hogar solo puede pagar usando cupo de tarjeta o sin fondo de emergencia, el problema no se resuelve alargando el crédito. Un plazo mayor baja el dividendo, pero aumenta el total de intereses y mantiene la exposición a UF por más años.</p>
+<p>Antes de sumar las cuotas, <a href="/guias/dicom-gratis-como-saber-si-estoy">descarga el informe gratuito de la CMF</a> y comprueba si aún figuran créditos que ya pagaste.</p>`,
       },
       {
         id: 'cae-real',
@@ -1371,7 +1376,8 @@ export const guias: Guia[] = [
 <li><strong>Contrato:</strong> promesa con condiciones claras, escritura coherente, pago trazable e inscripción.</li>
 <li><strong>Entrega:</strong> llaves, lectura de medidores, inventario, administración y documentos.</li>
 </ol>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Firmar no te convierte por sí solo en dueño</strong><p>La compraventa de un inmueble se otorga por escritura pública, pero la tradición del dominio se realiza mediante inscripción en el Registro de Propiedad del Conservador de Bienes Raíces competente. Coordina pago y entrega con ese hito.</p></div></aside>`,
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Firmar no te convierte por sí solo en dueño</strong><p>La compraventa de un inmueble se otorga por escritura pública, pero la tradición del dominio se realiza mediante inscripción en el Registro de Propiedad del Conservador de Bienes Raíces competente. Coordina pago y entrega con ese hito.</p></div></aside>
+<p>Si vas a pedir financiamiento, <a href="/guias/dicom-gratis-como-saber-si-estoy">revisa tus deudas en la CMF y Equifax</a> antes de comprometer el pie.</p>`,
       },
       {
         id: 'revision-propiedad',
@@ -1388,7 +1394,8 @@ export const guias: Guia[] = [
 <li>afectaciones, utilidad pública, servidumbres y ocupantes;</li>
 <li>en condominio, reglamento, planos, deuda, actas y gastos extraordinarios aprobados.</li>
 </ul>
-<p>Una tasación bancaria estima la garantía; no certifica que una ampliación esté regularizada, que no haya filtraciones ni que el barrio sirva al comprador. Para usado, una inspección técnica independiente puede revisar humedad, techumbre, electricidad, gas, alcantarillado, estructura visible y terminaciones.</p>`,
+<p>Una tasación bancaria estima la garantía; no certifica que una ampliación esté regularizada, que no haya filtraciones ni que el barrio sirva al comprador. Para usado, una inspección técnica independiente puede revisar humedad, techumbre, electricidad, gas, alcantarillado, estructura visible y terminaciones.</p>
+<p>Si otra persona retirará un certificado, confirma si aceptan este <a href="/guias/poder-simple-chile-modelo">modelo de poder para retirar documentos</a>. La autorización de retiro no incluye firmar la compraventa.</p>`,
       },
       {
         id: 'promesa',
@@ -2164,7 +2171,8 @@ export const guias: Guia[] = [
 <li><strong>Gravadas</strong>: venta de bienes corporales muebles e inmuebles (con condiciones), prestaciones de servicios mercantiles, importaciones.</li>
 </ul>
 <h3>Cambio Ley 21.713 (2024) — facturación electrónica universal</h3>
-<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Boletas electrónicas obligatorias</strong><p>Desde marzo 2025 la totalidad de las boletas y facturas deben ser electrónicas (sin excepción para microempresas). El SII rechaza el crédito fiscal sobre comprobantes en papel que se emitan después de esa fecha. Si emites boleta de honorarios en papel, también se rechaza la deducción de gasto.</p></div></aside>`,
+<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Boletas electrónicas obligatorias</strong><p>Desde marzo 2025 la totalidad de las boletas y facturas deben ser electrónicas (sin excepción para microempresas). El SII rechaza el crédito fiscal sobre comprobantes en papel que se emitan después de esa fecha. Si emites boleta de honorarios en papel, también se rechaza la deducción de gasto.</p></div></aside>
+<p>Si envías a un tercero a la oficina del SII, revisa <a href="/guias/poder-simple-chile-modelo#notaria">qué poder exige para el formulario 29</a>.</p>`,
       },
       {
         id: 'ppm',
@@ -2523,6 +2531,7 @@ export const guias: Guia[] = [
   // Expansión Q1 2027 (SE Ranking Chile + Noticias Dic 2026)
   ...GUIAS_Q1_2027_OLA1,
   ...GUIAS_Q1_2027_OLA2,
+  ...guiasTramites,
   ...GUIAS_Q1_2027_OLA3,
 ];
 

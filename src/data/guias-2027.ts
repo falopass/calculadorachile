@@ -7,6 +7,8 @@ import {
   fechaLarga,
   feriadosPublicables,
 } from '@/lib/feriados';
+import { formatCLP } from '@/lib/formatters';
+import { UTM } from '@/lib/values/constants';
 
 const UPDATED = '2026-11-30';
 const PUBLISHED = '2026-11-29';
@@ -348,7 +350,7 @@ export const guias2027: Guia[] = [
     title: 'Semana Santa 2027 en Chile: fechas, feriados y comercio',
     intent: 'Saber qué días son feriados en Semana Santa y si abren los supermercados.',
     description:
-      'En Chile, el Viernes Santo 26 de marzo y el Sábado Santo 27 de marzo de 2027 son feriados. El Domingo de Resurrección cae el 28 de marzo. Viernes y sábado no son irrenunciables para el comercio. Los supermercados pueden abrir con horarios propios.',
+      'En Chile, el Viernes Santo 26 de marzo y el Sábado Santo 27 de marzo de 2027 son feriados. El Domingo de Resurrección cae el 28 de marzo. Viernes y sábado no son irrenunciables para el comercio. Los supermercados pueden abrir y todavía no publican sus horarios. La Iglesia pide no comer carne el viernes; el sábado no hay esa obligación.',
     keywords: [
       'semana santa 2027',
       'semana santa 2027 chile',
@@ -361,13 +363,15 @@ export const guias2027: Guia[] = [
         'fechas',
         '¿Abren los supermercados en Semana Santa?',
         `<p>Si vas a comprar el viernes 26 o el sábado 27, revisa el horario de tu sucursal antes de salir. La ${ext('Dirección del Trabajo', DT_IRRENUNCIABLES)} no incluye estos días entre los feriados irrenunciables del comercio. Cada local puede tener un horario distinto.</p>
-<p>El jueves 25 de marzo es Jueves Santo y no es feriado nacional. La ${ext('Ley 2.977', BCN_LEY_2977)} declara feriados el viernes y el sábado de Semana Santa. Las fechas se calcularon a partir de la Pascua del domingo 28 y siguen pendientes de publicación en el calendario oficial de 2027.</p>`,
+<p>El jueves 25 de marzo es Jueves Santo y no es feriado nacional. La ${ext('Ley 2.977', BCN_LEY_2977)} declara feriados el viernes y el sábado de Semana Santa. El ${ext('calendario de la Iglesia en Chile', 'https://www.iglesia.cl/tiempos_liturgicos.php')} sitúa el Domingo de Ramos el 21 de marzo y la Pascua el domingo 28.</p>
+<p><strong>¿Se puede comer carne el sábado?</strong> Para quienes siguen la práctica católica, el ${ext('canon 1251', 'https://www.vatican.va/archive/cod-iuris-canonici/esp/documents/cic_libro4_cann1249-1253_sp.html')} indica ayuno y abstinencia el Viernes Santo. No extiende esa obligación al sábado ni exige comer pescado. Una opción sin carne es preparar lentejas con arroz.</p>
+<p>Fuentes consultadas el 23 de diciembre de 2026.</p>`,
       ),
       section(
         'dias-libres-segun-jornada',
         '¿Cuántos días libres tengo según mi jornada?',
         `<p>Si tu jornada contempla descanso en domingos y festivos, tendrás tres días seguidos libres, del viernes 26 al domingo 28 de marzo.</p>
-<table><thead><tr><th scope="col">Jornada habitual</th><th scope="col">Qué cambia esa semana</th></tr></thead><tbody>
+<table class="tabla-breve"><thead><tr><th scope="col">Jornada habitual</th><th scope="col">Qué cambia esa semana</th></tr></thead><tbody>
 <tr><th scope="row">Lunes a viernes</th><td>El viernes es feriado. El sábado y el domingo ya eran días de descanso.</td></tr>
 <tr><th scope="row">Lunes a sábado</th><td>Si descansas los festivos, terminas de trabajar el jueves 25 y vuelves el lunes 29.</td></tr>
 <tr><th scope="row">Turnos en domingos y festivos</th><td>Confirma tu turno y revisa la <a href="/calculadoras/calculadora-trabajo-en-feriado">calculadora de trabajo en feriado</a> si te toca trabajar.</td></tr>
@@ -377,8 +381,8 @@ export const guias2027: Guia[] = [
       section(
         'planificar',
         '¿Qué feriados vienen después de Semana Santa?',
-        `<table><caption>Feriados nacionales con fecha verificada de abril a junio de 2027</caption>
-<thead><tr><th scope="col">Fecha</th><th scope="col">Feriado</th><th scope="col">¿Irrenunciable para el comercio?</th></tr></thead>
+        `<table class="tabla-breve"><caption>Feriados nacionales con fecha verificada de abril a junio de 2027</caption>
+<thead><tr><th scope="col">Fecha</th><th scope="col">Feriado</th><th scope="col">¿Es de cierre obligatorio?</th></tr></thead>
 <tbody>${feriadosDespuesDePascua}</tbody></table>
 <p>El Día Nacional de los Pueblos Indígenas depende del solsticio de invierno. Su fecha queda pendiente en el <a href="/guias/feriados-chile-2027">calendario de feriados 2027</a>. Para revisar el fin de semana de Pascua, consulta <a href="/mes/marzo-2027">marzo de 2027</a>.</p>`,
       ),
@@ -400,7 +404,7 @@ export const guias2027: Guia[] = [
         url: DT_IRRENUNCIABLES,
       },
     ],
-  }, '2026-12-20'),
+  }, '2026-12-23'),
   base({
     slug: 'proximas-elecciones-chile-2027',
     title: 'Próximas elecciones en Chile: ¿hay elecciones 2027?',
@@ -421,6 +425,34 @@ export const guias2027: Guia[] = [
         `<p>Las elecciones municipales y regionales se realizaron en octubre de 2024 y su ciclo ordinario es de cuatro años, por lo que la siguiente elección municipal regular corresponde a 2028. Las elecciones presidenciales y parlamentarias ocurrieron en 2025. Por eso, <strong>no hay una elección municipal ni parlamentaria general programada para 2027</strong>.</p><p>Esta aclaración importa porque muchas búsquedas mezclan el ciclo chileno con elecciones de otros países o con primarias/partidos. Si en 2027 existiera una elección excepcional, plebiscito o primaria convocada por ley, la fuente correcta sería Servel y el calendario publicado oficialmente.</p>`,
       ),
       section(
+        'calendario',
+        '¿Cuándo se eligen alcaldes y presidente?',
+        `<p>Por ley, las próximas municipales corresponden al <strong>29 de octubre de 2028</strong> y la presidencial al <strong>18 de noviembre de 2029</strong>. Son fechas calculadas con las reglas vigentes, pendientes del calendario oficial de Servel. La ${ext('Cancillería', 'https://www.consulado.gob.cl/comunidades/ciudadania/voto-en-el-exterior/cuando-son-las-proximas-elecciones')} hace la misma advertencia para el voto en el exterior.</p>
+<table class="tabla-breve"><caption>Calendario ordinario por ley, sujeto a confirmación de Servel</caption>
+<thead><tr><th scope="col">Fecha</th><th scope="col">Qué se vota</th></tr></thead><tbody>
+<tr><th scope="row">2027</th><td>Sin elección general ordinaria.</td></tr>
+<tr><th scope="row">11 jun. 2028</th><td>Posibles primarias para alcaldes y gobernadores regionales.</td></tr>
+<tr><th scope="row">29 oct. 2028</th><td>Alcaldes, concejales, gobernadores y consejeros regionales.</td></tr>
+<tr><th scope="row">26 nov. 2028</th><td>Segunda vuelta solo en las regiones donde haga falta elegir gobernador.</td></tr>
+<tr><th scope="row">1 jul. 2029</th><td>Posibles primarias presidenciales y parlamentarias.</td></tr>
+<tr><th scope="row">18 nov. 2029</th><td>Presidente, toda la Cámara de Diputadas y Diputados y los senadores de las regiones que renuevan sus escaños.</td></tr>
+<tr><th scope="row">16 dic. 2029</th><td>Segunda vuelta presidencial si corresponde.</td></tr>
+<tr><th scope="row">2030</th><td>Sin elección general ordinaria. El cambio de mando corresponde a la elección del año anterior.</td></tr>
+</tbody></table>
+<p>La ${ext('Ley 18.695', 'https://www.bcn.cl/leychile/navegar?idNorma=251693')} fija las municipales cada cuatro años, el último domingo de octubre. Las regionales coinciden con ellas. Si compiten más de dos candidatos a gobernador y ninguno llega al 40% de los votos válidos, los dos primeros pasan a segunda vuelta el cuarto domingo siguiente (${ext('Ley 19.175, art. 98 bis', 'https://www.bcn.cl/leychile/navegar?idNorma=243771')}). Para alcalde basta la primera mayoría.</p>
+<p>La ${ext('Constitución, arts. 25, 26, 47 y 49', 'https://www.bcn.cl/leychile/navegar?idNorma=242302')} fija la presidencial y las parlamentarias el tercer domingo de noviembre anterior al cambio de mando. Si hay más de dos candidaturas presidenciales y ninguna supera la mitad de los votos válidos, las dos primeras pasan al cuarto domingo siguiente. Los votos blancos y nulos quedan fuera del cálculo.</p>
+<p>Para las primarias, cuenta veinte domingos hacia atrás desde la elección general. La ${ext('Ley 20.640, art. 3', 'https://www.bcn.cl/leychile/navegar?idNorma=1107657')} fija esa fecha. Que haya una primaria en tu comuna depende de las candidaturas que inscriban los partidos o pactos.</p>`,
+      ),
+      section(
+        'voto',
+        '¿Es obligatorio votar y cuánto es la multa?',
+        `<p>En Chile el voto es obligatorio en las elecciones generales y segundas vueltas. En primarias es voluntario (${ext('Constitución, art. 15', 'https://www.bcn.cl/leychile/navegar?idNorma=242302')}). La ${ext('Ley 18.700, art. 139 bis', 'https://www.bcn.cl/leychile/navegar?idNorma=1108229')} establece una multa de <strong>0,5 a 1,5 UTM</strong> para el ciudadano que no vote. Con la UTM actual son entre ${formatCLP(UTM.valor * 0.5)} y ${formatCLP(UTM.valor * 1.5)}. El monto lo decide el juzgado de policía local.</p>
+<p>No pagas la multa si ese día:</p>
+<ul><li>estabas enfermo;</li><li>estabas fuera de Chile o a más de 200 kilómetros de tu local de votación;</li><li>cumpliste funciones electorales, por ejemplo como vocal de mesa;</li><li>tienes discapacidad certificada o pensión de invalidez;</li><li>tuviste otro impedimento grave que puedas probar ante el juzgado.</li></ul>
+<p>Guarda el respaldo, como el certificado médico o el pasaje. A los extranjeros con derecho a voto ${ext('no se les multa', 'https://www.bcn.cl/portal/leyfacil/recurso/como-votar')}, y quienes están inscritos para votar fuera de Chile ${ext('no están obligados a hacerlo', 'https://www.consulado.gob.cl/comunidades/ciudadania/voto-en-el-exterior/cuando-son-las-proximas-elecciones')}.</p>
+<p>Reglas consultadas el 23 de diciembre de 2026. Antes de organizar un viaje revisa las fechas y los plazos en ${ext('Servel', 'https://www.servel.cl/')}.</p>`,
+      ),
+      section(
         'verificar',
         'Cómo verificar tu situación electoral',
         `<p>Para revisar domicilio electoral, mesa, local de votación o designación como vocal usa ${ext('consulta.servel.cl', 'https://consulta.servel.cl/')}. Para cambios de domicilio y plazos sigue exclusivamente el calendario de Servel, no publicaciones de partidos o redes sociales.</p>`,
@@ -435,7 +467,7 @@ export const guias2027: Guia[] = [
       },
       { label: 'Servicio Electoral de Chile', url: 'https://www.servel.cl/' },
     ],
-  }),
+  }, '2026-12-23'),
   base({
     slug: 'eclipse-solar-2-agosto-2027-chile',
     title: 'Eclipse solar 2027: ¿se verá en Chile?',

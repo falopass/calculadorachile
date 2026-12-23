@@ -1112,7 +1112,7 @@ export const ARTICULOS_2027: Article[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 26 de noviembre de 2026 con las fichas del <a href="https://www.sernac.cl/portal/618/w3-propertyvalue-8062.html" target="_blank" rel="noopener">SERNAC sobre garantía legal</a> y de <a href="https://www.sernac.cl/portal/604/w3-propertyvalue-20982.html" target="_blank" rel="noopener">derechos en el comercio electrónico (retracto)</a>, el artículo 3 bis de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1160403" target="_blank" rel="noopener">Ley 19.496</a> y el <a href="https://www.bcn.cl/leychile/navegar?idNorma=1206144" target="_blank" rel="noopener">Decreto 52 del Ministerio de Economía</a> en Ley Chile.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. No reemplaza la resolución del SERNAC ni un fallo judicial. Las políticas de cambio voluntario de cada comercio prevalecen en sus propios términos; ante un caso concreto, verifica siempre la fuente oficial.</p></div></aside>`,
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. No reemplaza la resolución del SERNAC ni un fallo judicial. Las políticas de cambio voluntario de cada comercio prevalecen en sus propios términos; ante un caso concreto, verifica siempre la fuente oficial.</p></div></aside>`,
   },
   {
     slug: 'permisos-con-goce-de-sueldo-chile',
@@ -1230,7 +1230,7 @@ export const ARTICULOS_2027: Article[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 26 de noviembre de 2026 con el texto vigente del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 66, 66 bis, 195 y 207 bis) en Ley Chile, las consultas de la Dirección del Trabajo sobre <a href="https://www.dt.gob.cl/portal/1628/w3-article-94883.html" target="_blank" rel="noopener">permiso por muerte de un hijo</a> y <a href="https://dt.gob.cl/portal/1628/w3-article-103884.html" target="_blank" rel="noopener">permiso por matrimonio o unión civil</a>, y la guía de <a href="https://www.bcn.cl/api-leyfacil/servicio/ObtenerGuiaPublicadaHTML?uri=permiso-laboral-por-nacimiento" target="_blank" rel="noopener">Ley Fácil BCN sobre permisos laborales por nacimiento, matrimonio y duelo</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto —especialmente si el empleador no reconoce el permiso—, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto —especialmente si el empleador no reconoce el permiso—, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
 <p>Para profundizar en descansos, revisa la <a href="/guias/vacaciones-feriado-legal-chile">guía del feriado legal</a>, la <a href="/guias/feriados-chile-2027">guía de feriados 2027</a> y la <a href="/calculadoras/calculadora-vacaciones-proporcionales">calculadora de vacaciones proporcionales</a>.</p>`,
     sources: [
       {
@@ -1384,7 +1384,7 @@ export const ARTICULOS_2027: Article[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 26 de noviembre de 2026 con el <a href="https://www.bcn.cl/leychile/navegar?idNorma=18967" target="_blank" rel="noopener">artículo 15 del Decreto Ley 3.063 de Rentas Municipales</a>, la guía de <a href="https://www.bcn.cl/leyfacil/recurso/permiso-de-circulacion" target="_blank" rel="noopener">Ley Fácil de la BCN sobre permiso de circulación</a>, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1184572" target="_blank" rel="noopener">Ley 21.505 de electromovilidad</a> y el calendario de rebajas para vehículos cero emisiones publicado por el <a href="https://www.sii.cl" target="_blank" rel="noopener">Servicio de Impuestos Internos</a>. Los días de semana de cada vencimiento corresponden al calendario 2027.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. El monto exacto, la liquidación atrasada y los requisitos documentales específicos los emite cada municipalidad y el SII; ante una diferencia, prevalece la liquidación oficial.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. El monto exacto, la liquidación atrasada y los requisitos documentales específicos los emite cada municipalidad y el SII; ante una diferencia, prevalece la liquidación oficial.</p></div></aside>
 <p>Para estimar tu monto usa la <a href="/calculadoras/calculadora-permiso-circulacion">calculadora de permiso de circulación</a>, revisa el detalle de la <a href="/blog/permiso-circulacion-segunda-cuota-agosto-2026">segunda cuota de agosto</a> y la <a href="/guias/vehiculos-chile-permiso-multas">guía de vehículos y multas</a>.</p>`,
     sources: [
       {
@@ -1507,7 +1507,7 @@ export const ARTICULOS_2027: Article[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 26 de noviembre de 2026 con el texto vigente de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1064893" target="_blank" rel="noopener">Ley 20.774</a> (que suprime el feriado judicial), los artículos 313 y 315 del <a href="https://www.bcn.cl/leychile/navegar?idNorma=25563" target="_blank" rel="noopener">Código Orgánico de Tribunales</a>, los artículos 64 y 66 del <a href="https://www.bcn.cl/leychile/navegar?idNorma=22740" target="_blank" rel="noopener">Código de Procedimiento Civil</a>, el artículo 14 del <a href="https://www.bcn.cl/leychile/navegar?idNorma=176595" target="_blank" rel="noopener">Código Procesal Penal</a>, la <a href="https://obtienearchivo.bcn.cl/obtienearchivo?id=recursoslegales%2F10221.3%2F44980%2F2%2FFicha_feriado_judicial.pdf" target="_blank" rel="noopener">ficha "Fin del feriado judicial" de la BCN</a> y el <a href="https://autoacordados.pjud.cl/" target="_blank" rel="noopener">compendio de autos acordados de la Corte Suprema</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. El cómputo exacto de un plazo depende del procedimiento y de la resolución que lo fija; confirma siempre el vencimiento en tu expediente o con un abogado antes de actuar.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. El cómputo exacto de un plazo depende del procedimiento y de la resolución que lo fija; confirma siempre el vencimiento en tu expediente o con un abogado antes de actuar.</p></div></aside>
 <p>Para el resto del calendario del año —feriados nacionales, irrenunciables y fines de semana largos— revisa la <a href="/guias/feriados-chile-2027">guía de feriados de Chile 2027</a>.</p>`,
     sources: [
       {
@@ -2315,7 +2315,7 @@ export const ARTICULOS_2027: Article[] = [
 <li><a href="/calculadoras/calculadora-aguinaldo">Calculadora de aguinaldo</a>: estima el aguinaldo en el sector privado cuando está pactado.</li>
 </ul>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo con fecha de corte del 27 de noviembre de 2026. Los montos citados corresponden a leyes y fichas oficiales vigentes a esa fecha; la fecha de pago individual de cada beneficiario la define el IPS y debe confirmarse en la consulta con RUT. No es asesoría previsional ni laboral.</p></div></aside>`,
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo con fecha de corte del 27 de noviembre de 2026. Los montos citados corresponden a leyes y fichas oficiales vigentes a esa fecha; la fecha de pago individual de cada beneficiario la define el IPS y debe confirmarse en la consulta con RUT. No es asesoría previsional ni laboral.</p></div></aside>`,
   },
   {
     slug: 'viajar-al-extranjero-con-menores-autorizacion-documentos',

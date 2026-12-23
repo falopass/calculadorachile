@@ -560,7 +560,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209939" target="_blank" rel="noopener">Ley 21.724</a> (artículos 2, 3, 5, 6, 7, 10, 11, 12 y 19), la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1221118" target="_blank" rel="noopener">Ley 21.806</a> y la <a href="https://www.bcn.cl/historiadelaley/historia-de-la-ley/vista-expandida/8359/" target="_blank" rel="noopener">historia de la Ley 21.724</a> de la Biblioteca del Congreso Nacional. Montos vigentes y estado del proyecto de reajuste (boletín 18.940-05) revisados el 22 de diciembre de 2026.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los montos corresponden al texto legal vigente al 22 de diciembre de 2026 y pueden cambiar cuando se publique la nueva ley de reajuste. Tu unidad de personal es la que determina el pago.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los montos corresponden al texto legal vigente al 22 de diciembre de 2026 y pueden cambiar cuando se publique la nueva ley de reajuste. Tu unidad de personal es la que determina el pago.</p></div></aside>
 <p>Para profundizar en cómo se calcula una remuneración líquida, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a>.</p>`,
     sources: [
       {
@@ -690,7 +690,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 18 de noviembre de 2026 en la <a href="https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html" target="_blank" rel="noopener">calendario del SII sobre la retención de boletas de honorarios</a> y en las <a href="https://previsionsocial.gob.cl/ley-honorarios/preguntas-frecuentes/" target="_blank" rel="noopener">preguntas frecuentes de la Ley de Honorarios de la Subsecretaría de Previsión Social</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan la propuesta de declaración del SII ni asesoría tributaria. Edad, afiliación, pensión, ingresos como dependiente y regímenes especiales pueden cambiar tu resultado.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan la propuesta de declaración del SII ni asesoría tributaria. Edad, afiliación, pensión, ingresos como dependiente y regímenes especiales pueden cambiar tu resultado.</p></div></aside>
 <p>Para profundizar en IVA, retenciones y el caso de los independientes, revisa la <a href="/guias/iva-boleta-honorarios-chile">guía de IVA y boleta de honorarios</a>.</p>`,
     sources: [
       {
@@ -792,7 +792,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 47, 50 y 52) en Ley Chile, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a>, la consulta de la <a href="https://www.dt.gob.cl/portal/1626/w3-article-99034.html" target="_blank" rel="noopener">Dirección del Trabajo sobre gratificación</a> y la página de la DT sobre el <a href="https://www.dt.gob.cl/portal/1626/w3-article-60141.html" target="_blank" rel="noopener">ingreso mínimo mensual</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan una liquidación oficial ni un pronunciamiento de la Dirección del Trabajo.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan una liquidación oficial ni un pronunciamiento de la Dirección del Trabajo.</p></div></aside>
 <p>Para profundizar en descuentos e impuesto sobre tu remuneración, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a>.</p>`,
     sources: [
       {
@@ -923,7 +923,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=230132" target="_blank" rel="noopener">Ley 19.973</a> y del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 24, 35, 36 y 38) en Ley Chile, y la consulta de la <a href="https://www.dt.gob.cl/portal/1628/w3-article-95017.html" target="_blank" rel="noopener">Dirección del Trabajo sobre feriados irrenunciables del comercio</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
 <p>Para profundizar en remuneraciones y descuentos, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a> y la <a href="/calculadoras/calculadora-horas-extra">calculadora de horas extra</a>.</p>`,
     sources: [
       {
@@ -1040,7 +1040,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 26 de noviembre de 2026 con el texto vigente de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=230132" target="_blank" rel="noopener">Ley 19.973</a> y del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 24, 35, 36 y 38) en Ley Chile, y la consulta de la <a href="https://www.dt.gob.cl/portal/1628/w3-article-95017.html" target="_blank" rel="noopener">Dirección del Trabajo sobre feriados irrenunciables del comercio</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
 <p>Para profundizar en remuneraciones y descuentos, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a> y la <a href="/calculadoras/calculadora-horas-extra">calculadora de horas extra</a>.</p>`,
     sources: [
       {
@@ -1169,7 +1169,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 26 de noviembre de 2026 con el texto de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1219578" target="_blank" rel="noopener">Ley 21.791</a> publicado en el Diario Oficial, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=83135" target="_blank" rel="noopener">Ley General de Bancos (DFL N.º 3 de 1997, art. 38)</a>, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1187323" target="_blank" rel="noopener">Ley 21.521 (Ley Fintec)</a> en Ley Chile y el comunicado de la <a href="https://www.cmfchile.cl/portal/prensa/615/w3-article-102258.html" target="_blank" rel="noopener">CMF sobre el feriado bancario</a> del 24 de diciembre de 2025.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los horarios específicos de cada institución los confirma la propia CMF o el banco; ante una obligación con plazo legal, prevalece la norma que rija ese plazo.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los horarios específicos de cada institución los confirma la propia CMF o el banco; ante una obligación con plazo legal, prevalece la norma que rija ese plazo.</p></div></aside>
 <p>Para planificar plazos sobre el calendario, revisa la <a href="/calculadoras/calculadora-dias-habiles">calculadora de días hábiles</a> y la <a href="/guias/feriados-chile-2027">guía de feriados 2027</a>.</p>`,
     sources: [
       {
@@ -1390,7 +1390,7 @@ const articleCatalog: ArticleDraft[] = [
 <li><a href="https://portal-ayuda.tgr.cl/ayuda/convenios-particulares/crear-convenio-de-pago-para-el-credito-de-educacion-superior-con-aval-del-estado-cae" target="_blank" rel="noopener">TGR — convenio de pago CAE</a> · <a href="https://portal-ayuda.tgr.cl/ayuda/embargos/solicitar-alzar-sustituir-o-disminuir-bienes-embargados-por-tgr" target="_blank" rel="noopener">alzamiento, sustitución y disminución</a></li>
 <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=207436&idParte=8511896" target="_blank" rel="noopener">Código del Trabajo, artículo 57</a> · <a href="https://www.bcn.cl/leychile/navegar?idNorma=22740&idParte=8767318" target="_blank" rel="noopener">Código de Procedimiento Civil, artículo 445</a></li>
 </ul>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo actualizado a julio 2026. No es dictamen de la TGR, Ingresa, MINEDUC ni un tribunal. Montos, tramos y plazos pueden cambiar. Prevalecen la notificación oficial y la normativa vigente. CalculaChile no gestiona embargos ni pagos.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo actualizado a julio 2026. No es dictamen de la TGR, Ingresa, MINEDUC ni un tribunal. Montos, tramos y plazos pueden cambiar. Prevalecen la notificación oficial y la normativa vigente. CalculaChile no gestiona embargos ni pagos.</p></div></aside>
 <p>Para profundizar: <a href="/calculadoras/calculadora-credito-cae">simulador de cuota CAE</a> · <a href="/blog/cae-renegociacion-condonacion-2026">renegociación y condonación</a> · <a href="/guias/credito-cae-educacion-chile">guía CAE</a> · <a href="/calculadoras/calculadora-sueldo-liquido">sueldo líquido</a> (para contrastar carga de cuota vs ingreso).</p>`,
   },
   {
@@ -2903,7 +2903,7 @@ ${DESEMPLEO_INE_HTML}
 <li><a href="/calculadoras/calculadora-gratificacion-legal">Gratificación</a> — si lo que te pagan en la empresa privada es gratificación y no aguinaldo.</li>
 </ul>
 
-<h2>9. Fuentes oficiales (verificación YMYL)</h2>
+<h2>9. Fuentes oficiales</h2>
 <ul>
 <li><a href="https://www.chileatiende.gob.cl/fichas/26553-aguinaldo-de-fiestas-patrias-para-pensionados-ips" target="_blank" rel="noopener">ChileAtiende — Aguinaldo de Fiestas Patrias para pensionados IPS</a> (base $25.280; +$12.969/carga al 31 ago 2026; pago con pensión de septiembre; no imponible ni tributable).</li>
 <li><a href="https://www.chileatiende.gob.cl/fichas/30171-aguinaldo-de-navidad-para-pensionados-ips" target="_blank" rel="noopener">ChileAtiende — Aguinaldo de Navidad para pensionados IPS</a> (contexto; no es el de Fiestas Patrias).</li>
@@ -2911,7 +2911,7 @@ ${DESEMPLEO_INE_HTML}
 <li><a href="https://www.hacienda.cl/noticias-y-eventos/noticias/gobierno-y-cut-mesa-del-sector-publico-firman-protocolo-de-acuerdo-por-reajuste" target="_blank" rel="noopener">Ministerio de Hacienda — Protocolo de acuerdo reajuste 2025–2026</a> (tramos $91.682 / $63.645 y umbral $1.060.493).</li>
 <li>Dirección del Trabajo — gratificaciones y beneficios laborales (para no confundir con aguinaldo privado).</li>
 </ul>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo y educativo. Los montos y requisitos se tomaron de fichas y normas públicas vigentes al publicar (julio 2026). No es un dictamen del IPS, de la Contraloría, de tu servicio de personal ni de un abogado. Antes de gastar o reclamar, confirma tu liquidación y, si hay duda, la ficha ChileAtiende 26553, la Ley 21.806 o tu unidad de remuneraciones/previsión. Si la norma o la ficha se actualizan, prevalece el texto oficial.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo y educativo. Los montos y requisitos se tomaron de fichas y normas públicas vigentes al publicar (julio 2026). No es un dictamen del IPS, de la Contraloría, de tu servicio de personal ni de un abogado. Antes de gastar o reclamar, confirma tu liquidación y, si hay duda, la ficha ChileAtiende 26553, la Ley 21.806 o tu unidad de remuneraciones/previsión. Si la norma o la ficha se actualizan, prevalece el texto oficial.</p></div></aside>
 <p>Para profundizar en beneficios familiares y contexto de cargas, revisa la <a href="/guias/familia-pension-alimenticia-chile">guía de familia y pensión alimenticia</a> y las calculadoras enlazadas. Si buscas el sueldo del mes que define el tramo público, parte por la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</a>.</p>`,
   },
   {
@@ -5458,7 +5458,7 @@ ${DESEMPLEO_INE_HTML}
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 23 de septiembre de 2026 con la <a href="https://www.tgr.cl/pago-de-contribuciones-en-linea/" target="_blank" rel="noopener">página de pago de contribuciones de la TGR</a>, la <a href="https://www.chileatiende.gob.cl/fichas/12176" target="_blank" rel="noopener">ficha ChileAtiende 12176</a>, la <a href="https://www.chileatiende.gob.cl/fichas/3229-pago-de-contribuciones-de-bienes-raices-en-sii" target="_blank" rel="noopener">ficha ChileAtiende 3229 (pago de contribuciones en SII)</a>, la tabla de <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/2242-reajustes_exenciones-2468.html" target="_blank" rel="noopener">reajustes y exenciones del SII</a>, la FAQ de tasas del SII, la <a href="https://www.sii.cl/destacados/reavaluo/2022/guia_para_calcular_contribucion.pdf" target="_blank" rel="noopener">guía oficial de cálculo del SII</a>, la página de <a href="https://www.sii.cl/destacados/reavaluo/2025/4449-4452.html" target="_blank" rel="noopener">reavalúo y avisos del SII</a> y la <a href="https://ayuda.tgr.gob.cl/ayuda/pagar/pagar-en-tesoreria-y-formas-de-pago" target="_blank" rel="noopener">ayuda de formas de pago y convenios de TGR</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los montos exentos y tasas corresponden al segundo semestre de 2026 según la tabla del SII; el giro oficial que emite el SII y cobra la TGR prevalece sobre cualquier estimación. No es asesoría tributaria.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los montos exentos y tasas corresponden al segundo semestre de 2026 según la tabla del SII; el giro oficial que emite el SII y cobra la TGR prevalece sobre cualquier estimación. No es asesoría tributaria.</p></div></aside>
 <p>Para profundizar en los costos de ser propietario, revisa la <a href="/guias/hogar-servicios-basicos-chile">guía de gastos del hogar</a> y, si estás evaluando una compra, la <a href="/guias/comprar-vivienda-chile">guía para comprar vivienda</a>, que incluye el certificado de deuda de contribuciones dentro de los documentos a exigir.</p>`,
   },
   {
@@ -5617,7 +5617,7 @@ ${DESEMPLEO_INE_HTML}
 <h2>Fuentes consultadas</h2>
 <p>Actualizado el 10 de noviembre de 2026: sector privado según la <a href="https://www.dt.gob.cl/portal/1627/w3-article-128296.html" target="_blank" rel="noopener">Dirección del Trabajo</a>, "Conoce más sobre el aguinaldo".</p>
 <p>Contenido verificado el 23 de septiembre de 2026 con la <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/02/05/44368-B/01/2766382.pdf" target="_blank" rel="noopener">Ley 21.806 en el Diario Oficial</a>, su texto en <a href="https://www.bcn.cl/leychile/navegar?idNorma=1221118" target="_blank" rel="noopener">Biblioteca del Congreso Nacional</a> y la <a href="https://chileatiende.gob.cl/fichas/30171-aguinaldo-de-navidad-para-pensionados-ips" target="_blank" rel="noopener">ficha ChileAtiende 30171 — Aguinaldo de Navidad para pensionados IPS</a>. Los montos del sector público corresponden a la Ley 21.724 según la modificación de la Ley 21.806, y el estado del proyecto de reajuste se revisó el 22 de diciembre de 2026.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. El monto, las cargas y la fecha de pago efectiva prevalecen en la liquidación de la entidad pagadora y en el texto de la ley. No es un dictamen del IPS ni asesoría previsional.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. El monto, las cargas y la fecha de pago efectiva prevalecen en la liquidación de la entidad pagadora y en el texto de la ley. No es un dictamen del IPS ni asesoría previsional.</p></div></aside>
 <p>Para profundizar en beneficios familiares y cargas, revisa la <a href="/guias/familia-pension-alimenticia-chile">guía de familia</a>, la <a href="/calculadoras/calculadora-pgu">calculadora de la PGU</a> y la <a href="/calculadoras/calculadora-asignacion-familiar">calculadora de asignación familiar</a>.</p>`,
   },
   {
@@ -5741,7 +5741,7 @@ ${DESEMPLEO_INE_HTML}
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 23 de septiembre de 2026 con el texto refundido de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=18967" target="_blank" rel="noopener">Ley de Rentas Municipales (DL 3.063, texto fijado por decreto 2.385 de 1996) en Biblioteca del Congreso Nacional</a>, en particular sus artículos 24 y 29, y el informe de Asesoría Técnica Parlamentaria de la BCN sobre <a href="https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F37032%2F2%2F2025_Rentas_Municipales_2025_JPC__edit_PA.pdf" target="_blank" rel="noopener">rentas municipales</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. El monto oficial de la patente lo determina tu municipalidad conforme al DL 3.063, el decreto alcaldicio de la comuna y el capital propio declarado o estimado. No es asesoría tributaria.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. El monto oficial de la patente lo determina tu municipalidad conforme al DL 3.063, el decreto alcaldicio de la comuna y el capital propio declarado o estimado. No es asesoría tributaria.</p></div></aside>
 <p>Para profundizar en los tributos que paga una empresa, revisa la <a href="/guias/empresas-pymes-chile">guía de empresas y PYMEs</a>, la <a href="/calculadoras/calculadora-costo-empleado-pyme">calculadora de costo de un empleado</a> y la <a href="/calculadoras/calculadora-ppm">calculadora de PPM</a>.</p>`,
   },
   {
@@ -6500,7 +6500,7 @@ ${DESEMPLEO_INE_HTML}
     sources: [
       {
         label: 'Dirección del Trabajo — Jornada parcial y remuneración',
-        url: 'https://www.dt.gob.cl/portal/1626/w3-article-60136.html',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60136.html',
       },
       {
         label: 'Dirección del Trabajo — Horas extraordinarias',
@@ -6550,14 +6550,14 @@ ${DESEMPLEO_INE_HTML}
 <p>Para profundizar en cómo se compone el sueldo y los descuentos que lo transforman en líquido, revisa la <a href="/guias/sueldo-liquido-chile">guía del sueldo líquido en Chile</a> y la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</a>.</p>
 
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 26 de septiembre de 2026 con la <a href="https://www.dt.gob.cl/portal/1626/w3-article-60136.html" target="_blank" rel="noopener">ficha de jornada parcial y remuneración de la Dirección del Trabajo</a> y la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60157.html" target="_blank" rel="noopener">norma de horas extraordinarias del DT</a>.</p>`,
+<p>Contenido verificado el 26 de septiembre de 2026 con la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60136.html" target="_blank" rel="noopener">ficha de jornada parcial y remuneración de la Dirección del Trabajo</a> y la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60157.html" target="_blank" rel="noopener">norma de horas extraordinarias del DT</a>.</p>`,
   },
   {
     slug: 'part-time-20-horas-sueldo-liquido',
     title: 'Part time de 20 horas en Chile: sueldo líquido, gratificación y reglas',
     description: `Con 20 horas semanales el mínimo legal es ${formatCLP(PT20.pt.minimoLegal)}. Cuánto queda líquido según tu AFP, con y sin gratificación, y qué reglas tiene el contrato part time.`,
     date: '2026-10-29',
-    updatedAt: '2026-11-19',
+    updatedAt: '2026-12-23',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
@@ -6655,7 +6655,7 @@ ${DESEMPLEO_INE_HTML}
     ],
     content: `<p class="article-lead">Con un contrato de <strong>20 horas semanales</strong>, el sueldo base no puede ser menor a <strong>${formatCLP(PT20.pt.minimoLegal)}</strong> al mes: es el ingreso mínimo de ${formatCLP(INGRESO_MINIMO.mensual)} multiplicado por 20 y dividido por ${PT20.jornada}, la jornada completa vigente (<a href="https://www.dt.gob.cl/portal/1628/w3-article-60136.html" target="_blank" rel="noopener">Dirección del Trabajo</a>). Con ese sueldo, Fonasa y contrato indefinido, te quedan entre <strong>${formatCLP(PT20.liqMin)} y ${formatCLP(PT20.liqMax)} líquidos</strong> según tu AFP. Si además te pagan la gratificación mensual del 25%, quedan entre <strong>${formatCLP(PT20.liqgMin)} y ${formatCLP(PT20.liqgMax)}</strong>. Si tu jornada es otra, <a href="/calculadoras/calculadora-sueldo-part-time">calcula el mínimo de tu jornada</a>.</p>
 
-<aside class="callout callout--tip"><span class="callout__icon" aria-hidden="true">💡</span><div class="callout__body"><strong>La cuenta en una línea</strong><p>${formatCLP(INGRESO_MINIMO.mensual)} × 20 ÷ ${PT20.jornada} = ${formatCLP(PT20.pt.minimoLegal)} brutos. Menos AFP, salud y seguro de cesantía, entre ${formatCLP(PT20.liqMin)} y ${formatCLP(PT20.liqMax)} líquidos sin gratificación.</p></div></aside>
+<h2>¿Cuánto cambia el sueldo entre 20 y 32 horas?</h2><p>Con 32 horas semanales te corresponde el <strong>mínimo completo</strong>. Solo hasta 30 horas se calcula en proporción a la jornada, según la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60136.html">Dirección del Trabajo</a>.</p><table class="tabla-breve"><caption>Montos mensuales con AFP Uno, Fonasa y contrato indefinido, sin gratificación</caption><thead><tr><th scope="col">Horas por semana</th><th scope="col">Base mínima</th><th scope="col">Líquido aprox.</th></tr></thead><tbody>${[20, 22, 30, 32].map((horasSemanales) => { const { minimoLegal } = calculateSueldoPartTime({ horasSemanales }); const { liquido } = calculateSueldoLiquido({ sueldoBruto: minimoLegal, afp: 'uno', saludTipo: 'fonasa', contratoIndefinido: true }); return `<tr><th scope="row">${horasSemanales} h</th><td>${formatCLP(minimoLegal)}</td><td>${formatCLP(liquido)}</td></tr>`; }).join('')}</tbody></table><p>El líquido descuenta pensión, comisión de AFP, salud y seguro de cesantía. Si trabajas en otra AFP, revisa la comparación de abajo.</p><table class="tabla-breve"><caption>Derechos según la jornada pactada</caption><thead><tr><th scope="col">Tema</th><th scope="col">Qué revisar en tu turno</th></tr></thead><tbody><tr><th scope="row">Vacaciones</th><td>En las cuatro jornadas, la regla general es de <a href="https://dt.gob.cl/portal/1628/w3-article-60177.html">15 días hábiles tras más de un año</a>. No se dividen por las horas del contrato.</td></tr><tr><th scope="row">Colación</th><td>Con 20, 22 o 30 horas, de media hora a una hora si corresponde interrumpir el turno. Con 32 rige la regla general de al menos media hora, salvo trabajos de proceso continuo.</td></tr><tr><th scope="row">Domingo</th><td>En comercio con atención directa al público, las horas ordinarias del domingo llevan <a href="https://www.dt.gob.cl/portal/1628/w3-article-105584.html">al menos 30% de recargo</a>, incluso con 20 horas. En cambio, la garantía de <a href="https://www.dt.gob.cl/portal/1628/w3-article-60273.html">dos domingos libres al mes</a> no rige con 20 horas o menos. Con 22, 30 o 32 horas revisa también si tu contrato dura 30 días o menos o si solo trabajas sábados, domingos o festivos, pues son otras excepciones.</td></tr><tr><th scope="row">Feriados</th><td>En general se descansa. Si tu actividad está exceptuada y trabajas un festivo, revisa el descanso compensatorio. El recargo dominical no se aplica solo por ser feriado.</td></tr><tr><th scope="row">Licencia</th><td>En las cuatro jornadas puedes tener reposo médico. El pago del subsidio depende de que cumplas los <a href="https://www.chileatiende.gob.cl/fichas/53052">requisitos de la licencia</a>.</td></tr></tbody></table><p>Consulta del 23 de diciembre de 2026. Ver <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436">Código del Trabajo, artículos 34, 35, 38 y 40 bis A</a> y <a href="https://www.dt.gob.cl/portal/1628/w3-article-60141.html">mínimo vigente</a>.</p>
 
 <h2>De bruto a líquido con 20 horas: el cálculo paso a paso</h2>
 <p>Este ejemplo usa el sueldo base mínimo de 20 horas, AFP Uno, Fonasa, contrato indefinido y la gratificación mensual del 25% (artículo 50 del Código del Trabajo, <a href="https://www.dt.gob.cl/portal/1626/w3-article-99034.html" target="_blank" rel="noopener">DT</a>).</p>
@@ -7433,7 +7433,7 @@ ${APV_FILAS_TRAMOS}
 
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Importante</strong><p>Este artículo es informativo y no es asesoría laboral ni legal. Los ejemplos usan montos y porcentajes vigentes en noviembre de 2026; tu liquidación real depende de tu contrato, AFP, sistema de salud y pactos. Ante una discrepancia con tu liquidación, la referencia es tu contrato y la Dirección del Trabajo.</p></div></aside>
 
-<p>Esta nota desarma la estructura de la liquidación de sueldo: qué entra en cada columna, por qué el "total haberes" no siempre coincide con el "total imponible", y cómo se llega del bruto al líquido. Verificado el 22 de noviembre de 2026 con las fichas de la <a href="https://www.dt.gob.cl/portal/1626/w3-article-60136.html" target="_blank" rel="noopener">Dirección del Trabajo</a>.</p>
+<p>Esta nota desarma la estructura de la liquidación de sueldo: qué entra en cada columna, por qué el "total haberes" no siempre coincide con el "total imponible", y cómo se llega del bruto al líquido. Verificado el 22 de noviembre de 2026 con las fichas de la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60136.html" target="_blank" rel="noopener">Dirección del Trabajo</a>.</p>
 
 <h2>Las tres cifras que se confunden</h2>
 <p>En una liquidación aparecen varios montos que parecen intercambiables pero no lo son:</p>

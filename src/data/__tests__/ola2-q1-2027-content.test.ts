@@ -124,7 +124,9 @@ describe('Ola 2 Q1 2027: guías y artículos', () => {
     (_slug, guia) => {
       expect(GUIDE_CATEGORIES.has(guia.category)).toBe(true);
       expect(guia.publishedAt).toBe(FECHA);
-      expect(guia.updatedAt).toBe(FECHA);
+      expect(guia.updatedAt).toBe(
+        guia.slug === 'afp-y-dicom-chile-2027-consultar-afiliacion-certificados' ? '2026-12-23' : FECHA,
+      );
       expect(guia.sections.length).toBeGreaterThanOrEqual(6);
       expect(new Set(guia.sections.map((section) => section.id)).size).toBe(guia.sections.length);
       for (const section of guia.sections) {

@@ -49,8 +49,9 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 import { autoInterlinkGuideSections } from '@/lib/seo/auto-interlink';
 import { absoluteUrl } from '@/lib/site';
 import { envolverTablas } from '@/lib/tablas-html';
+import ModeloAcciones from '@/components/article/ModeloAcciones';
 import { AUTHOR, AUTHOR_INITIALS } from '@/lib/seo/author';
-import { guias, getGuiaBySlug, type Guia } from '@/data/guias';
+import { guias, getGuiaBySlug, type Guia, type GuiaSection } from '@/data/guias';
 import { calculators } from '@/data/calculators';
 import { articles } from '@/data/articles';
 import { seoOverrides } from '@/data/seo-overrides';
@@ -128,6 +129,15 @@ function buildGuiaHowToSteps(
       text: clampSectionText(section.html),
       url: `${baseUrl}#${section.id}`,
     }));
+}
+
+/** Separa la sección justo después de su modelo para poner ahí los botones. */
+function partirEnModelo(section: GuiaSection): [string, string] {
+  const cierre = '</blockquote>';
+  const fin = section.modelo ? section.html.indexOf(cierre) : -1;
+  if (fin < 0) return [section.html, ''];
+  const corte = fin + cierre.length;
+  return [section.html.slice(0, corte), section.html.slice(corte).trim()];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -423,6 +433,7 @@ export default async function GuiaPage({ params }: PageProps) {
               {linkedSections.map((section) => {
                 const Icon = getSectionIcon(section.title);
                 const isH2 = section.level === 2;
+                const [antes, despues] = partirEnModelo(section);
 
                 return isH2 ? (
                   <section
@@ -441,8 +452,20 @@ export default async function GuiaPage({ params }: PageProps) {
                     {/* Estilos tipográficos: globals.css `.prose` (sin plugin typography). */}
                     <div
                       className="prose min-w-0 max-w-none"
-                      dangerouslySetInnerHTML={{ __html: envolverTablas(section.html) }}
+                      dangerouslySetInnerHTML={{ __html: envolverTablas(antes) }}
                     />
+                    {section.modelo ? (
+                      <ModeloAcciones
+                        seccionId={section.id}
+                        imprimible={section.modelo === 'documento'}
+                      />
+                    ) : null}
+                    {despues ? (
+                      <div
+                        className="prose min-w-0 max-w-none"
+                        dangerouslySetInnerHTML={{ __html: envolverTablas(despues) }}
+                      />
+                    ) : null}
                   </section>
                 ) : (
                   <div key={section.id} id={section.id} className="scroll-mt-28">
