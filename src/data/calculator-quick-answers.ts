@@ -170,6 +170,7 @@ import {
   UMBRAL_REGIMEN_ESPECIAL_USD,
 } from '@/lib/calculations/compras-internacionales';
 import { PAES } from '@/lib/values/educacion';
+import { puntajeNem } from '@/lib/calculations/ponderado-paes';
 import { calculatePuntajeNemRanking } from '@/lib/calculations/puntaje-nem-ranking';
 import {
   IPC_FECHA_PUBLICACION,
@@ -223,6 +224,8 @@ export interface QuickAnswer {
     reviewNote?: string;
     sources?: QuickAnswerLink[];
   };
+  /** Tablas adicionales bajo `example`, con el mismo formato. */
+  tablas?: NonNullable<QuickAnswer['example']>[];
   /**
    * Tabla corta en la parte superior (bajo el lead y las respuestas
    * cortas), para responder una consulta concreta de un vistazo.
@@ -1551,6 +1554,40 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           formatCLP(r.totalFiniquito),
         ];
       });
+      // Tres casos con término el martes 15-12-2026 y 15 días trabajados ese mes.
+      const sueldosResueltos = [700_000, 900_000, INGRESO_MINIMO.mensual];
+      const resueltos = [
+        calculateFiniquito({
+          causaTermino: 'renuncia',
+          ultimoSueldo: sueldosResueltos[0],
+          añosTrabajados: 1,
+          mesesTrabajados: 4,
+          diasTrabajadosUltimoMes: 15,
+          tieneGratificacion: false,
+          fechaTermino: '2026-12-15',
+        }),
+        calculateFiniquito({
+          causaTermino: 'necesidades_empresa',
+          ultimoSueldo: sueldosResueltos[1],
+          añosTrabajados: 3,
+          mesesTrabajados: 7,
+          diasTrabajadosUltimoMes: 15,
+          incluyeAvisoPrevio: true,
+          aporteEmpleadorAfc: 620_000,
+          tieneGratificacion: false,
+          fechaTermino: '2026-12-15',
+        }),
+        calculateFiniquito({
+          causaTermino: 'vencimiento_plazo',
+          ultimoSueldo: sueldosResueltos[2],
+          añosTrabajados: 0,
+          mesesTrabajados: 6,
+          diasTrabajadosUltimoMes: 15,
+          tieneGratificacion: false,
+          fechaTermino: '2026-12-15',
+        }),
+      ];
+      const montoONada = (monto: number) => (monto > 0 ? formatCLP(monto) : 'No corresponde');
       return {
         h1: 'Calcular finiquito 2026: cálculo de indemnización, vacaciones y aviso',
         ...withLinks([
@@ -1560,6 +1597,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           { text: 'art. 177, Dirección del Trabajo', href: DT_ORD_596_URL },
           ').',
         ]),
+        shortAnswersPlacement: 'after-calculator',
         shortAnswers: [
           {
             question: '¿Qué significa "me reservo el derecho" en el finiquito?',
@@ -1599,6 +1637,52 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           headers: ['Último sueldo', 'Años', 'Indemnización por años', 'Total finiquito estimado'],
           rows,
         },
+        tablas: [
+          {
+            id: 'finiquitos-resueltos',
+            title: 'Tres finiquitos resueltos, línea por línea',
+            caption:
+              'Todos terminan el martes 15-12-2026, con 15 días trabajados en el mes y sin horas extra ni gratificación pendiente. En el segundo no hubo aviso de 30 días y el certificado de la AFC muestra $620.000 aportados por el empleador. El sueldo del tercero es el ingreso mínimo vigente.',
+            headers: ['Línea', 'Renuncia', 'Necesidades de la empresa', 'Vencimiento del plazo'],
+            rows: [
+              ['Sueldo mensual', ...sueldosResueltos.map((sueldo) => formatCLP(sueldo))],
+              ['Antigüedad', '1 año y 4 meses', '3 años y 7 meses', '6 meses'],
+              ['15 días trabajados (art. 63 bis)', ...resueltos.map((r) => formatCLP(r.sueldoPendiente))],
+              [
+                'Vacaciones proporcionales (art. 73)',
+                ...resueltos.map(
+                  (r) =>
+                    `${formatCLP(r.vacacionesProporcionales)} (${r.desglose.diasVacaciones.toLocaleString('es-CL')} días corridos)`,
+                ),
+              ],
+              [
+                'Años de servicio (art. 163)',
+                ...resueltos.map((r) =>
+                  r.indemnizacion > 0
+                    ? `${formatCLP(r.indemnizacion)} (${r.desglose.añosIndemnizacion} años)`
+                    : 'No corresponde',
+                ),
+              ],
+              ['Aviso previo (art. 162)', ...resueltos.map((r) => montoONada(r.indemnizacionAvisoPrevio))],
+              [
+                'Descuento del aporte AFC (Ley 19.728, art. 13)',
+                ...resueltos.map((r) =>
+                  r.descuentoAporteEmpleadorAfc > 0
+                    ? `−${formatCLP(r.descuentoAporteEmpleadorAfc)}`
+                    : 'No corresponde',
+                ),
+              ],
+              ['Total', ...resueltos.map((r) => formatCLP(r.totalFiniquito))],
+            ],
+            reviewNote:
+              'En el segundo caso, 3 años y 7 meses cuentan como 4 años, porque la fracción pasa de 6 meses.',
+            sources: [
+              { text: 'Código del Trabajo', href: BCN_CODIGO_TRABAJO_URL },
+              { text: 'Ley 19.728', href: 'https://www.bcn.cl/leychile/navegar?idNorma=184979' },
+              { text: 'Dirección del Trabajo, feriado proporcional', href: DT_FERIADO_PROPORCIONAL_URL },
+            ],
+          },
+        ],
       };
     }
 
@@ -2446,7 +2530,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         prom3: 6.3,
         prom4: 6.3,
       });
-      return withLinks([
+      const promedios = Array.from({ length: 21 }, (_, i) => (50 + i) / 10);
+      const lead = withLinks([
         'El puntaje NEM se obtiene convirtiendo tu promedio de enseñanza media con la tabla oficial de tu grupo del ',
         {
           text: 'DEMRE',
@@ -2456,6 +2541,52 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         { text: 'ranking', href: 'https://demre.cl/paes/factores-seleccion/puntaje-ranking' },
         ' depende además de los antecedentes históricos de tu colegio; sin ellos se usa el NEM como estimación conservadora, no como ranking oficial.',
       ]);
+      return {
+        ...lead,
+        shortAnswersPlacement: 'after-calculator',
+        shortAnswers: [
+          {
+            question: '¿La calculadora me da mi ranking exacto?',
+            answer:
+              'No. El ranking depende de tu colegio: compara tu promedio de cada curso con el promedio y el máximo de las tres generaciones anteriores del mismo colegio, no con el de tus compañeros. Si tu colegio te da esos dos datos, escríbelos en «Opciones avanzadas» y el resultado se acerca más. Sin ellos, la calculadora repite tu puntaje NEM, que es lo mínimo esperable. Para postular vale el que informa el DEMRE.',
+            sources: [
+              { text: 'DEMRE, puntaje ranking', href: 'https://demre.cl/paes/factores-seleccion/puntaje-ranking' },
+            ],
+          },
+          {
+            question: '¿Cuándo salen los resultados de la PAES y hasta cuándo postulo?',
+            answer:
+              'Los resultados de la PAES Regular salen el 04-01-2027 a las 08:00. Ese día a las 09:00 abre la postulación, que cierra el 07-01-2027 a las 13:00. Para ver tu ponderado en cada carrera, usa el enlace bajo la calculadora: lleva tu NEM al simulador y allá solo agregas tus puntajes.',
+            sources: [
+              {
+                text: 'DEMRE, calendario de la Admisión 2027',
+                href: 'https://demre.cl/calendario/calendario-proceso-2027',
+              },
+            ],
+          },
+        ],
+        tablas: [
+          {
+            id: 'tabla-nem-2027',
+            title: 'Tabla NEM 2027: de promedio a puntaje',
+            caption:
+              'Grupo A: científico-humanista diurno. Grupo B: adultos, vespertino, nocturno, exámenes libres o estudios en el extranjero. Grupo C: técnico-profesional o artística.',
+            headers: ['Promedio', 'Grupo A', 'Grupo B', 'Grupo C'],
+            rows: promedios.map((promedio) => [
+              promedio.toFixed(1).replace('.', ','),
+              ...(['a', 'b', 'c'] as const).map((grupo) => puntajeNem(promedio, grupo).toLocaleString('es-CL')),
+            ]),
+            reviewNote:
+              'Puntajes de la Admisión 2027, comparados con la tabla del DEMRE el 22-12-2026. Si tu promedio tiene dos decimales, como 6,28, escríbelo en la calculadora.',
+            sources: [
+              {
+                text: 'DEMRE, tabla de transformación NEM',
+                href: 'https://demre.cl/paes/factores-seleccion/tabla-transformacion-nem',
+              },
+            ],
+          },
+        ],
+      };
     }
 
     case 'real-brasileno-clp':
@@ -2797,21 +2928,23 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     case 'notas-porcentajes': {
       const ejemplo = calculatePromedioNotas({ notas: [5, 6, 4.5], pesos: [40, 30, 30], redondeo: 'decima', notaObjetivo: 0 });
       return {
+        h1: 'Calcular notas con porcentajes',
         ...withLinks([
-          'Para promediar notas con porcentajes, multiplica cada nota por su peso, suma los resultados y divide por la suma de los porcentajes usados. Si falta una evaluación, la nota necesaria depende del peso pendiente y del promedio objetivo. La escala chilena de evaluación escolar va de 1,0 a 7,0 según el ',
+          `Multiplica cada nota por lo que vale y suma: 5,0 × 40% + 6,0 × 30% + 4,5 × 30% da ${formatNum(ejemplo.promedioExacto)}. Si todavía falta una prueba, el promedio es solo de lo ya evaluado. Las notas van de 1,0 a 7,0, según el `,
           { text: 'Decreto 67/2018 del Mineduc', href: 'https://www.bcn.cl/leychile/navegar?idNorma=1127255' },
-          '. Si todas tus notas valen lo mismo, usa la ',
-          { text: 'calculadora de promedio de notas simple', href: '/calculadoras/calculadora-promedio-notas' },
           '.',
         ]),
-        topTable: {
-          title: 'Ejemplo de promedio ponderado',
-          caption: 'Notas 5,0; 6,0 y 4,5 con ponderaciones 40%, 30% y 30%.',
-          headers: ['Cálculo', 'Resultado'],
+        example: {
+          title: 'Promedio ponderado, paso a paso',
+          caption: `Notas 5,0; 6,0 y 4,5 que valen 40%, 30% y 30%. Aproximado a la décima, el promedio es ${ejemplo.promedio.toFixed(1).replace('.', ',')}.`,
+          headers: ['Nota', 'Vale', 'Aporta al promedio'],
           rows: [
-            ['Suma ponderada', '5,0×40% + 6,0×30% + 4,5×30%'],
-            ['Promedio exacto', '5,15'],
-            ['Promedio redondeado a décima', ejemplo.promedio.toFixed(1).replace('.', ',')],
+            ...[[5, 40], [6, 30], [4.5, 30]].map(([nota, peso]) => [
+              nota.toFixed(1).replace('.', ','),
+              `${peso}%`,
+              formatNum((nota * peso) / 100),
+            ]),
+            ['Promedio', '100%', formatNum(ejemplo.promedioExacto)],
           ],
         },
       };
@@ -3147,13 +3280,18 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
               : 'Requiere > 7,0';
         return [pres.toFixed(1).replace('.', ','), `${peso}%`, notaTxt, estadoTxt];
       });
+      const notaEjemplo = (redondeo: 'decima' | 'exacto') =>
+        calculateNotaParaAprobar({ promedioPresentacion: 3.8, ponderacionExamen: 30, redondeo })
+          .notaExamenMinima?.toFixed(1)
+          .replace('.', ',') ?? 'más de 7,0';
       return {
+        h1: '¿Qué nota necesito en el examen?',
         ...withLinks([
-          'La nota mínima en el examen final se despeja desde tu promedio de presentación y el porcentaje del examen en la escala chilena de 1,0 a 7,0 (aprobación 4,0 según ',
+          `Si te presentas con 3,8 y el examen vale 30%, necesitas un ${notaEjemplo('decima')} para terminar con 4,0. Si tu ramo no aproxima el 3,95, necesitas un ${notaEjemplo('exacto')}. La nota mínima de aprobación es 4,0 según el `,
           { text: 'Decreto 67/2018 Mineduc', href: DECRETO_67_URL },
-          '). Puedes elegir si tu institución redondea 3,95 a 4,0 o exige 4,00 exacto. Si todavía no conoces tu promedio de presentación, calcúlalo en ',
+          '. ¿Te falta el promedio de presentación? Sácalo en ',
           { text: 'promedio de notas', href: '/calculadoras/calculadora-promedio-notas' },
-          ' o convierte puntajes con la ',
+          '. ¿Tienes puntajes? Pásalos a nota con la ',
           { text: 'escala de notas al 60%', href: '/calculadoras/calculadora-escala-notas' },
           '.',
         ]),
@@ -3526,6 +3664,7 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
   },
   // Bonus CTR 2026-12: «calcular promedio de notas» (GSC) y «promedio de notas» (Bing).
   'promedio-notas': {
+    h1: 'Calcular promedio de notas',
     anchorId: 'como-calcular-promedio-notas',
     example: {
       title: '¿Cómo cambia el promedio si una prueba vale más?',
@@ -3542,9 +3681,9 @@ const ADDITIONAL_QUICK_ANSWERS: Record<string, QuickAnswer> = {
       }),
     },
     ...withLinks([
-      'Con un 5,0, un 6,0 y un 4,5, tu promedio simple es 5,17. Si las pruebas valen 30%, 30% y 40%, respectivamente, el promedio ponderado baja a 5,10. Multiplica cada nota por su porcentaje y suma los resultados, o usa la ',
+      'Suma tus notas y divide por cuántas son: con un 5,0, un 6,0 y un 4,5 el promedio es 5,17. Si una prueba vale más que otra, usa la ',
       { text: 'calculadora de notas con porcentajes', href: '/calculadoras/calculadora-notas-con-porcentajes' },
-      '.',
+      ', porque el promedio cambia.',
     ]),
   },
   'validador-rut': {

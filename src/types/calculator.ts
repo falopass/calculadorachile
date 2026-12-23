@@ -75,6 +75,10 @@ export interface CalculatorResult {
   /** Aviso sin valor numérico: la tarjeta no muestra cifra ni lo exporta. */
   advisory?: boolean;
   note?: CalculatorResultNote;
+  /** Artículo que respalda la línea; se muestra bajo la etiqueta. */
+  base?: string;
+  /** Id del input que recibe este valor en la calculadora de `postResultLink`. */
+  llevaA?: string;
 }
 
 /**
@@ -185,5 +189,14 @@ export interface Calculator {
   /** Rótulo visible del grupo de presets; por defecto «Montos rápidos». */
   presetsLabel?: string;
   /** Enlace de siguiente paso que se muestra bajo el resultado (opcional). */
-  postResultLink?: { text: string; href: string };
+  postResultLink?: {
+    text: string;
+    href: string;
+    /**
+     * Si existe, el enlace siempre está a la vista y lleva los datos escritos
+     * a la calculadora de destino. Lista los inputs que solo existen allá, para
+     * devolverlos intactos cuando la persona vuelve.
+     */
+    conserva?: string[];
+  };
 }

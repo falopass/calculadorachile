@@ -102,6 +102,7 @@ export interface FiniquitoInput {
 }
 
 export interface FiniquitoResult {
+  causaTermino: FiniquitoInput['causaTermino'];
   ultimoSueldo: number;
   /** Promedio calculado de últimas 3 remuneraciones variables (0 si no se ingresaron). */
   promedioRentaVariable3m: number;
@@ -503,6 +504,7 @@ export function calculateFiniquito(input: FiniquitoInput): FiniquitoResult {
   }
 
   return {
+    causaTermino,
     ultimoSueldo: Math.round(sueldoBaseCalculo),
     promedioRentaVariable3m: Math.round(promedioRentaVariable3m),
     baseIndemnizacionTopeada: Math.round(baseIndemnizacionTopeada),
@@ -575,6 +577,16 @@ export const NOTA_DESCUENTO_AFC_ART13: CalculatorResultNote = {
   },
 };
 
+/** Art. 163 inc. 3 CdT: pago propio del contrato por obra o faena, que aquí no se suma. */
+export const NOTA_OBRA_FAENA: CalculatorResultNote = {
+  text:
+    'Falta sumar la indemnización por término de obra o faena: 2,5 días de remuneración por cada mes trabajado y fracción superior a 15 días, si el contrato duró un mes o más (art. 163). Esta calculadora no la incluye.',
+  source: {
+    name: 'BCN — Código del Trabajo',
+    url: 'https://www.bcn.cl/leychile/navegar?idNorma=207436',
+  },
+};
+
 /**
  * Convierte el resultado a formato de CalculatorResult[]
  */
@@ -605,6 +617,7 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
       value: result.totalFiniquito,
       format: 'CLP',
       highlight: true,
+      ...(result.causaTermino === 'obra_faena' ? { note: NOTA_OBRA_FAENA } : {}),
     });
   }
 
@@ -613,6 +626,7 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
       label: `Indemnización por años de servicio (${result.desglose.añosIndemnizacion} años)`,
       value: result.indemnizacion,
       format: 'CLP',
+      base: 'Art. 163 del Código del Trabajo',
       ...(result.tope90UFAplicado
         ? {
             note: {
@@ -632,6 +646,7 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
       label: 'Indemnización sustitutiva del aviso previo',
       value: result.indemnizacionAvisoPrevio,
       format: 'CLP',
+      base: 'Art. 162 del Código del Trabajo',
     });
   }
 
@@ -642,6 +657,7 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
     }${etiquetaZona})`,
     value: result.vacacionesProporcionales,
     format: 'CLP',
+    base: 'Art. 73 del Código del Trabajo',
     ...(result.desglose.feriadoEnDiasCorridos ? {} : { note: NOTA_FERIADO_DIAS_HABILES }),
   });
 
@@ -650,6 +666,7 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
       label: `Vacaciones pendientes años anteriores (${result.desglose.diasVacacionesAniosAnteriores} días)`,
       value: result.vacacionesPendientesAniosAnteriores,
       format: 'CLP',
+      base: 'Art. 73 del Código del Trabajo',
     });
   }
 
@@ -658,6 +675,7 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
       label: 'Gratificación proporcional',
       value: result.gratificacionProporcional,
       format: 'CLP',
+      base: 'Art. 50 del Código del Trabajo',
     });
   }
 
@@ -666,6 +684,7 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
       label: `Sueldo pendiente (${result.desglose.diasSueldoPendiente} días)`,
       value: result.sueldoPendiente,
       format: 'CLP',
+      base: 'Art. 63 bis del Código del Trabajo',
     });
   }
 
@@ -674,6 +693,7 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
       label: 'Horas extra pendientes',
       value: result.horasExtraPendientes,
       format: 'CLP',
+      base: 'Art. 63 bis del Código del Trabajo',
     });
   }
 
@@ -682,6 +702,7 @@ export function finiquitoToResults(result: FiniquitoResult): CalculatorResult[] 
       label: 'Bonos pendientes',
       value: result.bonosPendientes,
       format: 'CLP',
+      base: 'Art. 63 bis del Código del Trabajo',
     });
   }
 

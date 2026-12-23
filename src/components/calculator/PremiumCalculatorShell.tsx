@@ -13,7 +13,7 @@ import PremiumLoadingIndicator from './PremiumLoadingIndicator';
 import EmptyState from './EmptyState';
 import HistoryPanel from './HistoryPanel';
 import { useCalculationHistory } from '@/hooks/useCalculationHistory';
-import { buildShareQuery, parseShareQuery } from '@/lib/share-state';
+import { buildCarryHref, buildShareQuery, parseShareQuery } from '@/lib/share-state';
 import {
   Calculator as CalculatorIcon,
   RotateCcw,
@@ -522,6 +522,7 @@ export default function PremiumCalculatorShell({
   const [isCalculating, setIsCalculating] = useState(false);
   const [hasCalculated, setHasCalculated] = useState(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [initialSearch, setInitialSearch] = useState('');
 
   const {
     entries: historyEntries,
@@ -532,6 +533,7 @@ export default function PremiumCalculatorShell({
 
   // Enlace compartido: precarga los inputs que vienen en la URL.
   useEffect(() => {
+    setInitialSearch(window.location.search);
     const shared = parseShareQuery(window.location.search, calculator.inputs);
     if (Object.keys(shared).length > 0) setInputValues((prev) => ({ ...prev, ...shared }));
   }, [calculator.inputs]);
@@ -897,7 +899,7 @@ export default function PremiumCalculatorShell({
             showChart={!SIN_GRAFICO.has(calculator.id)}
           />
           <DisclaimerYMYL organismo={organismo} className="mt-4" />
-          {calculator.postResultLink && (
+          {calculator.postResultLink && !calculator.postResultLink.conserva && (
             <p className="mt-4 text-sm">
               <a
                 href={calculator.postResultLink.href}
@@ -922,6 +924,23 @@ export default function PremiumCalculatorShell({
           )}
         </div>
       ) : null}
+
+      {calculator.postResultLink?.conserva && (
+        <p className="border-t border-[var(--border)] px-5 py-4 md:px-6">
+          <a
+            href={buildCarryHref({
+              href: calculator.postResultLink.href,
+              shareQuery,
+              currentSearch: initialSearch,
+              conserva: calculator.postResultLink.conserva,
+              results,
+            })}
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-primary-600)] hover:underline"
+          >
+            {calculator.postResultLink.text} →
+          </a>
+        </p>
+      )}
 
       <HistoryPanel
         isOpen={isHistoryOpen}

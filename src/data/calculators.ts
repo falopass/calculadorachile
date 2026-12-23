@@ -453,12 +453,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'finiquito',
     name: 'Finiquito',
     description:
-      'Estima tu finiquito según la causal: indemnización por años de servicio, vacaciones proporcionales y aviso previo (reglas DT). El Seguro de Cesantía (AFC) es aparte: simúlalo en la calculadora de cesantía.',
+      'Elige la causal y mira línea por línea qué te deben pagar: días trabajados, vacaciones, años de servicio y aviso previo, con el artículo que respalda cada monto.',
     slug: 'calculadora-finiquito',
     category: 'beneficios',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-03',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'DT — plazo y pago del finiquito',
@@ -507,6 +507,25 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     ],
     inputs: [
       {
+        id: 'causaTermino',
+        label: '¿Por qué termina el contrato?',
+        type: 'select',
+        required: true,
+        options: [
+          { value: 'renuncia', label: 'Renuncia (art. 159 N.º 2)' },
+          { value: 'necesidades_empresa', label: 'Necesidades de la empresa o desahucio (art. 161)' },
+          { value: 'vencimiento_plazo', label: 'Vencimiento del plazo (art. 159 N.º 4)' },
+          { value: 'mutuo_acuerdo', label: 'Mutuo acuerdo (art. 159 N.º 1)' },
+          { value: 'obra_faena', label: 'Término de la obra o faena (art. 159 N.º 5)' },
+          { value: 'incumplimiento', label: 'Falta o incumplimiento grave (art. 160)' },
+          { value: 'despido', label: 'Despido que un juez declaró injustificado (art. 168)' },
+          { value: 'caso_fortuito', label: 'Caso fortuito o fuerza mayor (art. 159 N.º 6)' },
+          { value: 'muerte_trabajador', label: 'Muerte del trabajador (art. 159 N.º 3)' },
+          { value: 'jubilacion', label: 'Jubilación' },
+        ],
+        tooltip: 'Está escrita en la carta de aviso o de despido, junto con el artículo.',
+      },
+      {
         id: 'ultimoSueldo',
         label: 'Último sueldo bruto (base)',
         type: 'number',
@@ -523,24 +542,6 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         min: 0,
         defaultValue: 0,
-      },
-      {
-        id: 'causaTermino',
-        label: 'Causa de término',
-        type: 'select',
-        required: true,
-        options: [
-          { value: 'renuncia', label: 'Renuncia' },
-          { value: 'despido', label: 'Despido (genérico)' },
-          { value: 'mutuo_acuerdo', label: 'Mutuo acuerdo' },
-          { value: 'necesidades_empresa', label: 'Necesidades de la empresa (Art. 161)' },
-          { value: 'incumplimiento', label: 'Incumplimiento de obligaciones' },
-          { value: 'vencimiento_plazo', label: 'Vencimiento de plazo' },
-          { value: 'obra_faena', label: 'Obra o faena' },
-          { value: 'caso_fortuito', label: 'Caso fortuito' },
-          { value: 'muerte_trabajador', label: 'Muerte del trabajador' },
-          { value: 'jubilacion', label: 'Jubilación' },
-        ],
       },
       {
         id: 'fechaIngreso',
@@ -582,7 +583,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         id: 'aporteEmpleadorAfc',
-        label: 'Descuento aporte empleador AFC (CLP, solo Art. 161)',
+        label: 'Aporte del empleador a tu cuenta AFC (lo que puede descontar)',
         type: 'number',
         unit: 'CLP',
         placeholder: '$0',
@@ -708,15 +709,16 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: false,
         defaultValue: false,
         tooltip:
-          'Actívalo solo si el empleador NO dio el aviso de 30 días (Art. 162). Suma ~1 mes de remuneración (tope 90 UF). Default: no (asume que sí avisó).',
+          'Actívalo solo si el empleador no te avisó con 30 días de anticipación (art. 162). Suma un mes de remuneración, con tope de 90 UF.',
+        visibleWhen: { inputId: 'causaTermino', value: ['necesidades_empresa', 'despido'] },
       },
       {
         id: 'recargoArt168Pct',
-        label: 'Escenario recargo Art. 168 (judicial)',
+        label: 'Simular recargo judicial (art. 168)',
         type: 'select',
         required: false,
         options: [
-          { value: '0', label: '0% — sin recargo (default)' },
+          { value: '0', label: 'Sin recargo' },
           { value: '30', label: '30% — Art. 161 improcedente' },
           { value: '50', label: '50% — despido injustificado / sin causal' },
           { value: '80', label: '80% — causal indebida (falta de probidad, etc.)' },
@@ -724,7 +726,8 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         ],
         defaultValue: '0',
         tooltip:
-          'Solo aplica si un juez declara el despido injustificado. NO es automático. Es un escenario hipotético sobre la indemnización por años.',
+          'Solo aplica si un juez declara el despido injustificado. No es automático: sirve para simular ese caso.',
+        visibleWhen: { inputId: 'causaTermino', value: ['necesidades_empresa', 'despido'] },
       },
     ],
     faq: [
@@ -775,7 +778,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cómo se calcula el finiquito?',
         answer:
-          'Suma lo que corresponda según la causal: sueldo pendiente, feriado proporcional o pendiente, y —si aplica el art. 161 y tienes un año o más— indemnización por años de servicio (30 días por año, tope 11 años y 90 UF). Si no hubo aviso de 30 días, puede sumarse la indemnización sustitutiva. Usa esta calculadora con tu causal; el Seguro de Cesantía no forma parte del finiquito.',
+          'Suma lo que corresponda según la causal: sueldo pendiente, feriado proporcional o pendiente, y —si aplica el art. 161 y tienes un año o más— indemnización por años de servicio (30 días por año, tope 11 años y 90 UF). Si no hubo aviso de 30 días, puede sumarse la indemnización sustitutiva. El Seguro de Cesantía se cobra aparte, en la AFC.',
       },
       {
         question: '¿Me descuentan AFC de la indemnización?',
@@ -8438,7 +8441,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'educacion',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-04',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'DEMRE — Factores de selección (Admisión 2027)',
@@ -8663,6 +8666,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         max: 7,
       },
     ],
+    postResultLink: {
+      text: 'Estima tu ranking con estos mismos datos',
+      href: '/calculadoras/calculadora-puntaje-nem-ranking',
+      conserva: ['promColegio', 'maxColegio'],
+    },
     seoTitle: 'Simulador puntaje ponderado PAES 2027',
     seoDescription:
       'Calcula tu puntaje ponderado PAES para la Admisión 2027 con tu NEM, ranking y las ponderaciones de tu carrera. Fórmula y tabla NEM oficiales del DEMRE.',
@@ -8695,7 +8703,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuándo salen los resultados PAES de la Admisión 2027?',
         answer:
-          'Según el calendario del DEMRE, los resultados de la PAES Regular se publican el 04-01-2027 a las 08:00, y la postulación a las carreras va desde ese día a las 09:00 hasta el 07-01-2027 a las 13:00.',
+          'Según el calendario del DEMRE, los resultados de la PAES Regular se publican el 04-01-2027 a las 08:00, y la postulación a las carreras va desde ese día a las 09:00 hasta el 07-01-2027 a las 13:00. Los resultados de selección salen el 18-01-2027 a las 12:00 y la primera etapa de matrícula va del 19 al 21 de enero.',
       },
     ],
   },
@@ -8703,12 +8711,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'promedio-notas',
     name: 'Calculadora de Promedio de Notas',
     description:
-      'Calcula tu promedio de notas simple o ponderado en escala de 1,0 a 7,0 y descubre qué nota necesitas en lo que falta para aprobar con 4,0.',
+      'Escribe tus notas de 1,0 a 7,0 y mira el promedio al instante. Lleva varios ramos, pega una lista y copia el resumen.',
     slug: 'calculadora-promedio-notas',
     category: 'educacion',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-04',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'BCN Ley Chile — Decreto 67/2018 Mineduc',
@@ -8923,7 +8931,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué nota necesito en la prueba que me falta?',
         answer:
-          'Ingresa tus notas con sus ponderaciones; si suman menos de 100%, la calculadora muestra la nota que necesitas en el porcentaje restante para llegar a 4,0 o a la nota que elijas. Si el resultado supera 7,0, con lo que falta no alcanzas esa nota.',
+          'Elige «Con porcentajes» y escribe cuánto vale cada nota. Si suman menos de 100%, aparece la nota que necesitas en lo que falta para llegar a 4,0 o a la meta que escribas. Si haría falta más de 7,0, la calculadora te dice que esa meta ya no se alcanza.',
       },
       {
         question: '¿Cuánto puede pesar el examen final?',
@@ -9354,12 +9362,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'puntaje-nem-ranking',
     name: 'Calculadora Puntaje NEM y Ranking',
     description:
-      'Tu NEM es el promedio de tus promedios de 1° a 4° medio, aproximado a dos decimales, y se transforma a puntaje de 100 a 1.000 con la tabla oficial del DEMRE según tu modalidad de egreso. Tu ranking compara cada uno de esos promedios con los de tres generaciones anteriores de tu colegio, y en cada nivel es igual o mayor que tu NEM.',
+      'Pasa tus notas de enseñanza media a puntaje NEM con la tabla 2027 del DEMRE, estima tu ranking y lleva los datos al simulador de puntaje ponderado.',
     slug: 'calculadora-puntaje-nem-ranking',
     category: 'educacion',
     featured: false,
     phase: 1,
-    lastReviewed: '2026-11-04',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'DEMRE — Notas de Enseñanza Media (NEM)',
@@ -9402,13 +9410,26 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         ],
       },
       {
+        id: 'promedioNem',
+        label: 'Promedio final de enseñanza media, si ya lo sabes',
+        type: 'number',
+        unit: 'grade',
+        placeholder: '6,28',
+        required: false,
+        defaultValue: 0,
+        min: 0,
+        max: 7,
+        tooltip: 'Si lo escribes, reemplaza a los cuatro promedios anuales de abajo.',
+      },
+      {
         id: 'prom1',
         label: 'Promedio 1° medio',
         type: 'number',
         unit: 'grade',
         placeholder: '6,2',
-        required: true,
-        min: 4,
+        required: false,
+        defaultValue: 0,
+        min: 0,
         max: 7,
       },
       {
@@ -9466,6 +9487,24 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         tooltip: 'Promedio máximo de las 3 generaciones anteriores de tu colegio.',
       },
     ],
+    postResultLink: {
+      text: 'Calcula tu puntaje ponderado PAES con estos mismos datos',
+      href: '/calculadoras/calculadora-puntaje-ponderado-paes',
+      conserva: [
+        'lectora',
+        'm1',
+        'historia',
+        'ciencias',
+        'm2',
+        'pesoNem',
+        'pesoRanking',
+        'pesoLectora',
+        'pesoM1',
+        'pesoElectiva',
+        'pesoM2',
+        'ranking',
+      ],
+    },
     seoTitle: 'Calculadora puntaje NEM y ranking 2027',
     seoDescription:
       'Convierte tus notas de enseñanza media a puntaje NEM con la tabla oficial del DEMRE 2027 y estima tu puntaje ranking con la fórmula oficial.',
@@ -10943,12 +10982,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'notas-porcentajes',
     name: 'Calculadora de Notas con Porcentajes',
     description:
-      'Calcula tu promedio ponderado de notas según el porcentaje de cada evaluación y estima qué nota necesitas en la parte pendiente.',
+      'Escribe cada nota y cuánto vale: ves tu promedio ponderado al instante y la nota que necesitas en lo que falta.',
     slug: 'calculadora-notas-con-porcentajes',
     category: 'educacion',
     featured: true,
     phase: 3,
-    lastReviewed: '2026-11-30',
+    lastReviewed: '2026-12-22',
     sources: [
       {
         name: 'BCN Ley Chile — Decreto 67/2018 Mineduc',
@@ -10956,13 +10995,15 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         note: 'Escala 1,0 a 7,0 y aprobación con 4,0',
       },
     ],
-    seoTitle: 'Notas con porcentajes: promedio ponderado y nota para el 4,0',
+    seoTitle: 'Calcular notas por porcentaje y saber cuánto te falta',
     seoDescription:
-      'Calcula promedio ponderado de notas en escala 1 a 7 según porcentajes. Descubre qué nota necesitas en la evaluación pendiente.',
+      'Pon cada nota con su porcentaje y mira tu promedio de 1,0 a 7,0 mientras escribes. Avisa si no suman 100% y dice qué nota necesitas en lo que queda.',
     keywords: [
       'calculadora de notas con porcentajes',
       'promedio ponderado notas',
       'que nota necesito',
+      'ponderar notas',
+      'notas por porcentaje',
     ],
     inputs: [
       {
@@ -11068,12 +11109,12 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué pasa si los porcentajes no suman 100%?',
         answer:
-          'Se informa el promedio en la parte evaluada y, si ingresas una nota objetivo, se estima la nota necesaria en el porcentaje pendiente.',
+          'Si suman menos, el promedio es solo de la parte evaluada y ves qué nota necesitas en lo que falta. Si suman más, la calculadora avisa cuánto sobra y reparte el peso en proporción hasta que lo corrijas.',
       },
       {
-        question: '¿En qué se diferencia del promedio de notas general?',
+        question: '¿Cuándo me sirve el promedio simple?',
         answer:
-          'Esta página se enfoca en ponderaciones porcentuales. La calculadora de promedio de notas permite además promedios simples y más evaluaciones; ambas usan la misma fórmula.',
+          'Cuando todas las evaluaciones valen lo mismo. Si una pesa más, el promedio simple da otra nota: con un 5,0 al 40% y un 6,0 al 60% daría 5,5, pero el promedio que cuenta es 5,6.',
       },
     ],
   },
@@ -11673,15 +11714,15 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'calculadora-nota-para-aprobar',
     name: 'Calculadora ¿Qué Nota Necesito en el Examen?',
     description:
-      'Calcula exactamente qué nota necesitas en el examen final para aprobar un ramo con 4,0 (o tu nota meta) en escala chilena 1,0 a 7,0 según tu promedio de presentación y la ponderación del examen.',
+      'Escribe tu promedio de presentación y cuánto vale el examen: ves la nota que necesitas para aprobar con 4,0 o para la meta que elijas.',
     slug: 'calculadora-nota-para-aprobar',
     category: 'educacion',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-01',
-    seoTitle: 'Qué nota necesito en el examen para aprobar',
+    lastReviewed: '2026-12-22',
+    seoTitle: 'Qué nota necesito en el examen para aprobar con 4,0',
     seoDescription:
-      'Calcula qué nota necesitas en el examen final para aprobar con 4,0 o subir a 5,0, 5,5 o 6,0 en escala chilena 1,0 a 7,0 (con o sin redondeo 3,95 a 4,0).',
+      'Escribe tu promedio de presentación y cuánto vale el examen. Ves la nota que necesitas para el 4,0 u otra meta, y si todavía alcanzas o ya aprobaste.',
     sources: [
       {
         name: 'BCN Ley Chile — Decreto 67/2018 Mineduc (Evaluación y promoción)',

@@ -155,6 +155,11 @@ function PremiumResultRow({ result, index }: { result: CalculatorResult; index: 
         </div>
         <span className={`min-w-0 break-words text-sm ${result.highlight ? 'font-semibold text-[var(--foreground)]' : 'text-[var(--foreground-secondary)]'}`}>
           {result.label}
+          {result.base && (
+            <span className="block text-xs font-normal text-[var(--foreground-secondary)]">
+              {result.base}
+            </span>
+          )}
         </span>
         {result.highlight && (
           <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-gradient-to-r from-[var(--color-primary-500)] to-[var(--color-primary-600)] text-white text-[10px] font-bold uppercase tracking-wide shadow-sm">
