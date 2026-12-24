@@ -1,27 +1,27 @@
 {
-  "uf": 41614.21,
+  "uf": 41622.24,
   "utm": 72802,
-  "dolarObservado": 1010.87,
-  "euro": 1081.49,
+  "dolarObservado": 1017.05,
+  "euro": 1085.55,
   "pesoArgentino": 0.62,
-  "realBrasileno": 178.27,
-  "solPeruano": 289.42,
-  "pesoColombiano": 0.29,
-  "pesoMexicano": 50.63,
-  "boliviano": 86.33,
+  "realBrasileno": 180.11,
+  "solPeruano": 291.42,
+  "pesoColombiano": 0.3,
+  "pesoMexicano": 51.23,
+  "boliviano": 87.15,
   "ipcMensual": 0.6,
-  "asOf": "2026-12-23T19:12:34.043Z",
+  "asOf": "2026-12-24T19:02:52.952Z",
   "observedAsOf": {
-    "uf": "2026-12-23",
+    "uf": "2026-12-24",
     "utm": "2026-12-01",
-    "dolarObservado": "2026-12-23",
-    "euro": "2026-12-23",
-    "pesoArgentino": "2026-12-23",
-    "realBrasileno": "2026-12-23",
-    "solPeruano": "2026-12-23",
-    "pesoColombiano": "2026-12-23",
-    "pesoMexicano": "2026-12-23",
-    "boliviano": "2026-12-23",
+    "dolarObservado": "2026-12-24",
+    "euro": "2026-12-24",
+    "pesoArgentino": "2026-12-24",
+    "realBrasileno": "2026-12-24",
+    "solPeruano": "2026-12-24",
+    "pesoColombiano": "2026-12-24",
+    "pesoMexicano": "2026-12-24",
+    "boliviano": "2026-12-24",
     "ipcMensual": "2026-11-01"
   },
   "sources": {
@@ -37,5 +37,5 @@
     "boliviano": "bcentral",
     "ipcMensual": "bcentral"
   },
-  "generatedAt": "2026-12-23T19:12:48.976Z"
+  "generatedAt": "2026-12-24T19:02:54.533Z"
 }
