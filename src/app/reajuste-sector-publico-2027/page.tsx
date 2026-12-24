@@ -14,13 +14,17 @@ const ficha = {
   title: 'Reajuste sector público 2027 y bono de término de conflicto',
   description:
     'Simula el reajuste del sector público en dos etapas, el bono de término de conflicto, el aguinaldo de Navidad y las vacaciones según tu renta.',
-  ogDescription: 'Revisa los tramos de sueldo, aguinaldos y bonos del proyecto de reajuste para 2027.',
+  ogDescription: 'Revisa los tramos de sueldo, aguinaldos y bonos de la ley de reajuste para 2027.',
   organismo: 'la Dirección de Presupuestos y la unidad de personal de tu servicio',
-  vigencia: 'Proyecto de reajuste · Boletín 18.940 · Revisión del 22 de diciembre de 2026',
+  vigencia: 'Ley de reajuste despachada por el Congreso · Boletín 18.940 · Revisión del 24 de diciembre de 2026',
   fuentes: [
     {
-      label: 'Cámara · El reajuste pasó a comisión mixta, 21 de diciembre',
-      href: 'https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta/',
+      label: 'Senado · A ley el reajuste para el sector público, 22 de diciembre',
+      href: 'https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico',
+    },
+    {
+      label: 'Ministerio de Hacienda · El Congreso despachó la ley de reajuste',
+      href: 'https://www.hacienda.cl/noticias-y-eventos/noticias/b2d6cb0c0b2b6',
     },
     {
       label: 'Cámara · Texto aprobado del proyecto, artículos 1, 2 y 16',
@@ -41,7 +45,7 @@ const preguntas = [
   {
     question: '¿Qué monto tiene el bono de término de conflicto?',
     answer:
-      `El proyecto contempla un pago único no imponible que no constituye renta. Hasta ${formatCLP(REAJUSTE.corteEspecial)} líquidos serían ${formatCLP(REAJUSTE.especial[0])}. Sobre ese corte serían ${formatCLP(REAJUSTE.especial[1])} con un máximo de ${formatCLP(REAJUSTE.topeBruto)} brutos permanentes, en el régimen general.`,
+      `La ley aprobada contempla un pago único no imponible que no constituye renta. Hasta ${formatCLP(REAJUSTE.corteEspecial)} líquidos serían ${formatCLP(REAJUSTE.especial[0])}. Sobre ese corte serían ${formatCLP(REAJUSTE.especial[1])} con un máximo de ${formatCLP(REAJUSTE.topeBruto)} brutos permanentes, en el régimen general.`,
   },
   {
     question: '¿Cuánto se recibiría por Navidad y vacaciones?',
@@ -56,7 +60,7 @@ const preguntas = [
   {
     question: '¿Se usa noviembre también para Fiestas Patrias?',
     answer:
-      `Para Fiestas Patrias se usa agosto de 2027. El proyecto contempla ${formatCLP(REAJUSTE.fiestasPatrias[0])} hasta ${formatCLP(REAJUSTE.corteAguinaldo)} líquidos y ${formatCLP(REAJUSTE.fiestasPatrias[1])} sobre ese corte dentro del tope bruto general. Revisa entonces tu renta y la asignación de zona.`,
+      `Para Fiestas Patrias se usa agosto de 2027. La ley aprobada contempla ${formatCLP(REAJUSTE.fiestasPatrias[0])} hasta ${formatCLP(REAJUSTE.corteAguinaldo)} líquidos y ${formatCLP(REAJUSTE.fiestasPatrias[1])} sobre ese corte dentro del tope bruto general. Revisa entonces tu renta y la asignación de zona.`,
   },
 ];
 
@@ -74,10 +78,9 @@ export default function ReajustePublicoPage() {
     <Pagina ficha={ficha}>
       <JsonLd data={[{ ...aplicacion, '@type': 'WebApplication' }, faqPageSchema(preguntas)]} />
       <aside className="rounded-lg border-l-4 border-amber-600 bg-amber-50 p-4 text-amber-950">
-        <strong>En comisión mixta desde el 21 de diciembre de 2026: todavía no hay fecha de pago.</strong>{' '}
-        La Cámara y el Senado ya aprobaron el mismo reajuste, los aguinaldos y el bono; falta
-        resolver otras normas del proyecto. Estos montos se pagan cuando la ley se publique en
-        el Diario Oficial.
+        <strong>El Congreso despachó la ley el 22 de diciembre de 2026.</strong>{' '}
+        Los montos ya están aprobados y se pagan cuando la ley se publique en el Diario Oficial.
+        Al 24 de diciembre aún no figuraba publicada.
       </aside>
       <ReajustePublicoClient />
 

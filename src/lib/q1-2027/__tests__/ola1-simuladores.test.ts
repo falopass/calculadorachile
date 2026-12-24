@@ -48,19 +48,18 @@ describe('Reajuste en trámite y pagos únicos', () => {
   });
 });
 
-describe('Propuesta de apoyo a la niñez', () => {
-  it('reemplaza la base si la cesantía supera seis meses y separa los otros beneficios', () => {
+describe('Bono de Apoyo a la Niñez 2027', () => {
+  it('reemplaza la base si hubo cesantía y separa los otros beneficios', () => {
     expect(simularBonoNinez(2, false, 80).total).toBe(100_000);
-    expect(simularBonoNinez(2, true, 80, 20_000)).toMatchObject({
-      total: 200_000, porHijo: 100_000, marzoBase2026: 133_668,
-      sufMensual: 45_202, sejMensual: 20_000,
+    expect(simularBonoNinez(2, true, 80)).toMatchObject({
+      total: 200_000, porHijo: 100_000, marzoBase2026: 133_668, sufMensual: 45_202,
     });
   });
 
   it('distingue exclusión, falta de datos y ausencia de cargas', () => {
     expect(simularBonoNinez(1, true, 81).total).toBe(0);
     expect(simularBonoNinez(3, false, null)).toMatchObject({ total: null, potencial: 150_000 });
-    expect(simularBonoNinez(1, false, 0, -1)).toMatchObject({ total: null, sejMensual: null });
+    expect(simularBonoNinez(1, false, 0).total).toBeNull();
     expect(simularBonoNinez(1.8, false, 40).total).toBe(50_000);
     for (const hijos of [0, -3, NaN, Infinity]) {
       expect(simularBonoNinez(hijos, true, 40).total).toBe(0);

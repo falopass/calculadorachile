@@ -97,12 +97,14 @@ export default async function ResultadosSorteo({ juego, info }: { juego: JuegoLo
       ) : <p className="rounded-lg bg-neutral-50 p-4 text-neutral-700">Aún no hay resultados guardados. Consulta el resultado en el sitio del operador.</p>}
       {juego === 'kino' && (
         <section className="mt-6 space-y-3 border-t border-neutral-200 pt-5" aria-labelledby="premios-kino">
-          <h2 id="premios-kino" className="text-xl font-bold">Cómo revisar tu Kino y confirmar un premio</h2>
-          <h3 className="font-semibold">¿Dónde reviso el cartón completo?</h3>
+          <h2 id="premios-kino" className="text-xl font-bold">Cómo revisar tu Kino con el código de barra</h2>
           <p>
-            Entra a <a className="underline underline-offset-4" href={formato.oficial}>loteria.cl</a>,
-            busca la opción para revisar tu Kino e ingresa el código de barras del cartón en el
-            sitio oficial. Aquí basta con los 14 números separados por espacios o comas.
+            Entra a la{' '}
+            <a className="underline underline-offset-4" href="https://www.loteria.cl/resultados/consulta-resultado/">
+              consulta por código de barra de Lotería
+            </a>, elige Kino, digita el código que aparece en tu cartón y presiona «Consultar». Esa
+            consulta revisa el cartón completo. Aquí comparas solo tus 14 números, separados por
+            espacios o comas.
           </p>
           <h3 className="font-semibold">¿Cuántos aciertos tienen premio?</h3>
           <p>

@@ -79,7 +79,7 @@ export default function SalaCunaPage() {
         aprobó los cambios el 25 de noviembre de 2026 y el Gobierno informó el resultado el 26.
         Los plazos se cuentan desde la publicación de la ley. Confirma su vigencia y los
         montos reglamentarios antes de contratar una sala cuna. El cálculo excluye el tope
-        de copago del 20% propuesto en el proyecto de reajuste, todavía en trámite.
+        de copago del 20% propuesto en la ley de reajuste, que aún no se publica.
       </aside>
       <SalaCunaClient />
 

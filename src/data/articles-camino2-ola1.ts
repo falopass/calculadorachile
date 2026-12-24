@@ -360,7 +360,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
     description:
       'Calendario 2027 de bonos del IPS y ChileAtiende: Subsidio Eléctrico 6ª convocatoria, Bono Marzo, PGU 65+ en septiembre, SUE, SUF y qué montos esperan decreto IPC.',
     date: '2026-12-08',
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-24',
     category: 'beneficios',
     readingTime: 12,
     keywords: [
@@ -494,13 +494,13 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
     </tr>
     <tr>
       <td>Bono de vacaciones del sector público</td>
-      <td>Pendiente: el proyecto de reajuste propone ${formatCLP(REAJUSTE.vacaciones[0])} o ${formatCLP(REAJUSTE.vacaciones[1])}</td>
+      <td>${formatCLP(REAJUSTE.vacaciones[0])} o ${formatCLP(REAJUSTE.vacaciones[1])}, cuando se publique la ley de reajuste</td>
       <td>A más tardar en enero.</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>El reajuste del sector público aún no es ley: el 21 de diciembre ${ext('https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta', 'pasó a comisión mixta')}. Puedes revisar los montos del proyecto en el <a href="/reajuste-sector-publico-2027">simulador del reajuste 2027</a>.</p>
+<p>El Congreso ${ext('https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico', 'despachó el reajuste del sector público')} el 22 de diciembre; al 24 faltaba su publicación en el Diario Oficial. Puedes revisar los montos en el <a href="/reajuste-sector-publico-2027">simulador del reajuste 2027</a>.</p>
 
 <h3>Cómo ver tu fecha de pago</h3>
 
@@ -547,6 +547,12 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
       <td>Corte de causantes Aporte Familiar Permanente</td>
       <td>Acreditación previa</td>
       <td>Define cargas vigentes (SUF, Asignación Familiar/Maternal o SSyOO) para pago 2027.</td>
+    </tr>
+    <tr>
+      <td>1ª quincena ene 2027</td>
+      <td><a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez</a></td>
+      <td>Automático (sin postulación)</td>
+      <td>$50.000 por hijo de hasta 16 años o $100.000 si hubo cesantía; fecha anunciada, falta publicar la ley.</td>
     </tr>
     <tr>
       <td>Hasta 15 ene 2027</td>
