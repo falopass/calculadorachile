@@ -44,6 +44,8 @@ export interface LiveValueBlock {
   /** URL oficial de la fuente, si existe. */
   sourceUrl?: string;
   rows: { label: string; value: string }[];
+  /** UTM del mes siguiente cuando el SII ya la publicó. */
+  siguiente?: { titulo: string; detalle: string; enlace: string; href: string };
 }
 
 interface CalculatorPageClientProps {
@@ -481,6 +483,17 @@ export default function CalculatorPageClient({
             )}{' '}
             · actualizado {liveValue.date}
           </p>
+          {liveValue.siguiente && (
+            <p className="mt-3 rounded-xl bg-[var(--accent-muted)] p-3 text-sm text-[var(--foreground)]">
+              <strong>{liveValue.siguiente.titulo}.</strong> {liveValue.siguiente.detalle}{' '}
+              <Link
+                href={liveValue.siguiente.href}
+                className="font-semibold text-[var(--accent)] underline underline-offset-4"
+              >
+                {liveValue.siguiente.enlace}
+              </Link>
+            </p>
+          )}
           <table aria-labelledby="indicador-tabla" className="mt-4 w-full text-sm">
             <caption id="indicador-tabla" className="sr-only">
               Equivalencias calculadas con el valor vigente del indicador.

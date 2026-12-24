@@ -6,7 +6,9 @@ import { describe, expect, it } from 'vitest';
 import {
   construirCalendarioMes,
   descripcionMes,
+  fechaIpcDeUtm,
   getMesData,
+  mesRelativo,
   mesesDisponibles,
   siguienteDiaHabil,
   tituloSeoMes,
@@ -35,18 +37,12 @@ describe('meses', () => {
     const enero = mesesDisponibles.find((m) => m.slug === 'enero-2027');
     const data = getMesData(enero!);
     // SII, Circular N° 51 (09-12-2026) y tabla UF 2027: solo del 1 al 9 de enero.
-    expect(data.ufDias).toHaveLength(9);
+    // El robot del SII agrega el resto del mes el 9 de enero.
     expect(data.ufDias[0]).toEqual({ fecha: '2027-01-01', valor: 41686.55 });
-    expect(data.ufDias.at(-1)).toEqual({ fecha: '2027-01-09', valor: 41750.95 });
-    expect(data.ufCobertura).toMatchObject({
-      desde: '2027-01-01',
-      hasta: '2027-01-09',
-      completa: false,
-      pendienteDesde: '2027-01-10',
-      finMes: '2027-01-31',
-    });
+    expect(data.ufDias[8]).toEqual({ fecha: '2027-01-09', valor: 41750.95 });
+    expect(data.ufCobertura).toMatchObject({ desde: '2027-01-01', finMes: '2027-01-31' });
+    expect(data.ufCobertura?.completa).toBe(data.ufDias.length === 31);
     expect(data.ufCobertura?.fuente.url).toContain('sii.cl');
-    expect(data.pendientes.join(' ')).toContain('UF diaria del 10 al 31 de enero');
     expect(data.utm).toBe(73239);
     expect(data.uta).toBe(878868);
     expect(resumenUtmAnio(2027)?.meses[0]).toMatchObject({
@@ -56,6 +52,24 @@ describe('meses', () => {
     });
     expect(data.sueldoMinimo).toBeUndefined();
     expect(data.pendientes.join(' ')).toContain('Sueldo mínimo 2027');
+  });
+
+  it('fecha la próxima UTM con la regla del INE: día 8 o el hábil anterior', () => {
+    // Calendario INE 2026: IPC de noviembre el lunes 7 de diciembre (el 8 es feriado).
+    expect(fechaIpcDeUtm(2027, 1)).toBe('2026-12-07');
+    expect(fechaIpcDeUtm(2026, 12)).toBe('2026-11-06');
+    expect(fechaIpcDeUtm(2026, 9)).toBe('2026-08-07');
+    expect(fechaIpcDeUtm(2027, 2)).toBe('2027-01-08');
+    expect(mesRelativo(2026, 12, 1)).toEqual({ year: 2027, month: 1 });
+    expect(mesRelativo(2027, 1, -2)).toEqual({ year: 2026, month: 11 });
+    // Solo el primer mes sin UTM publicada anuncia fecha.
+    const proximos = mesesDisponibles.map(getMesData).filter((d) => d.utmProxima);
+    expect(proximos.length).toBeLessThanOrEqual(1);
+    for (const d of proximos) {
+      expect(d.utm).toBeUndefined();
+      expect(tituloSeoMes(d).length).toBeLessThanOrEqual(60);
+      expect(descripcionMes(d).length).toBeLessThanOrEqual(160);
+    }
   });
 
   it('usa la UTM del mes elegido para convertir 6,2 UTM sin reemplazarla por la vigente', () => {
@@ -127,7 +141,7 @@ describe('meses', () => {
     expect(tituloSeoMes(enero)).toBe('UTM enero 2027 en pesos | Calculadora y UF por día');
     expect(tituloSeoMes(enero).length).toBeLessThanOrEqual(60);
     expect(descripcionMes(enero)).toContain('16%');
-    expect(descripcionMes(enero)).toContain('UF diaria del 1 al 9 de enero');
+    expect(descripcionMes(enero)).toMatch(/UF diaria del 1 al (9|31) de enero/);
     expect(descripcionMes(enero).length).toBeLessThanOrEqual(155);
     expect(descripcionMes(enero).toLowerCase()).not.toContain('pendiente');
 
