@@ -41,6 +41,12 @@ export default function Bonos2027Page() {
         <Tarjetas
           enlaces={[
             {
+              href: '/bonos-2027/bono-apoyo-ninez-2027',
+              label: 'Bono por hijo de $50.000 o $100.000',
+              descripcion:
+                'Aprobado por el Congreso el 22 de diciembre: quién lo recibe, cuándo se paga y cuánto le toca a tu hogar.',
+            },
+            {
               href: '/bonos-2027/subsidio-electrico-2027',
               label: 'Subsidio Eléctrico 2027 (6ª Convocatoria)',
               descripcion: `Postulación del ${SUBSIDIO_ELECTRICO_6A_2027.plazoTexto}: descuentos oficiales de $18.216, $23.676 o $32.790 según integrantes.`,
@@ -188,7 +194,7 @@ export default function Bonos2027Page() {
           </summary>
           <p className="mt-2 leading-relaxed text-slate-800">
             No. El Aporte Familiar Permanente (Ex Bono Marzo), el Bono de $30.000 por hijo (Ley
-            21.840) y los aguinaldos de pensionados IPS son automáticos si cumples los causantes en
+            21.840), el nuevo bono de $50.000 o $100.000 por hijo y los aguinaldos de pensionados IPS son automáticos si cumples los causantes en
             la fecha de corte. En cambio, el Subsidio Eléctrico, la PGU (si aún no la recibes) y el
             Subsidio Unificado de Empleo (SUE) requieren postulación o solicitud formal con
             ClaveÚnica.

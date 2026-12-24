@@ -164,8 +164,8 @@ const SII_EXENCION_65 =
 const SII_NOTICIA_65 = 'https://www.sii.cl/noticias/2026/111126noti01pcr.htm';
 const SII_CIRCULAR_45 =
   'https://www.sii.cl/normativa_legislacion/circulares/2026/circu45.pdf';
-const CAMARA_REAJUSTE_PUBLICO =
-  'https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta';
+const SENADO_REAJUSTE_PUBLICO =
+  'https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico';
 const CONTRIB = CONTRIBUCIONES_BIENES_RAICES;
 const CONTRIB_100M = calculateContribuciones({
   avaluoFiscal: 100_000_000,
@@ -790,11 +790,11 @@ const EDITORIAL: Record<string, EditorialContent> = {
             ]}
           />
           <p className={pClass}>
-            Fuente: <Ext href={SII_CIRCULAR_45}>SII, Circular N° 45 de 2026</Ext>. Un proyecto de ley
-            permitiría presentarla hasta el 30 de junio de 2027 y quedar exento desde el 1 de enero
-            de ese año. Al 22 de diciembre de 2026 sigue en el Congreso, en{' '}
-            <Ext href={CAMARA_REAJUSTE_PUBLICO}>comisión mixta</Ext>; mientras no se publique, valen
-            los plazos de la tabla.
+            Fuente: <Ext href={SII_CIRCULAR_45}>SII, Circular N° 45 de 2026</Ext>. La ley de reajuste
+            del sector público permitirá presentarla hasta el 30 de junio de 2027 y quedar exento
+            desde el 1 de enero de ese año. El{' '}
+            <Ext href={SENADO_REAJUSTE_PUBLICO}>Congreso la despachó</Ext> el 22 de diciembre de 2026;
+            mientras no se publique en el Diario Oficial, valen los plazos de la tabla.
           </p>
           <p className={pClass}>
             La rebaja para personas mayores de menores ingresos (BAM), de 50 % o 100 %, es otro
@@ -1240,8 +1240,8 @@ const EDITORIAL: Record<string, EditorialContent> = {
                   No. El bono de vacaciones es distinto del aguinaldo de Navidad. El texto vigente
                   (Ley 21.724, art. 23, anualidad 2026) está explicado en el{' '}
                   <Int href="/blog/aguinaldo-navidad-pensionados-2026">artículo de Navidad</Int>.
-                  Para 2027, el proyecto de reajuste lo sube a $118.109 o $59.054 y todavía no es
-                  ley.
+                  Para 2027, la nueva ley de reajuste lo sube a $118.109 o $59.054 cuando se
+                  publique.
                 </>
               ),
             },

@@ -6653,7 +6653,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Cuánto es el aguinaldo de Navidad 2026 del sector público?',
-        answer: `Con la ley vigente es de ${formatCLP(AGUINALDO_2026.navidad)} si la remuneración líquida de noviembre fue de hasta ${formatCLP(AGUINALDO_2026.umbral_liquido)}, y de ${formatCLP(AGUINALDO_2026.navidad_tramo2)} si la superó, con un tope bruto de ${formatCLP(AGUINALDO_2026.tope_bruto_elegibilidad)} (Ley 21.724, modificada por la Ley 21.806). El proyecto de reajuste lo sube a ${formatCLP(REAJUSTE.navidad[0])} o ${formatCLP(REAJUSTE.navidad[1])} y al 22 de diciembre de 2026 todavía no es ley. Esta calculadora usa el tramo 1 de la ley vigente.`,
+        answer: `Con la ley vigente es de ${formatCLP(AGUINALDO_2026.navidad)} si la remuneración líquida de noviembre fue de hasta ${formatCLP(AGUINALDO_2026.umbral_liquido)}, y de ${formatCLP(AGUINALDO_2026.navidad_tramo2)} si la superó, con un tope bruto de ${formatCLP(AGUINALDO_2026.tope_bruto_elegibilidad)} (Ley 21.724, modificada por la Ley 21.806). La nueva ley de reajuste lo sube a ${formatCLP(REAJUSTE.navidad[0])} o ${formatCLP(REAJUSTE.navidad[1])}: el Congreso la despachó el 22 de diciembre de 2026 y rige cuando se publique en el Diario Oficial. Esta calculadora usa el tramo 1 de la ley vigente.`,
       },
       {
         question: '¿Y los pensionados del IPS?',

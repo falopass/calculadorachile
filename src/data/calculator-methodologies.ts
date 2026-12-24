@@ -1966,7 +1966,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     calculationSteps: [
       'Selecciona el monto base del tipo elegido (Fiestas Patrias 2026, Navidad 2026 o escolaridad 2026) desde las constantes oficiales.',
       'Prorratea por los meses trabajados informados cuando corresponde.',
-      'Advierte que el monto de Navidad puede subir si el proyecto de reajuste se publica como ley.',
+      'Advierte que el monto de Navidad sube cuando se publique la nueva ley de reajuste.',
     ],
     assumptions: [
       'Los montos provienen de la Ley 21.724, con las cantidades que fijó la Ley 21.806.',
@@ -1974,7 +1974,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     ],
     limitations: [
       'No determina elegibilidad individual ni el tramo exacto según remuneración líquida.',
-      'El aguinaldo de Navidad 2026 usa la ley vigente; el proyecto de reajuste lo aumenta, pero todavía no es ley.',
+      'El aguinaldo de Navidad 2026 usa la ley vigente; la nueva ley de reajuste lo aumenta cuando se publique en el Diario Oficial.',
       'Pensionados IPS tienen montos distintos publicados en ChileAtiende; esta estimadora no los calcula automáticamente.',
     ],
   },

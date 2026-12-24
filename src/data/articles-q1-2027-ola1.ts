@@ -447,11 +447,11 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
   {
     slug: 'reajuste-sector-publico-2027-bono-termino-conflicto',
     title: 'Reajuste del sector público 2027: 2,3% en dos cuotas y bono de término de conflicto de $180.000',
-    seoTitle: 'Reajuste sector público 2027 y bono de término',
+    seoTitle: 'Reajuste sector público 2027 y término de conflicto: pago',
     description:
-      'Reajuste del sector público: 2,3% desde diciembre de 2026 y otra cuota en septiembre de 2027, bono de término de $180.000 o $90.000 y estado del proyecto.',
+      'Cuándo se pagan el bono de término de conflicto ($180.000 o $90.000) y el reajuste 2027 del sector público, y qué falta para el Diario Oficial.',
     date: FECHA,
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-24',
     category: 'laboral',
     readingTime: 9,
     keywords: [
@@ -461,6 +461,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
       'bono termino negociacion sector publico',
       'reajuste funcionarios publicos',
       'bono vacaciones sector publico 2027',
+      'ley de reajuste sector publico 2027 diario oficial',
     ],
     relatedCalculators: [
       'calculadora-sueldo-liquido',
@@ -471,18 +472,20 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
     disclaimerOrganismo: 'el Ministerio de Hacienda y la Dirección de Presupuestos',
     sources: [
       { label: 'Cámara de Diputadas y Diputados · Tramitación boletín 18.940-05', url: 'https://camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19610&prmBOLETIN=18940-05' },
-      { label: 'Cámara · El reajuste pasó a comisión mixta (21 de diciembre)', url: 'https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta/' },
+      { label: 'Senado · A ley el reajuste para el sector público (22 de diciembre)', url: 'https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico' },
+      { label: 'Cámara · Aprobación del informe de la comisión mixta (22 de diciembre)', url: 'https://www.camara.cl/cms/2026/12/22/reajuste-del-sector-publico-a-pasos-de-ser-ley' },
+      { label: 'Ministerio de Hacienda · El Congreso despachó la ley de reajuste (22 de diciembre)', url: 'https://www.hacienda.cl/noticias-y-eventos/noticias/b2d6cb0c0b2b6' },
+      { label: 'ASEMUCH · Pago por planilla suplementaria (23 de diciembre)', url: 'https://asemuch.cl/destacamos/asemuch-destaca-aprobacion-del-reajuste-del-sector-publico-y-logro-historico-para-funcionarios-municipales' },
       { label: 'Cámara · Texto aprobado del proyecto, artículos 1, 2 y 16', url: 'https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY' },
       { label: 'Cámara · Aprobación del reajuste para el sector público (14 de diciembre)', url: 'https://www.camara.cl/cms/2026/12/14/camara-respaldo-reajuste-para-el-sector-publico/' },
       { label: 'Senado · Aprobación con cambios (16 de diciembre)', url: 'https://www.senado.cl/comunicaciones/noticias/tercer-tramite-reajuste-para-el-sector-publico' },
-      { label: 'Ministerio de Hacienda', url: 'https://www.hacienda.cl/' },
       { label: 'Dirección de Presupuestos', url: 'https://www.dipres.gob.cl/' },
     ],
     faq: [
       {
         question: '¿Cuánto es el reajuste del sector público?',
         answer:
-          'El proyecto fija un reajuste de 2,3% desde el 1 de diciembre de 2026 y una segunda cuota desde el 1 de septiembre de 2027, de 2,3% con una cláusula de resguardo por inflación. Con el IPC de noviembre, Hacienda estimó esa segunda cuota en 2,54%, para un total nominal de 4,84%.',
+          'La ley que aprobó el Congreso fija un reajuste de 2,3% desde el 1 de diciembre de 2026 y una segunda cuota desde el 1 de septiembre de 2027, de 2,3% con una cláusula de resguardo por inflación. Con el IPC de noviembre, Hacienda estimó esa segunda cuota en 2,54%, para un total nominal de 4,84%.',
       },
       {
         question: '¿Quién recibe el bono de término de conflicto?',
@@ -492,7 +495,12 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
       {
         question: '¿Cuándo se paga el bono de término de negociación?',
         answer:
-          'Todavía no hay fecha. El proyecto ordena pagarlo a más tardar en diciembre de 2026, pero antes la ley debe publicarse en el Diario Oficial. Al 22 de diciembre está en comisión mixta: falta su informe, la votación en ambas cámaras y la promulgación.',
+          'La ley ordena pagarlo a más tardar en diciembre de 2026, pero primero debe publicarse en el Diario Oficial. El Congreso la despachó el 22 de diciembre y al 24 todavía no figuraba publicada. Cuando salga, cada servicio podrá pagar con una planilla suplementaria.',
+      },
+      {
+        question: '¿Ya salió en el Diario Oficial la ley de reajuste 2027?',
+        answer:
+          'Al 24 de diciembre de 2026 no figuraba entre las leyes publicadas que muestra la Biblioteca del Congreso Nacional. El trámite en el Congreso terminó el 22 de diciembre; faltan la promulgación y la publicación.',
       },
       {
         question: '¿El reajuste de diciembre se paga con efecto retroactivo?',
@@ -500,24 +508,26 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
           'Sí. El reajuste rige desde el 1 de diciembre de 2026 aunque la ley se publique después. Si la remuneración de diciembre se paga antes de la publicación, la diferencia se liquida en un pago posterior.',
       },
       {
-        question: '¿Qué otros beneficios incluye el proyecto de reajuste?',
+        question: '¿Qué otros beneficios incluye la ley de reajuste?',
         answer:
           'Incluye el aguinaldo de Navidad, el bono de vacaciones de enero de 2027, el aguinaldo de Fiestas Patrias 2027, el bono escolar y su bonificación adicional, y el aporte a servicios de bienestar, además de extender por un año las normas de teletrabajo en el sector público.',
       },
     ],
-    content: `<p><strong>Todavía no hay fecha de pago para el bono de término de conflicto ni para el reajuste 2027.</strong> El proyecto de ley (boletín 18.940-05) pasó a comisión mixta el 21 de diciembre y ningún servicio puede pagar estos montos hasta que la ley se publique en el Diario Oficial. El bono es de $180.000 o $90.000 según tu remuneración líquida de noviembre. El reajuste es de 2,3% desde el 1 de diciembre de 2026 y de 2,54% desde el 1 de septiembre de 2027.</p>
+    content: `<p><strong>El bono de término de conflicto y el reajuste 2027 se pagan cuando la ley salga en el Diario Oficial.</strong> El Congreso la despachó el 22 de diciembre de 2026 y al 24 de diciembre aún no figuraba publicada. El bono es de $180.000 o $90.000 según tu remuneración líquida de noviembre. El reajuste es de 2,3% desde el 1 de diciembre de 2026 y de 2,54% desde el 1 de septiembre de 2027.</p>
 
-<aside class="callout callout--legal"><span class="callout__icon" aria-hidden="true">§</span><div class="callout__body"><strong>Estado al 22 de diciembre de 2026:</strong> la Cámara y el Senado ya aprobaron el mismo texto para el reajuste, los aguinaldos y el bono. El 21 de diciembre la Cámara ${ext('https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta/', 'rechazó otros cambios del Senado')}, y una comisión mixta debe resolverlos antes de que el proyecto sea ley.</div></aside>
+<aside class="callout callout--legal"><span class="callout__icon" aria-hidden="true">§</span><div class="callout__body"><strong>Estado al 24 de diciembre de 2026:</strong> el Senado ${ext('https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico', 'aprobó por unanimidad el informe de la comisión mixta')} y Hacienda informó que la iniciativa ${ext('https://www.hacienda.cl/noticias-y-eventos/noticias/b2d6cb0c0b2b6', 'quedó lista para su promulgación')}. El ministro anunció que el Ejecutivo no recurrirá al Tribunal Constitucional.</div></aside>
 
-<h2>Cuándo se paga el bono de término de conflicto 2027</h2>
-<p>El ${ext('https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY', 'artículo 16 del proyecto')} dice que el bono se pagará «a más tardar en el mes de diciembre de 2026». Antes faltan estos pasos:</p>
+<h2>Cuándo pagan el término de conflicto 2027</h2>
+<p>El ${ext('https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY', 'artículo 16')} dice que el bono se paga «a más tardar en el mes de diciembre de 2026». El trámite en el Congreso ya terminó y faltan estos pasos:</p>
 <ol class="steps">
-<li><strong>Informe de la comisión mixta,</strong> formada por senadores y diputados en igual número.</li>
-<li><strong>Votación del informe</strong> en la Cámara y en el Senado.</li>
-<li><strong>Promulgación y publicación</strong> en el Diario Oficial. Desde ese día es ley.</li>
-<li><strong>Pago en cada servicio,</strong> según su proceso de remuneraciones.</li>
+<li><strong>Promulgación</strong> por el Presidente de la República.</li>
+<li><strong>Publicación</strong> en el Diario Oficial. Desde ese día es ley.</li>
+<li><strong>Pago en cada servicio.</strong> Si la remuneración de diciembre ya se pagó, el bono puede llegar en una planilla suplementaria. ${ext('https://asemuch.cl/destacamos/asemuch-destaca-aprobacion-del-reajuste-del-sector-publico-y-logro-historico-para-funcionarios-municipales', 'ASEMUCH')}, la asociación de funcionarios municipales, ve posible pagar así durante diciembre.</li>
 </ol>
-<p>Si la ley no alcanza a publicarse en diciembre, el pago queda para después. Las dos leyes de reajuste anteriores también salieron pasado el fin de año: la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1209939', 'Ley 21.724')}, el 3 de enero de 2025, y la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1221118', 'Ley 21.806')}, el 5 de febrero de 2026.</p>
+<p>Si la publicación se atrasa, el pago también. Las dos leyes de reajuste anteriores salieron pasado el fin de año: la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1209939', 'Ley 21.724')}, el 3 de enero de 2025, y la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1221118', 'Ley 21.806')}, el 5 de febrero de 2026.</p>
+
+<h2>¿Ya salió en el Diario Oficial la ley de reajuste 2027?</h2>
+<p>Al 24 de diciembre de 2026 no aparecía entre las últimas leyes publicadas que muestra ${ext('https://www.bcn.cl/leychile/', 'Ley Chile')}, el sitio de la Biblioteca del Congreso Nacional. Puedes revisarlo tú en el ${ext('https://www.diariooficial.interior.gob.cl/edicionelectronica/', 'Diario Oficial')}: la ley aparecerá en la sección Normas Generales, del Ministerio de Hacienda.</p>
 
 <h2>De dónde salen estos montos</h2>
 <p>Cada fin de año, el Gobierno y las organizaciones de trabajadores del Estado negocian el reajuste general de remuneraciones del sector público. En 2026 la negociación terminó el 27 de noviembre con un protocolo firmado con la Mesa del Sector Público, que agrupa a la CUT y a las principales asociaciones de funcionarios. El proyecto que lo traduce en ley ingresó al Congreso el 1 de diciembre. Aquí explicamos qué contiene, cuánto sube un sueldo y cuándo corresponde cada beneficio.</p>
@@ -550,27 +560,31 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
 <p>Quienes reciben asignación de zona tienen una regla adicional: las líneas de corte de los bonos se incrementan en <strong>$54.825</strong>. Un funcionario de zona extrema con líquido de $1.050.000 en noviembre, por ejemplo, queda bajo la línea ajustada de $1.062.186 y recibe el monto mayor.</p>
 
 <h2>Aguinaldos y bonos del calendario 2027</h2>
-<p>El mismo proyecto fija los aguinaldos y bonos que se pagarán durante el próximo año. Los montos del bono escolar y del bono de vacaciones se reajustan 4,6%, tanto en sus valores como en sus líneas de corte.</p>
+<p>La misma ley fija los aguinaldos y bonos que se pagarán durante el próximo año. Los montos del bono escolar y del bono de vacaciones se reajustan 4,6%, tanto en sus valores como en sus líneas de corte.</p>
 <div class="table-responsive"><table><thead><tr><th>Beneficio</th><th>Monto mayor</th><th>Monto menor</th><th>Cuándo se paga</th></tr></thead><tbody>
-<tr><td>Aguinaldo de Navidad 2026</td><td>$74.481</td><td>$39.399</td><td>Diciembre de 2026, cuando sea ley</td></tr>
+<tr><td>Aguinaldo de Navidad 2026</td><td>$74.481</td><td>$39.399</td><td>Diciembre de 2026, cuando se publique la ley</td></tr>
 <tr><td>Bono de vacaciones</td><td>$118.109</td><td>$59.054</td><td>Enero de 2027</td></tr>
 <tr><td>Bono escolar (por hijo)</td><td>$93.266</td><td>—</td><td>Dos cuotas de $46.633, en marzo y junio</td></tr>
 <tr><td>Bonificación adicional de escolaridad</td><td>$39.399</td><td>—</td><td>Junto al bono escolar</td></tr>
 <tr><td>Aguinaldo de Fiestas Patrias 2027</td><td>$95.899</td><td>$66.573</td><td>Septiembre de 2027</td></tr>
 </tbody></table></div>
 <p>El monto mayor de los aguinaldos, del bono de vacaciones y de la bonificación adicional corresponde a remuneraciones líquidas de hasta $1.109.276; el menor, a remuneraciones superiores con bruto permanente de hasta $3.673.343. El aporte para servicios de bienestar queda en $178.281 para 2027.</p>
+<h3>Bono de vacaciones 2027 del sector público</h3>
+<p>Es de <strong>$118.109</strong> si tu remuneración líquida de noviembre no pasa de $1.109.276 y de <strong>$59.054</strong> si la supera, con un bruto permanente de hasta $3.673.343. Se paga en enero de 2027.</p>
+
+<h3>Aguinaldo de Navidad mientras no se publique la ley</h3>
 <p>El aguinaldo de Navidad ya existe en la ley: la Ley 21.724 ordena pagarlo en diciembre de cada año. Mientras no se publique la nueva ley, sus montos son <strong>$71.206</strong> o <strong>$37.666</strong>, con una línea de corte de $1.060.493 líquidos. Lo explicamos en el artículo sobre el <a href="/blog/aguinaldo-navidad-2026-sector-publico">aguinaldo de Navidad 2026 del sector público</a>. Puedes revisar en detalle cómo se calcula el aguinaldo con la <a href="/calculadoras/calculadora-aguinaldo">calculadora de aguinaldo</a>.</p>
 
-<h2>Qué falta resolver en la comisión mixta</h2>
-<p>El Senado aprobó el proyecto el 16 de diciembre con varios cambios. El 21 de diciembre la Cámara aceptó la mayoría y rechazó los que se refieren a estas materias:</p>
+<h2>Qué cambió en la comisión mixta</h2>
+<p>El reajuste, los aguinaldos, los bonos y las líneas de corte no se modificaron. El 22 de diciembre ambas cámaras aprobaron estos acuerdos sobre las demás materias:</p>
 <ul>
-<li><strong>Ingreso Familiar de Emergencia (IFE) para cesantes:</strong> el Senado eliminó los dos que había aprobado la Cámara.</li>
-<li><strong>Asistentes de la educación:</strong> la norma sobre la dotación máxima en los Servicios Locales de Educación Pública.</li>
-<li><strong>TVN:</strong> el aporte de capital a la empresa.</li>
-<li><strong>Ferias libres:</strong> la fecha en que parte su régimen tributario especial.</li>
+<li><strong>Bono por hijo:</strong> $50.000 por cada menor de hasta 16 años en hogares del 80% más vulnerable, o $100.000 si hubo cesantía. No es solo para funcionarios: revisa los requisitos del <a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez 2027</a>.</li>
+<li><strong>Ingreso Familiar de Emergencia (IFE) para cesantes:</strong> quedó fuera de la ley.</li>
+<li><strong>Asistentes de la educación:</strong> los Servicios Locales de Educación Pública podrán sumar hasta 1.906 cupos en total durante 2027.</li>
+<li><strong>TVN:</strong> el aporte de capital baja a un máximo de US$12 millones.</li>
 </ul>
-<p>El reajuste, los aguinaldos, los bonos y las líneas de corte no están en discusión. Lo que se atrasa es el calendario: cada semana de tramitación retrasa la publicación, y la diferencia del reajuste de diciembre tendrá que pagarse de forma retroactiva. Esa diferencia es imponible y tributable como cualquier remuneración, a diferencia del bono de término de conflicto, que llega libre de descuentos.</p>
-<p>El proyecto también extiende por un año las normas que permiten el teletrabajo en los servicios públicos, otra demanda de las asociaciones de funcionarios.</p>
+<p>La diferencia del reajuste de diciembre que se pague de forma retroactiva es imponible y tributable como cualquier remuneración. El bono de término de conflicto llega libre de descuentos.</p>
+<p>La ley también extiende por un año las normas que permiten el teletrabajo en los servicios públicos, otra demanda de las asociaciones de funcionarios.</p>
 
 <h2>Quiénes reciben el reajuste</h2>
 <p>El reajuste general alcanza a los trabajadores de los servicios públicos, de planta y a contrata, y por la vía de sus propias leyes se extiende en general a otros sectores del Estado, como municipalidades, atención primaria de salud y educación pública. Las personas contratadas a honorarios no lo reciben de forma automática: su pago depende de lo que diga cada convenio, así que conviene revisarlo con el servicio contratante.</p>
