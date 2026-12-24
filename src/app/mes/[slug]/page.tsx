@@ -131,13 +131,13 @@ export default async function MesPage({ params }: Props) {
   const n = data.feriados.length;
   const feriadosTexto =
     n > 0
-      ? `${n} feriado${n === 1 ? '' : 's'} legal${n === 1 ? '' : 'es'}`
+      ? `hay ${n} feriado${n === 1 ? '' : 's'} legal${n === 1 ? '' : 'es'}`
       : data.feriadosPendientes.length > 0
-        ? 'feriados por confirmar'
-        : 'ningún feriado nacional';
+        ? 'hay feriados por confirmar'
+        : 'no hay feriados nacionales';
   const resumenMes = data.utm
-    ? `En ${data.nombre} de ${data.year} la UTM oficial del SII es ${formatCLP(data.utm)}${ufResumenTexto}, hay ${feriadosTexto} y rige retención de boletas de ${tasaHonorariosLabel}.`
-    : `En ${data.nombre} de ${data.year} hay ${feriadosTexto} en Chile, la retención de boletas de honorarios es de ${tasaHonorariosLabel} (Ley 21.133) y corren los vencimientos tributarios del SII. La UF y la UTM del mes se incorporan automáticamente al ser publicadas por el Banco Central y el SII.`;
+    ? `En ${data.nombre} de ${data.year} la UTM oficial del SII es ${formatCLP(data.utm)}${ufResumenTexto}, ${feriadosTexto} y rige retención de boletas de ${tasaHonorariosLabel}.`
+    : `En ${data.nombre} de ${data.year} ${feriadosTexto} en Chile, la retención de boletas de honorarios es de ${tasaHonorariosLabel} (Ley 21.133) y corren los vencimientos tributarios del SII. La UF y la UTM del mes se incorporan automáticamente al ser publicadas por el Banco Central y el SII.`;
 
   const schemas = [
     webPageSchema({
