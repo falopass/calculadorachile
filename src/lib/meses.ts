@@ -80,12 +80,24 @@ export interface UfCoberturaMes {
   fuente: { label: string; url: string };
 }
 
+export interface UtmProxima {
+  /** Día en que el INE informa el IPC que la reajusta (YYYY-MM-DD). */
+  fecha: string;
+  /** UTM del mes anterior, la última publicada. */
+  previa: number;
+  previaNombre: string;
+  /** Mes del IPC que la reajusta (dos meses antes). */
+  ipcNombre: string;
+}
+
 export interface MesData extends MesRef {
   ufDias: { fecha: string; valor: number }[];
   ufResumen?: { fecha: string; valor: number };
   ufCobertura?: UfCoberturaMes;
   utm?: number;
   uta?: number;
+  /** Solo en el primer mes sin UTM publicada: cuándo sale y desde qué valor se reajusta. */
+  utmProxima?: UtmProxima;
   /** Tasa legal de retención de boletas de honorarios vigente ese año (Ley 21.133). */
   retencionHonorarios: number;
   sueldoMinimo?: {
@@ -152,6 +164,24 @@ export function siguienteDiaHabil(
     if (dow !== 0 && dow !== 6 && !feriados.has(out)) return out;
     out = addDaysISO(out, 1);
   }
+}
+
+/** Mes calendario a `delta` meses de distancia (delta puede ser negativo). */
+export function mesRelativo(year: number, month: number, delta: number) {
+  const i = year * 12 + (month - 1) + delta;
+  return { year: Math.floor(i / 12), month: (i % 12) + 1 };
+}
+
+/**
+ * Fecha del IPC que fija la UTM de un mes: el INE lo informa el día 8 del mes
+ * anterior o, si no es hábil, el día hábil inmediatamente anterior. El SII
+ * actualiza su tabla de UTM con ese dato (la de enero de 2027, el mismo día).
+ */
+export function fechaIpcDeUtm(year: number, month: number): string {
+  const previo = mesRelativo(year, month, -1);
+  let fecha = iso(previo.year, previo.month, 8);
+  while (siguienteDiaHabil(fecha) !== fecha) fecha = addDaysISO(fecha, -1);
+  return fecha;
 }
 
 const FERIADOS_2026_META: Record<string, { nombre: string; irrenunciable?: boolean }> = {
@@ -540,7 +570,8 @@ function coberturaUfMes(
     completa,
     pendienteDesde: completa ? undefined : addDaysISO(hasta, 1),
     finMes,
-    fuente: FUENTES_UF_SII[prefix] ?? fuenteUfSiiAnio(year),
+    // La circular cubre solo hasta el día 9; el mes completo está en la tabla anual.
+    fuente: (completa ? undefined : FUENTES_UF_SII[prefix]) ?? fuenteUfSiiAnio(year),
   };
 }
 
@@ -549,6 +580,7 @@ function pendientesDelMes(
   month: number,
   faltan: { uf: boolean; utm: boolean; sueldoMinimo: boolean },
   ufCobertura?: UfCoberturaMes,
+  utmProxima?: UtmProxima,
 ): string[] {
   const out: string[] = [];
   if (faltan.uf)
@@ -561,7 +593,9 @@ function pendientesDelMes(
     );
   if (faltan.utm)
     out.push(
-      'UTM mensual: el SII la publica mensualmente en función del IPC; se agregará apenas exista valor oficial.',
+      utmProxima
+        ? `UTM de ${MESES_NOMBRES[month - 1]}: sale cerca del ${fechaLarga(utmProxima.fecha)} de ${utmProxima.fecha.slice(0, 4)}, con el IPC de ${utmProxima.ipcNombre}; se agregará al publicarla el SII.`
+        : 'UTM mensual: el SII la publica mensualmente en función del IPC; se agregará apenas exista valor oficial.',
     );
   if (faltan.sueldoMinimo)
     out.push(
@@ -594,9 +628,22 @@ const UTM_MENSUAL_ARCHIVO = utmMensual as {
 };
 const UTM_MENSUALES = UTM_MENSUAL_ARCHIVO.series;
 
-function utmDelMes(year: number, month: number): number | undefined {
+/** UTM publicada por el SII para un mes; undefined si todavía no sale. */
+export function utmDelMes(year: number, month: number): number | undefined {
   if (year === 2026) return UTM_SII_2026[month];
   return UTM_MENSUALES?.[String(year)]?.[String(month)];
+}
+
+function utmProximaDe(year: number, month: number): UtmProxima | undefined {
+  const previo = mesRelativo(year, month, -1);
+  const previa = utmDelMes(previo.year, previo.month);
+  if (!previa || utmDelMes(year, month)) return undefined;
+  return {
+    fecha: fechaIpcDeUtm(year, month),
+    previa,
+    previaNombre: MESES_NOMBRES[previo.month - 1],
+    ipcNombre: MESES_NOMBRES[mesRelativo(year, month, -2).month - 1],
+  };
 }
 
 function retencionHonorariosAnio(year: number): number {
@@ -643,6 +690,7 @@ export function getMesData(ref: MesRef): MesData {
   const ufArchivo = UF_SERIES[ref.year];
   const ufDias = (ufArchivo?.serie ?? []).filter((d) => d.fecha.startsWith(prefix));
   const utm = utmDelMes(ref.year, ref.month);
+  const utmProxima = utmProximaDe(ref.year, ref.month);
   const sueldo = sueldoMinimoMes(ref.year, ref.month);
   const lastUf = ufDias.at(-1);
   const ufCobertura = coberturaUfMes(ref.year, ref.month, ufDias);
@@ -657,6 +705,7 @@ export function getMesData(ref: MesRef): MesData {
     ufCobertura,
     utm,
     uta: utm ? utm * 12 : undefined,
+    utmProxima,
     retencionHonorarios: retencionHonorariosAnio(ref.year),
     sueldoMinimo: sueldo,
     sueldoMinimoPendiente:
@@ -676,6 +725,7 @@ export function getMesData(ref: MesRef): MesData {
         sueldoMinimo: !sueldo,
       },
       ufCobertura,
+      utmProxima,
     ),
     updatedAt,
   };
@@ -730,6 +780,11 @@ export function tituloSeoMes(data: MesData): string {
   if (data.utm) {
     return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)}, UF y feriados en Chile`;
   }
+  if (data.utmProxima) {
+    // Search Console 2026-12: antes de publicarse la UTM, el mes siguiente se
+    // busca por «feriados» y «calendario» («calendario febrero 2027 chile»).
+    return `${tituloMes(data)}: feriados, calendario, UTM y UF en Chile`;
+  }
   if (data.year === 2027 && TITULO_SEO_2027[data.month]) {
     return TITULO_SEO_2027[data.month]!;
   }
@@ -755,6 +810,16 @@ export function descripcionMes(data: MesData): string {
   }
   if (data.utm) {
     return `UTM ${data.nombre} ${data.year}: ${formatCLP(data.utm)} (SII), ${feriadosText} y vencimientos tributarios en Chile. Calcula UF y UTM a pesos.`;
+  }
+  if (data.utmProxima) {
+    const n = data.feriados.length;
+    const feriadosProximo =
+      n > 0
+        ? `${n} feriado${n === 1 ? '' : 's'} legal${n === 1 ? '' : 'es'}`
+        : data.feriadosPendientes.length > 0
+          ? 'feriados por confirmar'
+          : 'sin feriados nacionales';
+    return `${tituloMes(data)} en Chile: ${feriadosProximo}. La UTM sale cerca del ${fechaLarga(data.utmProxima.fecha)}; la de ${data.utmProxima.previaNombre} es ${formatCLP(data.utmProxima.previa)}. Calendario, UF, boletas y plazos F29.`;
   }
   const hito = data.year === 2027 ? (HITO_DESC_2027[data.month] ?? '') : '';
   const feriadosCorto =

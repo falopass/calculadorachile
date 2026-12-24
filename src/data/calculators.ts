@@ -1862,8 +1862,13 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'conversiones',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-09',
+    lastReviewed: '2026-12-24',
     sources: [
+      {
+        name: 'SII — Valores UTM y UTA 2027',
+        url: 'https://www.sii.cl/valores_y_fechas/utm/utm2027.htm',
+        note: 'UTM de enero de 2027, ya publicada',
+      },
       {
         name: 'SII — Valores UTM y UTA 2026',
         url: 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm',
