@@ -128,9 +128,16 @@ export default async function MesPage({ params }: Props) {
       : data.ufResumen
         ? `, la UF registrada al ${fechaLarga(data.ufResumen.fecha)} es ${formatCLP2(data.ufResumen.valor)}`
         : '';
+  const n = data.feriados.length;
+  const feriadosTexto =
+    n > 0
+      ? `${n} feriado${n === 1 ? '' : 's'} legal${n === 1 ? '' : 'es'}`
+      : data.feriadosPendientes.length > 0
+        ? 'feriados por confirmar'
+        : 'ningún feriado nacional';
   const resumenMes = data.utm
-    ? `En ${data.nombre} de ${data.year} la UTM oficial del SII es ${formatCLP(data.utm)}${ufResumenTexto}, hay ${data.feriados.length} feriado(s) legal(es) confirmado(s) y rige retención de boletas de ${tasaHonorariosLabel}.`
-    : `${tituloMes(data)} en Chile incluye ${data.feriados.length} feriado(s) legal(es) confirmado(s), retención de boletas de honorarios de ${tasaHonorariosLabel} (Ley 21.133) y vencimientos tributarios del SII. La UF y la UTM del mes se incorporan automáticamente al ser publicadas por el Banco Central y el SII.`;
+    ? `En ${data.nombre} de ${data.year} la UTM oficial del SII es ${formatCLP(data.utm)}${ufResumenTexto}, hay ${feriadosTexto} y rige retención de boletas de ${tasaHonorariosLabel}.`
+    : `En ${data.nombre} de ${data.year} hay ${feriadosTexto} en Chile, la retención de boletas de honorarios es de ${tasaHonorariosLabel} (Ley 21.133) y corren los vencimientos tributarios del SII. La UF y la UTM del mes se incorporan automáticamente al ser publicadas por el Banco Central y el SII.`;
 
   const schemas = [
     webPageSchema({
@@ -518,12 +525,12 @@ export default async function MesPage({ params }: Props) {
         </div>
 
         <div className="mx-auto mt-10 grid max-w-6xl gap-8 lg:grid-cols-12">
-          <section className="lg:col-span-7">
+          <section className="min-w-0 lg:col-span-7">
             <h2 className="text-2xl font-bold">
               Calendario de {data.nombre} de {data.year}
             </h2>
             <div className="mt-4 overflow-x-auto rounded-2xl border bg-[var(--surface)] p-3">
-              <table className="w-full min-w-[560px] border-separate border-spacing-1 text-center text-sm">
+              <table className="w-full table-fixed border-separate border-spacing-1 text-center text-sm">
                 <thead>
                   <tr>
                     {Array.from({ length: 7 }, (_, i) => (
@@ -539,7 +546,7 @@ export default async function MesPage({ params }: Props) {
                       {week.map((d) => (
                         <td
                           key={d.iso}
-                          className={`rounded-lg p-2 align-top ${d.inMonth ? 'bg-[var(--background)]' : 'text-[var(--foreground-muted)] opacity-45'} ${d.feriado ? 'border border-[var(--accent)] bg-[var(--accent-muted)] font-semibold' : ''}`}
+                          className={`rounded-lg px-0.5 py-2 align-top sm:px-2 ${d.inMonth ? 'bg-[var(--background)]' : 'text-[var(--foreground-muted)] opacity-45'} ${d.feriado ? 'border border-[var(--accent)] bg-[var(--accent-muted)] font-semibold' : ''}`}
                           title={d.feriado}
                         >
                           <span className="block text-sm">{d.day}</span>
