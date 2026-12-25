@@ -17,6 +17,7 @@ import {
   SEGURO_CESANTIA_BENEFICIOS,
   SALUD,
   TOPE_IMPOSITIVO,
+  UTM,
 } from '@/lib/values/constants';
 import { formatCLP, formatCLP2, formatUF } from '@/lib/formatters';
 import { calculators } from '../calculators';
@@ -98,6 +99,7 @@ const IDS = [
   'credito-cae',
   'patente-comercial',
   'sueldo-part-time',
+  'sueldo-docente',
   'factor-hora-extra',
   'tope-imponible-90-uf',
   'sueldo-casa-particular',
@@ -548,7 +550,7 @@ describe('getQuickAnswer', () => {
         },
         {
           text: 'SII — Impuesto único de segunda categoría',
-          href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+          href: `https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto${UTM.fecha_actualizacion.slice(0, 4)}.htm`,
         },
         { text: 'Metodología', href: '/metodologia' },
         { text: 'Reportar una corrección', href: '/metodologia#reportar-correccion' },

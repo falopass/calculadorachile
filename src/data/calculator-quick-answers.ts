@@ -24,6 +24,7 @@ import {
 } from '@/lib/seo/live-value-title';
 import {
   INGRESO_MINIMO,
+  getIngresoMinimoVigente,
   JORNADA_LEGAL,
   getTramoJornadaLegal,
   getProximoCambioJornada,
@@ -32,6 +33,7 @@ import {
   CONTRIBUCIONES_BIENES_RAICES,
   TOPE_IMPOSITIVO,
   UTM,
+  VERIFICACION_VALORES,
   INDEMNIZACION,
   SEGURO_CESANTIA_BENEFICIOS,
   AGUINALDO_2026,
@@ -84,12 +86,14 @@ import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { calculateUTMCLP } from '@/lib/calculations/utm-clp';
 import { calculateUFCLP } from '@/lib/calculations/uf-clp';
 import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
+import { VMHC_2026 } from '@/lib/calculations/sueldo-docente';
 import {
   calculateDivisaViajeClp,
   isDivisaViajePresentableComoHoy,
 } from '@/lib/calculations/divisa-viaje-clp';
 import { isPesoArgentinoPresentableComoHoy } from '@/lib/calculations/peso-argentino-clp';
 import { calculateFactorHoraExtra } from '@/lib/calculations/factor-hora-extra';
+import { REAJUSTE } from '@/lib/q1-2027/reajuste-sector-publico';
 import { calculateTopeImponible } from '@/lib/calculations/tope-imponible-90-uf';
 import { calculateSueldoCasaParticular } from '@/lib/calculations/sueldo-casa-particular';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
@@ -107,10 +111,12 @@ import {
 } from '@/lib/calculations/porcentaje';
 import { calculatePromedioNotas } from '@/lib/calculations/promedio-notas';
 import {
+  ANIO_PEAJES_VIAJE,
   BENCINA_REFERENCIA,
   calculateCostoViaje,
   FUENTE_MOP_PEAJES,
   RUTAS_VIAJE_PRESET,
+  type RutaPresetId,
 } from '@/lib/calculations/costo-viaje';
 import {
   calculateCostoTag,
@@ -284,7 +290,14 @@ function withLinks(parts: QuickAnswerPart[]): Pick<QuickAnswer, 'lead' | 'leadPa
   };
 }
 
-const SII_UTM_URL = 'https://www.sii.cl/valores_y_fechas/utm/utm2026.htm';
+const tablaUtmSii = (anio?: number) =>
+  anio ? `https://www.sii.cl/valores_y_fechas/utm/utm${anio}.htm` : VERIFICACION_VALORES.utm.fuente;
+
+function tablaImpuestoSii(ctx: QuickAnswerContext) {
+  const fecha = ctx.utmFresca?.date ?? ctx.utmFecha;
+  const anio = fecha?.match(/^([0-9]{4})-/)?.[1] ?? UTM.fecha_actualizacion.slice(0, 4);
+  return `https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto${anio}.htm`;
+}
 const BCN_CODIGO_TRABAJO_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=207436';
 const DT_ORD_596_URL = 'https://dt.gob.cl/legislacion/1624/w3-article-124097.html';
 const BCCH_INDICADORES_URL =
@@ -313,7 +326,6 @@ function respuestaDivisa(
 const BCCH_UF_METODOLOGIA_URL =
   'https://si3.bcentral.cl/estadisticas/Principal1/Metodologias/EMF/UF.pdf';
 const BCCH_UF_SERIE_URL = 'https://si3.bcentral.cl/Indicadoressiete/secure/Serie.aspx?gcode=UF';
-const SII_UF_URL = 'https://www.sii.cl/valores_y_fechas/uf/uf2026.htm';
 /** Montos de la tabla UF a pesos (E-018: búsquedas "N uf a pesos" en GSC). */
 const UF_MONTOS_TABLA = [
   1, 10, 24, 30, 50, 80, 90, 100, 200, 400, 500, 1_000, 1_100, 1_200, 2_000, 2_500, 3_000, 5_000,
@@ -324,6 +336,12 @@ const DT_IMM_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html';
 const BCN_LEY_21830_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1225354';
 /** Vigencia del IMM fijado por la Ley 21.830 (E-014). */
 const IMM_LEY_21830_DESDE = '2026-05-01';
+/** Aviso mientras falte en `CALENDARIO_INGRESO_MINIMO` el monto de 2027 (Ley 21.830, art. 6). */
+const avisoIngresoMinimo2027 = () =>
+  INGRESO_MINIMO.vigente_desde === IMM_LEY_21830_DESDE
+    ? ' El ingreso mínimo de 2027 se fija por decreto a más tardar el 15 de enero; hasta entonces, este es el último monto oficial.'
+    : '';
+const DT_HORA_DOCENTE_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-61527.html';
 const DT_FERIADO_PROPORCIONAL_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60200.html';
 const DT_FERIADO_PROGRESIVO_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60194.html';
 const DT_ORD_826_URL = 'https://www.dt.gob.cl/legislacion/1624/w3-article-94453.html';
@@ -332,7 +350,7 @@ const DT_BASE_INDEMNIZACION_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-
 const DT_TOPE_UF_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60604.html';
 const DT_AVISO_PREVIO_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60531.html';
 const DT_ORD_296_URL = 'https://www.dt.gob.cl/legislacion/1624/w3-article-114437.html';
-const DT_PART_TIME_URL = 'https://www.dt.gob.cl/portal/1626/w3-article-60136.html';
+const DT_PART_TIME_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60136.html';
 const DT_JORNADA_PARCIAL_URL = 'https://www.dt.gob.cl/portal/1628/w3-article-60756.html';
 const DT_LICENCIA_CARENCIA_URL = 'https://www.dt.gob.cl/consultas/1613/w3-article-95277.html';
 const SUSESO_SIL_URL = 'https://www.suseso.gob.cl/606/w3-article-19931.html';
@@ -360,7 +378,7 @@ export function buildUTMLeadParts(
   if (!utmFresca || !parts) {
     return [
       'Una UTM vale el monto que fija el ',
-      { text: 'SII', href: SII_UTM_URL },
+      { text: 'SII', href: tablaUtmSii() },
       ' para cada mes y rige del primer al último día de ese mes. Se reajusta cada mes según el IPC, y 12 UTM forman 1 UTA.',
     ];
   }
@@ -369,7 +387,7 @@ export function buildUTMLeadParts(
   const uta = calculateUTMCLP({ monto: 12, direccion: 'utm-a-clp', valorUTM: utmFresca.value });
   return [
     `Una UTM vale ${formatCLP(utmFresca.value)} en ${mes} de ${parts.year}: es el valor que fija el `,
-    { text: 'SII', href: SII_UTM_URL },
+    { text: 'SII', href: tablaUtmSii(parts.year) },
     ` y rige del 1 al ${ultimoDia} de ${mes}. Se reajusta cada mes según el IPC, y 12 UTM forman 1 UTA (${formatCLP(Math.round(uta.montoConvertido))}).`,
   ];
 }
@@ -535,7 +553,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           headers: ['Monto ingresado', 'IVA', 'Total'],
           rows,
           reviewNote:
-            'Montos generados con calculateIVA y IVA.tasa = 19%. Revisión editorial: 3 de diciembre de 2026.',
+            'Montos generados con calculateIVA y IVA.tasa = 19%. Revisión editorial: 22 de diciembre de 2026.',
           sources: fuentesIVA,
         },
       };
@@ -649,8 +667,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'renta-liquida': {
-      const SII_IUSC_URL =
-        'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm';
+      const SII_IUSC_URL = tablaImpuestoSii(ctx);
       const BCN_LIR_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=6368';
       const fuentesRLI: QuickAnswerLink[] = [
         { text: 'SII — Impuesto único de segunda categoría', href: SII_IUSC_URL },
@@ -766,24 +783,31 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     }
 
     case 'credito-automotriz': {
-      const base = {
-        valorVehiculo: 15_000_000,
-        pie: 3_000_000,
-        tasaAnual: 12,
-      };
-      const rows = [36, 48, 60].map((plazoMeses) => {
-        const r = calculateCreditoAutomotriz({ ...base, plazoMeses });
-        return [
-          `${plazoMeses} meses`,
-          formatCLP(r.dividendoMensual),
-          formatCLP(r.totalIntereses),
-          formatCLP(r.totalPago + r.pie),
-        ];
-      });
+      const valorVehiculo = 15_000_000;
+      const simular = (piePct: number, plazoMeses: number) =>
+        calculateCreditoAutomotriz({
+          valorVehiculo,
+          pie: (valorVehiculo * piePct) / 100,
+          tasaAnual: 12,
+          plazoMeses,
+        });
+      const rows = [10, 20, 30].flatMap((piePct) =>
+        [36, 48, 60].map((plazoMeses) => {
+          const r = simular(piePct, plazoMeses);
+          return [
+            `${piePct}% (${formatCLP(r.pie)})`,
+            `${plazoMeses} meses`,
+            formatCLP(r.dividendoMensual),
+            formatCLP(r.totalIntereses),
+            formatCLP(r.totalPago + r.pie),
+          ];
+        }),
+      );
+      const base = simular(20, 48);
       return {
         h1: 'Simulador de crédito automotriz: cuota mensual y costo total',
         ...withLinks([
-          'La cuota se calcula con amortización francesa sobre el monto financiado (valor del vehículo menos el pie). La CAE que muestra esta página es una aproximación educativa: la CAE legal aparece en la hoja de resumen del crédito (',
+          `Un auto de ${formatCLP(valorVehiculo)} con 20% de pie, a 48 meses y 12% anual, queda en una cuota de ${formatCLP(base.dividendoMensual)} y ${formatCLP(base.totalIntereses)} de intereses, sin seguros ni gastos. Ingresa tu precio, pie, plazo y la tasa de tu cotización para ver tu cuota. La CAE de esta página es una aproximación: la legal aparece en la hoja de resumen del crédito (`,
           { text: 'SERNAC', href: FUENTE_SERNAC_CAE },
           '). Antes de comprar un auto usado, estima también la ',
           { text: 'transferencia vehicular', href: '/calculadoras/calculadora-transferencia-auto-usado' },
@@ -792,9 +816,10 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           '.',
         ]),
         example: {
+          title: 'Cuota de un auto de $15.000.000 según pie y plazo',
           caption:
-            'Vehículo de $15.000.000, pie de $3.000.000 (20%), tasa anual nominal de 12%, sin seguro vehicular. La tasa real depende de la cotización.',
-          headers: ['Plazo', 'Cuota mensual', 'Intereses totales', 'Costo total (pie + cuotas)'],
+            'Tasa anual nominal de 12% a modo de ejemplo, sin seguros ni gastos. La tasa real depende de tu cotización.',
+          headers: ['Pie', 'Plazo', 'Cuota mensual', 'Intereses totales', 'Costo total (pie + cuotas)'],
           rows,
         },
       };
@@ -1025,6 +1050,13 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             ],
           },
           {
+            question: '¿Cuánto vale un día progresivo?',
+            answer: `Como referencia, lo mismo que un día de feriado: tu sueldo mensual dividido por 30. Con ${formatCLP(900_000)} brutos son ${formatCLP(e.valorDiaFeriado)} por día. Se toma como descanso; el exceso sobre el feriado básico se puede negociar con el empleador y, si termina el contrato, se paga en el finiquito.`,
+            sources: [
+              { text: 'Código del Trabajo, arts. 68 y 73', href: BCN_CODIGO_TRABAJO_URL },
+            ],
+          },
+          {
             question: '¿Los años con otros empleadores cuentan?',
             answer:
               'Sí, pero solo para completar los 10 años de base y hasta ese tope; se acreditan con cotizaciones previsionales. Los días progresivos se generan únicamente con períodos de 3 años nuevos en el empleador actual, según la interpretación de la Dirección del Trabajo.',
@@ -1109,6 +1141,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
     case 'gratificacion-legal': {
       // E-014: todas las cifras salen de topeGratificacion() (constantes).
       const t = topeGratificacion();
+      const tope2026 = topeGratificacion(
+        getIngresoMinimoVigente(new Date('2026-12-31T12:00:00-03:00')).mensual,
+      );
       const sueldos = [INGRESO_MINIMO.mensual, 800_000, t.umbral, 1_500_000];
       const rows = sueldos.map((sueldoBruto) => {
         const r = calculateGratificacion({
@@ -1144,8 +1179,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
               { text: 'Dirección del Trabajo, ingreso mínimo mensual', href: DT_IMM_URL },
             ],
           },
-          // Solo mientras rija el IMM de la Ley 21.830 (01-05-2026); al cargar
-          // el IMM de 2027 esta respuesta desaparece y hay que redactar otra.
+          // Hasta que se cargue el IMM de 2027 explica el cambio; después responde
+          // el tope de 2026, que se usa en el pago de abril de 2027.
           ...(t.vigenteDesde === IMM_LEY_21830_DESDE
             ? [
                 {
@@ -1160,7 +1195,19 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
                   ],
                 },
               ]
-            : []),
+            : [
+                {
+                  question: '¿Cuál es el tope de la gratificación de 2026?',
+                  answer: `${formatCLP(tope2026.anual)} al año, o ${formatCLP(tope2026.mensual)} al mes. Es el que se usa para la gratificación de 2026, que se paga a más tardar en abril de 2027, porque cuenta el ingreso mínimo vigente al 31 de diciembre de cada año (${formatCLP(tope2026.imm)}). El tope definitivo de 2027 dependerá del ingreso mínimo que rija el 31 de diciembre de 2027.`,
+                  sources: [
+                    {
+                      text: 'Dirección del Trabajo, gratificación legal',
+                      href: DT_GRATIFICACION_URL,
+                    },
+                    { text: 'BCN, Ley 21.830', href: BCN_LEY_21830_URL },
+                  ],
+                },
+              ]),
           {
             question: '¿Si no trabajé el año completo?',
             answer:
@@ -1274,7 +1321,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         },
         {
           text: 'SII — Impuesto único de segunda categoría',
-          href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+          href: tablaImpuestoSii(ctx),
         },
         {
           text: 'AFC — Seguro de cesantía',
@@ -1311,7 +1358,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             sources: [
               {
                 text: 'SII — Impuesto único de segunda categoría',
-                href: 'https://www.sii.cl/valores_y_fechas/impuesto_2da_categoria/impuesto2026.htm',
+                href: tablaImpuestoSii(ctx),
               },
             ],
           },
@@ -1718,9 +1765,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             sources: [
               {
                 text: 'SII, tabla oficial UTM y UTA',
-                href: partsFresca
-                  ? `https://www.sii.cl/valores_y_fechas/utm/utm${partsFresca.year}.htm`
-                  : SII_UTM_URL,
+                href: tablaUtmSii(partsFresca?.year),
               },
               { text: 'Guía UF y UTM en Chile', href: '/guias/uf-utm-indicadores-chile' },
             ],
@@ -1731,9 +1776,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             sources: [
               {
                 text: 'SII, valores UTM y UTA',
-                href: partsFresca
-                  ? `https://www.sii.cl/valores_y_fechas/utm/utm${partsFresca.year}.htm`
-                  : SII_UTM_URL,
+                href: tablaUtmSii(partsFresca?.year),
               },
               { text: 'Calendario UTM por mes', href: '/mes' },
             ],
@@ -1842,7 +1885,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             answer:
               'En la tabla oficial de valores diarios de la UF del Servicio de Impuestos Internos, organizada por año y mes, y en la serie histórica del Banco Central de Chile. Para una escritura, un crédito o un contrato, usa siempre el valor del día exacto de la operación.',
             sources: [
-              { text: 'SII, valores de la UF 2026', href: SII_UF_URL },
+              { text: 'SII, valores de la UF 2027', href: VERIFICACION_VALORES.uf.fuente },
+              { text: 'SII, valores de la UF 2026', href: 'https://www.sii.cl/valores_y_fechas/uf/uf2026.htm' },
               { text: 'Banco Central, serie de la UF', href: BCCH_UF_SERIE_URL },
             ],
           },
@@ -1985,6 +2029,10 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           formatCLP(r.contribucionCuota),
         ];
       });
+      const casa100 = calculateContribuciones({
+        avaluoFiscal: 100_000_000,
+        destino: 'habitacional',
+      });
       const comercial = calculateContribuciones({
         avaluoFiscal: 100_000_000,
         destino: 'comercial',
@@ -1996,7 +2044,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       ]);
       return {
         h1: 'Calculadora de contribuciones: estima tu cuota con el avalúo fiscal',
-        lead: `Las viviendas no pagan contribuciones por los primeros ${formatCLP(P.exencionHabitacional)} de avalúo fiscal (${P.periodoLabel}). Sobre ese monto se aplica ${formatPercentage(P.tasaHabitacionalBaja, 3)} anual hasta un avalúo total de ${formatCLP(P.umbralCambioTasa)} y ${formatPercentage(P.tasaGeneral, 3)} más una sobretasa de ${formatPercentage(P.sobretasaFiscal, 3)} sobre el exceso. El total anual se paga en cuatro cuotas.`,
+        lead: `Una casa con avalúo fiscal de ${formatCLP(casa100.avaluoFiscal)} paga unos ${formatCLP(casa100.contribucionAnual)} de contribuciones al año, en cuatro cuotas de ${formatCLP(casa100.contribucionCuota)}. Las viviendas no pagan por los primeros ${formatCLP(P.exencionHabitacional)} de avalúo (${P.periodoLabel}). Sobre ese monto se aplica ${formatPercentage(P.tasaHabitacionalBaja, 3)} anual hasta un avalúo total de ${formatCLP(P.umbralCambioTasa)} y ${formatPercentage(P.tasaGeneral, 3)} más una sobretasa de ${formatPercentage(P.sobretasaFiscal, 3)} sobre el exceso. El total anual se paga en cuatro cuotas.`,
         example: {
           caption: `Estimación con las reglas SII del ${P.periodoLabel}.`,
           headers: ['Avalúo fiscal', 'Contribución anual', 'Cuota (1 de 4)'],
@@ -2028,6 +2076,12 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         });
         return [formatCLP(c), formatCLP(baja.patenteAnual), formatCLP(alta.patenteAnual)];
       });
+      // La 2.ª cuota se reajusta por el IPC del 1 de junio al 30 de noviembre (art. 29).
+      const ipcSegundaCuota = variacionIpcEntreMeses('2026-05', '2026-11').variacionRedondeadaPct;
+      const fuenteRentas: QuickAnswerLink = {
+        text: 'Ley de Rentas Municipales, arts. 24 y 29',
+        href: 'https://www.bcn.cl/leychile/navegar?idNorma=18967',
+      };
       return {
         h1: 'Patente comercial municipal: cómo se calcula y cuánto pagar',
         ...withLinks([
@@ -2035,6 +2089,26 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           { text: 'IVA de tus ventas', href: '/calculadoras/calculadora-iva' },
           ' se calcula por separado.',
         ]),
+        shortAnswers: [
+          {
+            question: '¿Cuándo se paga la patente comercial en 2027?',
+            answer: `La segunda cuota del período julio 2026–junio 2027 se paga dentro de enero de 2027 y la patente del período siguiente, al contado o su primera cuota, dentro de julio de 2027. El 31 de enero de 2027 cae domingo: paga antes o confirma el último día con tu municipalidad.`,
+            sources: [
+              fuenteRentas,
+              { text: 'Patente comercial 2027: cuota de enero', href: '/blog/patente-comercial-2027-calcular' },
+            ],
+          },
+          {
+            question: '¿Cuánto sube la cuota de enero?',
+            answer: `La segunda cuota se reajusta por el IPC del 1 de junio al 30 de noviembre, que en 2026 acumuló ${formatPercentage(ipcSegundaCuota, 1)}. Si tu patente anual es de $150.000, la mitad son $75.000 y con ese reajuste quedan en unos ${formatCLP(Math.round(750 * (1 + ipcSegundaCuota / 100)) * 100)}. El monto exacto lo informa tu municipalidad.`,
+            sources: [fuenteRentas, { text: 'INE, calculadora del IPC', href: IPC_FUENTE_URL }],
+          },
+          {
+            question: '¿Cuánto es lo mínimo que se paga?',
+            answer: `1 UTM al año (${formatCLP(UTM.valor)}), aunque la tasa sobre tu capital dé menos. Es lo que pagan los capitales pequeños y quienes no están obligados a llevar balance.`,
+            sources: [fuenteRentas],
+          },
+        ],
         example: {
           caption: `Montos anuales con UTM de ${formatCLP(UTM.valor)}; aplican los topes de 1 y 8.000 UTM. La tasa exacta la fija cada municipalidad.`,
           headers: ['Capital propio', 'Anual con 2,5 por mil', 'Anual con 5 por mil'],
@@ -2071,7 +2145,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           { text: 'Dirección del Trabajo', href: DT_PART_TIME_URL },
           '). Para estimar cuánto recibirás después de las cotizaciones, ingresa el bruto en la ',
           { text: 'calculadora de sueldo líquido', href: '/calculadoras/calculadora-sueldo-liquido' },
-          '.',
+          `.${avisoIngresoMinimo2027()}`,
         ]),
         shortAnswers: [
           {
@@ -2101,6 +2175,45 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           caption: `Mínimo legal y valor hora con el ingreso mínimo de ${formatCLP(INGRESO_MINIMO.mensual)}, vigente desde el ${fechaLargaISO(INGRESO_MINIMO.vigente_desde)} (Ley ${INGRESO_MINIMO.ley}). La jornada completa vigente es de ${jornadaVigente.horas} horas desde el ${fechaLargaISO(jornadaVigente.vigenteDesde)}${cambio}. Hasta 30 horas el mínimo es proporcional; desde 31 y hasta ${jornadaVigente.horas - 1} horas corresponde el mínimo íntegro.`,
           headers: ['Jornada semanal', 'Tipo de jornada', 'Mínimo legal mensual', 'Valor hora'],
           rows,
+        },
+      };
+    }
+
+    case 'sueldo-docente': {
+      // GSC 28d al 20-12-2026: «simulador sueldo carrera docente 2026» (82 imp) y
+      // «valor hora docente 2026» (39): el valor hora abre la respuesta.
+      const { basica, media } = VMHC_2026;
+      return {
+        h1: 'Sueldo docente 2027: simulador de Carrera Docente y valor hora',
+        ...withLinks([
+          `La hora docente vale ${formatCLP(basica)} en prebásica, básica y especial, y ${formatCLP(media)} en media, desde el 1 de junio de 2026 (`,
+          { text: 'Dirección del Trabajo', href: DT_HORA_DOCENTE_URL },
+          `). Con 44 horas, el sueldo base es de ${formatCLP(44 * basica)} en básica y ${formatCLP(44 * media)} en media. A eso se suman bienios, tramo, BRP y alumnos prioritarios: ingresa tus datos y el simulador calcula tu líquido.`,
+        ]),
+        shortAnswers: [
+          {
+            question: '¿Cuánto sube la hora docente en 2027?',
+            answer: `Sube en la misma fecha y porcentaje que los sueldos del sector público. La ley que el Congreso despachó el 22 de diciembre de 2026 contempla un ${formatPercentage(REAJUSTE.diciembrePct)} desde diciembre de 2026 y un ${formatPercentage(REAJUSTE.septiembrePct)} base desde septiembre de 2027, más el ajuste por inflación que corresponda. Rige cuando se publique en el Diario Oficial. El simulador usa los valores vigentes.`,
+            sources: [
+              { text: 'Dirección del Trabajo, hora docente', href: DT_HORA_DOCENTE_URL },
+              {
+                text: 'Senado, ley de reajuste del sector público',
+                href: 'https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico',
+              },
+              { text: 'Reajuste del sector público 2027', href: '/reajuste-sector-publico-2027' },
+            ],
+          },
+        ],
+        example: {
+          title: 'Sueldo base docente según horas de contrato',
+          caption:
+            'Remuneración Básica Mínima Nacional: valor de la hora por las horas de contrato. Montos brutos desde el 1 de junio de 2026 (Ley 21.806), sin asignaciones.',
+          headers: ['Horas de contrato', 'Prebásica, básica y especial', 'Media'],
+          rows: [20, 30, 40, 44].map((horas) => [
+            `${horas} horas`,
+            formatCLP(horas * basica),
+            formatCLP(horas * media),
+          ]),
         },
       };
     }
@@ -2303,14 +2416,14 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             ],
           },
         ],
-        // Consulta GSC: "si tengo 3/5/7/8/10/11 días de licencia cuántos me
+        // Consulta GSC: "si tengo 3/5/6/7/8/10/11/15 días de licencia cuántos me
         // pagan". Filas generadas con calculateLicenciaMedica.
         topTable: {
           id: 'tabla-dias-licencia',
           title: 'Tabla de licencia médica: cuántos días te pagan de 1 a 15 días',
           caption:
             'Con 10 días de licencia o menos, los 3 primeros días no se pagan (carencia). Con 11 días o más, se pagan todos desde el día 1. La regla no depende del sueldo; el monto diario sí. Supone una licencia aislada de origen común: continuaciones inmediatas por el mismo diagnóstico se cuentan juntas.',
-          links: [5, 7, 8, 10, 11].map((d) => ({
+          links: [3, 5, 6, 7, 8, 10, 11, 15].map((d) => ({
             text: `si tengo ${d} días de licencia médica, ¿cuántos me pagan?`,
             href: `#licencia-${d}-dias`,
           })),
@@ -2952,39 +3065,49 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
 
     case 'costo-viaje': {
       const rendimientoRef = 12;
-      const precioBencinaRef = BENCINA_REFERENCIA.precio;
-      const rows = Object.values(RUTAS_VIAJE_PRESET).map((ruta) => {
-        const res = calculateCostoViaje({
-          rutaPreset: ruta.id,
+      const viaje = (rutaPreset: RutaPresetId, idaYVuelta: boolean) =>
+        calculateCostoViaje({
+          rutaPreset,
           rendimientoKmL: rendimientoRef,
-          precioCombustible: precioBencinaRef,
-          pasajeros: 1,
-          idaYVuelta: false,
-          horarioPeaje: 'normal',
+          precioCombustible: BENCINA_REFERENCIA.precio,
+          idaYVuelta,
         });
+      const rows = Object.values(RUTAS_VIAJE_PRESET).map((ruta) => {
+        const ida = viaje(ruta.id, false);
         return [
-          ruta.nombre,
-          `${res.distanciaTotal} km`,
-          formatCLP(res.costoPeajes),
-          formatCLP(res.costoCombustible),
-          formatCLP(res.costoTotal),
+          `${ruta.nombre} · ${ruta.anioPeajes}`,
+          `${ida.distanciaTotal} km`,
+          formatCLP(ida.costoPeajes),
+          formatCLP(ida.costoCombustible),
+          formatCLP(ida.costoTotal),
+          formatCLP(viaje(ruta.id, true).costoTotal),
         ];
       });
+      const vina = viaje('santiago-vina', true);
+      const laSerena = viaje('santiago-la-serena', true);
       return {
+        h1: 'Costo de viaje en auto: bencina y peajes, ida y vuelta',
         ...withLinks([
-          'El costo de viajar en auto en Chile suma bencina (distancia ÷ rendimiento × precio por litro) más peajes troncales. Puedes elegir una ruta chilena precargada con distancias y plazas troncales referenciales 2026 del ',
+          `Ir y volver en auto desde Santiago cuesta unos ${formatCLP(vina.costoTotal)} a Viña del Mar y ${formatCLP(laSerena.costoTotal)} a La Serena, sumando bencina y peajes ${ANIO_PEAJES_VIAJE}. Es un auto que rinde ${rendimientoRef} km por litro, con la 93 a ${formatCLP(BENCINA_REFERENCIA.precio)} (`,
+          { text: 'promedio de la CNE', href: '/valor-bencina-hoy' },
+          ` en la Región Metropolitana al ${BENCINA_REFERENCIA.fecha}). Elige una ruta con los peajes del `,
           { text: 'MOP Concesiones', href: FUENTE_MOP_PEAJES },
-          ' o ingresar tus propios kilómetros y peajes; todos los valores son editables y excluyen pórticos urbanos RM. Para revisar tarifas por plaza consulta ',
-          { text: 'peajes en Chile', href: '/peajes-chile' },
-          ' o estima tus pórticos urbanos en la ',
+          ' o ingresa tus kilómetros, y marca «ida y vuelta» para ver el total del viaje y por pasajero. No incluye las autopistas urbanas de Santiago: súmalas con la ',
           { text: 'calculadora de TAG', href: '/calculadoras/calculadora-costo-tag' },
           '.',
         ]),
         example: {
-          title: 'Referencia de viajes en auto desde Santiago (solo ida)',
-          caption: `Cálculo referencial con rendimiento ${rendimientoRef} km/L, bencina 93 a ${formatCLP(precioBencinaRef)}/L (promedio CNE en la Región Metropolitana al ${BENCINA_REFERENCIA.fecha}) y peajes troncales MOP 2026 en horario normal (auto/camioneta).`,
-          headers: ['Ruta', 'Distancia', 'Peajes 2026', 'Combustible', 'Total solo ida'],
+          title: 'Cuánto cuesta viajar en auto desde Santiago: ida e ida y vuelta',
+          caption: `Cálculo referencial con rendimiento de ${rendimientoRef} km/L, bencina 93 a ${formatCLP(BENCINA_REFERENCIA.precio)}/L (promedio CNE en la Región Metropolitana al ${BENCINA_REFERENCIA.fecha}) y peajes troncales en horario normal para auto o camioneta. El año indica el tarifario de cada ruta.`,
+          headers: ['Ruta', 'Km de ida', 'Peajes de ida', 'Bencina de ida', 'Total ida', 'Ida y vuelta'],
           rows,
+          sources: [
+            { text: 'Peajes en Chile por ruta', href: '/peajes-chile' },
+            { text: 'Peajes a Talca', href: '/peajes-chile/santiago-talca' },
+            { text: 'Peajes a Temuco', href: '/peajes-chile/santiago-temuco' },
+            { text: 'Peajes a Pucón', href: '/peajes-chile/santiago-pucon' },
+            { text: 'Peajes a Puerto Montt', href: '/peajes-chile/santiago-puerto-montt' },
+          ],
         },
       };
     }
@@ -3150,9 +3273,14 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           formatCLP(res.totalAPagar),
         ];
       });
+      const ejemplo = calculateTransferenciaAutoUsado({
+        precioCompraventa: 10_000_000,
+        tasacionFiscal: 10_000_000,
+        modalidad: 'registro_civil',
+      });
       return {
         ...withLinks([
-          'Transferir un auto usado en Chile paga un impuesto municipal de ',
+          `Transferir un auto usado de ${formatCLP(10_000_000)} en el Registro Civil cuesta ${formatCLP(ejemplo.totalAPagar)}: ${formatCLP(ejemplo.impuestoTransferencia)} de impuesto y ${formatCLP(arancelesSrcei)} de aranceles. El impuesto municipal es de `,
           `${formatPercentage(IMPUESTO_TRANSFERENCIA_PCT, 1)}`,
           ' (',
           { text: 'DL 3.063 art. 41 N° 7', href: FUENTE_DL_3063 },
@@ -3169,9 +3297,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           ').',
         ]),
         example: {
-          title: 'Costo estimado en Registro Civil (aranceles 2026)',
+          title: 'Costo estimado en Registro Civil (aranceles vigentes)',
           caption: 'Asume precio de compraventa igual o superior a la tasación fiscal SII; en notaría o plataforma digital suma el arancel comercial del servicio.',
-          headers: ['Base imponible', 'Impuesto 1,5%', 'Aranceles SRCeI 2026', 'Total a pagar'],
+          headers: ['Base imponible', 'Impuesto 1,5%', 'Aranceles Registro Civil', 'Total a pagar'],
           rows,
         },
       };
@@ -3490,9 +3618,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           '.',
         ]),
         example: {
-          title: 'Ejemplos de costos de notaría, registros e impuestos en Chile (2026)',
+          title: 'Ejemplos de costos de notaría, registros e impuestos en Chile',
           caption:
-            'Escenarios en Santiago usando referencia real de notarías 2026 (más abajo verás también el arancel oficial máximo Decreto 587 y comparativa por ciudad). Compraventa inmueble exenta de timbres (DL 3.475 art. 24 N° 6); hipoteca paga tope 0,8%; traspaso de auto suma 1,5% + RVM $39.240 + certificados $2.990.',
+            'Escenarios en Santiago con precios publicados por notarías en 2026, los últimos disponibles (más abajo verás también el arancel oficial máximo Decreto 587 y comparativa por ciudad). Compraventa inmueble exenta de timbres (DL 3.475 art. 24 N° 6); hipoteca paga tope 0,8%; traspaso de auto suma 1,5% + RVM $39.240 + certificados $2.990.',
           headers: ['Trámite y valor', 'Notaría (ref.)', 'CBR / Reg. Civil', 'Impuestos / Cert.', 'Total estimado'],
           rows,
         },
@@ -3512,25 +3640,34 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           formatCLP(r.valorHoraExtra),
         ];
       });
+      // GSC 28d al 20-12-2026: «a cuanto esta la hora de trabajo en chile» (320 imp),
+      // «cuanto vale un dia de trabajo en chile» (115): la cifra del mínimo abre la respuesta.
+      const anioImm = INGRESO_MINIMO.vigente_desde.slice(0, 4);
       return {
+        h1: `¿Cuánto vale la hora y el día de trabajo en Chile en ${anioImm}?`,
         anchorId: 'valor-hora-trabajo-chile',
         shortAnswers: [
           {
-            question: '¿Cuánto vale mi hora ordinaria y extra?',
-            answer: `Con el sueldo mínimo de ${rows[0][0]} y jornada de ${jornada} horas, tu día vale ${rows[0][1]}, la hora ordinaria ${rows[0][2]} y la hora extra ${rows[0][3]} (recargo mínimo de ${HORAS_EXTRA.recargo_normal}%). Con ${rows[1][0]} brutos, la hora ordinaria vale ${rows[1][2]} y la extra ${rows[1][3]}.`,
+            question: '¿Cuánto vale un día de trabajo en Chile?',
+            answer: `Con sueldo mensual, el día se obtiene dividiendo el sueldo bruto por 30. Con el sueldo mínimo son ${rows[0][1]}; con ${rows[1][0]} brutos, ${rows[1][1]}, y con ${rows[2][0]}, ${rows[2][1]}.`,
+            sources: [{ text: 'Dirección del Trabajo', href: DT_HE_URL }],
+          },
+          {
+            question: '¿Cuánto vale la hora si gano más que el mínimo?',
+            answer: `Con jornada de ${jornada} horas, un sueldo de ${rows[1][0]} brutos da ${rows[1][2]} por hora ordinaria y ${rows[1][3]} por hora extra. Con ${rows[2][0]}, la hora vale ${rows[2][2]} y la extra ${rows[2][3]}.`,
             sources: [{ text: 'Dirección del Trabajo', href: DT_HE_URL }],
           },
         ],
         ...withLinks([
-          'El valor de tu hora ordinaria depende del sueldo bruto mensual y de la jornada semanal pactada, usando la fórmula de la ',
+          `Con el sueldo mínimo de ${rows[0][0]}, vigente desde el ${fechaLargaISO(INGRESO_MINIMO.vigente_desde)}, y una jornada de ${jornada} horas, la hora de trabajo vale ${rows[0][2]}, el día ${rows[0][1]} y la hora extra ${rows[0][3]}. Son montos brutos. Si ganas otra cifra, ingresa tu sueldo: usamos la fórmula de la `,
           { text: 'Dirección del Trabajo', href: DT_HE_URL },
-          ` (sueldo ÷ 30 × 28 ÷ horas de cuatro semanas), y la hora extra aplica como mínimo un ${HORAS_EXTRA.recargo_normal}% de recargo. Si necesitas el monto tras descuentos legales revisa tu `,
+          ` (sueldo ÷ 30 × 28 ÷ horas de cuatro semanas) y el recargo mínimo de ${HORAS_EXTRA.recargo_normal}% para la hora extra. Para ver el monto tras descuentos legales revisa tu `,
           { text: 'sueldo líquido', href: '/calculadoras/calculadora-sueldo-liquido' },
           ', tu ',
           { text: 'sueldo part time', href: '/calculadoras/calculadora-sueldo-part-time' },
           ' o el total de ',
           { text: 'horas extra', href: '/calculadoras/calculadora-horas-extra' },
-          '.',
+          `.${avisoIngresoMinimo2027()}`,
         ]),
         example: {
           title: `Valor del día y de la hora ordinaria con jornada de ${jornada} horas`,
@@ -3569,14 +3706,22 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           formatCLP(r.nuevoArriendoCLP),
         ];
       });
+      const arriendo500 = calculateReajusteArriendo({
+        arriendoActual: 500_000,
+        arriendoEnUF: false,
+        mesesDesdeUltimoReajuste: 12,
+        mesInicial: mesHace12,
+        mesFinal: IPC_ULTIMO_MES,
+      });
       return {
+        h1: 'Calculadora de reajuste de arriendo por IPC y UF',
         anchorId: 'reajuste-arriendo-ipc-uf-chile',
         ...withLinks([
-          'El reajuste del arriendo en Chile depende de lo pactado en tu contrato (',
-          { text: 'Ley 18.101', href: BCN_LEY_18101_URL },
-          '): si está en pesos con cláusula de IPC, se aplica la variación oficial acumulada del ',
+          `Un arriendo en pesos con reajuste anual por IPC sube ${formatPercentage(arriendo500.variacionIPC, 1)} con el último dato del `,
           { text: 'INE', href: IPC_FUENTE_URL },
-          '; si está pactado en UF, se actualiza con el valor de la UF y no se le suma IPC adicional. También puedes revisar la ',
+          ` (${mesInicialNombre} a ${mesNombre}): ${formatCLP(500_000)} pasan a ${formatCLP(arriendo500.nuevoArriendoCLP)}. Si está pactado en UF, se actualiza con el valor de la UF y no se le suma IPC. El reajuste corresponde solo si está en tu contrato (`,
+          { text: 'Ley 18.101', href: BCN_LEY_18101_URL },
+          '). También puedes revisar la ',
           { text: 'calculadora de IPC', href: '/calculadoras/calculadora-ipc' },
           ' o convertir tu arriendo en el ',
           { text: 'conversor UF a pesos', href: '/calculadoras/calculadora-uf-clp' },

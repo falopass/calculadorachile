@@ -49,11 +49,15 @@ import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIVA } from '@/lib/calculations/iva';
+import { calculateValorHoraTrabajo } from '@/lib/calculations/valor-hora-trabajo';
+import { ANIO_PEAJES_VIAJE } from '@/lib/calculations/costo-viaje';
 import { calculateBoletaHonorarios } from '@/lib/calculations/boleta-honorarios';
 import { IPC_ULTIMO_MES, variacionIpcEntreMeses } from '@/lib/values/ipc-serie';
 import { MESES_ES_CL } from '@/lib/seo/live-value-title';
 
 const TOPE_GRAT = topeGratificacion();
+// Hora y día con el ingreso mínimo vigente: siguen al calendario del IMM.
+const VALOR_HORA_IMM = calculateValorHoraTrabajo({ sueldoBruto: TOPE_GRAT.imm });
 const IMM_MAYO_2026_NUM = getIngresoMinimoVigente(new Date('2026-05-01T12:00:00Z')).mensual;
 const IMM_MAYO_2026 = formatCLP(IMM_MAYO_2026_NUM);
 
@@ -215,7 +219,9 @@ export const seoOverrides: Record<
 
   // título y meta generados: cambian solos cuando se actualice INGRESO_MINIMO
   'calculadora-gratificacion-legal': {
-    seoTitle: `Tope de gratificación legal ${TOPE_GRAT.anio}: ${formatCLP(TOPE_GRAT.mensual)}/mes (4,75 IMM)`,
+    // 2026-12 (GSC 28d: «tope gratificacion 2026» 237 imp, CTR 0 %): el monto queda en la
+    // descripción; el título ofrece el cálculo.
+    seoTitle: `Tope de gratificación legal ${TOPE_GRAT.anio}: calcula tu pago mensual`, // 57
     seoDescription: `Tope de gratificación legal ${TOPE_GRAT.anio}: 4,75 ingresos mínimos al año, ${formatCLP(TOPE_GRAT.anual)} o ${formatCLP(TOPE_GRAT.mensual)} al mes. Calcula el 25% de tu sueldo${TOPE_GRAT.vigenteDesde === '2026-05-01' ? ' y revisa el cambio de 2027' : ''}.`,
     ogDescription: `Gratificación legal ${TOPE_GRAT.anio}: 25% del sueldo con tope de 4,75 IMM (${formatCLP(TOPE_GRAT.mensual)}/mes). Calcula tu monto.`,
   },
@@ -227,9 +233,10 @@ export const seoOverrides: Record<
   },
 
   'calculadora-valor-hora-trabajo': {
-    seoTitle: `Valor hora de trabajo Chile 2026: fórmula DT (${JORNADA_LEGAL.actual} horas)`,
-    seoDescription:
-      'Calcula el valor de tu hora ordinaria, tu día (sueldo ÷ 30) y la hora extra (+50%) desde tu sueldo mensual con la fórmula DT para 40, 42, 44 o 45 horas.',
+    // 2026-12 (GSC 28d: «a cuanto esta la hora de trabajo en chile» 320 imp, «cuanto vale un
+    // dia de trabajo en chile» 115, 0 clics): la pregunta va en el título con el año del IMM.
+    seoTitle: `¿Cuánto vale la hora y el día de trabajo en Chile? ${TOPE_GRAT.anio}`, // 55
+    seoDescription: `Con el sueldo mínimo, la hora vale ${formatCLP(VALOR_HORA_IMM.valorHora)} y el día ${formatCLP(VALOR_HORA_IMM.valorDia)} (${JORNADA_LEGAL.actual} horas). Ingresa tu sueldo y calcula tu hora, tu día y la hora extra con la fórmula DT.`,
     ogDescription:
       'Calcula el valor de tu hora ordinaria, día trabajado y hora extra con la fórmula oficial de la DT.',
   },
@@ -255,7 +262,7 @@ export const seoOverrides: Record<
   'calculadora-iva': {
     // Bonus CTR 2026-12 (Bing 28d: «calculadora iva» 3.001 imp, «calcular iva» 2.753,
     // «sacar iva» 270 con CTR 8,9 %): «sacar» y «Chile» al frente.
-    seoTitle: 'Calculadora IVA Chile 2026: sacar, agregar o quitar 19%', // 55
+    seoTitle: 'Calculadora IVA Chile 2027: sacar, agregar o quitar 19%', // 55
     seoDescription: `Calcula el IVA ${IVA_100_NETO.tasaPct}% en Chile gratis: agrega IVA (neto × 1,19), quita IVA (bruto ÷ 1,19) o saca solo el impuesto. Ej: ${formatCLP(100_000)} + IVA = ${formatCLP(IVA_100_NETO.montoConIVA)}.`, // 142
     ogDescription: `Agrega, quita o saca el IVA ${IVA_100_NETO.tasaPct}% de cualquier monto al instante: neto, bruto e IVA, gratis.`,
   },
@@ -298,7 +305,7 @@ export const seoOverrides: Record<
 
   // --- EMPRESAS Y PYMES ---
   'calculadora-patente-comercial': {
-    seoTitle: 'Patente comercial en Chile: cálculo anual y cuotas 2026',
+    seoTitle: 'Patente comercial en Chile: cálculo anual y cuotas 2027',
     seoDescription:
       'Calcula tu patente comercial o municipal: 2,5 a 5 por mil del capital propio, mínimo 1 UTM y máximo 8.000 UTM al año. Cuotas de enero y julio.', // 142
   },
@@ -451,14 +458,14 @@ export const seoOverrides: Record<
   // Bonus CTR 2026-12 R2 (Bing: «contribuciones 2026» 983 imp, CTR 0,1 %, pos. 7,1):
   // la query con año pide cuánto se paga; la exención es la respuesta para la mayoría.
   'calculadora-contribuciones': {
-    seoTitle: 'Contribuciones 2026: calcula cuánto pagas por tu casa', // 53
+    seoTitle: 'Contribuciones 2027: calcula cuánto pagas por tu casa', // 53
     seoDescription: `Viviendas con avalúo fiscal bajo ${formatCLP(CONTRIBUCIONES_BIENES_RAICES.exencionHabitacional)} quedan exentas. Sobre eso pagan ${formatPercentage(CONTRIBUCIONES_BIENES_RAICES.tasaHabitacionalBaja, 3)} o ${formatPercentage(CONTRIBUCIONES_BIENES_RAICES.tasaGeneral, 3)} más sobretasa, en 4 cuotas al año. Estima tu cuota aquí.`,
     ogDescription:
-      'Exención habitacional, tasas SII y cuota trimestral: estima tus contribuciones 2026.',
+      'Exención habitacional, tasas SII y cuota trimestral: estima tus contribuciones 2027.',
   },
 
   'calculadora-reajuste-arriendo': {
-    seoTitle: 'Reajuste de arriendo Chile 2026: calcula por IPC o UF',
+    seoTitle: 'Reajuste de arriendo Chile 2027: calcula por IPC o UF',
     seoDescription:
       'Calcula cuánto sube tu arriendo en Chile con la serie oficial del IPC (INE) o en UF según tu contrato (Ley 18.101 / 21.461). Sin doble reajuste en UF.',
     ogDescription:
@@ -472,9 +479,9 @@ export const seoOverrides: Record<
   },
 
   'calculadora-costo-notaria': {
-    seoTitle: 'Costos de notaría en Chile 2026: aranceles y trámites',
+    seoTitle: 'Costos de notaría en Chile 2027: aranceles y trámites',
     seoDescription:
-      'Calcula costos de notaría en Chile 2026: traspaso de auto, finiquito, compraventa de casa y 20 trámites con arancel oficial Decreto 587 y precios.',
+      'Calcula costos de notaría en Chile 2027: traspaso de auto, finiquito, compraventa de casa y 20 trámites con arancel oficial Decreto 587 y precios.',
     ogDescription:
       'Arancel oficial (Decreto 587) y precios reales de notaría en Chile: traspaso auto, finiquito, casa y más.',
   },
@@ -504,15 +511,17 @@ export const seoOverrides: Record<
       'Calcula tu gasto mensual en TAG por horario (1x, 2x, 3x), Pago Tardío sin TAG (PTT 2x en pasastesintag.cl) y multa de 1 UTM por día sin regularizar.',
   },
   'calculadora-costo-viaje': {
-    seoTitle: 'Costo de viaje en auto Chile 2026: bencina y peajes MOP',
+    // 2026-12 (GSC 28d: «calcular costo viaje en auto ida y vuelta» 186 imp, pos. 8,2).
+    // El año sale de los peajes cargados en lib/values/peajes.ts.
+    seoTitle: `Costo de viaje en auto ida y vuelta: bencina y peajes ${ANIO_PEAJES_VIAJE}`, // 58
     seoDescription:
-      'Calcula bencina y peajes de tu viaje en auto por Chile con rutas MOP 2026 (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza) y costo por pasajero.',
+      'Calcula cuánto gastas en bencina y peajes, ida y vuelta: Viña, La Serena, Talca, Concepción, Pucón, Puerto Montt y más. Divide el total por pasajero.',
     ogDescription:
-      'Estima bencina, peajes troncales MOP 2026 y cuota por pasajero en viajes en auto por Chile.',
+      'Bencina y peajes de tu viaje en auto por Chile, ida y vuelta, y cuánto le toca a cada pasajero.',
   },
 
   'calculadora-credito-automotriz': {
-    seoTitle: 'Simulador de crédito automotriz 2026: cuota, pie y CAE',
+    seoTitle: 'Simulador de crédito automotriz 2027: cuota, pie y CAE',
     seoDescription:
       'Simula la cuota de tu crédito automotriz en Chile: pie %, plazo, tasa nominal, intereses y CAE aproximada. Compara costo total antes de firmar contrato.',
     ogDescription:
@@ -552,7 +561,7 @@ export const seoOverrides: Record<
 
   // --- EDUCACIÓN ---
   'calculadora-credito-cae': {
-    seoTitle: 'Simulador CAE 2026: cuota UF, 10% y prepago', // 43
+    seoTitle: 'Simulador CAE 2027: cuota UF, 10% y prepago', // 43
     seoDescription:
       'Simula tu CAE en UF + 2%: futuro estudiante, deuda vigente con amortización, rebaja al 10% de renta (Ley 20.634), prepago y aviso TGR.', // 135
   },
@@ -772,13 +781,12 @@ export const seoOverrides: Record<
 
   // --- SUELDO Y JORNADA ---
   'calculadora-sueldo-part-time': {
-    // Bonus CTR 2026-12 (GSC 28d: «cuanto gana un part time de 20/30 horas en chile»
-    // 259 + 226 imp, pos. 4,4–4,9, CTR < 1 %): la cifra responde en el title.
+    // 2026-12: con las cifras en el title la página siguió bajo 1 % de CTR en pos. 4–6
+    // (GSC 28d, 281 + 277 + 244 imp y 2 clics). Las cifras quedan en la descripción y el
+    // title ofrece calcular la jornada propia. El año sale del ingreso mínimo vigente.
     get seoTitle() {
       const anio = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
-      const pt20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
-      const pt30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
-      return `Sueldo part time ${anio}: 20 h = ${formatCLP(pt20)} y 30 h = ${formatCLP(pt30)}`;
+      return `Sueldo part time en Chile ${anio}: calcula 20, 30 o tus horas`; // 58
     },
     get seoDescription() {
       const imm = getIngresoMinimoVigente();
@@ -814,7 +822,7 @@ export const seoOverrides: Record<
   'calculadora-seguro-cesantia': {
     // Bonus CTR 2026-12 (GSC 28d: «simular seguro de cesantia» 208 imp, pos. 9,1, CTR 1,4 %;
     // «simulador afc» / «simular afc» 74 imp): «AFC» y año en el title.
-    seoTitle: 'Simulador seguro de cesantía AFC 2026: primer giro 70%', // 54
+    seoTitle: 'Simulador seguro de cesantía AFC 2027: primer giro 70%', // 54
     seoDescription: `Simula tu seguro de cesantía AFC: primer giro hasta 70% indefinido (${formatCLP(FCS_PRIMER_GIRO.minimos[0])}–${formatCLP(FCS_PRIMER_GIRO.maximos[0])} FCS) o 60% plazo fijo en Fondo Solidario.`,
     ogDescription:
       'Simula cuánto te paga el seguro de cesantía AFC mes a mes: cuenta individual y Fondo Solidario.',
@@ -827,7 +835,7 @@ export const seoOverrides: Record<
       'Calcula las fechas de tu prenatal, postnatal y postnatal parental. Estima el monto del subsidio maternal en pesos según las reglas de la SUSESO.',
   },
   'calculadora-licencia-medica': {
-    seoTitle: 'Licencia médica en Chile 2026: ¿cuántos días me pagan?',
+    seoTitle: 'Licencia médica en Chile 2027: ¿cuántos días me pagan?',
     seoDescription: `En una licencia común aislada de 5 días te pagan ${LICENCIA_5_PAGADOS}; de 7 días, ${LICENCIA_7_PAGADOS}. Desde 11 días se paga desde el primer día. Estima tu subsidio en pesos chilenos.`,
     ogDescription: 'Calcula cuántos días de licencia común te pagan y estima el subsidio en Chile.',
   },
@@ -869,9 +877,11 @@ export const seoOverrides: Record<
   },
 
   'calculadora-subsidio-arriendo': {
-    seoTitle: 'Subsidio de Arriendo 2026: hasta 4,2 UF al mes',
+    seoTitle: 'Subsidio de arriendo 2027: monto, requisitos y fechas', // 53
     seoDescription:
-      'Subsidio de arriendo DS52: hasta 4,2 UF al mes (4,9 UF en zonas norte/sur/RM) y 170 UF en total; 213 UF para mayores o con discapacidad. MINVU.',
+      'Hasta 4,2 UF al mes (4,9 UF en RM y zonas extremas), 170 UF en total. El MINVU aún no publica el llamado 2027: calcula tu aporte con las reglas de 2026.', // 153
+    ogDescription:
+      'Calcula tu subsidio de arriendo con las reglas del último llamado y revisa los requisitos para 2027.',
   },
 
   'calculadora-tope-imponible-90-uf': {
@@ -922,7 +932,7 @@ export const seoOverrides: Record<
       'Calcula cuota mensual, intereses, Impuesto de Timbres (DL 3.475), Costo Total del Crédito (CTC) y CAE aproximada de tus compras en cuotas en Chile.',
   },
   'calculadora-transferencia-auto-usado': {
-    seoTitle: 'Transferencia auto usado 2026: 1,5% y costo',
+    seoTitle: 'Transferencia auto usado 2027: 1,5% y costo',
     seoDescription:
       'Calcula el impuesto de transferencia 1,5% (DL 3.063), inscripción $39.240 y declaración consensual $9.610 (D.E. 690/2026) o notaría en Chile.',
   },
@@ -1001,11 +1011,13 @@ export const seoOverrides: Record<
       'Guía verificada 2026 de permiso de circulación, SOAP, revisión técnica, multas, TAG, peajes y compra de un vehículo usado en Chile.',
   },
   'hogar-servicios-basicos-chile': {
-    seoTitle: 'Servicios básicos en Chile 2026: luz, agua, gas y arriendo',
+    // GSC 28 días al 20-12-2026: «cuales son los servicios basicos en chile» (pos. 4,6 sin
+    // clics) y «cuanto cuesta el agua en chile al mes»: el título responde ambas.
+    seoTitle: 'Servicios básicos en Chile 2027: cuáles son y cuánto cuestan',
     seoDescription:
-      'Costos del hogar en Chile 2026: cuenta de la luz BT1, agua potable y subsidio, gas, internet, gastos comunes (Ley 21.442), contribuciones y arriendo.',
+      'Una casa en Santiago paga cerca de $100.000 al mes de luz, agua y gas. Valores por región y ciudad, subsidios y si los gastos comunes incluyen agua y luz.',
     ogDescription:
-      'Guía 2026 de costos del hogar en Chile: luz BT1, agua, gas, gastos comunes, contribuciones y arriendo.',
+      'Cuánto se paga al mes de luz, agua y gas en Chile, por región y ciudad, y qué subsidios existen.',
   },
   'semana-santa-2027-chile': {
     seoTitle: 'Semana Santa 2027 en Chile: fechas, feriados y comercio',

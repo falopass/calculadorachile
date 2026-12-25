@@ -263,7 +263,7 @@ export const EVENTOS_CHILE: EventoChile[] = [
         nota: 'Estimación según la PAES Regular 2026 (30 de noviembre al 2 de diciembre). DEMRE aún no publica la fecha.',
       },
     ],
-    fuente: { nombre: 'DEMRE: calendario Admisión 2027', url: 'https://demre.cl/calendario/calendario-admision-2027' },
+    fuente: { nombre: 'DEMRE: calendario Admisión 2027', url: 'https://demre.cl/calendario/calendario-proceso-2027' },
     contexto:
       'La PAES Regular del proceso de Admisión 2027 se rindió del 30 de noviembre al 2 de diciembre de 2026. Los resultados se publican el 4 de enero de 2027 y las postulaciones son del 4 al 7 de enero.',
     enlaces: [

@@ -60,3 +60,8 @@ jobs:
 
       - name: Build Next.js
         run: npm run build
+
+      # El filtro test:calculos de main no incluye esta prueba del borrador.
+      # Se ejecuta al final para poder revisar todos los demás controles del PR.
+      - name: Datos oficiales pendientes de 2027
+        run: npm run test:run -- src/data/__tests__/pendientes-2027.test.ts
