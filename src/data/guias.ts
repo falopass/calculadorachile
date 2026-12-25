@@ -1820,7 +1820,7 @@ export const guias: Guia[] = [
 <tbody>
 <tr><td>Fiestas Patrias 2026 — sector público (Ley 21.806)</td><td>Septiembre</td><td><strong>$91.682</strong> o <strong>$63.645</strong> según líquido de agosto (umbral $1.060.493)</td></tr>
 <tr><td>Fiestas Patrias 2026 — pensionados IPS</td><td>Septiembre</td><td><strong>$25.280</strong> base + <strong>$12.969</strong> por carga (corte 31 ago 2026)</td></tr>
-<tr><td>Navidad 2026 — sector público</td><td>Diciembre</td><td><strong>$71.206</strong> / <strong>$37.666</strong> según la ley vigente (Ley 21.724 art. 2, modificado por la Ley 21.806 / DO CVE 2766382). La nueva ley de reajuste lo sube a $74.481 / $39.399 cuando se publique.</td></tr>
+<tr><td>Navidad 2026 — sector público</td><td>Diciembre</td><td><strong>$74.481</strong> / <strong>$39.399</strong> según líquido de noviembre (umbral $1.109.276; <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf" target="_blank" rel="noopener">Ley 21.866</a>, Diario Oficial del 24 de diciembre de 2026)</td></tr>
 <tr><td>Navidad 2026 — pensionados IPS</td><td>Diciembre</td><td><strong>$29.055</strong> base + <strong>$16.415</strong> por carga (<a href="https://www.chileatiende.gob.cl/fichas/30171-aguinaldo-de-navidad-para-pensionados-ips" target="_blank" rel="noopener">ChileAtiende</a>)</td></tr>
 <tr><td>Bono de escolaridad 2026 — sector público</td><td>Marzo y junio</td><td><strong>$89.164</strong> total (2 cuotas de $44.582)</td></tr>
 </tbody>

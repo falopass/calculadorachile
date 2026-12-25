@@ -1,6 +1,5 @@
-// Boletín 18.940, arts. 1, 2 y 16, aprobados por ambas cámaras sin diferencias
-// (oficios 21.832 y 403/SEC/26). Despachado por el Congreso el 22-12-2026; al 24-12 falta el Diario Oficial.
-// https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY
+// Ley 21.866, arts. 1, 2 y 16. Diario Oficial del 24-12-2026, CVE 2924757.
+// https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf
 export const REAJUSTE = {
   diciembrePct: 2.3,
   septiembrePct: 2.3,

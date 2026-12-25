@@ -1,13 +1,11 @@
 // ============================================
 // Cálculo de Aguinaldo (Fiestas Patrias / Navidad / Escolar)
 // --------------------------------------------
-// Montos vigentes de la Ley 21.724 (arts. 2, 8 y 13) con los valores de la Ley 21.806.
-// Navidad 2026 cambia si se publica el proyecto de reajuste (boletín 18.940-05).
+// Montos de la Ley 21.724 (arts. 2, 8 y 13): Fiestas Patrias y escolaridad 2026 con los
+// valores de la Ley 21.806; Navidad 2026 con los de la Ley 21.866 (24-12-2026).
 // ============================================
 
 import { coerceNumber } from './input-coerce';
-import { formatCLP } from '@/lib/formatters';
-import { REAJUSTE } from '@/lib/q1-2027/reajuste-sector-publico';
 import { AGUINALDO_2026 } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
@@ -36,19 +34,18 @@ export interface AguinaldoResult {
   montoProporcional: number;
   sueldoBruto: number;
   esSectorPublico: boolean;
-  /** true mientras un proyecto de ley pueda cambiar el monto base. */
-  conAumentoEnTramite: boolean;
-  /** Advertencia visible (privado y/o aumento en trámite). */
+  /** Advertencia visible (privado y/o cambio de monto en Navidad 2026). */
   advertencia?: string;
 }
 
 const NOMBRES_TIPO: Record<AguinaldoInput['tipo'], string> = {
   fiestas_patrias: 'Fiestas Patrias 2026',
-  navidad: 'Navidad 2026 (ley vigente)',
+  navidad: 'Navidad 2026 (Ley 21.866)',
   escolar: 'Escolar 2026',
 };
 
-const NOTA_NAVIDAD = `Monto de la ley vigente (Ley 21.724, art. 2). El proyecto de reajuste lo sube a ${formatCLP(REAJUSTE.navidad[0])} y todavía no es ley.`;
+const NOTA_NAVIDAD =
+  'Monto de la Ley 21.866, publicada el 24 de diciembre de 2026. Si tu servicio te pagó antes $71.206, te falta una diferencia de $3.275.';
 
 /**
  * Calcula el aguinaldo proporcional según meses trabajados.
@@ -61,13 +58,12 @@ export function calculateAguinaldo(input: AguinaldoInput): AguinaldoResult {
   const meses = Math.max(0, Math.min(12, coerceNumber(mesesTrabajados)));
 
   const montoBase = AGUINALDO_2026[tipo];
-  const conAumentoEnTramite = tipo === 'navidad';
 
   const factorProporcional = meses / 12;
   const montoProporcional = Math.round(montoBase * factorProporcional);
 
   const partes: string[] = [];
-  if (conAumentoEnTramite) partes.push(NOTA_NAVIDAD);
+  if (tipo === 'navidad') partes.push(NOTA_NAVIDAD);
   if (!esSectorPublico) {
     partes.push(
       'Los aguinaldos en el sector privado no son obligatorios por ley general; dependen de convenio colectivo o política de la empresa. El monto mostrado corresponde al sector público (Ley anual de Reajuste) o a su referencia publicada.',
@@ -81,15 +77,11 @@ export function calculateAguinaldo(input: AguinaldoInput): AguinaldoResult {
     montoProporcional,
     sueldoBruto: sueldo,
     esSectorPublico,
-    conAumentoEnTramite,
     advertencia: partes.length ? partes.join(' ') : undefined,
   };
 }
 
 export function aguinaldoToResults(result: AguinaldoResult): CalculatorResult[] {
-  const baseLabel = result.conAumentoEnTramite
-    ? 'Monto base (Navidad 2026, ley vigente)'
-    : 'Monto Base (Sector Público)';
   const rows: CalculatorResult[] = [
     {
       label: 'Monto Proporcional',
@@ -98,7 +90,7 @@ export function aguinaldoToResults(result: AguinaldoResult): CalculatorResult[] 
       highlight: true,
       ...(result.advertencia ? { note: { text: result.advertencia } } : {}),
     },
-    { label: baseLabel, value: result.montoBase, format: 'CLP' },
+    { label: 'Monto Base (Sector Público)', value: result.montoBase, format: 'CLP' },
     { label: 'Factor Proporcional', value: result.factorProporcional, format: 'number' },
     { label: 'Sueldo Bruto', value: result.sueldoBruto, format: 'CLP' },
   ];

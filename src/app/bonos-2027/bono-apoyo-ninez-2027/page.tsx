@@ -9,7 +9,8 @@ import { BONO_NINEZ_2027 } from '@/lib/q1-2027/bono-ninez-subsidios';
 import { BONO_APOYO_NINEZ } from '@/lib/values/constants';
 import { BonoNinezClient } from './BonoNinezClient';
 
-const TEXTO_APROBADO = 'https://www.camara.cl/verDoc.aspx?prmID=37667&prmTIPO=OFICIOPLEY';
+const LEY_21866 =
+  'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf';
 const FICHA_OFICIAL =
   'https://www.ventanillaunicasocial.gob.cl/ficha/644/bono-extraordinario-de-apoyo-a-la-ninez';
 const ANUNCIO_PAGO =
@@ -26,10 +27,10 @@ const ficha = {
     'Bono de Apoyo a la Niñez: $50.000 por hijo de hasta 16 años o $100.000 si hubo cesantía. Revisa los requisitos, cuándo se paga y calcula tu monto.',
   ogDescription: 'Requisitos, fecha de pago y cálculo del bono de $50.000 o $100.000 por hijo.',
   organismo: 'el Ministerio de Desarrollo Social y Familia y el IPS',
-  vigencia: 'Aprobado por el Congreso el 22 de diciembre de 2026 · Revisado el 24 de diciembre',
+  vigencia: 'Ley 21.866, artículo 104 · Publicada en el Diario Oficial el 24 de diciembre de 2026',
   padres: [{ href: '/bonos-2027', label: 'Bonos 2027' }],
   fuentes: [
-    { label: 'Cámara · Texto del bono resuelto en la comisión mixta (artículo 101)', href: TEXTO_APROBADO },
+    { label: 'Diario Oficial · Ley 21.866, artículo 104', href: LEY_21866 },
     { label: 'Ventanilla Única Social · Ficha del bono y consulta', href: FICHA_OFICIAL },
     {
       label: 'Ministerio de Desarrollo Social · Aprobación en el Congreso',
@@ -52,7 +53,7 @@ const preguntas = [
   {
     question: '¿Cuándo pagan el bono por hijo de 2027?',
     answer:
-      'La ministra de Desarrollo Social anunció que llegará durante la primera quincena de enero de 2027. Antes, la ley debe publicarse en el Diario Oficial. Para los niños nacidos entre el 2 de diciembre de 2026 y el 15 de septiembre de 2027, el pago es después de esa última fecha.',
+      'La ministra de Desarrollo Social anunció que llegará durante la primera quincena de enero de 2027. La ley ya se publicó el 24 de diciembre. Para los niños nacidos entre el 2 de diciembre de 2026 y el 15 de septiembre de 2027, el pago es después de esa última fecha.',
   },
   {
     question: '¿Hay un máximo de hijos por familia?',
@@ -65,7 +66,7 @@ const preguntas = [
   {
     question: '¿El bono paga impuestos o tiene descuentos?',
     answer:
-      'No. El texto aprobado dice que no es remuneración ni renta, no es imponible ni tributable y no se puede embargar ni retener.',
+      'No. La ley dice que no es remuneración ni renta, no es imponible ni tributable y no se puede embargar ni retener.',
   },
 ];
 
@@ -88,9 +89,8 @@ export default function BonoNinezPage() {
     <Pagina ficha={ficha}>
       <JsonLd data={[{ ...aplicacion, '@type': 'WebApplication' }, faqPageSchema(preguntas)]} />
       <aside className="rounded-lg border-l-4 border-amber-600 bg-amber-50 p-4 text-amber-950">
-        <strong>El Congreso lo aprobó el 22 de diciembre de 2026 y no se postula.</strong> El
-        Gobierno anunció el pago para la primera quincena de enero de 2027. Al 24 de diciembre
-        falta que la ley se publique en el Diario Oficial.
+        <strong>Ya es ley y no se postula.</strong> La Ley 21.866 salió en el Diario Oficial el 24
+        de diciembre de 2026. El Gobierno anunció el pago para la primera quincena de enero de 2027.
       </aside>
       <BonoNinezClient />
 
@@ -133,9 +133,9 @@ export default function BonoNinezPage() {
         </h2>
         <p>
           El monto sube si la madre, el padre, la jefatura de hogar o quien cobra el bono tiene
-          entre 18 y 64 años, vive con el niño y estuvo cesante. El{' '}
-          <a className={enlace} href={TEXTO_APROBADO}>
-            texto que resolvió la comisión mixta
+          entre 18 y 64 años, vive con el niño y estuvo cesante. La{' '}
+          <a className={enlace} href={LEY_21866}>
+            Ley 21.866
           </a>{' '}
           lo comprueba así:
         </p>
@@ -158,7 +158,7 @@ export default function BonoNinezPage() {
           <a className={enlace} href={FICHA_OFICIAL}>
             ficha del Gobierno
           </a>{' '}
-          habla de cesantía entre junio y noviembre. Vale el período que quede en la ley publicada.
+          habla de cesantía entre junio y noviembre, pero la ley publicada dice junio a octubre.
           Si quien cobra recibe una pensión de vejez o de invalidez total, el monto es de {base}.
         </p>
       </section>
@@ -187,8 +187,8 @@ export default function BonoNinezPage() {
           <li>Revisa el monto y la fecha en «Pagos y Ayudas».</li>
         </ol>
         <p>
-          Si no apareces y cumples los requisitos, llama al 101 de ChileAtiende. El texto aprobado
-          da 15 meses desde la publicación de la ley para reclamar ante el IPS.
+          Si no apareces y cumples los requisitos, llama al 101 de ChileAtiende. Puedes reclamar
+          ante el IPS hasta el 24 de marzo de 2028: son 15 meses desde la publicación de la ley.
         </p>
       </section>
 

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { calculateAguinaldo, aguinaldoToResults } from '../aguinaldo';
+import { REAJUSTE } from '@/lib/q1-2027/reajuste-sector-publico';
 import { AGUINALDO_2026 } from '@/lib/values/constants';
 
 describe('calculateAguinaldo', () => {
@@ -12,23 +13,24 @@ describe('calculateAguinaldo', () => {
     });
     expect(r.montoBase).toBe(AGUINALDO_2026.fiestas_patrias);
     expect(r.montoProporcional).toBe(AGUINALDO_2026.fiestas_patrias);
-    expect(r.conAumentoEnTramite).toBe(false);
     expect(r.advertencia).toBeUndefined();
   });
 
-  it('Navidad 2026 usa la ley vigente y advierte del aumento en trámite', () => {
+  it('Navidad 2026 usa la Ley 21.866 y avisa de la diferencia con el monto anterior', () => {
     const r = calculateAguinaldo({
       tipo: 'navidad',
       sueldoBruto: 800_000,
       mesesTrabajados: 12,
       esSectorPublico: true,
     });
-    expect(r.montoBase).toBe(71_206);
-    expect(AGUINALDO_2026.navidad_tramo2).toBe(37_666);
-    expect(r.conAumentoEnTramite).toBe(true);
-    expect(r.tipo).toBe('Navidad 2026 (ley vigente)');
-    expect(r.advertencia).toContain('$74.481');
-    expect(r.advertencia).toMatch(/todavía no es ley/i);
+    expect(r.montoBase).toBe(74_481);
+    expect(AGUINALDO_2026.navidad_tramo2).toBe(39_399);
+    expect([AGUINALDO_2026.navidad, AGUINALDO_2026.navidad_tramo2]).toEqual([...REAJUSTE.navidad]);
+    expect(AGUINALDO_2026.navidad_umbral_liquido).toBe(REAJUSTE.corteAguinaldo);
+    expect(AGUINALDO_2026.navidad_tope_bruto).toBe(REAJUSTE.topeBruto);
+    expect(r.tipo).toBe('Navidad 2026 (Ley 21.866)');
+    expect(r.advertencia).toContain('$71.206');
+    expect(r.advertencia).toContain('$3.275');
   });
 
   it('6 meses Navidad pagan ~50% del monto vigente', () => {
@@ -59,10 +61,9 @@ describe('calculateAguinaldo', () => {
       esSectorPublico: true,
     });
     expect(r.montoBase).toBe(AGUINALDO_2026.escolar);
-    expect(r.conAumentoEnTramite).toBe(false);
   });
 
-  it('toResults etiqueta la base de Navidad con la ley vigente', () => {
+  it('toResults muestra en Navidad la nota de la Ley 21.866', () => {
     const r = calculateAguinaldo({
       tipo: 'navidad',
       sueldoBruto: 0,
@@ -70,9 +71,8 @@ describe('calculateAguinaldo', () => {
       esSectorPublico: true,
     });
     const rows = aguinaldoToResults(r);
-    expect(rows.some((x) => /Navidad 2026, ley vigente/i.test(x.label))).toBe(true);
     const highlight = rows.find((x) => x.highlight);
-    expect(highlight?.note?.text).toMatch(/todavía no es ley/i);
+    expect(highlight?.note?.text).toMatch(/Ley 21\.866/);
     expect(rows.every((x) => x.label !== 'Nota')).toBe(true);
   });
 

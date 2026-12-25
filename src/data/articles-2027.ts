@@ -2170,7 +2170,7 @@ export const ARTICULOS_2027: Article[] = [
     title:
       'Bonos y beneficios que se pagan en diciembre de 2026: aguinaldo, PGU, SUF y calendario IPS',
     description:
-      'Qué pagos llegan en diciembre de 2026: aguinaldo de Navidad ($29.055 pensionados, $71.206/$37.666 sector público), PGU, SUF, asignación familiar anual de independientes y subsidio eléctrico, con fechas y fuentes.',
+      'Qué pagos llegan en diciembre de 2026: aguinaldo de Navidad ($29.055 pensionados, $74.481/$39.399 sector público), PGU, SUF, asignación familiar anual de independientes y subsidio eléctrico, con fechas y fuentes.',
     date: '2026-11-27',
     updatedAt: '2026-12-25',
     category: 'beneficios',
@@ -2196,7 +2196,7 @@ export const ARTICULOS_2027: Article[] = [
       {
         question: '¿Qué bonos se pagan en diciembre de 2026?',
         answer:
-          'En diciembre de 2026 se paga el aguinaldo de Navidad para pensionados ($29.055 + $16.415 por carga acreditada al 30-11), el aguinaldo del sector público ($71.206 o $37.666 según remuneración), los beneficios mensuales del IPS (PGU, PBSI, SUF, asignación familiar), la asignación familiar anual de los trabajadores independientes y la cuota de diciembre del subsidio eléctrico.',
+          'En diciembre de 2026 se paga el aguinaldo de Navidad para pensionados ($29.055 + $16.415 por carga acreditada al 30-11), el aguinaldo del sector público ($74.481 o $39.399 según remuneración), los beneficios mensuales del IPS (PGU, PBSI, SUF, asignación familiar), la asignación familiar anual de los trabajadores independientes y la cuota de diciembre del subsidio eléctrico.',
       },
       {
         question: '¿Cómo sé qué día me pagan en diciembre?',
@@ -2206,7 +2206,7 @@ export const ARTICULOS_2027: Article[] = [
       {
         question: '¿Hay un "bono de Navidad" del Gobierno en 2026?',
         answer:
-          'No. A la fecha de corte de este artículo no existe ningún anuncio oficial de un bono de Navidad 2026 adicional a los beneficios de ley. Lo que sí se paga en diciembre es el aguinaldo de Navidad para pensionados y para el sector público, fijado por las leyes 21.806 y 21.724.',
+          'No. A la fecha de corte de este artículo no existe ningún anuncio oficial de un bono de Navidad 2026 adicional a los beneficios de ley. Lo que sí se paga en diciembre es el aguinaldo de Navidad para pensionados y para el sector público, fijado por las leyes 21.806, 21.724 y 21.866.',
       },
       {
         question: '¿El aguinaldo de Navidad tiene descuentos?',
@@ -2265,7 +2265,7 @@ export const ARTICULOS_2027: Article[] = [
 <thead><tr><th scope="col">Pago</th><th scope="col">Quiénes</th><th scope="col">Monto</th><th scope="col">Cuándo</th></tr></thead>
 <tbody>
 <tr><td>Aguinaldo de Navidad pensionados</td><td>Pensionados IPS, Dipreca, Capredena, mutualidades y otros regímenes listados al 30-11-2026</td><td>$29.055 + $16.415 por carga (salvo carga con pensión de sobrevivencia, excepto orfandad)</td><td>Con la pensión de diciembre</td></tr>
-<tr><td>Aguinaldo sector público</td><td>Funcionarios cubiertos por la ley de reajuste al 1-12-2026</td><td>$71.206 (líquido nov ≤ $1.060.493) o $37.666 (líquido sobre ese monto; tope bruto $3.511.800)</td><td>En diciembre, según cada servicio</td></tr>
+<tr><td>Aguinaldo sector público</td><td>Funcionarios cubiertos por la ley de reajuste al 1-12-2026</td><td>$74.481 (líquido nov ≤ $1.109.276) o $39.399 (líquido sobre ese monto; tope bruto $3.673.343)</td><td>En diciembre, según cada servicio</td></tr>
 <tr><td>PGU</td><td>Beneficiarios de la Pensión Garantizada Universal</td><td>Hasta $231.732 (65–74) o $250.275 (75+)</td><td>Fecha asignada a cada persona</td></tr>
 <tr><td>SUF</td><td>Beneficiarios del Subsidio Familiar</td><td>$22.601 por carga ($45.202 con discapacidad)</td><td>Fecha asignada a cada persona</td></tr>
 <tr><td>Asignación familiar</td><td>Cargas reconocidas de dependientes y pensionados</td><td>$22.601 / $13.870 / $4.382 según tramo</td><td>Con sueldo o pensión de diciembre</td></tr>
@@ -2277,7 +2277,7 @@ export const ARTICULOS_2027: Article[] = [
 <h2>Aguinaldo de Navidad: quiénes lo reciben y cuánto es</h2>
 <p>El aguinaldo de Navidad es el pago estrella de diciembre y tiene dos versiones que conviene no mezclar, porque dependen de regímenes distintos.</p>
 <p><strong>Pensionados.</strong> Quienes estaban pensionados al <strong>30 de noviembre de 2026</strong> en los regímenes cubiertos —PGU, PBSI, Subsidio de Discapacidad, ex cajas de previsión, Ley 16.744 (mutualidades), pensiones de reparación Valech y Rettig, y Dipreca o Capredena, entre otros— reciben <strong>$29.055</strong>, más <strong>$16.415</strong> por cada persona acreditada como causante de asignación familiar o maternal a esa misma fecha. Es automático, viene dentro del pago de la pensión de diciembre y la ley es explícita: <strong>no es imponible, no es tributable y no tiene descuentos</strong>. La lista completa de regímenes, la excepción de las cargas con pensión de sobrevivencia y los ejemplos de cálculo están en el artículo del <a href="/blog/aguinaldo-navidad-pensionados-2026">aguinaldo de Navidad 2026 para pensionados</a>.</p>
-<p><strong>Sector público.</strong> Los funcionarios incluidos en la ley de reajuste —el derecho se evalúa al <strong>1 de diciembre</strong>— reciben <strong>$71.206</strong> si su remuneración líquida de noviembre fue igual o inferior a $1.060.493, o <strong>$37.666</strong> si la superó, siempre que su remuneración bruta permanente no exceda $3.511.800. El aguinaldo del sector público es permanente desde la Ley 21.724: ya no depende de que cada ley de reajuste lo repita. El detalle de umbrales y exclusiones está en el artículo del <a href="/blog/aguinaldo-navidad-2026-sector-publico">aguinaldo de Navidad 2026 del sector público</a>.</p>
+<p><strong>Sector público.</strong> Los funcionarios incluidos en la ley de reajuste —el derecho se evalúa al <strong>1 de diciembre</strong>— reciben <strong>$74.481</strong> si su remuneración líquida de noviembre fue igual o inferior a $1.109.276, o <strong>$39.399</strong> si la superó, siempre que su remuneración bruta permanente no exceda $3.673.343. Son los montos de la <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf" target="_blank" rel="noopener">Ley 21.866</a>, publicada el 24 de diciembre: si tu servicio pagó antes con los anteriores ($71.206 o $37.666), falta la diferencia. El aguinaldo del sector público es permanente desde la Ley 21.724: ya no depende de que cada ley de reajuste lo repita. El detalle de umbrales y exclusiones está en el artículo del <a href="/blog/aguinaldo-navidad-2026-sector-publico">aguinaldo de Navidad 2026 del sector público</a>.</p>
 <p><strong>Sector privado.</strong> No existe un aguinaldo de Navidad obligatorio general: solo es exigible si está pactado en el contrato individual, en un convenio colectivo o se ha pagado de forma reiterada en años anteriores. La excepción son los trabajadores cubiertos por la misma ley aunque su empleador sea privado, como los de los colegios particulares subvencionados o las Fábricas y Maestranzas de las Fuerzas Armadas —la lista completa está en el artículo del sector público—. Lo que sí revisa el fin de año en las empresas privadas es la <a href="/blog/gratificacion-fin-de-ano-2026">gratificación anual</a>.</p>
 
 <h2>Pensiones y beneficios del IPS: cada persona tiene su fecha</h2>

@@ -501,13 +501,13 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
     </tr>
     <tr>
       <td>Bono de vacaciones del sector público</td>
-      <td>${formatCLP(REAJUSTE.vacaciones[0])} o ${formatCLP(REAJUSTE.vacaciones[1])}, cuando se publique la ley de reajuste</td>
+      <td>${formatCLP(REAJUSTE.vacaciones[0])} o ${formatCLP(REAJUSTE.vacaciones[1])}, según tu sueldo líquido de noviembre</td>
       <td>A más tardar en enero.</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>El Congreso ${ext('https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico', 'despachó el reajuste del sector público')} el 22 de diciembre; al 24 faltaba su publicación en el Diario Oficial. Puedes revisar los montos en el <a href="/reajuste-sector-publico-2027">simulador del reajuste 2027</a>.</p>
+<p>El reajuste del sector público ya es ley: es la ${ext('https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf', 'Ley 21.866')}, publicada el 24 de diciembre. Puedes revisar los montos en el <a href="/reajuste-sector-publico-2027">simulador del reajuste 2027</a>.</p>
 
 <h3>Cómo ver tu fecha de pago</h3>
 
@@ -571,7 +571,7 @@ ${tablaAnualPensiones2027([...CALENDARIOS_ASEGURADORAS_2027, CALENDARIO_CAPREDEN
       <td>1ª quincena ene 2027</td>
       <td><a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez</a></td>
       <td>Automático (sin postulación)</td>
-      <td>$50.000 por hijo de hasta 16 años o $100.000 si hubo cesantía; fecha anunciada, falta publicar la ley.</td>
+      <td>$50.000 por hijo de hasta 16 años o $100.000 si hubo cesantía; fecha anunciada por el Gobierno (Ley 21.866).</td>
     </tr>
     <tr>
       <td>Hasta 15 ene 2027</td>
