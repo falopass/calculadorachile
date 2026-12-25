@@ -12,7 +12,7 @@ export const revalidate = 300;
 
 const path = '/ultimo-sismo-en-chile';
 const title = 'Último sismo en Chile';
-const description = 'Consulta la magnitud, profundidad y hora del último sismo en Chile. Datos del CSN con respaldo del USGS y filtros por zona.';
+const description = 'Consulta la magnitud, profundidad y hora del último sismo en Chile, con filtros por zona. Datos del CSN o, si no los entrega, del USGS.';
 const tituloCoberturaUsgs = 'Último sismo registrado en el área de cobertura Chile y zona fronteriza (respaldo USGS)';
 const descripcionCoberturaUsgs = 'Consulta la magnitud, profundidad y hora del último sismo registrado en el área de cobertura Chile y zona fronteriza. Datos del respaldo regional del USGS.';
 const breadcrumbs = [{ name: 'Inicio', path: '/' }, { name: title }];
@@ -55,7 +55,7 @@ export default async function UltimoSismoPage() {
           <p id="respuesta-directa" className="text-lg font-semibold">{first.referencia} · {first.zona}</p>
           <dl id="mediciones-sismo" className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div><dt className="text-sm text-neutral-600">Magnitud</dt><dd className="text-2xl font-bold tabular-nums">{first.magnitud.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} {first.tipoMagnitud}</dd></div>
-            <div><dt className="text-sm text-neutral-600">Profundidad</dt><dd className="font-semibold">{first.profundidadKm.toLocaleString('es-CL')} km</dd></div>
+            <div><dt className="text-sm text-neutral-600">Profundidad</dt><dd className="font-semibold">{Math.round(first.profundidadKm)} km</dd></div>
             <div><dt className="text-sm text-neutral-600">Hora de Santiago</dt><dd className="font-semibold"><time dateTime={first.fechaUtc}>{fechaSismo(first.fechaUtc)}</time></dd></div>
             <div><dt className="text-sm text-neutral-600">Fuente</dt><dd className="font-semibold">{first.fuente}{first.fuente === 'USGS' && ' (respaldo)'}</dd></div>
           </dl>
@@ -63,6 +63,9 @@ export default async function UltimoSismoPage() {
       ) : <p id="respuesta-directa" className="mt-4 text-neutral-700">Los catálogos del CSN y del USGS no entregaron eventos. Puedes consultar los enlaces oficiales al pie de la página.</p>}
       <DisclaimerYMYL organismo="el Centro Sismológico Nacional de la Universidad de Chile" className="mt-3" />
       {list.length > 0 && <SismosInteractiveList eventos={list} ahora={Date.now()} />}
+      {first?.fuente === 'USGS' && (
+        <p className="mt-3 text-sm leading-6 text-neutral-700">El USGS publica casi solo sismos de magnitud 4 o más en esta zona. Si sentiste uno más pequeño, búscalo en el <a href="https://www.sismologia.cl/" className="font-semibold text-primary underline underline-offset-4">listado del Centro Sismológico Nacional</a>.</p>
+      )}
       <section className="mt-8 border-t border-neutral-200 pt-6">
         <h2 className="text-xl font-bold">Magnitud (Richter / Mw) e intensidad Mercalli</h2>
         <p className="mt-2 max-w-3xl leading-7 text-neutral-700">La <strong>magnitud</strong> (ML o magnitud de momento Mw) mide la energía liberada en la fuente del sismo y es un solo número para todo el evento. La <strong>intensidad Mercalli Modificada (MMI)</strong> describe cómo se sintió y qué efectos produjo en cada ciudad, por lo que cambia según la distancia al epicentro, la profundidad y el tipo de suelo.</p>
@@ -80,7 +83,7 @@ export default async function UltimoSismoPage() {
         </details>
         <details className="border-b border-neutral-200 py-3">
           <summary className="min-h-6 cursor-pointer font-medium">¿Por qué a veces aparece USGS como fuente de respaldo?</summary>
-          <p className="mt-2 text-sm leading-6 text-neutral-700">Consultamos primero al Centro Sismológico Nacional (Universidad de Chile). Si su servicio falla o tarda demasiado en responder, mostramos automáticamente el catálogo del USGS (Servicio Geológico de EE. UU.), que cubre un rectángulo sobre Chile y puede incluir eventos cercanos en zonas fronterizas.</p>
+          <p className="mt-2 text-sm leading-6 text-neutral-700">Consultamos primero al Centro Sismológico Nacional (Universidad de Chile). Si su servicio falla, tarda demasiado o no entrega eventos, mostramos automáticamente el catálogo del USGS (Servicio Geológico de EE. UU.), que cubre un rectángulo sobre Chile y puede incluir eventos cercanos en zonas fronterizas. El USGS informa casi solo los de magnitud 4 o más, así que los temblores pequeños aparecen únicamente en el listado del CSN.</p>
         </details>
         <details className="border-b border-neutral-200 py-3">
           <summary className="min-h-6 cursor-pointer font-medium">¿Cuándo debo evacuar por riesgo de tsunami en la costa?</summary>

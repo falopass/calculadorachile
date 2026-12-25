@@ -5,6 +5,7 @@ import {
   filtrarSismos,
   parseSismosGeoJson,
   parseSismosText,
+  referenciaEnEspanol,
   seleccionarSismoDestacado,
   zonaSismica,
   type SismoEvento,
@@ -47,6 +48,13 @@ describe('sismos recientes', () => {
     expect(esReferenciaClaramenteChilena('Chilecito, Argentina')).toBe(false);
     expect(esReferenciaClaramenteChilena('Frontera Chile-Argentina')).toBe(false);
     expect(esReferenciaClaramenteChilena('Océano Pacífico suroriental')).toBe(false);
+  });
+
+  it('traduce la ubicación del USGS y deja igual lo que no reconoce', () => {
+    expect(referenciaEnEspanol('17 km ENE of San Clemente, Chile')).toBe('17 km al estenoreste de San Clemente, Chile');
+    expect(referenciaEnEspanol('35 km S of Tacna, Peru')).toBe('35 km al sur de Tacna, Perú');
+    expect(referenciaEnEspanol('Chile-Argentina border region')).toBe('Chile-Argentina border region');
+    expect(esReferenciaClaramenteChilena(referenciaEnEspanol('35 km S of Tacna, Peru'))).toBe(false);
   });
 
   it('prefiere un evento claramente chileno cuando el respaldo USGS abre con uno fronterizo', () => {
