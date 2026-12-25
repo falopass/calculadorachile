@@ -15,6 +15,13 @@
 
 import type { Article } from './articles';
 import { extLink } from './ext-link';
+import {
+  CALENDARIOS_AFP_2027,
+  CALENDARIOS_ASEGURADORAS_2027,
+  CALENDARIO_CAPREDENA_2027,
+  FECHA_REVISION_CALENDARIOS,
+  filasPagoPensiones2027,
+} from '@/lib/estado-2027/fechas-pago-pensiones-2027';
 
 const FECHA = '2026-12-19';
 
@@ -540,7 +547,7 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
     description:
       'Monto del Subsidio Familiar ($22.601 por carga), cómo saber si recibes el SUF automático, cuándo se paga en 2027 y el estado del cupón de gas licuado.',
     date: FECHA,
-    updatedAt: FECHA,
+    updatedAt: '2026-12-25',
     category: 'beneficios',
     readingTime: 9,
     keywords: [
@@ -626,7 +633,7 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
 <li><strong>Depósito en CuentaRUT</strong> u otra cuenta bancaria registrada, que es la vía más cómoda porque evita filas y el riesgo de dejar pasar un pago.</li>
 <li><strong>Pago presencial</strong> en sucursales de BancoEstado o en los puntos de la red de pagos del IPS.</li>
 </ul>
-<p>Puedes revisar la fecha y el lugar de pago con tu RUN en ChileAtiende o llamando al 101. Para quienes reciben SUF, además, hay un pago extra a comienzos de año: el <a href="/blog/bono-marzo-2027-fecha-de-pago-quienes-reciben-monto">Bono Marzo 2027</a>, que se paga a las familias con SUF vigente al 31 de diciembre de 2026, por lo general en el primer grupo, desde la segunda quincena de febrero.</p>
+<p>Puedes revisar la fecha y el lugar de pago con tu RUN en ChileAtiende o llamando al 101; los pasos están en <a href="/blog/fecha-pago-pgu-enero-2027-afp-suf-sector-publico#ips">fechas de pago de enero de 2027</a>. Para quienes reciben SUF, además, hay un pago extra a comienzos de año: el <a href="/blog/bono-marzo-2027-fecha-de-pago-quienes-reciben-monto">Bono Marzo 2027</a>, que se paga a las familias con SUF vigente al 31 de diciembre de 2026, por lo general en el primer grupo, desde la segunda quincena de febrero.</p>
 
 <h2>Cómo solicitar el SUF en la municipalidad</h2>
 <p>Si tu hogar no está en el 40% más vulnerable, o si el causante no es un menor de 18 años, el subsidio se pide en el municipio. El trámite es gratuito y no requiere intermediarios. Los pasos habituales son:</p>
@@ -673,7 +680,7 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
     description:
       'Cuánto sube la PGU en febrero de 2027 con el IPC, montos vigentes de $231.732 y $250.275, requisitos, cómo postular desde los 64 años y 9 meses y el pago.',
     date: FECHA,
-    updatedAt: FECHA,
+    updatedAt: '2026-12-25',
     category: 'pension',
     readingTime: 9,
     keywords: [
@@ -780,8 +787,10 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
 <p>La PGU se paga mes a mes, y la fecha depende de quién la entrega:</p>
 <ul>
 <li><strong>Si tienes pensión de AFP o renta vitalicia,</strong> la PGU llega sumada a esa pensión, en la fecha habitual de pago de tu AFP o compañía de seguros.</li>
-<li><strong>Si no tienes otra pensión,</strong> la paga el IPS, por depósito en cuenta o en el lugar de pago presencial asignado, con la fecha que figura en tu comprobante.</li>
+<li><strong>Si no tienes otra pensión,</strong> la paga el IPS, por depósito en cuenta o en el lugar de pago presencial asignado, con la fecha que figura en tu comprobante. También puedes verla con tu RUT en la ${ext('https://www.chileatiende.gob.cl/fichas/5212-fecha-de-pago-de-una-pension-u-otros-beneficios', 'consulta de ChileAtiende')}.</li>
 </ul>
+<div class="table-scroll"><table><caption>Día de pago de pensiones y PGU en febrero de 2027</caption><thead><tr><th scope="col">Quién te paga</th><th scope="col">Febrero de 2027</th></tr></thead><tbody>${filasPagoPensiones2027([...CALENDARIOS_AFP_2027, ...CALENDARIOS_ASEGURADORAS_2027, CALENDARIO_CAPREDENA_2027], [2])}</tbody></table></div>
+<p>Son las fechas que cada entidad publicó en su página, revisadas el ${FECHA_REVISION_CALENDARIOS}. AFP Habitat y AFP Uno aún no publicaban las suyas. ¿Buscas el mes anterior? Mira las <a href="/blog/fecha-pago-pgu-enero-2027-afp-suf-sector-publico">fechas de pago de enero</a>.</p>
 <p>El monto reajustado se refleja en el <strong>pago de febrero de 2027</strong>. Si al revisar tu liquidación de febrero el aumento no aparece, espera el pago de marzo antes de reclamar: en algunos casos el ajuste se informa con un mes de desfase y se paga con retroactivo. Puedes revisar el detalle en la página de <a href="/bonos-2027/pgu-2027">PGU 2027</a>.</p>
 
 <h2>Qué revisar en tu liquidación de febrero</h2>

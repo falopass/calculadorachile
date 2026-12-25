@@ -42,6 +42,7 @@ import { articuloImpuestoSegundaCategoria } from './article-impuesto-segunda-cat
 import { articuloSituacionTributariaTerceros } from './article-situacion-tributaria-terceros';
 import { ARTICULOS_2027 } from './articles-2027';
 import { ARTICULOS_CAMINO2_OLA1 } from './articles-camino2-ola1';
+import { ARTICULOS_PAGOS_2027 } from './articles-pagos-2027';
 import { ARTICULOS_CAMINO2_OLA2 } from './articles-camino2-ola2';
 import { ARTICULOS_CAMINO2_OLA3 } from './articles-camino2-ola3';
 import { ARTICULOS_CAMINO2_OLA4 } from './articles-camino2-ola4';
@@ -7937,6 +7938,8 @@ ${tablaFcsHtml()}
   ...ARTICULOS_Q1_2027_OLA1,
   ...ARTICULOS_Q1_2027_OLA2,
   ...ARTICULOS_Q1_2027_OLA3,
+  // Páginas mensuales de pagos 2027 (PGU, pensiones, SUF, sector público)
+  ...ARTICULOS_PAGOS_2027,
 ];
 
 export const RETIRED_ARTICLE_REDIRECTS = {

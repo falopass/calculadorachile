@@ -571,6 +571,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
 <p>El monto mayor de los aguinaldos, del bono de vacaciones y de la bonificación adicional corresponde a remuneraciones líquidas de hasta $1.109.276; el menor, a remuneraciones superiores con bruto permanente de hasta $3.673.343. El aporte para servicios de bienestar queda en $178.281 para 2027.</p>
 <h3>Bono de vacaciones 2027 del sector público</h3>
 <p>Es de <strong>$118.109</strong> si tu remuneración líquida de noviembre no pasa de $1.109.276 y de <strong>$59.054</strong> si la supera, con un bruto permanente de hasta $3.673.343. Se paga en enero de 2027.</p>
+<p>¿Buscas el día del sueldo? Mira <a href="/blog/fecha-pago-pgu-enero-2027-afp-suf-sector-publico#sector-publico">qué día paga cada ministerio en enero</a>.</p>
 
 <h3>Aguinaldo de Navidad mientras no se publique la ley</h3>
 <p>El aguinaldo de Navidad ya existe en la ley: la Ley 21.724 ordena pagarlo en diciembre de cada año. Mientras no se publique la nueva ley, sus montos son <strong>$71.206</strong> o <strong>$37.666</strong>, con una línea de corte de $1.060.493 líquidos. Lo explicamos en el artículo sobre el <a href="/blog/aguinaldo-navidad-2026-sector-publico">aguinaldo de Navidad 2026 del sector público</a>. Puedes revisar en detalle cómo se calcula el aguinaldo con la <a href="/calculadoras/calculadora-aguinaldo">calculadora de aguinaldo</a>.</p>
