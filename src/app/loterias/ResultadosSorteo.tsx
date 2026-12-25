@@ -63,6 +63,7 @@ export default async function ResultadosSorteo({ juego }: { juego: JuegoLoteria 
   const frecuentes = [...frecuencias].sort(([a, n], [b, m]) => m - n || a - b).slice(0, 5);
   const adicionales = ultimo?.adicionales ?? {};
   const formato = JUEGOS[juego];
+  const otro = juego === 'kino' ? { path: '/loterias/loto', nombre: 'Loto', sorteo: documento.loto[0] } : { path: '/loterias/kino', nombre: 'Kino', sorteo: documento.kino[0] };
 
   return (
     <LoteriasPage {...info} organismo={juego === 'loto' ? 'Polla Chilena de Beneficencia' : 'Lotería de Concepción'}>
@@ -150,6 +151,12 @@ export default async function ResultadosSorteo({ juego }: { juego: JuegoLoteria 
           </p>
         </section>
       )}
+      <p className="mt-6 leading-7">
+        ¿También juegas {otro.nombre}?{' '}
+        <Link href={otro.path} className="font-semibold text-primary underline underline-offset-4">
+          Resultados del {otro.nombre}{otro.sorteo && ` ${otro.sorteo.numero} del ${fechaSorteo(otro.sorteo.fecha)}`}
+        </Link>.
+      </p>
       <Link href="/loterias/probabilidades-impuesto-premios" className="mt-5 inline-block font-semibold text-primary underline underline-offset-4">Consultar probabilidades e impuesto a los premios</Link>
     </LoteriasPage>
   );
