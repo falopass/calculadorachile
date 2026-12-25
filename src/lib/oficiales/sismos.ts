@@ -65,6 +65,21 @@ export const MERCALLI_REFERENCIAL = [
   { magnitud: '7,0 o más', intensidad: 'VIII o mayor', efecto: 'Puede causar daños graves cerca del epicentro.' },
 ];
 
+const RUMBOS: Record<string, string> = {
+  N: 'norte', NNE: 'nornoreste', NE: 'noreste', ENE: 'estenoreste',
+  E: 'este', ESE: 'estesureste', SE: 'sureste', SSE: 'sursureste',
+  S: 'sur', SSW: 'sursuroeste', SW: 'suroeste', WSW: 'oestesuroeste',
+  W: 'oeste', WNW: 'oestenoroeste', NW: 'noroeste', NNW: 'nornoroeste',
+};
+
+/** El USGS escribe «17 km ENE of San Clemente, Chile»; lo que no calce con ese formato queda igual. */
+export function referenciaEnEspanol(lugar: string): string {
+  return lugar.trim()
+    .replace(/^(\d+) km ([NSEW]{1,3}) of /, (original, km: string, rumbo: string) =>
+      RUMBOS[rumbo] ? km + ' km al ' + RUMBOS[rumbo] + ' de ' : original)
+    .replace(/\bPeru$/, 'Perú');
+}
+
 function numero(texto?: string) {
   return texto?.trim() ? Number(texto) : NaN;
 }
@@ -118,7 +133,7 @@ export function parseSismosGeoJson(payload: unknown): SismoEvento[] {
     out.push({
       id, fechaUtc: fecha.toISOString(), magnitud: mag, profundidadKm, latitud, longitud,
       tipoMagnitud: typeof magType === 'string' ? magType : undefined,
-      referencia: typeof place === 'string' && place.trim() ? place : 'Área de consulta regional (sin localidad informada)',
+      referencia: typeof place === 'string' && place.trim() ? referenciaEnEspanol(place) : 'Área de consulta regional (sin localidad informada)',
       fuente: 'USGS', zona: zonaSismica(latitud),
     });
   }

@@ -49,7 +49,7 @@ export default function SismosInteractiveList({ eventos, ahora }: { eventos: Sis
                     <td className="px-3 py-3"><time dateTime={evento.fechaUtc}>{fechaSismo(evento.fechaUtc)}</time></td>
                     <td className="whitespace-nowrap px-3 py-3 font-semibold">{evento.magnitud.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} {evento.tipoMagnitud}</td>
                     <td className="px-3 py-3">{evento.referencia}<span className="block text-neutral-600">{evento.zona}</span></td>
-                    <td className="whitespace-nowrap px-3 py-3">{evento.profundidadKm.toLocaleString('es-CL')} km</td>
+                    <td className="whitespace-nowrap px-3 py-3">{Math.round(evento.profundidadKm)} km</td>
                     <td className="px-3 py-3">{evento.fuente}</td>
                   </tr>
                 ))}
