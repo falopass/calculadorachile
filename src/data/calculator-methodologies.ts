@@ -1226,8 +1226,8 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Sobre 2,25 IMM ($1.190.250) no hay aporte ese mes. Duración: 12 meses (15 para personas con discapacidad); el pago mensual al trabajador es provisional al 90% y se reliquida anualmente.',
     ],
     assumptions: [
-      'Se usa el IMM propio del subsidio ($529.000, reajustable) y los PV del primer año del art. 2° transitorio.',
-      'Los parámetros finales se materializan en el decreto del art. 8 de la Ley 21.808, pendiente de publicación al 26-09-2026; la estimación puede cambiar cuando se publique.',
+      'Se usa el IMM propio del subsidio ($529.000) y los PV del primer año, fijados por el Decreto 273 exento de Hacienda (Diario Oficial del 01-10-2026).',
+      'El IMM del subsidio se reajusta por primera vez en enero de 2027; hasta que se cargue el nuevo valor, la estimación usa $529.000.',
     ],
     limitations: [
       'No verifica la inscripción real en el RND, la causal de desempleo ni la calidad de micro o pequeña empresa (que extiende el aporte de la empresa a 15 meses).',

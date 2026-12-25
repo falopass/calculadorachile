@@ -6835,14 +6835,14 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
   },
   {
     slug: 'formulario-29-iva-mensual-plazos-2026',
-    title: 'Formulario 29: plazos del IVA mensual en 2026 y qué incluye la declaración',
-    seoTitle: 'Formulario 29 2026: plazo día 12, 20 y 28 para declarar IVA',
+    title: 'Plazo para pagar el IVA de diciembre 2026 (F29) y calendario 2027',
+    seoTitle: 'Plazo pago IVA diciembre 2026: 12 y 20 de enero de 2027',
     description:
-      'Cuándo vence el Formulario 29 del SII: día 12, día 20 para facturadores electrónicos que pagan por internet y día 28 sin pago. Fechas de noviembre y diciembre 2026, IVA, PPM y multas por atraso.',
+      'El IVA de diciembre 2026 se paga hasta el martes 12 de enero de 2027, o el miércoles 20 si emites factura electrónica y pagas en sii.cl. Calendario del F29 de todo 2027, PPM y multas por atraso.',
     seoDescription:
-      'F29 2026: vence el día 12, el 20 si eres facturador electrónico y pagas en sii.cl, o el 28 sin pago. Fechas del calendario SII, IVA, PPM y multas.',
+      'El IVA de diciembre 2026 vence el martes 12 de enero, o el miércoles 20 si facturas electrónico y pagas en sii.cl. Fechas del F29 de todo 2027.',
     date: '2026-11-18',
-    updatedAt: '2026-11-18',
+    updatedAt: '2026-12-25',
     category: 'impuestos',
     readingTime: 9,
     keywords: [
@@ -6850,7 +6850,9 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
       'f29 plazo',
       'f29 día 20',
       'declaración mensual iva',
-      'plazo iva sii 2026',
+      'plazo pago iva diciembre 2026',
+      'pago iva enero 2027',
+      'calendario iva 2027',
       'f29 sin movimiento',
       'ppm formulario 29',
       'multa f29 atrasado',
@@ -6859,6 +6861,11 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
     relatedGuia: 'iva-boleta-honorarios-chile',
     embedCalculatorId: 'iva',
     faq: [
+      {
+        question: '¿Cuándo se paga el IVA de diciembre de 2026?',
+        answer:
+          'Hasta el martes 12 de enero de 2027 como regla general. Si emites documentos electrónicos y declaras y pagas en sii.cl, hasta el miércoles 20 de enero. Si la declaración por internet sale sin pago, hasta el jueves 28 de enero.',
+      },
       {
         question: '¿Hasta qué día se puede declarar el Formulario 29?',
         answer:
@@ -6903,8 +6910,10 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
       },
     ],
     content: `
-<p>El <strong>Formulario 29 (F29)</strong> es la declaración mensual que presentan ante el Servicio de Impuestos Internos (SII) las empresas, pymes y personas con inicio de actividades. Su plazo general vence el <strong>día 12 del mes siguiente</strong> al período que se declara: las ventas de octubre se declaran en noviembre, las de noviembre en diciembre. Pero no todos tienen la misma fecha. Según cómo declares y pagues, el vencimiento puede ser el día 12, el 20 o el 28, y se corre cuando cae en fin de semana o feriado.</p>
-<p>Esta nota explica cuál de esos plazos te toca, qué impuestos van dentro del F29, cómo se calcula lo que pagas y qué cuesta atrasarse. Las fechas vienen de la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">pregunta frecuente del SII sobre plazos de IVA</a> (actualizada el 17 de junio de 2025) y del <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario de IVA (PPM) del SII</a>, consultados el 18 de noviembre de 2026.</p>
+<p class="article-lead">El IVA de <strong>diciembre de 2026</strong> se declara y paga hasta el <strong>martes 12 de enero de 2027</strong>. Si emites documentos electrónicos y pagas en sii.cl, tienes hasta el <strong>miércoles 20 de enero</strong>. Si tu declaración sale sin pago, hasta el <strong>jueves 28 de enero</strong>.</p>
+<p>¿Te falta el IVA de noviembre? Los plazos con pago vencieron el 14 y el 21 de diciembre. La declaración sin pago se puede presentar hasta el <strong>lunes 28 de diciembre</strong>. Más abajo está el <a href="#calendario-2027">calendario de todo 2027</a>.</p>
+<p>El IVA se paga con el <strong>Formulario 29 (F29)</strong>, la declaración mensual que presentan ante el Servicio de Impuestos Internos (SII) las empresas, pymes y personas con inicio de actividades. Se presenta al mes siguiente: las ventas de diciembre se declaran en enero. Según cómo declares y pagues, vence el día 12, el 20 o el 28, y los plazos con pago se corren cuando caen en fin de semana o feriado.</p>
+<p>Esta nota explica cuál de esos plazos te toca, qué impuestos van dentro del F29, cómo se calcula lo que pagas y qué cuesta atrasarse. Las fechas vienen de la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">pregunta frecuente del SII sobre plazos de IVA</a> (actualizada el 17 de junio de 2025) y del <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario de IVA (PPM) del SII</a>, consultados el 25 de diciembre de 2026.</p>
 
 <h2>Los tres plazos del F29: día 12, día 20 y día 28</h2>
 <p>El SII distingue tres situaciones. La diferencia no está en el tamaño de la empresa, sino en el medio de declaración, si hay pago y si emites documentos electrónicos.</p>
@@ -6923,16 +6932,28 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <p>El artículo 36 del <a href="https://www.bcn.cl/leychile/navegar?idNorma=6374" target="_blank" rel="noopener">Código Tributario</a> dispone que si el plazo de declaración y pago vence en día feriado, sábado o el 31 de diciembre, se prorroga hasta el <strong>primer día hábil siguiente</strong>. Por eso las fechas reales del calendario del SII no siempre coinciden con el 12 o el 20. En 2026, por ejemplo, el plazo general de marzo se movió al lunes 13 de abril, porque el 12 fue domingo, y el plazo del día 20 de junio pasó al lunes 22. Según el SII, esta prórroga aplica a las declaraciones con pago: el día 28 de las declaraciones sin pago se mantiene aunque caiga en fin de semana.</p>
 <p>Hay un matiz: esa prórroga no cuenta para calcular los reajustes. Si no pagas dentro del plazo prorrogado, el reajuste se determina como si el vencimiento hubiera sido el día original (artículo 53 del mismo código).</p>
 
-<h2>Fechas del F29 que quedan en 2026</h2>
-<p>Estas son las fechas que publica el calendario del SII para los dos vencimientos que quedan en el año. "Pago en línea" es el pago directo en sii.cl; el SII fija para el pago con mandato (cargo automático en cuenta, PEC) un día antes de cada una de estas fechas.</p>
-<table>
-<thead><tr><th>Período declarado</th><th>Regla general (con pago)</th><th>Día 20 (cumple requisitos)</th><th>Sin pago</th></tr></thead>
+<h2 id="calendario-2027">Calendario de pago del IVA 2027, mes a mes</h2>
+<p>Busca el mes de tus ventas en la primera columna y luego tu caso.</p>
+<div class="table-responsive"><table>
+<thead><tr><th>IVA del mes</th><th>Regla general, con pago</th><th>Pago en sii.cl, si cumples los requisitos</th><th>Sin pago</th></tr></thead>
 <tbody>
-<tr><td>Octubre 2026</td><td>Jueves 12 de noviembre</td><td>Viernes 20 de noviembre</td><td>Sábado 28 de noviembre</td></tr>
 <tr><td>Noviembre 2026</td><td>Lunes 14 de diciembre</td><td>Lunes 21 de diciembre</td><td>Lunes 28 de diciembre</td></tr>
+<tr><td>Diciembre 2026</td><td>Martes 12 de enero</td><td>Miércoles 20 de enero</td><td>Jueves 28 de enero</td></tr>
+<tr><td>Enero 2027</td><td>Viernes 12 de febrero</td><td>Lunes 22 de febrero</td><td>Domingo 28 de febrero</td></tr>
+<tr><td>Febrero 2027</td><td>Viernes 12 de marzo</td><td>Lunes 22 de marzo</td><td>Domingo 28 de marzo</td></tr>
+<tr><td>Marzo 2027</td><td>Lunes 12 de abril</td><td>Martes 20 de abril</td><td>Miércoles 28 de abril</td></tr>
+<tr><td>Abril 2027</td><td>Miércoles 12 de mayo</td><td>Jueves 20 de mayo</td><td>Viernes 28 de mayo</td></tr>
+<tr><td>Mayo 2027</td><td>Lunes 14 de junio</td><td>Martes 22 de junio</td><td>Lunes 28 de junio</td></tr>
+<tr><td>Junio 2027</td><td>Lunes 12 de julio</td><td>Martes 20 de julio</td><td>Miércoles 28 de julio</td></tr>
+<tr><td>Julio 2027</td><td>Jueves 12 de agosto</td><td>Viernes 20 de agosto</td><td>Sábado 28 de agosto</td></tr>
+<tr><td>Agosto 2027</td><td>Lunes 13 de septiembre</td><td>Lunes 20 de septiembre</td><td>Martes 28 de septiembre</td></tr>
+<tr><td>Septiembre 2027</td><td>Martes 12 de octubre</td><td>Miércoles 20 de octubre</td><td>Jueves 28 de octubre</td></tr>
+<tr><td>Octubre 2027</td><td>Viernes 12 de noviembre</td><td>Lunes 22 de noviembre</td><td>Domingo 28 de noviembre</td></tr>
+<tr><td>Noviembre 2027</td><td>Lunes 13 de diciembre</td><td>Lunes 20 de diciembre</td><td>Martes 28 de diciembre</td></tr>
 </tbody>
-</table>
-<p>En diciembre los dos plazos con pago se corren: el 12 cae sábado y el 20 cae domingo. El IVA de diciembre de 2026 se declara en enero de 2027; al 18 de noviembre de 2026 el calendario del SII aún no publica esas fechas. Aplicando la regla general, el 12 de enero de 2027 es martes y el 20 es miércoles, así que no deberían moverse, pero confirma en el calendario oficial antes de esa fecha.</p>
+</table></div>
+<p>Las fechas de diciembre de 2026 son las del calendario del SII. El 25 de diciembre de 2026 el SII todavía no cargaba 2027, así que las demás salen de la regla legal: día 12, 20 o 28, y si un plazo con pago cae en sábado, domingo o feriado, pasa al primer día hábil. Por eso el IVA de enero vence el lunes 22 de febrero, ya que el 20 es sábado. El plazo del 22 de junio supone que el lunes 21 es feriado por el Día Nacional de los Pueblos Indígenas. Confirma en el calendario oficial antes de pagar.</p>
+<p>Si pagas con mandato, es decir, con cargo automático en tu cuenta (PEC), hazlo un día antes: en 2026 el SII fijó ese vencimiento el día anterior a cada fecha con pago.</p>
 
 <h2>Qué se declara en el Formulario 29</h2>
 <p>Aunque se le conoce como "la declaración del IVA", el F29 es más amplio. Según la <a href="https://www.sii.cl/pagina/iva/guia_f29.htm" target="_blank" rel="noopener">guía del Formulario 29 del SII</a>, en él se declaran y pagan mensualmente:</p>
@@ -6973,7 +6994,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <h2>Checklist antes de presentar el F29</h2>
 <ol>
 <li><strong>Identifica tu plazo:</strong> día 12, día 20 o día 28, según si pagas en sii.cl, si eres emisor electrónico y si hay monto a pagar.</li>
-<li><strong>Revisa el calendario del SII</strong> del mes: si tu fecha con pago (día 12 o día 20) cae en fin de semana o feriado, se corre al día hábil siguiente. El día 28 sin pago no se corre: en noviembre de 2026 vence el sábado 28.</li>
+<li><strong>Revisa el calendario del SII</strong> del mes: si tu fecha con pago (día 12 o día 20) cae en fin de semana o feriado, se corre al día hábil siguiente. El día 28 sin pago no se corre: en febrero de 2027 vence el domingo 28.</li>
 <li><strong>Cuadra ventas y compras</strong> con el Registro de Compras y Ventas; acepta o reclama las facturas recibidas que falten.</li>
 <li><strong>Calcula el IVA</strong> neto contra bruto con la <a href="/calculadoras/calculadora-iva">calculadora de IVA</a> y verifica el remanente del mes anterior.</li>
 <li><strong>Calcula el PPM</strong> multiplicando las ventas netas del mes, sin IVA, por la tasa de tu propuesta F29; para una estimación anual usa la <a href="/calculadoras/calculadora-ppm">calculadora de PPM</a>.</li>
@@ -6985,7 +7006,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Importante</strong><p>Este artículo es informativo y no reemplaza la asesoría de un contador. Las fechas pueden cambiar por resolución del SII o por feriados; confirma siempre en el calendario oficial antes de declarar.</p></div></aside>
 
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 18 de noviembre de 2026 con la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">pregunta frecuente del SII sobre plazos de IVA</a>, el <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario de IVA (PPM) del SII</a>, la <a href="https://www.sii.cl/pagina/iva/guia_f29.htm" target="_blank" rel="noopener">guía del Formulario 29</a>, la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1908.htm" target="_blank" rel="noopener">pregunta frecuente sobre la base del PPM</a> y el <a href="https://www.bcn.cl/leychile/navegar?idNorma=6374" target="_blank" rel="noopener">Código Tributario en Ley Chile</a> (artículos 36, 53 y 97).</p>`,
+<p>Fechas revisadas el 25 de diciembre de 2026 y el resto del contenido, el 18 de noviembre, con la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">pregunta frecuente del SII sobre plazos de IVA</a>, el <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario de IVA (PPM) del SII</a>, la <a href="https://www.sii.cl/pagina/iva/guia_f29.htm" target="_blank" rel="noopener">guía del Formulario 29</a>, la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1908.htm" target="_blank" rel="noopener">pregunta frecuente sobre la base del PPM</a> y el <a href="https://www.bcn.cl/leychile/navegar?idNorma=6374" target="_blank" rel="noopener">Código Tributario en Ley Chile</a> (artículos 36, 53 y 97).</p>`,
   },
   // #38 — Satélite de familia: referencias legales, no pensión sugerida.
   {
