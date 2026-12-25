@@ -238,7 +238,7 @@ export const guiasWave2BonosSueldo: Guia[] = [
     title: 'Bono de Invierno y Bono Calefacción (Aysén) 2026–2027: montos, fechas y requisitos',
     intent: '¿Cuál es el monto del Bono de Invierno y del Bono Calefacción (ex Bono Leña) en Chile, quiénes lo reciben y cómo consultar?',
     description:
-      'Guía oficial del Bono de Invierno IPS ($81.257 en 2026) y del Subsidio de Calefacción para Aysén / ex Bono Leña ($100.000): requisitos, fechas de pago y vigencia 2027.',
+      'Guía oficial del Bono de Invierno IPS ($81.257 en 2026 y 2027) y del Subsidio de Calefacción para Aysén / ex Bono Leña ($100.000): requisitos, fechas de pago y vigencia 2027.',
     category: 'familia',
     categoryLabel: 'Familia y beneficios',
     keywords: [
@@ -249,6 +249,7 @@ export const guiasWave2BonosSueldo: Guia[] = [
       'bono lena',
       'bono de invierno',
       'bono de invierno 2026',
+      'bono de invierno 2027',
       'bono invierno ips',
     ],
     publishedAt: PUBLISHED,
@@ -267,7 +268,7 @@ export const guiasWave2BonosSueldo: Guia[] = [
 <tr><td><strong>Subsidio de Calefacción (ex Bono Leña)</strong></td><td><strong>$100.000</strong> por hogar (pago único)</td><td>Hogares de la <strong>Región de Aysén</strong> dentro del 80% más vulnerable del RSH (priorización MDSF).</td><td>Ministerio de Desarrollo Social, vía CuentaRUT o BancoEstado (desde marzo).</td></tr>
 </tbody>
 </table></div>
-<p>Para <strong>2027</strong>, el monto del Bono de Invierno se fija en la ley anual de reajuste del sector público/pensionados (pago en mayo de 2027), mientras que el Subsidio de Calefacción de Aysén depende de la confirmación anual del Ministerio de Desarrollo Social y Familia.</p>`,
+<p>Para <strong>2027</strong>, el Bono de Invierno sigue en <strong>$81.257</strong> y se paga en mayo a quienes tengan 65 años o más el 1 de ese mes (${ext('Ley 21.866, artículo 4', 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf')}), mientras que el Subsidio de Calefacción de Aysén depende de la confirmación anual del Ministerio de Desarrollo Social y Familia.</p>`,
       },
       {
         id: 'bono-de-invierno',

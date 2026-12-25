@@ -1214,10 +1214,10 @@ export const IMPUESTO_SEGUNDA_CATEGORIA_2026 = {
  *  - Tramo 2: $63.645 (líquido ago superior; tope bruta permanente ≤ $3.511.800)
  *
  * Navidad — la Ley 21.724 art. 2 concede el aguinaldo «al 1 de diciembre de
- * cada anualidad» y ordena pagarlo «en diciembre de cada año». Montos vigentes
- * (Ley 21.806 art. 2 n°1): tramo 1 $71.206; tramo 2 $37.666; umbral $1.060.493.
- * Rigen para Navidad 2026 hasta que se publique la nueva ley de reajuste
- * (boletín 18.940-05: $74.481 / $39.399; ver `REAJUSTE` en `q1-2027`).
+ * cada anualidad» y ordena pagarlo «en diciembre de cada año». Montos de Navidad
+ * 2026 (Ley 21.866 art. 2 n°1, Diario Oficial del 24-12-2026, CVE 2924757):
+ * tramo 1 $74.481; tramo 2 $39.399; umbral $1.109.276; tope bruto $3.673.343.
+ * Antes de esa ley eran $71.206 / $37.666 con umbral $1.060.493 (Ley 21.806).
  *
  * Bono de escolaridad 2026: $89.164 total (2×$44.582).
  *
@@ -1228,8 +1228,11 @@ export const IMPUESTO_SEGUNDA_CATEGORIA_2026 = {
 export const AGUINALDO_2026 = {
   fiestas_patrias: 91_682,
   fiestas_patrias_tramo2: 63_645,
-  navidad: 71_206,
-  navidad_tramo2: 37_666,
+  navidad: 74_481,
+  navidad_tramo2: 39_399,
+  navidad_umbral_liquido: 1_109_276,
+  navidad_tope_bruto: 3_673_343,
+  /** Umbral y tope de Fiestas Patrias 2026 (Ley 21.806). */
   umbral_liquido: 1_060_493,
   tope_bruto_elegibilidad: 3_511_800,
   escolar: 89_164,

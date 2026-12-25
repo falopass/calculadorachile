@@ -3,7 +3,8 @@ import { generateMetadata as blogMetadata } from '@/app/blog/[slug]/page';
 import { generateMetadata as calculatorMetadata } from '@/app/calculadoras/[slug]/page';
 import { getCurrentValues, type CurrentValues } from '@/lib/api/current-values';
 import { generateMetadata as ufMetadata } from '@/app/uf/[segmento]/page';
-import { metadata as kino } from '@/app/loterias/kino/page';
+import { generateMetadata as kinoMetadata } from '@/app/loterias/kino/page';
+import { readLoteriasChile } from '@/lib/loterias/store';
 import { getBecaBySlug } from '../becas-estado-2027';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { seoOverrides } from '../seo-overrides';
@@ -188,9 +189,23 @@ describe('consultas con muchas impresiones y pocos clics', () => {
     expect(meta.alternates?.canonical).toBe(`${SITE_URL}/uf/${segmento}`);
   });
 
-  it('Kino distingue el historial del resultado en vivo', () => {
-    expect(kino.title).toEqual({ absolute: 'Resultados del Kino: revisa tu cartón y los premios' });
-    expect(kino.description).toContain('sorteos guardados');
+  it.each([
+    ['2026-12-24T15:00:00Z', 'Resultados Kino 3322 del 23 de diciembre: revisa tu cartón'],
+    ['2027-01-05T15:00:00Z', 'Resultados del Kino: revisa tu cartón y los premios'],
+  ])('Kino lleva el último sorteo al título solo si está al día (%s)', async (ahora, title) => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(ahora));
+    vi.mocked(readLoteriasChile).mockResolvedValue({
+      respaldo: false,
+      documento: {
+        version: 1,
+        generadoEn: '2026-12-24T03:00:00Z',
+        loto: [],
+        kino: [{ numero: 3322, fecha: '2026-12-23', numeros: [2, 3, 4, 5, 6, 8, 10, 12, 13, 14, 15, 17, 20, 25] }],
+      },
+    });
+    const kino = await kinoMetadata();
+    expect(kino.title).toEqual({ absolute: title });
     expect(kino.description).not.toMatch(/en vivo/i);
     expect(kino.description?.length).toBeGreaterThanOrEqual(135);
     expect(kino.description?.length).toBeLessThanOrEqual(155);

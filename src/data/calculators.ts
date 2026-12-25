@@ -16,7 +16,6 @@ import {
 import { calculatorMethodologies } from '@/data/calculator-methodologies';
 import { formatCLP, formatCLP2 } from '@/lib/formatters';
 import utmMensual from '@/lib/values/utm-mensual.json';
-import { REAJUSTE } from '@/lib/q1-2027/reajuste-sector-publico';
 import { INDEMNIZACION, RECARGO_ART_168, RECARGO_ART_171, UF } from '@/lib/values/constants';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { topeGratificacion } from '@/lib/values/gratificacion-tope';
@@ -3192,7 +3191,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Las personas de 65 años o más pagan contribuciones en 2027?',
         answer:
-          'Su vivienda principal puede quedar 100% exenta desde el 1 de enero de 2027 (Ley 21.850), pero no es automático: hay que presentar una declaración jurada en el SII, una sola vez, y estar al día en las contribuciones del año anterior y en el aseo municipal. Si la presentas hasta el 31 de diciembre de 2026, la exención rige desde el 1 de enero de 2027; si la presentas durante 2027, rige desde el 1 de enero de 2028.',
+          'Su vivienda principal puede quedar 100% exenta desde el 1 de enero de 2027 (Ley 21.850), pero no es automático: hay que presentar una declaración jurada en el SII, una sola vez, y estar al día en las contribuciones del año anterior y en el aseo municipal. Si cumplías los demás requisitos al 31 de diciembre de 2026, puedes presentarla hasta el 30 de junio de 2027 y la exención rige desde el 1 de enero de 2027 (Ley 21.866). Si la presentas después, rige desde el 1 de enero de 2028.',
       },
       {
         question: '¿Dónde veo mi avalúo fiscal?',
@@ -6636,14 +6635,19 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'aguinaldo',
     name: 'Aguinaldo Fiestas Patrias / Navidad',
     description:
-      'Estima el aguinaldo de Fiestas Patrias 2026, el de Navidad 2026 o el bono de escolaridad del sector público con los montos de la ley vigente (Ley 21.724, modificada por la Ley 21.806). El bono de vacaciones del sector público es otro beneficio; esta calculadora no lo estima. Pensionados IPS: régimen distinto (ChileAtiende).',
+      'Estima el aguinaldo de Fiestas Patrias 2026, el de Navidad 2026 o el bono de escolaridad del sector público con los montos de la Ley 21.724, actualizados por las leyes 21.806 y 21.866. El bono de vacaciones del sector público es otro beneficio; esta calculadora no lo estima. Pensionados IPS: régimen distinto (ChileAtiende).',
     slug: 'calculadora-aguinaldo',
     category: 'beneficios',
     noIndex: false,
     featured: false,
     phase: 3,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-25',
     sources: [
+      {
+        name: 'Diario Oficial — Ley 21.866',
+        url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf',
+        note: 'Montos de Navidad 2026 (art. 2), publicada el 24 de diciembre de 2026',
+      },
       {
         name: 'Ley 21.724 (BCN)',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=1209939',
@@ -6652,7 +6656,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'Ley 21.806 (BCN)',
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=1221118',
-        note: 'Fijó los montos vigentes de la Ley 21.724',
+        note: 'Montos de Fiestas Patrias y escolaridad 2026',
       },
       {
         name: 'Diario Oficial CVE 2766382',
@@ -6685,7 +6689,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         options: [
           { value: 'fiestas_patrias', label: 'Fiestas Patrias 2026 (SP tramo 1)' },
-          { value: 'navidad', label: 'Navidad 2026 (ley vigente, SP tramo 1)' },
+          { value: 'navidad', label: 'Navidad 2026 (SP tramo 1)' },
           { value: 'escolar', label: 'Bono escolaridad 2026 (total)' },
         ],
       },
@@ -6714,7 +6718,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Cuánto es el aguinaldo de Navidad 2026 del sector público?',
-        answer: `Con la ley vigente es de ${formatCLP(AGUINALDO_2026.navidad)} si la remuneración líquida de noviembre fue de hasta ${formatCLP(AGUINALDO_2026.umbral_liquido)}, y de ${formatCLP(AGUINALDO_2026.navidad_tramo2)} si la superó, con un tope bruto de ${formatCLP(AGUINALDO_2026.tope_bruto_elegibilidad)} (Ley 21.724, modificada por la Ley 21.806). La nueva ley de reajuste lo sube a ${formatCLP(REAJUSTE.navidad[0])} o ${formatCLP(REAJUSTE.navidad[1])}: el Congreso la despachó el 22 de diciembre de 2026 y rige cuando se publique en el Diario Oficial. Esta calculadora usa el tramo 1 de la ley vigente.`,
+        answer: `Es de ${formatCLP(AGUINALDO_2026.navidad)} si la remuneración líquida de noviembre fue de hasta ${formatCLP(AGUINALDO_2026.navidad_umbral_liquido)}, y de ${formatCLP(AGUINALDO_2026.navidad_tramo2)} si la superó, con un tope bruto de ${formatCLP(AGUINALDO_2026.navidad_tope_bruto)}. Son los montos de la Ley 21.866, publicada el 24 de diciembre de 2026. Si tu servicio te pagó antes $71.206 o $37.666, falta la diferencia. Esta calculadora usa el tramo 1.`,
       },
       {
         question: '¿Y los pensionados del IPS?',

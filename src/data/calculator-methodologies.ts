@@ -1968,19 +1968,18 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   },
   aguinaldo: {
     summary:
-      'Estima el aguinaldo de Fiestas Patrias 2026, el de Navidad 2026 o el bono de escolaridad del sector público con los montos de la ley vigente; el régimen de pensionados IPS se cita aparte (ChileAtiende).',
+      'Estima el aguinaldo de Fiestas Patrias 2026, el de Navidad 2026 o el bono de escolaridad del sector público con los montos de la ley; el régimen de pensionados IPS se cita aparte (ChileAtiende).',
     calculationSteps: [
       'Selecciona el monto base del tipo elegido (Fiestas Patrias 2026, Navidad 2026 o escolaridad 2026) desde las constantes oficiales.',
       'Prorratea por los meses trabajados informados cuando corresponde.',
-      'Advierte que el monto de Navidad sube cuando se publique la nueva ley de reajuste.',
+      'En Navidad, avisa de la diferencia si el servicio pagó antes con el monto anterior.',
     ],
     assumptions: [
-      'Los montos provienen de la Ley 21.724, con las cantidades que fijó la Ley 21.806.',
+      'Los montos provienen de la Ley 21.724: Fiestas Patrias y escolaridad con las cantidades de la Ley 21.806, y Navidad con las de la Ley 21.866.',
       'El cálculo asume el tramo 1 del sector público salvo que se indique lo contrario en la interfaz.',
     ],
     limitations: [
       'No determina elegibilidad individual ni el tramo exacto según remuneración líquida.',
-      'El aguinaldo de Navidad 2026 usa la ley vigente; la nueva ley de reajuste lo aumenta cuando se publique en el Diario Oficial.',
       'Pensionados IPS tienen montos distintos publicados en ChileAtiende; esta estimadora no los calcula automáticamente.',
     ],
   },

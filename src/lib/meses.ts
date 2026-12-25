@@ -502,10 +502,10 @@ function vencimientosDelMes(year: number, month: number): VencimientoMes[] {
     push({
       estado: 'confirmado',
       titulo: 'Aguinaldo de Navidad del sector público',
-      detalle: `Beneficio permanente que se paga en diciembre. El texto vigente fija ${formatCLP(AGUINALDO_2026.navidad)} o ${formatCLP(AGUINALDO_2026.navidad_tramo2)} según la remuneración líquida de noviembre; puede subir si el proyecto de reajuste se publica como ley.`,
+      detalle: `Beneficio permanente que se paga en diciembre. La Ley 21.866 lo fija en ${formatCLP(AGUINALDO_2026.navidad)} o ${formatCLP(AGUINALDO_2026.navidad_tramo2)} según la remuneración líquida de noviembre.`,
       fuente: {
-        label: 'BCN, Ley 21.724 y modificación Ley 21.806',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1209939',
+        label: 'Diario Oficial, Ley 21.866 art. 2',
+        url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf',
       },
       calculadoras: ['calculadora-aguinaldo'],
       articulos: ['aguinaldo-navidad-2026-sector-publico'],

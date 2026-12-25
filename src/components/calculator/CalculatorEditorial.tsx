@@ -167,8 +167,8 @@ const SII_EXENCION_65 =
 const SII_NOTICIA_65 = 'https://www.sii.cl/noticias/2026/111126noti01pcr.htm';
 const SII_CIRCULAR_45 =
   'https://www.sii.cl/normativa_legislacion/circulares/2026/circu45.pdf';
-const SENADO_REAJUSTE_PUBLICO =
-  'https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico';
+const LEY_21866 =
+  'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf';
 const CONTRIB = CONTRIBUCIONES_BIENES_RAICES;
 const CONTRIB_100M = calculateContribuciones({
   avaluoFiscal: 100_000_000,
@@ -776,12 +776,13 @@ const EDITORIAL: Record<string, EditorialContent> = {
           </strong>
         </p>
         <p className="mt-2 text-sm leading-relaxed text-[var(--foreground)] md:text-base">
-          ¿Tienes 65 años o más? Para pedir la exención del 100 % de las contribuciones de tu
-          vivienda principal desde enero de 2027, presenta la{' '}
+          ¿Tienes 65 años o los cumples en 2027? Para pedir la exención del 100 % de las
+          contribuciones de tu vivienda principal desde enero de 2027, presenta la{' '}
           <Ext href={SII_EXENCION_65}>declaración jurada en el SII</Ext>{' '}
-          <strong>hasta el 31 de diciembre de 2026</strong>.{' '}
+          <strong>hasta el 30 de junio de 2027</strong>. El plazo vencía el 31 de diciembre de 2026 y
+          una ley nueva lo amplió.{' '}
           <a href="#exencion-65" className={aClass}>
-            Revisa los requisitos de la Ley 21.850
+            Revisa los requisitos
           </a>
           .
         </p>
@@ -829,16 +830,15 @@ const EDITORIAL: Record<string, EditorialContent> = {
           <SimpleTable
             headers={['Cuándo presentas la declaración', 'Desde cuándo rige']}
             rows={[
-              ['Hasta el 31 de diciembre de 2026', '1 de enero de 2027'],
-              ['Durante 2027', '1 de enero de 2028'],
+              ['Hasta el 30 de junio de 2027', '1 de enero de 2027'],
+              ['Entre julio y diciembre de 2027', '1 de enero de 2028'],
             ]}
           />
           <p className={pClass}>
-            Fuente: <Ext href={SII_CIRCULAR_45}>SII, Circular N° 45 de 2026</Ext>. La ley de reajuste
-            del sector público permitirá presentarla hasta el 30 de junio de 2027 y quedar exento
-            desde el 1 de enero de ese año. El{' '}
-            <Ext href={SENADO_REAJUSTE_PUBLICO}>Congreso la despachó</Ext> el 22 de diciembre de 2026;
-            mientras no se publique en el Diario Oficial, valen los plazos de la tabla.
+            Si la presentas en 2027, debes haber cumplido los demás requisitos al 31 de diciembre de
+            2026 y estar al día en los pagos cuando la envíes. La Tesorería te devolverá las cuotas de
+            2027 que ya hayas pagado. Fuentes: <Ext href={LEY_21866}>Ley 21.866</Ext>, del 24 de
+            diciembre de 2026, y <Ext href={SII_CIRCULAR_45}>SII, Circular N° 45 de 2026</Ext>.
           </p>
           <p className={pClass}>
             La rebaja para personas mayores de menores ingresos (BAM), de 50 % o 100 %, es otro
@@ -1303,7 +1303,7 @@ const EDITORIAL: Record<string, EditorialContent> = {
       <Section title="Bono de vacaciones del sector público">
         <p className={pClass}>
           El bono de vacaciones del sector público es otro beneficio, distinto del aguinaldo de
-          Navidad (anualidad 2026). Esta calculadora no lo estima. El texto vigente está explicado
+          Navidad. Esta calculadora no lo estima. El texto vigente está explicado
           en el{' '}
           <Int href="/blog/aguinaldo-navidad-pensionados-2026">
             artículo de aguinaldo de Navidad 2026
@@ -1317,10 +1317,9 @@ const EDITORIAL: Record<string, EditorialContent> = {
               a: (
                 <>
                   No. El bono de vacaciones es distinto del aguinaldo de Navidad. El texto vigente
-                  (Ley 21.724, art. 23, anualidad 2026) está explicado en el{' '}
+                  (Ley 21.724, art. 23) está explicado en el{' '}
                   <Int href="/blog/aguinaldo-navidad-pensionados-2026">artículo de Navidad</Int>.
-                  Para 2027, la nueva ley de reajuste lo sube a $118.109 o $59.054 cuando se
-                  publique.
+                  Para 2027, la Ley 21.866 lo fija en $118.109 o $59.054.
                 </>
               ),
             },

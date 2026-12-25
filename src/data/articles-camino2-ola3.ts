@@ -290,7 +290,7 @@ export const ARTICULOS_CAMINO2_OLA3: Article[] = [
 <p>¿Y qué pasa si te matriculas en primera opción y luego corres en lista de espera hacia otra universidad o te cambias antes de cerrar el periodo de retracto? El beneficio del FUAS te sigue a la institución definitiva donde mantengas tu matrícula vigente, pero debes repetir la entrega de antecedentes de acreditación socioeconómica en la nueva casa de estudios y confirmar que esa institución esté adscrita al beneficio esperado (sobre todo si buscas Gratuidad).</p>
 
 <h2>Qué revisar en paralelo: becas JUNAEB y segundo periodo FUAS</h2>
-<p>Recuerda que mientras esperas los resultados de Preselección del 14 de enero de 2027, la ventana de <strong>JUNAEB</strong> (Beca Presidente de la República en renovación, Beca Indígena, BIT y BPTP) corre por un carril aparte y <strong>cierra el 29 de enero de 2027 a las 12:00 horas</strong> en ${ext(URL_JUNAEB, 'junaeb.cl')}. No dejes tu renovación JUNAEB para marzo pensando que el FUAS la incluye.</p>
+<p>Recuerda que mientras esperas los resultados de Preselección del 14 de enero de 2027, la ventana de <strong>JUNAEB</strong> (Beca Presidente de la República, Beca Indígena y BIT) corre por un carril aparte y <strong>cierra el 29 de enero de 2027 a las 12:00 horas</strong> en ${ext(URL_JUNAEB, 'junaeb.cl')}. No dejes tu renovación JUNAEB para marzo pensando que el FUAS la incluye. La excepción es la <a href="/becas-2027/beca-practica-tecnico-profesional">Beca Práctica Técnico Profesional</a>, que recibe postulaciones hasta el 12 de marzo de 2027 a las 12:00 horas.</p>
 <p>Para profundizar en cómo se integran Gratuidad, becas de arancel, Fondo Solidario y CAE a lo largo de toda tu carrera, consulta nuestra guía completa de <a href="/guias/becas-y-creditos-educacion-superior-chile-2027">becas y créditos de educación superior en Chile 2027</a>.</p>
 `,
   },
@@ -305,7 +305,7 @@ export const ARTICULOS_CAMINO2_OLA3: Article[] = [
     description:
       'Guía práctica de BPR (6,2 y 12,4 UTM) y Beca Indígena ($100.550, $208.280 y $654.600) JUNAEB 2027: ventana abierta hasta el 29 de enero (12:00 h), CONADI, RSH y renovación en Superior.',
     date: FECHA_OLA3,
-    updatedAt: FECHA_OLA3,
+    updatedAt: '2026-12-25',
     category: 'educacion',
     readingTime: 10,
     disclaimerOrganismo: 'JUNAEB y CONADI',
@@ -347,14 +347,14 @@ export const ARTICULOS_CAMINO2_OLA3: Article[] = [
           'La norma general cubre desde 5° hasta 8° año básico, pero existe una excepción específica para estudiantes acreditados de los pueblos Yagán y Kawésqar, quienes pueden acceder desde 1° año básico.',
       },
       {
-        question: '¿Si estoy renovando la Beca Indígena en la universidad y mi RSH subió al 70%, la pierdo?',
+        question: '¿Si estoy renovando la Beca Indígena y mi RSH subió al 70%, la pierdo?',
         answer:
-          'No la pierdes por ese motivo. Aunque la postulación nueva exige RSH hasta el 60%, para renovación en Educación Superior JUNAEB amplía el tope socioeconómico hasta el 70% del RSH (y en Rapa Nui el límite llega al 80%).',
+          'No la pierdes por ese motivo. Para postular se exige RSH hasta el 60%, pero para renovar en el mismo nivel (Básica, Media o Educación Superior) el tope es 70%, y en Isla de Pascua, 80%. Si pasas de Media a Educación Superior debes postular de nuevo, con tope de 60%.',
       },
       {
         question: '¿Puedo cobrar al mismo tiempo la Beca Presidente de la República y la Beca Indígena?',
         answer:
-          'Por regla general de bases JUNAEB, no se acumulan dos becas monetarias de mantención de libre disposición en paralelo; sin embargo, cualquiera de las dos sí es compatible con Gratuidad, becas de arancel del Mineduc y con la tarjeta de alimentación BAES.',
+          'Por regla general de bases JUNAEB, no se acumulan dos becas monetarias de mantención de libre disposición en paralelo: si obtienes ambas, JUNAEB mantiene la de mayor monto. Aun así, cualquiera de las dos sí es compatible con Gratuidad, becas de arancel del Mineduc y con la tarjeta de alimentación BAES.',
       },
     ],
     content: `
@@ -376,7 +376,7 @@ export const ARTICULOS_CAMINO2_OLA3: Article[] = [
 <tr><td>Postulación nueva en Media</td><td>Sí (1° a 4° medio)</td><td>Sí (1° a 4° medio)</td></tr>
 <tr><td>Postulación nueva en Superior</td><td><strong>NO existe</strong> (solo renovación de becarios de Media)</td><td>Sí (pregrado en universidades, IP y CFT reconocidos)</td></tr>
 <tr><td>Tope RSH postulación</td><td>Hasta 40% RSH</td><td>Hasta 60% RSH (hasta 80% en Rapa Nui)</td></tr>
-<tr><td>Tope RSH renovación Superior</td><td>Reglas de mantención cohorte JUNAEB</td><td>Ampliado hasta 70% RSH (80% Rapa Nui)</td></tr>
+<tr><td>Tope RSH para renovar</td><td>Hasta 40% RSH si te becaron desde 2023; hasta 70% si te becaron hasta 2022</td><td>Hasta 70% RSH en todos los niveles (80% Rapa Nui)</td></tr>
 <tr><td>Nota mínima exigida</td><td>&ge; 6,0 en Media · &ge; 5,0 en Superior (+ PAES &ge; 485 al ingresar a U)</td><td>&ge; 5,0 en Básica/Media (y egreso Media) · &ge; 4,5 en Superior</td></tr>
 <tr><td>Monto anual y cuotas</td><td>6,2 UTM Media (${formatCLP(BPR_ACTUAL.mediaAnualClp)}, ~${formatCLP(BPR_ACTUAL.mediaCuotaMensual10Clp)} × 10) · 12,4 UTM Superior (${formatCLP(BPR_ACTUAL.superiorAnualClp)}, ~${formatCLP(BPR_ACTUAL.superiorCuotaMensual10Clp)} × 10)</td><td>Básica ${formatCLP(INDIG.basicaAnualClp)} (2 cuotas de ~${formatCLP(INDIG_CUOTA_BASICA)}) · Media ${formatCLP(INDIG.mediaAnualClp)} (2 cuotas de ~${formatCLP(INDIG_CUOTA_MEDIA)}) · Superior ${formatCLP(INDIG.superiorAnualClp)} (10 cuotas de ~${formatCLP(INDIG_CUOTA_SUP)})</td></tr>
 </tbody>
@@ -421,7 +421,7 @@ export const ARTICULOS_CAMINO2_OLA3: Article[] = [
 <ul>
 <li><strong>BMES (${formatCLP(BMES_ANUAL)}/año en 10 cuotas de ~${formatCLP(BMES_MENSUAL)}):</strong> no tiene postulación nueva en 2027; solo renueva automáticamente a estudiantes de cohortes previas que mantienen un beneficio de arancel Mineduc.</li>
 <li><strong>BAES (${formatCLP(BAES_AMOUNTS.resto)}/mes nacional y ${formatCLP(BAES_AMOUNTS.magallanes)}/mes Magallanes):</strong> tarjeta mensual de alimentación asignada automáticamente al obtener Gratuidad, becas Mineduc o créditos en deciles 1 al 6. Es 100% compatible con BPR y Beca Indígena; simula tu presupuesto diario en <a href="/educacion/beca-baes">Beca BAES</a>.</li>
-<li><strong>Beca de Integración Territorial (BIT) y BPTP:</strong> si te mudas desde una zona aislada o egresas de liceo técnico profesional hacia práctica supervisada, revisa sus fichas dedicadas en nuestro <a href="/becas-2027">simulador de becas 2027</a> antes del 29 de enero.</li>
+<li><strong>Beca de Integración Territorial (BIT) y BPTP:</strong> si te mudas desde una zona aislada o egresas de liceo técnico profesional hacia práctica supervisada, revisa sus fichas dedicadas en nuestro <a href="/becas-2027">simulador de becas 2027</a>. La BIT cierra el 29 de enero; la BPTP, que paga $65.000 en una cuota, recibe postulaciones hasta el 12 de marzo a las 12:00 horas.</li>
 <li><strong>TNE 2027:</strong> pase escolar con tarifa liberada en Básica y rebajada en Media y Superior los 365 días del año. Quienes entran a 5° básico, 1° medio o 1° año superior deben tomarse la foto en ${ext(URL_TNE, 'tne.cl')}; los renovantes revalidan habitualmente hasta mayo en tótems bip! (RM) o con sello regional.</li>
 </ul>
 

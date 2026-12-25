@@ -1,15 +1,11 @@
 import Link from 'next/link';
 import { combinaciones } from '@/lib/loterias/probabilidades';
-import { readLoteriasChile } from '@/lib/loterias/store';
-import { ADICIONALES_KINO, JUEGOS, type JuegoLoteria } from '@/lib/loterias/types';
+import { ADICIONALES, JUEGOS, type JuegoLoteria, type PremioCategoria } from '@/lib/loterias/types';
+import { fechaSorteo, infoLoteria, leerLoterias, sinActualizar } from './datos';
 import LoteriasPage from './LoteriasPage';
 import VerificadorCarton from './VerificadorCarton';
 
-const formatoFecha = new Intl.DateTimeFormat('es-CL', { dateStyle: 'long', timeZone: 'UTC' });
-
-function fechaSorteo(fecha: string) {
-  return formatoFecha.format(new Date(fecha + 'T00:00:00Z'));
-}
+const enPesos = (monto: number) => '$' + monto.toLocaleString('es-CL');
 
 function Bolillas({ numeros }: { numeros: number[] }) {
   return (
@@ -21,53 +17,83 @@ function Bolillas({ numeros }: { numeros: number[] }) {
   );
 }
 
-export default async function ResultadosSorteo({ juego, info }: { juego: JuegoLoteria; info: { title: string; path: string; description: string } }) {
-  const { documento, respaldo } = await readLoteriasChile();
+function TablaPremios({ premios }: { premios: PremioCategoria[] }) {
+  const mayor = premios[0];
+  return (
+    <section className="mt-6" aria-labelledby="premios-sorteo">
+      <h2 id="premios-sorteo" className="text-xl font-bold">Ganadores y premios del sorteo</h2>
+      <p className="mt-2 leading-7">
+        {mayor.ganadores === 0
+          ? `Nadie acertó los ${mayor.aciertos} números. El monto de esa categoría era ${enPesos(mayor.total)}.`
+          : `Con ${mayor.aciertos} aciertos hubo ${mayor.ganadores.toLocaleString('es-CL')} ${mayor.ganadores === 1 ? 'cartón ganador' : 'cartones ganadores'}.`}
+      </p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr className="border-b border-neutral-300">
+              <th scope="col" className="py-2 pr-3">Aciertos</th>
+              <th scope="col" className="py-2 pr-3 text-right">Ganadores</th>
+              <th scope="col" className="py-2 text-right">Premio por ganador</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-neutral-200 tabular-nums">
+            {premios.map((premio) => (
+              <tr key={premio.aciertos}>
+                <th scope="row" className="py-2 pr-3 font-semibold">{premio.aciertos}</th>
+                <td className="py-2 pr-3 text-right">{premio.ganadores.toLocaleString('es-CL')}</td>
+                <td className="py-2 text-right">{premio.porGanador === null ? 'Sin ganadores' : enPesos(premio.porGanador)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+export default async function ResultadosSorteo({ juego }: { juego: JuegoLoteria }) {
+  const [{ documento, respaldo }, info] = await Promise.all([leerLoterias(), infoLoteria(juego)]);
   const historial = documento[juego];
   const [ultimo, ...anteriores] = historial;
-  const desactualizado = ultimo && Date.now() - Date.parse(ultimo.fecha + 'T23:59:59Z') > 4 * 86_400_000;
+  const desactualizado = ultimo && sinActualizar(ultimo);
   const frecuencias = new Map<number, number>();
   for (const sorteo of historial) {
     for (const numero of sorteo.numeros) frecuencias.set(numero, (frecuencias.get(numero) ?? 0) + 1);
   }
   const frecuentes = [...frecuencias].sort(([a, n], [b, m]) => m - n || a - b).slice(0, 5);
-  const adicionales = ultimo && 'adicionales' in ultimo ? ultimo.adicionales : undefined;
+  const adicionales = ultimo?.adicionales ?? {};
   const formato = JUEGOS[juego];
+  const otro = juego === 'kino' ? { path: '/loterias/loto', nombre: 'Loto', sorteo: documento.loto[0] } : { path: '/loterias/kino', nombre: 'Kino', sorteo: documento.kino[0] };
 
   return (
     <LoteriasPage {...info} organismo={juego === 'loto' ? 'Polla Chilena de Beneficencia' : 'Lotería de Concepción'}>
-      {juego === 'kino' ? (
-        <p className="mb-4 leading-7">
-          <strong>Calendario habitual del Kino. {formato.calendario}</strong>{' '}
-          Busca el número y la fecha de tu sorteo antes de comparar el cartón. Aquí ves resultados
-          guardados, sin actualización en vivo. Si aún no aparece tu sorteo, revisa el cartón en{' '}
-          <a className="font-semibold text-primary underline underline-offset-4" href={formato.oficial}>
-            Lotería de Concepción
-          </a>.
-        </p>
-      ) : (
-        <p className="mb-4 text-sm leading-6 text-neutral-700"><strong>Calendario habitual.</strong> {formato.calendario} Confirma cambios de horario en el sitio oficial.</p>
-      )}
       {ultimo ? (
         <>
-          {juego === 'kino' && (
-            <p className="mb-4">
-              <a href="#verificador-carton" className="inline-flex min-h-11 items-center rounded-lg bg-slate-800 px-4 text-sm font-semibold text-white hover:bg-slate-900">Comparar mis 14 números</a>
-            </p>
-          )}
           <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5" aria-labelledby="ultimo-sorteo">
-            <p className="text-sm font-semibold text-slate-700">{respaldo || !documento.generadoEn ? 'Resultado de archivo' : desactualizado ? 'Último registro guardado · sin actualización reciente' : 'Último resultado guardado'}</p>
+            <p className="text-sm font-semibold text-slate-700">{respaldo || !documento.generadoEn ? 'Resultado de archivo' : desactualizado ? 'Último registro guardado · sin actualización reciente' : 'Último sorteo'}</p>
             <h2 id="ultimo-sorteo" className="mt-1 text-xl font-bold">Sorteo N.° {ultimo.numero}</h2>
             <p className="mb-3 mt-1 text-sm text-neutral-700"><time dateTime={ultimo.fecha}>{fechaSorteo(ultimo.fecha)}</time></p>
             <Bolillas numeros={ultimo.numeros} />
-            {'comodin' in ultimo && <p className="mt-3 text-sm text-neutral-700">Comodín <strong className="ml-1 tabular-nums">{ultimo.comodin}</strong></p>}
+            {ultimo.comodin !== undefined && <p className="mt-3 text-sm text-neutral-700">Comodín <strong className="ml-1 tabular-nums">{ultimo.comodin}</strong></p>}
+            <p className="mt-4">
+              <a href="#verificador-carton" className="inline-flex min-h-11 items-center rounded-lg bg-slate-800 px-4 text-sm font-semibold text-white hover:bg-slate-900">Comparar mis {formato.elegidos} números</a>
+            </p>
           </section>
+          <p className="mt-4 leading-7">
+            <strong>Días de sorteo.</strong> {formato.calendario} Esta página se actualiza la noche de cada
+            sorteo, cuando se publican los números. Los datos se toman de lotero.cl. Si aún no aparece tu
+            sorteo, o para cobrar un premio, revisa el cartón en{' '}
+            <a className="font-semibold text-primary underline underline-offset-4" href={formato.oficial}>
+              {juego === 'kino' ? 'Lotería de Concepción' : 'Polla Chilena'}
+            </a>.
+          </p>
+          {ultimo.premios && ultimo.premios.length > 0 && <TablaPremios premios={ultimo.premios} />}
           <VerificadorCarton juego={juego} historial={historial} />
-          {adicionales && Object.keys(adicionales).length > 0 && (
+          {Object.keys(adicionales).length > 0 && (
             <section className="mt-6" aria-labelledby="sorteos-adicionales">
-              <h2 id="sorteos-adicionales" className="text-xl font-bold">Sorteos adicionales publicados</h2>
-              {Object.entries(ADICIONALES_KINO).map(([clave, etiqueta]) => {
-                const numeros = adicionales[clave as keyof typeof ADICIONALES_KINO];
+              <h2 id="sorteos-adicionales" className="text-xl font-bold">Otros juegos del sorteo {ultimo.numero}</h2>
+              {Object.entries(ADICIONALES[juego]).map(([clave, etiqueta]) => {
+                const numeros = adicionales[clave];
                 return numeros ? (
                   <div key={clave} className="mt-3 rounded-lg border border-neutral-200 p-3">
                     <h3 className="mb-2 text-sm font-semibold">{etiqueta}</h3>
@@ -84,7 +110,7 @@ export default async function ResultadosSorteo({ juego, info }: { juego: JuegoLo
                 {anteriores.map((sorteo) => (
                   <li key={sorteo.numero} className="py-2 text-sm leading-6 text-neutral-700">
                     <strong>N.° {sorteo.numero}</strong> · <time dateTime={sorteo.fecha}>{fechaSorteo(sorteo.fecha)}</time> · {sorteo.numeros.join(', ')}
-                    {'comodin' in sorteo && ' · Comodín ' + sorteo.comodin}
+                    {sorteo.comodin !== undefined && ' · Comodín ' + sorteo.comodin}
                   </li>
                 ))}
               </ul>
@@ -125,6 +151,12 @@ export default async function ResultadosSorteo({ juego, info }: { juego: JuegoLo
           </p>
         </section>
       )}
+      <p className="mt-6 leading-7">
+        ¿También juegas {otro.nombre}?{' '}
+        <Link href={otro.path} className="font-semibold text-primary underline underline-offset-4">
+          Resultados del {otro.nombre}{otro.sorteo && ` ${otro.sorteo.numero} del ${fechaSorteo(otro.sorteo.fecha)}`}
+        </Link>.
+      </p>
       <Link href="/loterias/probabilidades-impuesto-premios" className="mt-5 inline-block font-semibold text-primary underline underline-offset-4">Consultar probabilidades e impuesto a los premios</Link>
     </LoteriasPage>
   );

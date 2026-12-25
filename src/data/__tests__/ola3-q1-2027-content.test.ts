@@ -130,7 +130,7 @@ describe('Ola 3 Q1 2027: guías y artículos', () => {
     (_slug, article) => {
       expect(ARTICLE_CATEGORIES.has(article.category)).toBe(true);
       expect(article.date).toBe(FECHA);
-      expect(article.updatedAt).toBe(FECHA);
+      expect(article.updatedAt! >= FECHA).toBe(true);
       expect(article.faq?.length ?? 0).toBeGreaterThanOrEqual(4);
       expect(article.faq!.every((item) => item.question.trim() && item.answer.trim())).toBe(true);
       expect(article.sources.length).toBeGreaterThanOrEqual(3);

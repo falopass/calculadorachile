@@ -2,6 +2,7 @@
 // y para /api/values/refresh: busca CMF primero, BCentral segundo, y conserva
 // el último valor válido cuando una fuente falla.
 
+import { avisarIndexNow } from '../indexnow';
 import { fetchBCentral, fetchLatestEntry, type BCentralCredentials } from '@/lib/api/bcentral';
 import { BCENTRAL_CODES } from '@/lib/api/codigos';
 import { FALLBACK_VALUES } from '@/lib/values/fallback';
@@ -190,16 +191,15 @@ function fechaCoinGecko(precio: CoinGeckoPrecio | undefined): string {
   return typeof ts === 'number' && Number.isFinite(ts) ? new Date(ts * 1000).toISOString() : new Date().toISOString();
 }
 
-const INDEXNOW_KEY = '4086dac7730f55ca0838c2cdf52174fe';
 const INDEXNOW_URLS: Partial<Record<IndicadorOficialKey, string[]>> = {
-  euro: ['https://calculadorachile.cl/euro-hoy', 'https://calculadorachile.cl/calculadoras/calculadora-conversor-divisas'],
-  ipcMensual: ['https://calculadorachile.cl/ipc-del-mes', 'https://calculadorachile.cl/calculadoras/calculadora-ipc'],
-  tpm: ['https://calculadorachile.cl/tasa-de-politica-monetaria-hoy'],
-  cobre: ['https://calculadorachile.cl/precio-del-cobre-hoy'],
-  tmc: ['https://calculadorachile.cl/tasa-maxima-convencional', 'https://calculadorachile.cl/calculadoras/calculadora-credito-consumo'],
-  uf: ['https://calculadorachile.cl/calculadoras/calculadora-uf-clp'],
-  utm: ['https://calculadorachile.cl/calculadoras/calculadora-utm-clp'],
-  dolar: ['https://calculadorachile.cl/calculadoras/calculadora-conversor-divisas'],
+  euro: ['/euro-hoy', '/calculadoras/calculadora-conversor-divisas'],
+  ipcMensual: ['/ipc-del-mes', '/calculadoras/calculadora-ipc'],
+  tpm: ['/tasa-de-politica-monetaria-hoy'],
+  cobre: ['/precio-del-cobre-hoy'],
+  tmc: ['/tasa-maxima-convencional', '/calculadoras/calculadora-credito-consumo'],
+  uf: ['/calculadoras/calculadora-uf-clp'],
+  utm: ['/calculadoras/calculadora-utm-clp'],
+  dolar: ['/calculadoras/calculadora-conversor-divisas'],
 };
 
 /** IndexNow solo para URLs cuyo valor observado realmente cambió. */
@@ -212,22 +212,7 @@ async function submitChangedUrls(previous: OfficialDataDocument | null, next: Of
       for (const url of urlsForKey) urls.add(url);
     }
   }
-  if (!urls.size) return;
-  try {
-    await fetch('https://api.indexnow.org/indexnow', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({
-        host: 'calculadorachile.cl',
-        key: INDEXNOW_KEY,
-        keyLocation: `https://calculadorachile.cl/${INDEXNOW_KEY}.txt`,
-        urlList: [...urls],
-      }),
-      signal: AbortSignal.timeout(5_000),
-    });
-  } catch {
-    // IndexNow es best-effort y nunca debe tumbar el pipeline de datos.
-  }
+  await avisarIndexNow(urls);
 }
 
 

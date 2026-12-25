@@ -82,7 +82,7 @@ function articuloRecomendado(
       href: '/blog/beca-presidente-republica-indigena-junaeb-2027',
       label: 'Artículo: Beca Presidente de la República e Indígena JUNAEB 2027',
       descripcion:
-        'Montos en UTM y CLP, requisitos de renovación y plazos de la ventana abierta hasta el 29 de enero.',
+        'Montos en UTM y CLP, requisitos de renovación y plazos hasta el 29 de enero.',
     };
   }
   if (beca.organismo === 'ANID') {
@@ -368,6 +368,25 @@ export default async function BecaEstadoDetallePage(props: Props) {
             <li key={paso}>{paso}</li>
           ))}
         </ol>
+        {beca.accesosOficiales && (
+          <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <h3 className="font-semibold text-slate-900">Accesos oficiales</h3>
+            <ul className="mt-2 space-y-1">
+              {beca.accesosOficiales.map((acceso) => (
+                <li key={acceso.href}>
+                  <a
+                    className={`${claseEnlace} inline-block py-1`}
+                    href={acceso.href}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {acceso.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* Preguntas frecuentes */}

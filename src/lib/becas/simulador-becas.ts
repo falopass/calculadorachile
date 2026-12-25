@@ -34,6 +34,9 @@ export const CONSTANTES_BECAS_2027 = {
     promedioSuperiorMin: 5.0,
     paesMinUniversidad: 485,
     rshPostulacionMax: 40,
+    /** Renovación: 40% para becados desde 2023; 70% para becados hasta 2022 (Res. Ex. DN-03887/2026). */
+    rshRenovacionMax: 40,
+    rshRenovacionBecadosHasta2022Max: 70,
   },
   indigena: {
     basicaAnualClp: 100_550,
@@ -43,7 +46,7 @@ export const CONSTANTES_BECAS_2027 = {
     superiorAnualClp: 654_600,
     superiorCuotasMax: 10,
     rshPostulacionMax: 60,
-    rshRenovacionSuperiorMax: 70,
+    rshRenovacionMax: 70,
     rshRapaNuiMax: 80,
     promedioEscolarMin: 5.0,
     promedioSuperiorMin: 4.5,
@@ -51,6 +54,9 @@ export const CONSTANTES_BECAS_2027 = {
   bmes: {
     anualClp: 207_950,
     cuotas: 10,
+  },
+  practicaTp: {
+    pagoUnicoClp: 65_000,
   },
   mineduc: {
     gratuidadRshMax: 60,
@@ -364,6 +370,18 @@ function evaluarBecaIndividual(
           };
         }
 
+        if (perfil.tramoRsh > CONSTANTES_BECAS_2027.bpr.rshRenovacionBecadosHasta2022Max) {
+          motivos.push(`Tu tramo RSH (${perfil.tramoRsh}%) supera el máximo para renovar la BPR: 40% si te becaron desde 2023 o 70% si te becaron hasta 2022.`);
+          return {
+            ...base,
+            estado: 'no_califica',
+            montoEstimadoAnualClp: bprClp.superiorAnualClp,
+            montoTexto: `${formatCLP(bprClp.superiorAnualClp)}/año (12,4 UTM)`,
+            motivos,
+            alertas,
+          };
+        }
+
         if (perfil.nivel === 'pregrado_universidad') {
           if (perfil.puntajePaes > 0 && perfil.puntajePaes < CONSTANTES_BECAS_2027.bpr.paesMinUniversidad) {
             motivos.push(
@@ -389,6 +407,18 @@ function evaluarBecaIndividual(
               alertas,
             };
           }
+        }
+
+        if (perfil.tramoRsh > CONSTANTES_BECAS_2027.bpr.rshRenovacionMax) {
+          motivos.push(`Con tu tramo RSH (${perfil.tramoRsh}%) solo puedes renovar si te becaron hasta 2022 (tope 70%). Si te becaron desde 2023, el tope es 40%.`);
+          return {
+            ...base,
+            estado: 'revisar',
+            montoEstimadoAnualClp: bprClp.superiorAnualClp,
+            montoTexto: `${formatCLP(bprClp.superiorAnualClp)}/año (12,4 UTM · ~${formatCLP(bprClp.superiorCuotaMensual10Clp)}/cuota)`,
+            motivos,
+            alertas,
+          };
         }
 
         motivos.push('Cumples los criterios de renovación de BPR en Educación Superior (becario de Media y rendimiento vigente).');
@@ -490,11 +520,11 @@ function evaluarBecaIndividual(
         };
       }
 
-      if (esSup && perfil.tramoRsh <= CONSTANTES_BECAS_2027.indigena.rshRenovacionSuperiorMax) {
+      if (perfil.tramoRsh <= CONSTANTES_BECAS_2027.indigena.rshRenovacionMax) {
         motivos.push(
-          'Tu RSH (70%) supera el 60% de postulación inicial, pero es elegible si estás RENOVANDO la Beca Indígena en Educación Superior.',
+          'Tu RSH (70%) supera el 60% que se pide para postular, pero sirve si estás RENOVANDO la Beca Indígena en el mismo nivel.',
         );
-        alertas.push('Tope ampliado al 70% RSH aplica únicamente para renovación en Educación Superior (80% en Rapa Nui).');
+        alertas.push('El tope de 70% rige solo para renovar (80% en Isla de Pascua). Si pasas a Media o a Educación Superior, debes postular de nuevo y el tope es 60%.');
         return {
           ...base,
           estado: 'revisar',
@@ -555,15 +585,26 @@ function evaluarBecaIndividual(
 
     case 'beca-integracion-territorial': {
       if (perfil.nivel === 'media' || esPregrado(perfil.nivel)) {
+        if (perfil.esZonaAislada && perfil.tramoRsh > 80) {
+          motivos.push(`Tu RSH (${perfil.tramoRsh}%) supera el 80% que JUNAEB fija como tope para esta beca.`);
+          return {
+            ...base,
+            estado: 'no_califica',
+            montoEstimadoAnualClp: null,
+            montoTexto: '18,7 UTM al año más traslado',
+            motivos,
+            alertas,
+          };
+        }
         if (perfil.esZonaAislada) {
           motivos.push('Indicaste residencia en zona aislada con desplazamiento geográfico; verifica que tu comuna figure en la nómina de BIT, Beca Patagonia Aysén o Residencia Indígena.');
           return {
             ...base,
             estado: 'revisar',
             montoEstimadoAnualClp: null,
-            montoTexto: 'Mantención y traslados según bases JUNAEB',
+            montoTexto: '18,7 UTM al año en 10 cuotas más traslado (3,73 a 18,65 UTM según tu origen)',
             motivos,
-            alertas: ['Postulación abierta hasta el 29 de enero de 2027 (12:00 h) en Portal JUNAEB.'],
+            alertas: ['Postulación hasta el 29 de enero de 2027 (12:00 h) en Portal JUNAEB.'],
           };
         }
         motivos.push('Requiere residir en una zona aislada definida por JUNAEB y desplazarte por falta de oferta educativa local.');
@@ -571,7 +612,7 @@ function evaluarBecaIndividual(
           ...base,
           estado: 'no_califica',
           montoEstimadoAnualClp: null,
-          montoTexto: 'Según zona aislada y bases JUNAEB',
+          montoTexto: '18,7 UTM al año más traslado',
           motivos,
           alertas,
         };
@@ -591,11 +632,12 @@ function evaluarBecaIndividual(
       if (perfil.egresadoEmtpPractica) {
         motivos.push('Cumples el perfil de estudiante/egresado de Enseñanza Media Técnico Profesional matriculado en práctica supervisada.');
         alertas.push('Tu liceo EMTP debe validar la práctica en la plataforma JUNAEB para cursar el pago.');
+        alertas.push('Postulación hasta el 12 de marzo de 2027 (12:00 h) en el Portal de Becas JUNAEB.');
         return {
           ...base,
           estado: 'califica',
-          montoEstimadoAnualClp: null,
-          montoTexto: 'Aporte único anual según bases JUNAEB',
+          montoEstimadoAnualClp: CONSTANTES_BECAS_2027.practicaTp.pagoUnicoClp,
+          montoTexto: `${formatCLP(CONSTANTES_BECAS_2027.practicaTp.pagoUnicoClp)} en una cuota`,
           motivos,
           alertas,
         };

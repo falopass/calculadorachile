@@ -108,6 +108,7 @@ describe('evaluarBecasEstado2027', () => {
   it('habilita renovación de BPR Superior cuando viene con BPR de Media, nota >= 5,0 y PAES >= 485', () => {
     const res = evaluarBecasEstado2027({
       ...PERFIL_BASE_PREGRADO,
+      tramoRsh: 40,
       tieneBprMedia: true,
       promedioNotas: 5.4,
       puntajePaes: 520,
@@ -130,7 +131,36 @@ describe('evaluarBecasEstado2027', () => {
     expect(bprBajo?.estado).toBe('no_califica');
   });
 
-  it('evalúa Beca Indígena según CONADI, RSH 60%, ampliación 70% renovación superior y 80% Rapa Nui', () => {
+  it('aplica el tramo RSH de renovación de la BPR: 40% desde 2023 y 70% para becados hasta 2022', () => {
+    const estado = (tramoRsh: PerfilBecas2027['tramoRsh']) =>
+      evaluarBecasEstado2027({
+        ...PERFIL_BASE_PREGRADO,
+        tieneBprMedia: true,
+        promedioNotas: 5.4,
+        puntajePaes: 520,
+        tramoRsh,
+      }).evaluaciones.find((e) => e.slug === 'beca-presidente-de-la-republica')?.estado;
+
+    expect(estado(40)).toBe('califica');
+    expect(estado(50)).toBe('revisar');
+    expect(estado(70)).toBe('revisar');
+    expect(estado(80)).toBe('no_califica');
+  });
+
+  it('informa los $65.000 y el cierre del 12 de marzo en la Beca Práctica Técnico Profesional', () => {
+    const practica = evaluarBecasEstado2027({
+      ...PERFIL_BASE_PREGRADO,
+      nivel: 'media',
+      egresadoEmtpPractica: true,
+    }).evaluaciones.find((e) => e.slug === 'beca-practica-tecnico-profesional');
+
+    expect(practica?.estado).toBe('califica');
+    expect(practica?.montoEstimadoAnualClp).toBe(65_000);
+    expect(practica?.alertas.some((a) => a.includes('12 de marzo de 2027'))).toBe(true);
+    expect(getBecaBySlug('beca-practica-tecnico-profesional')?.ventana2027).toContain('12 de marzo');
+  });
+
+  it('evalúa Beca Indígena según CONADI, RSH 60%, ampliación 70% para renovar en todos los niveles y 80% Rapa Nui', () => {
     const resPost = evaluarBecasEstado2027({
       ...PERFIL_BASE_PREGRADO,
       tramoRsh: 60,
@@ -149,6 +179,17 @@ describe('evaluarBecasEstado2027', () => {
     });
     expect(
       resRenov70.evaluaciones.find((e) => e.slug === 'beca-indigena-junaeb')?.estado,
+    ).toBe('revisar');
+
+    const resRenovMedia70 = evaluarBecasEstado2027({
+      ...PERFIL_BASE_PREGRADO,
+      nivel: 'media',
+      tramoRsh: 70,
+      promedioNotas: 5.4,
+      acreditaConadi: true,
+    });
+    expect(
+      resRenovMedia70.evaluaciones.find((e) => e.slug === 'beca-indigena-junaeb')?.estado,
     ).toBe('revisar');
 
     const resRapaNui = evaluarBecasEstado2027({

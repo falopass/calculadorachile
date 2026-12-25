@@ -44,7 +44,7 @@ export default function Bonos2027Page() {
               href: '/bonos-2027/bono-apoyo-ninez-2027',
               label: 'Bono por hijo de $50.000 o $100.000',
               descripcion:
-                'Aprobado por el Congreso el 22 de diciembre: quién lo recibe, cuándo se paga y cuánto le toca a tu hogar.',
+                'Ya es ley desde el 24 de diciembre: quién lo recibe, cuándo se paga y cuánto le toca a tu hogar.',
             },
             {
               href: '/bonos-2027/subsidio-electrico-2027',

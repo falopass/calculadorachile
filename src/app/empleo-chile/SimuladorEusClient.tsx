@@ -125,7 +125,7 @@ export function SimuladorEusClient() {
       `Descuentos estimados sobre base imponible (${formatCLP(res.descuentosActual.baseImponibleCLP)}): AFP ${formatCLP(res.descuentosActual.afpCLP)} | Salud ${formatCLP(res.descuentosActual.saludCLP)} | Impuesto Único ${formatCLP(res.descuentosActual.impuestoUnicoCLP)}`,
       `Escenario editable reajuste tramo 1 (+${formatPercentage(res.reajuste.tramo1Pct, 1)}): bruto ${formatCLP(res.reajuste.brutoTrasTramo1CLP)} / líquido ${formatCLP(res.reajuste.liquidoTrasTramo1CLP)}`,
       `Escenario editable reajuste tramo 2 (+${formatPercentage(res.reajuste.tramo2Pct, 1)}, acumulado +${formatPercentage(res.reajuste.variacionAcumuladaPct, 2)}): bruto ${formatCLP(res.reajuste.brutoTrasTramo2CLP)} / líquido ${formatCLP(res.reajuste.liquidoTrasTramo2CLP)}`,
-      'Nota: simulación referencial sobre la cifra ingresada (reajuste sujeto a ley promulgada en el Diario Oficial).',
+      'Nota: simulación referencial sobre la cifra ingresada (reajuste según la Ley 21.866).',
     ];
     return lineas.join('\n');
   }, [res, afp, saludTipo]);

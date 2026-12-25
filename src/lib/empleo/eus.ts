@@ -170,11 +170,11 @@ export const COMPONENTES_REMUNERACION_EUS: readonly ComponenteEusInfo[] = [
 
 export const REAJUSTE_SECTOR_PUBLICO_REFERENCIAL = {
   tramo1Pct: 2.3,
-  tramo1Etiqueta: 'Escenario referencial tramo 1 (dic 2026)',
+  tramo1Etiqueta: 'Tramo 1 (dic 2026)',
   tramo2Pct: 2.3,
-  tramo2Etiqueta: 'Escenario referencial tramo 2 (sep 2027)',
+  tramo2Etiqueta: 'Tramo 2 (sep 2027)',
   notaLegal:
-    'Porcentajes estrictamente referenciales basados en la propuesta escalonada (~2,3% + ~2,3%). El reajuste definitivo rige únicamente cuando se promulga la ley anual de reajuste del sector público en el Diario Oficial.',
+    'Porcentajes de la Ley 21.866, publicada el 24 de diciembre de 2026: 2,3% desde el 1 de diciembre de 2026 y 2,3% desde el 1 de septiembre de 2027. A la segunda cuota se suma la parte del IPC anual de noviembre que pase de 4,6%; Hacienda la estimó en 2,54%.',
 } as const;
 
 export const GRADOS_EUS: readonly GradoEusInfo[] = Array.from({ length: 28 }, (_, index) => {
