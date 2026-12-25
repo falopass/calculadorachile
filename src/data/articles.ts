@@ -749,7 +749,7 @@ const articleCatalog: ArticleDraft[] = [
 <p>Ese tope anual es el mismo para todos los trabajadores de la empresa, sin importar cuánto ganen. Por eso, sobre cierto sueldo, la gratificación deja de crecer.</p>
 
 <h2>El IMM que se usa en 2026</h2>
-<p>La <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a> fijó el ingreso mínimo mensual en <strong>$553.553</strong> desde el 1 de mayo de 2026 para trabajadores mayores de 18 y hasta 65 años, valor confirmado por la <a href="https://www.dt.gob.cl/portal/1626/w3-article-60141.html" target="_blank" rel="noopener">Dirección del Trabajo</a>. La misma ley dispone que desde el 1 de enero de 2027 el IMM se reajuste según la variación del IPC informada por el INE entre mayo y diciembre de 2026.</p>
+<p>La <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a> fijó el ingreso mínimo mensual en <strong>$553.553</strong> desde el 1 de mayo de 2026 para trabajadores mayores de 18 y hasta 65 años, valor confirmado por la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60141.html" target="_blank" rel="noopener">Dirección del Trabajo</a>. La misma ley dispone que desde el 1 de enero de 2027 el IMM se reajuste según la variación del IPC informada por el INE entre mayo y diciembre de 2026.</p>
 <p>Esa fecha importa: el reajuste de enero de 2027 llega <strong>después</strong> del 31 de diciembre de 2026, de modo que no altera el tope de la gratificación 2026. Con el IMM de $553.553, el tope de 2026 queda así:</p>
 <table>
 <thead><tr><th>Concepto</th><th>Cálculo</th><th>Monto</th></tr></thead>
@@ -791,7 +791,7 @@ const articleCatalog: ArticleDraft[] = [
 <p>Para verificar el cálculo con tus propios números, la <a href="/calculadoras/calculadora-gratificacion-legal">calculadora de gratificación legal</a> aplica el 25 % y el tope con el IMM vigente.</p>
 
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 47, 50 y 52) en Ley Chile, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a>, la consulta de la <a href="https://www.dt.gob.cl/portal/1626/w3-article-99034.html" target="_blank" rel="noopener">Dirección del Trabajo sobre gratificación</a> y la página de la DT sobre el <a href="https://www.dt.gob.cl/portal/1626/w3-article-60141.html" target="_blank" rel="noopener">ingreso mínimo mensual</a>.</p>
+<p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 47, 50 y 52) en Ley Chile, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a>, la consulta de la <a href="https://www.dt.gob.cl/portal/1626/w3-article-99034.html" target="_blank" rel="noopener">Dirección del Trabajo sobre gratificación</a> y la página de la DT sobre el <a href="https://www.dt.gob.cl/portal/1628/w3-article-60141.html" target="_blank" rel="noopener">ingreso mínimo mensual</a>.</p>
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan una liquidación oficial ni un pronunciamiento de la Dirección del Trabajo.</p></div></aside>
 <p>Para profundizar en descuentos e impuesto sobre tu remuneración, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a>.</p>`,
     sources: [
@@ -809,7 +809,7 @@ const articleCatalog: ArticleDraft[] = [
       },
       {
         label: 'Dirección del Trabajo — Ingreso mínimo mensual',
-        url: 'https://www.dt.gob.cl/portal/1626/w3-article-60141.html',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html',
       },
     ],
   },
@@ -5770,7 +5770,7 @@ ${DESEMPLEO_INE_HTML}
       {
         question: '¿Hasta cuándo puedo usar el Cupón de Gas Licuado?',
         answer:
-          'Hasta el 30 de septiembre de 2026. El saldo que no se utilice hasta esa fecha vence y no podrá usarse después, según el portal oficial cupondegas.gob.cl.',
+          'Hasta el 30 de septiembre de 2026. El saldo que no se utilice hasta esa fecha vence y no podrá usarse después, según ChileAtiende.',
       },
       {
         question: '¿Qué pasa con el saldo que no alcance a gastar?',
@@ -5790,8 +5790,8 @@ ${DESEMPLEO_INE_HTML}
     ],
     sources: [
       {
-        label: 'Cupón de Gas Licuado — Gobierno de Chile',
-        url: 'https://www.cupondegas.gob.cl/',
+        label: 'ChileAtiende — Cupón de Gas Licuado',
+        url: 'https://www.chileatiende.gob.cl/fichas/143529-cupon-de-gas-licuado',
       },
     ],
     content: `<p class="article-lead">El <strong>Cupón de Gas Licuado</strong> —el apoyo único de <strong>$27.000</strong> del Plan Chile Sale Adelante— tiene fecha de vencimiento: el <strong>30 de septiembre de 2026</strong> el saldo que no se haya utilizado caduca y no podrá usarse después. Si lo activaste entre mayo y junio y aún te queda saldo, quedan pocos días para usarlo en un distribuidor adherido.</p>
@@ -5851,11 +5851,11 @@ ${DESEMPLEO_INE_HTML}
 
 <h2>Qué pasa después del vencimiento</h2>
 <p>El 30 de septiembre de 2026 es la fecha límite informada por el portal oficial. El saldo no utilizado vence ese día y no podrá usarse después: no hay devolución en dinero, transferencia a otra persona ni extensión anunciada. Si tu hogar depende del gas licuado, usarlo a tiempo es la única forma de aprovechar el apoyo completo —y conviene hacerlo con margen, no el último día, por si el distribuidor de tu zona tiene agenda de despacho completa.</p>
-<p>Si después de revisar te queda alguna duda sobre tu caso particular —por ejemplo, si tu cupón figura activo pero con saldo distinto al esperado—, los canales oficiales del programa son la referencia correcta: el portal cupondegas.gob.cl y las propias apps donde se opera el cupón. Este artículo es informativo y no reemplaza esa consulta.</p>
+<p>Si después de revisar te queda alguna duda sobre tu caso particular —por ejemplo, si tu cupón figura activo pero con saldo distinto al esperado—, los canales oficiales del programa son la referencia correcta: ChileAtiende y las propias apps donde se opera el cupón. Este artículo es informativo y no reemplaza esa consulta.</p>
 <p>Para profundizar en cómo ordenar los gastos del hogar —luz, gas, agua y otros servicios— revisa la <a href="/guias/hogar-servicios-basicos-chile">guía de servicios básicos del hogar</a> y la <a href="/calculadoras/calculadora-cuenta-luz">calculadora de cuenta de luz</a>.</p>
 
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 26 de septiembre de 2026 con el <a href="https://www.cupondegas.gob.cl/" target="_blank" rel="noopener">portal oficial del Cupón de Gas Licuado del Gobierno de Chile</a>. El estado individual del cupón debe confirmarse en los canales oficiales indicados por el programa.</p>`,
+<p>Contenido verificado el 26 de septiembre de 2026 con el portal oficial del Cupón de Gas Licuado, que ya no está en línea. La <a href="https://www.chileatiende.gob.cl/fichas/143529-cupon-de-gas-licuado" target="_blank" rel="noopener">ficha de ChileAtiende</a> conserva las fechas. El estado individual del cupón debe confirmarse en los canales oficiales indicados por el programa.</p>`,
   },
   {
     slug: 'fuas-2027-postulacion-gratuidad-becas-octubre-2026',

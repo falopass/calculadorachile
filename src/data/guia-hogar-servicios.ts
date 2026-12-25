@@ -29,7 +29,7 @@ const METROGAS_TARIFA = 'https://legales.cooperativa.cl/?p=253603';
 const SERNAC_TELECOM = 'https://www.sernac.cl/derechos-telecomunicaciones';
 const CENSO_2024 =
   'https://censo2024.ine.gob.cl/wp-content/uploads/2025/12/sintesis_resultados_censo2024.pdf';
-const SII_DFL2 = 'https://www.sii.cl/preguntas_frecuentes/aval_contrib_bbrr/001_165_0616.htm';
+const SII_DFL2 = 'https://www.sii.cl/documentos/circulares/2003/circu37.htm';
 const LEY_18101 = 'https://www.bcn.cl/leychile/navegar?idNorma=29526';
 const LEY_18778 = 'https://www.bcn.cl/leychile/navegar?idNorma=30157';
 const LEY_21046_NORMA_TECNICA = 'https://www.bcn.cl/leychile/navegar?idNorma=1147969';

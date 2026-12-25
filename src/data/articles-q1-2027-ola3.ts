@@ -563,7 +563,7 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
       { label: 'ChileAtiende · Subsidio Familiar (SUF)', url: 'https://www.chileatiende.gob.cl/fichas/33112-subsidio-familiar-suf' },
       { label: 'ChileAtiende · Pagos por cobrar del IPS', url: 'https://www.chileatiende.gob.cl/fichas/114831-pagos-por-cobrar-del-instituto-de-prevision-social-ips' },
       { label: 'ChileAtiende · Portal No lo Cobraste de BancoEstado', url: 'https://www.chileatiende.gob.cl/fichas/92327-portal-no-lo-cobraste-del-banco-estado' },
-      { label: 'Gobierno de Chile · Cupón de Gas', url: 'https://www.cupondegas.gob.cl/' },
+      { label: 'ChileAtiende · Cupón de Gas Licuado', url: 'https://www.chileatiende.gob.cl/fichas/143529-cupon-de-gas-licuado' },
       { label: 'Registro Social de Hogares', url: 'https://www.registrosocial.gob.cl/' },
     ],
     faq: [
@@ -659,7 +659,7 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
 <p>Revisar estos puntos una vez al año, por ejemplo en marzo, cuando también se consulta el Bono Marzo, evita la mayoría de los problemas.</p>
 
 <h2>Qué pasó con el bono gas y el cupón de gas licuado</h2>
-<p>En 2026 el Gobierno entregó un ${ext('https://www.cupondegas.gob.cl/', 'cupón de gas licuado')} de <strong>$27.000 por hogar</strong> a las familias que al 16 de abril de 2026 estaban en el 80% más vulnerable del Registro Social de Hogares. El cupón se activó entre el 18 de mayo y el 30 de junio, y podía usarse hasta el 30 de septiembre de 2026. Ese beneficio ya venció: los cupones no usados no se pueden canjear ni transformar en dinero.</p>
+<p>En 2026 el Gobierno entregó un ${ext('https://www.chileatiende.gob.cl/fichas/143529-cupon-de-gas-licuado', 'cupón de gas licuado')} de <strong>$27.000 por hogar</strong> a las familias que al 16 de abril de 2026 estaban en el 80% más vulnerable del Registro Social de Hogares. El cupón se activó entre el 18 de mayo y el 30 de junio, y podía usarse hasta el 30 de septiembre de 2026. Ese beneficio ya venció: los cupones no usados no se pueden canjear ni transformar en dinero.</p>
 <p>A la fecha de este artículo no se ha anunciado un cupón de gas para 2027. Si se repite, lo esperable es que vuelva a usar el Registro Social de Hogares como criterio y que se anuncie antes del invierno. Mantener el Registro al día es, otra vez, la mejor preparación. En la sección de <a href="/bonos-2027">bonos 2027</a> iremos agregando los beneficios a medida que se confirmen.</p>`,
   },
 
