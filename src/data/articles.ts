@@ -6911,7 +6911,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
     ],
     content: `
 <p class="article-lead">El IVA de <strong>diciembre de 2026</strong> se declara y paga hasta el <strong>martes 12 de enero de 2027</strong>. Si emites documentos electrónicos y pagas en sii.cl, tienes hasta el <strong>miércoles 20 de enero</strong>. Si tu declaración sale sin pago, hasta el <strong>jueves 28 de enero</strong>.</p>
-<p>¿Te falta el IVA de noviembre? Los plazos con pago vencieron el 14 y el 21 de diciembre. La declaración sin pago se puede presentar hasta el <strong>lunes 28 de diciembre</strong>. Más abajo está el <a href="#calendario-2027">calendario de todo 2027</a>.</p>
+<p>¿Te falta el IVA de noviembre? Los plazos con pago vencieron el 14 y el 21 de diciembre; como su sitio falló, el SII <a href="https://www.sii.cl/noticias/2026/211226noti01pcr.htm" target="_blank" rel="noopener">recibió declaraciones por internet hasta el 22</a> sin multas ni intereses. La declaración sin pago se puede presentar hasta el <strong>lunes 28 de diciembre</strong>. Más abajo está el <a href="#calendario-2027">calendario de todo 2027</a>.</p>
 <p>El IVA se paga con el <strong>Formulario 29 (F29)</strong>, la declaración mensual que presentan ante el Servicio de Impuestos Internos (SII) las empresas, pymes y personas con inicio de actividades. Se presenta al mes siguiente: las ventas de diciembre se declaran en enero. Según cómo declares y pagues, vence el día 12, el 20 o el 28, y los plazos con pago se corren cuando caen en fin de semana o feriado.</p>
 <p>Esta nota explica cuál de esos plazos te toca, qué impuestos van dentro del F29, cómo se calcula lo que pagas y qué cuesta atrasarse. Las fechas vienen de la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">pregunta frecuente del SII sobre plazos de IVA</a> (actualizada el 17 de junio de 2025) y del <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario de IVA (PPM) del SII</a>, consultados el 25 de diciembre de 2026.</p>
 
@@ -6937,7 +6937,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <div class="table-responsive"><table>
 <thead><tr><th>IVA del mes</th><th>Regla general, con pago</th><th>Pago en sii.cl, si cumples los requisitos</th><th>Sin pago</th></tr></thead>
 <tbody>
-<tr><td>Noviembre 2026</td><td>Lunes 14 de diciembre</td><td>Lunes 21 de diciembre</td><td>Lunes 28 de diciembre</td></tr>
+<tr><td>Noviembre 2026</td><td>Lunes 14 de diciembre</td><td>Lunes 21 de diciembre (ampliado al martes 22)</td><td>Lunes 28 de diciembre</td></tr>
 <tr><td>Diciembre 2026</td><td>Martes 12 de enero</td><td>Miércoles 20 de enero</td><td>Jueves 28 de enero</td></tr>
 <tr><td>Enero 2027</td><td>Viernes 12 de febrero</td><td>Lunes 22 de febrero</td><td>Domingo 28 de febrero</td></tr>
 <tr><td>Febrero 2027</td><td>Viernes 12 de marzo</td><td>Lunes 22 de marzo</td><td>Domingo 28 de marzo</td></tr>
