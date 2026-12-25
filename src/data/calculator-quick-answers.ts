@@ -2409,7 +2409,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       return withLinks([
         `En el sector privado el aguinaldo no es obligatorio por ley: depende del contrato, del convenio colectivo o de la empresa. En el sector público lo fija la ley de reajuste (`,
         { text: 'Ley 21.806', href: BCN_LEY_21806_URL },
-        `): Fiestas Patrias 2026 es ${formatCLP(AGUINALDO_2026.fiestas_patrias)} y Navidad 2026 es ${formatCLP(AGUINALDO_2026.navidad)} en el tramo 1, según el texto vigente. Los pensionados IPS reciben en Navidad 2026 ${formatCLP(ips.navidad_base)} más ${formatCLP(ips.navidad_por_carga)} por carga.`,
+        ` para Fiestas Patrias y Ley 21.866 para Navidad): Fiestas Patrias 2026 es ${formatCLP(AGUINALDO_2026.fiestas_patrias)} y Navidad 2026 es ${formatCLP(AGUINALDO_2026.navidad)} en el tramo 1. Los pensionados IPS reciben en Navidad 2026 ${formatCLP(ips.navidad_base)} más ${formatCLP(ips.navidad_por_carga)} por carga.`,
       ]);
     }
 

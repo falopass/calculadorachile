@@ -1,8 +1,7 @@
 import { APORTE_FAMILIAR_PERMANENTE, SUBSIDIO_FAMILIAR } from '@/lib/values/constants';
 
-// Bono extraordinario de apoyo familiar, boletín 18.940-05, artículo 101 del informe de la
-// comisión mixta que ambas cámaras aprobaron el 22-12-2026. Al 24-12 falta el Diario Oficial.
-// https://www.camara.cl/verDoc.aspx?prmID=37667&prmTIPO=OFICIOPLEY
+// Bono extraordinario de apoyo familiar, Ley 21.866, artículo 104 (Diario Oficial del 24-12-2026).
+// https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf
 // Es un beneficio distinto del bono de $30.000 de la Ley 21.840.
 export const BONO_NINEZ_2027 = {
   base: 50_000,

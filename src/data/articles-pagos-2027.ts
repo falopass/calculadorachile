@@ -180,8 +180,8 @@ export const ARTICULOS_PAGOS_2027: Article[] = [
 <h2 id="extras">Otros pagos que pueden llegar en enero</h2>
 
 <ul>
-<li><strong>Bono de Apoyo a la Niñez:</strong> $50.000 por hijo de hasta 16 años, o $100.000 si hubo cesantía en el hogar. El Gobierno anunció el pago para la primera quincena, pero al ${FECHA_REVISION_CALENDARIOS} faltaba publicar la ley. Mira <a href="/bonos-2027/bono-apoyo-ninez-2027">quién lo recibe</a>.</li>
-<li><strong>Bono de vacaciones del sector público:</strong> ${formatCLP(REAJUSTE.vacaciones[0])} o ${formatCLP(REAJUSTE.vacaciones[1])}, según tu sueldo. Se paga a más tardar en enero, cuando se publique la <a href="/reajuste-sector-publico-2027">ley de reajuste</a>.</li>
+<li><strong>Bono de Apoyo a la Niñez:</strong> $50.000 por hijo de hasta 16 años, o $100.000 si hubo cesantía en el hogar. Ya es ley (21.866) y el Gobierno anunció el pago para la primera quincena. Mira <a href="/bonos-2027/bono-apoyo-ninez-2027">quién lo recibe</a>.</li>
+<li><strong>Bono de vacaciones del sector público:</strong> ${formatCLP(REAJUSTE.vacaciones[0])} o ${formatCLP(REAJUSTE.vacaciones[1])}, según tu sueldo. Se paga a más tardar en enero, según la <a href="/reajuste-sector-publico-2027">ley de reajuste</a>.</li>
 <li><strong>Subsidio Unificado de Empleo (SUE):</strong> quienes lo pidieron en noviembre reciben el primer pago a más tardar el viernes 29, según el ${ext(SUE_PAGOS, 'calendario del SUE')}.</li>
 </ul>
 

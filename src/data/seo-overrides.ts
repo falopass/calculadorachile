@@ -240,9 +240,9 @@ export const seoOverrides: Record<
     ogDescription: `Tramos de asignación familiar 2026 (Ley 21.830): ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}, ${formatCLP(ASIGNACION_FAMILIAR.tramoB.montoPorCargaCLP)} o ${formatCLP(ASIGNACION_FAMILIAR.tramoC.montoPorCargaCLP)} por carga reconocida.`,
   },
   'calculadora-aguinaldo': {
-    // Ventana diciembre: montos IPS y sector público de la ley vigente, desde constantes.
+    // Ventana diciembre: montos IPS y sector público, desde constantes.
     seoTitle: 'Aguinaldo de Navidad 2026: monto IPS y sector público', // 53
-    seoDescription: `Navidad 2026 IPS: ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_base)} + ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_por_carga)} por carga. Sector público: ${formatCLP(AGUINALDO_2026.navidad)} o ${formatCLP(AGUINALDO_2026.navidad_tramo2)} con la ley vigente, según tu sueldo líquido de noviembre.`, // 138
+    seoDescription: `Navidad 2026 IPS: ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_base)} + ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_por_carga)} por carga. Sector público: ${formatCLP(AGUINALDO_2026.navidad)} o ${formatCLP(AGUINALDO_2026.navidad_tramo2)} según tu sueldo líquido de noviembre.`, // 119
   },
   // --- TRIBUTARIO Y HONORARIOS ---
   'vacaciones-feriado-legal-chile': {
@@ -712,12 +712,12 @@ export const seoOverrides: Record<
   'aguinaldo-navidad-2026-sector-publico': {
     seoTitle: 'Aguinaldo Navidad 2026 sector público: monto y requisitos', // 57
     seoDescription:
-      'Ley 21.724 vigente: $71.206 con líquida de noviembre hasta $1.060.493 y $37.666 sobre ese monto. Tope $3.511.800 y qué cambia con el reajuste 2026.', // 147
+      'Ley 21.866: $74.481 con líquida de noviembre hasta $1.109.276 y $39.399 sobre ese monto. Tope $3.673.343 y qué hacer si te pagaron menos.', // 137
   },
   'aguinaldo-navidad-pensionados-2026': {
     seoTitle: 'Aguinaldo Navidad 2026: pensionados IPS y sector público', // 56
     seoDescription:
-      'Pensionados IPS: $29.055 + $16.415 por carga (Ley 21.806). Sector público: $71.206 o $37.666 según el texto vigente. Bono de vacaciones, con fuente.', // 149
+      'Pensionados IPS: $29.055 + $16.415 por carga (Ley 21.806). Sector público: $74.481 o $39.399 (Ley 21.866). Bono de vacaciones, con fuente.', // 139
   },
   'patente-comercial-2027-calcular': {
     seoTitle: 'Patente comercial 2027: cálculo, cuota de enero y topes', // 55
@@ -1116,7 +1116,7 @@ export const seoOverrides: Record<
   'bono-calefaccion-invierno-chile': {
     seoTitle: 'Bono de Invierno y Bono Calefacción 2026–2027',
     seoDescription:
-      'Bono de Invierno IPS ($81.257 en 2026) y Subsidio de Calefacción Aysén / ex Bono Leña ($100.000): requisitos, fechas de pago y vigencia 2027.',
+      'Bono de Invierno IPS: $81.257 en 2026 y en mayo de 2027. Subsidio de Calefacción Aysén (ex Bono Leña): $100.000. Requisitos y fechas de pago.',
   },
   'bono-por-hijo-chile': {
     seoTitle: 'Bono por Hijo en Chile: monto, requisitos y consulta',

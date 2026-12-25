@@ -29,8 +29,8 @@ const ficha = {
       href: 'https://www.camara.cl/verDoc.aspx?prmID=286437&prmTipo=DOCUMENTO_COMISIONSESIONACTA#page=32',
     },
     {
-      label: 'Cámara · Propuesta de límite al copago en el proyecto de reajuste',
-      href: 'https://www.camara.cl/verDoc.aspx?prmID=82118&prmTipo=DOCUMENTO_COMISIONINFORME#page=43',
+      label: 'Diario Oficial · Ley 21.866, artículo 80 (tope de cobro)',
+      href: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf',
     },
     {
       label: 'Tribunal Constitucional · Rol 18229-26',
@@ -78,8 +78,9 @@ export default function SalaCunaPage() {
         <strong>Proyecto despachado por el Congreso, con acceso gradual.</strong> El Senado
         aprobó los cambios el 25 de noviembre de 2026 y el Gobierno informó el resultado el 26.
         Los plazos se cuentan desde la publicación de la ley. Confirma su vigencia y los
-        montos reglamentarios antes de contratar una sala cuna. El cálculo excluye el tope
-        de copago del 20% propuesto en la ley de reajuste, que aún no se publica.
+        montos reglamentarios antes de contratar una sala cuna. El cálculo no incluye el tope
+        de la Ley 21.866, publicada el 24 de diciembre: las salas cunas registradas no podrán
+        cobrar más que el aporte legal aumentado en 20%.
       </aside>
       <SalaCunaClient />
 
