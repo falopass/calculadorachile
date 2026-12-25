@@ -16,6 +16,13 @@ import {
   simularBonoMarzo2027,
   simularPgu2027,
 } from '@/lib/estado-2027/bonos-2027';
+import {
+  CALENDARIOS_AFP_2027,
+  CALENDARIOS_ASEGURADORAS_2027,
+  CALENDARIO_CAPREDENA_2027,
+  FECHA_REVISION_CALENDARIOS,
+  tablaAnualPensiones2027,
+} from '@/lib/estado-2027/fechas-pago-pensiones-2027';
 import { REAJUSTE } from '@/lib/q1-2027/reajuste-sector-publico';
 import {
   ASIGNACION_FAMILIAR_2026,
@@ -360,7 +367,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
     description:
       'Calendario 2027 de bonos del IPS y ChileAtiende: Subsidio Eléctrico 6ª convocatoria, Bono Marzo, PGU 65+ en septiembre, SUE, SUF y qué montos esperan decreto IPC.',
     date: '2026-12-08',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-25',
     category: 'beneficios',
     readingTime: 12,
     keywords: [
@@ -459,7 +466,7 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
 
 <h2 id="enero-2027">Qué se paga en enero de 2027 y cómo ver tu fecha con el RUT</h2>
 
-<p>En enero llegan los pagos de todos los meses y <strong>todavía con los montos de 2026</strong>, porque la PGU se reajusta el 1 de febrero. El día cambia según la persona y se consulta con el RUT. Al 22 de diciembre no encontramos un calendario oficial del IPS para enero; por eso aquí no verás un día por beneficio.</p>
+<p>En enero llegan los pagos de todos los meses y <strong>todavía con los montos de 2026</strong>, porque la PGU se reajusta el 1 de febrero. El IPS no publica un día general: asigna una fecha a cada persona, que se consulta con el RUT. Las AFP, las aseguradoras y los ministerios sí tienen día fijo: míralo en <a href="/blog/fecha-pago-pgu-enero-2027-afp-suf-sector-publico">fechas de pago de enero de 2027</a>.</p>
 
 <div class="table-scroll"><table>
   <caption>Pagos de enero de 2027: monto y cómo saber el día</caption>
@@ -521,6 +528,18 @@ export const ARTICULOS_CAMINO2_OLA1: Article[] = [
 </ul>
 
 <p>Lo que sí cambia el 1 de enero es el <a href="/blog/sueldo-minimo-2027-reajuste-simular-liquido">sueldo mínimo</a> y, con él, los tramos de ingreso de la asignación familiar. El monto por carga no sube. El decreto con las cifras debe dictarse a más tardar el 15 de enero, según la ${ext('https://www.bcn.cl/leychile/navegar?idNorma=1225354', 'Ley 21.830')}.</p>
+
+<h2 id="pensiones-2027">Fechas de pago de pensiones 2027 por AFP y aseguradora</h2>
+
+<p>Si recibes pensión de una AFP o de una aseguradora, la PGU llega ese mismo día. Estas son las fechas que cada entidad publicó en su página, revisadas el ${FECHA_REVISION_CALENDARIOS}. El guion significa que aún no conocemos esa fecha.</p>
+
+${tablaAnualPensiones2027(CALENDARIOS_AFP_2027, 'Día de pago de pensiones 2027 en las AFP')}
+
+<p>AFP Habitat y AFP Uno todavía no publicaban su calendario 2027. La página de AFP Modelo aún dice «2026», aunque los días de la semana son los de 2027: confírmalo con la AFP.</p>
+
+${tablaAnualPensiones2027([...CALENDARIOS_ASEGURADORAS_2027, CALENDARIO_CAPREDENA_2027], 'Día de pago de pensiones 2027 en aseguradoras y Capredena')}
+
+<p>Santander paga en una de sus dos fechas, según la póliza. En septiembre, las entidades que ya publicaron su fecha pagan el 14, 15 o 16, antes de Fiestas Patrias.</p>
 
 <h2>Calendario consolidado de beneficios del IPS y del Estado (dic 2026 – dic 2027)</h2>
 
