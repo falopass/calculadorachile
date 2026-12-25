@@ -7766,13 +7766,18 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'subsidio-unificado-empleo',
     name: 'Calculadora Subsidio Unificado de Empleo',
     description:
-      'Estima el aporte mensual del Subsidio Unificado de Empleo (Ley 21.808) para trabajador y empresa. Los parámetros dependen del decreto del art. 8, pendiente de publicación.',
+      'Estima el aporte mensual del Subsidio Unificado de Empleo (Ley 21.808) para trabajador y empresa, con los parámetros del primer año que fijó el Decreto 273 exento de Hacienda.',
     slug: 'calculadora-subsidio-unificado-empleo',
     category: 'beneficios',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-25',
     sources: [
+      {
+        name: 'Decreto 273 exento de Hacienda — Diario Oficial (01-10-2026)',
+        url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf',
+        note: 'Parámetros del primer año: 40% del RSH, 20% para la empresa, 10% para la persona trabajadora e ingreso mínimo de $529.000',
+      },
       {
         name: 'Ley 21.808 — Diario Oficial (13-03-2026)',
         url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf',
@@ -7866,7 +7871,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Los valores de esta estimación son definitivos?',
         answer:
-          'No. La Ley 21.808 fija el IMM del subsidio en $529.000 y los porcentajes de valorización del primer año (10% trabajador, 20% empresa), pero los parámetros finales se materializan en el decreto del art. 8, que al 26-09-2026 aún no se publica. La ley rige desde el 01-10-2026.',
+          'Los porcentajes sí: el Decreto 273 exento de Hacienda, publicado el 1 de octubre de 2026, fijó para el primer año 10% para la persona trabajadora y 20% para la empresa. El ingreso mínimo del subsidio, de $529.000, se reajusta por primera vez en enero de 2027, y con él suben los tramos en pesos. El monto que recibes lo determina el SENCE.',
       },
       {
         question: '¿Quiénes son los grupos prioritarios del subsidio?',
