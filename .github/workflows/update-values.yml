@@ -52,9 +52,13 @@ jobs:
           git commit -m "chore(values): actualizar snapshot diario [skip ci]"
           git push
 
+      # Por la dirección interna del worker: en el dominio público, Bot Fight
+      # Mode responde 403 a los servidores de GitHub.
       - name: Verificar frescura en producción
+        env:
+          ORIGEN: ${{ secrets.ORIGEN_WORKER || 'https://calculadorachile.cl' }}
         run: |
-          curl -fsS --max-time 20 https://calculadorachile.cl/api/values -o values-prod.json
+          curl -fsS --max-time 20 "$ORIGEN/api/values" -o values-prod.json
           node -e '
             const fs = require("fs");
             const data = JSON.parse(fs.readFileSync("values-prod.json", "utf8"));

@@ -51,15 +51,18 @@ jobs:
           git pull --rebase
           git push
 
+      # Por la dirección interna del worker: en el dominio público, Bot Fight
+      # Mode responde 403 a los servidores de GitHub y el aviso nunca saldría.
       - name: Esperar la publicación y avisar a los buscadores
         if: steps.sii.outputs.cambios == 'true'
         env:
+          ORIGEN: ${{ secrets.ORIGEN_WORKER || 'https://calculadorachile.cl' }}
           RUTA: ${{ steps.sii.outputs.ruta }}
           VALOR: ${{ steps.sii.outputs.valor }}
           URLS: ${{ steps.sii.outputs.urls }}
         run: |
           for i in $(seq 40); do
-            if curl -fsS --max-time 20 "https://calculadorachile.cl$RUTA" | grep -F -- "$VALOR" > /dev/null; then
+            if curl -fsS --max-time 20 "$ORIGEN$RUTA" | grep -F -- "$VALOR" > /dev/null; then
               echo "Publicado: $RUTA con $VALOR"
               node scripts/submit-indexnow.mjs $URLS
               exit 0
