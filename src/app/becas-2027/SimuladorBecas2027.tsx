@@ -677,7 +677,7 @@ export function DesgloseCuotasJunaeb({ becaSlug }: { becaSlug: string }) {
     superior: {
       anual: CONSTANTES_BECAS_2027.indigena.superiorAnualClp,
       cuotas: CONSTANTES_BECAS_2027.indigena.superiorCuotasMax,
-      nota: 'Educación Superior. Promedio ≥ 4,5 (≥ 5,0 si ingresas desde Media), RSH ≤ 60% postulación (70% renovación superior, 80% Rapa Nui).',
+      nota: 'Educación Superior. Promedio ≥ 4,5 (≥ 5,0 si ingresas desde Media), RSH ≤ 60% para postular (70% para renovar, 80% Rapa Nui).',
     },
   }[nivelIndigena];
 

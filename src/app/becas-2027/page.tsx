@@ -16,7 +16,7 @@ const HUB_FAQ = [
   {
     question: '¿Necesito estar matriculado o tener el año escolar cerrado para postular a JUNAEB 2027?',
     answer:
-      'No. La postulación y renovación en el Portal de Becas JUNAEB (abierta del 1 de diciembre de 2026 al 29 de enero de 2027 a las 12:00 horas) permite ingresar datos estimados aunque aún no tengas matrícula definitiva ni cierre de notas; JUNAEB valida posteriormente tus antecedentes con fuentes oficiales.',
+      'No. La postulación y renovación en el Portal de Becas JUNAEB (abierta del 1 de diciembre de 2026 al 29 de enero de 2027 a las 12:00 horas) permite ingresar datos estimados aunque aún no tengas matrícula definitiva ni cierre de notas; JUNAEB valida posteriormente tus antecedentes con fuentes oficiales. La Beca Práctica Técnico Profesional es la excepción de plazo: se postula hasta el 12 de marzo de 2027 a las 12:00 horas.',
   },
   {
     question: '¿Cuáles son las fechas oficiales de resultados y apelación del FUAS 2027?',

@@ -68,6 +68,8 @@ export interface BecaEstado2027 {
   ogDescription?: string;
   /** Respuesta directa (40–60 palabras) visible arriba de la ficha. */
   respuestaDirecta?: string;
+  /** Enlaces directos a los portales oficiales donde se hace cada gestión. */
+  accesosOficiales?: readonly BecaFuente[];
   /** Bloque H2 opcional bajo la respuesta directa para la duda principal de la ficha. */
   seccionClave?: { id: string; titulo: string; items: string[] };
 }
@@ -79,8 +81,8 @@ export const FECHAS_CLAVE_BECAS_2027 = {
   junaebVentana: {
     inicio: '1 de diciembre de 2026',
     termino: '29 de enero de 2027 (12:00 horas)',
-    estado: 'Ventana abierta hoy',
-    nota: 'No necesitas tener matrícula ni el año escolar cerrado para iniciar tu postulación o renovación: ingresas datos estimados y JUNAEB valida luego con fuentes oficiales.',
+    estado: 'Plazo oficial 2027',
+    nota: 'No necesitas tener matrícula ni el año escolar cerrado para iniciar tu postulación o renovación: ingresas datos estimados y JUNAEB valida luego con fuentes oficiales. La Beca Práctica Técnico Profesional tiene un plazo más largo: hasta el 12 de marzo de 2027 a las 12:00 horas.',
   },
   fuasHitos: [
     {
@@ -117,8 +119,36 @@ export const BECAS_FUENTES_GENERALES: readonly BecaFuente[] = [
   { label: 'Ayuda Mineduc — Fichas de becas', href: 'https://www.ayudamineduc.cl/' },
 ];
 
-const BPR_MEDIA_CLP = formatCLP(Math.round(6.2 * UTM.valor));
-const BPR_SUPERIOR_CLP = formatCLP(Math.round(12.4 * UTM.valor));
+const enPesos = (utm: number) => formatCLP(Math.round(utm * UTM.valor));
+
+const BPR_MEDIA_CLP = enPesos(6.2);
+const BPR_SUPERIOR_CLP = enPesos(12.4);
+
+/** Resolución Exenta DN-03887 del 26-11-2026: reglas de asignación, pagos y apelación 2027. */
+const MANUAL_JUNAEB_2027: BecaFuente = {
+  label: 'JUNAEB — Manual de asignación de becas 2027 (Resolución Exenta DN-03887/2026)',
+  href: 'https://www.junaeb.cl/wp-content/uploads/2026/12/Resolucion-Exenta-DN-03887-2026-1.pdf',
+};
+
+const ACCESOS_JUNAEB: readonly BecaFuente[] = [
+  { label: 'Postular o renovar en el Portal de Becas', href: 'https://portalbecas.junaeb.cl/' },
+  {
+    label: 'Recuperar el comprobante de postulación',
+    href: 'https://sinabweb.junaeb.cl/sinabweb/recuperaComprobante',
+  },
+  { label: 'Consultar resultados', href: 'https://resultadobecas.junaeb.cl/' },
+  {
+    label: 'Consultar pagos',
+    href: 'https://sinab3.junaeb.cl/sinab3front/xhtml/publicacion/pagos.xhtml',
+  },
+];
+
+const HITO_CORTE_RSH: BecaHitoFecha = {
+  fecha: '1 de febrero de 2027',
+  hito: 'Corte del Registro Social de Hogares',
+  detalle:
+    'JUNAEB asigna la beca con el tramo que tengas ese día. Si tu registro está desactualizado, corrígelo antes: podrías perder el beneficio.',
+};
 
 export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
   // ============================================
@@ -133,7 +163,7 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
     modalidadAcceso: 'Postulación nueva solo en Enseñanza Media; en Superior solo renovación',
     montoReferencialTexto: `6,2 UTM/año en Media (${BPR_MEDIA_CLP} ref.) y 12,4 UTM/año en Educación Superior (${BPR_SUPERIOR_CLP} ref.), con UTM vigente`,
     cuotasTexto: 'Hasta 10 cuotas anuales (marzo a diciembre), libre disposición',
-    topeRshTexto: 'Hasta 40% RSH (postulación Media)',
+    topeRshTexto: 'Postular: hasta 40%. Renovar: hasta 40%, o 70% si te becaron hasta 2022',
     topeRshMax: 40,
     ventana2027: '1 de diciembre de 2026 al 29 de enero de 2027 (12:00 h)',
     tipoCalculadora: 'bpr_utm',
@@ -155,10 +185,12 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
         hito: 'Cierre de postulación y renovación',
         detalle: 'Plazo oficial límite al mediodía. Puedes iniciar el trámite aunque aún no tengas matrícula o cierre de notas.',
       },
+      HITO_CORTE_RSH,
       {
         fecha: 'Marzo a diciembre de 2027',
-        hito: 'Calendario de pagos en hasta 10 cuotas',
-        detalle: 'Depósito mensual en CuentaRUT BancoEstado una vez validada la matrícula 2027.',
+        hito: 'Pagos en hasta 10 cuotas, el quinto día hábil de cada mes',
+        detalle:
+          'Depósito en CuentaRUT BancoEstado. Si te asignan la beca más tarde, por ejemplo en junio, recibes juntas las cuotas acumuladas desde marzo.',
       },
     ],
     requisitos: [
@@ -166,12 +198,13 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       'Estar matriculado en un establecimiento educacional reconocido por el Estado (municipal, SLEP, subvencionado o administración delegada).',
       'Educación Superior (exclusivamente renovación): haber recibido la BPR en Enseñanza Media sin perder la calidad de becario.',
       'Educación Superior (renovación): promedio de notas de educación superior igual o superior a 5,0 y mantener calidad de alumno regular.',
-      'Ingreso a universidades (renovación desde Media): acreditar puntaje promedio PAES igual o superior a 485 puntos entre Competencia Lectora (CL) y Matemática 1 (M1).',
+      'Renovación, Registro Social de Hogares: hasta el 40% si te becaron desde 2023; hasta el 70% si te becaron hasta 2022.',
+      'Ingreso a universidades (renovación desde Media): acreditar puntaje promedio PAES igual o superior a 485 puntos entre Competencia Lectora (CL) y Matemática 1 (M1). No se exige si entras a un CFT, a un IP o a una carrera técnica.',
       'Contar con CuentaRUT vigente de BancoEstado a nombre del estudiante para el pago de las cuotas.',
     ],
     pasosPostulacion: [
-      'Verifica tu tramo vigente del Registro Social de Hogares (RSH ≤ 40% para postular en Media) en registrosocial.gob.cl.',
-      'Ingresa al Portal de Becas de JUNAEB (junaeb.cl) entre el 1 de diciembre de 2026 y el 29 de enero de 2027 a las 12:00 horas.',
+      'Verifica tu tramo vigente del Registro Social de Hogares (RSH ≤ 40% para postular en Media) en registrosocial.gob.cl y corrígelo antes del 1 de febrero de 2027 si cambió tu situación.',
+      'Entra al Portal de Becas de JUNAEB con ClaveÚnica o regístrate otra vez: el portal pide un registro nuevo cada año. El plazo va del 1 de diciembre de 2026 al 29 de enero de 2027 a las 12:00 horas.',
       'Completa el formulario de postulación (Media) o renovación (Media/Superior). Si aún no cierras notas ni matrícula 2027, ingresa los datos estimados: JUNAEB validará luego con Mineduc e instituciones.',
       'Guarda el comprobante de envío en PDF y revisa el correo registrado ante eventuales solicitudes de acreditación.',
       'Confirma la publicación de resultados en el portal JUNAEB y verifica que tu CuentaRUT esté activa antes de marzo.',
@@ -200,13 +233,50 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       {
         question: '¿La Beca Presidente de la República es compatible con Gratuidad o BAES?',
         answer:
-          'Sí. Al ser una beca de mantención de libre disposición administrada por JUNAEB, es compatible con beneficios de arancel del Mineduc (como Gratuidad o Beca Bicentenario) y con la BAES, aunque no se puede acumular con otras becas de mantención incompatibles de JUNAEB según las bases anuales.',
+          'Sí. Es compatible con beneficios de arancel del Mineduc (como Gratuidad o Beca Bicentenario) y con la BAES. No se acumula con otra beca de mantención de JUNAEB, como la Beca Indígena: si obtienes dos, JUNAEB mantiene la de mayor monto.',
+      },
+      {
+        question: '¿Qué tramo del Registro Social de Hogares piden para renovar la beca?',
+        answer:
+          'Si te becaron desde 2023, debes seguir en el 40% más vulnerable. Si te becaron hasta 2022, puedes estar hasta en el 70%. JUNAEB usa el tramo que tengas el 1 de febrero de 2027.',
+      },
+      {
+        question: '¿Cuándo pagan la Beca Presidente de la República?',
+        answer:
+          'JUNAEB paga el quinto día hábil de cada mes, en hasta 10 cuotas entre marzo y diciembre, en la CuentaRUT del estudiante. Si te asignan la beca después de marzo, recibes juntas las cuotas acumuladas. Las fechas de resultados 2027 aún no aparecen en junaeb.cl (revisado el 25 de diciembre de 2026).',
+      },
+      {
+        question: '¿Puedo apelar si no alcancé la nota para renovar?',
+        answer:
+          'Solo en un caso muy acotado: promedio 5,9 en Enseñanza Media o 4,9 en el último semestre de Educación Superior, con un motivo justificado y documentos (salud, embarazo o maternidad, problemas económicos o situación académica). También se puede apelar por el puntaje PAES si entraste a la universidad por una admisión especial.',
+      },
+      {
+        question: '¿Pierdo la beca si salgo de 4° medio y no estudio en 2027?',
+        answer:
+          'No si lo avisas. Primero renueva dentro del plazo y luego sube al Portal de Becas la solicitud de suspensión, con fecha de inicio y de término. Si JUNAEB la aprueba, guarda tu cupo para el siguiente proceso de renovación. Si no avisas y te siguen pagando, tendrás que devolver el dinero.',
+      },
+    ],
+    accesosOficiales: [
+      ...ACCESOS_JUNAEB,
+      {
+        label: 'Solicitud de suspensión (PDF)',
+        href: 'https://www.junaeb.cl/wp-content/uploads/2026/12/Anexo-3-Control-Programatico-Solicitud-de-Suspension.pdf',
       },
     ],
     fuentes: [
-      { label: 'JUNAEB — Beca Presidente de la República', href: 'https://www.junaeb.cl/' },
-      { label: 'ChileAtiende — Beca Presidente de la República', href: 'https://www.chileatiende.gob.cl/fichas/2086/1/pdf' },
-      { label: 'Ayuda Mineduc — Becas de mantención JUNAEB', href: 'https://www.ayudamineduc.cl/' },
+      {
+        label: 'JUNAEB — Beca Presidente de la República, Enseñanza Media',
+        href: 'https://www.junaeb.cl/becas-junaeb/beca-presidente-la-republica-bpr-educacion-media-2/',
+      },
+      {
+        label: 'JUNAEB — Beca Presidente de la República, Educación Superior',
+        href: 'https://www.junaeb.cl/becas-junaeb/beca-presidente-la-republica-bpr-educacion-superior/',
+      },
+      {
+        label: 'ChileAtiende — Beca Presidente de la República',
+        href: 'https://www.chileatiende.gob.cl/fichas/2086-beca-presidente-de-la-republica-bpr',
+      },
+      MANUAL_JUNAEB_2027,
     ],
     resumen:
       'Aporte de libre disposición en 10 cuotas (6,2 UTM Media; 12,4 UTM Superior). Postulación nueva solo en Media; en Superior opera solo renovación.',
@@ -216,13 +286,14 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       titulo: '¿Postulo o renuevo según mi nivel?',
       items: [
         'Enseñanza Media, primera vez: postulas en el Portal de Becas JUNAEB con promedio 6,0 o más y Registro Social de Hogares hasta 40%.',
-        'Enseñanza Media, ya eres becario: renuevas en el mismo portal y plazo.',
+        'Enseñanza Media, ya eres becario: renuevas en el mismo portal y plazo, con promedio 6,0 o más.',
         'Educación Superior: solo renuevas, si recibiste la beca en Media. No hay postulación nueva; se exige promedio 5,0 o más y, al entrar a una universidad, PAES promedio 485 o más entre Competencia Lectora y M1.',
+        'La renovación no es automática: tienes que hacer el trámite dentro del plazo.',
         'Plazo para ambos casos: hasta el 29 de enero de 2027 a las 12:00 horas.',
       ],
     },
     seoDescription:
-      'La Beca Presidente de la República entrega 6,2 UTM al año en media y 12,4 UTM en educación superior. Revisa los requisitos para postular o renovar.',
+      'Beca Presidente de la República 2027: postula o renueva hasta el 29 de enero. Requisitos, tramo del registro social, montos en pesos y fecha de pago.',
     ogDescription:
       'Beca Presidente de la República 2027. Postulación en enseñanza media y renovación en educación superior.',
     respuestaDirecta: `En 2027 puedes postular por primera vez a la Beca Presidente de la República si estás en enseñanza media, tienes promedio 6,0 o superior y perteneces al 40% más vulnerable del RSH. El aporte anual es de 6,2 UTM (unos ${BPR_MEDIA_CLP}). En educación superior solo puedes renovar la beca que obtuviste en media.`,
@@ -237,7 +308,7 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
     montoReferencialTexto:
       'Básica $100.550/año (2 cuotas), Media $208.280/año (2 cuotas) y Educación Superior $654.600/año (hasta 10 cuotas)',
     cuotasTexto: '2 cuotas en Básica/Media; hasta 10 cuotas en Educación Superior',
-    topeRshTexto: 'Hasta 60% RSH (80% Rapa Nui; renovación Superior hasta 70%)',
+    topeRshTexto: 'Postular: hasta 60%. Renovar: hasta 70%. Isla de Pascua: hasta 80%',
     topeRshMax: 60,
     ventana2027: '1 de diciembre de 2026 al 29 de enero de 2027 (12:00 h)',
     tipoCalculadora: 'cuotas_junaeb',
@@ -254,6 +325,7 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
         hito: 'Cierre de ventana JUNAEB 2027',
         detalle: 'Debes enviar el formulario antes del mediodía; la acreditación CONADI debe estar vigente.',
       },
+      HITO_CORTE_RSH,
       {
         fecha: 'Semestres 1 y 2 / Marzo–diciembre 2027',
         hito: 'Desembolso de cuotas',
@@ -263,13 +335,14 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
     requisitos: [
       'Acreditar calidad indígena mediante certificado oficial emitido por CONADI.',
       'Nivel de ingreso: Básica de 5° a 8° básico (excepción desde 1° básico para estudiantes de los pueblos Yagán y Kawésqar), Enseñanza Media (1° a 4° medio) o Educación Superior.',
-      'Registro Social de Hogares (RSH) hasta el 60% para postulación general; hasta 80% en Rapa Nui; en renovación de Educación Superior el tramo RSH se amplía hasta el 70%.',
+      'Registro Social de Hogares (RSH) hasta el 60% para postular y hasta el 70% para renovar; en Isla de Pascua, hasta el 80%.',
+      'Si el año anterior tuviste la beca y cambias de nivel (de Básica a Media, o de Media a Educación Superior), debes postular de nuevo: no basta con renovar.',
       'Rendimiento académico mínimo: promedio ≥ 5,0 en Educación Básica y Media; promedio ≥ 4,5 en Educación Superior (o ≥ 5,0 en último año de Media si ingresas a primer año superior).',
       'Estar matriculado en un establecimiento o institución de educación superior reconocida por el Estado.',
     ],
     pasosPostulacion: [
       'Solicita o descarga tu Certificado de Acreditación de Calidad Indígena en CONADI (en línea con ClaveÚnica o en oficinas regionales) antes de postular.',
-      'Comprueba tu tramo del RSH (≤ 60% general, ≤ 80% Rapa Nui, ≤ 70% renovación superior) en registrosocial.gob.cl.',
+      'Comprueba tu tramo del RSH (≤ 60% para postular, ≤ 70% para renovar, ≤ 80% en Isla de Pascua) en registrosocial.gob.cl.',
       'Ingresa al Portal de Becas de JUNAEB (junaeb.cl) entre el 1 de diciembre de 2026 y el 29 de enero de 2027 a las 12:00 h.',
       'Selecciona postulación o renovación de Beca Indígena y completa los datos escolares o de educación superior (pueden ser estimados si aún no te matriculas).',
       'Guarda tu comprobante y verifica posteriormente el estado de evaluación y el depósito en CuentaRUT.',
@@ -283,7 +356,12 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       {
         question: '¿Qué pasa si al renovar en Educación Superior mi RSH subió al 70%?',
         answer:
-          'Para renovación en Educación Superior, JUNAEB amplía el tope socioeconómico del RSH hasta el 70% (en vez del 60% exigido para postulación inicial). Además, en Rapa Nui el tope alcanza el 80%.',
+          'Puedes renovar igual: para renovar, el tope del RSH sube al 70% (para postular es 60%). En Isla de Pascua el tope es 80% en ambos casos.',
+      },
+      {
+        question: 'Tuve la Beca Indígena en 4° medio, ¿la renuevo o postulo de nuevo en la universidad?',
+        answer:
+          'Postulas de nuevo. JUNAEB pide una postulación nueva a quienes pasan de Básica a Media o de Media a Educación Superior. Para entrar a primer año se exige promedio 5,0 o más y RSH hasta el 60%.',
       },
       {
         question: '¿Cómo se pagan los $654.600 de la Beca Indígena en Educación Superior?',
@@ -297,12 +375,20 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       },
     ],
     fuentes: [
-      { label: 'JUNAEB — Beca Indígena', href: 'https://www.junaeb.cl/' },
-      { label: 'ChileAtiende — Beca Indígena', href: 'https://www.chileatiende.gob.cl/' },
+      {
+        label: 'JUNAEB — Beca Indígena, Enseñanza Media',
+        href: 'https://www.junaeb.cl/becas-junaeb/beca-indigena-bi-educacion-media/',
+      },
+      {
+        label: 'JUNAEB — Beca Indígena, Educación Superior',
+        href: 'https://www.junaeb.cl/becas-junaeb/beca-indigena-bi-educacion-superior/',
+      },
+      MANUAL_JUNAEB_2027,
       { label: 'CONADI — Certificado de Calidad Indígena', href: 'https://www.conadi.gob.cl/' },
     ],
+    accesosOficiales: ACCESOS_JUNAEB,
     resumen:
-      'Aporte económico con acreditación CONADI: $100.550 Básica, $208.280 Media y $654.600 Superior. RSH ≤ 60% (70% renovación superior, 80% Rapa Nui).',
+      'Aporte económico con acreditación CONADI: $100.550 Básica, $208.280 Media y $654.600 Superior. RSH ≤ 60% para postular, 70% para renovar y 80% en Isla de Pascua.',
     seoTitle: 'Beca Indígena JUNAEB 2027: montos y RSH',
     seoDescription:
       'Montos 2027 de Beca Indígena JUNAEB ($100.550, $208.280 y $654.600), acreditación CONADI, tramos RSH, notas y plazo abierto hasta el 29 de enero.',
@@ -387,14 +473,14 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
     nivelTexto: 'Enseñanza Media y Educación Superior (zonas aisladas)',
     modalidadAcceso: 'Postulación y renovación en Portal de Becas JUNAEB',
     montoReferencialTexto:
-      'Aporte mensual de mantención y traslados fijado anualmente en UTM según zona de origen y bases JUNAEB',
-    cuotasTexto: 'Cuotas mensuales durante el año académico + asignación de traslado según bases',
-    topeRshTexto: 'Según tramo RSH exigido en bases JUNAEB por territorio',
+      `18,7 UTM al año para mantención (${enPesos(18.7)} con la UTM vigente) más una asignación de traslado: 18,65 UTM desde Isla de Pascua, 5,79 UTM desde Los Lagos, Aysén y Magallanes, y 3,73 UTM desde Juan Fernández`,
+    cuotasTexto: 'Mantención en 10 cuotas y traslado en 2 cuotas',
+    topeRshTexto: 'Hasta 80% RSH',
     topeRshMax: 80,
     ventana2027: '1 de diciembre de 2026 al 29 de enero de 2027 (12:00 h)',
     tipoCalculadora: 'informativa',
     perfilObjetivo:
-      'Estudiantes residentes en comunas y territorios aislados (como Aysén, Magallanes, Palena, Isla de Pascua, Juan Fernández y otras localidades definidas por JUNAEB) que deben desplazarse fuera de su localidad para cursar estudios.',
+      'Estudiantes de Enseñanza Media o Educación Superior con domicilio familiar en las regiones de Aysén o Magallanes, las provincias de Palena o Chiloé, Isla de Pascua o Juan Fernández, que deben irse de su localidad porque allí no existe lo que quieren estudiar.',
     fechasClave: [
       {
         fecha: '1 de diciembre de 2026',
@@ -406,16 +492,18 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
         hito: 'Cierre del proceso nacional JUNAEB 2027',
         detalle: 'Plazo para cargar antecedentes de residencia y desplazamiento en el portal oficial.',
       },
+      HITO_CORTE_RSH,
     ],
     requisitos: [
-      'Residir en una comuna o territorio aislado definido en las bases vigentes de JUNAEB y acreditar necesidad de desplazamiento por inexistencia de oferta educativa en la localidad de origen.',
-      'Cumplir con el tramo de Registro Social de Hogares (RSH) fijado por la normativa del programa territorial correspondiente.',
-      'Cumplir el rendimiento académico mínimo exigido según nivel (Enseñanza Media o Educación Superior).',
-      'Evaluar, según región de origen y ascendencia, las becas territoriales paralelas: Beca Patagonia Aysén y Beca Residencia Indígena.',
-      'Matricularse en un establecimiento o institución de educación superior reconocida por el Estado.',
+      'Domicilio familiar en las provincias de Coyhaique, Aysén, General Carrera, Capitán Prat, Palena, Chiloé, Última Esperanza, Magallanes, Tierra del Fuego, Antártica Chilena o Isla de Pascua, o en la comuna de Juan Fernández.',
+      'Desplazarte y vivir fuera de tu localidad para estudiar algo que allí no se imparte.',
+      'Registro Social de Hogares (RSH) hasta el 80%.',
+      'Para postular: promedio 5,0 o más si cursas Enseñanza Media o acabas de egresar de 4° medio; si ya estás en Educación Superior, haber aprobado al menos el 50% de las asignaturas del último año.',
+      'Para renovar: pasar de curso en Enseñanza Media o haber aprobado el 100% de las asignaturas en Educación Superior.',
+      'En Educación Superior no pueden acceder quienes ya tienen un título ni quienes cursan carreras a distancia, semipresenciales o postgrados.',
     ],
     pasosPostulacion: [
-      'Confirma en junaeb.cl si tu comuna de residencia está incluida en la nómina oficial de territorios elegibles para BIT, Beca Patagonia Aysén o Residencia Indígena.',
+      'Confirma que tu domicilio familiar está en uno de los territorios de la beca. Si eres de Aysén, compara también la Beca Patagonia Aysén; si tienes ascendencia indígena acreditada, la Beca Residencia Indígena.',
       'Actualiza el domicilio en tu Registro Social de Hogares (RSH) para que refleje correctamente tu comuna de origen.',
       'Ingresa al Portal de Becas de JUNAEB antes del 29 de enero de 2027 (12:00 horas) y selecciona la beca territorial que corresponde a tu perfil.',
       'Conserva los documentos que acrediten residencia familiar y traslado estudiantil por si la dirección regional JUNAEB solicita verificación.',
@@ -434,63 +522,90 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       {
         question: '¿El monto de la BIT es igual en todo Chile?',
         answer:
-          'No necesariamente: el aporte de mantención y las asignaciones de traslado se regulan cada año en las bases de JUNAEB según el nivel educacional y la ubicación geográfica del estudiante.',
+          `La mantención sí: 18,7 UTM al año (${enPesos(18.7)} con la UTM vigente), en 10 cuotas. El traslado depende de dónde vives y se paga en 2 cuotas: 18,65 UTM (${enPesos(18.65)}) desde Isla de Pascua, 5,79 UTM (${enPesos(5.79)}) desde Los Lagos, Aysén y Magallanes, y 3,73 UTM (${enPesos(3.73)}) desde Juan Fernández.`,
       },
     ],
     fuentes: [
-      { label: 'JUNAEB — Beca de Integración Territorial y Becas Especiales', href: 'https://www.junaeb.cl/' },
-      { label: 'ChileAtiende — Beca de Integración Territorial', href: 'https://www.chileatiende.gob.cl/' },
+      {
+        label: 'JUNAEB — Beca Integración Territorial, Educación Superior',
+        href: 'https://www.junaeb.cl/becas-junaeb/beca-integracion-territorial-bit-educacion-superior/',
+      },
+      {
+        label: 'JUNAEB — Beca Integración Territorial, Enseñanza Media',
+        href: 'https://www.junaeb.cl/beca-integracion-territorial-bit-educacion-media/',
+      },
+      MANUAL_JUNAEB_2027,
     ],
+    accesosOficiales: ACCESOS_JUNAEB,
     resumen:
       'Apoyo de mantención y traslados para estudiantes de zonas aisladas que deben desplazarse para estudiar (junto con Patagonia Aysén y Residencia Indígena).',
     seoTitle: 'Beca Integración Territorial JUNAEB 2027',
     seoDescription:
-      'Requisitos de desplazamiento geográfico, RSH, ventana 2027 abierta hasta el 29 de enero y diferencias entre BIT, Patagonia Aysén y Residencia Indígena.',
+      'Beca Integración Territorial 2027: 18,7 UTM al año más traslado para estudiantes de Aysén, Magallanes, Chiloé, Palena e islas. Plazo: 29 de enero.',
   },
   {
     slug: 'beca-practica-tecnico-profesional',
     nombre: 'Beca Práctica Técnico Profesional (BPTP) 2027',
     nombreCorto: 'Beca Práctica Técnico Profesional',
     organismo: 'JUNAEB',
-    nivelTexto: 'Egresados de Enseñanza Media Técnico Profesional (EMTP)',
+    nivelTexto: 'Estudiantes desde 3° medio y egresados de Enseñanza Media Técnico Profesional (EMTP)',
     modalidadAcceso: 'Postulación online en Portal de Becas JUNAEB',
-    montoReferencialTexto: 'Aporte monetario único fijado anualmente en bases JUNAEB',
-    cuotasTexto: 'Pago único directo al estudiante tras verificación de práctica',
-    topeRshTexto: 'Sin exigencia de tramo único fijo; sujeto a validación EMTP y bases JUNAEB',
+    montoReferencialTexto: '$65.000 (valor referencial anual)',
+    cuotasTexto: 'Pago único, de libre disposición',
+    topeRshTexto: 'Sin tramo máximo en los requisitos; el RSH sirve para priorizar',
     topeRshMax: null,
-    ventana2027: '1 de diciembre de 2026 al 29 de enero de 2027 (12:00 h) y llamados según calendario JUNAEB',
+    ventana2027: '1 de diciembre de 2026 al 12 de marzo de 2027 (12:00 h)',
     tipoCalculadora: 'informativa',
     perfilObjetivo:
-      'Estudiantes o egresados de Enseñanza Media Técnico Profesional (EMTP) matriculados para realizar su práctica profesional supervisada en 2027.',
+      'Estudiantes desde 3° medio o egresados de un liceo técnico profesional que hacen o empiezan su práctica profesional en 2027.',
     fechasClave: [
       {
-        fecha: '1 de diciembre de 2026 al 29 de enero de 2027 (12:00 h)',
-        hito: 'Ventana de postulación en Portal JUNAEB',
-        detalle: 'Postulación en línea para quienes inician o cursan práctica supervisada en el periodo 2027.',
+        fecha: '1 de diciembre de 2026 al 12 de marzo de 2027 (12:00 h)',
+        hito: 'Postulación en el Portal de Becas JUNAEB',
+        detalle:
+          'Esta beca cierra más tarde que las demás becas JUNAEB, que terminan el 29 de enero.',
       },
       {
-        fecha: 'Posterior al cierre de postulación',
-        hito: 'Validación por el establecimiento EMTP',
-        detalle: 'Tu liceo técnico-profesional confirma en el sistema que tu práctica está matriculada y supervisada.',
+        fecha: 'Después de postular',
+        hito: 'Tu liceo sube el informe de práctica',
+        detalle:
+          'El docente que supervisa tu práctica acredita en la plataforma de JUNAEB que la hiciste o la empezaste este año.',
+      },
+      {
+        fecha: 'Resultados 2027: fechas por publicar',
+        hito: 'Publicación de resultados',
+        detalle:
+          'En 2026 se publicaron el 8 de mayo, el 7 de julio, el 7 de octubre y el 6 de noviembre. El calendario 2027 aún no aparece en junaeb.cl (revisado el 25 de diciembre de 2026).',
       },
     ],
     requisitos: [
-      'Ser estudiante o egresado de Enseñanza Media Técnico Profesional (EMTP) de un establecimiento reconocido por el Estado.',
-      'Estar matriculado y realizando (o por iniciar) la práctica profesional supervisada durante el periodo de vigencia de la convocatoria.',
-      'Contar con la validación de la práctica en la plataforma de JUNAEB por parte del establecimiento educacional de egreso.',
+      'Ser estudiante de 3° medio en adelante o egresado de Enseñanza Media Técnico Profesional, de un establecimiento regido por el DFL N° 2 de 1998 o el Decreto Ley N° 3.166 de 1980.',
+      'Estar matriculado en un establecimiento técnico profesional para realizar el plan de práctica.',
+      'Hacer o empezar la práctica profesional durante el año en curso.',
+      'Que el liceo tenga un informe del docente que supervisa la práctica y lo suba a la plataforma de JUNAEB.',
       'Disponer de CuentaRUT vigente de BancoEstado para recibir la transferencia única.',
     ],
     pasosPostulacion: [
       'Coordina con el encargado de titulación o prácticas de tu liceo EMTP para asegurar que tu plan de práctica esté registrado.',
-      'Ingresa al Portal de Becas de JUNAEB (junaeb.cl) dentro del plazo habilitado y postula a la Beca Práctica Técnico Profesional.',
+      'Postula en el Portal de Becas de JUNAEB hasta el 12 de marzo de 2027 a las 12:00 horas y guarda el comprobante.',
       'Revisa en el portal que tu establecimiento haya completado la verificación institucional de la práctica.',
       'Una vez aprobada la nómina de beneficiarios, verifica el depósito único en tu CuentaRUT.',
     ],
     faq: [
       {
-        question: '¿Puedo recibir la BPTP si mi empresa ya me paga asignación de práctica?',
+        question: '¿Cuánto paga la Beca Práctica Técnico Profesional 2027?',
         answer:
-          'Sí. La Beca Práctica Técnico Profesional es un apoyo estatal compatible con la asignación de movilización o colación que eventualmente pague el centro de práctica, siempre que cumplas las bases vigentes de JUNAEB.',
+          'Paga $65.000 en una sola cuota, de libre disposición. Es el valor referencial anual que informan JUNAEB y ChileAtiende.',
+      },
+      {
+        question: '¿Hasta cuándo puedo postular?',
+        answer:
+          'Hasta el 12 de marzo de 2027 a las 12:00 horas. El 29 de enero es el cierre de las otras becas JUNAEB, no de esta.',
+      },
+      {
+        question: '¿Puedo recibirla junto con la Beca Presidente de la República o la Beca Indígena?',
+        answer:
+          'Sí. El manual de asignación 2027 de JUNAEB la clasifica como beca complementaria, compatible con todas las becas de mantención y de residencia.',
       },
       {
         question: '¿Aplica para prácticas de carreras de CFT o IP?',
@@ -504,11 +619,21 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       },
     ],
     fuentes: [
-      { label: 'JUNAEB — Beca Práctica Técnico Profesional', href: 'https://www.junaeb.cl/' },
-      { label: 'ChileAtiende — Beca Práctica Técnico Profesional', href: 'https://www.chileatiende.gob.cl/' },
+      {
+        label: 'JUNAEB — Beca Práctica Técnico Profesional',
+        href: 'https://www.junaeb.cl/becas-junaeb/beca-practica-tecnico-profesional-bptp-educacion-media/',
+      },
+      {
+        label: 'ChileAtiende — Beca Práctica Técnico Profesional',
+        href: 'https://www.chileatiende.gob.cl/fichas/4598-beca-practica-tecnico-profesional',
+      },
+      MANUAL_JUNAEB_2027,
     ],
+    accesosOficiales: ACCESOS_JUNAEB,
+    respuestaDirecta:
+      'La Beca Práctica Técnico Profesional paga $65.000 en una sola cuota a estudiantes desde 3° medio y egresados de liceos técnicos que hacen su práctica en 2027. Se postula en el Portal de Becas de JUNAEB hasta el 12 de marzo de 2027 a las 12:00 horas, y el liceo debe acreditar la práctica.',
     resumen:
-      'Aporte único estatal para estudiantes y egresados de Enseñanza Media Técnico Profesional matriculados en su práctica supervisada.',
+      '$65.000 en una cuota para estudiantes desde 3° medio y egresados de liceos técnicos que hacen su práctica. Postulación hasta el 12 de marzo de 2027.',
     // W18 (2026-12-20): title con la acción y bloque de validación del liceo.
     seoTitle: 'Beca Práctica Técnico Profesional 2027: cómo postular',
     seccionClave: {
@@ -517,12 +642,12 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       items: [
         'Que eres estudiante o egresado de Enseñanza Media Técnico Profesional del establecimiento.',
         'Que tu práctica profesional está matriculada y supervisada en el periodo de la convocatoria.',
-        'Esa validación la registra el liceo en la plataforma de JUNAEB después de tu postulación: sin ella no se paga la beca.',
+        'El docente que supervisa la práctica sube el informe a la plataforma de JUNAEB: sin él no se paga la beca.',
         'Pide al encargado de prácticas o titulación que confirme el registro apenas envíes tu postulación.',
       ],
     },
     seoDescription:
-      'Cómo postular a la Beca Práctica Técnico Profesional (BPTP) JUNAEB 2027, requisitos EMTP, validación del liceo y pago único.',
+      'Beca Práctica Técnico Profesional 2027: $65.000 en una cuota. Postula en JUNAEB hasta el 12 de marzo y revisa los requisitos y qué informa tu liceo.',
   },
   {
     slug: 'tne-2027-revalidacion',
