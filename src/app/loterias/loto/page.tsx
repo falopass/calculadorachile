@@ -1,14 +1,15 @@
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import { infoLoteria } from '../datos';
 import ResultadosSorteo from '../ResultadosSorteo';
 
-const info = {
-  path: '/loterias/loto',
-  title: 'Resultados del Loto en Chile',
-  description: 'Consulta el último sorteo de Loto guardado, la fecha, el comodín y los resultados anteriores. Compara los seis números de tu cartón.',
-};
-export const metadata = buildPageMetadata(info);
-export const revalidate = 3600;
+// Se arma en cada visita: prerenderizada, cada despliegue la devolvía a la copia de respaldo.
+// El Worker guarda la respuesta 5 minutos en el borde.
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata() {
+  return buildPageMetadata(await infoLoteria('loto'));
+}
 
 export default function LotoPage() {
-  return <ResultadosSorteo juego="loto" info={info} />;
+  return <ResultadosSorteo juego="loto" />;
 }

@@ -132,6 +132,14 @@ function originTtlSeconds(headers: Headers): number | null {
   return ccTtl ?? cdnTtl;
 }
 
+// Páginas que se arman en cada visita con el último sorteo guardado en R2: una copia de
+// 5 minutos por colo basta y evita que un despliegue devuelva resultados viejos.
+const DRAW_RESULT_PATHS = new Set(['/loterias/kino', '/loterias/loto']);
+const DRAW_RESULT_TTL_SECONDS = 300;
+
+// Noches de sorteo en Chile (Loto 21:00, Kino 22:30). Debe coincidir con wrangler.jsonc.
+const DRAW_CRON = '*/20 0-5 * * *';
+
 function secondsUntilSantiagoMidnight(now: Date = new Date()): number {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'America/Santiago',
@@ -158,6 +166,7 @@ function cacheableTtlSeconds(response: Response, url: URL): number | null {
   if (response.status !== 200 || response.headers.has('set-cookie')) return null;
   const contentType = response.headers.get('content-type')?.toLowerCase() ?? '';
   if (contentType.includes('text/html') && hasNonTrackingQueryParams(url)) return null;
+  if (contentType.includes('text/html') && DRAW_RESULT_PATHS.has(url.pathname)) return DRAW_RESULT_TTL_SECONDS;
   const originTtl = originTtlSeconds(response.headers);
   if (!originTtl || originTtl < 5) return null;
   return Math.min(originTtl, ttlCapSeconds(url.pathname, contentType));
@@ -224,7 +233,7 @@ export default {
     ctx.waitUntil((async () => {
       const cron = (controller as { cron?: string })?.cron;
       try {
-        if (cron !== '30 1 * * 1,3,5') await updateOfficialData(env);
+        if (cron !== DRAW_CRON) await updateOfficialData(env);
       } finally {
         try {
           await updateLoteriasChile(env);

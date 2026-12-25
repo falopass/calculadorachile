@@ -44,6 +44,38 @@ describe('documento de resultados de loterías', () => {
       .toEqual({ rekino: kinoNumeros });
   });
 
+  it('guarda premios y juegos adicionales, los completa después y avisa a IndexNow solo si hay cambios', async () => {
+    const fila = (celdas: string[]) => '<tr>' + celdas.map((celda) => '<td style="padding: 12px">' + celda + '</td>').join('') + '</tr>';
+    const tabla = '<table><tr><th>Categoría</th></tr>' + fila(['14 Aciertos', '$208.978.960', '0', '-']) +
+      fila(['11 Aciertos', '$12.540.500', '3.583', '$3.500']) + '</table>';
+    const conPremios = seleccion(3316, '09/12/2026') + grupo('Kino', kinoNumeros).replace(/<\/div>$/, tabla + '</div>') +
+      grupo('ReKino', kinoNumeros) + grupo('Chao Jefe $2 Millones', kinoNumeros);
+    const premios = [
+      { aciertos: 14, total: 208_978_960, ganadores: 0, porGanador: null },
+      { aciertos: 11, total: 12_540_500, ganadores: 3583, porGanador: 3500 },
+    ];
+    const completo = parseResultadoKino(conPremios);
+    expect(completo).toMatchObject({ premios, adicionales: { rekino: kinoNumeros, chaoJefe2: kinoNumeros } });
+
+    const fetchMock = vi.fn((url: string) => Promise.resolve(url.includes('-kino/')
+      ? new Response(conPremios) : new Response(null, { status: 403 })));
+    vi.stubGlobal('fetch', fetchMock);
+    const avisos = () => fetchMock.mock.calls.filter(([url]) => url.includes('indexnow'));
+    const sinPremios = { ...RESPALDO_LOTERIAS, kino: [parseResultadoKino(htmlKino), ...RESPALDO_LOTERIAS.kino] };
+    bucket.get.mockResolvedValue({ httpEtag: '"parcial"', json: async () => sinPremios });
+    bucket.put.mockResolvedValue({});
+    await updateLoteriasChile(env);
+    const guardado = JSON.parse(bucket.put.mock.calls[0][1]);
+    expect(guardado.kino).toHaveLength(2);
+    expect(guardado.kino[0]).toEqual(completo);
+    expect(avisos()).toHaveLength(1);
+
+    bucket.get.mockResolvedValue({ httpEtag: '"completo"', json: async () => guardado });
+    await updateLoteriasChile(env);
+    expect(bucket.put).toHaveBeenCalledTimes(1);
+    expect(avisos()).toHaveLength(1);
+  });
+
   it('conserva el histórico íntegro de Kino cuando su fuente responde 403', async () => {
     vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve(url.includes('-loto/')
       ? new Response(htmlLoto) : new Response(null, { status: 403 }))));

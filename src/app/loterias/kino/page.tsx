@@ -1,15 +1,15 @@
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import { infoLoteria } from '../datos';
 import ResultadosSorteo from '../ResultadosSorteo';
 
-const info = {
-  path: '/loterias/kino',
-  title: 'Resultados del Kino: revisa tu cartón y los premios',
-  description:
-    'Compara tus 14 números con los sorteos guardados del Kino. Consulta días de sorteo, premios por aciertos y cómo revisar tu cartón en Lotería de Concepción.',
-};
-export const metadata = buildPageMetadata(info);
-export const revalidate = 3600;
+// Se arma en cada visita: prerenderizada, cada despliegue la devolvía a la copia de respaldo.
+// El Worker guarda la respuesta 5 minutos en el borde.
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata() {
+  return buildPageMetadata(await infoLoteria('kino'));
+}
 
 export default function KinoPage() {
-  return <ResultadosSorteo juego="kino" info={info} />;
+  return <ResultadosSorteo juego="kino" />;
 }
