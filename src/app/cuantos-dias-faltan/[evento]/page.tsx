@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { buildPageMetadata } from '@/lib/seo/metadata';
-import { proximoHito, semanasYDias, type HitoEvento } from '@/lib/calculations/fechas-eventos';
+import { proximoHito, semanasYDias, tituloConFecha, type HitoEvento } from '@/lib/calculations/fechas-eventos';
 import { EVENTOS_CHILE, getEventoChile, hitosDelEvento } from '@/data/eventos-chile';
 import PaginaUtilidad, { hoyIsoChile } from '../../utilidades/_components/PaginaUtilidad';
 
@@ -33,10 +33,10 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (!p) {
     return buildPageMetadata({ path, title: `Cuántos días faltan para ${e.para}`.slice(0, 60), description: e.descripcion, noIndex: true });
   }
-  const cuenta = p.enCurso ? 'es hoy' : `${p.dias} ${p.dias === 1 ? 'día' : 'días'}`;
+  const cuenta = p.enCurso ? 'Es hoy' : `${p.dias} ${p.dias === 1 ? 'día' : 'días'}`;
   return buildPageMetadata({
     path,
-    title: `¿Cuántos días faltan para ${e.para}? ${cuenta}`.slice(0, 60),
+    title: e.fechaEnTitulo ? tituloConFecha(e.nombre, p) : `¿Cuántos días faltan para ${e.para}? ${cuenta}`.slice(0, 60),
     description: `${p.enCurso ? `${e.nombre} está en curso.` : `Faltan ${p.dias} días para ${e.para}`} (${rango(p.hito)}). ${e.descripcion}`.slice(0, 160),
     keywords: [`cuántos días faltan para ${e.para}`, `cuenta regresiva ${e.nombre.toLowerCase()}`, `${e.nombre.toLowerCase()} ${hoy.slice(0, 4)}`],
   });
@@ -66,7 +66,16 @@ export default async function Page({ params }: { params: Params }) {
     }`;
   }
 
+  const anioHito = p?.hito.inicio.slice(0, 4);
   const faqs = [
+    ...(e.fechaEnTitulo && p
+      ? [
+          {
+            question: `¿Cuándo es ${e.para} ${anioHito}?`,
+            answer: `Es ${rango(p.hito)}.${p.hito.tipo === 'estimada' ? ' Es una fecha estimada que aún no confirma el organizador.' : ''}`,
+          },
+        ]
+      : []),
     { question: `¿Cuántos días faltan para ${e.para}?`, answer: respuesta },
     { question: `¿De dónde sale la fecha de ${e.nombre}?`, answer: `${e.contexto} Fuente: ${e.fuente.nombre}.` },
   ];
@@ -76,7 +85,7 @@ export default async function Page({ params }: { params: Params }) {
       path={`/cuantos-dias-faltan/${e.slug}`}
       migas={[{ name: 'Inicio', path: '/' }, { name: 'Utilidades', path: '/utilidades' }, { name: `Días para ${e.nombre}` }]}
       eyebrow="Cuenta regresiva"
-      titulo={`¿Cuántos días faltan para ${e.para}?`}
+      titulo={e.fechaEnTitulo && p ? `${e.nombre} ${anioHito}: cuándo es y cuántos días faltan` : `¿Cuántos días faltan para ${e.para}?`}
       respuesta={respuesta}
       dateModified={hoy}
       fuentes={[{ name: e.fuente.nombre, url: e.fuente.url }]}
