@@ -40,7 +40,9 @@ import {
   formatDDMMYYYY,
   type LiveKind,
 } from '@/lib/seo/live-value-title';
-import { PESO_MEXICANO, UTM_SII_2026 } from '@/lib/values/constants';
+import { PESO_MEXICANO } from '@/lib/values/constants';
+import { aniosUtm } from '@/data/uf-utm-historico';
+import { mesRelativo, mesSlug, utmDelMes } from '@/lib/meses';
 import { getQuickAnswer } from '@/data/calculator-quick-answers';
 import { calculateUTMCLP } from '@/lib/calculations/utm-clp';
 import { calculateUFCLP } from '@/lib/calculations/uf-clp';
@@ -131,8 +133,17 @@ function extractLiveIndicator(
   };
 }
 
+/** UTM ya publicada del mes siguiente a una fecha, si el SII la sacó. */
+function utmMesSiguiente(fecha: Date): { year: number; month: number; valor: number } | null {
+  const parts = toSantiagoParts(fecha);
+  if (!parts) return null;
+  const sig = mesRelativo(parts.year, parts.month, 1);
+  const valor = utmDelMes(sig.year, sig.month);
+  return valor ? { ...sig, valor } : null;
+}
+
 /**
- * La UTM 2026 ya está publicada completa por el SII: usa el mes calendario
+ * El SII publica la UTM antes de que empiece el mes: usa el mes calendario
  * chileno aunque la API/snapshot aún no se haya refrescado el día 1.
  */
 function resolveLiveIndicator(
@@ -142,7 +153,7 @@ function resolveLiveIndicator(
 ): LiveIndicator | null {
   if (kind !== 'utm') return extractLiveIndicator(kind, live);
   const parts = toSantiagoParts(now);
-  const calendarValue = parts?.year === 2026 ? UTM_SII_2026[parts.month] : null;
+  const calendarValue = parts ? utmDelMes(parts.year, parts.month) : null;
   if (parts && calendarValue != null && calendarValue > 0) {
     const month = String(parts.month).padStart(2, '0');
     return {
@@ -179,10 +190,21 @@ function buildLiveValueBlock(
 
   let heading: string;
   let rows: { label: string; value: string }[];
+  let siguiente: LiveValueBlock['siguiente'];
 
   if (kind === 'utm') {
     const mes = MESES_ES_CL[parts.month - 1];
     heading = `Valor UTM ${mes} ${parts.year}: ${formatCLP(indicator.value)}`;
+    const sig = utmMesSiguiente(dateObj);
+    if (sig) {
+      const nombre = MESES_ES_CL[sig.month - 1];
+      siguiente = {
+        titulo: `UTM ${nombre} ${sig.year}: ${formatCLP(sig.valor)}`,
+        detalle: `Ya la publicó el SII y rige desde el 1 de ${nombre}.`,
+        enlace: `Convertir con la UTM de ${nombre} ${sig.year}`,
+        href: `/mes/${mesSlug(sig.year, sig.month)}`,
+      };
+    }
     rows = [1, 1.5, 5, 6.2, 10, 12, 12.4, 50].map((n) => ({
       label: n === 12 ? '12 UTM (1 UTA)' : `${n.toLocaleString('es-CL')} UTM`,
       value: formatCLP(
@@ -219,6 +241,7 @@ function buildLiveValueBlock(
     sourceLabel,
     sourceUrl,
     rows,
+    siguiente,
   };
 }
 
@@ -293,8 +316,7 @@ export async function generateMetadata({ params }: CalculatorPageProps): Promise
               kind,
               indicator.value,
               new Date(indicator.date),
-              UTM_SII_2026,
-              2026,
+              utmMesSiguiente(new Date(indicator.date))?.valor,
             )
           : buildLiveValueDescription(kind, indicator.value, new Date(indicator.date));
     }
@@ -470,6 +492,17 @@ export default async function CalculatorPage({ params }: CalculatorPageProps) {
           <Link className="font-semibold underline underline-offset-4" href="/utm/multas-y-partes">
             Ver tabla de multas y partes en UTM hoy (con 25% pronto pago)
           </Link>
+          {aniosUtm()
+            .slice(0, 2)
+            .map((anio) => (
+              <Link
+                key={anio}
+                className="font-semibold underline underline-offset-4"
+                href={`/utm/${anio}`}
+              >
+                UTM {anio} mes a mes y UTA
+              </Link>
+            ))}
         </div>
       )}
       {calculator.slug === 'calculadora-multas-transito' && (

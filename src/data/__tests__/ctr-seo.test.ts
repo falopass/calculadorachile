@@ -82,7 +82,7 @@ describe('metadata de páginas con alta impresión y bajo CTR', () => {
     ['revision-tecnica-chile-2026-calendario-patente', /Calendario revisión técnica 2026–2027 por dígito de patente/],
     ['calculadora-seguro-cesantia', /Simulador seguro de cesantía AFC 2027: primer giro 70%/],
     ['calculadora-ipc', /Calculadora IPC Chile: reajusta montos con datos del INE/],
-    ['calculadora-promedio-notas', /Promedio de notas en Chile: simple o con porcentajes/],
+    ['calculadora-promedio-notas', /Calcular promedio de notas en Chile, ramo por ramo/],
     ['todo-sobre-uf-chile', /UF en Chile: qué es, cómo se reajusta y cómo pasarla a pesos/],
     ['como-cobrar-seguro-cesantia-afc-2026', /Cobrar seguro de cesantía AFC 2026/],
     ['calculadora-asignacion-familiar', /hasta \$22\.601\/carga/],

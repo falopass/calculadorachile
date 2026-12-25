@@ -311,7 +311,7 @@ export default function CesantiaHubPage() {
 
           <section className="mt-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6">
             <h2 className="text-lg font-bold text-[var(--foreground)]">
-              Aviso importante (YMYL)
+              Aviso importante
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-secondary)]">
               Los montos de las calculadoras son <strong>estimaciones referenciales</strong> según

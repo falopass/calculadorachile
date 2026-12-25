@@ -18,6 +18,8 @@ import {
   fechaLarga,
   getMesData,
   getMesRef,
+  mesRelativo,
+  mesSlug,
   mesesDisponibles,
   nombreDiaCorto,
   tituloMes,
@@ -65,7 +67,10 @@ export default async function MesPage({ params }: Props) {
   const seoTitle = tituloSeoMes(data);
   const url = absoluteUrl(`/mes/${slug}`);
   const tasaHonorariosLabel = formatTasa(data.retencionHonorarios);
-  const esEnero2027 = data.year === 2027 && data.month === 1;
+  const proxima = data.utmProxima;
+  const vecinos = [-1, 1]
+    .map((delta) => mesRelativo(data.year, data.month, delta))
+    .map((m) => getMesRef(mesSlug(m.year, m.month)));
   const cobertura = data.ufCobertura;
   const ufParcial = cobertura && !cobertura.completa ? cobertura : undefined;
   const diaNum = (fecha: string) => Number(fecha.slice(8, 10));
@@ -97,7 +102,9 @@ export default async function MesPage({ params }: Props) {
       question: `¿Cuál es la UTM de ${data.nombre} de ${data.year}?`,
       answer: data.utm
         ? `La UTM publicada por el SII para ${data.nombre} de ${data.year} es ${formatCLP(data.utm)} (1 UTA = ${formatCLP(data.utm * 12)}).`
-        : `La UTM de ${data.nombre} de ${data.year} la publica el SII mensualmente según la variación del IPC. Apenas exista valor oficial se muestra en esta página; mientras tanto puedes convertir el valor vigente en la calculadora de UTM a pesos.`,
+        : proxima
+          ? `La UTM de ${data.nombre} de ${data.year} sale cerca del ${fechaLarga(proxima.fecha)} de ${proxima.fecha.slice(0, 4)}, cuando el INE informa el IPC de ${proxima.ipcNombre} y el SII actualiza su tabla. La última publicada es la de ${proxima.previaNombre}: ${formatCLP(proxima.previa)}.`
+          : `La UTM de ${data.nombre} de ${data.year} la publica el SII mensualmente según la variación del IPC. Apenas exista valor oficial se muestra en esta página; mientras tanto puedes convertir el valor vigente en la calculadora de UTM a pesos.`,
     },
     ...(data.year === 2027
       ? [
@@ -121,9 +128,16 @@ export default async function MesPage({ params }: Props) {
       : data.ufResumen
         ? `, la UF registrada al ${fechaLarga(data.ufResumen.fecha)} es ${formatCLP2(data.ufResumen.valor)}`
         : '';
+  const n = data.feriados.length;
+  const feriadosTexto =
+    n > 0
+      ? `hay ${n} feriado${n === 1 ? '' : 's'} legal${n === 1 ? '' : 'es'}`
+      : data.feriadosPendientes.length > 0
+        ? 'hay feriados por confirmar'
+        : 'no hay feriados nacionales';
   const resumenMes = data.utm
-    ? `En ${data.nombre} de ${data.year} la UTM oficial del SII es ${formatCLP(data.utm)}${ufResumenTexto}, hay ${data.feriados.length} feriado(s) legal(es) confirmado(s) y rige retención de boletas de ${tasaHonorariosLabel}.`
-    : `${tituloMes(data)} en Chile incluye ${data.feriados.length} feriado(s) legal(es) confirmado(s), retención de boletas de honorarios de ${tasaHonorariosLabel} (Ley 21.133) y vencimientos tributarios del SII. La UF y la UTM del mes se incorporan automáticamente al ser publicadas por el Banco Central y el SII.`;
+    ? `En ${data.nombre} de ${data.year} la UTM oficial del SII es ${formatCLP(data.utm)}${ufResumenTexto}, ${feriadosTexto} y rige retención de boletas de ${tasaHonorariosLabel}.`
+    : `En ${data.nombre} de ${data.year} ${feriadosTexto} en Chile, la retención de boletas de honorarios es de ${tasaHonorariosLabel} (Ley 21.133) y corren los vencimientos tributarios del SII. La UF y la UTM del mes se incorporan automáticamente al ser publicadas por el Banco Central y el SII.`;
 
   const schemas = [
     webPageSchema({
@@ -252,11 +266,13 @@ export default async function MesPage({ params }: Props) {
             <CalendarDays className="h-4 w-4" /> Calendario mensual oficial Chile
           </div>
           <h1 className="heading-display text-3xl md:text-5xl">
-            {data.utm && esEnero2027
-              ? `UTM enero 2027 en pesos: ${formatCLP(data.utm)}, calculadora y UF por día`
+            {data.utm && data.year >= 2027
+              ? `UTM ${data.nombre} ${data.year} en pesos: ${formatCLP(data.utm)}, calculadora y UF por día`
               : data.utm
                 ? `${title}: UTM ${formatCLP(data.utm)}, UF y feriados`
-                : `${title}: feriados, boletas ${tasaHonorariosLabel} y plazos SII`}
+                : proxima
+                  ? `${title}: feriados, calendario, UTM y UF`
+                  : `${title}: feriados, boletas ${tasaHonorariosLabel} y plazos SII`}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-[var(--foreground-secondary)]">
             {descripcionMes(data)}
@@ -345,7 +361,11 @@ export default async function MesPage({ params }: Props) {
               {data.utm ? formatCLP(data.utm) : 'Por publicar'}
             </p>
             <p className="mt-1 text-xs text-[var(--foreground-muted)]">
-              {data.utm ? 'Valor mensual SII' : 'Publicación mensual SII según IPC'}
+              {data.utm
+                ? 'Valor mensual SII'
+                : proxima
+                  ? `Sale cerca del ${fechaLarga(proxima.fecha)}; la de ${proxima.previaNombre} es ${formatCLP(proxima.previa)}`
+                  : 'Publicación mensual SII según IPC'}
             </p>
             <Link
               href={data.utm ? '#convertir-utm' : '/calculadoras/calculadora-utm-clp'}
@@ -404,6 +424,96 @@ export default async function MesPage({ params }: Props) {
           <ConversorUtmMes periodo={`${data.nombre} de ${data.year}`} valorUTM={data.utm} />
         ) : null}
 
+        {proxima && (
+          <section
+            aria-labelledby="cuando-sale-utm"
+            className="mx-auto mt-6 max-w-5xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
+          >
+            <h2 id="cuando-sale-utm" className="text-xl font-bold">
+              ¿Cuándo sale la UTM de {data.nombre} de {data.year}?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-secondary)]">
+              Cerca del{' '}
+              <strong className="text-[var(--foreground)]">
+                {diaSemana(proxima.fecha)} {fechaLarga(proxima.fecha)} de {proxima.fecha.slice(0, 4)}
+              </strong>
+              . Ese día corresponde que el{' '}
+              <a
+                href="https://www.ine.gob.cl/inicio/agendaestadistica"
+                target="_blank"
+                rel="noopener"
+                className="font-medium text-[var(--accent)] hover:underline"
+              >
+                INE
+              </a>{' '}
+              informe el IPC de {proxima.ipcNombre} (lo publica el día 8 de cada mes o el hábil
+              anterior), y con ese dato el{' '}
+              <a
+                href={`https://www.sii.cl/valores_y_fechas/utm/utm${data.year}.htm`}
+                target="_blank"
+                rel="noopener"
+                className="font-medium text-[var(--accent)] hover:underline"
+              >
+                SII
+              </a>{' '}
+              fija la UTM de {data.nombre}. La de {proxima.previaNombre} es{' '}
+              {formatCLP(proxima.previa)}.
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-sm">
+                <caption className="pb-2 text-left text-[var(--foreground-secondary)]">
+                  Cuánto quedaría según el IPC de {proxima.ipcNombre}
+                </caption>
+                <thead>
+                  <tr className="text-left">
+                    <th scope="col" className="py-2 pr-4">Si el IPC es</th>
+                    <th scope="col" className="py-2 pr-4">UTM de {data.nombre}</th>
+                    <th scope="col" className="py-2">Cambio</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[-0.2, 0, 0.2, 0.4, 0.6].map((ipc) => {
+                    const utm = Math.round(proxima.previa * (1 + ipc / 100));
+                    const cambio = utm - proxima.previa;
+                    return (
+                      <tr key={ipc} className="border-t border-[var(--border)]">
+                        <th scope="row" className="py-2 pr-4 text-left font-medium">
+                          {ipc < 0 ? '−' : ''}
+                          {Math.abs(ipc).toLocaleString('es-CL', { minimumFractionDigits: 1 })}%
+                        </th>
+                        <td className="py-2 pr-4 font-semibold tabular-nums">{formatCLP(utm)}</td>
+                        <td className="py-2 tabular-nums">
+                          {cambio > 0 ? '+' : cambio < 0 ? '−' : ''}
+                          {formatCLP(Math.abs(cambio))}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-xs text-[var(--foreground-muted)]">
+              Es solo la cuenta «UTM de {proxima.previaNombre} más el IPC», no un pronóstico. El
+              valor oficial es el que publica el SII y aparecerá en esta página.
+            </p>
+          </section>
+        )}
+
+        <nav aria-label="Mes anterior y siguiente" className="mx-auto mt-4 flex max-w-5xl flex-wrap gap-3 text-sm">
+          {vecinos.map(
+            (m) =>
+              m && (
+                <Link
+                  key={m.slug}
+                  href={`/mes/${m.slug}`}
+                  className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  UTM y UF de {m.nombre} {m.year}
+                </Link>
+              ),
+          )}
+        </nav>
+
         {ufParcial && ufSection}
 
         <div className="mx-auto mt-4 max-w-5xl">
@@ -415,12 +525,12 @@ export default async function MesPage({ params }: Props) {
         </div>
 
         <div className="mx-auto mt-10 grid max-w-6xl gap-8 lg:grid-cols-12">
-          <section className="lg:col-span-7">
+          <section className="min-w-0 lg:col-span-7">
             <h2 className="text-2xl font-bold">
               Calendario de {data.nombre} de {data.year}
             </h2>
             <div className="mt-4 overflow-x-auto rounded-2xl border bg-[var(--surface)] p-3">
-              <table className="w-full min-w-[560px] border-separate border-spacing-1 text-center text-sm">
+              <table className="w-full table-fixed border-separate border-spacing-1 text-center text-sm">
                 <thead>
                   <tr>
                     {Array.from({ length: 7 }, (_, i) => (
@@ -436,7 +546,7 @@ export default async function MesPage({ params }: Props) {
                       {week.map((d) => (
                         <td
                           key={d.iso}
-                          className={`rounded-lg p-2 align-top ${d.inMonth ? 'bg-[var(--background)]' : 'text-[var(--foreground-muted)] opacity-45'} ${d.feriado ? 'border border-[var(--accent)] bg-[var(--accent-muted)] font-semibold' : ''}`}
+                          className={`rounded-lg px-0.5 py-2 align-top sm:px-2 ${d.inMonth ? 'bg-[var(--background)]' : 'text-[var(--foreground-muted)] opacity-45'} ${d.feriado ? 'border border-[var(--accent)] bg-[var(--accent-muted)] font-semibold' : ''}`}
                           title={d.feriado}
                         >
                           <span className="block text-sm">{d.day}</span>

@@ -96,6 +96,11 @@ export const CONSUMO_VIDA_DIARIA_LINKS: InternalResourceLink[] = [
     description: 'Bandas horarias 1x/2x/3x, Pago Tardío PTT 2x y multa Art. 114 de 1 UTM/día.',
   },
   {
+    href: '/calculadoras/calculadora-contribuciones#exencion-65',
+    label: 'Exención de contribuciones desde los 65 años',
+    description: 'Requisitos y plazo para declarar tu vivienda principal en el SII.',
+  },
+  {
     href: '/calculadoras/calculadora-arrendar-vs-comprar',
     label: 'Arrendar vs comprar casa',
     description: 'Comparación en UF constante: dividendo, gastos operacionales y punto de equilibrio.',

@@ -892,12 +892,12 @@ export const seoOverrides: Record<
 
   // Bonus CTR 2026-12 (Bing: página 2.414 imp, CTR 0,54 %; «promedio de notas» 386 imp,
   // GSC «calcular promedio de notas» 165 imp, pos. 9,4). Antes: título genérico.
-  // W02 (2026-12-20): la intención dominante es «qué nota necesito para el 4,0».
+  // 2026-12-22: «nota para el 4,0» y «con porcentajes» tienen su propia página.
   'calculadora-promedio-notas': {
-    seoTitle: 'Promedio de notas en Chile: simple o con porcentajes',
+    seoTitle: 'Calcular promedio de notas en Chile, ramo por ramo',
     seoDescription:
-      'Calcula tu promedio de notas de 1,0 a 7,0 con o sin porcentajes. Compara el promedio simple con el ponderado y averigua qué nota te falta para el 4,0.',
-    ogDescription: 'Promedio simple o ponderado de 1,0 a 7,0 y la nota que te falta para el 4,0.',
+      'Escribe tus notas y el promedio aparece al instante: 55 se lee como 5,5. Agrega las que quieras, pega una lista, guarda varios ramos y copia el resumen.',
+    ogDescription: 'Escribe tus notas de 1,0 a 7,0 y mira el promedio al instante, con varios ramos.',
   },
 
   // Bonus CTR 2026-12 (Bing 28d: «rut verificador» 518 imp, CTR 0,39 %, pos. 6,1).
@@ -949,7 +949,7 @@ export const seoOverrides: Record<
   'calculadora-nota-para-aprobar': {
     seoTitle: 'Qué nota necesito en el examen para aprobar con 4,0',
     seoDescription:
-      'Calcula qué nota necesitas en el examen final para aprobar con 4,0 o subir a 5,0, 5,5 o 6,0 en escala chilena 1,0 a 7,0 (con o sin redondeo 3,95 a 4,0).',
+      'Escribe tu promedio de presentación y cuánto vale el examen. Ves la nota que necesitas para el 4,0 u otra meta, y si todavía alcanzas o ya aprobaste.',
     ogDescription:
       'Calcula la nota mínima en el examen final para aprobar con 4,0 en escala chilena de 1,0 a 7,0.',
   },

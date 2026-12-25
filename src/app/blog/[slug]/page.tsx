@@ -78,6 +78,15 @@ export async function generateMetadata({ params }: BlogArticlePageProps): Promis
   });
 }
 
+/** Contenido editorial en card. Estilos: globals.css `.prose` (no hay plugin typography). */
+function ArticleCard({ html }: { html: string }) {
+  return (
+    <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm sm:p-6 md:p-10">
+      <div className="prose min-w-0 max-w-none" dangerouslySetInnerHTML={{ __html: html }} />
+    </div>
+  );
+}
+
 export default async function BlogArticlePage({ params }: BlogArticlePageProps) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
@@ -136,6 +145,24 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         day: 'numeric',
       })
     : null;
+
+  const contentHtml = envolverTablas(
+    injectContextualLinks(article.content, {
+      currentPath: `/blog/${article.slug}`,
+      maxLinks: 4,
+    }).html,
+  );
+  // Con calculadora embebida, la introducción (que trae la respuesta) va antes
+  // que el formulario; en móvil este ocupa casi toda la primera pantalla.
+  const introEnd = embeddedCalculator ? contentHtml.indexOf('<h2') : -1;
+  const introHtml = introEnd > 0 ? contentHtml.slice(0, introEnd) : '';
+  const bodyHtml = introEnd > 0 ? contentHtml.slice(introEnd) : contentHtml;
+
+  const origenCvlisto = resolveCvlistoContentOrigen({
+    relatedCalculators: article.relatedCalculators,
+    relatedGuia: article.relatedGuia,
+    category: article.category,
+  });
 
   const relatedGuiaSlug = article.relatedGuia;
   const relatedGuia = relatedGuiaSlug ? guias.find((g) => g.slug === relatedGuiaSlug) : undefined;
@@ -204,26 +231,25 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
       <article className="container-base py-8 md:py-12">
         <div className="mx-auto min-w-0 max-w-3xl">
+          {introHtml && <ArticleCard html={introHtml} />}
+
           {embeddedCalculator && <EmbeddedCalculator calculator={embeddedCalculator} />}
 
-          {/* Contenido en card */}
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm sm:p-6 md:p-10">
-            {/* Estilos tipográficos: globals.css `.prose` (no hay plugin typography). */}
-            <div
-              className="prose min-w-0 max-w-none"
-              dangerouslySetInnerHTML={{
-                __html: envolverTablas(
-                  injectContextualLinks(article.content, {
-                    currentPath: `/blog/${article.slug}`,
-                    maxLinks: 4,
-                  }).html,
-                ),
-              }}
-            />
-          </div>
+          <ArticleCard html={bodyHtml} />
 
           {article.disclaimerOrganismo && (
             <DisclaimerYMYL organismo={article.disclaimerOrganismo} className="mt-4" />
+          )}
+
+          {/* CTA laboral → CVListo: justo al terminar el texto, antes de las referencias */}
+          {origenCvlisto && origenCvlisto !== 'default' && (
+            <CrossDomainCta
+              origen={origenCvlisto}
+              contentId={`blog:${article.slug}`}
+              placement="blog_inline"
+              className="mt-8"
+              compact
+            />
           )}
 
           <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6">
@@ -280,25 +306,17 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             </section>
           )}
 
-          {/* CTA laboral → CVListo (solo contenido de empleo / finiquito / sueldo) */}
-          {(() => {
-            const origen = resolveCvlistoContentOrigen({
-              relatedCalculators: article.relatedCalculators,
-              relatedGuia: article.relatedGuia,
-              category: article.category,
-            });
-            if (!origen) return null;
-            return (
-              <div className="mt-10">
-                <CrossDomainCta
-                  origen={origen}
-                  contentId={`blog:${article.slug}`}
-                  placement="blog_footer"
-                  compact
-                />
-              </div>
-            );
-          })()}
+          {/* Contenido de beneficios sin tema laboral claro: la invitación queda al final */}
+          {origenCvlisto === 'default' && (
+            <div className="mt-10">
+              <CrossDomainCta
+                origen={origenCvlisto}
+                contentId={`blog:${article.slug}`}
+                placement="blog_footer"
+                compact
+              />
+            </div>
+          )}
 
           {/* CTA pyme → Sitiazo (solo contenido de patente comercial) */}
           {article.relatedCalculators?.includes('calculadora-patente-comercial') && (

@@ -194,6 +194,12 @@ export const GUIAS_CAMINO2_OLA1: Guia[] = [
       <td>Fijo por ley en ${formatCLP(BONO_APOYO_NINEZ.montoPorNinoCLP)} por cada niña o niño elegible.</td>
     </tr>
     <tr>
+      <td><strong><a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez de $50.000 o $100.000 por hijo</a></strong></td>
+      <td>Pago único para hogares del 80% más vulnerable del RSH</td>
+      <td>Automático; pago anunciado para la primera quincena de enero de 2027</td>
+      <td>Aprobado por el Congreso el 22-12-2026; falta su publicación.</td>
+    </tr>
+    <tr>
       <td><strong>Bono Bodas de Oro</strong></td>
       <td>Reconocimiento único a los 50 años de matrimonio</td>
       <td>Solicitud conjunta dentro del año posterior</td>

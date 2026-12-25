@@ -2,9 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
-import { UF_UTM_REVISADO, ULTIMO_ANIO_UF_UTM, UTM_ACTUALIZADA, aniosUtm, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
+import { MESES_ES, UF_UTM_REVISADO, ULTIMO_ANIO_UF_UTM, UTM_ACTUALIZADA, aniosUtm, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
 import PaginaUtilidad from '../../utilidades/_components/PaginaUtilidad';
-import { getMesRef } from '@/lib/meses';
+import { fechaLarga } from '@/lib/feriados';
+import { getMesData, getMesRef } from '@/lib/meses';
 
 export const revalidate = 604800;
 export const dynamicParams = true;
@@ -54,6 +55,8 @@ export default async function Page({ params }: { params: Params }) {
     return getMesRef(slug) ? slug : null;
   };
   const ultimoMesSlug = r.parcial ? mesSlug(ultimo.nombre) : null;
+  const proximoRef = r.parcial ? getMesRef(`${MESES_ES[ultimo.mes]}-${anio}`) : undefined;
+  const proximaUtm = proximoRef ? getMesData(proximoRef).utmProxima : undefined;
 
   const respuesta = r.parcial
     ? `En ${ultimo.nombre} de ${anio}, la UTM equivale a ${formatCLP(ultimo.utm)} y la UTA a ${formatCLP(ultimo.uta)} según el SII. La tabla muestra solo los meses publicados. Para convertir un monto a pesos chilenos, multiplica la cantidad de UTM por el valor del mes correspondiente.`
@@ -129,6 +132,16 @@ export default async function Page({ params }: { params: Params }) {
             Convierte la UTM de {ultimo.nombre} {anio} y revisa la UF por día
           </Link>
           .
+          {proximoRef && proximaUtm ? (
+            <>
+              {' '}
+              La de {proximoRef.nombre} sale cerca del {fechaLarga(proximaUtm.fecha)}:{' '}
+              <Link href={`/mes/${proximoRef.slug}`} className="font-semibold text-[var(--color-primary-600)] underline underline-offset-4">
+                mira cuánto quedaría según el IPC
+              </Link>
+              .
+            </>
+          ) : null}
         </p>
       ) : null}
       <div className="overflow-x-auto rounded-2xl border border-neutral-200">

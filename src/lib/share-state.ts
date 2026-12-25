@@ -1,7 +1,7 @@
 // Estado compartible por URL: los inputs viajan en el query string para que
 // quien recibe el enlace vea el mismo escenario. El canonical no cambia.
 
-import type { CalculatorInput } from '@/types/calculator';
+import type { CalculatorInput, CalculatorResult } from '@/types/calculator';
 
 type Values = Record<string, string | number | boolean>;
 
@@ -45,4 +45,29 @@ export function parseShareQuery(search: string, inputs: CalculatorInput[]): Valu
     }
   }
   return parsed;
+}
+
+/**
+ * Enlace a otra calculadora con los datos ya escritos. Conserva de la URL
+ * actual los inputs que solo existen en el destino, así se puede ir y volver
+ * sin escribirlos otra vez.
+ */
+export function buildCarryHref(datos: {
+  href: string;
+  shareQuery: string;
+  currentSearch: string;
+  conserva: string[];
+  results: CalculatorResult[] | null;
+}): string {
+  const actuales = new URLSearchParams(datos.currentSearch);
+  const params = new URLSearchParams(datos.shareQuery);
+  for (const id of datos.conserva) {
+    const valor = actuales.get(id);
+    if (valor !== null && !params.has(id)) params.set(id, valor);
+  }
+  for (const r of datos.results ?? []) {
+    if (r.llevaA && Number.isFinite(r.value)) params.set(r.llevaA, String(r.value));
+  }
+  const query = params.toString();
+  return query ? `${datos.href}?${query}` : datos.href;
 }

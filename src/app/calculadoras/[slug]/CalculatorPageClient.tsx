@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { AUTHOR } from '@/lib/seo/author';
 import PremiumCalculatorShell from '@/components/calculator/PremiumCalculatorShell';
@@ -19,6 +20,17 @@ import { useCalculationFn } from '@/lib/hooks/useCalculationFn';
 import type { ClusterLink } from '@/lib/seo/category-clusters';
 import type { LiveKind } from '@/lib/seo/live-value-title';
 import type { QuickAnswer, QuickAnswerLink } from '@/data/calculator-quick-answers';
+import type { ModoLibreta } from '@/lib/calculations/libreta-notas';
+
+// Aparte para que las demás calculadoras no descarguen la libreta.
+const LibretaNotas = dynamic(() => import('@/components/calculator/LibretaNotas'));
+
+/** Calculadoras de notas que abren la libreta en vez del formulario común. */
+const MODO_LIBRETA: Record<string, ModoLibreta> = {
+  'promedio-notas': 'promedio',
+  'notas-porcentajes': 'porcentajes',
+  'calculadora-nota-para-aprobar': 'examen',
+};
 
 /** Valor en vivo resuelto server-side (UTM/UF/dólar) para el bloque SSR. */
 export interface LiveValueBlock {
@@ -32,6 +44,8 @@ export interface LiveValueBlock {
   /** URL oficial de la fuente, si existe. */
   sourceUrl?: string;
   rows: { label: string; value: string }[];
+  /** UTM del mes siguiente cuando el SII ya la publicó. */
+  siguiente?: { titulo: string; detalle: string; enlace: string; href: string };
 }
 
 interface CalculatorPageClientProps {
@@ -137,6 +151,73 @@ function QuickAnswerReview({
   );
 }
 
+function EjemploTabla({
+  tabla,
+  captionId,
+}: {
+  tabla: NonNullable<QuickAnswer['example']>;
+  captionId: string;
+}) {
+  return (
+    <section
+      id={tabla.id}
+      className="mt-8 scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:mt-10 md:p-6"
+    >
+      <h2 className="text-lg font-semibold text-[var(--foreground)] md:text-xl">
+        {tabla.title ?? 'Ejemplos calculados'}
+      </h2>
+      <div className="mt-4 overflow-x-auto">
+        <table
+          aria-labelledby={captionId}
+          className={tabla.headers.length > 3 ? 'w-full min-w-[28rem] text-sm' : 'w-full text-sm'}
+        >
+          <caption
+            id={captionId}
+            className="caption-bottom pt-3 text-left text-xs text-[var(--foreground-muted)]"
+          >
+            {tabla.caption}
+          </caption>
+          <thead>
+            <tr className="border-b border-[var(--border)]">
+              {tabla.headers.map((h) => (
+                <th
+                  key={h}
+                  scope="col"
+                  className="py-2 pr-4 text-left font-semibold text-[var(--foreground)] last:pr-0"
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {tabla.rows.map((row, i) => (
+              <tr key={i} className="border-b border-[var(--border)] last:border-0">
+                {row.map((cell, j) =>
+                  j === 0 ? (
+                    <th
+                      key={j}
+                      scope="row"
+                      className="py-2 pr-4 text-left font-medium text-[var(--foreground-secondary)]"
+                    >
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={j} className="py-2 pr-4 tabular-nums text-[var(--foreground)] last:pr-0">
+                      {cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <QuickAnswerReview reviewNote={tabla.reviewNote} sources={tabla.sources} />
+    </section>
+  );
+}
+
 function CalculatorReferenceContent({
   calculator,
 }: {
@@ -187,6 +268,7 @@ export default function CalculatorPageClient({
 
   const seoIntroText = buildSeoIntro(calculator);
   const title = quickAnswer?.h1 ?? calculator.name;
+  const modoLibreta = MODO_LIBRETA[calculator.id];
   const shortAnswersPlacement = quickAnswer?.shortAnswersPlacement ?? 'top';
   const shortAnswersBlock =
     quickAnswer?.shortAnswers && quickAnswer.shortAnswers.length > 0 ? (
@@ -401,6 +483,17 @@ export default function CalculatorPageClient({
             )}{' '}
             · actualizado {liveValue.date}
           </p>
+          {liveValue.siguiente && (
+            <p className="mt-3 rounded-xl bg-[var(--accent-muted)] p-3 text-sm text-[var(--foreground)]">
+              <strong>{liveValue.siguiente.titulo}.</strong> {liveValue.siguiente.detalle}{' '}
+              <Link
+                href={liveValue.siguiente.href}
+                className="font-semibold text-[var(--accent)] underline underline-offset-4"
+              >
+                {liveValue.siguiente.enlace}
+              </Link>
+            </p>
+          )}
           <table aria-labelledby="indicador-tabla" className="mt-4 w-full text-sm">
             <caption id="indicador-tabla" className="sr-only">
               Equivalencias calculadas con el valor vigente del indicador.
@@ -432,7 +525,11 @@ export default function CalculatorPageClient({
 
       <CalculatorEditorial calculatorId={calculator.id} position="top" />
 
-      <PremiumCalculatorShell calculator={calculator} calculateFn={calculateFn} />
+      {modoLibreta ? (
+        <LibretaNotas modo={modoLibreta} calculatorId={calculator.id} />
+      ) : (
+        <PremiumCalculatorShell calculator={calculator} calculateFn={calculateFn} />
+      )}
 
       {shortAnswersPlacement === 'after-calculator' && shortAnswersBlock && (
         <div className="mt-8 md:mt-10">{shortAnswersBlock}</div>
@@ -440,70 +537,10 @@ export default function CalculatorPageClient({
 
       <CalculatorReferenceContent calculator={calculator} />
 
-      {quickAnswer?.example && (
-        <section
-          id={quickAnswer.example.id}
-          className="mt-8 scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:mt-10 md:p-6"
-        >
-          <h2 className="text-lg font-semibold text-[var(--foreground)] md:text-xl">
-            {quickAnswer.example.title ?? 'Ejemplos calculados'}
-          </h2>
-          <div className="mt-4 overflow-x-auto">
-            <table
-              aria-labelledby="ejemplos-tabla"
-              className={quickAnswer.example.headers.length > 3 ? 'w-full min-w-[28rem] text-sm' : 'w-full text-sm'}
-            >
-              <caption
-                id="ejemplos-tabla"
-                className="caption-bottom pt-3 text-left text-xs text-[var(--foreground-muted)]"
-              >
-                {quickAnswer.example.caption}
-              </caption>
-              <thead>
-                <tr className="border-b border-[var(--border)]">
-                  {quickAnswer.example.headers.map((h) => (
-                    <th
-                      key={h}
-                      scope="col"
-                      className="py-2 pr-4 text-left font-semibold text-[var(--foreground)] last:pr-0"
-                    >
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {quickAnswer.example.rows.map((row, i) => (
-                  <tr key={i} className="border-b border-[var(--border)] last:border-0">
-                    {row.map((cell, j) =>
-                      j === 0 ? (
-                        <th
-                          key={j}
-                          scope="row"
-                          className="py-2 pr-4 text-left font-medium text-[var(--foreground-secondary)]"
-                        >
-                          {cell}
-                        </th>
-                      ) : (
-                        <td
-                          key={j}
-                          className="py-2 pr-4 tabular-nums text-[var(--foreground)] last:pr-0"
-                        >
-                          {cell}
-                        </td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <QuickAnswerReview
-            reviewNote={quickAnswer.example.reviewNote}
-            sources={quickAnswer.example.sources}
-          />
-        </section>
-      )}
+      {quickAnswer?.example && <EjemploTabla tabla={quickAnswer.example} captionId="ejemplos-tabla" />}
+      {quickAnswer?.tablas?.map((tabla, i) => (
+        <EjemploTabla key={tabla.title ?? i} tabla={tabla} captionId={`tabla-extra-${i + 1}`} />
+      ))}
 
       <CalculatorEditorial calculatorId={calculator.id} position="bottom" />
 

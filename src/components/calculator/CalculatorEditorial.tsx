@@ -13,7 +13,7 @@ import {
   UTM_SII_2026,
   VERIFICACION_VALORES,
 } from '@/lib/values/constants';
-import { buildCvlistoUrl } from '@/lib/cvlisto';
+import { buildCvlistoAccionUrl } from '@/lib/cvlisto';
 import utmMensual from '@/lib/values/utm-mensual.json';
 import { IPC_PERIODOS, variacionIpcEntreMeses } from '@/lib/values/ipc-serie';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
@@ -148,11 +148,12 @@ function fechaDMY(iso: string): string {
 const DT_INDEMNIZACION = 'https://www.dt.gob.cl/portal/1628/w3-article-60604.html';
 const DT_PLAZO = 'https://www.dt.gob.cl/portal/1628/w3-article-60613.html';
 const DT_FERIADO = 'https://www.dt.gob.cl/legislacion/1624/w3-propertyvalue-150384.html';
+const CODIGO_TRABAJO = 'https://www.bcn.cl/leychile/navegar?idNorma=207436';
 
 const TGR_CUOTAS = 'https://ayuda.tgr.gob.cl/ayuda/pagar/pagar-contribuciones';
 const SII_TASAS =
   'https://www.sii.cl/ayudas/ayudas_por_servicios/2242-reajustes_exenciones-2468.html';
-const CVLISTO_FINIQUITO = buildCvlistoUrl({
+const CVLISTO_FINIQUITO = buildCvlistoAccionUrl('crear', {
   origen: 'finiquito',
   placement: 'guia_footer',
   calculatorId: 'finiquito',
@@ -166,8 +167,8 @@ const SII_EXENCION_65 =
 const SII_NOTICIA_65 = 'https://www.sii.cl/noticias/2026/111126noti01pcr.htm';
 const SII_CIRCULAR_45 =
   'https://www.sii.cl/normativa_legislacion/circulares/2026/circu45.pdf';
-const CAMARA_REAJUSTE_PUBLICO =
-  'https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta';
+const SENADO_REAJUSTE_PUBLICO =
+  'https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico';
 const CONTRIB = CONTRIBUCIONES_BIENES_RAICES;
 const CONTRIB_100M = calculateContribuciones({
   avaluoFiscal: 100_000_000,
@@ -323,42 +324,79 @@ const EDITORIAL: Record<string, EditorialContent> = {
   finiquito: {
     bottom: (
       <>
-        <Section title="Cómo se calcula el finiquito">
-          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base">
+        <Section id="causales" title="Qué te pagan según la causal">
+          <SimpleTable
+            headers={['Causal', 'Años de servicio', 'Aviso previo']}
+            rows={[
+              ['Renuncia (art. 159 N.º 2)', 'No', 'No. Eres tú quien avisa con 30 días'],
+              ['Mutuo acuerdo (art. 159 N.º 1)', 'Solo si la pactan', 'Solo si lo pactan'],
+              ['Vencimiento del plazo (art. 159 N.º 4)', 'No', 'No'],
+              [
+                'Término de la obra o faena (art. 159 N.º 5)',
+                '2,5 días por mes trabajado, si duró un mes o más (art. 163)',
+                'No',
+              ],
+              [
+                'Necesidades de la empresa o desahucio (art. 161)',
+                '30 días por año, si duró un año o más (art. 163)',
+                'Un mes, si no te avisaron con 30 días (art. 162)',
+              ],
+              ['Falta o incumplimiento grave (art. 160)', 'No', 'No'],
+              ['Caso fortuito o fuerza mayor (art. 159 N.º 6)', 'No', 'No'],
+            ]}
+          />
+          <p className={pClass}>
+            En todas se pagan los días trabajados que te deban (art. 63 bis) y las vacaciones
+            pendientes y proporcionales (
+            <Ext href={DT_FERIADO}>DT, art. 73</Ext>). La excepción son los contratos de 30 días o
+            menos, o de hasta 60 con la prórroga, que no generan vacaciones aparte. Tu contrato
+            individual o colectivo puede pactar más. Texto completo:{' '}
+            <Ext href={CODIGO_TRABAJO}>Código del Trabajo</Ext>.
+          </p>
+          <p className={pClass}>
+            La calculadora no suma la{' '}
+            <Ext href={DT_OBRA_FAENA}>indemnización por obra o faena</Ext>: agrégala aparte si es tu
+            caso.
+          </p>
+        </Section>
+
+        <Section title="Cómo se calcula cada línea">
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base">
             <li>
-              <strong>Indemnización por años de servicio:</strong> 30 días de la última remuneración
-              mensual por cada año trabajado, con tope de 11 años (art. 163). La remuneración que se
-              usa para el cálculo tiene un tope de 90 UF (art. 172) (
-              <Ext href={DT_INDEMNIZACION}>DT</Ext>).
+              <strong>Años de servicio:</strong> 30 días de tu última remuneración por cada año, y la
+              fracción de más de 6 meses cuenta como un año. Se pagan hasta 11 años y el sueldo que
+              se usa llega a 90 UF (<Ext href={DT_INDEMNIZACION}>DT, art. 172</Ext>). Revisa{' '}
+              <Int href="/blog/indemnizacion-anos-servicio-tope-90-uf-2026">
+                cómo se aplica el tope de 90 UF
+              </Int>
+              .
             </li>
             <li>
-              <strong>Vacaciones proporcionales:</strong> los días de feriado ganados y no usados.
-              Calcúlalos con la{' '}
+              <strong>Aviso previo:</strong> un mes de remuneración, con el mismo tope de 90 UF.
+            </li>
+            <li>
+              <strong>Vacaciones proporcionales:</strong> 1,25 días hábiles por mes. Se cuentan desde
+              el día siguiente al término y se pagan también los sábados, domingos y festivos que
+              caen en medio. Por eso conviene escribir la fecha de término. El detalle está en la{' '}
               <Int href="/calculadoras/calculadora-vacaciones-proporcionales">
                 calculadora de vacaciones proporcionales
               </Int>
               .
             </li>
             <li>
-              <strong>Indemnización sustitutiva del aviso previo:</strong> una remuneración mensual,
-              con tope de 90 UF (art. 172), cuando el empleador despide sin dar 30 días de aviso (
-              <Ext href={DT_INDEMNIZACION}>DT</Ext>).
-            </li>
-            <li>
-              <strong>Remuneraciones pendientes:</strong> días trabajados del mes y, si corresponde,
-              la gratificación proporcional, con tope de 4,75 ingresos mínimos al año (
+              <strong>Gratificación proporcional:</strong> solo si te la pagan una vez al año. El
+              tope es de 4,75 ingresos mínimos mensuales al año (
               <Ext href="https://www.dt.gob.cl/portal/1626/w3-article-99034.html">DT, art. 50</Ext>
               ).
             </li>
-          </ol>
+          </ul>
           <p className={pClass}>
-            Para el detalle con ejemplos, revisa la{' '}
-            <Int href="/guias/finiquito-laboral-chile">guía de finiquito laboral</Int>. Si solo
-            necesitas una parte, usa la calculadora de{' '}
-            <Int href="/calculadoras/calculadora-indemnizacion-anos-servicio">
-              indemnización por años de servicio
+            Más ejemplos en la{' '}
+            <Int href="/guias/finiquito-laboral-chile">guía de finiquito laboral</Int> y en el{' '}
+            <Int href="/blog/finiquito-2026-ejemplo-sueldo-minimo">
+              caso con sueldo mínimo
             </Int>
-            , la de <Int href="/calculadoras/calculadora-sueldo-liquido">sueldo líquido</Int> o el{' '}
+            . Para lo que viene después, sigue el{' '}
             <Int href="/blog/checklist-despues-despido-chile-2026">
               checklist después del despido
             </Int>
@@ -366,83 +404,55 @@ const EDITORIAL: Record<string, EditorialContent> = {
           </p>
         </Section>
 
-        <Section title="Finiquito por renuncia vs. por despido">
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[36rem] text-sm">
-              <thead>
-                <tr className="border-b border-[var(--border)]">
-                  {[
-                    'Causal',
-                    'Indemnización por años',
-                    'Aviso previo',
-                    'Vacaciones proporcionales',
-                  ].map((h) => (
-                    <th
-                      key={h}
-                      scope="col"
-                      className="py-2 pr-4 text-left font-semibold text-[var(--foreground)] last:pr-0"
-                    >
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ['Renuncia voluntaria', 'No', 'No', 'Sí'],
-                  [
-                    'Necesidades de la empresa (art. 161)',
-                    'Sí, con 1 año o más',
-                    'Sí, si no hubo aviso de 30 días (tope de 90 UF)',
-                    'Sí',
-                  ],
-                  ['Término de plazo fijo', 'No', 'No', 'Sí'],
-                  ['Despido por falta grave (art. 160)', 'No', 'No', 'Sí'],
-                ].map((row) => (
-                  <tr key={row[0]} className="border-b border-[var(--border)] last:border-0">
-                    {row.map((cell, j) =>
-                      j === 0 ? (
-                        <th
-                          key={j}
-                          scope="row"
-                          className="py-2 pr-4 text-left font-medium text-[var(--foreground-secondary)]"
-                        >
-                          {cell}
-                        </th>
-                      ) : (
-                        <td key={j} className="py-2 pr-4 text-[var(--foreground)] last:pr-0">
-                          {cell}
-                        </td>
-                      ),
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        <Section id="descuento-afc" title="Cuánto te pueden descontar por la AFC">
           <p className={pClass}>
-            Solo el despido por el art. 161 da indemnización por años de servicio (
-            <Ext href="https://www.dt.gob.cl/legislacion/1624/w3-article-88293.html">DT</Ext>). Las
-            vacaciones proporcionales se pagan en cualquier causal (
-            <Ext href={DT_FERIADO}>DT, art. 73</Ext>), salvo en contratos de 30 días o menos, o de
-            hasta 60 días con la prórroga.
+            Solo si te despiden por el art. 161, el empleador puede restar de tus años de servicio lo
+            que él aportó a tu cuenta individual de cesantía, más la rentabilidad y menos los costos
+            de administración (<Ext href={LEY_19728}>Ley 19.728, art. 13</Ext>). No puede tocar el
+            0,6% que aportaste tú, ni descontar nada de las vacaciones, del aviso previo o de los
+            días trabajados.
           </p>
           <p className={pClass}>
-            <strong>Si el despido es injustificado:</strong> si un juez lo declara así, la
-            indemnización se recarga según el art. 168: 30 % si el art. 161 se aplicó mal, 50 % si
-            la causal del art. 159 fue injustificada o no se dio una causal legal, 80 % si la causal
-            del art. 160 fue improcedente, y 100 % en los casos del art. 160 N.º 1, 5 o 6 sin motivo
-            plausible. Para demandar hay 60 días hábiles, o hasta 90 si antes se reclama en la
-            Inspección del Trabajo (
-            <Ext href="https://www.dt.gob.cl/legislacion/1624/w3-article-114437.html">DT</Ext>).{' '}
-            <em>La calculadora no estima recargos judiciales.</em>
+            Pide el certificado de la AFC con el aporte del empleador y escribe ese monto al elegir
+            «Necesidades de la empresa» en la calculadora. Si no calza con lo que te descuentan,
+            revisa{' '}
+            <Int href="/blog/seguro-cesantia-finiquito-2026-afc">
+              cuándo procede el descuento y cómo impugnarlo
+            </Int>
+            .
           </p>
         </Section>
 
-        <Section title="Plazo para pagar el finiquito">
+        <Section id="plazo-y-reserva" title="Plazo de pago y reserva de derechos">
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base">
+            <li>
+              <strong>Pago:</strong> 10 días hábiles desde que dejas de trabajar (
+              <Ext href={DT_PLAZO}>DT, art. 177</Ext>). En cuotas, solo si tú aceptas: el acuerdo
+              sobre años de servicio y aviso previo lleva intereses y reajustes y se ratifica ante la
+              Inspección del Trabajo (art. 169).
+            </li>
+            <li>
+              <strong>Antes de firmar:</strong> si no estás de acuerdo con la causal, con un monto o
+              con el descuento de la AFC, escríbelo en el documento. Por ejemplo: «Me reservo el
+              derecho a reclamar la causal y el descuento de la AFC». La reserva no puede frenar el
+              pago de lo que nadie discute (art. 177).
+            </li>
+            <li>
+              <strong>Cotizaciones:</strong> si te despiden y tus cotizaciones están impagas, el
+              despido no pone término al contrato hasta que las paguen (art. 162).
+            </li>
+            <li>
+              <strong>Para demandar:</strong> 60 días hábiles desde la separación. El reclamo en la
+              Inspección suspende ese plazo, con un máximo total de 90 (art. 168).
+            </li>
+          </ul>
           <p className={pClass}>
-            El empleador tiene 10 días hábiles desde la separación para pagar el finiquito (
-            <Ext href={DT_PLAZO}>DT, art. 177</Ext>).
+            Si un juez declara injustificado el despido, los años de servicio suben 30 % cuando el
+            art. 161 se aplicó mal, 50 % cuando falló una causal del art. 159 o no se dio ninguna, 80
+            % cuando falló una del art. 160, y 100 % en los casos del art. 160 N.º 1, 5 o 6 sin motivo
+            plausible (
+            <Ext href="https://www.dt.gob.cl/legislacion/1624/w3-article-114437.html">DT</Ext>). No es
+            automático. Puedes simularlo en la calculadora con «Simular recargo judicial».
           </p>
         </Section>
 
@@ -460,43 +470,6 @@ const EDITORIAL: Record<string, EditorialContent> = {
           </p>
         </Section>
 
-        <Section title="Ejemplo con sueldo mínimo">
-          <p className={pClass}>
-            Con el ingreso mínimo de {formatCLP(INGRESO_MINIMO.mensual)}, una persona despedida por
-            necesidades de la empresa con 2 años de antigüedad recibe por indemnización 2 ×{' '}
-            {formatCLP(INGRESO_MINIMO.mensual)} = {formatCLP(INGRESO_MINIMO.mensual * 2)}, a lo que
-            se suman las vacaciones proporcionales y, si no hubo aviso,{' '}
-            {formatCLP(INGRESO_MINIMO.mensual)} de aviso previo (por debajo del tope de 90 UF). Ver
-            el caso completo en el{' '}
-            <Int href="/blog/finiquito-2026-ejemplo-sueldo-minimo">
-              post de finiquito con sueldo mínimo
-            </Int>
-            .
-          </p>
-        </Section>
-
-        <Section title="Más preguntas sobre el finiquito">
-          <Faq
-            items={[
-              {
-                q: '¿Cómo se calcula un finiquito?',
-                a: 'Se suman los conceptos que correspondan según la causal: indemnización por años de servicio (si es despido por necesidades de la empresa o desahucio), indemnización sustitutiva del aviso previo (si no se avisó con 30 días) y vacaciones proporcionales o pendientes (siempre). En "Cómo se calcula el finiquito" está el detalle de cada uno.',
-              },
-              {
-                q: '¿Cómo es el cálculo de finiquito por renuncia?',
-                a: 'Si renuncias no recibes indemnización por años de servicio ni aviso previo, salvo que tu contrato o un convenio colectivo diga otra cosa. Sí te corresponden las vacaciones proporcionales y pendientes, y las remuneraciones adeudadas. Ver "Finiquito por renuncia vs. por despido".',
-              },
-              {
-                q: '¿Cuánto se demora en pagar un finiquito?',
-                a: 'Ver "Plazo para pagar el finiquito", más arriba en esta página, con su fuente de la Dirección del Trabajo.',
-              },
-              {
-                q: '¿Sirve el simulador de finiquito de la DT o ChileAtiende?',
-                a: 'Sí, es una referencia oficial. Esta calculadora usa las mismas reglas del Código del Trabajo y muestra el cálculo paso a paso. Ninguna de las dos reemplaza el finiquito firmado.',
-              },
-            ]}
-          />
-        </Section>
         <section className={sectionClass}>
           <p className={pClass}>
             <strong>¿Terminó tu contrato? Arma tu CV.</strong> Mientras revisas tu finiquito,
@@ -800,10 +773,15 @@ const EDITORIAL: Record<string, EditorialContent> = {
         <p className="text-sm leading-relaxed text-[var(--foreground)] md:text-base">
           <strong>
             Cuotas 2027: 30 de abril, 30 de junio, 30 de septiembre y 30 de noviembre.
-          </strong>{' '}
-          ¿Tienes 65 años o más? Tu vivienda principal puede quedar 100 % exenta:{' '}
+          </strong>
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--foreground)] md:text-base">
+          ¿Tienes 65 años o más? Para pedir la exención del 100 % de las contribuciones de tu
+          vivienda principal desde enero de 2027, presenta la{' '}
+          <Ext href={SII_EXENCION_65}>declaración jurada en el SII</Ext>{' '}
+          <strong>hasta el 31 de diciembre de 2026</strong>.{' '}
           <a href="#exencion-65" className={aClass}>
-            revisa los requisitos y los plazos
+            Revisa los requisitos de la Ley 21.850
           </a>
           .
         </p>
@@ -856,11 +834,11 @@ const EDITORIAL: Record<string, EditorialContent> = {
             ]}
           />
           <p className={pClass}>
-            Fuente: <Ext href={SII_CIRCULAR_45}>SII, Circular N° 45 de 2026</Ext>. Un proyecto de ley
-            permitiría presentarla hasta el 30 de junio de 2027 y quedar exento desde el 1 de enero
-            de ese año. Al 22 de diciembre de 2026 sigue en el Congreso, en{' '}
-            <Ext href={CAMARA_REAJUSTE_PUBLICO}>comisión mixta</Ext>; mientras no se publique, valen
-            los plazos de la tabla.
+            Fuente: <Ext href={SII_CIRCULAR_45}>SII, Circular N° 45 de 2026</Ext>. La ley de reajuste
+            del sector público permitirá presentarla hasta el 30 de junio de 2027 y quedar exento
+            desde el 1 de enero de ese año. El{' '}
+            <Ext href={SENADO_REAJUSTE_PUBLICO}>Congreso la despachó</Ext> el 22 de diciembre de 2026;
+            mientras no se publique en el Diario Oficial, valen los plazos de la tabla.
           </p>
           <p className={pClass}>
             La rebaja para personas mayores de menores ingresos (BAM), de 50 % o 100 %, es otro
@@ -1341,8 +1319,8 @@ const EDITORIAL: Record<string, EditorialContent> = {
                   No. El bono de vacaciones es distinto del aguinaldo de Navidad. El texto vigente
                   (Ley 21.724, art. 23, anualidad 2026) está explicado en el{' '}
                   <Int href="/blog/aguinaldo-navidad-pensionados-2026">artículo de Navidad</Int>.
-                  Para 2027, el proyecto de reajuste lo sube a $118.109 o $59.054 y todavía no es
-                  ley.
+                  Para 2027, la nueva ley de reajuste lo sube a $118.109 o $59.054 cuando se
+                  publique.
                 </>
               ),
             },

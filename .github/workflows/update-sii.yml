@@ -1,0 +1,70 @@
+name: UTM y UF nuevas del SII
+
+on:
+  # El SII publica la UTM del mes siguiente el día del IPC (8 o el hábil
+  # anterior) y la UF el día 9. GitHub atrasa los cron varias horas, por eso
+  # cada ejecución se queda mirando el SII y la siguiente espera su turno.
+  schedule:
+    - cron: '17 5,9,13,17,21 5-10 * *'
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: Minutos que se queda esperando el valor
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sii
+  cancel-in-progress: false
+
+jobs:
+  sii:
+    name: Leer el SII y publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Buscar valores nuevos
+        id: sii
+        env:
+          MINUTOS: ${{ inputs.minutos || '300' }}
+        run: node scripts/update-sii.mjs "$MINUTOS"
+
+      # Sin [skip ci]: este commit sí tiene que publicarse en Cloudflare.
+      - name: Guardar y publicar
+        if: steps.sii.outputs.cambios == 'true'
+        run: |
+          git config user.name "calculachile-bot"
+          git config user.email "actions@github.com"
+          git add src/lib/values
+          git commit -m "chore(values): valores nuevos del SII"
+          git pull --rebase
+          git push
+
+      - name: Esperar la publicación y avisar a los buscadores
+        if: steps.sii.outputs.cambios == 'true'
+        env:
+          RUTA: ${{ steps.sii.outputs.ruta }}
+          VALOR: ${{ steps.sii.outputs.valor }}
+          URLS: ${{ steps.sii.outputs.urls }}
+        run: |
+          for i in $(seq 40); do
+            if curl -fsS --max-time 20 "https://calculadorachile.cl$RUTA" | grep -F -- "$VALOR" > /dev/null; then
+              echo "Publicado: $RUTA con $VALOR"
+              node scripts/submit-indexnow.mjs $URLS
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::$RUTA no muestra $VALOR después de 20 minutos"
+          exit 1

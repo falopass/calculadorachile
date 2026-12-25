@@ -182,12 +182,12 @@ describe('buildLiveValueTitle', () => {
 });
 
 describe('buildLiveValueDescriptionWithCalendar', () => {
-  it('agrega el mes siguiente si está en la tabla SII del mismo año', () => {
+  it('agrega el mes siguiente si el SII ya lo publicó', () => {
     const desc = buildLiveValueDescriptionWithCalendar(
       'utm',
       72440,
       new Date('2026-11-01T12:00:00.000Z'),
-      { 11: 72440, 12: 72802 },
+      72802,
     );
     expect(desc).toContain('$72.440');
     expect(desc).toContain('1,5 UTM = $108.660 y 10 UTM = $724.400. Convierte UTM a pesos chilenos.');
@@ -201,16 +201,11 @@ describe('buildLiveValueDescriptionWithCalendar', () => {
     expect(desc!.length).toBeLessThanOrEqual(155);
   });
 
-  it('no anuncia febrero 2026 cuando la observación es de enero 2027', () => {
-    const desc = buildLiveValueDescriptionWithCalendar(
-      'utm',
-      70000,
-      new Date('2027-01-15T15:00:00.000Z'),
-      { 1: 69000, 2: 69611 },
-      2026,
-    );
-    expect(desc).toContain('$70.000');
-    expect(desc).not.toContain('Febrero');
-    expect(desc).not.toContain('69.611');
+  it('en diciembre anuncia enero con su año y sin valor no anuncia nada', () => {
+    const dic = new Date('2026-12-01T12:00:00.000Z');
+    const desc = buildLiveValueDescriptionWithCalendar('utm', 72802, dic, 73239);
+    expect(desc).toContain('Enero 2027: $73.239.');
+    expect(desc!.length).toBeLessThanOrEqual(155);
+    expect(buildLiveValueDescriptionWithCalendar('utm', 72802, dic, undefined)).not.toContain('Enero');
   });
 });

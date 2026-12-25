@@ -123,6 +123,8 @@ export function puntajeNemRankingToResults(r: PuntajeNemRankingResult): Calculat
       value: r.puntajeRanking,
       format: 'number',
       highlight: true,
+      // Sin datos del colegio no es un ranking: el simulador PAES asume el NEM.
+      ...(r.rankingConservador ? {} : { llevaA: 'ranking' }),
       note: r.rankingConservador
         ? {
             text: 'Sin datos históricos de tu colegio se usa tu puntaje NEM como estimación conservadora: según la fórmula del DEMRE, el ranking de cada nivel es igual o mayor que el NEM de ese nivel. No es el ranking oficial.',

@@ -48,7 +48,21 @@ export const OMIL_ALLOWED_CALC_TARGETS = new Set<string>([
   'calculadora-licencia-medica',
   'calculadora-horas-extra',
   'calculadora-subsidio-unificado-empleo',
+  'calculadora-vacaciones-proporcionales',
 ]);
+
+/** Palabra corta que va impresa en cada pieza -> calculadora a la que lleva. */
+export const OMIL_SHORT_TOPICS: Record<string, string> = {
+  sueldo: 'calculadora-sueldo-liquido',
+  finiquito: 'calculadora-finiquito',
+  cesantia: 'calculadora-seguro-cesantia',
+  'horas-extra': 'calculadora-horas-extra',
+  'part-time': 'calculadora-sueldo-part-time',
+  honorarios: 'calculadora-boleta-honorarios',
+  licencia: 'calculadora-licencia-medica',
+  vacaciones: 'calculadora-vacaciones-proporcionales',
+  subsidio: 'calculadora-subsidio-unificado-empleo',
+};
 
 export interface OmilMetricEvent {
   partner: string;
@@ -100,12 +114,43 @@ export function santiagoDayIso(now: Date = new Date()): string {
   return `${y}-${m}-${d}`;
 }
 
-export function resolveRedirectSlug(slug: string): {
+export interface OmilRedirectTarget {
   partner: OmilPartnerConfig;
   channel: OmilChannel;
   event: 'redirect_click' | 'qr_scan';
   destinationPath: string;
-} | null {
+  /** Solo en enlaces cortos por tema. */
+  calculatorSlug?: string;
+}
+
+/** Un tema desconocido o mal escrito lleva a la portada, nunca a un 404. */
+export function resolveShortLink(
+  partnerId: string,
+  segments: readonly string[],
+): OmilRedirectTarget {
+  const partner = OMIL_PARTNERS[partnerId];
+  const clean = segments.map((s) => s.trim().toLowerCase());
+  const isQr = clean.at(-1) === 'qr';
+  const calculatorSlug = Object.hasOwn(OMIL_SHORT_TOPICS, clean[0] ?? '')
+    ? OMIL_SHORT_TOPICS[clean[0]]
+    : undefined;
+  const channel: OmilChannel = isQr ? 'qr' : 'redes';
+  const qs = new URLSearchParams({
+    utm_source: partner.utmSource,
+    utm_medium: channel,
+    utm_campaign: partner.utmCampaign,
+  });
+  const path = calculatorSlug ? `/calculadoras/${calculatorSlug}` : partner.landingPath;
+  return {
+    partner,
+    channel,
+    event: isQr ? 'qr_scan' : 'redirect_click',
+    destinationPath: `${path}?${qs.toString()}`,
+    ...(calculatorSlug ? { calculatorSlug } : {}),
+  };
+}
+
+export function resolveRedirectSlug(slug: string): OmilRedirectTarget | null {
   const clean = slug.trim().toLowerCase();
   for (const partner of Object.values(OMIL_PARTNERS)) {
     const match = partner.slugs[clean];
@@ -242,6 +287,8 @@ export interface OmilStatsSummary {
     medianStaySeconds: number;
   };
   topCalculators: Array<{ slug: string; clicks: number }>;
+  /** Visitas desde los enlaces cortos por tema, separadas en QR y redes. */
+  shortLinks: Array<{ slug: string; qr: number; redes: number }>;
   byDay: Array<{
     day: string;
     qrScans: number;
@@ -265,6 +312,7 @@ export function aggregateOmilEvents(
   const pageOpensByChannel: Record<OmilChannel, number> = { qr: 0, redes: 0, directo: 0 };
   const stays: number[] = [];
   const calcMap = new Map<string, number>();
+  const shortLinkMap = new Map<string, { qr: number; redes: number }>();
   const dayMap = new Map<
     string,
     { qrScans: number; linkClicks: number; pageOpens: number; calculatorClicks: number; stays: number[] }
@@ -281,6 +329,11 @@ export function aggregateOmilEvents(
 
   for (const ev of events) {
     const d = getDay(ev.day);
+    if ((ev.event === 'qr_scan' || ev.event === 'redirect_click') && ev.target) {
+      const entry = shortLinkMap.get(ev.target) ?? { qr: 0, redes: 0 };
+      entry[ev.event === 'qr_scan' ? 'qr' : 'redes']++;
+      shortLinkMap.set(ev.target, entry);
+    }
     if (ev.event === 'qr_scan') {
       qrScans++;
       d.qrScans++;
@@ -316,6 +369,10 @@ export function aggregateOmilEvents(
     .map(([slug, clicks]) => ({ slug, clicks }))
     .sort((a, b) => b.clicks - a.clicks);
 
+  const shortLinks = [...shortLinkMap.entries()]
+    .map(([slug, n]) => ({ slug, ...n }))
+    .sort((a, b) => b.qr + b.redes - (a.qr + a.redes));
+
   const byDay = [...dayMap.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([day, d]) => ({
@@ -345,6 +402,7 @@ export function aggregateOmilEvents(
       medianStaySeconds: median(stays),
     },
     topCalculators,
+    shortLinks,
     byDay,
   };
 }

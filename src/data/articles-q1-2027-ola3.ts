@@ -274,10 +274,10 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
   // ============================================
   {
     slug: 'bono-marzo-2027-fecha-de-pago-quienes-reciben-monto',
-    title: 'Bono Marzo 2027: fecha de pago, quiénes lo reciben y cómo consultar con tu RUT',
-    seoTitle: 'Bono Marzo 2027: fecha de pago, quiénes reciben y monto',
+    title: 'Bono Marzo 2027: consulta con tu RUT y fecha de pago por grupo',
+    seoTitle: 'Bono Marzo 2027: consulta con RUT y fecha de pago',
     description:
-      'Cuándo se paga el Bono Marzo 2027, cómo consultar con tu RUT, quiénes lo reciben, monto estimado tras el reajuste por IPC y qué hacer si no apareces.',
+      'Consulta el Bono Marzo 2027 en aportefamiliar.cl con tu RUT. Se paga en tres grupos, desde la segunda quincena de febrero hasta la segunda semana de marzo.',
     date: FECHA,
     updatedAt: FECHA,
     category: 'beneficios',
@@ -330,9 +330,11 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
           'El pago queda disponible por nueve meses desde su emisión. Si no lo cobras dentro de ese plazo, puedes revisar si figura entre los pagos pendientes del IPS antes de darlo por perdido.',
       },
     ],
-    content: `<p>Para muchas familias el <strong>Bono Marzo</strong>, cuyo nombre legal es Aporte Familiar Permanente, es la diferencia entre comprar los útiles al contado o en cuotas. Este artículo se concentra en lo que más se consulta a medida que se acerca febrero: <strong>qué día pagan</strong>, cómo saber con tu RUT si estás en la nómina, quiénes lo reciben y qué hacer si el sistema dice que no te corresponde. Si buscas el detalle técnico del reajuste y de cada tipo de carga, lo tratamos en el artículo sobre el <a href="/blog/aporte-familiar-permanente-2027-bono-marzo">Aporte Familiar Permanente 2027</a>.</p>
+    content: `<p>Para saber si recibes el <strong>Bono Marzo 2027</strong>, entra a ${ext('https://www.aportefamiliar.cl/', 'aportefamiliar.cl')} con tu RUT y tu fecha de nacimiento. El pago es automático y se hace en tres grupos: segunda quincena de febrero, primera semana de marzo y segunda semana de marzo de 2027. Las fechas exactas se publican en enero.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><strong>Datos clave:</strong> pago automático en tres grupos entre la segunda quincena de febrero y la segunda semana de marzo de 2027. Consulta en ${ext('https://www.aportefamiliar.cl/', 'aportefamiliar.cl')} con RUN y fecha de nacimiento. Monto 2026: $66.834 por carga o por familia; el de 2027 se fija el 1 de febrero según el IPC de 2026.</div></aside>
+<p>Aquí revisas qué grupo te toca, quiénes lo reciben y qué hacer si el sistema dice que no te corresponde. Para saber cuánto es y cómo se reajusta, revisa el <a href="/blog/aporte-familiar-permanente-2027-bono-marzo">monto del Aporte Familiar Permanente 2027</a>.</p>
+
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">i</span><div class="callout__body"><strong>Monto:</strong> en 2026 fue de $66.834 por carga o por familia. El de 2027 se fija el 1 de febrero según el IPC de 2026.</div></aside>
 
 <h2>Fecha de pago del Bono Marzo 2027 por grupo</h2>
 <p>El Instituto de Previsión Social reparte el pago en tres grupos para no saturar sucursales ni cuentas. El grupo en que quedas depende de cómo recibes tus otros beneficios, no de tu apellido ni de tu RUT.</p>
@@ -524,7 +526,7 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
 <p>Para el tramo 1, el ahorro de 30 UF equivale a unos $1.247.463, y la vivienda puede costar hasta 1.100 UF, es decir, alrededor de $45.740.310 con la UF de diciembre. Para el tramo 3, un tope de 2.200 UF equivale a unos $91.480.620.</p>
 
 <h2>Si aún no puedes comprar: subsidio de arriendo DS52</h2>
-<p>Cuando el ahorro o la capacidad de crédito todavía no alcanzan, el subsidio de arriendo DS52 puede servir como paso intermedio. Entrega hasta 170 UF en total, con un aporte mensual de hasta 4,2 UF (4,9 UF en la modalidad ampliada), para viviendas con arriendo de hasta 11 UF. Exige Registro Social de Hogares hasta el 70%, un ahorro de 4 UF y un ingreso familiar entre 7 y 25 UF, con un margen adicional de 8 UF por cada integrante sobre tres. En 2026 hubo un llamado regular en julio y agosto y uno especial para personas mayores en septiembre y octubre; el de 2027 aún no se anuncia. Puedes simular el aporte con la <a href="/calculadoras/calculadora-subsidio-arriendo">calculadora de subsidio de arriendo</a>.</p>
+<p>Cuando el ahorro o la capacidad de crédito todavía no alcanzan, el subsidio de arriendo DS52 puede servir como paso intermedio. En el ${ext('https://www.minvu.gob.cl/noticia/minvu-anuncia-la-apertura-del-llamado-al-subsidio-de-arriendo-de-2026/', 'llamado regular de 2026')} el subsidio total fue de 170 UF, con un aporte mensual de hasta 4,2 UF para arriendos de hasta 11 UF. En Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes los topes fueron de 4,9 UF de aporte y 13 UF de arriendo. Exige Registro Social de Hogares hasta el 70%, un ahorro de 4 UF y un ingreso familiar entre 7 y 25 UF, con un margen adicional de 8 UF por cada integrante sobre tres. En 2026 hubo un llamado regular en julio y agosto y uno especial para personas mayores en septiembre y octubre; al 22 de diciembre de 2026 aún no se anuncia el de 2027. Puedes simular el aporte con la <a href="/calculadoras/calculadora-subsidio-arriendo">calculadora de subsidio de arriendo</a>.</p>
 <p>Para comparar todas las rutas de compra, incluido el crédito hipotecario y los gastos de cierre, revisa la <a href="/guias/comprar-vivienda-chile">guía para comprar vivienda en Chile</a> y la página de trámite del <a href="/tramites/subsidio-ds1-ds19">subsidio DS1 y DS19</a>, donde explicamos paso a paso la postulación.</p>`,
   },
 

@@ -12,16 +12,11 @@ export const CVLISTO_CARTA_PATH = '/herramientas/carta-presentacion';
 /** Guía "Buscar trabajo en Chile" de CVListo (E-024, checklist de despido). */
 export const CVLISTO_BUSCAR_TRABAJO_PATH = '/buscar-trabajo-chile';
 
-/** Calculadoras donde el CTA de reinserción / postulación tiene sentido. */
-export const CVLISTO_CTA_CALCULATOR_IDS = [
-  'finiquito',
-  'indemnizacion-anos-servicio',
-  'vacaciones-proporcionales',
-  'sueldo-liquido',
-  'boleta-honorarios',
-] as const;
-
-export type CvlistoCalculatorId = (typeof CVLISTO_CTA_CALCULATOR_IDS)[number];
+/** Creador de CV desde cero de CVListo (se completa sin cuenta). */
+export const CVLISTO_CREAR_CV_PATH = '/herramientas/crear-cv';
+/** Renta publicada y requisitos por cargo, según avisos chilenos. */
+export const CVLISTO_SUELDOS_PATH = '/mercado-laboral';
+export const CVLISTO_SUELDOS_DOCENTE_PATH = '/mercado-laboral/docente-educacion';
 
 export type CvlistoPlacement =
   | 'after_result'
@@ -31,71 +26,134 @@ export type CvlistoPlacement =
   | 'guia_footer'
   | 'hub_step';
 
+/** Mismos valores que acepta `/desde-calculachile` en CVListo: cambiar uno exige tocar ambos repos. */
 export type CvlistoOrigen =
   | 'finiquito'
+  | 'cesantia'
   | 'indemnizacion'
   | 'vacaciones'
   | 'sueldo'
+  | 'horas'
+  | 'docente'
   | 'honorarios'
   | 'default';
+
+/** Destinos posibles de cada botón del CTA. */
+export type CvlistoAccion = 'cv' | 'crear' | 'sueldos' | 'sueldos_docente' | 'carta';
+
+export interface CvlistoBoton {
+  accion: CvlistoAccion;
+  label: string;
+}
 
 export interface CvlistoCtaCopy {
   eyebrow: string;
   title: string;
   body: string;
-  ctaLabel: string;
+  principal: CvlistoBoton;
+  secundario: CvlistoBoton;
   origen: CvlistoOrigen;
 }
 
-const ORIGEN_BY_CALCULATOR: Record<CvlistoCalculatorId, CvlistoOrigen> = {
+/** Calculadoras de trabajo donde el siguiente paso puede ser postular o comparar sueldos. */
+const ORIGEN_BY_CALCULATOR = {
   finiquito: 'finiquito',
   'indemnizacion-anos-servicio': 'indemnizacion',
+  'seguro-cesantia': 'cesantia',
   'vacaciones-proporcionales': 'vacaciones',
   'sueldo-liquido': 'sueldo',
+  'gratificacion-legal': 'sueldo',
+  'sueldo-part-time': 'horas',
+  'valor-hora-trabajo': 'horas',
+  'horas-extra': 'horas',
+  'trabajo-en-feriado': 'horas',
+  'semana-corrida': 'horas',
+  'sueldo-casa-particular': 'horas',
+  'sueldo-docente': 'docente',
   'boleta-honorarios': 'honorarios',
-};
+} as const satisfies Record<string, CvlistoOrigen>;
+
+export type CvlistoCalculatorId = keyof typeof ORIGEN_BY_CALCULATOR;
+
+export const CVLISTO_CTA_CALCULATOR_IDS = Object.keys(
+  ORIGEN_BY_CALCULATOR,
+) as CvlistoCalculatorId[];
+
+const BOTON_ANALIZAR: CvlistoBoton = { accion: 'cv', label: 'Analizar mi CV gratis' };
+const BOTON_CREAR: CvlistoBoton = { accion: 'crear', label: 'No tengo CV, crear uno' };
+const BOTON_SUELDOS: CvlistoBoton = { accion: 'sueldos', label: 'Ver sueldos por cargo' };
 
 const COPY_BY_ORIGEN: Record<CvlistoOrigen, CvlistoCtaCopy> = {
   finiquito: {
-    eyebrow: 'Si vas a volver a postular',
-    title: 'Revisa tu CV y tu carta antes de enviarlos',
-    body: 'Compara tu CV con la oferta a la que quieres postular y detecta requisitos que faltan, sin inventar experiencia.',
-    ctaLabel: 'Revisar mi CV contra una oferta',
+    eyebrow: 'Si vas a buscar trabajo',
+    title: 'Parte por tu CV: mira qué le falta para el aviso que te interesa',
+    body: 'Súbelo, pega el aviso y ve qué requisitos no aparecen. El análisis es gratis y no pide cuenta.',
+    principal: BOTON_ANALIZAR,
+    secundario: BOTON_CREAR,
     origen: 'finiquito',
   },
+  cesantia: {
+    eyebrow: 'Mientras cobras el seguro',
+    title: 'Deja tu CV listo para el próximo aviso',
+    body: 'Súbelo, pega el aviso que te interesa y ve qué requisitos no aparecen. El análisis es gratis y no pide cuenta.',
+    principal: BOTON_ANALIZAR,
+    secundario: BOTON_CREAR,
+    origen: 'cesantia',
+  },
   indemnizacion: {
-    eyebrow: 'Si vas a volver a postular',
-    title: 'Revisa tu CV y tu carta antes de enviarlos',
-    body: 'Compara tu CV con una vacante real y detecta requisitos que faltan, sin inventar experiencia.',
-    ctaLabel: 'Revisar mi CV contra una oferta',
+    eyebrow: 'Si vas a buscar trabajo',
+    title: 'Tus años de servicio también tienen que verse en el CV',
+    body: 'Compara tu CV con un aviso real y ve qué requisitos no aparecen. El análisis es gratis y no pide cuenta.',
+    principal: BOTON_ANALIZAR,
+    secundario: BOTON_CREAR,
     origen: 'indemnizacion',
   },
   vacaciones: {
-    eyebrow: 'Siguiente paso · planificar salida',
-    title: 'Suma este monto a tu plan y prepara el CV con tiempo',
-    body: 'Si estás cerrando un ciclo laboral, adapta tu currículum a la oferta que quieres antes de postular.',
-    ctaLabel: 'Preparar mi CV gratis',
+    eyebrow: 'Si estás por cambiar de trabajo',
+    title: 'Revisa tu CV antes de avisar que te vas',
+    body: 'Compáralo con un aviso que te interese y ve qué requisitos no aparecen. El análisis es gratis y no pide cuenta.',
+    principal: BOTON_ANALIZAR,
+    secundario: BOTON_SUELDOS,
     origen: 'vacaciones',
   },
   sueldo: {
-    eyebrow: '¿Es una oferta de trabajo?',
-    title: 'Ya conoces el sueldo. ¿Tu CV cumple lo que pide la vacante?',
-    body: 'Pega la oferta y revisa gratis el match ATS. Ideal si estás evaluando un cambio o una contraoferta.',
-    ctaLabel: 'Comparar mi CV con la oferta',
+    eyebrow: '¿Es un buen sueldo?',
+    title: 'Mira cuánto ofrecen los avisos para tu cargo',
+    body: 'CVListo reúne la renta que publican las empresas en Chile, cargo por cargo, junto con lo que piden.',
+    principal: BOTON_SUELDOS,
+    secundario: BOTON_ANALIZAR,
     origen: 'sueldo',
   },
+  horas: {
+    eyebrow: '¿Pagan más en otra parte?',
+    title: 'Mira cuánto ofrecen los avisos para tu cargo',
+    body: 'CVListo reúne la renta que publican las empresas en Chile, cargo por cargo, junto con lo que piden.',
+    principal: BOTON_SUELDOS,
+    secundario: BOTON_ANALIZAR,
+    origen: 'horas',
+  },
+  docente: {
+    eyebrow: '¿Buscas otro colegio?',
+    title: 'Mira qué ofrecen y qué piden los avisos para docentes',
+    body: 'Renta publicada, requisitos y palabras que se repiten en los avisos de educación en Chile.',
+    principal: { accion: 'sueldos_docente', label: 'Ver avisos para docentes' },
+    secundario: BOTON_ANALIZAR,
+    origen: 'docente',
+  },
   honorarios: {
-    eyebrow: 'Contrato vs honorarios · postulación',
-    title: 'Ya calculaste la boleta. ¿Tu CV habla el idioma de la vacante?',
-    body: 'Si comparas condiciones o te postulas a un cargo, revisa gratis el match ATS sin inventar experiencia.',
-    ctaLabel: 'Analizar mi CV gratis',
+    eyebrow: '¿Honorarios o contrato?',
+    title: 'Mira cuánto ofrecen los avisos con contrato para tu cargo',
+    body: 'CVListo reúne la renta que publican las empresas en Chile, cargo por cargo, junto con lo que piden.',
+    principal: BOTON_SUELDOS,
+    secundario: BOTON_ANALIZAR,
     origen: 'honorarios',
   },
   default: {
-    eyebrow: 'Herramienta de empleo',
-    title: 'Adapta tu CV a cada oferta real',
-    body: 'Score ATS y una optimización gratis al registrarte. Hecho para el mercado laboral chileno.',
-    ctaLabel: 'Analizar mi CV gratis',
+    eyebrow: 'Si estás postulando',
+    title: 'Mira qué le falta a tu CV para el aviso que te interesa',
+    body: 'Súbelo, pega el aviso y ve qué requisitos no aparecen. El análisis es gratis y no pide cuenta.',
+    principal: BOTON_ANALIZAR,
+    secundario: BOTON_CREAR,
     origen: 'default',
   },
 };
@@ -154,7 +212,12 @@ export function resolveCvlistoContentOrigen(input: {
   for (const slug of calcs) {
     if (slug.includes('finiquito')) return 'finiquito';
     if (slug.includes('indemnizacion')) return 'indemnizacion';
+    if (slug.includes('seguro-cesantia')) return 'cesantia';
     if (slug.includes('vacaciones')) return 'vacaciones';
+    if (slug.includes('docente')) return 'docente';
+    if (slug.includes('hora') || slug.includes('part-time') || slug.includes('trabajo-en-feriado')) {
+      return 'horas';
+    }
     if (slug.includes('sueldo')) return 'sueldo';
     if (slug.includes('honorarios') || slug.includes('boleta')) return 'honorarios';
   }
@@ -206,12 +269,28 @@ export function buildCvlistoUrl(options: BuildCvlistoUrlOptions): string {
   return url.toString();
 }
 
+const ACCION_PATH: Record<Exclude<CvlistoAccion, 'cv'>, string> = {
+  crear: CVLISTO_CREAR_CV_PATH,
+  sueldos: CVLISTO_SUELDOS_PATH,
+  sueldos_docente: CVLISTO_SUELDOS_DOCENTE_PATH,
+  carta: CVLISTO_CARTA_PATH,
+};
+
+/** URL de cada botón del CTA, con la misma atribución y el destino en `utm_content`. */
+export function buildCvlistoAccionUrl(
+  accion: CvlistoAccion,
+  options: BuildCvlistoUrlOptions,
+): string {
+  if (accion === 'cv') return buildCvlistoUrl(options);
+  const url = new URL(buildCvlistoUrl(options));
+  url.pathname = ACCION_PATH[accion];
+  url.searchParams.set('utm_content', `${url.searchParams.get('utm_content')}_${accion}`);
+  return url.toString();
+}
+
 /** URL de la herramienta de carta de CVListo con la misma atribución UTM. */
 export function buildCvlistoCartaUrl(options: BuildCvlistoUrlOptions): string {
-  const url = new URL(buildCvlistoUrl(options));
-  url.pathname = CVLISTO_CARTA_PATH;
-  url.searchParams.set('utm_content', `${url.searchParams.get('utm_content')}_carta`);
-  return url.toString();
+  return buildCvlistoAccionUrl('carta', options);
 }
 
 /** URL de la guía "Buscar trabajo en Chile" de CVListo con la misma atribución UTM. */

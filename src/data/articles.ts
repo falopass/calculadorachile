@@ -460,9 +460,9 @@ const articleCatalog: ArticleDraft[] = [
     title:
       'Aguinaldo de Navidad 2026 sector público: monto vigente, quiénes lo reciben y cuándo se paga',
     description:
-      'La Ley 21.724 concede un aguinaldo de Navidad permanente al sector público: $71.206 si la remuneración líquida de noviembre es de hasta $1.060.493 y $37.666 si la supera. Requisitos, tope de $3.511.800 y qué puede cambiar con la ley de reajuste 2026.',
+      'La Ley 21.724 concede un aguinaldo de Navidad permanente al sector público: $71.206 si la remuneración líquida de noviembre es de hasta $1.060.493 y $37.666 si la supera. Requisitos, tope de $3.511.800 y qué cambia con la nueva ley de reajuste.',
     date: '2026-11-16',
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-24',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
@@ -476,21 +476,21 @@ const articleCatalog: ArticleDraft[] = [
     ],
     relatedCalculators: ['calculadora-aguinaldo', 'calculadora-sueldo-liquido'],
     content: `<p class="article-lead">Los funcionarios públicos de planta y a contrata tienen derecho a un <strong>aguinaldo de Navidad</strong> que se paga en diciembre. Según el texto vigente de la <strong>Ley 21.724</strong>, el monto es de <strong>$71.206</strong> para quienes tuvieron una remuneración líquida de noviembre igual o inferior a <strong>$1.060.493</strong>, y de <strong>$37.666</strong> para quienes la superaron. No es imponible ni tributable, y no lo recibe quien tenga remuneraciones brutas permanentes sobre <strong>$3.511.800</strong>.</p>
-<p>Hay un aumento en trámite: el <a href="https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY" target="_blank" rel="noopener">proyecto de reajuste</a> sube esos montos a <strong>$74.481</strong> y <strong>$39.399</strong>, con una línea de corte de $1.109.276 y un tope bruto de $3.673.343. Desde el 21 de diciembre de 2026 está en <a href="https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta/" target="_blank" rel="noopener">comisión mixta</a> y todavía no es ley, así que siguen rigiendo los montos anteriores. Seguimos su avance en el artículo sobre el <a href="/blog/reajuste-sector-publico-2027-bono-termino-conflicto">reajuste del sector público 2027</a>.</p>
+<p>Hay un aumento aprobado: la <a href="https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY" target="_blank" rel="noopener">nueva ley de reajuste</a> sube esos montos a <strong>$74.481</strong> y <strong>$39.399</strong>, con una línea de corte de $1.109.276 y un tope bruto de $3.673.343. El Congreso la <a href="https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico" target="_blank" rel="noopener">despachó el 22 de diciembre de 2026</a>; hasta que se publique en el Diario Oficial siguen rigiendo los montos anteriores. Seguimos su avance en el artículo sobre el <a href="/blog/reajuste-sector-publico-2027-bono-termino-conflicto">reajuste del sector público 2027</a>.</p>
 <p>Este texto trata del aguinaldo de los trabajadores activos del sector público. El de jubilados y pensionados del IPS es un beneficio distinto, con otros montos y otro procedimiento: lo explicamos en el artículo sobre el <a href="/blog/aguinaldo-navidad-pensionados-2026">aguinaldo de Navidad 2026 para pensionados</a>.</p>
 
 <h2>Por qué hay un monto vigente para 2026</h2>
 <p>Hasta 2024 el aguinaldo de Navidad del sector público se concedía año a año en cada ley de reajuste. La <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209939" target="_blank" rel="noopener">Ley 21.724</a> cambió eso: su artículo 2 concede el aguinaldo a quienes trabajen en las entidades señaladas "al 1 de diciembre de cada anualidad", y la <a href="https://www.bcn.cl/historiadelaley/historia-de-la-ley/vista-expandida/8359/" target="_blank" rel="noopener">historia de la ley</a> en la Biblioteca del Congreso Nacional consigna que el beneficio pasó a tener carácter permanente.</p>
 <p>La <a href="https://www.bcn.cl/leychile/navegar?idNorma=1221118" target="_blank" rel="noopener">Ley 21.806</a> (Diario Oficial del 5 de febrero de 2026) modificó ese artículo: cambió la referencia de 2024 a 2025 y reemplazó los montos anteriores por los actuales.</p>
 <div class="table-responsive"><table>
-<thead><tr><th>Concepto</th><th>Texto anterior</th><th>Texto vigente (Ley 21.806)</th><th>Proyecto de reajuste (aún no es ley)</th></tr></thead>
+<thead><tr><th>Concepto</th><th>Texto anterior</th><th>Texto vigente (Ley 21.806)</th><th>Nueva ley de reajuste (falta publicarla)</th></tr></thead>
 <tbody>
 <tr><td>Umbral de remuneración líquida de noviembre</td><td>$1.025.622</td><td>$1.060.493</td><td>$1.109.276</td></tr>
 <tr><td>Monto si la líquida es igual o inferior al umbral</td><td>$68.865</td><td><strong>$71.206</strong></td><td>$74.481</td></tr>
 <tr><td>Monto si la líquida supera el umbral</td><td>$36.427</td><td><strong>$37.666</strong></td><td>$39.399</td></tr>
 </tbody>
 </table></div>
-<p>Como la norma se aplica "a partir del año 2025" y "en diciembre de cada año", el texto vigente da derecho al aguinaldo de Navidad 2026 con esos montos. El proyecto de reajuste modifica el mismo artículo, como hizo la Ley 21.806: si se publica, regirán los nuevos valores.</p>
+<p>Como la norma se aplica "a partir del año 2025" y "en diciembre de cada año", el texto vigente da derecho al aguinaldo de Navidad 2026 con esos montos. La nueva ley de reajuste modifica el mismo artículo, como hizo la Ley 21.806: cuando se publique, regirán los nuevos valores.</p>
 
 <h2>Quiénes lo reciben</h2>
 <p>El artículo 2 de la Ley 21.724 alcanza a las trabajadoras y los trabajadores que al <strong>1 de diciembre</strong> desempeñen cargos de planta o a contrata en las entidades regidas por la escala única (decreto ley 249 de 1974) y por otros estatutos que enumera. Entre ellos:</p>
@@ -559,8 +559,8 @@ const articleCatalog: ArticleDraft[] = [
 <p>En el sector privado no existe un aguinaldo de Navidad obligatorio por ley. Si tu contrato lo establece, puedes estimarlo con la <a href="/calculadoras/calculadora-aguinaldo">calculadora de aguinaldo</a>.</p>
 
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209939" target="_blank" rel="noopener">Ley 21.724</a> (artículos 2, 3, 5, 6, 7, 10, 11, 12 y 19), la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1221118" target="_blank" rel="noopener">Ley 21.806</a> y la <a href="https://www.bcn.cl/historiadelaley/historia-de-la-ley/vista-expandida/8359/" target="_blank" rel="noopener">historia de la Ley 21.724</a> de la Biblioteca del Congreso Nacional. Montos vigentes y estado del proyecto de reajuste (boletín 18.940-05) revisados el 22 de diciembre de 2026.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los montos corresponden al texto legal vigente al 22 de diciembre de 2026 y pueden cambiar cuando se publique la nueva ley de reajuste. Tu unidad de personal es la que determina el pago.</p></div></aside>
+<p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209939" target="_blank" rel="noopener">Ley 21.724</a> (artículos 2, 3, 5, 6, 7, 10, 11, 12 y 19), la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1221118" target="_blank" rel="noopener">Ley 21.806</a> y la <a href="https://www.bcn.cl/historiadelaley/historia-de-la-ley/vista-expandida/8359/" target="_blank" rel="noopener">historia de la Ley 21.724</a> de la Biblioteca del Congreso Nacional. Montos vigentes y estado de la ley de reajuste (boletín 18.940-05) revisados el 24 de diciembre de 2026.</p>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los montos corresponden al texto legal vigente al 24 de diciembre de 2026 y cambian cuando se publique la nueva ley de reajuste. Tu unidad de personal es la que determina el pago.</p></div></aside>
 <p>Para profundizar en cómo se calcula una remuneración líquida, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a>.</p>`,
     sources: [
       {
@@ -580,8 +580,8 @@ const articleCatalog: ArticleDraft[] = [
         url: 'https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY',
       },
       {
-        label: 'Cámara — El reajuste pasó a comisión mixta (21 de diciembre)',
-        url: 'https://www.camara.cl/cms/2026/12/21/reajuste-para-el-sector-publico-paso-a-comision-mixta/',
+        label: 'Senado — A ley el reajuste para el sector público (22 de diciembre)',
+        url: 'https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico',
       },
     ],
   },
@@ -690,7 +690,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 18 de noviembre de 2026 en la <a href="https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html" target="_blank" rel="noopener">calendario del SII sobre la retención de boletas de honorarios</a> y en las <a href="https://previsionsocial.gob.cl/ley-honorarios/preguntas-frecuentes/" target="_blank" rel="noopener">preguntas frecuentes de la Ley de Honorarios de la Subsecretaría de Previsión Social</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan la propuesta de declaración del SII ni asesoría tributaria. Edad, afiliación, pensión, ingresos como dependiente y regímenes especiales pueden cambiar tu resultado.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan la propuesta de declaración del SII ni asesoría tributaria. Edad, afiliación, pensión, ingresos como dependiente y regímenes especiales pueden cambiar tu resultado.</p></div></aside>
 <p>Para profundizar en IVA, retenciones y el caso de los independientes, revisa la <a href="/guias/iva-boleta-honorarios-chile">guía de IVA y boleta de honorarios</a>.</p>`,
     sources: [
       {
@@ -792,7 +792,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 47, 50 y 52) en Ley Chile, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a>, la consulta de la <a href="https://www.dt.gob.cl/portal/1626/w3-article-99034.html" target="_blank" rel="noopener">Dirección del Trabajo sobre gratificación</a> y la página de la DT sobre el <a href="https://www.dt.gob.cl/portal/1626/w3-article-60141.html" target="_blank" rel="noopener">ingreso mínimo mensual</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan una liquidación oficial ni un pronunciamiento de la Dirección del Trabajo.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan una liquidación oficial ni un pronunciamiento de la Dirección del Trabajo.</p></div></aside>
 <p>Para profundizar en descuentos e impuesto sobre tu remuneración, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a>.</p>`,
     sources: [
       {
@@ -923,7 +923,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=230132" target="_blank" rel="noopener">Ley 19.973</a> y del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 24, 35, 36 y 38) en Ley Chile, y la consulta de la <a href="https://www.dt.gob.cl/portal/1628/w3-article-95017.html" target="_blank" rel="noopener">Dirección del Trabajo sobre feriados irrenunciables del comercio</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
 <p>Para profundizar en remuneraciones y descuentos, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a> y la <a href="/calculadoras/calculadora-horas-extra">calculadora de horas extra</a>.</p>`,
     sources: [
       {
@@ -1040,7 +1040,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 26 de noviembre de 2026 con el texto vigente de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=230132" target="_blank" rel="noopener">Ley 19.973</a> y del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 24, 35, 36 y 38) en Ley Chile, y la consulta de la <a href="https://www.dt.gob.cl/portal/1628/w3-article-95017.html" target="_blank" rel="noopener">Dirección del Trabajo sobre feriados irrenunciables del comercio</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. No reemplaza un dictamen de la Dirección del Trabajo ni asesoría legal. Ante un caso concreto, prevalece lo que resuelva la Inspección del Trabajo.</p></div></aside>
 <p>Para profundizar en remuneraciones y descuentos, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a> y la <a href="/calculadoras/calculadora-horas-extra">calculadora de horas extra</a>.</p>`,
     sources: [
       {
@@ -1169,7 +1169,7 @@ const articleCatalog: ArticleDraft[] = [
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 26 de noviembre de 2026 con el texto de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1219578" target="_blank" rel="noopener">Ley 21.791</a> publicado en el Diario Oficial, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=83135" target="_blank" rel="noopener">Ley General de Bancos (DFL N.º 3 de 1997, art. 38)</a>, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1187323" target="_blank" rel="noopener">Ley 21.521 (Ley Fintec)</a> en Ley Chile y el comunicado de la <a href="https://www.cmfchile.cl/portal/prensa/615/w3-article-102258.html" target="_blank" rel="noopener">CMF sobre el feriado bancario</a> del 24 de diciembre de 2025.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los horarios específicos de cada institución los confirma la propia CMF o el banco; ante una obligación con plazo legal, prevalece la norma que rija ese plazo.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los horarios específicos de cada institución los confirma la propia CMF o el banco; ante una obligación con plazo legal, prevalece la norma que rija ese plazo.</p></div></aside>
 <p>Para planificar plazos sobre el calendario, revisa la <a href="/calculadoras/calculadora-dias-habiles">calculadora de días hábiles</a> y la <a href="/guias/feriados-chile-2027">guía de feriados 2027</a>.</p>`,
     sources: [
       {
@@ -1390,7 +1390,7 @@ const articleCatalog: ArticleDraft[] = [
 <li><a href="https://portal-ayuda.tgr.cl/ayuda/convenios-particulares/crear-convenio-de-pago-para-el-credito-de-educacion-superior-con-aval-del-estado-cae" target="_blank" rel="noopener">TGR — convenio de pago CAE</a> · <a href="https://portal-ayuda.tgr.cl/ayuda/embargos/solicitar-alzar-sustituir-o-disminuir-bienes-embargados-por-tgr" target="_blank" rel="noopener">alzamiento, sustitución y disminución</a></li>
 <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=207436&idParte=8511896" target="_blank" rel="noopener">Código del Trabajo, artículo 57</a> · <a href="https://www.bcn.cl/leychile/navegar?idNorma=22740&idParte=8767318" target="_blank" rel="noopener">Código de Procedimiento Civil, artículo 445</a></li>
 </ul>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo actualizado a julio 2026. No es dictamen de la TGR, Ingresa, MINEDUC ni un tribunal. Montos, tramos y plazos pueden cambiar. Prevalecen la notificación oficial y la normativa vigente. CalculaChile no gestiona embargos ni pagos.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo actualizado a julio 2026. No es dictamen de la TGR, Ingresa, MINEDUC ni un tribunal. Montos, tramos y plazos pueden cambiar. Prevalecen la notificación oficial y la normativa vigente. CalculaChile no gestiona embargos ni pagos.</p></div></aside>
 <p>Para profundizar: <a href="/calculadoras/calculadora-credito-cae">simulador de cuota CAE</a> · <a href="/blog/cae-renegociacion-condonacion-2026">renegociación y condonación</a> · <a href="/guias/credito-cae-educacion-chile">guía CAE</a> · <a href="/calculadoras/calculadora-sueldo-liquido">sueldo líquido</a> (para contrastar carga de cuota vs ingreso).</p>`,
   },
   {
@@ -2650,7 +2650,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'Montos oficiales del aguinaldo de Fiestas Patrias 2026: pensionados IPS ($25.280 + cargas) y funcionarios del sector público ($91.682 / $63.645). Fechas de corte, ejemplos y diferencias con la gratificación.',
     date: '2026-07-10',
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-24',
     category: 'beneficios',
     readingTime: 14,
     relatedGuia: 'familia-pension-alimenticia-chile',
@@ -2871,7 +2871,7 @@ ${DESEMPLEO_INE_HTML}
 </tr>
 <tr>
 <td>Aguinaldo Navidad sector público</td>
-<td><strong>$71.206</strong> / <strong>$37.666</strong> según la ley vigente (Ley 21.724 mod. por Ley 21.806); el proyecto de reajuste lo sube a $74.481 / $39.399 y todavía no es ley</td>
+<td><strong>$71.206</strong> / <strong>$37.666</strong> según la ley vigente (Ley 21.724 mod. por Ley 21.806); la nueva ley de reajuste lo sube a $74.481 / $39.399 cuando se publique</td>
 <td>Remuneración de diciembre</td>
 </tr>
 <tr>
@@ -2903,7 +2903,7 @@ ${DESEMPLEO_INE_HTML}
 <li><a href="/calculadoras/calculadora-gratificacion-legal">Gratificación</a> — si lo que te pagan en la empresa privada es gratificación y no aguinaldo.</li>
 </ul>
 
-<h2>9. Fuentes oficiales (verificación YMYL)</h2>
+<h2>9. Fuentes oficiales</h2>
 <ul>
 <li><a href="https://www.chileatiende.gob.cl/fichas/26553-aguinaldo-de-fiestas-patrias-para-pensionados-ips" target="_blank" rel="noopener">ChileAtiende — Aguinaldo de Fiestas Patrias para pensionados IPS</a> (base $25.280; +$12.969/carga al 31 ago 2026; pago con pensión de septiembre; no imponible ni tributable).</li>
 <li><a href="https://www.chileatiende.gob.cl/fichas/30171-aguinaldo-de-navidad-para-pensionados-ips" target="_blank" rel="noopener">ChileAtiende — Aguinaldo de Navidad para pensionados IPS</a> (contexto; no es el de Fiestas Patrias).</li>
@@ -2911,7 +2911,7 @@ ${DESEMPLEO_INE_HTML}
 <li><a href="https://www.hacienda.cl/noticias-y-eventos/noticias/gobierno-y-cut-mesa-del-sector-publico-firman-protocolo-de-acuerdo-por-reajuste" target="_blank" rel="noopener">Ministerio de Hacienda — Protocolo de acuerdo reajuste 2025–2026</a> (tramos $91.682 / $63.645 y umbral $1.060.493).</li>
 <li>Dirección del Trabajo — gratificaciones y beneficios laborales (para no confundir con aguinaldo privado).</li>
 </ul>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo y educativo. Los montos y requisitos se tomaron de fichas y normas públicas vigentes al publicar (julio 2026). No es un dictamen del IPS, de la Contraloría, de tu servicio de personal ni de un abogado. Antes de gastar o reclamar, confirma tu liquidación y, si hay duda, la ficha ChileAtiende 26553, la Ley 21.806 o tu unidad de remuneraciones/previsión. Si la norma o la ficha se actualizan, prevalece el texto oficial.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo y educativo. Los montos y requisitos se tomaron de fichas y normas públicas vigentes al publicar (julio 2026). No es un dictamen del IPS, de la Contraloría, de tu servicio de personal ni de un abogado. Antes de gastar o reclamar, confirma tu liquidación y, si hay duda, la ficha ChileAtiende 26553, la Ley 21.806 o tu unidad de remuneraciones/previsión. Si la norma o la ficha se actualizan, prevalece el texto oficial.</p></div></aside>
 <p>Para profundizar en beneficios familiares y contexto de cargas, revisa la <a href="/guias/familia-pension-alimenticia-chile">guía de familia y pensión alimenticia</a> y las calculadoras enlazadas. Si buscas el sueldo del mes que define el tramo público, parte por la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</a>.</p>`,
   },
   {
@@ -4084,7 +4084,7 @@ ${DESEMPLEO_INE_HTML}
       {
         question: '¿Qué subsidios MINVU hay en 2026?',
         answer:
-          'Los programas no son equivalentes: DS49 apoya compra o construcción para familias vulnerables; DS1 tiene tres tramos para sectores medios; DS19 opera dentro de proyectos de integración y no es un bono universal; y DS52 apoya el arriendo. Al 13 de julio de 2026, el primer llamado DS1 ya cerró y el llamado regular DS52 está abierto hasta el 7 de agosto.',
+          'Los programas no son equivalentes: DS49 apoya compra o construcción para familias vulnerables; DS1 tiene tres tramos para sectores medios; DS19 opera dentro de proyectos de integración y no es un bono universal; y DS52 apoya el arriendo. El primer llamado DS1 de 2026 cerró el 30 de junio y el llamado regular DS52 cerró el 7 de agosto.',
       },
       {
         question: '¿Cómo simular mi subsidio de vivienda en Chile?',
@@ -4099,12 +4099,12 @@ ${DESEMPLEO_INE_HTML}
       {
         question: '¿Cuándo se abren las postulaciones a subsidios MINVU 2026?',
         answer:
-          'Cada programa publica llamados, cierres y modalidades distintas en minvu.gob.cl y en el SERVIU regional. El primer llamado nacional DS1 de 2026 cerró el 30 de junio. El DS52 regular está abierto del 7 de julio al 7 de agosto. Los procesos DS49 y las inscripciones DS19 pueden ser regionales, colectivos o ligados a proyectos; no existe una fecha semestral única para todos.',
+          'Cada programa publica llamados, cierres y modalidades distintas en minvu.gob.cl y en el SERVIU regional. El primer llamado nacional DS1 de 2026 cerró el 30 de junio. El DS52 regular recibió postulaciones del 7 de julio al 7 de agosto de 2026. Los procesos DS49 y las inscripciones DS19 pueden ser regionales, colectivos o ligados a proyectos; no existe una fecha semestral única para todos.',
       },
     ],
     content: `<p class="article-lead">“Subsidio de vivienda” no describe un solo trámite. El DS49 financia soluciones para familias vulnerables; el DS1 separa sectores medios en tres tramos; el DS19 organiza viviendas dentro de proyectos de integración; y el DS52 ayuda a pagar arriendo. Confundirlos puede hacer que una familia inmovilice el ahorro equivocado, espere una convocatoria inexistente o reserve una propiedad que no admite su beneficio.</p>
 
-<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Estado comprobado al 13 de julio de 2026</strong><p>El primer llamado nacional DS1 de 2026 cerró el 30 de junio. El llamado regular al subsidio de arriendo DS52 está abierto entre el 7 de julio y el 7 de agosto. Los llamados DS49 dependen de modalidad, región y proyecto; varios procesos 2026 publicados por MINVU ya figuran cerrados. No pagues a un intermediario que ofrezca “cupos” fuera de un llamado oficial.</p></div></aside>
+<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Llamados de 2026</strong><p>El primer llamado nacional DS1 de 2026 cerró el 30 de junio. El <a href="https://www.minvu.gob.cl/postulacion/llamado-regular-subsidio-de-arriendo-2026/" target="_blank" rel="noopener">llamado regular del DS52</a> cerró el 7 de agosto y el MINVU ya publicó los resultados (consulta del 22 de diciembre de 2026). Los llamados DS49 dependen de modalidad, región y proyecto; varios procesos 2026 publicados por MINVU ya figuran cerrados. No pagues a un intermediario que ofrezca “cupos” fuera de un llamado oficial.</p></div></aside>
 
 <h2>Comparación rápida: qué problema resuelve cada programa</h2>
 <table>
@@ -4165,8 +4165,8 @@ ${DESEMPLEO_INE_HTML}
 </ul>
 <p>Antes de firmar, verifica el proyecto en MINVU o SERVIU, pide el comprobante de inscripción, identifica el tipo de cupo y separa el precio de la vivienda de gastos operacionales. Una sala de ventas no puede reemplazar la resolución que acredita el proyecto.</p>
 
-<h2>DS52: llamado de arriendo abierto hasta el 7 de agosto</h2>
-<p>El llamado regular 2026 del subsidio de arriendo está abierto desde el 7 de julio hasta el 7 de agosto, en línea con ClaveÚnica o presencialmente en oficinas SERVIU. Entrega un total de 170 UF, aplicado mensualmente con un máximo general de 4,2 UF para arriendos de hasta 11 UF. En Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes, el aporte mensual puede llegar a 4,9 UF y el arriendo a 13 UF.</p>
+<h2>DS52: el llamado regular de arriendo cerró el 7 de agosto</h2>
+<p>El llamado regular 2026 del subsidio de arriendo recibió postulaciones desde el 7 de julio hasta el 7 de agosto, en línea con ClaveÚnica o presencialmente en oficinas SERVIU. Entrega un total de 170 UF, aplicado mensualmente con un máximo general de 4,2 UF para arriendos de hasta 11 UF. En Arica y Parinacota, Tarapacá, Antofagasta, Atacama, Metropolitana, Aysén y Magallanes, el aporte mensual puede llegar a 4,9 UF y el arriendo a 13 UF.</p>
 <p>Los requisitos anunciados incluyen:</p>
 <ul>
 <li>RSH hasta el 70% y una sola postulación por registro en el llamado.</li>
@@ -5458,7 +5458,7 @@ ${DESEMPLEO_INE_HTML}
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 23 de septiembre de 2026 con la <a href="https://www.tgr.cl/pago-de-contribuciones-en-linea/" target="_blank" rel="noopener">página de pago de contribuciones de la TGR</a>, la <a href="https://www.chileatiende.gob.cl/fichas/12176" target="_blank" rel="noopener">ficha ChileAtiende 12176</a>, la <a href="https://www.chileatiende.gob.cl/fichas/3229-pago-de-contribuciones-de-bienes-raices-en-sii" target="_blank" rel="noopener">ficha ChileAtiende 3229 (pago de contribuciones en SII)</a>, la tabla de <a href="https://www.sii.cl/ayudas/ayudas_por_servicios/2242-reajustes_exenciones-2468.html" target="_blank" rel="noopener">reajustes y exenciones del SII</a>, la FAQ de tasas del SII, la <a href="https://www.sii.cl/destacados/reavaluo/2022/guia_para_calcular_contribucion.pdf" target="_blank" rel="noopener">guía oficial de cálculo del SII</a>, la página de <a href="https://www.sii.cl/destacados/reavaluo/2025/4449-4452.html" target="_blank" rel="noopener">reavalúo y avisos del SII</a> y la <a href="https://ayuda.tgr.gob.cl/ayuda/pagar/pagar-en-tesoreria-y-formas-de-pago" target="_blank" rel="noopener">ayuda de formas de pago y convenios de TGR</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. Los montos exentos y tasas corresponden al segundo semestre de 2026 según la tabla del SII; el giro oficial que emite el SII y cobra la TGR prevalece sobre cualquier estimación. No es asesoría tributaria.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los montos exentos y tasas corresponden al segundo semestre de 2026 según la tabla del SII; el giro oficial que emite el SII y cobra la TGR prevalece sobre cualquier estimación. No es asesoría tributaria.</p></div></aside>
 <p>Para profundizar en los costos de ser propietario, revisa la <a href="/guias/hogar-servicios-basicos-chile">guía de gastos del hogar</a> y, si estás evaluando una compra, la <a href="/guias/comprar-vivienda-chile">guía para comprar vivienda</a>, que incluye el certificado de deuda de contribuciones dentro de los documentos a exigir.</p>`,
   },
   {
@@ -5467,7 +5467,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'El aguinaldo de Navidad 2026 para pensionados es de $29.055, más $16.415 por cada carga familiar acreditada al 30 de noviembre (Ley 21.806). Quiénes lo reciben, cuándo se paga y ejemplos.',
     date: '2026-09-23',
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-24',
     category: 'beneficios',
     readingTime: 13,
     relatedGuia: 'familia-pension-alimenticia-chile',
@@ -5502,7 +5502,7 @@ ${DESEMPLEO_INE_HTML}
       {
         question: '¿Cuánto es el aguinaldo de Navidad del sector público en 2026?',
         answer:
-          'Con la ley vigente es de $71.206 si la remuneración líquida de noviembre fue de hasta $1.060.493, y de $37.666 si la superó (Ley 21.724, modificada por la Ley 21.806). El proyecto de reajuste lo sube a $74.481 o $39.399 y al 22 de diciembre de 2026 todavía no es ley.',
+          'Con la ley vigente es de $71.206 si la remuneración líquida de noviembre fue de hasta $1.060.493, y de $37.666 si la superó (Ley 21.724, modificada por la Ley 21.806). La nueva ley de reajuste lo sube a $74.481 o $39.399: el Congreso la despachó el 22 de diciembre de 2026 y rige cuando se publique en el Diario Oficial.',
       },
       {
         question: '¿El aguinaldo de Navidad tiene descuentos o paga impuestos?',
@@ -5512,7 +5512,7 @@ ${DESEMPLEO_INE_HTML}
     ],
     content: `<p>Con diciembre llega el segundo aguinaldo del año para los pensionados de los regímenes previsionales cubiertos por ley. Para <strong>Navidad 2026</strong>, el artículo 5 de la <strong>Ley 21.806</strong> —la ley de reajuste del sector público publicada en el Diario Oficial el 5 de febrero de 2026— fija un monto base de <strong>$29.055</strong>, que se incrementa en <strong>$16.415</strong> por cada persona acreditada como causante de asignación familiar o maternal al <strong>30 de noviembre de 2026</strong>.</p>
 <p>Este artículo ordena quiénes lo reciben, cómo se calcula con cargas, qué diferencias hay con el aguinaldo del sector público y qué pasa en el sector privado. Montos revisados el 22 de diciembre de 2026.</p>
-<p>El aguinaldo del sector público es otro beneficio: la ley vigente lo fija en $71.206 o $37.666, y el proyecto de reajuste, que todavía no es ley, lo sube a $74.481 o $39.399. El bono de vacaciones del sector público también es distinto y tiene otra anualidad.</p>
+<p>El aguinaldo del sector público es otro beneficio: la ley vigente lo fija en $71.206 o $37.666, y la nueva ley de reajuste, que falta publicar en el Diario Oficial, lo sube a $74.481 o $39.399. El bono de vacaciones del sector público también es distinto y tiene otra anualidad.</p>
 
 <h2>Monto 2026 y corte de derecho</h2>
 <p>La regla es simple y está en la ley:</p>
@@ -5555,13 +5555,13 @@ ${DESEMPLEO_INE_HTML}
 <p>Una persona puede ser funcionaria del sector público y, a la vez, pensionada de alguno de los regímenes anteriores. En esa situación, la ficha de ChileAtiende indica que el beneficiario solo recibe la parte del aguinaldo de sector público que <strong>exceda</strong> lo que le corresponde como pensionado —no se acumulan ambos completos.</p>
 
 <h2>¿Y el aguinaldo de Navidad del sector público 2026?</h2>
-<p>Los trabajadores y trabajadoras del sector público tienen un aguinaldo distinto: la Ley 21.724 lo dejó como beneficio permanente, que «se pagará en diciembre de cada año». Según el texto vigente, el monto para Navidad 2026 es de $71.206 si la remuneración líquida de noviembre es igual o inferior a $1.060.493, y de $37.666 si la supera. El <a href="https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY" target="_blank" rel="noopener">proyecto de reajuste</a> los sube a $74.481 y $39.399, con una línea de corte de $1.109.276, pero al 22 de diciembre de 2026 está en comisión mixta y todavía no es ley. El detalle completo está en el artículo del <a href="/blog/aguinaldo-navidad-2026-sector-publico">aguinaldo de Navidad 2026 para el sector público</a>.</p>
+<p>Los trabajadores y trabajadoras del sector público tienen un aguinaldo distinto: la Ley 21.724 lo dejó como beneficio permanente, que «se pagará en diciembre de cada año». Según el texto vigente, el monto para Navidad 2026 es de $71.206 si la remuneración líquida de noviembre es igual o inferior a $1.060.493, y de $37.666 si la supera. La <a href="https://www.camara.cl/verDoc.aspx?prmID=37623&prmTIPO=OFICIOPLEY" target="_blank" rel="noopener">nueva ley de reajuste</a> los sube a $74.481 y $39.399, con una línea de corte de $1.109.276. El Congreso la despachó el 22 de diciembre de 2026 y rige desde que se publique en el Diario Oficial. El detalle completo está en el artículo del <a href="/blog/aguinaldo-navidad-2026-sector-publico">aguinaldo de Navidad 2026 para el sector público</a>.</p>
 <p>La base es la Ley 21.806, artículo 2 n.º 1 (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/02/05/44368-B/01/2766382.pdf" target="_blank" rel="noopener">Diario Oficial del 5 de febrero de 2026, CVE 2766382</a>), que modificó el artículo 2 de la Ley 21.724 y dejó los montos vigentes en $71.206 y $37.666 según el umbral de $1.060.493. Como la norma ordena el pago «en diciembre de cada año», esos valores rigen para Navidad 2026 hasta que una nueva ley de reajuste los reemplace.</p>
 <p>El <a href="https://www.bcn.cl/leychile/navegar?idNorma=1209939" target="_blank" rel="noopener">artículo 19</a> de la misma Ley 21.724 dispone que sólo tienen derecho a los beneficios de los artículos 2 (aguinaldo de Navidad), 8 (Fiestas Patrias) y 13 (bono de escolaridad) quienes tengan una remuneración bruta de carácter permanente, en el mes que corresponda, igual o inferior a $3.511.800, excluidas las bonificaciones, asignaciones o bonos asociados al desempeño individual, colectivo o institucional. Ese tope sí se aplica al aguinaldo de Navidad, aunque no esté escrito en el artículo 2. El bono de vacaciones tiene su propio tope de $3.511.800 en el artículo 23.</p>
 
 <h2>Bono de vacaciones del sector público</h2>
 <p>El bono de vacaciones es un beneficio distinto del aguinaldo de Navidad. La Ley 21.724, artículo 23, modificado por la Ley 21.806, artículo 2 n.º 10, concede «a contar del año 2026» un bono de vacaciones no imponible, que no constituye renta, «que se pagará a más tardar en el mes de enero de cada anualidad». El monto es de $112.915 si la remuneración líquida de noviembre de la respectiva anualidad es igual o inferior a $1.060.493, y de $56.457 si supera esa cantidad y no excede una remuneración bruta de $3.511.800.</p>
-<p>El marcador de año de ese artículo pasó de «año 2025» a «año 2026». Esos montos corresponden a la anualidad 2026 del artículo 23 (pago a más tardar en enero de esa anualidad, con la renta de noviembre que indica la norma). Para 2027, el proyecto de reajuste los sube a $118.109 y $59.054, con una línea de corte de $1.109.276; al 22 de diciembre de 2026 todavía no es ley.</p>
+<p>El marcador de año de ese artículo pasó de «año 2025» a «año 2026». Esos montos corresponden a la anualidad 2026 del artículo 23 (pago a más tardar en enero de esa anualidad, con la renta de noviembre que indica la norma). Para 2027, la nueva ley de reajuste los sube a $118.109 y $59.054, con una línea de corte de $1.109.276; al 24 de diciembre de 2026 falta su publicación en el Diario Oficial.</p>
 
 <h2>Sector privado: no existe aguinaldo de ley</h2>
 <p>En el sector privado no hay una obligación legal general de pagar aguinaldo de Navidad. Solo es exigible cuando existe acuerdo entre las partes. Según la <a href="https://www.dt.gob.cl/portal/1627/w3-article-128296.html" target="_blank" rel="noopener">Dirección del Trabajo</a>, el empleador está obligado a pagarlo en estos casos:</p>
@@ -5611,13 +5611,13 @@ ${DESEMPLEO_INE_HTML}
 <h2>Más preguntas sobre el aguinaldo de Navidad</h2>
 <p><strong>¿Cuándo se paga el aguinaldo de Navidad?</strong><br>A los pensionados se les paga junto con la pensión de diciembre, según <a href="https://www.chileatiende.gob.cl/fichas/30171-aguinaldo-de-navidad-para-pensionados-ips" target="_blank" rel="noopener">ChileAtiende</a>.</p>
 <p><strong>¿Es obligatorio el aguinaldo de Navidad en una empresa privada?</strong><br>Solo si está en el contrato, en un anexo o en un convenio colectivo, o si se ha pagado reiteradamente. Así lo indica la <a href="https://www.dt.gob.cl/portal/1627/w3-article-128296.html" target="_blank" rel="noopener">Dirección del Trabajo</a>.</p>
-<p><strong>¿Los $71.206 son el aguinaldo de Navidad 2026 del sector público?</strong><br>Sí, mientras no se publique una nueva ley. La Ley 21.724 ordena pagarlo en diciembre de cada año y sus montos vigentes son $71.206 o $37.666, según la remuneración líquida de noviembre. El proyecto de reajuste los sube a $74.481 y $39.399 y todavía no es ley.</p>
-<p><strong>¿Cuánto es el bono de vacaciones del sector público?</strong><br>El texto vigente del artículo 23 de la Ley 21.724, actualizado por la Ley 21.806, fija $112.915 o $56.457 para la anualidad 2026, según la remuneración líquida de noviembre, con un tope bruto de $3.511.800, y se paga a más tardar en enero de esa anualidad. Para 2027, el proyecto de reajuste los sube a $118.109 y $59.054 y todavía no es ley.</p>
+<p><strong>¿Los $71.206 son el aguinaldo de Navidad 2026 del sector público?</strong><br>Sí, mientras no se publique una nueva ley. La Ley 21.724 ordena pagarlo en diciembre de cada año y sus montos vigentes son $71.206 o $37.666, según la remuneración líquida de noviembre. La nueva ley de reajuste los sube a $74.481 y $39.399 cuando se publique en el Diario Oficial.</p>
+<p><strong>¿Cuánto es el bono de vacaciones del sector público?</strong><br>El texto vigente del artículo 23 de la Ley 21.724, actualizado por la Ley 21.806, fija $112.915 o $56.457 para la anualidad 2026, según la remuneración líquida de noviembre, con un tope bruto de $3.511.800, y se paga a más tardar en enero de esa anualidad. Para 2027, la nueva ley de reajuste los sube a $118.109 y $59.054 cuando se publique en el Diario Oficial.</p>
 
 <h2>Fuentes consultadas</h2>
 <p>Actualizado el 10 de noviembre de 2026: sector privado según la <a href="https://www.dt.gob.cl/portal/1627/w3-article-128296.html" target="_blank" rel="noopener">Dirección del Trabajo</a>, "Conoce más sobre el aguinaldo".</p>
-<p>Contenido verificado el 23 de septiembre de 2026 con la <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/02/05/44368-B/01/2766382.pdf" target="_blank" rel="noopener">Ley 21.806 en el Diario Oficial</a>, su texto en <a href="https://www.bcn.cl/leychile/navegar?idNorma=1221118" target="_blank" rel="noopener">Biblioteca del Congreso Nacional</a> y la <a href="https://chileatiende.gob.cl/fichas/30171-aguinaldo-de-navidad-para-pensionados-ips" target="_blank" rel="noopener">ficha ChileAtiende 30171 — Aguinaldo de Navidad para pensionados IPS</a>. Los montos del sector público corresponden a la Ley 21.724 según la modificación de la Ley 21.806, y el estado del proyecto de reajuste se revisó el 22 de diciembre de 2026.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. El monto, las cargas y la fecha de pago efectiva prevalecen en la liquidación de la entidad pagadora y en el texto de la ley. No es un dictamen del IPS ni asesoría previsional.</p></div></aside>
+<p>Contenido verificado el 23 de septiembre de 2026 con la <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/02/05/44368-B/01/2766382.pdf" target="_blank" rel="noopener">Ley 21.806 en el Diario Oficial</a>, su texto en <a href="https://www.bcn.cl/leychile/navegar?idNorma=1221118" target="_blank" rel="noopener">Biblioteca del Congreso Nacional</a> y la <a href="https://chileatiende.gob.cl/fichas/30171-aguinaldo-de-navidad-para-pensionados-ips" target="_blank" rel="noopener">ficha ChileAtiende 30171 — Aguinaldo de Navidad para pensionados IPS</a>. Los montos del sector público corresponden a la Ley 21.724 según la modificación de la Ley 21.806, y el estado de la ley de reajuste se revisó el 24 de diciembre de 2026.</p>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. El monto, las cargas y la fecha de pago efectiva prevalecen en la liquidación de la entidad pagadora y en el texto de la ley. No es un dictamen del IPS ni asesoría previsional.</p></div></aside>
 <p>Para profundizar en beneficios familiares y cargas, revisa la <a href="/guias/familia-pension-alimenticia-chile">guía de familia</a>, la <a href="/calculadoras/calculadora-pgu">calculadora de la PGU</a> y la <a href="/calculadoras/calculadora-asignacion-familiar">calculadora de asignación familiar</a>.</p>`,
   },
   {
@@ -5741,7 +5741,7 @@ ${DESEMPLEO_INE_HTML}
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 23 de septiembre de 2026 con el texto refundido de la <a href="https://www.bcn.cl/leychile/navegar?idNorma=18967" target="_blank" rel="noopener">Ley de Rentas Municipales (DL 3.063, texto fijado por decreto 2.385 de 1996) en Biblioteca del Congreso Nacional</a>, en particular sus artículos 24 y 29, y el informe de Asesoría Técnica Parlamentaria de la BCN sobre <a href="https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F37032%2F2%2F2025_Rentas_Municipales_2025_JPC__edit_PA.pdf" target="_blank" rel="noopener">rentas municipales</a>.</p>
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Disclaimer YMYL</strong><p>Artículo informativo. El monto oficial de la patente lo determina tu municipalidad conforme al DL 3.063, el decreto alcaldicio de la comuna y el capital propio declarado o estimado. No es asesoría tributaria.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. El monto oficial de la patente lo determina tu municipalidad conforme al DL 3.063, el decreto alcaldicio de la comuna y el capital propio declarado o estimado. No es asesoría tributaria.</p></div></aside>
 <p>Para profundizar en los tributos que paga una empresa, revisa la <a href="/guias/empresas-pymes-chile">guía de empresas y PYMEs</a>, la <a href="/calculadoras/calculadora-costo-empleado-pyme">calculadora de costo de un empleado</a> y la <a href="/calculadoras/calculadora-ppm">calculadora de PPM</a>.</p>`,
   },
   {
@@ -6024,7 +6024,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'El bono de $30.000 por niño es automático, único y no se postula: quiénes lo reciben, en qué orden paga el IPS, el plazo de 9 meses para cobrarlo y cómo consultar o reclamar.',
     date: '2026-09-26',
-    updatedAt: '2026-09-26',
+    updatedAt: '2026-12-24',
     category: 'familia',
     readingTime: 5,
     relatedGuia: 'familia-pension-alimenticia-chile',
@@ -6080,6 +6080,7 @@ ${DESEMPLEO_INE_HTML}
     ],
     content: `<p class="article-lead">La <strong>Ley 21.840</strong>, publicada el 4 de septiembre de 2026, creó un bono de <strong>$30.000 por cada niño o niña</strong> beneficiario. Es un apoyo <strong>automático y por una sola vez</strong>: no se postula —el IPS lo otorga a quienes cumplen los requisitos a la fecha de corte— y lo único que hay que hacer es consultar si te corresponde y cobrarlo dentro del plazo.</p>
 
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>¿Buscas el nuevo bono de $50.000 o $100.000?</strong><p>Es otro beneficio, aprobado por el Congreso el 22 de diciembre de 2026. Revisa quién lo recibe y calcula tu monto en la página del <a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez 2027</a>.</p></div></aside>
 <aside class="callout callout--tip"><span class="callout__icon" aria-hidden="true">💡</span><div class="callout__body"><strong>Cómo consultar</strong><p>En consulta.bononinez.cl con tu RUN y ClaveÚnica. Ahí mismo se presentan los reclamos, dentro de los 15 meses desde la publicación de la ley. El plazo para cobrarlo es de 9 meses desde que se genera el documento de pago.</p></div></aside>
 
 <h2>Un bono que no se postula</h2>
@@ -6500,7 +6501,7 @@ ${DESEMPLEO_INE_HTML}
     sources: [
       {
         label: 'Dirección del Trabajo — Jornada parcial y remuneración',
-        url: 'https://www.dt.gob.cl/portal/1626/w3-article-60136.html',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60136.html',
       },
       {
         label: 'Dirección del Trabajo — Horas extraordinarias',
@@ -6550,14 +6551,14 @@ ${DESEMPLEO_INE_HTML}
 <p>Para profundizar en cómo se compone el sueldo y los descuentos que lo transforman en líquido, revisa la <a href="/guias/sueldo-liquido-chile">guía del sueldo líquido en Chile</a> y la <a href="/calculadoras/calculadora-sueldo-liquido">calculadora de sueldo líquido</a>.</p>
 
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 26 de septiembre de 2026 con la <a href="https://www.dt.gob.cl/portal/1626/w3-article-60136.html" target="_blank" rel="noopener">ficha de jornada parcial y remuneración de la Dirección del Trabajo</a> y la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60157.html" target="_blank" rel="noopener">norma de horas extraordinarias del DT</a>.</p>`,
+<p>Contenido verificado el 26 de septiembre de 2026 con la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60136.html" target="_blank" rel="noopener">ficha de jornada parcial y remuneración de la Dirección del Trabajo</a> y la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60157.html" target="_blank" rel="noopener">norma de horas extraordinarias del DT</a>.</p>`,
   },
   {
     slug: 'part-time-20-horas-sueldo-liquido',
     title: 'Part time de 20 horas en Chile: sueldo líquido, gratificación y reglas',
     description: `Con 20 horas semanales el mínimo legal es ${formatCLP(PT20.pt.minimoLegal)}. Cuánto queda líquido según tu AFP, con y sin gratificación, y qué reglas tiene el contrato part time.`,
     date: '2026-10-29',
-    updatedAt: '2026-11-19',
+    updatedAt: '2026-12-23',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
@@ -6655,7 +6656,7 @@ ${DESEMPLEO_INE_HTML}
     ],
     content: `<p class="article-lead">Con un contrato de <strong>20 horas semanales</strong>, el sueldo base no puede ser menor a <strong>${formatCLP(PT20.pt.minimoLegal)}</strong> al mes: es el ingreso mínimo de ${formatCLP(INGRESO_MINIMO.mensual)} multiplicado por 20 y dividido por ${PT20.jornada}, la jornada completa vigente (<a href="https://www.dt.gob.cl/portal/1628/w3-article-60136.html" target="_blank" rel="noopener">Dirección del Trabajo</a>). Con ese sueldo, Fonasa y contrato indefinido, te quedan entre <strong>${formatCLP(PT20.liqMin)} y ${formatCLP(PT20.liqMax)} líquidos</strong> según tu AFP. Si además te pagan la gratificación mensual del 25%, quedan entre <strong>${formatCLP(PT20.liqgMin)} y ${formatCLP(PT20.liqgMax)}</strong>. Si tu jornada es otra, <a href="/calculadoras/calculadora-sueldo-part-time">calcula el mínimo de tu jornada</a>.</p>
 
-<aside class="callout callout--tip"><span class="callout__icon" aria-hidden="true">💡</span><div class="callout__body"><strong>La cuenta en una línea</strong><p>${formatCLP(INGRESO_MINIMO.mensual)} × 20 ÷ ${PT20.jornada} = ${formatCLP(PT20.pt.minimoLegal)} brutos. Menos AFP, salud y seguro de cesantía, entre ${formatCLP(PT20.liqMin)} y ${formatCLP(PT20.liqMax)} líquidos sin gratificación.</p></div></aside>
+<h2>¿Cuánto cambia el sueldo entre 20 y 32 horas?</h2><p>Con 32 horas semanales te corresponde el <strong>mínimo completo</strong>. Solo hasta 30 horas se calcula en proporción a la jornada, según la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60136.html">Dirección del Trabajo</a>.</p><table class="tabla-breve"><caption>Montos mensuales con AFP Uno, Fonasa y contrato indefinido, sin gratificación</caption><thead><tr><th scope="col">Horas por semana</th><th scope="col">Base mínima</th><th scope="col">Líquido aprox.</th></tr></thead><tbody>${[20, 22, 30, 32].map((horasSemanales) => { const { minimoLegal } = calculateSueldoPartTime({ horasSemanales }); const { liquido } = calculateSueldoLiquido({ sueldoBruto: minimoLegal, afp: 'uno', saludTipo: 'fonasa', contratoIndefinido: true }); return `<tr><th scope="row">${horasSemanales} h</th><td>${formatCLP(minimoLegal)}</td><td>${formatCLP(liquido)}</td></tr>`; }).join('')}</tbody></table><p>El líquido descuenta pensión, comisión de AFP, salud y seguro de cesantía. Si trabajas en otra AFP, revisa la comparación de abajo.</p><table class="tabla-breve"><caption>Derechos según la jornada pactada</caption><thead><tr><th scope="col">Tema</th><th scope="col">Qué revisar en tu turno</th></tr></thead><tbody><tr><th scope="row">Vacaciones</th><td>En las cuatro jornadas, la regla general es de <a href="https://dt.gob.cl/portal/1628/w3-article-60177.html">15 días hábiles tras más de un año</a>. No se dividen por las horas del contrato.</td></tr><tr><th scope="row">Colación</th><td>Con 20, 22 o 30 horas, de media hora a una hora si corresponde interrumpir el turno. Con 32 rige la regla general de al menos media hora, salvo trabajos de proceso continuo.</td></tr><tr><th scope="row">Domingo</th><td>En comercio con atención directa al público, las horas ordinarias del domingo llevan <a href="https://www.dt.gob.cl/portal/1628/w3-article-105584.html">al menos 30% de recargo</a>, incluso con 20 horas. En cambio, la garantía de <a href="https://www.dt.gob.cl/portal/1628/w3-article-60273.html">dos domingos libres al mes</a> no rige con 20 horas o menos. Con 22, 30 o 32 horas revisa también si tu contrato dura 30 días o menos o si solo trabajas sábados, domingos o festivos, pues son otras excepciones.</td></tr><tr><th scope="row">Feriados</th><td>En general se descansa. Si tu actividad está exceptuada y trabajas un festivo, revisa el descanso compensatorio. El recargo dominical no se aplica solo por ser feriado.</td></tr><tr><th scope="row">Licencia</th><td>En las cuatro jornadas puedes tener reposo médico. El pago del subsidio depende de que cumplas los <a href="https://www.chileatiende.gob.cl/fichas/53052">requisitos de la licencia</a>.</td></tr></tbody></table><p>Consulta del 23 de diciembre de 2026. Ver <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436">Código del Trabajo, artículos 34, 35, 38 y 40 bis A</a> y <a href="https://www.dt.gob.cl/portal/1628/w3-article-60141.html">mínimo vigente</a>.</p>
 
 <h2>De bruto a líquido con 20 horas: el cálculo paso a paso</h2>
 <p>Este ejemplo usa el sueldo base mínimo de 20 horas, AFP Uno, Fonasa, contrato indefinido y la gratificación mensual del 25% (artículo 50 del Código del Trabajo, <a href="https://www.dt.gob.cl/portal/1626/w3-article-99034.html" target="_blank" rel="noopener">DT</a>).</p>
@@ -7444,7 +7445,7 @@ ${APV_FILAS_TRAMOS}
 
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Importante</strong><p>Este artículo es informativo y no es asesoría laboral ni legal. Los ejemplos usan montos y porcentajes vigentes en noviembre de 2026; tu liquidación real depende de tu contrato, AFP, sistema de salud y pactos. Ante una discrepancia con tu liquidación, la referencia es tu contrato y la Dirección del Trabajo.</p></div></aside>
 
-<p>Esta nota desarma la estructura de la liquidación de sueldo: qué entra en cada columna, por qué el "total haberes" no siempre coincide con el "total imponible", y cómo se llega del bruto al líquido. Verificado el 22 de noviembre de 2026 con las fichas de la <a href="https://www.dt.gob.cl/portal/1626/w3-article-60136.html" target="_blank" rel="noopener">Dirección del Trabajo</a>.</p>
+<p>Esta nota desarma la estructura de la liquidación de sueldo: qué entra en cada columna, por qué el "total haberes" no siempre coincide con el "total imponible", y cómo se llega del bruto al líquido. Verificado el 22 de noviembre de 2026 con las fichas de la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60136.html" target="_blank" rel="noopener">Dirección del Trabajo</a>.</p>
 
 <h2>Las tres cifras que se confunden</h2>
 <p>En una liquidación aparecen varios montos que parecen intercambiables pero no lo son:</p>
