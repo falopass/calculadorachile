@@ -308,7 +308,7 @@ export const GUIAS_CAMINO2_OLA3: Guia[] = [
     intent:
       '¿Cuánto pagan las becas ANID de Magíster Nacional y Doctorado Nacional en 2027, cómo opera el reajuste por IPC, qué brecha de arancel queda de bolsillo y cómo se comparan con Becas Chile Extranjero?',
     description:
-      'Guía práctica de Becas ANID Postgrado 2027: manutención base y reajuste IPC, topes de arancel ($1.000.000 y $2.700.000), salud ($407.880), 5% hijos, gastos de tesis y Becas Chile.',
+      'Becas ANID de Postgrado 2027: manutención y reajuste IPC, topes de arancel ($1.000.000 y $2.700.000), salud ($407.880), 5% por hijo, tesis y Becas Chile.',
     category: 'educacion',
     categoryLabel: 'Educación',
     keywords: [
@@ -453,7 +453,7 @@ export const GUIAS_CAMINO2_OLA3: Guia[] = [
     intent:
       '¿Cómo se combinan Gratuidad, las becas de arancel Mineduc, el Fondo Solidario (FSCU) y el CAE en Admisión 2027, cuáles son las fechas oficiales del FUAS y qué rige respecto al proyecto FES?',
     description:
-      'Guía integral de financiamiento de pregrado 2027: Gratuidad (RSH <= 60%), Bicentenario, Juan Gómez Millas, Nuevo Milenio, Vocación de Profesor (formulario separado), FSCU, CAE y estado FES.',
+      'Financiamiento de pregrado 2027: Gratuidad (RSH <= 60%), Bicentenario, Juan Gómez Millas, Nuevo Milenio, Vocación de Profesor, FSCU, CAE y FES.',
     category: 'educacion',
     categoryLabel: 'Educación',
     keywords: [

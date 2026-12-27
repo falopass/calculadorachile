@@ -336,7 +336,7 @@ export const ARTICULOS_2027: Article[] = [
     relatedGuia: 'sueldo-liquido-chile',
     seoTitle: 'Sueldo mínimo enero 2027: reajuste por IPC y monto',
     seoDescription:
-      'El sueldo mínimo sube el 1 de enero de 2027 según el IPC de mayo a diciembre de 2026 (Ley 21.830). IPC parcial publicado por el INE, qué falta y cuándo sale el decreto con el monto.',
+      'El sueldo mínimo sube el 1 de enero de 2027 según el IPC de mayo a diciembre de 2026 (Ley 21.830). IPC parcial del INE, qué falta y cuándo sale el monto.',
     keywords: [
       'sueldo mínimo 2027',
       'sueldo mínimo enero 2027',
@@ -818,7 +818,7 @@ export const ARTICULOS_2027: Article[] = [
     relatedGuia: 'iva-boleta-honorarios-chile',
     seoTitle: 'Impuestos compras Temu, AliExpress y Shein: IVA y arancel',
     seoDescription:
-      'Compras internacionales de hasta US$500 pagan IVA 19%, cobrado por la plataforma si está inscrita en el SII. Sobre US$500, IVA más arancel de 6%. Ejemplos y cómo calcularlo para Navidad.',
+      'Compras internacionales de hasta US$500 pagan IVA 19%, cobrado por la plataforma si está inscrita en el SII. Sobre US$500, IVA más arancel de 6%.',
     keywords: [
       'impuesto compras temu',
       'iva aliexpress chile',
@@ -1415,7 +1415,7 @@ export const ARTICULOS_2027: Article[] = [
     relatedGuia: 'feriados-chile-2027',
     seoTitle: 'Feriado judicial febrero 2027: suprimido, los plazos corren',
     seoDescription:
-      'No hay feriado judicial en febrero de 2027: la Ley 20.774 lo eliminó en 2014. Los tribunales funcionan y los plazos procesales corren todo el mes. Qué cambió y qué revisar si tienes causa.',
+      'No hay feriado judicial en febrero de 2027: la Ley 20.774 lo eliminó en 2014. Los tribunales funcionan y los plazos corren. Qué revisar si tienes una causa.',
     keywords: [
       'feriado judicial febrero 2027',
       'feriado judicial 2027 chile',
@@ -2177,7 +2177,7 @@ export const ARTICULOS_2027: Article[] = [
     readingTime: 11,
     seoTitle: 'Pagos diciembre 2026: aguinaldo, PGU, SUF y calendario IPS',
     seoDescription:
-      'Calendario de beneficios de diciembre 2026: aguinaldo Navidad pensionados y sector público, PGU, SUF, asignación familiar anual de independientes y subsidio eléctrico. Montos y cómo revisar tu fecha.',
+      'Beneficios de diciembre 2026: aguinaldo de Navidad, PGU, SUF, asignación familiar de independientes y subsidio eléctrico. Montos y cómo ver tu fecha.',
     keywords: [
       'pagos diciembre 2026',
       'bonos diciembre 2026 chile',

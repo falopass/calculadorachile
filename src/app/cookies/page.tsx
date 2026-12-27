@@ -42,11 +42,11 @@ const sections = [
 
 const cookieRows = [
   {
-    name: 'theme',
+    name: 'cc_noads',
     type: 'Esencial',
     provider: 'CalculaChile',
-    purpose: 'Recuerda tu preferencia de tema visual (claro/oscuro).',
-    duration: 'Persistente',
+    purpose: 'Recuerda el modo sin anuncios, solo si lo activas con ?noads=1.',
+    duration: '30 días',
   },
   {
     name: '_ga',
@@ -56,18 +56,11 @@ const cookieRows = [
     duration: '2 años',
   },
   {
-    name: '_gid',
+    name: '_ga_<ID>',
     type: 'Analítica',
     provider: 'Google Analytics',
-    purpose: 'Distingue usuarios durante 24 horas.',
-    duration: '24 horas',
-  },
-  {
-    name: '_gat',
-    type: 'Analítica',
-    provider: 'Google Analytics',
-    purpose: 'Limita la frecuencia de solicitudes.',
-    duration: '1 minuto',
+    purpose: 'Mantiene el estado de la sesión de medición.',
+    duration: '2 años',
   },
   {
     name: 'NID, IDE',
@@ -87,7 +80,7 @@ export default function CookiesPage() {
       description:
         'Información sobre las cookies utilizadas por CalculaChile y cómo gestionarlas.',
       datePublished: '2026-01-01',
-      dateModified: '2026-07-02',
+      dateModified: '2026-12-27',
     }),
     breadcrumbSchema([
       { name: 'Inicio', path: '/' },
@@ -101,15 +94,14 @@ export default function CookiesPage() {
       <LegalPageLayout
         title="Política de Cookies"
         description="Te explicamos qué cookies usamos, para qué sirven y cómo puedes gestionar tus preferencias."
-        lastUpdated="2 de julio de 2026"
+        lastUpdated="27 de diciembre de 2026"
         sections={sections}
       >
         <LegalCard icon={AlertCircle} title="En resumen" variant="accent">
           <p>
             Usamos cookies técnicas para que el sitio funcione, analíticas para
             entender cómo se usa y publicitarias para mostrar anuncios
-            relevantes. Puedes gestionarlas desde tu navegador o desde el
-            banner de cookies.
+            relevantes. Puedes gestionarlas desde tu navegador.
           </p>
         </LegalCard>
 
@@ -131,7 +123,7 @@ export default function CookiesPage() {
             items={[
               <>
                 <strong>Esenciales:</strong> necesarias para el funcionamiento
-                básico del sitio, como recordar tu preferencia de tema.
+                básico del sitio, como recordar el modo sin anuncios.
               </>,
               <>
                 <strong>Analíticas:</strong> nos ayudan a conocer cómo usas el
@@ -247,10 +239,9 @@ export default function CookiesPage() {
 
         <LegalSection id="consentimiento" title="Consentimiento" icon={CheckCircle}>
           <p>
-            Al usar CalculaChile, consientes el uso de cookies esenciales. Para
-            cookies analíticas y publicitarias solicitamos tu consentimiento a
-            través del banner de cookies. Puedes retirar tu consentimiento en
-            cualquier momento:
+            Hoy el sitio no muestra un aviso propio para aceptar o rechazar
+            cookies: las analíticas y publicitarias de Google se activan al
+            navegar. Puedes bloquearlas o borrarlas en cualquier momento:
           </p>
           <LegalList
             items={[
