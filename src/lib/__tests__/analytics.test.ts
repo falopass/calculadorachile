@@ -69,14 +69,14 @@ describe('analytics GA4', () => {
     expect(appended[0].async).toBe(true);
 
     const entries = win.dataLayer as ArrayLike<unknown>[];
-    expect(entries).toHaveLength(3);
+    expect(entries).toHaveLength(4);
     for (const entry of entries) {
       expect(Array.isArray(entry)).toBe(false);
       expect(Object.prototype.toString.call(entry)).toBe('[object Arguments]');
     }
     expect(Array.from(entries[1])).toEqual(['config', 'G-PHMWEP3S9T', { send_page_view: false }]);
     // page_location completo: sin él GA4 deja la página de destino en «(not set)».
-    expect(Array.from(entries[2])).toEqual([
+    expect(Array.from(entries[3])).toEqual([
       'event',
       'page_view',
       {
@@ -88,6 +88,12 @@ describe('analytics GA4', () => {
 
     initGA('G-PHMWEP3S9T');
     expect(appended).toHaveLength(1);
+  });
+
+  it('urlSinDatos quita lo escrito en la calculadora y conserva la campaña', async () => {
+    const { urlSinDatos } = await import('@/lib/analytics');
+    expect(urlSinDatos('/calculadoras/x?sueldo=900000&utm_source=wa')).toBe('/calculadoras/x?utm_source=wa');
+    expect(urlSinDatos('/calculadoras/x?sueldo=900000')).toBe('/calculadoras/x');
   });
 
   it('calculatorCompleted emite un solo evento (sin el alias duplicado calculator_used)', async () => {

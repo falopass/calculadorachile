@@ -7546,16 +7546,16 @@ ${APV_FILAS_TRAMOS}
   {
     slug: 'uf-a-pesos-chilenos-2026-cuanto-es',
     title: '¿Cuánto es la UF en pesos chilenos? Valores de referencia 2026',
-    description: `Tabla de UF a pesos con la UF de hoy: 90 UF, 200 UF, 1.000 UF y 3.000 UF en CLP, cómo se calcula la conversión y por qué el valor cambia cada día con el IPC.`,
+    description: `Tabla de UF a pesos con la UF al 22-nov-2026: 90 UF, 200 UF, 1.000 UF y 3.000 UF en CLP, cómo se calcula la conversión y por qué el valor cambia cada día con el IPC.`,
     date: '2026-11-22',
     updatedAt: '2026-11-22',
     category: 'finanzas',
     readingTime: 5,
     relatedGuia: 'uf-utm-indicadores-chile',
     embedCalculatorId: 'uf-clp',
-    seoTitle: '¿Cuánto es 200, 1.000 o 3.000 UF en pesos chilenos?',
+    seoTitle: '200, 1.000 y 3.000 UF en pesos al 22-nov-2026',
     seoDescription:
-      'Con la UF a $41.384,81: 200 UF son $8.276.962, 1.000 UF son $41.384.810 y 3.000 UF son $124.154.430. Fórmula UF × valor del día y tabla de conversiones.',
+      'Al 22-nov-2026, con la UF a $41.384,81: 200 UF son $8.276.962, 1.000 UF son $41.384.810 y 3.000 UF son $124.154.430. Fórmula y tabla.',
     keywords: [
       '3000 uf a pesos chilenos',
       '1000 uf a pesos chilenos',
@@ -7642,11 +7642,11 @@ ${APV_FILAS_TRAMOS}
 <h2>Para qué se usa la UF en la práctica</h2>
 <p>Las búsquedas de "tantas UF a pesos" casi siempre vienen de un trámite concreto. Estos son los usos que más pesan:</p>
 <ul>
-<li><strong>Créditos hipotecarios y dividendos:</strong> los bancos pactan el dividendo en UF para que acompañe la inflación; por eso el monto en pesos sube mes a mes aunque el número de UF sea el mismo. Un dividendo de 15 UF equivale a $620.772 con la UF de hoy.</li>
+<li><strong>Créditos hipotecarios y dividendos:</strong> los bancos pactan el dividendo en UF para que acompañe la inflación; por eso el monto en pesos sube mes a mes aunque el número de UF sea el mismo. Un dividendo de 15 UF equivale a $620.772 con la UF del 22 de noviembre.</li>
 <li><strong>Seguros:</strong> las primas y deducibles de muchos seguros están en UF (2 UF de deducible = $82.770).</li>
 <li><strong>Arriendos y garantías:</strong> el valor garantía de arriendos comerciales y algunas mensualidades se pacta en UF.</li>
 <li><strong>Multas y contratos:</strong> contratos de servicios, cláusulas de cumplimiento y multas administrativas fijan montos en UF para no perder valor con el tiempo.</li>
-<li><strong>Topes legales:</strong> el tope imponible de cotizaciones (90 UF, $3.724.633 hoy) y el del seguro de cesantía (135,2 UF, $5.595.626 hoy) se reajustan con la misma unidad.</li>
+<li><strong>Topes legales:</strong> el tope imponible de cotizaciones (90 UF, $3.724.633 al 22 de noviembre) y el del seguro de cesantía (135,2 UF, $5.595.626 a esa fecha) se reajustan con la misma unidad.</li>
 <li><strong>El SII y el Tesoro:</strong> tasaciones, contribuciones y algunos tramos tributarios usan UF (los tramos de impuesto de segunda categoría usan UTM en vez de UF).</li>
 </ul>
 <p>En todos estos casos la lógica es idéntica: el monto en UF está fijo en el contrato o la ley, y lo que se mueve es el valor diario que el Banco Central publica. Por eso la pregunta correcta no es "cuánto es X UF" a secas, sino "cuánto es X UF <strong>al día de hoy</strong>".</p>
