@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   EMBED_HEADERS_SOURCE,
+  SITE_CONTENT_SECURITY_POLICY,
   SITE_HEADERS_SOURCE,
   WIDGET_HEADER_NAMES as names,
   getWidgetSecurityHeaderRules,
@@ -23,7 +24,7 @@ describe('security headers del widget', () => {
     expect(embed[names.csp]).toBe('frame-ancestors https:');
     expect(embed[names.robots]).toBe('noindex, follow');
     expect(site[names.frame]).toBe('SAMEORIGIN');
-    expect(site).not.toHaveProperty(names.csp);
+    expect(site[names.csp]).toBe(SITE_CONTENT_SECURITY_POLICY);
     expect(site).not.toHaveProperty(names.robots);
 
     for (const key of [names.contentType, names.referrer, names.transport, names.permissions]) {
