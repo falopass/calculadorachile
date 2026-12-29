@@ -57,6 +57,8 @@ Comandos: `npm run dev`, `npm run build`, `npm start`, `npm run lint`, `npm run 
 
 Light-only: `darkMode: 'class'` en `tailwind.config.ts` evita que clases `dark:` residuales se activen; no reintroduzcas dark mode ni Inter/Syne/DM Sans/Playfair/JetBrains. UI mobile-first y accesible (semántica, labels, foco visible, contraste). Formato chileno siempre desde `src/lib/formatters.ts` (`$1.000.000`). Framer Motion solo para microinteracciones existentes; sin animaciones pesadas en calculadoras core. Detalle: [`docs/estilo-y-ui.md`](docs/estilo-y-ui.md).
 
+**Ningún sitio está terminado en diseño**, tampoco este. Puede cambiar entero y se va a rehacer: único, nada genérico ni con aspecto de hecho por IA, impecable en cualquier pantalla, con buena letra y buenas animaciones. El dueño dice cuándo.
+
 Todo cambio visual se guía por la referencia de diseño del contexto privado del dueño (`orquesta/contexto/DISENO-REFERENCIA.md` en el disco D): leerla antes de tocar el diseño. Se toma su nivel y su método, no su estilo.
 
 Base: `frontend-base`. Piso comprobable antes de entregar: `~/.agents/studio/canonical/frontend-references/corpus/piso.md` (16 reglas; vale con cualquier dirección). Referencias por tema en `corpus/LEEME.md`; aquí sirven `interfaz-producto.md`, `accesibilidad-responsive.md`, `design-system.md`. Rutas del equipo del dueño. No relaja YMYL, AdSense ni light-only.
