@@ -7646,7 +7646,7 @@ ${APV_FILAS_TRAMOS}
 <li><strong>Seguros:</strong> las primas y deducibles de muchos seguros están en UF (2 UF de deducible = $82.770).</li>
 <li><strong>Arriendos y garantías:</strong> el valor garantía de arriendos comerciales y algunas mensualidades se pacta en UF.</li>
 <li><strong>Multas y contratos:</strong> contratos de servicios, cláusulas de cumplimiento y multas administrativas fijan montos en UF para no perder valor con el tiempo.</li>
-<li><strong>Topes legales:</strong> el tope imponible de cotizaciones (90 UF, $3.724.633 al 22 de noviembre) y el del seguro de cesantía (135,2 UF, $5.595.626 a esa fecha) se reajustan con la misma unidad.</li>
+<li><strong>Topes legales:</strong> el tope imponible de cotizaciones (90 UF, $3.724.633 al 22 de noviembre) y el del seguro de cesantía (135,2 UF, $5.595.226 a esa fecha) se reajustan con la misma unidad.</li>
 <li><strong>El SII y el Tesoro:</strong> tasaciones, contribuciones y algunos tramos tributarios usan UF (los tramos de impuesto de segunda categoría usan UTM en vez de UF).</li>
 </ul>
 <p>En todos estos casos la lógica es idéntica: el monto en UF está fijo en el contrato o la ley, y lo que se mueve es el valor diario que el Banco Central publica. Por eso la pregunta correcta no es "cuánto es X UF" a secas, sino "cuánto es X UF <strong>al día de hoy</strong>".</p>
