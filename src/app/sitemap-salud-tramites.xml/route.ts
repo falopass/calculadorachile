@@ -2,6 +2,7 @@ import { BONOS_PAD } from '@/data/bonos-pad-fonasa';
 import { BANCOS_DAP } from '@/data/bancos-dap';
 import { RUTAS_PEAJES } from '@/data/peajes-chile';
 import { SEMANAS_EMBARAZO } from '@/data/semanas-embarazo';
+import { entradaConFecha } from '@/lib/seo/fechas-secciones';
 import { SITE_URL, renderUrlsetXml, SITEMAP_RESPONSE_HEADERS } from '@/lib/seo/sitemap-helpers';
 
 export const revalidate = 86400;
@@ -53,6 +54,6 @@ const rutas = [
 ];
 
 export async function GET() {
-  const xml = renderUrlsetXml(rutas.map((path) => ({ url: `${SITE_URL}${path}` })));
+  const xml = renderUrlsetXml(rutas.map((path) => entradaConFecha(SITE_URL, path)));
   return new Response(xml, { status: 200, headers: SITEMAP_RESPONSE_HEADERS });
 }

@@ -102,7 +102,7 @@ export const AUTHOR: AuthorProfile = {
   // logo de marca para sole-operators y evita depender de una foto
   // personal real. La página /acerca-de muestra un avatar con iniciales
   // estilizado en el propio HTML para la presentación visual.
-  imageUrl: absoluteUrl('/logo.png'),
+  imageUrl: absoluteUrl('/web-app-manifest-512x512.png'),
 };
 
 /** Iniciales del avatar: primera letra de las dos primeras palabras del nombre. */

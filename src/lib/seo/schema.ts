@@ -46,7 +46,7 @@ export function organizationSchema(): Record<string, unknown> {
     logo: {
       '@type': 'ImageObject',
       '@id': SCHEMA_IDS.logo,
-      url: absoluteUrl('/logo.png'),
+      url: absoluteUrl('/web-app-manifest-512x512.png'),
       width: 512,
       height: 512,
       caption: SITE_NAME,

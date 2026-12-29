@@ -1,5 +1,6 @@
 import { UNIVERSIDADES_PAES } from '@/data/puntajes-corte-demre';
 import { CONVERSION_PAIRS, CURATED_CONVERSIONS } from '@/lib/conversions/units';
+import { entradaConFecha } from '@/lib/seo/fechas-secciones';
 import { SITE_URL, SITEMAP_RESPONSE_HEADERS, renderUrlsetXml } from '@/lib/seo/sitemap-helpers';
 
 export const dynamic = 'force-static';
@@ -15,7 +16,7 @@ export function GET() {
     '/educacion/beca-baes',
     '/educacion/arancel-referencia',
   ];
-  return new Response(renderUrlsetXml(paths.map((path) => ({ url: SITE_URL + path }))), {
+  return new Response(renderUrlsetXml(paths.map((path) => entradaConFecha(SITE_URL, path))), {
     headers: SITEMAP_RESPONSE_HEADERS,
   });
 }
