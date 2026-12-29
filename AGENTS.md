@@ -33,6 +33,20 @@ Si no puedes responder algo, sigue leyendo. Luego cuenta en pocas líneas qué e
 - Lo que gana aquí es la fecha: páginas del mes, plazos y montos nuevos el día que el organismo los publica. No crear más páginas automáticas (códigos postales, conversores, horarios): casi no traen clics.
 - Nunca sacar de Google una página con clics o apariciones. Texto natural de Chile, sin relleno y con la respuesta en la primera pantalla.
 
+## Lo que el dueño ya pidió y corrigió
+
+La memoria completa está en su contexto privado (`orquesta/contexto/` en el disco D; el índice la enlaza). Lo que toca a este sitio:
+
+- **La variedad lo hizo crecer.** Estaba cargado a lo laboral; sumar consumo, autos, vivienda y utilidades de fin de semana subió los clics. Seguir por ahí, con dato oficial.
+- Si reporta algo roto, se arregla en el momento. Un cambio fácil se hace rápido y en un solo envío. Un plan aprobado se hace entero, sin volver a preguntar.
+- Antes de proponer algo, mirar en vivo si ya está hecho. Ningún robot cambia títulos ni fusiona por su cuenta: ya pasó y se deshizo.
+- Notaría y similares: distinguir el máximo legal del precio que se cobra, y cubrir los trámites que la gente busca (vehículo, finiquito, compraventa).
+- **Diseño que rechazó:** tarjetas redondeadas en serie, emojis en tarjetas, chips de «100 % gratis» o «sin registro», fotos de archivo que no parecen chilenas, espacio muerto y un pie interminable en el celular (hoy es corto y desplegable: conservarlo).
+- Celular primero: sin desborde horizontal de 320 px a escritorio. Lo principal de la portada, en una vista.
+- Logos nítidos en 1x, 2x y 3x; icono con esquinas transparentes. **Logos e imágenes se crean con un generador** (subagente en ChatGPT o Antigravity), nunca a mano en SVG: tres ideas, quien reparte elige, se afina y se prueba sobre la cabecera real. El encargo está en `orquesta/contexto/ENCARGO-IMAGENES.md`.
+- Sin insignias ni enlaces recíprocos de directorios en el pie. Sin categorías vacías.
+- La protección contra robots de Cloudflare se mantiene encendida en este sitio.
+
 ## Qué es
 
 **CalculaChile** (`calculadorachile.cl`) es un sitio chileno de calculadoras laborales, tributarias, previsionales y financieras. Es un producto **YMYL**: un error en una fórmula, monto o fuente afecta decisiones económicas reales y daña confianza/SEO. Prioridad: **ship rápido, bajo costo y alta confiabilidad en cálculos chilenos**. AdSense y tráfico orgánico son críticos.
