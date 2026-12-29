@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
+import InternalResourceLinks from '@/components/seo/InternalResourceLinks';
 import JsonLd from '@/components/seo/JsonLd';
 import TocSticky from '@/components/article/TocSticky';
 import ReadingProgress from '@/components/article/ReadingProgress';
@@ -47,6 +48,7 @@ import {
 } from '@/lib/seo/schema';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { autoInterlinkGuideSections } from '@/lib/seo/auto-interlink';
+import { enlacesDestacados } from '@/lib/seo/enlaces-destacados';
 import { absoluteUrl } from '@/lib/site';
 import { envolverTablas } from '@/lib/tablas-html';
 import ModeloAcciones from '@/components/article/ModeloAcciones';
@@ -596,6 +598,12 @@ export default async function GuiaPage({ params }: PageProps) {
                 </div>
               </section>
             )}
+
+            <InternalResourceLinks
+              links={enlacesDestacados(`/guias/${guia.slug}`)}
+              title="También te puede servir"
+              className="mt-12"
+            />
 
             {/* Fuentes */}
             {guia.sources.length > 0 && (

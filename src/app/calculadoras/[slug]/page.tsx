@@ -16,6 +16,7 @@ import { absoluteUrl } from '@/lib/site';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { getGuiaForCalculator } from '@/lib/seo/calculator-guia-map';
 import { getRelatedCalculators } from '@/lib/seo/related-calculators';
+import { enlacesDestacados } from '@/lib/seo/enlaces-destacados';
 import { getCategoryClusterLinks } from '@/lib/seo/category-clusters';
 import { getCurrentValues, type CurrentValues } from '@/lib/api/current-values';
 import { readCurrentValuesFromOfficialStore } from '@/lib/oficiales/current-values';
@@ -46,6 +47,7 @@ import { mesRelativo, mesSlug, utmDelMes } from '@/lib/meses';
 import { getQuickAnswer } from '@/data/calculator-quick-answers';
 import { calculateUTMCLP } from '@/lib/calculations/utm-clp';
 import { calculateUFCLP } from '@/lib/calculations/uf-clp';
+import InternalResourceLinks from '@/components/seo/InternalResourceLinks';
 import UfConversionTable from '@/components/calculator/UfConversionTable';
 import NotariaArancelTable from '@/components/calculator/NotariaArancelTable';
 import CalculatorPageClient, { type LiveValueBlock } from './CalculatorPageClient';
@@ -514,6 +516,11 @@ export default async function CalculatorPage({ params }: CalculatorPageProps) {
       )}
       {ufTableProps && <UfConversionTable {...ufTableProps} />}
       {calculator.slug === 'calculadora-costo-notaria' && <NotariaArancelTable />}
+      <InternalResourceLinks
+        links={enlacesDestacados(`/calculadoras/${calculator.slug}`)}
+        title="También te puede servir"
+        className="mx-auto max-w-4xl px-4 py-6"
+      />
     </>
   );
 }
