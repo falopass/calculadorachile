@@ -52,12 +52,12 @@ const DESTINOS = {
   ],
   '/fondos-concursables/emprendamos-fosis': [
     'Emprendamos de FOSIS',
-    'Programa de apoyo para trabajar por cuenta propia.',
+    'Apoyo para negocios pequeños que ya están en marcha.',
   ],
   '/becas-2027/beca-indigena-junaeb': ['Beca Indígena', 'Requisitos y postulación en JUNAEB.'],
   '/becas-2027/beca-mantencion-educacion-superior': [
     'Beca de Mantención',
-    'Apoyo mensual para estudiantes de educación superior.',
+    'Quiénes la mantienen y cómo se renueva.',
   ],
   '/becas-2027/beca-integracion-territorial': [
     'Beca de Integración Territorial',
@@ -112,7 +112,7 @@ const DESTINOS = {
   ],
   '/guias/servicio-militar-2027': [
     'Servicio militar 2027',
-    'Fechas, exclusiones y cómo revisar tu situación.',
+    'Cómo revisar el llamado y presentar una excusa.',
   ],
   '/guias/como-pagar-cotizaciones-previred': [
     'Pagar cotizaciones en Previred',
@@ -127,7 +127,7 @@ const DESTINOS = {
     'Cómo participar en Mercado Público.',
   ],
   '/guias/bono-post-laboral-chile': ['Bono post laboral', 'Quiénes pueden pedirlo y cómo.'],
-  '/guias/bono-por-hijo-chile': ['Bono por hijo', 'Requisitos y cómo solicitarlo.'],
+  '/guias/bono-por-hijo-chile': ['Bono por hijo', 'Aporte a la pensión de las madres desde los 65 años.'],
   '/guias/bono-de-reconocimiento-chile': ['Bono de reconocimiento', 'Qué es y cómo se cobra.'],
   '/guias/sercotec-2027-capital-semilla-abeja-crece': [
     'Fondos de Sercotec 2027',
