@@ -108,7 +108,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-03',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SII — Impuesto 2ª categoría',
@@ -1419,7 +1419,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     seoTitle: 'Valor hora de trabajo: calcula cuánto vale tu hora en Chile',
     seoDescription:
       'Calcula el valor de tu hora ordinaria, tu día y tu hora extra desde el sueldo mensual con la fórmula DT: sueldo ÷ 30 × 28 ÷ (jornada × 4).',
@@ -1972,7 +1972,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'DT — gratificación del artículo 47',
@@ -5156,7 +5156,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vehiculos',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     seoTitle: 'Costo de viaje en auto ida y vuelta: bencina y peajes',
     seoDescription: `Calcula bencina y peajes de tu viaje en auto por Chile, de ida o ida y vuelta, con rutas precargadas MOP ${ANIO_PEAJES_VIAJE} (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza).`,
     sources: [
@@ -5547,7 +5547,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'impuestos',
     featured: false,
     phase: 3,
-    lastReviewed: '2026-10-29',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SII — Impuesto Único 2026',
@@ -7612,7 +7612,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Dirección del Trabajo — Jornada parcial e ingreso mínimo',
