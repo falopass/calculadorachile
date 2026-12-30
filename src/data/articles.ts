@@ -49,6 +49,7 @@ import { ARTICULOS_CAMINO2_OLA4 } from './articles-camino2-ola4';
 import { ARTICULOS_Q1_2027_OLA1 } from './articles-q1-2027-ola1';
 import { ARTICULOS_Q1_2027_OLA2 } from './articles-q1-2027-ola2';
 import { ARTICULOS_Q1_2027_OLA3 } from './articles-q1-2027-ola3';
+import { ARTICULOS_SEMANA_SANTA_2027 } from './articles-semana-santa-2027';
 
 const ALIMENTOS_EJEMPLO = calculatePensionAlimenticia({
   sueldoBruto: 1_000_000,
@@ -7989,6 +7990,8 @@ ${tablaFcsHtml()}
   ...ARTICULOS_Q1_2027_OLA3,
   // Páginas mensuales de pagos 2027 (PGU, pensiones, SUF, sector público)
   ...ARTICULOS_PAGOS_2027,
+  // Clúster Semana Santa 2027
+  ...ARTICULOS_SEMANA_SANTA_2027,
 ];
 
 export const RETIRED_ARTICLE_REDIRECTS = {
