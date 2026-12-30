@@ -26,11 +26,13 @@ async function getPage(params: Props['params']) {
   const universidad = UNIVERSIDADES_PAES.find((item) => item.slug === slug);
   if (!universidad) notFound();
   const path = '/puntajes-de-corte/' + universidad.slug;
-  const title = 'Puntajes de corte ' + universidad.sigla + ' ' + PAES_CUTS_YEAR;
+  const fullTitle = `Puntajes de corte ${universidad.sigla} 2027 (referencia Admisión ${PAES_CUTS_YEAR})`;
+  const title =
+    fullTitle.length <= 60
+      ? fullTitle
+      : `Puntajes de corte ${universidad.sigla} 2027 (ref. Admisión ${PAES_CUTS_YEAR})`;
   const description =
-    'Puntajes de corte referenciales de ' +
-    universidad.nombre +
-    ' (último matriculado vía regular Admisión 2026). Varían cada año según postulantes y vacantes.';
+    `Últimos puntajes matriculados ${universidad.sigla} (Admisión ${PAES_CUTS_YEAR}) como referencia para tu postulación PAES 2027 (4 al 7 de enero). Compara ponderaciones por carrera.`;
   return { universidad, path, title, description };
 }
 

@@ -123,15 +123,15 @@ describe('calculateDiasHabiles — modo sumar-dias', () => {
 });
 
 describe('calculateDiasHabiles — feriados 2027 pendientes', () => {
-  // jue 25-03-2027 → mar 30-03-2027: vie 26 y sáb 27 feriados pendientes, dom 28, lun 29, mar 30
-  it('detecta Viernes Santo y Sábado Santo 2027 como pendientes', () => {
+  // jue 25-03-2027 → mar 30-03-2027: vie 26 y sáb 27 feriados verificados, dom 28, lun 29, mar 30
+  it('detecta Viernes Santo y Sábado Santo 2027 como verificados', () => {
     const r = calculateDiasHabiles({
       fechaInicio: '2027-03-25',
       fechaFin: '2027-03-30',
       incluirSabados: false,
     });
     expect(r.diasHabiles).toBe(2); // lun 29 y mar 30
-    expect(r.feriadosPendientesEnRango).toEqual(['2027-03-26', '2027-03-27']);
+    expect(r.feriadosPendientesEnRango).toEqual([]);
     expect(r.feriadosEnRango).toEqual(['2027-03-26', '2027-03-27']);
   });
 
@@ -148,14 +148,14 @@ describe('calculateDiasHabiles — feriados 2027 pendientes', () => {
 
   it('diasHabilesToResults emite aviso explícito cuando hay pendientes', () => {
     const r = calculateDiasHabiles({
-      fechaInicio: '2027-03-25',
-      fechaFin: '2027-03-30',
+      fechaInicio: '2027-06-18',
+      fechaFin: '2027-06-22',
       incluirSabados: false,
     });
     const results = diasHabilesToResults(r);
     const conAviso = results.find((x) => x.note?.text.includes('sin fecha oficial confirmada'));
     expect(conAviso).toBeDefined();
-    expect(conAviso?.note?.text).toContain('2027-03-26');
+    expect(conAviso?.note?.text).toContain('2027-06-21');
     expect(conAviso?.note?.source?.url).toContain('bcn.cl');
   });
 

@@ -476,7 +476,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'DT — plazo y pago del finiquito',
@@ -920,7 +920,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'impuestos',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SII',
@@ -1015,7 +1015,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'hogar',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SERNAC — Cómo aprovechar las liquidaciones',
@@ -1635,7 +1635,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'DT — Feriado progresivo',
@@ -1743,7 +1743,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'impuestos',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-03',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SII — Boletas de honorarios',
@@ -2089,7 +2089,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-11-03',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'DT — derecho a la indemnización por años de servicio',
@@ -2304,7 +2304,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'familia',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-07-13',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'BCN — Ley 14.908, artículo 3',
@@ -2522,7 +2522,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vehiculos',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-07-13',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SII — Tasación vehicular 2026',
@@ -2616,7 +2616,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'empresas',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-07-13',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Superintendencia de Pensiones — aporte empleador',
@@ -2879,7 +2879,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-07-08',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SERNAC — CAE',
@@ -3010,7 +3010,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'impuestos',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SII — Formulario 22 Renta 2026',
@@ -3459,7 +3459,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'impuestos',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-11-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SII — venta de bienes raíces 2026',
@@ -3582,7 +3582,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vivienda',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — DS1 Tramo 1',
@@ -3829,7 +3829,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'pension',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Superintendencia de Pensiones — comisiones',
@@ -3920,7 +3920,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'pension',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Superintendencia de Pensiones — APV',
@@ -4021,7 +4021,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'BCN — Código del Trabajo',
@@ -4098,7 +4098,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'familia',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-11-10',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'BCN — Ley 21.830',
@@ -4180,7 +4180,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'familia',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — Bono Bodas de Oro (IPS)',
@@ -4873,7 +4873,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vehiculos',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-01',
+    lastReviewed: '2026-12-30',
     seoTitle: 'Calculadora TAG y Pasaste sin TAG 2026',
     seoDescription:
       'Calcula tu gasto mensual de TAG por horario (1x, 2x, 3x), el Pago Tardío sin TAG (PTT 2x en pasastesintag.cl) y la multa de 1 UTM por día sin regularizar.',
@@ -5631,7 +5631,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'impuestos',
     featured: false,
     phase: 3,
-    lastReviewed: '2026-07-04',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SII — base imponible de PPM',
@@ -5722,7 +5722,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     noIndex: true,
     featured: false,
     phase: 3,
-    lastReviewed: '2026-07-13',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — Subsidio al agua',
@@ -5804,7 +5804,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     noIndex: true,
     featured: false,
     phase: 3,
-    lastReviewed: '2026-11-18',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Superintendencia de Pensiones — afiliados y cotizantes',
@@ -5941,7 +5941,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     noIndex: true,
     featured: false,
     phase: 3,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'BCN — Ley 21.442',
@@ -6641,7 +6641,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     noIndex: false,
     featured: false,
     phase: 3,
-    lastReviewed: '2026-12-25',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Diario Oficial — Ley 21.866',
@@ -6736,7 +6736,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     noIndex: true,
     featured: false,
     phase: 3,
-    lastReviewed: '2026-07-13',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — PGU',
@@ -6793,7 +6793,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'pension',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-11-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — Beneficio por Años Cotizados (BAC)',
@@ -6908,7 +6908,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'pension',
     featured: true,
     phase: 2,
-    lastReviewed: '2026-11-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Superintendencia de Pensiones — Tasas de descuento (TITRP)',
@@ -7050,7 +7050,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — Aporte Familiar Permanente (IPS)',
@@ -7471,7 +7471,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'SUSESO — Subsidio por incapacidad laboral',
@@ -7711,7 +7711,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-10-08',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'BCN / Ley Chile — Código del Trabajo',
@@ -7844,7 +7844,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-25',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Decreto 273 exento de Hacienda — Diario Oficial (01-10-2026)',
@@ -8074,7 +8074,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'familia',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — Subsidio Familiar (SUF)',
@@ -8164,7 +8164,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'hogar',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — Subsidio Eléctrico',
@@ -8266,7 +8266,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'familia',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — Bono $30.000 por hijo',
@@ -8803,7 +8803,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'educacion',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'BCN Ley Chile — Decreto 67/2018 Mineduc',
@@ -9305,7 +9305,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'ChileAtiende — Asignación por Muerte',
@@ -9386,7 +9386,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'sueldo',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-09-26',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Dirección del Trabajo — Tope imponible AFP y salud',
@@ -10580,7 +10580,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Cuánto vale la hora docente en 2027?',
         answer:
-          'Rigen $19.992 para prebásica, básica y especial, y $21.034 para media, desde el 1 de junio de 2026 (Dirección del Trabajo). La hora docente sube en la misma fecha y porcentaje que los sueldos del sector público, y la nueva ley de reajuste, que el Congreso despachó el 22 de diciembre de 2026, rige cuando salga en el Diario Oficial.',
+          'Rigen $19.992 para prebásica, básica y especial, y $21.034 para media, desde el 1 de junio de 2026 (Dirección del Trabajo). La hora docente sube en la misma fecha y porcentaje que los sueldos del sector público según la Ley 21.866, publicada en el Diario Oficial el 24 de diciembre de 2026.',
       },
       {
         question: '¿Cómo se calcula el sueldo base docente (RBMN)?',
@@ -10624,7 +10624,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'hogar',
     featured: true,
     phase: 3,
-    lastReviewed: '2026-11-30',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'BCN Ley Chile — Código Civil, art. 46',
@@ -10708,7 +10708,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'hogar',
     featured: true,
     phase: 3,
-    lastReviewed: '2026-12-19',
+    lastReviewed: '2026-12-30',
     sources: [
       {
         name: 'Dirección del Trabajo — Límites de la jornada de trabajo',
@@ -11818,7 +11818,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'educacion',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-22',
+    lastReviewed: '2026-12-30',
     seoTitle: 'Qué nota necesito en el examen para aprobar con 4,0',
     seoDescription:
       'Escribe tu promedio de presentación y cuánto vale el examen. Ves la nota que necesitas para el 4,0 u otra meta, y si todavía alcanzas o ya aprobaste.',
@@ -12146,7 +12146,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'beneficios',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-03',
+    lastReviewed: '2026-12-30',
     seoTitle: 'Bono Mujer Trabajadora 2026: tramos y monto',
     seoDescription:
       'Calcula tu Bono al Trabajo de la Mujer (BTM) 2026 por tramo SENCE (A, B o C), anticipo mensual 75% y pago anual. Incluye aviso transición SUE.',

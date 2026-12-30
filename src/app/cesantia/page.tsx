@@ -110,8 +110,8 @@ const TOOLS = [
   },
   {
     href: '/blog/seguro-cesantia-finiquito-2026-afc',
-    title: 'Seguro de Cesantía (AFC) 2026',
-    desc: 'CIC, Fondo Solidario, cotizaciones y vs finiquito.',
+    title: 'Seguro de Cesantía (AFC) 2027',
+    desc: 'CIC, Fondo Solidario, cotizaciones y descuento en finiquito.',
   },
   {
     href: '/blog/como-cobrar-seguro-cesantia-afc-2026',
@@ -125,8 +125,8 @@ const TOOLS = [
   },
   {
     href: '/blog/finiquito-2026-ejemplo-sueldo-minimo',
-    title: 'Finiquito con sueldo mínimo 2026',
-    desc: 'Ejemplos con IMM $553.553: despido vs renuncia.',
+    title: 'Finiquito con sueldo mínimo (ref. 2026)',
+    desc: 'Ejemplos históricos con IMM $553.553: despido vs renuncia.',
   },
   {
     href: '/guias/sueldo-liquido-chile',

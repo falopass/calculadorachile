@@ -896,12 +896,14 @@ ${tablaAnualPensiones2027([...CALENDARIOS_ASEGURADORAS_2027, CALENDARIO_CAPREDEN
   // ============================================
   {
     slug: 'aporte-familiar-permanente-2027-bono-marzo',
-    title: 'Aporte Familiar Permanente 2027: cuánto es el Bono Marzo y cómo se reajusta',
-    seoTitle: 'Aporte Familiar Permanente 2027: monto del Bono Marzo',
+    title: 'Aporte Familiar Permanente 2027: qué es, monto, requisitos y reajuste',
+    seoTitle: 'Aporte Familiar Permanente 2027: monto y requisitos',
+    seoDescription:
+      'Todo sobre el Aporte Familiar Permanente (Bono Marzo) 2027: requisitos al 31 dic 2026, ref. $66.834, ajuste 1 feb y los 3 grupos de pago IPS.',
     description:
-      'El Bono Marzo fue de $66.834 por carga o familia en 2026. El monto de 2027 se fija el 1 de febrero con el IPC de 2026. Revisa requisitos y cómo reclamar.',
+      'Qué es el Aporte Familiar Permanente 2027 (Bono Marzo), requisitos al 31 de diciembre de 2026, referencia $66.834 y reajuste IPC del 1 de febrero.',
     date: '2026-12-08',
-    updatedAt: '2026-12-08',
+    updatedAt: '2026-12-30',
     category: 'beneficios',
     readingTime: 10,
     keywords: [

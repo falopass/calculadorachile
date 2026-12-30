@@ -463,7 +463,7 @@ const articleCatalog: ArticleDraft[] = [
     description:
       'El aguinaldo de Navidad 2026 del sector público es de $74.481 si la remuneración líquida de noviembre es de hasta $1.109.276 y de $39.399 si la supera (Ley 21.866). Requisitos, tope de $3.673.343 y qué hacer si ya te pagaron menos.',
     date: '2026-11-16',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
@@ -477,7 +477,8 @@ const articleCatalog: ArticleDraft[] = [
       'cuándo pagan aguinaldo navidad 2026',
     ],
     relatedCalculators: ['calculadora-aguinaldo', 'calculadora-sueldo-liquido'],
-    content: `<p class="article-lead">Los funcionarios públicos de planta y a contrata tienen derecho a un <strong>aguinaldo de Navidad</strong> que se paga en diciembre. Para 2026 es de <strong>$74.481</strong> si tu remuneración líquida de noviembre fue igual o inferior a <strong>$1.109.276</strong>, y de <strong>$39.399</strong> si la superó. No es imponible ni tributable, y no lo recibe quien tenga remuneraciones brutas permanentes sobre <strong>$3.673.343</strong>.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Registro Navidad 2026 (Ley 21.866):</strong><p>Para el reajuste, bono de vacaciones (enero 2027), escolaridad y aguinaldo de Fiestas Patrias 2027 ($95.899/$66.573), revisa el <a href="/blog/reajuste-sector-publico-2027-bono-termino-conflicto">detalle completo de la Ley 21.866 para 2027</a>.</p></div></aside>
+<p class="article-lead">Los funcionarios públicos de planta y a contrata tienen derecho a un <strong>aguinaldo de Navidad</strong> que se paga en diciembre. Para 2026 es de <strong>$74.481</strong> si tu remuneración líquida de noviembre fue igual o inferior a <strong>$1.109.276</strong>, y de <strong>$39.399</strong> si la superó. No es imponible ni tributable, y no lo recibe quien tenga remuneraciones brutas permanentes sobre <strong>$3.673.343</strong>.</p>
 <p>Son los montos de la <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf" target="_blank" rel="noopener">Ley 21.866</a>, publicada en el Diario Oficial el 24 de diciembre de 2026. Si tu servicio te pagó antes con los anteriores, de $71.206 o $37.666, <a href="#diferencia">te falta una diferencia</a>. La misma ley trae el bono de término de conflicto: revísalo en el artículo sobre el <a href="/blog/reajuste-sector-publico-2027-bono-termino-conflicto">reajuste del sector público 2027</a>.</p>
 <p>Este texto trata del aguinaldo de los trabajadores activos del sector público. El de jubilados y pensionados del IPS es un beneficio distinto, con otros montos y otro procedimiento: lo explicamos en el artículo sobre el <a href="/blog/aguinaldo-navidad-pensionados-2026">aguinaldo de Navidad 2026 para pensionados</a>.</p>
 
@@ -714,10 +715,11 @@ const articleCatalog: ArticleDraft[] = [
   {
     slug: 'gratificacion-fin-de-ano-2026',
     title:
-      'Gratificación de fin de año 2026: cómo se calcula, el tope de 4,75 IMM y qué pasa en diciembre',
+      'Gratificación legal 2027: 25% y tope 4,75 IMM (DT)',
     description:
       'La gratificación legal del artículo 50 del Código del Trabajo es el 25 % de lo devengado en el año con tope de 4,75 ingresos mínimos. Tope 2026 con el IMM de $553.553, anticipos mensuales, reliquidación y ejemplo con sueldo mínimo.',
     date: '2026-11-16',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
@@ -829,6 +831,7 @@ const articleCatalog: ArticleDraft[] = [
     description:
       'El viernes 25 de diciembre de 2026 es feriado irrenunciable para los trabajadores del comercio (Ley 19.973). Excepciones, multas, horario del 24 de diciembre y descanso compensatorio para quienes sí trabajan.',
     date: '2026-11-16',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'feriados-chile-2027',
@@ -846,7 +849,8 @@ const articleCatalog: ArticleDraft[] = [
       'calculadora-sueldo-liquido',
       'calculadora-aguinaldo',
     ],
-    content: `<p class="article-lead">El <strong>viernes 25 de diciembre de 2026</strong> es feriado obligatorio e irrenunciable para los trabajadores dependientes del comercio. Si trabajas en una tienda, un supermercado o un mall, tu empleador no puede pedirte que vayas ese día, ni siquiera ofreciéndote un pago extra. Hay excepciones —restaurantes, cines, bencineras, farmacias de turno, aeropuertos, entre otras— y para esas personas la regla es distinta: descanso compensatorio y, al menos, un 25 de diciembre libre cada dos años con el mismo empleador.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Registro histórico 2026:</strong><p>Para el próximo cierre obligatorio del comercio, revisa el <a href="/blog/feriado-irrenunciable-1-enero-2027">feriado irrenunciable del 1 de enero de 2027</a> y el <a href="/guias/feriados-chile-2027">calendario de feriados 2027</a>.</p></div></aside>
+<p class="article-lead">El <strong>viernes 25 de diciembre de 2026</strong> es feriado obligatorio e irrenunciable para los trabajadores dependientes del comercio. Si trabajas en una tienda, un supermercado o un mall, tu empleador no puede pedirte que vayas ese día, ni siquiera ofreciéndote un pago extra. Hay excepciones —restaurantes, cines, bencineras, farmacias de turno, aeropuertos, entre otras— y para esas personas la regla es distinta: descanso compensatorio y, al menos, un 25 de diciembre libre cada dos años con el mismo empleador.</p>
 <p>Este artículo revisa el texto vigente de la Ley 19.973 y de los artículos 24, 36 y 38 del Código del Trabajo, más las respuestas publicadas por la Dirección del Trabajo (DT). Fecha de corte: 16 de noviembre de 2026. No es una lista de horarios de tiendas: explica qué derechos tienes y qué puedes reclamar.</p>
 
 <h2>Qué dice la ley: el artículo 2 de la Ley 19.973</h2>
@@ -1081,6 +1085,7 @@ const articleCatalog: ArticleDraft[] = [
     description:
       'La Ley 21.791 restableció el feriado bancario: el jueves 31 de diciembre de 2026 las sucursales no atenderán al público. Último día hábil bancario: miércoles 30 de diciembre. Qué pasa con plazos, transferencias y trámites.',
     date: '2026-11-26',
+    updatedAt: '2026-12-30',
     category: 'finanzas',
     readingTime: 8,
     relatedGuia: 'feriados-chile-2027',
@@ -1127,7 +1132,8 @@ const articleCatalog: ArticleDraft[] = [
           'La misma Ley 21.791 dispone que los bancos no atienden presencialmente al público los sábados de cada semana, salvo autorización de la Comisión para el Mercado Financiero (CMF). Si un sábado específico habilita atención, la CMF lo informa.',
       },
     ],
-    content: `<p class="article-lead">El <strong>jueves 31 de diciembre de 2026</strong> ningún banco abrirá sus puertas en Chile. La <a href="https://www.bcn.cl/leychile/navegar?idNorma=1219578" target="_blank" rel="noopener">Ley 21.791</a>, publicada en el Diario Oficial el 17 de diciembre de 2025, restableció el llamado «feriado bancario»: ese día las sucursales no atienden presencialmente al público. El <strong>último día hábil bancario del año es el miércoles 30 de diciembre</strong>, la fecha límite real para cualquier trámite de ventanilla.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Registro histórico 2026:</strong><p>El próximo feriado legal es el <a href="/blog/feriado-irrenunciable-1-enero-2027">1 de enero de 2027 (irrenunciable)</a>. Revisa todos los festivos en el <a href="/guias/feriados-chile-2027">calendario de feriados 2027</a>.</p></div></aside>
+<p class="article-lead">El <strong>jueves 31 de diciembre de 2026</strong> ningún banco abrirá sus puertas en Chile. La <a href="https://www.bcn.cl/leychile/navegar?idNorma=1219578" target="_blank" rel="noopener">Ley 21.791</a>, publicada en el Diario Oficial el 17 de diciembre de 2025, restableció el llamado «feriado bancario»: ese día las sucursales no atienden presencialmente al público. El <strong>último día hábil bancario del año es el miércoles 30 de diciembre</strong>, la fecha límite real para cualquier trámite de ventanilla.</p>
 <p>Este artículo revisa el texto de la Ley 21.791, la Ley General de Bancos que modifica y la información publicada por la Comisión para el Mercado Financiero (CMF). Fecha de corte: 26 de noviembre de 2026. No cubre los horarios comerciales ni el feriado irrenunciable del 1 de enero: aquí solo va la regla bancaria.</p>
 
 <h2>Qué ordena la Ley 21.791</h2>
@@ -1201,11 +1207,11 @@ const articleCatalog: ArticleDraft[] = [
   {
     slug: 'embargos-cae-tgr-2026-cuentas-bienes-raices',
     embedCalculatorId: 'credito-cae',
-    title: 'Embargos por deuda CAE 2026: TGR, cuentas bancarias y bienes raíces (qué se sabe)',
+    title: 'Embargos CAE por TGR en Chile 2027: plazos y defensas',
     description:
       'Cómo la Tesorería cobró deudas CAE morosas en 2026: notificaciones, convenios, embargos de cuentas y bienes raíces, tramos de ingreso y debate legal. Fuentes TGR y guía práctica.',
     date: '2026-07-10',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'educacion',
     readingTime: 14,
     relatedGuia: 'credito-cae-educacion-chile',
@@ -1408,7 +1414,7 @@ const articleCatalog: ArticleDraft[] = [
     description:
       'Cuánto puede dar un finiquito con sueldo base mínimo 2026 de $553.553: despido vs renuncia, gratificación mensual, vacaciones con calendario, descuento AFC y ejemplos auditables.',
     date: '2026-07-10',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 15,
     relatedGuia: 'finiquito-laboral-chile',
@@ -1459,7 +1465,8 @@ const articleCatalog: ArticleDraft[] = [
           'Con $553.553 brutos mensuales estás muy por debajo del tope de 90 UF que limita la base de la indemnización por años de servicio y del aviso previo (Art. 172 CdT). El tope de años (máximo 11 en la regla general) sí puede aplicar si llevas más de 11 años.',
       },
     ],
-    content: `<p>Calcula tu monto con la <a href="/calculadoras/calculadora-finiquito">calculadora de finiquito</a>.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Cálculo histórico 2026:</strong><p>Los ejemplos usan el IMM de mayo–diciembre 2026 ($553.553). Para simular tu término de contrato en 2027 usa la <a href="/calculadoras/calculadora-finiquito">calculadora de finiquito 2027</a>.</p></div></aside>
+<p>Calcula tu monto con la <a href="/calculadoras/calculadora-finiquito">calculadora de finiquito</a>.</p>
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>IMM 2026 + finiquito</strong><p>Desde el <strong>1 de mayo de 2026</strong> el ingreso mínimo mensual para trabajadores de <strong>18 a 65 años</strong> es <strong>$553.553</strong> (Ley <strong>21.830</strong>; ficha de la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60141.html" target="_blank" rel="noopener">Dirección del Trabajo</a>). Los ejemplos distinguen sueldo base, última remuneración para indemnizaciones y pagos pendientes: no son siempre la misma cifra.</p></div></aside>
 
 <p>Si te despidieron o renunciaste ganando el sueldo mínimo, la pregunta suele ser la misma: <em>¿cuánto me tienen que pagar en el finiquito?</em> La respuesta no es un solo número: depende de la <strong>causal</strong>, la <strong>antigüedad</strong>, las <strong>vacaciones</strong> y lo que quede pendiente del mes. Aquí separas piezas legales y ves <strong>ejemplos con $553.553</strong>.</p>
@@ -1587,11 +1594,11 @@ const articleCatalog: ArticleDraft[] = [
   {
     slug: 'seguro-cesantia-finiquito-2026-afc',
     embedCalculatorId: 'seguro-cesantia',
-    title: 'Seguro de Cesantía y finiquito 2026: cuándo pueden descontar AFC de la indemnización',
+    title: 'Finiquito y descuento AFC 2027: cuánto te descuentan',
     description:
       'Qué parte del Seguro de Cesantía puede imputar el empleador al finiquito, cuándo procede el descuento AFC, cómo revisar el certificado y qué ocurre si el despido se declara injustificado.',
     date: '2026-07-10',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 16,
     relatedGuia: 'finiquito-laboral-chile',
@@ -1798,11 +1805,11 @@ const articleCatalog: ArticleDraft[] = [
   {
     slug: 'como-cobrar-seguro-cesantia-afc-2026',
     embedCalculatorId: 'seguro-cesantia',
-    title: 'Cómo cobrar el seguro de cesantía en la AFC 2026: pasos, saldo y fecha de pago',
+    title: 'Cobrar seguro de cesantía AFC 2027: pasos y pagos',
     description:
       'Pide el seguro en AFC desde el día siguiente al término. Si lo pides antes del día 30, el 1.er pago llega el jueves siguiente a ese día. Pasos y saldo.',
     date: '2026-07-10',
-    updatedAt: '2026-10-29',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 17,
     relatedGuia: 'finiquito-laboral-chile',
@@ -1975,11 +1982,11 @@ ${tablaFcsHtml()}
   {
     slug: 'checklist-despues-despido-chile-2026',
     embedCalculatorId: 'finiquito',
-    title: 'Qué hacer si te despiden en Chile: checklist paso a paso 2026',
+    title: 'Qué hacer si te despiden en Chile 2027: checklist y plazos',
     description:
       'Qué hacer paso a paso tras un despido: finiquito, plazos, Seguro de Cesantía, presupuesto y cómo preparar el CV para volver a postular.',
     date: '2026-07-10',
-    updatedAt: '2026-10-29',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'finiquito-laboral-chile',
@@ -2186,7 +2193,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'Si pagaste el permiso de circulación en dos cuotas, la segunda vence el 31 de agosto de 2026. Fechas, qué necesitas y cómo estimar el monto antes de ir a la municipalidad.',
     date: '2026-07-09',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'vehiculos',
     readingTime: 15,
     seoTitle: 'Permiso de circulación 2ª cuota 2026: hasta el 31 de agosto',
@@ -2217,7 +2224,8 @@ ${DESEMPLEO_INE_HTML}
           'La deuda sigue asociada al vehículo y la municipalidad aplicará los reajustes, intereses o recargos legales que correspondan. Circular sin el permiso vigente expone a fiscalización y sanciones. Solicita la liquidación atrasada al municipio; no calcules el recargo con una tasa inventada.',
       },
     ],
-    content: `<p class="article-lead">La cuota de agosto no es simplemente “la otra mitad” del permiso pagado en marzo. La Ley de Rentas Municipales ordena dividir el impuesto en dos cuotas iguales, pero reajusta la segunda por la variación del IPC entre febrero y junio. Además, debe pagarse en la misma municipalidad de la primera cuota.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Proceso 2027:</strong><p>Este artículo documenta la 2ª cuota de 2026. Revisa plazos y cálculo del nuevo año en <a href="/blog/permiso-circulacion-2027-calcular-plazo">Permiso de Circulación 2027</a> y la <a href="/calculadoras/calculadora-permiso-circulacion">calculadora 2027</a>.</p></div></aside>
+<p class="article-lead">La cuota de agosto no es simplemente “la otra mitad” del permiso pagado en marzo. La Ley de Rentas Municipales ordena dividir el impuesto en dos cuotas iguales, pero reajusta la segunda por la variación del IPC entre febrero y junio. Además, debe pagarse en la misma municipalidad de la primera cuota.</p>
 
 <h2>Quién debe pagar durante agosto de 2026</h2>
 <p>La segunda cuota corresponde a propietarios de automóviles particulares, motocicletas, station wagons y los demás vehículos comprendidos en el período ordinario que venció el 31 de marzo, cuando eligieron fraccionar el impuesto anual.</p>
@@ -2286,7 +2294,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'En qué mes te toca la revisión técnica según el último dígito de la patente, qué dígitos faltan en 2026, si hay prórrogas y cómo sigue el calendario en 2027.',
     date: '2026-07-10',
-    updatedAt: '2026-11-19',
+    updatedAt: '2026-12-30',
     category: 'vehiculos',
     readingTime: 15,
     seoTitle: 'Revisión técnica 2026: calendario por patente y requisitos',
@@ -2343,7 +2351,8 @@ ${DESEMPLEO_INE_HTML}
           '15 días corridos para volver a la planta con las fallas corregidas y pagar una tarifa rebajada, según ChileAtiende. Ese plazo no te permite circular con la revisión vencida.',
       },
     ],
-    content: `<p>La revisión técnica anual se hace en el mes que corresponde al <strong>último dígito de la patente</strong>: 9 en enero, 0 en febrero, 1 en abril, 2 en mayo, 3 en junio, 4 en julio, 5 en agosto, 6 en septiembre, 7 en octubre y 8 en noviembre. Marzo y diciembre no tienen dígito asignado. <strong>Al 19 de noviembre de 2026 les queda noviembre a las patentes terminadas en 8</strong>; las del 7 ya pasaron su mes (octubre), y la revisión se puede hacer también en el mes anterior al que corresponde sin que cambie su vigencia (<a href="https://www.bcn.cl/leychile/navegar?idNorma=10183" target="_blank" rel="noopener">Decreto Supremo 156, art. 7</a>). <strong>No hay prórrogas vigentes</strong>: la última, del Decreto 129 del MTT para Coquimbo y la provincia del Huasco, venció el 30 de septiembre de 2026.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>¿Buscas el calendario 2027?</strong><p>Esta página conserva el registro 2026. Revisa el <a href="/blog/revision-tecnica-chile-2027-calendario-patente">calendario de revisión técnica 2027 por dígito de patente</a>.</p></div></aside>
+<p>La revisión técnica anual se hace en el mes que corresponde al <strong>último dígito de la patente</strong>: 9 en enero, 0 en febrero, 1 en abril, 2 en mayo, 3 en junio, 4 en julio, 5 en agosto, 6 en septiembre, 7 en octubre y 8 en noviembre. Marzo y diciembre no tienen dígito asignado. <strong>Al 19 de noviembre de 2026 les queda noviembre a las patentes terminadas en 8</strong>; las del 7 ya pasaron su mes (octubre), y la revisión se puede hacer también en el mes anterior al que corresponde sin que cambie su vigencia (<a href="https://www.bcn.cl/leychile/navegar?idNorma=10183" target="_blank" rel="noopener">Decreto Supremo 156, art. 7</a>). <strong>No hay prórrogas vigentes</strong>: la última, del Decreto 129 del MTT para Coquimbo y la provincia del Huasco, venció el 30 de septiembre de 2026.</p>
 
 <h2>Calendario de revisión técnica 2027 por patente</h2>
 <p>El calendario por dígito no se fija cada año: es una regla permanente del artículo 7 del Decreto Supremo 156. Mientras el MTT no la modifique (puede hacerlo “cuando las circunstancias así lo hagan aconsejable”, dice el mismo artículo), en 2027 se repite el mismo orden: 9 en enero, 0 en febrero, 1 en abril, 2 en mayo, 3 en junio, 4 en julio, 5 en agosto, 6 en septiembre, 7 en octubre y 8 en noviembre, con marzo y diciembre sin dígito. El detalle mes a mes de 2027 está en el <a href="/blog/revision-tecnica-chile-2027-calendario-patente">calendario de revisión técnica 2027</a>.</p>
@@ -2466,11 +2475,11 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'cotizacion-empleador-3-5-agosto-2026-costo-pyme',
     embedCalculatorId: 'costo-empleado-pyme',
-    title: 'Cotización del empleador 3,5% desde agosto 2026: costo PYME sin duplicar el SIS',
+    title: 'Aporte empleador 3,5% a 4,25% en ago 2027 (Ley 21.735)',
     description:
       'Desde las remuneraciones de agosto de 2026 el aporte previsional total del empleador es 3,5% e incluye el SIS. Compara julio y agosto, calcula el costo real y evita contabilizar dos veces el seguro.',
     date: '2026-07-13',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 13,
     relatedGuia: 'sueldo-liquido-chile',
@@ -2658,7 +2667,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'Montos oficiales del aguinaldo de Fiestas Patrias 2026: pensionados IPS ($25.280 + cargas) y funcionarios del sector público ($91.682 / $63.645). Fechas de corte, ejemplos y diferencias con la gratificación.',
     date: '2026-07-10',
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-30',
     category: 'beneficios',
     readingTime: 14,
     relatedGuia: 'familia-pension-alimenticia-chile',
@@ -2718,7 +2727,8 @@ ${DESEMPLEO_INE_HTML}
           'ChileAtiende indica expresamente que este dinero no tiene descuentos, no se considera para impuestos (no es tributable) y no es imponible para cotizaciones previsionales ni de salud.',
       },
     ],
-    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Dos beneficios distintos en septiembre</strong><p>En Chile el “aguinaldo de Fiestas Patrias” no es un solo monto nacional. Hay al menos dos regímenes que la gente confunde: (1) <strong>pensionados y pensionadas</strong> cubiertos por la ficha del <strong>IPS / ChileAtiende</strong>, y (2) <strong>trabajadoras y trabajadores del sector público</strong> bajo la <strong>Ley 21.806</strong> de reajuste. Los montos, el corte de derecho y quién paga son diferentes. Este artículo separa ambos casos con cifras 2026 y fuentes oficiales.</p></div></aside>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Montos 2027 ya fijados para el sector público:</strong><p>Esta página conserva el registro de 2026. La <a href="/blog/reajuste-sector-publico-2027-bono-termino-conflicto">Ley 21.866 ya fijó el aguinaldo de Fiestas Patrias 2027 del sector público</a> en $95.899 y $66.573 (pensionados IPS pendiente de decreto 2027).</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Dos beneficios distintos en septiembre</strong><p>En Chile el “aguinaldo de Fiestas Patrias” no es un solo monto nacional. Hay al menos dos regímenes que la gente confunde: (1) <strong>pensionados y pensionadas</strong> cubiertos por la ficha del <strong>IPS / ChileAtiende</strong>, y (2) <strong>trabajadoras y trabajadores del sector público</strong> bajo la <strong>Ley 21.806</strong> de reajuste. Los montos, el corte de derecho y quién paga son diferentes. Este artículo separa ambos casos con cifras 2026 y fuentes oficiales.</p></div></aside>
 
 <p>Cada año, entre <strong>fines de agosto y mediados de septiembre</strong>, suben las búsquedas por <em>aguinaldo fiestas patrias 2026</em>, <em>cuánto pagan</em> y <em>cuándo cae</em>. El pico de interés suele concentrarse en la ventana del <strong>10 al 18 de septiembre</strong>, cuando ya se espera ver el abono en la liquidación de pensión o en el sueldo. Publicar y indexar con antelación ayuda a responder esas preguntas con fuentes, no con rumores de redes.</p>
 
@@ -2925,11 +2935,11 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'horas-extra-jornada-42-horas-chile-2026',
     embedCalculatorId: 'horas-extra',
-    title: 'Ley 40 y 42 horas en Chile: normativa de horas extra, topes y pacto (2026)',
+    title: 'Horas extra con jornada 42 horas (vigente en 2027)',
     description:
       'Normativa vigente de la Ley 21.561 (44, 42 y 40 horas): qué cuenta como hora extraordinaria, tope diario de 2 horas, pacto escrito, compensación por feriado y base legal de la DT.',
     date: '2026-07-11',
-    updatedAt: '2026-12-03',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 11,
     relatedGuia: 'sueldo-liquido-chile',
@@ -3130,7 +3140,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'Desde el 1 de mayo de 2026 el ingreso mínimo mensual es $553.553 bruto ($448.101–$453.581 líquido con Fonasa e indefinido, Ley 21.830). Valor día, valor hora y descuentos.',
     date: '2026-07-11',
-    updatedAt: '2026-12-03',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 14,
     relatedGuia: 'sueldo-liquido-chile',
@@ -3201,7 +3211,8 @@ ${DESEMPLEO_INE_HTML}
           'Como regla general, no. La Dirección del Trabajo señala que la gratificación legal o convencional pagada mensualmente no puede usarse para enterar el sueldo base mínimo. Hay una excepción acotada para contratos de 30 días o menos y ciertas prórrogas que no exceden 60 días.',
       },
     ],
-    content: `${SUELDO_MINIMO_RESPUESTA_DIRECTA}
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>¿Buscas el sueldo mínimo 2027?</strong><p>Este artículo conserva el cálculo histórico de mayo–diciembre de 2026 ($553.553). Revisa el <a href="/blog/sueldo-minimo-2027-reajuste-simular-liquido">reajuste del sueldo mínimo 2027 y cómo simular el líquido</a>.</p></div></aside>
+${SUELDO_MINIMO_RESPUESTA_DIRECTA}
 
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Valor vigente con efecto retroactivo</strong><p>El ingreso mínimo mensual es <strong>${formatCLP(INGRESO_MINIMO.mensual)}</strong> desde el <strong>1 de mayo de 2026</strong> para trabajadores mayores de 18 y hasta 65 años, aunque la Ley 21.830 fue publicada el 22 de junio. Si mayo o junio se pagaron con el mínimo anterior, corresponde reliquidar las diferencias y regularizar las cotizaciones asociadas.</p></div></aside>
 
@@ -3410,11 +3421,11 @@ ${DESEMPLEO_INE_HTML}
   },
   {
     slug: 'como-calcular-finiquito-chile',
-    title: 'Cómo calcular tu finiquito en Chile 2026 paso a paso',
+    title: 'Cómo calcular tu finiquito en Chile 2027 paso a paso',
     description:
       'Guía paso a paso para calcular tu finiquito: indemnización, vacaciones proporcionales y gratificación. Con ejemplos en CLP y bases legales.',
     date: '2026-03-30',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 16,
     relatedGuia: 'finiquito-laboral-chile',
@@ -3507,11 +3518,11 @@ ${DESEMPLEO_INE_HTML}
   },
   {
     slug: 'guia-iva-chile-2026',
-    title: 'Guía del IVA en Chile 2026: cómo calcularlo correctamente',
+    title: 'Guía del IVA 19% en Chile 2027: neto, bruto y F29',
     description:
       'Guía completa sobre el IVA en Chile: qué es, cómo se calcula, quién lo paga, exenciones y cuándo aplica el 19%. Con ejemplos prácticos en CLP.',
     date: '2026-03-30',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'impuestos',
     readingTime: 14,
     relatedGuia: 'iva-boleta-honorarios-chile',
@@ -3778,11 +3789,11 @@ ${DESEMPLEO_INE_HTML}
   },
   {
     slug: 'guia-horas-extra-chile',
-    title: 'Guía completa de horas extra en Chile 2026',
+    title: 'Guía de horas extra en Chile 2027: fórmula DT y topes',
     description:
       'Todo sobre horas extraordinarias en Chile: recargo 50%, tope máximo, cómo calcular el valor hora extra y qué dice el Código del Trabajo.',
     date: '2026-03-30',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 15,
     relatedGuia: 'sueldo-liquido-chile',
@@ -3862,14 +3873,14 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'reajuste-arriendo-uf-2026',
     embedCalculatorId: 'reajuste-arriendo',
-    title: 'Reajuste de arriendo por UF e IPC en Chile 2026',
+    title: 'Reajuste de arriendo por UF e IPC 2027: guía legal',
     seoTitle: 'Reajuste de Arriendo por UF 2026: cómo calcularlo en Chile',
     seoDescription:
       'Aprende cómo calcular el reajuste de arriendo por UF o IPC en Chile, con ejemplo paso a paso, conversión a pesos y calculadora.',
     description:
       'Todo sobre el reajuste de arriendo: cuánto puede subir, UF vs IPC, qué dice tu contrato y cuándo puedes negociar.',
     date: '2026-03-30',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'vivienda',
     readingTime: 13,
     relatedGuia: 'comprar-vivienda-chile',
@@ -3969,11 +3980,11 @@ ${DESEMPLEO_INE_HTML}
   },
   {
     slug: 'vacaciones-proporcionales-guia',
-    title: 'Guía de vacaciones proporcionales en Chile 2026',
+    title: 'Guía de vacaciones proporcionales en Chile 2027 (DT)',
     description:
       'Cómo calcular tus vacaciones proporcionales al finiquito: días que te corresponden, valor por día y pago en el finiquito.',
     date: '2026-03-30',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 14,
     relatedGuia: 'finiquito-laboral-chile',
@@ -4060,14 +4071,14 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'subsidios-minvu-2026-guia',
     embedCalculatorId: 'subsidio-habitacional',
-    title: 'Subsidios MINVU 2026: DS49, DS1, DS19 y arriendo',
+    title: 'Subsidios MINVU 2027: DS49, DS1, DS19 y arriendo',
     seoTitle: 'Subsidios MINVU 2026: DS49, DS1, DS19 y fechas',
     seoDescription:
       'Estado y requisitos de los subsidios MINVU 2026: DS49, DS1, DS19 y DS52, con ahorros, RSH, fechas oficiales y errores que pueden dejarte fuera.',
     description:
       'Qué subsidio habitacional corresponde en 2026, cómo cambian el ahorro, RSH y financiamiento entre DS49, DS1, DS19 y el subsidio de arriendo DS52.',
     date: '2026-05-16',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'vivienda',
     readingTime: 18,
     relatedGuia: 'comprar-vivienda-chile',
@@ -4221,11 +4232,11 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'cambio-afp-2026-como-hacerlo',
     embedCalculatorId: 'comparador-afp',
-    title: 'Cómo cambiarse de AFP en Chile 2026: pasos y plazos',
+    title: 'Cómo cambiarse de AFP en Chile 2027: pasos y plazos',
     description:
       'Pide el cambio en la AFP de destino, revisa cuándo se traspasan tus fondos y qué verificar en tu primera liquidación. El trámite es gratis.',
     date: '2026-11-18',
-    updatedAt: '2026-11-18',
+    updatedAt: '2026-12-30',
     category: 'previsional',
     readingTime: 9,
     relatedGuia: 'afp-pension-chile',
@@ -4317,14 +4328,14 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'comparativa-comisiones-afp-2026',
     embedCalculatorId: 'comparador-afp',
-    title: 'Comparativa de comisiones AFP 2026: cuál te conviene',
+    title: 'Comisiones AFP 2027 en Chile: tabla de las 7 AFP',
     seoTitle: 'Comisiones AFP 2026 Chile: la más barata y la más cara',
     seoDescription:
       'Compara las comisiones AFP 2026 en Chile. Revisa cuál AFP cobra menos, cuál cobra más y cuánto impacta en tu sueldo líquido.',
     description:
       'Análisis de las 7 AFP en 2026: comisión, rentabilidad histórica y SIS. Cuánto ahorras al año cambiándote de AFP cara a la más barata.',
     date: '2026-05-16',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'previsional',
     readingTime: 15,
     relatedGuia: 'afp-mas-barata-comisiones-chile',
@@ -4540,11 +4551,11 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'cae-renegociacion-condonacion-2026',
     embedCalculatorId: 'credito-cae',
-    title: 'CAE en 2026: rebajar cuota, suspender y regularizar mora',
+    title: 'CAE 2027: cuota, suspensión por cesantía y rebaja 10%',
     description:
       'Qué hacer con el CAE según estés al día, con cuota alta, cesante, moroso o en TGR: rebaja al 10%, suspensión, reprogramación y estado del FES.',
     date: '2026-05-16',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'educacion',
     readingTime: 18,
     relatedGuia: 'credito-cae-educacion-chile',
@@ -4656,7 +4667,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'Qué es el tope imponible AFP/salud (90 UF en 2026), cómo se ajusta cada año y por qué reduce las cotizaciones efectivas para sueldos altos.',
     date: '2026-05-16',
-    updatedAt: '2026-07-13',
+    updatedAt: '2026-12-30',
     category: 'previsional',
     readingTime: 15,
     relatedGuia: 'sueldo-liquido-chile',
@@ -4699,7 +4710,8 @@ ${DESEMPLEO_INE_HTML}
           'Sí, pero su cálculo anual no debe reducirse siempre a dividir por doce. En Operación Renta se considera generalmente 80% de los honorarios brutos del año anterior, topes anuales y cobertura total o parcial. Deben usarse las instrucciones del año tributario correspondiente.',
       },
     ],
-    content: `<p class="article-lead">El tope imponible no limita tu sueldo ni el impuesto a la renta. Limita la base sobre la que se calculan determinadas cotizaciones. En 2026 existen al menos dos máximos relevantes: 90 UF para pensión, salud y accidentes del trabajo, y 135,2 UF para Seguro de Cesantía. Confundirlos produce liquidaciones incorrectas en remuneraciones altas.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Referencia 2027:</strong><p>Este artículo conserva el historial 2026 (90 UF AFP/salud y 135,2 UF AFC). Simula el monto en pesos con la <a href="/calculadoras/calculadora-tope-imponible-90-uf">calculadora de tope imponible 2027</a> (pendiente resolución SP ene–feb 2027).</p></div></aside>
+<p class="article-lead">El tope imponible no limita tu sueldo ni el impuesto a la renta. Limita la base sobre la que se calculan determinadas cotizaciones. En 2026 existen al menos dos máximos relevantes: 90 UF para pensión, salud y accidentes del trabajo, y 135,2 UF para Seguro de Cesantía. Confundirlos produce liquidaciones incorrectas en remuneraciones altas.</p>
 
 <h2>Qué significa “tope imponible”</h2>
 <p>La remuneración imponible reúne los pagos afectos a cotizaciones: sueldo, gratificación, comisiones, horas extra y bonos remuneracionales, entre otros. El tope es la cantidad máxima de esa base que se utiliza para una cotización específica. La parte que excede sigue siendo remuneración y puede pagar impuesto; simplemente queda fuera de ciertas cotizaciones obligatorias.</p>
@@ -4772,7 +4784,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'Revisa los resultados del Subsidio Eléctrico 2026, los montos según integrantes del hogar, las seis cuotas del descuento y qué hacer si no apareces como beneficiario.',
     date: '2026-08-12',
-    updatedAt: '2026-08-12',
+    updatedAt: '2026-12-30',
     category: 'hogar',
     readingTime: 15,
     seoTitle: 'Subsidio Eléctrico 2026: resultados y descuento',
@@ -4829,7 +4841,8 @@ ${DESEMPLEO_INE_HTML}
         url: 'https://resultados.energia.gob.cl/',
       },
     ],
-    content: `<p class="article-lead">La quinta convocatoria del Subsidio Eléctrico 2026 ya cerró su etapa de postulación y entra en la fase que más dudas genera: cómo revisar el resultado, cuánto se descontará en la cuenta y qué hacer si el hogar no aparece seleccionado. El beneficio cubre el consumo de electricidad del segundo semestre, pero el monto informado por hogar no es una transferencia que se deba cobrar aparte ni una rebaja indefinida.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Actualización 2027:</strong><p>Este registro corresponde a la 5ª convocatoria de 2026. Revisa el estado, fechas de resultados (1 de marzo de 2027) y montos de la <a href="/bonos-2027/subsidio-electrico-2027">6ª convocatoria del Subsidio Eléctrico 2027</a>.</p></div></aside>
+<p class="article-lead">La quinta convocatoria del Subsidio Eléctrico 2026 ya cerró su etapa de postulación y entra en la fase que más dudas genera: cómo revisar el resultado, cuánto se descontará en la cuenta y qué hacer si el hogar no aparece seleccionado. El beneficio cubre el consumo de electricidad del segundo semestre, pero el monto informado por hogar no es una transferencia que se deba cobrar aparte ni una rebaja indefinida.</p>
 
 <p>Esta actualización toma como fecha de corte el <strong>12 de agosto de 2026</strong>. La ficha de ChileAtiende indica que los resultados se pueden revisar desde la segunda semana de agosto y que el descuento correspondiente a julio, agosto, septiembre, octubre, noviembre y diciembre se distribuye en seis cuotas a partir de septiembre. El resultado individual debe consultarse en el portal oficial: una tabla general no confirma que un hogar específico haya sido beneficiado.</p>
 
@@ -4899,11 +4912,11 @@ ${DESEMPLEO_INE_HTML}
   {
     slug: 'bono-trabajo-mujer-sej-pago-anual-2026-sue',
     embedCalculatorId: 'sueldo-liquido',
-    title: 'BTM y SEJ 2026: pago anual de agosto y transición al SUE',
+    title: 'BTM y SEJ: pago anual y transición al SUE en 2027',
     description:
       'Qué revisan las beneficiarias del Bono al Trabajo de la Mujer y del Subsidio al Empleo Joven en el pago anual 2026, y cómo se relaciona con el nuevo SUE.',
     date: '2026-08-12',
-    updatedAt: '2026-08-12',
+    updatedAt: '2026-12-30',
     category: 'beneficios',
     readingTime: 16,
     seoTitle: 'BTM y SEJ 2026: pago anual de agosto y transición al SUE',
@@ -4968,7 +4981,8 @@ ${DESEMPLEO_INE_HTML}
         url: 'https://sence.gob.cl/personas/noticias/aprueban-ley-que-crea-subsidio-unificado-al-empleo-con-foco-en-formalidad-y-proteccion-laboral',
       },
     ],
-    content: `<p class="article-lead">El pago anual de agosto de 2026 del Bono al Trabajo de la Mujer (BTM) y del Subsidio al Empleo Joven (SEJ) corresponde a la liquidación de las rentas del año 2025. No es un bono nuevo de monto idéntico para todas las personas y tampoco debe confundirse con el Subsidio Unificado al Empleo (SUE), que fue creado por la Ley 21.808 y tiene una implementación posterior.</p>
+    content: `<aside class="callout callout--legal"><span class="callout__icon" aria-hidden="true">§</span><div class="callout__body"><strong>Subsidio Unificado al Empleo (vigente desde el 1 de octubre de 2026):</strong><p>El nuevo Subsidio Unificado al Empleo reemplazó al BTM, SEJ y SPT (pagos en enero de 2027 a quienes postularon en noviembre; hasta 10% de renta bruta con tope $529.000). Simula tu aporte en la <a href="/calculadoras/calculadora-subsidio-unificado-empleo">calculadora SUE 2027</a>.</p></div></aside>
+<p class="article-lead">El pago anual de agosto de 2026 del Bono al Trabajo de la Mujer (BTM) y del Subsidio al Empleo Joven (SEJ) corresponde a la liquidación de las rentas del año 2025. No es un bono nuevo de monto idéntico para todas las personas y tampoco debe confundirse con el Subsidio Unificado al Empleo (SUE), que fue creado por la Ley 21.808 y tiene una implementación posterior.</p>
 
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">!</span><div class="callout__body"><strong>La fecha y el beneficio importan</strong><p>El pago anual de agosto revisa el período anterior de BTM o SEJ. La transición al SUE no transforma automáticamente ese pago en SUE ni permite asumir un monto fijo. Revisa primero el beneficio que tienes aprobado, el período liquidado y el estado que aparece en la plataforma oficial.</p></div></aside>
 
@@ -5050,7 +5064,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'Qué cambia en septiembre de 2026 para la PGU: quiénes de 75 años o más acceden al monto máximo, cuánto es, cuándo se aplica y qué casos deben consultarse.',
     date: '2026-08-12',
-    updatedAt: '2026-08-12',
+    updatedAt: '2026-12-30',
     category: 'previsional',
     readingTime: 15,
     seoTitle: 'PGU septiembre 2026: aumento para personas de 75 años o más',
@@ -5111,7 +5125,8 @@ ${DESEMPLEO_INE_HTML}
         url: 'https://www.chileatiende.gob.cl/fichas/102077-pension-garantizada-universal-pgu',
       },
     ],
-    content: `<p class="article-lead">En septiembre de 2026 cambia el tramo de edad que accede al monto máximo de la Pensión Garantizada Universal (PGU). Las personas que tienen derecho al beneficio y que al 30 de septiembre cumplen o ya cumplieron 75 años pasan al máximo vigente de <strong>$250.275 mensuales</strong>. La edad importa, pero no convierte por sí sola a una persona en beneficiaria: primero debe existir derecho a PGU.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Próximo aumento (septiembre 2027):</strong><p>En septiembre de 2027 el monto máximo de la PGU se extiende a todos los mayores de 65 años (Ley 21.735). Revisa el detalle en <a href="/bonos-2027/pgu-2027">PGU 2027</a> y la <a href="/calculadoras/calculadora-pgu">calculadora PGU 2027</a>.</p></div></aside>
+<p class="article-lead">En septiembre de 2026 cambia el tramo de edad que accede al monto máximo de la Pensión Garantizada Universal (PGU). Las personas que tienen derecho al beneficio y que al 30 de septiembre cumplen o ya cumplieron 75 años pasan al máximo vigente de <strong>$250.275 mensuales</strong>. La edad importa, pero no convierte por sí sola a una persona en beneficiaria: primero debe existir derecho a PGU.</p>
 
 <p>Esta guía tiene fecha de corte <strong>12 de agosto de 2026</strong> y separa tres situaciones que suelen mezclarse: la persona que ya recibe PGU, la que cumple 75 años después de septiembre y la que pertenece a un nuevo grupo que debe solicitar el beneficio. El dato relevante no es solo “tener 75”, sino saber si la persona ya tiene PGU, qué fecha de nacimiento registra el IPS y si cumple los requisitos generales del beneficio.</p>
 
@@ -5188,7 +5203,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'Montos vigentes de la Asignación Familiar 2026, cómo leer los tramos de ingreso, quién paga el beneficio y qué revisar antes de reclamar por una carga.',
     date: '2026-08-12',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-12-30',
     category: 'familia',
     readingTime: 15,
     seoTitle: 'Asignación Familiar 2026: tramos, montos y pago por carga',
@@ -5261,7 +5276,8 @@ ${DESEMPLEO_INE_HTML}
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=30355',
       },
     ],
-    content: `<p class="article-lead">La Asignación Familiar 2026 no es un monto único para todos los hogares. Se paga por cada causante reconocido y cambia según el tramo de ingreso de la persona beneficiaria. Los valores publicados por ChileAtiende son <strong>$22.601, $13.870 o $4.382</strong> por carga; sobre el último umbral no corresponde pago monetario, aunque la acreditación de la carga puede seguir siendo relevante para otros beneficios.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Actualización 2027:</strong><p>Estos valores corresponden a mayo–diciembre de 2026. Simula tu tramo con la <a href="/calculadoras/calculadora-asignacion-familiar">calculadora de Asignación Familiar 2027</a> (se actualizará tras el decreto de la Ley 21.830).</p></div></aside>
+<p class="article-lead">La Asignación Familiar 2026 no es un monto único para todos los hogares. Se paga por cada causante reconocido y cambia según el tramo de ingreso de la persona beneficiaria. Los valores publicados por ChileAtiende son <strong>$22.601, $13.870 o $4.382</strong> por carga; sobre el último umbral no corresponde pago monetario, aunque la acreditación de la carga puede seguir siendo relevante para otros beneficios.</p>
 <p>El 1 de enero de 2027 los tramos de ingreso se reajustan en la misma proporción que el ingreso mínimo mensual, según el artículo 6 de la Ley 21.830. Los valores exactos de 2027 salen en un decreto, a más tardar el 15 de enero de 2027. Mientras tanto, los montos de esta guía son los vigentes desde el 1 de mayo de 2026.</p>
 
 <p>Esta guía fue revisada el <strong>10 de noviembre de 2026</strong> con la ficha vigente de ChileAtiende y la normativa de la Superintendencia de Seguridad Social (SUSESO). Antes de calcular un total, hay que resolver cuatro preguntas: quién es la persona beneficiaria, cuántas cargas están acreditadas, qué tramo de ingreso se aplica y por qué vía se paga. Si falta una de esas piezas, multiplicar “monto por hijos” puede producir una expectativa equivocada.</p>
@@ -5343,7 +5359,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'El 30 de noviembre de 2026 vence la cuarta cuota del impuesto territorial. Cuánto pagas según avalúo fiscal con las reglas del 2º semestre 2026, cómo verificar tu aviso en el SII y dónde pagar.',
     date: '2026-09-23',
-    updatedAt: '2026-09-23',
+    updatedAt: '2026-12-30',
     category: 'vivienda',
     readingTime: 13,
     relatedGuia: 'hogar-servicios-basicos-chile',
@@ -5384,7 +5400,8 @@ ${DESEMPLEO_INE_HTML}
           'El atraso genera reajustes e intereses según el Código Tributario. El monto actualizado se consulta en TGR. Las deudas de contribuciones pueden regularizarse con un convenio de pago de hasta 24 cuotas mensuales.',
       },
     ],
-    content: `<p>Calcula tu cuota con la <a href="/calculadoras/calculadora-contribuciones">calculadora de contribuciones</a>.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Registro histórico 2026:</strong><p>Para el año 2027, estima tu cuota con la <a href="/calculadoras/calculadora-contribuciones">calculadora de contribuciones 2027</a>.</p></div></aside>
+<p>Calcula tu cuota con la <a href="/calculadoras/calculadora-contribuciones">calculadora de contribuciones</a>.</p>
 <p>El <strong>lunes 30 de noviembre de 2026</strong> vence la cuarta y última cuota del impuesto territorial del año. La tercera cuota venció el 30 de septiembre. Si el aviso de pago no llegó por correo —algo frecuente—, la obligación existe igual: el propietario debe consultar su giro en el sitio de Tesorería General de la República (TGR) o del SII y pagar en la fecha.</p>
 <p>Este artículo explica cuánto corresponde pagar con las reglas vigentes del segundo semestre de 2026, cómo verificar tu avalúo y tu aviso, y qué opciones hay si el pago ya está atrasado. Fecha de corte: 23 de septiembre de 2026.</p>
 
@@ -5475,7 +5492,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'El aguinaldo de Navidad 2026 para pensionados es de $29.055, más $16.415 por cada carga familiar acreditada al 30 de noviembre (Ley 21.806). Quiénes lo reciben, cuándo se paga y ejemplos.',
     date: '2026-09-23',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-30',
     category: 'beneficios',
     readingTime: 13,
     relatedGuia: 'familia-pension-alimenticia-chile',
@@ -5518,7 +5535,8 @@ ${DESEMPLEO_INE_HTML}
           'No. La Ley 21.806 establece que el aguinaldo no es imponible ni tributable y no tiene descuentos. Quien lo reciba maliciosamente sin derecho debe devolver el quíntuplo del monto.',
       },
     ],
-    content: `<p>Con diciembre llega el segundo aguinaldo del año para los pensionados de los regímenes previsionales cubiertos por ley. Para <strong>Navidad 2026</strong>, el artículo 5 de la <strong>Ley 21.806</strong> —la ley de reajuste del sector público publicada en el Diario Oficial el 5 de febrero de 2026— fija un monto base de <strong>$29.055</strong>, que se incrementa en <strong>$16.415</strong> por cada persona acreditada como causante de asignación familiar o maternal al <strong>30 de noviembre de 2026</strong>.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Registro histórico Navidad 2026:</strong><p>Para consultar beneficios y pagos vigentes de pensionados en 2027, visita <a href="/bonos-2027">Bonos 2027</a> y la <a href="/calculadoras/calculadora-aguinaldo">calculadora de aguinaldo 2027</a>.</p></div></aside>
+<p>Con diciembre llega el segundo aguinaldo del año para los pensionados de los regímenes previsionales cubiertos por ley. Para <strong>Navidad 2026</strong>, el artículo 5 de la <strong>Ley 21.806</strong> —la ley de reajuste del sector público publicada en el Diario Oficial el 5 de febrero de 2026— fija un monto base de <strong>$29.055</strong>, que se incrementa en <strong>$16.415</strong> por cada persona acreditada como causante de asignación familiar o maternal al <strong>30 de noviembre de 2026</strong>.</p>
 <p>Este artículo ordena quiénes lo reciben, cómo se calcula con cargas, qué diferencias hay con el aguinaldo del sector público y qué pasa en el sector privado. Montos revisados el 25 de diciembre de 2026.</p>
 <p>El aguinaldo del sector público es otro beneficio: la Ley 21.866, publicada el 24 de diciembre, lo fija en $74.481 o $39.399. El bono de vacaciones del sector público también es distinto y tiene otra anualidad.</p>
 
@@ -5758,7 +5776,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'El Cupón de Gas Licuado de $27.000 vence el 30 de septiembre de 2026 y el saldo no usado se pierde. Cómo pagarlo con CuentaRUT, RutPay o BancoEstado en distribuidores adheridos.',
     date: '2026-09-26',
-    updatedAt: '2026-09-26',
+    updatedAt: '2026-12-30',
     category: 'hogar',
     readingTime: 4,
     relatedGuia: 'hogar-servicios-basicos-chile',
@@ -5802,7 +5820,8 @@ ${DESEMPLEO_INE_HTML}
         url: 'https://www.chileatiende.gob.cl/fichas/143529-cupon-de-gas-licuado',
       },
     ],
-    content: `<p class="article-lead">El <strong>Cupón de Gas Licuado</strong> —el apoyo único de <strong>$27.000</strong> del Plan Chile Sale Adelante— tiene fecha de vencimiento: el <strong>30 de septiembre de 2026</strong> el saldo que no se haya utilizado caduca y no podrá usarse después. Si lo activaste entre mayo y junio y aún te queda saldo, quedan pocos días para usarlo en un distribuidor adherido.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Beneficio finalizado (2026):</strong><p>El Cupón de Gas Licuado venció el 30 de septiembre de 2026. Revisa los apoyos vigentes en <a href="/bonos-2027">Bonos 2027</a> y el <a href="/bonos-2027/subsidio-electrico-2027">Subsidio Eléctrico 2027</a>.</p></div></aside>
+<p class="article-lead">El <strong>Cupón de Gas Licuado</strong> —el apoyo único de <strong>$27.000</strong> del Plan Chile Sale Adelante— tiene fecha de vencimiento: el <strong>30 de septiembre de 2026</strong> el saldo que no se haya utilizado caduca y no podrá usarse después. Si lo activaste entre mayo y junio y aún te queda saldo, quedan pocos días para usarlo en un distribuidor adherido.</p>
 
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>El saldo no utilizado se pierde</strong><p>El cupón sirve exclusivamente para comprar gas licuado, es intransferible y no se puede canjear por dinero. Lo que no uses hasta el 30 de septiembre de 2026 vence sin reposición.</p></div></aside>
 
@@ -6088,7 +6107,7 @@ ${DESEMPLEO_INE_HTML}
     ],
     content: `<p class="article-lead">La <strong>Ley 21.840</strong>, publicada el 4 de septiembre de 2026, creó un bono de <strong>$30.000 por cada niño o niña</strong> beneficiario. Es un apoyo <strong>automático y por una sola vez</strong>: no se postula —el IPS lo otorga a quienes cumplen los requisitos a la fecha de corte— y lo único que hay que hacer es consultar si te corresponde y cobrarlo dentro del plazo.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>¿Buscas el nuevo bono de $50.000 o $100.000?</strong><p>Es otro beneficio, aprobado por el Congreso el 22 de diciembre de 2026. Revisa quién lo recibe y calcula tu monto en la página del <a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez 2027</a>.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>¿Buscas el nuevo bono de $50.000 o $100.000?</strong><p>Es otro beneficio, creado por la Ley 21.866 (artículo 104), publicada en el Diario Oficial el 24 de diciembre de 2026. Revisa quién lo recibe y calcula tu monto en la página del <a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez 2027</a>.</p></div></aside>
 <aside class="callout callout--tip"><span class="callout__icon" aria-hidden="true">💡</span><div class="callout__body"><strong>Cómo consultar</strong><p>En consulta.bononinez.cl con tu RUN y ClaveÚnica. Ahí mismo se presentan los reclamos, dentro de los 15 meses desde la publicación de la ley. El plazo para cobrarlo es de 9 meses desde que se genera el documento de pago.</p></div></aside>
 
 <h2>Un bono que no se postula</h2>
@@ -6340,11 +6359,11 @@ ${DESEMPLEO_INE_HTML}
   },
   {
     slug: 'bono-bodas-de-oro-octubre-2026-monto-requisitos',
-    title: 'Bono Bodas de Oro octubre 2026: nuevo monto de $482.295 y requisitos',
+    title: 'Bono Bodas de Oro: $482.295 (oct 2026 a sep 2027)',
     description:
       'Desde el 1 de octubre de 2026 el Bono Bodas de Oro sube a $482.295 ($241.147 por cónyuge vivo) por el reajuste del IPC. Requisitos, plazo de un año desde el 50º aniversario y cómo solicitarlo.',
     date: '2026-09-26',
-    updatedAt: '2026-09-26',
+    updatedAt: '2026-12-30',
     category: 'familia',
     readingTime: 5,
     relatedGuia: 'familia-pension-alimenticia-chile',
@@ -6463,7 +6482,7 @@ ${DESEMPLEO_INE_HTML}
     description:
       'Con 30 horas semanales o menos se puede pagar el ingreso mínimo proporcional: IMM × horas pactadas / 42. Entre 30 y 42 horas corresponde el IMM íntegro. Ejemplos con el IMM de $553.553.',
     date: '2026-09-26',
-    updatedAt: '2026-09-26',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 5,
     relatedGuia: 'sueldo-liquido-chile',
@@ -6516,7 +6535,8 @@ ${DESEMPLEO_INE_HTML}
         url: 'https://www.dt.gob.cl/portal/1628/w3-article-60157.html',
       },
     ],
-    content: `<p class="article-lead">Un contrato de <strong>30 horas semanales</strong> tiene en 2026 un suelo mínimo de <strong>$395.395</strong>. La regla de la Dirección del Trabajo es precisa: la jornada parcial es de <strong>30 horas o menos</strong>, y solo ella permite pagar el ingreso mínimo <strong>de forma proporcional</strong> —el sueldo no puede bajar de <strong>IMM × horas pactadas / 42</strong>. Por encima de 30 horas y hasta las 42 de la jornada completa, corresponde el mínimo íntegro.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Referencia 2026:</strong><p>Este artículo detalla el mínimo proporcional de mayo–diciembre 2026 ($395.395 bruto por 30 h). Simula el valor actualizado con la <a href="/calculadoras/calculadora-sueldo-part-time">calculadora part time 2027</a>.</p></div></aside>
+<p class="article-lead">Un contrato de <strong>30 horas semanales</strong> tiene en 2026 un suelo mínimo de <strong>$395.395</strong>. La regla de la Dirección del Trabajo es precisa: la jornada parcial es de <strong>30 horas o menos</strong>, y solo ella permite pagar el ingreso mínimo <strong>de forma proporcional</strong> —el sueldo no puede bajar de <strong>IMM × horas pactadas / 42</strong>. Por encima de 30 horas y hasta las 42 de la jornada completa, corresponde el mínimo íntegro.</p>
 
 <aside class="callout callout--tip"><span class="callout__icon" aria-hidden="true">💡</span><div class="callout__body"><strong>La regla en una línea</strong><p>30 horas o menos → IMM proporcional: $553.553 × horas ÷ 42. Más de 30 y menos de 42 horas → IMM íntegro ($553.553), sin proporcionalidad.</p></div></aside>
 
@@ -6563,10 +6583,10 @@ ${DESEMPLEO_INE_HTML}
   },
   {
     slug: 'part-time-20-horas-sueldo-liquido',
-    title: 'Part time de 20 horas en Chile: sueldo líquido, gratificación y reglas',
+    title: 'Sueldo part time 20 horas 2027 en Chile: líquido real',
     description: `Con 20 horas semanales el mínimo legal es ${formatCLP(PT20.pt.minimoLegal)}. Cuánto queda líquido según tu AFP, con y sin gratificación, y qué reglas tiene el contrato part time.`,
     date: '2026-10-29',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
@@ -6738,7 +6758,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
     description:
       'El Aporte Familiar Permanente es de $66.834 por carga y tiene un plazo de 9 meses desde que se genera el documento de pago. Cómo consultar, cobrar y recuperar aportes de años anteriores.',
     date: '2026-09-26',
-    updatedAt: '2026-09-26',
+    updatedAt: '2026-12-30',
     category: 'familia',
     readingTime: 5,
     relatedGuia: 'familia-pension-alimenticia-chile',
@@ -6788,7 +6808,8 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
         url: 'https://www.chileatiende.gob.cl/fichas/38913-aporte-familiar-permanente',
       },
     ],
-    content: `<p class="article-lead">El <strong>Aporte Familiar Permanente</strong> es un pago de <strong>$66.834 por cada carga</strong> que califica, más un aporte por el grupo familiar en ciertos programas. Lo que suele complicarlo no es el monto sino el <strong>plazo</strong>: hay <strong>9 meses para cobrar cada documento de pago</strong>, y pasado ese plazo el aporte queda pendiente y requiere un trámite específico para recuperarlo.</p>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>¿Buscas el Bono Marzo 2027?</strong><p>Esta guía conserva las reglas de cobro y plazo (9 meses) de 2026. Para el nuevo proceso, revisa cómo <a href="/blog/bono-marzo-2027-fecha-de-pago-quienes-reciben-monto">consultar el Bono Marzo 2027 con RUT y fechas de pago</a> o usa el <a href="/bonos-2027/bono-marzo-2027">simulador Bono Marzo 2027</a>.</p></div></aside>
+<p class="article-lead">El <strong>Aporte Familiar Permanente</strong> es un pago de <strong>$66.834 por cada carga</strong> que califica, más un aporte por el grupo familiar en ciertos programas. Lo que suele complicarlo no es el monto sino el <strong>plazo</strong>: hay <strong>9 meses para cobrar cada documento de pago</strong>, y pasado ese plazo el aporte queda pendiente y requiere un trámite específico para recuperarlo.</p>
 
 <aside class="callout callout--tip"><span class="callout__icon" aria-hidden="true">💡</span><div class="callout__body"><strong>Cómo consultar</strong><p>Con tu RUN y fecha de nacimiento en consulta.aportefamiliar.cl. El plazo para cobrar es de 9 meses desde que se genera cada documento de pago; los aportes de años anteriores que quedaron sin cobrar se recuperan con un trámite aparte.</p></div></aside>
 
@@ -7011,11 +7032,11 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
   // #38 — Satélite de familia: referencias legales, no pensión sugerida.
   {
     slug: 'pension-alimenticia-2026-ejemplo-calculo',
-    title: 'Pensión alimenticia 2026: ejemplo de cálculo en Chile',
+    title: 'Pensión alimenticia 2027: ejemplo de cálculo en UTM',
     description:
       'Ejemplo con dos menores y sueldo de $1.000.000: piso del IMM, límite general del 50%, vigencia 2026 y diferencias con una pensión fijada en UTM.',
     date: '2026-11-19',
-    updatedAt: '2026-11-19',
+    updatedAt: '2026-12-30',
     category: 'familia',
     readingTime: 9,
     keywords: [
@@ -7126,12 +7147,12 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
   },
   {
     slug: 'vacaciones-proporcionales-2026-calcular',
-    title: 'Vacaciones proporcionales 2026: cómo calcular los días y el pago',
+    title: 'Vacaciones proporcionales 2027: cómo calcular pago',
     seoTitle: 'Vacaciones proporcionales 2026: cómo calcular días y pago',
     description:
       'Cómo calcular el feriado proporcional al terminar tu contrato en Chile: 1,25 días hábiles por mes, días corridos, remuneración íntegra y ejemplo paso a paso.',
     date: '2026-11-19',
-    updatedAt: '2026-11-19',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 7,
     keywords: [
@@ -7262,13 +7283,13 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
   },
   {
     slug: 'apv-2026-simulador-ahorro-tributario',
-    title: 'APV 2026: cómo ganar el beneficio tributario antes del 31 de diciembre',
+    title: 'APV 2027: beneficio tributario Régimen A y B (SII)',
     seoTitle: 'APV 2026: beneficio tributario antes del 31 de diciembre', // 56
     description: `Régimen A (bonificación de 15%, tope 6 UTM) o régimen B (rebaja de la base del impuesto, tope 600 UF): cuánto devuelve cada uno según tu tramo, por qué el depósito debe hacerse antes del 31 de diciembre de 2026 y cómo se recupera en la Operación Renta 2027.`,
     seoDescription:
       'APV 2026: depósito antes del 31-12 para la Operación Renta 2027. Régimen A con bonificación de 15% (tope 6 UTM) vs régimen B con rebaja de impuesto (tope 600 UF). Ejemplos por tramo.',
     date: '2026-11-18',
-    updatedAt: '2026-11-18',
+    updatedAt: '2026-12-30',
     category: 'pension',
     readingTime: 9,
     keywords: [
@@ -7545,10 +7566,10 @@ ${APV_FILAS_TRAMOS}
   },
   {
     slug: 'uf-a-pesos-chilenos-2026-cuanto-es',
-    title: '¿Cuánto es la UF en pesos chilenos? Valores de referencia 2026',
+    title: 'UF a pesos chilenos 2027: qué es y valores referencia',
     description: `Tabla de UF a pesos con la UF al 22-nov-2026: 90 UF, 200 UF, 1.000 UF y 3.000 UF en CLP, cómo se calcula la conversión y por qué el valor cambia cada día con el IPC.`,
     date: '2026-11-22',
-    updatedAt: '2026-11-22',
+    updatedAt: '2026-12-30',
     category: 'finanzas',
     readingTime: 5,
     relatedGuia: 'uf-utm-indicadores-chile',
@@ -7696,10 +7717,10 @@ ${APV_FILAS_TRAMOS}
   },
   {
     slug: 'seguro-cesantia-cuanto-pagan-por-mes-2026',
-    title: 'Seguro de cesantía 2026: cuánto te pagan por mes y por cuántos meses',
+    title: 'Seguro de cesantía AFC 2027: cuánto pagan por mes',
     description: `Cuánto paga el seguro de cesantía en Chile: primer pago de 70% del promedio de tus últimas remuneraciones, pagos decrecientes hasta agotar el saldo, y los montos mínimos y máximos del Fondo Solidario vigentes hasta febrero de 2027.`,
     date: '2026-11-24',
-    updatedAt: '2026-11-24',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 7,
     relatedGuia: 'finiquito-laboral-chile',
@@ -7830,10 +7851,10 @@ ${tablaFcsHtml()}
   },
   {
     slug: 'ppm-2026-calcular-independientes',
-    title: 'PPM 2026: qué son los Pagos Provisionales Mensuales y cómo calcularlos',
+    title: 'PPM 2027 independientes: tasas y cálculo mensual F29',
     description: `Qué es el PPM, quién lo paga y cómo se calcula: tasa del ${tasaHonorarios(getRetencionHonorarios(2026))} para boletas de honorarios en 2026 y tasas referenciales por actividad, con ejemplos en pesos y plazos del Formulario 29.`,
     date: '2026-11-25',
-    updatedAt: '2026-11-25',
+    updatedAt: '2026-12-30',
     category: 'impuestos',
     readingTime: 7,
     relatedGuia: 'iva-boleta-honorarios-chile',

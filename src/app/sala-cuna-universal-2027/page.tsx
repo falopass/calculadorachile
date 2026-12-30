@@ -14,7 +14,7 @@ const ficha = {
     'Estima el ahorro en sala cuna por matrícula y mensualidad para hijos menores de dos años. Revisa el copago, el aporte del empleador y los plazos.',
   ogDescription: 'Simula el gasto en sala cuna con aportes hipotéticos, copago y suplemento solidario.',
   organismo: 'el Ministerio del Trabajo y Previsión Social y el IPS',
-  vigencia: 'Boletín 14.782-13 · Estado revisado al 19 de diciembre de 2026',
+  vigencia: 'Boletín 14.782-13 · Visto bueno del TC el 24 de diciembre de 2026 (lista para promulgarse)',
   fuentes: [
     {
       label: 'Senado · Despacho del 25 de noviembre',
@@ -75,12 +75,12 @@ export default function SalaCunaPage() {
     <Pagina ficha={ficha}>
       <JsonLd data={[{ ...aplicacion, '@type': 'WebApplication' }, faqPageSchema(preguntas)]} />
       <aside className="rounded-lg border-l-4 border-amber-600 bg-amber-50 p-4 text-amber-950">
-        <strong>Proyecto despachado por el Congreso, con acceso gradual.</strong> El Senado
-        aprobó los cambios el 25 de noviembre de 2026 y el Gobierno informó el resultado el 26.
-        Los plazos se cuentan desde la publicación de la ley. Confirma su vigencia y los
-        montos reglamentarios antes de contratar una sala cuna. El cálculo no incluye el tope
-        de la Ley 21.866, publicada el 24 de diciembre: las salas cunas registradas no podrán
-        cobrar más que el aporte legal aumentado en 20%.
+        <strong>Lista para promulgarse tras el visto bueno del TC (24 de diciembre de 2026).</strong>{' '}
+        El Senado aprobó los cambios el 25 de noviembre de 2026 y el Tribunal Constitucional
+        concluyó el control preventivo. Los plazos (gradualidad de 4 años, elimina el tope de 20
+        trabajadoras) se cuentan desde la publicación en el Diario Oficial. El cálculo no incluye
+        el tope de la Ley 21.866, publicada el 24 de diciembre: las salas cunas registradas no
+        podrán cobrar más que el aporte legal aumentado en 20%.
       </aside>
       <SalaCunaClient />
 

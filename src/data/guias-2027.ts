@@ -167,7 +167,7 @@ export const guias2027: Guia[] = [
         url: 'https://www.chileatiende.gob.cl/fichas/51141-sistema-de-admision-escolar-sae',
       },
     ],
-  }),
+  }, '2026-12-30'),
   base({
     slug: 'servicio-militar-2027',
     title: 'Servicio militar 2027: llamados y cómo revisar',
@@ -404,7 +404,7 @@ export const guias2027: Guia[] = [
         url: DT_IRRENUNCIABLES,
       },
     ],
-  }, '2026-12-23'),
+  }, '2026-12-30'),
   base({
     slug: 'proximas-elecciones-chile-2027',
     title: 'Próximas elecciones en Chile: ¿hay elecciones 2027?',

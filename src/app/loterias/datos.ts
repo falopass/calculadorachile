@@ -6,7 +6,8 @@ import type { JuegoLoteria, Sorteo } from '@/lib/loterias/types';
 export const leerLoterias = cache(readLoteriasChile);
 
 const fechaLarga = new Intl.DateTimeFormat('es-CL', { dateStyle: 'long', timeZone: 'UTC' });
-const fechaCorta = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const fechaCorta = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const fechaCortaLarga = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const aFecha = (fecha: string) => new Date(fecha + 'T00:00:00Z');
 
 export const fechaSorteo = (fecha: string) => fechaLarga.format(aFecha(fecha));
@@ -23,9 +24,9 @@ export interface InfoLoteria {
 export const INFO: Record<JuegoLoteria, InfoLoteria> = {
   kino: {
     path: '/loterias/kino',
-    title: 'Resultados del Kino: revisa tu cartón y los premios',
+    title: 'Kino resultados hoy: último sorteo, premios y ganadores',
     description:
-      'Compara tus 14 números con los sorteos guardados del Kino. Consulta días de sorteo, premios por aciertos y cómo revisar tu cartón en Lotería de Concepción.',
+      'Revisa los números ganadores del último sorteo de Kino, ReKino, Chanchito Regalón y Combo Marraqueta actualizados con el pozo oficial en Chile.',
   },
   loto: {
     path: '/loterias/loto',
@@ -40,16 +41,17 @@ export async function infoLoteria(juego: JuegoLoteria): Promise<InfoLoteria> {
   const [ultimo] = documento[juego];
   if (!ultimo || sinActualizar(ultimo)) return INFO[juego];
   const { path } = INFO[juego];
-  const fecha = fechaCorta.format(aFecha(ultimo.fecha));
+  const fecha = fechaCorta.format(aFecha(ultimo.fecha)).replace('.', '');
+  const fechaDesc = fechaCortaLarga.format(aFecha(ultimo.fecha));
   return juego === 'kino'
     ? {
         path,
-        title: `Resultados Kino ${ultimo.numero} del ${fecha}: revisa tu cartón`,
-        description: `Resultados del Kino ${ultimo.numero}, sorteado el ${fecha}: los 14 números, ganadores y premios por aciertos, ReKino y RequeteKino. Compara tu cartón aquí.`,
+        title: `Kino resultados hoy: sorteo ${ultimo.numero} (${fecha}) y premios`,
+        description: `Resultados del Kino ${ultimo.numero}, sorteado el ${fechaDesc}: 14 números, ReKino, Chanchito Regalón y premios por aciertos. Compara tu cartón aquí.`,
       }
     : {
         path,
-        title: `Resultados Loto ${ultimo.numero} del ${fecha}: revisa tu cartón`,
-        description: `Resultados del Loto ${ultimo.numero}, sorteado el ${fecha}: los seis números y el comodín, Recargado, Revancha y Desquite. Compara tu cartón aquí.`,
+        title: `Resultados Loto ${ultimo.numero} del ${fechaDesc}: revisa tu cartón`,
+        description: `Resultados del Loto ${ultimo.numero}, sorteado el ${fechaDesc}: los seis números y el comodín, Recargado, Revancha y Desquite. Compara tu cartón aquí.`,
       };
 }

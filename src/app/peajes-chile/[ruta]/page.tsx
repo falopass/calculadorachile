@@ -83,9 +83,13 @@ export default async function RutaPage(props: Props) {
           </tfoot>
         </table>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed">
-          Tarifas de referencia {ruta.anio} para autos y camionetas. El escenario punta aplica en
-          plazas con tarifa diferenciada (como Ruta 68, accesos Ruta 5 Norte o F-90 durante salidas
-          y retornos masivos). No incluye pórticos urbanos de Santiago previos al enlace de salida.
+          Tarifas oficiales de referencia {ruta.anio} para autos y camionetas
+          {ruta.anio < 2027
+            ? ' (vigentes al 30 de diciembre de 2026 a la espera de que el MOP o la concesionaria publique el tarifario PDF 2027)'
+            : ''}
+          . El escenario punta aplica en plazas con tarifa diferenciada (como Ruta 68, accesos Ruta
+          5 Norte o F-90 durante salidas y retornos masivos). No incluye pórticos urbanos de
+          Santiago previos al enlace de salida.
         </p>
       </section>
       <SimuladorRuta km={ruta.km} tarifas={ruta.plazas.map(({ tarifa }) => tarifa)} />

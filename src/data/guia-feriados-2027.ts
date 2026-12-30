@@ -63,7 +63,7 @@ const filasLargos = largos
   .join('\n');
 
 const notaPendientes = hayPendientes
-  ? `<p>Las fechas de Semana Santa (Viernes y Sábado Santo, ${a(BCN_LEY_2977, 'Ley 2.977')}) y del Día Nacional de los Pueblos Indígenas (${a(BCN_LEY_21357, 'Ley 21.357')}) dependen del calendario de cada año y se agregarán cuando el Gobierno publique el calendario oficial de feriados 2027.</p>`
+  ? `<p>Viernes Santo (26 de marzo) y Sábado Santo (27 de marzo) corresponden al cómputo litúrgico (${a('https://www.iglesia.cl/tiempos_liturgicos.php', 'Iglesia en Chile')}) y la ${a(BCN_LEY_2977, 'Ley 2.977')}, pendientes del calendario oficial de gob.cl; revisa horarios y reglas en nuestra <a href="/guias/semana-santa-2027-chile">guía de Semana Santa 2027</a>. La fecha exacta del Día Nacional de los Pueblos Indígenas (${a(BCN_LEY_21357, 'Ley 21.357')}) depende del solsticio de invierno y se confirmará cuando gob.cl y SHOA publiquen el calendario 2027.</p>`
   : '';
 
 export const guiaFeriados2027: Guia = {
@@ -87,14 +87,14 @@ export const guiaFeriados2027: Guia = {
     'feriado 17 de septiembre 2027',
   ],
   publishedAt: '2026-11-03',
-  updatedAt: '2026-12-03',
+  updatedAt: '2026-12-30',
   readingTime: 7,
   sections: [
     {
       id: 'resumen',
       title: 'Resumen',
       level: 2,
-      html: `<p><em>Actualizado el 3 de diciembre de 2026</em></p>
+      html: `<p><em>Actualizado el 30 de diciembre de 2026</em></p>
 <p><strong>Respuesta directa:</strong> los feriados irrenunciables para trabajadores del comercio en 2027 son 1 de enero, 1 de mayo, 18 y 19 de septiembre y 25 de diciembre. En 2027 Chile tiene <strong>${publicados.length} feriados nacionales con fecha confirmada</strong> por ley, de los cuales <strong>${irrenunciables.length} son irrenunciables</strong>, y <strong>${largos.length} fines de semana largos</strong> con esas fechas (${a(BCN_LEY_2977, 'Ley 2.977')}; ${a(DT_IRRENUNCIABLES, 'Dirección del Trabajo')}).</p>
 ${notaPendientes}
 <p>Para ver cada mes con calendario visual, UF/UTM y vencimientos tributarios, usa el <a href="/guias/calendario-2027-chile">calendario Chile 2027</a> o entra directamente al <a href="/mes">índice mes a mes</a>.</p>`,
@@ -104,7 +104,7 @@ ${notaPendientes}
       title: 'Calendario de feriados 2027',
       level: 2,
       html: `<table>
-<caption>Feriados nacionales 2027 con fecha confirmada${hayPendientes ? ' (sin Semana Santa ni Pueblos Indígenas, pendientes del calendario oficial)' : ''}.</caption>
+<caption>Feriados nacionales 2027${hayPendientes ? ' (Semana Santa según cómputo litúrgico; Pueblos Indígenas pendiente de gob.cl)' : ''}.</caption>
 <thead><tr><th>Fecha</th><th>Día</th><th>Feriado</th><th>Irrenunciable</th><th>Norma</th></tr></thead>
 <tbody>
 ${filasCalendario}
@@ -153,7 +153,7 @@ ${filasCalendario}
 ${filasLargos}
 </tbody>
 </table>
-${hayPendientes ? '<p>Esta tabla se actualizará cuando se confirmen las fechas de Semana Santa y del Día de los Pueblos Indígenas.</p>' : ''}`,
+${hayPendientes ? '<p>Esta tabla incluye Semana Santa (26 al 28 de marzo) y se actualizará cuando se confirme el Día Nacional de los Pueblos Indígenas.</p>' : ''}`,
     },
     {
       id: 'por-que-cambian-de-dia',
@@ -186,7 +186,7 @@ ${hayPendientes ? '<p>Esta tabla se actualizará cuando se confirmen las fechas 
 <ul>
 <li><strong>17 de septiembre.</strong> En 2027 sí es feriado: el 18 cae ${diaSemana('2027-09-18')} y el 19 ${diaSemana('2027-09-19')}, y la ${a(BCN_LEY_20983, 'Ley 20.983')} lo declara feriado en ese caso. En 2026 el 18 cayó viernes y el 19 sábado, así que el 17 no fue feriado.</li>
 <li><strong>Traslados al lunes.</strong> San Pedro y San Pablo (29 de junio) y Encuentro de Dos Mundos (12 de octubre) caen ${diaSemana('2027-06-29')} y ${diaSemana('2027-10-12')} en 2027, así que se observan el ${conDia('2027-06-28')} y el ${conDia('2027-10-11')} (${a(BCN_LEY_19668, 'Ley 19.668')}). En 2026 ambas fechas cayeron lunes y no hubo traslado.</li>
-<li><strong>Fechas pendientes.</strong> Semana Santa y el Día Nacional de los Pueblos Indígenas aún no tienen fecha oficial 2027; se publicarán cuando el Gobierno dé a conocer el calendario de feriados del año (${a(GOB_FERIADOS_2026, 'gob.cl')}).</li>
+<li><strong>Fechas pendientes.</strong> El Día Nacional de los Pueblos Indígenas (solsticio de invierno) aún espera confirmación oficial de SHOA y gob.cl; Semana Santa (26 y 27 de marzo) ya figura según el cómputo litúrgico y la ${a(BCN_LEY_2977, 'Ley 2.977')}, pendiente del calendario oficial 2027 (${a(GOB_FERIADOS_2026, 'gob.cl')}).</li>
 </ul>`,
     },
     {
@@ -220,7 +220,7 @@ ${
 <p>Sí. El ${conDia(f17sep.fecha)} es feriado nacional porque el 18 y el 19 de septiembre caen sábado y domingo (${a(BCN_LEY_20983, 'Ley 20.983')}). No es uno de los feriados irrenunciables de la Ley 19.973.</p>`
     : ''}
 <h3>¿Cuántos feriados nacionales tiene Chile en 2027?</h3>
-<p>${publicados.length} con fecha confirmada por ley, más los que falten por publicar (Semana Santa y Pueblos Indígenas). ${irrenunciables.length} de ellos son irrenunciables para el comercio.</p>
+<p>${publicados.length} incluidos en esta tabla (incluyendo Viernes y Sábado Santo por cómputo litúrgico), más el Día Nacional de los Pueblos Indígenas pendiente de confirmación oficial. ${irrenunciables.length} de ellos son irrenunciables para el comercio.</p>
 <h3>¿Cuál es el fin de semana largo más largo de 2027?</h3>
 <p>Con las fechas confirmadas, el más largo dura ${Math.max(...largos.map((l) => l.dias))} días. La tabla completa está en <a href="#fines-de-semana-largos">fines de semana largos 2027</a>.</p>
 <h3>¿Los feriados regionales se pagan como los nacionales?</h3>

@@ -21,10 +21,10 @@ const doble = formatCLP(BONO_NINEZ_2027.conCesantia);
 
 const ficha = {
   path: '/bonos-2027/bono-apoyo-ninez-2027',
-  title: 'Bono por hijo 2027 de $50.000 o $100.000: quién lo recibe',
+  title: 'Bono Apoyo a la Niñez 2027: $50.000/$100.000 y pago',
   tituloVisible: 'Bono de Apoyo a la Niñez 2027: $50.000 o $100.000 por hijo',
   description:
-    'Bono de Apoyo a la Niñez: $50.000 por hijo de hasta 16 años o $100.000 si hubo cesantía. Revisa los requisitos, cuándo se paga y calcula tu monto.',
+    'Bono Apoyo a la Niñez 2027 (Ley 21.866): $50.000 o $100.000 por hijo de hasta 16 años (nacimientos hasta 15 sep 2027). Requisitos y pago.',
   ogDescription: 'Requisitos, fecha de pago y cálculo del bono de $50.000 o $100.000 por hijo.',
   organismo: 'el Ministerio de Desarrollo Social y Familia y el IPS',
   vigencia: 'Ley 21.866, artículo 104 · Publicada en el Diario Oficial el 24 de diciembre de 2026',

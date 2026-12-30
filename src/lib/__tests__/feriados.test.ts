@@ -10,11 +10,14 @@ import {
 import { getGuiaBySlug } from '@/data/guias';
 
 describe('feriados 2027', () => {
-  it('no publica fechas pendientes', () => {
+  it('incluye Semana Santa litúrgica y deja pendiente Pueblos Indígenas', () => {
     const pub = feriadosPublicables(FERIADOS_2027).map((f) => f.fecha);
-    for (const f of ['2027-03-26', '2027-03-27', '2027-06-21']) expect(pub).not.toContain(f);
+    for (const f of ['2027-03-26', '2027-03-27']) expect(pub).toContain(f);
+    expect(pub).not.toContain('2027-06-21');
     const html = getGuiaBySlug('feriados-chile-2027')!.sections.map((s) => s.html).join('');
-    expect(html).not.toMatch(/26 de marzo|27 de marzo|21 de junio|elecci/i);
+    expect(html).toMatch(/26 de marzo/);
+    expect(html).toMatch(/27 de marzo/);
+    expect(html).not.toMatch(/21 de junio|elecci/i);
   });
 
   it('la calculadora de vacaciones conserva todas las fechas', () => {
@@ -25,7 +28,7 @@ describe('feriados 2027', () => {
   it('fines de semana largos con fechas verificadas', () => {
     const l = finesDeSemanaLargos(feriadosPublicables(FERIADOS_2027));
     expect(l.map((x) => x.desde)).toEqual([
-      '2027-01-01', '2027-05-21', '2027-06-26', '2027-07-16', '2027-09-17', '2027-10-09', '2027-10-30',
+      '2027-01-01', '2027-03-26', '2027-05-21', '2027-06-26', '2027-07-16', '2027-09-17', '2027-10-09', '2027-10-30',
     ]);
     expect(diaSemana('2027-09-17')).toBe('viernes');
   });

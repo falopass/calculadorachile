@@ -450,12 +450,14 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
   // ============================================
   {
     slug: 'reajuste-sector-publico-2027-bono-termino-conflicto',
-    title: 'Reajuste del sector público 2027: 2,3% en dos cuotas y bono de término de conflicto de $180.000',
-    seoTitle: 'Reajuste sector público 2027 y término de conflicto: pago',
+    title: 'Reajuste sector público 2027: 4,6% base, término de conflicto de $180.000 y bonos (Ley 21.866)',
+    seoTitle: 'Reajuste sector público 2027: 4,6% y bonos (Ley 21.866)',
+    seoDescription:
+      'Ley 21.866 publicada: reajuste de 2,3% en dic 2026 y 2,3% en sep 2027, bono término de conflicto ($180.000/$90.000), vacaciones y aguinaldos.',
     description:
-      'El reajuste 2027 ya es ley: Ley 21.866, del 24 de diciembre. Cuándo se paga el bono de término de conflicto de $180.000 o $90.000 y cuánto te toca.',
+      'Ley 21.866 publicada el 24 de diciembre de 2026: reajuste base de 4,6% (2,3% dic + 2,3% sep con resguardo IPC), bono término de conflicto de $180.000/$90.000 y bonos 2027.',
     date: FECHA,
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 9,
     keywords: [
@@ -518,7 +520,7 @@ export const ARTICULOS_Q1_2027_OLA1: Article[] = [
           'Incluye el aguinaldo de Navidad, el bono de vacaciones de enero de 2027, el aguinaldo de Fiestas Patrias 2027, el bono escolar y su bonificación adicional, y el aporte a servicios de bienestar, además de extender por un año las normas de teletrabajo en el sector público.',
       },
     ],
-    content: `<p><strong>La ley de reajuste 2027 ya salió en el Diario Oficial: es la Ley 21.866, del 24 de diciembre de 2026.</strong> Ordena pagar el bono de término de conflicto a más tardar en diciembre de 2026. Son $180.000 o $90.000, según tu remuneración líquida de noviembre. El reajuste es de 2,3% desde el 1 de diciembre de 2026 y de 2,54% desde el 1 de septiembre de 2027.</p>
+    content: `<p><strong>La ley de reajuste 2027 ya salió en el Diario Oficial: es la Ley 21.866, del 24 de diciembre de 2026.</strong> Fija un reajuste base de <strong>4,6%</strong> en dos cuotas (2,3% desde el 1 de diciembre de 2026 y 2,3% desde el 1 de septiembre de 2027 con resguardo por IPC, estimado en 2,54% por Hacienda = 4,84% nominal). Ordena pagar el bono de término de conflicto a más tardar en diciembre de 2026: <strong>$180.000 o $90.000</strong>, según tu remuneración líquida de noviembre.</p>
 
 <aside class="callout callout--legal"><span class="callout__icon" aria-hidden="true">§</span><div class="callout__body"><strong>Ya es ley.</strong> El Congreso ${ext('https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico', 'la despachó el 22 de diciembre')}, se promulgó ese mismo día y se publicó el 24 en la ${ext(LEY_21866, 'edición 44.632-B del Diario Oficial')} (CVE 2924757).</div></aside>
 

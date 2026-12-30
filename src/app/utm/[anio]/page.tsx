@@ -111,6 +111,23 @@ export default async function Page({ params }: { params: Params }) {
         </>
       }
     >
+      {anio < 2027 ? (
+        <aside className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+          <strong>Datos históricos de {anio}.</strong> Para revisar los valores oficiales de 2027
+          publicados por el SII, visita{' '}
+          <Link href="/utm/2027" className="font-semibold underline underline-offset-4">
+            UTM 2027
+          </Link>{' '}
+          o el{' '}
+          <Link
+            href="/calculadoras/calculadora-utm-clp"
+            className="font-semibold underline underline-offset-4"
+          >
+            conversor UTM a pesos vigente
+          </Link>
+          .
+        </aside>
+      ) : null}
       {ultimoMesSlug ? (
         <p className="mb-4 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 text-sm text-neutral-700">
           ¿Necesitas pasar la UTM de {ultimo.nombre} de {anio} a pesos?{' '}

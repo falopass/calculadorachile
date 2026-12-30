@@ -79,24 +79,24 @@ export default function BonoMarzo2027Page() {
 
       <section aria-labelledby="enlaces-marzo" className="space-y-4">
         <h2 id="enlaces-marzo" className="text-2xl font-bold text-slate-900">
-          Calculadoras y simuladores relacionados
+          Guías y calculadoras relacionadas
         </h2>
         <Tarjetas
           enlaces={[
             {
-              href: '/calculadoras/calculadora-sueldo-liquido',
-              label: 'Calculadora de Sueldo Líquido',
-              descripcion: 'Revisa tu ingreso imponible y los tramos de Asignación Familiar.',
+              href: '/blog/bono-marzo-2027-fecha-de-pago-quienes-reciben-monto',
+              label: 'Consultar Bono Marzo 2027 con RUT y fechas por grupo',
+              descripcion: 'Paso a paso en aportefamiliar.cl y ventanas de febrero y marzo.',
             },
             {
-              href: '/calculadoras/calculadora-bono-mujer-trabajadora',
-              label: 'Calculadora Bono al Trabajo de la Mujer',
-              descripcion: 'Consulta tramos SENCE y reliquidación anual de agosto.',
+              href: '/blog/aporte-familiar-permanente-2027-bono-marzo',
+              label: 'Requisitos, monto y reajuste IPC del Aporte Familiar 2027',
+              descripcion: 'Qué es, diferencia por carga vs familia y cómo reclamar.',
             },
             {
-              href: '/calculadoras/calculadora-boleta-honorarios',
-              label: 'Boleta de Honorarios 2027 (16%)',
-              descripcion: 'Calcula tu líquido con el aumento de retención del 1 de enero de 2027.',
+              href: '/calculadoras/calculadora-aporte-familiar-permanente',
+              label: 'Calculadora Aporte Familiar Permanente 2027',
+              descripcion: 'Estima tu pago por carga SUF, asignación familiar o grupo.',
             },
             {
               href: '/tramites/simulador-tramo-rsh',

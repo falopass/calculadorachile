@@ -281,12 +281,14 @@ export const ARTICULOS_Q1_2027_OLA3: Article[] = [
   // ============================================
   {
     slug: 'bono-marzo-2027-fecha-de-pago-quienes-reciben-monto',
-    title: 'Bono Marzo 2027: consulta con tu RUT y fecha de pago por grupo',
-    seoTitle: 'Bono Marzo 2027: consulta con RUT y fecha de pago',
+    title: 'Bono Marzo 2027: consultar con RUT y fecha de pago por grupo',
+    seoTitle: 'Bono Marzo 2027: consultar con RUT y fecha de pago',
+    seoDescription:
+      'Revisa cuándo pagan el Bono Marzo 2027 por grupo (febrero y marzo) y cómo consultar con tu RUT en aportefamiliar.cl. Requisitos y monto IPC.',
     description:
       'Consulta el Bono Marzo 2027 en aportefamiliar.cl con tu RUT. Se paga en tres grupos, desde la segunda quincena de febrero hasta la segunda semana de marzo.',
     date: FECHA,
-    updatedAt: FECHA,
+    updatedAt: '2026-12-30',
     category: 'beneficios',
     readingTime: 9,
     keywords: [

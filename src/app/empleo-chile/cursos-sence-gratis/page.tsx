@@ -4,10 +4,10 @@ import { buildPageMetadata } from '@/lib/seo/metadata';
 
 const ficha = {
   path: '/empleo-chile/cursos-sence-gratis',
-  title: 'Cursos SENCE gratis 2027 en Chile',
+  title: 'Cursos SENCE gratis 2027: postulación y catálogo',
   tituloVisible: 'Cursos SENCE Gratis 2027: Despega Mipe, Talento Digital y Subsidios',
   description:
-    'Guía operativa de cursos gratuitos SENCE en 2027: Despega Mipe para micro y pequeñas empresas, becas Talento Digital en tecnología y subsidios de empleo compatibles.',
+    'Accede al catálogo oficial de cursos SENCE gratuitos en Chile 2027 con certificación en línea: requisitos, ClaveÚnica y cómo postular hoy.',
   organismo: 'el Servicio Nacional de Capacitación y Empleo (SENCE)',
   vigencia: 'Programas públicos vigentes revisados al 8 de diciembre de 2026',
   padres: [{ href: '/empleo-chile', label: 'Empleo Chile 2027' }],

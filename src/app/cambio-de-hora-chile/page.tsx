@@ -18,14 +18,27 @@ function fechaLarga(iso: string): string {
 
 export function generateMetadata() {
   const cambio = proximoCambioHora();
+  const anio = cambio?.sabado.slice(0, 4) ?? '';
+  const fechaAb = cambio
+    ? new Intl.DateTimeFormat('es-CL', {
+        timeZone: 'UTC',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'short',
+      })
+        .format(new Date(`${cambio.sabado}T12:00:00Z`))
+        .replace('.', '')
+        .replace(',', '')
+    : '';
+  const accion = cambio?.tipo === 'verano' ? 'se adelanta' : 'se atrasa';
   const titulo = cambio
-    ? `Cambio de hora en Chile: ${new Intl.DateTimeFormat('es-CL', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${cambio.sabado}T12:00:00Z`))}`
+    ? `Cambio de hora ${anio} Chile: ${fechaAb} (${accion})`
     : 'Cambio de hora en Chile';
   return buildPageMetadata({
     path: PATH,
     title: titulo.slice(0, 60),
     description: cambio
-      ? `El próximo cambio de hora en Chile es el ${fechaLarga(cambio.sabado)} a las 24:00: ${cambio.tipo === 'verano' ? 'se adelanta' : 'se atrasa'} el reloj una hora. Fechas hasta 2029 según el DS 98/2026.`
+      ? `El próximo cambio de hora en Chile es el ${fechaLarga(cambio.sabado)} a las 24:00: ${accion} 1 hora (${cambio.tipo === 'verano' ? 'UTC-3' : 'UTC-4'}). Fechas DS 98/2026 y regiones sin cambio.`
       : 'Fechas del cambio de hora en Chile según el decreto vigente.',
     keywords: ['cambio de hora chile', 'cuándo se cambia la hora', 'horario de verano chile', 'horario de invierno chile'],
   });
