@@ -13,11 +13,11 @@ import { textLinkClass } from '@/app/conversor/styles';
 import PuntajesTable from './PuntajesTable';
 
 const path = '/puntajes-de-corte';
-const title = 'Puntajes de corte PAES por universidad y carrera';
+const title = 'Puntajes de corte PAES 2027 (referencia Admisión 2026)';
 const description =
   'Compara tu puntaje ponderado con el último matriculado por vía regular en 18 universidades (Admisión ' +
   PAES_CUTS_YEAR +
-  '). Son puntajes de corte referenciales que varían cada año según postulantes y vacantes.';
+  ') como referencia para la postulación PAES 2027 (4 al 7 de enero).';
 export const metadata = buildPageMetadata({ path, title, description });
 
 const faq = [

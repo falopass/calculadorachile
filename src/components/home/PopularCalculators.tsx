@@ -28,7 +28,7 @@ const POPULAR_SLUGS = [
 export const SEASONAL_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: '/becas-2027/beca-presidente-de-la-republica', label: 'Beca Presidente de la República 2027' },
   { href: '/guias/feriados-chile-2027', label: 'feriados Chile 2027' },
-  { href: '/blog/sueldo-minimo-2026-calcular-liquido', label: 'sueldo mínimo Chile 2026' },
+  { href: '/blog/sueldo-minimo-2027-reajuste-simular-liquido', label: 'sueldo mínimo Chile 2027' },
   { href: '/calculadoras/calculadora-sueldo-part-time', label: 'sueldo part time 20 y 30 horas' },
   { href: '/calculadoras/calculadora-ipc', label: 'calculadora IPC' },
   { href: '/calculadoras/calculadora-promedio-notas', label: 'promedio de notas' },

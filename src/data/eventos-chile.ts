@@ -125,6 +125,7 @@ export const EVENTOS_CHILE: EventoChile[] = [
     slug: 'vacaciones-de-invierno',
     nombre: 'Vacaciones de invierno',
     para: 'las vacaciones de invierno',
+    fechaEnTitulo: true,
     descripcion: 'Cuenta regresiva a las vacaciones de invierno escolares 2027 según el calendario Mineduc.',
     hitosConocidos: [
       {

@@ -67,9 +67,9 @@ export const FERIADOS_2026: string[] = [
 
 export const FERIADOS_2027: Feriado[] = [
   { fecha: '2027-01-01', nombre: 'Año Nuevo', norma: 'Ley 2.977', url: BCN_LEY_2977, irrenunciable: true, estado: 'verificado' },
-  // Pascua 28-03-2027: la ley fija la regla, falta el calendario oficial 2027.
-  { fecha: '2027-03-26', nombre: 'Viernes Santo', norma: 'Ley 2.977', url: BCN_LEY_2977, irrenunciable: false, estado: 'pendiente' },
-  { fecha: '2027-03-27', nombre: 'Sábado Santo', norma: 'Ley 2.977', url: BCN_LEY_2977, irrenunciable: false, estado: 'pendiente' },
+  // Pascua 28-03-2027 (iglesia.cl, Ley 2.977): fecha litúrgica verificada; pendiente publicación de calendario gob.cl.
+  { fecha: '2027-03-26', nombre: 'Viernes Santo', norma: 'Ley 2.977', url: BCN_LEY_2977, irrenunciable: false, estado: 'verificado' },
+  { fecha: '2027-03-27', nombre: 'Sábado Santo', norma: 'Ley 2.977', url: BCN_LEY_2977, irrenunciable: false, estado: 'verificado' },
   { fecha: '2027-05-01', nombre: 'Día Nacional del Trabajo', norma: 'Ley 19.973', url: BCN_LEY_19973, irrenunciable: true, estado: 'verificado' },
   { fecha: '2027-05-21', nombre: 'Día de las Glorias Navales', norma: 'Ley 2.977', url: BCN_LEY_2977, irrenunciable: false, estado: 'verificado' },
   // Día del solsticio de invierno: SHOA aún no publica 2027.

@@ -127,9 +127,9 @@ export function seoBoletaHonorarios(date: Date = new Date()): {
       ano: h.siguiente,
     }).retencion;
     return {
-      seoTitle: `Boleta de honorarios ${h.anio}-${h.siguiente}: retención ${formatTasa(h.tasa)} y ${formatTasa(h.tasaSiguiente)}`,
-      seoDescription: `De una boleta de $100.000 te retienen ${formatCLP(retActual)} en ${h.anio} y ${formatCLP(retSiguiente)} en ${h.siguiente} (SII). Calcula bruto a líquido o líquido a bruto con la tasa del año de emisión.`,
-      ogDescription: `Retención ${formatTasa(h.tasa)} en ${h.anio} y ${formatTasa(h.tasaSiguiente)} desde enero ${h.siguiente}: calcula tu boleta de honorarios gratis.`,
+      seoTitle: `Boleta de honorarios ${h.siguiente}: retención ${formatTasa(h.tasaSiguiente)} (${h.anio}: ${formatTasa(h.tasa)})`,
+      seoDescription: `Desde el 1 de enero de ${h.siguiente} la retención SII sube a ${formatTasa(h.tasaSiguiente)} (${formatCLP(retSiguiente)} en $100.000; ${h.anio}: ${formatTasa(h.tasa)}). Calcula tu boleta bruto o líquido al instante.`,
+      ogDescription: `Retención ${formatTasa(h.tasaSiguiente)} desde enero ${h.siguiente} (${formatTasa(h.tasa)} en ${h.anio}): calcula tu boleta gratis.`,
     };
   }
   return {
@@ -184,25 +184,21 @@ export const seoOverrides: Record<
   },
 
   'calculadora-comparador-afp': {
-    seoTitle: `AFP más barata 2026: ${AFP_MIN.nombre} (${formatPercentage(AFP_MIN.comision, 2)}) | 7 AFP`,
-    seoDescription: `La AFP más barata en Chile es AFP ${AFP_MIN.nombre} (${formatPercentage(AFP_MIN.comision, 2)}), seguida de ${AFP_2DA.nombre} (${formatPercentage(AFP_2DA.comision, 2)}). Compara las 7 AFP (SP) y calcula tu ahorro mensual y anual.`,
+    seoTitle: 'AFP más barata 2027: compara comisiones de las 7 AFP',
+    seoDescription: 'Compara la comisión mensual de las 7 AFP en Chile en 2027 (Uno 0,46% vs resto) y calcula cuánto ahorrarías al año según tu sueldo imponible.',
   },
 
   // --- BENEFICIOS LABORALES Y TÉRMINO DE CONTRATO ---
   // Bonus CTR 2026-12 R2 (Bing: «finiquitos 2026» 539 imp, CTR 0,19 %, pos. 6,3;
   // página 5.489 imp). Antes: «fechas y AFC», sin la respuesta que busca la query.
   'calculadora-finiquito': {
-    seoTitle: 'Calculadora finiquito 2026: indemnización y vacaciones', // 54
-    seoDescription:
-      'El finiquito por despido incluye 30 días de sueldo por año (tope 11 años y 90 UF), mes de aviso si no te avisaron y vacaciones. Calcúlalo gratis.', // 145
-    ogDescription:
-      'Indemnización por años (tope 90 UF), mes de aviso y vacaciones: calcula tu finiquito 2026.',
+    seoTitle: 'Calculadora finiquito 2027: indemnización y vacaciones',
+    seoDescription: 'Calcula tu finiquito 2027 en Chile por causal de despido: años de servicio (tope 90 UF), mes de aviso, vacaciones proporcionales y descuento AFC.',
   },
 
   'calculadora-indemnizacion-anos-servicio': {
-    seoTitle: 'Indemnización por Años 2026: tope legal 90 UF', // 48
-    seoDescription:
-      'Calcula tu indemnización por años de servicio en Chile: 30 días por año, tope 11 años y 90 UF imponible. Ideal finiquito. Gratis DT.', // 135
+    seoTitle: 'Indemnización por años 2027: tope 90 UF y 11 años',
+    seoDescription: 'Calcula tu indemnización por años de servicio en Chile 2027 con el tope legal de 90 UF por año (11 años máximo) según art. 163 Código del Trabajo.',
   },
 
   'calculadora-vacaciones-proporcionales': {
@@ -235,14 +231,13 @@ export const seoOverrides: Record<
   },
 
   'calculadora-asignacion-familiar': {
-    seoTitle: `Asignación familiar 2026 Chile: hasta ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}/carga`,
-    seoDescription: `Desde mayo 2026 paga ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}, ${formatCLP(ASIGNACION_FAMILIAR.tramoB.montoPorCargaCLP)} o ${formatCLP(ASIGNACION_FAMILIAR.tramoC.montoPorCargaCLP)} por carga según tramo; sobre ${formatCLP(ASIGNACION_FAMILIAR.tramoC.ingresoMaximoCLP)} no hay pago. Calcula tu tramo y monto mensual (Ley 21.830).`,
+    seoTitle: 'Asignación familiar 2027: tramos y monto por carga',
+    seoDescription: 'Calcula tu Asignación Familiar 2027 por carga acreditada según ingreso mensual y tramos IPS/SUSESO (actualiza tras decreto Ley 21.830).',
     ogDescription: `Tramos de asignación familiar 2026 (Ley 21.830): ${formatCLP(ASIGNACION_FAMILIAR.tramoA.montoPorCargaCLP)}, ${formatCLP(ASIGNACION_FAMILIAR.tramoB.montoPorCargaCLP)} o ${formatCLP(ASIGNACION_FAMILIAR.tramoC.montoPorCargaCLP)} por carga reconocida.`,
   },
   'calculadora-aguinaldo': {
-    // Ventana diciembre: montos IPS y sector público, desde constantes.
-    seoTitle: 'Aguinaldo de Navidad 2026: monto IPS y sector público', // 53
-    seoDescription: `Navidad 2026 IPS: ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_base)} + ${formatCLP(AGUINALDO_PENSIONADOS_IPS_2026.navidad_por_carga)} por carga. Sector público: ${formatCLP(AGUINALDO_2026.navidad)} o ${formatCLP(AGUINALDO_2026.navidad_tramo2)} según tu sueldo líquido de noviembre.`, // 119
+    seoTitle: 'Aguinaldo 2027 Chile: Fiestas Patrias y sector público',
+    seoDescription: 'Revisa montos de aguinaldo 2027 en Chile: sector público Fiestas Patrias ($95.899/$66.573, Ley 21.866) y referencia pensionados IPS. Simulador.',
   },
   // --- TRIBUTARIO Y HONORARIOS ---
   'vacaciones-feriado-legal-chile': {
@@ -253,10 +248,8 @@ export const seoOverrides: Record<
   },
 
   'calculadora-iva': {
-    // Bonus CTR 2026-12 (Bing 28d: «calculadora iva» 3.001 imp, «calcular iva» 2.753,
-    // «sacar iva» 270 con CTR 8,9 %): «sacar» y «Chile» al frente.
-    seoTitle: 'Calculadora IVA Chile 2026: sacar, agregar o quitar 19%', // 55
-    seoDescription: `Calcula el IVA ${IVA_100_NETO.tasaPct}% en Chile gratis: agrega IVA (neto × 1,19), quita IVA (bruto ÷ 1,19) o saca solo el impuesto. Ej: ${formatCLP(100_000)} + IVA = ${formatCLP(IVA_100_NETO.montoConIVA)}.`, // 142
+    seoTitle: 'Calculadora IVA 19% Chile 2027: sacar y quitar IVA',
+    seoDescription: 'Calcula el 19% de IVA en Chile al instante: pasa de neto a bruto o quita el IVA de boletas y facturas según DL 825. Incluye fórmula y tabla.',
     ogDescription: `Agrega, quita o saca el IVA ${IVA_100_NETO.tasaPct}% de cualquier monto al instante: neto, bruto e IVA, gratis.`,
   },
 
@@ -274,9 +267,8 @@ export const seoOverrides: Record<
   },
 
   'calculadora-operacion-renta': {
-    seoTitle: 'Operación Renta 2027: estima el impuesto anual',
-    seoDescription:
-      'Estima el Impuesto Global Complementario por tus ingresos de 2026. La retención sugerida no calcula una devolución ni un saldo a pagar al SII.',
+    seoTitle: 'Operación Renta 2027 (AT 2027): calcula impuesto anual',
+    seoDescription: 'Simula tu impuesto global complementario o devolución en la Operación Renta 2027 (AT 2027) con tramos SII vigentes y cotizaciones honorarios.',
   },
 
   'calculadora-dias-habiles': {
@@ -292,8 +284,8 @@ export const seoOverrides: Record<
   },
 
   'calculadora-ppm': {
-    seoTitle: 'Calculadora PPM Chile 2026–2027: tasas y F29', // 44
-    seoDescription: `Calcula tu PPM mensual y anual en Chile (F29 SII): honorarios ${tasaHonorarios(getRetencionHonorarios(2026))} en 2026 (${tasaHonorarios(getRetencionHonorarios(2027))} en 2027) y tasas referenciales de Primera Categoría.`, // 134
+    seoTitle: 'Calculadora PPM Chile 2027: tasas y cálculo F29 SII',
+    seoDescription: 'Calcula tus Pagos Provisionales Mensuales (PPM) en Chile 2027 según tu régimen tributario y ventas netas mensuales para declarar en el F29 SII.',
   },
 
   // --- EMPRESAS Y PYMES ---
@@ -304,9 +296,8 @@ export const seoOverrides: Record<
   },
 
   'calculadora-costo-empleado-pyme': {
-    seoTitle: 'Costo Empleado PYME 2026: cotización 3,5% y SIS', // 47
-    seoDescription:
-      'Calcula el costo total de contratar en Chile 2026: sueldo bruto, gratificación, SIS, mutual, cesantía y nueva cotización 3,5%. PYME.', // 134
+    seoTitle: 'Costo de un trabajador en Chile 2027: aporte empleador',
+    seoDescription: 'Calcula el costo real de contratar en Chile en 2027: sueldo bruto, SIS, mutual, AFC y reforma previsional (3,5% hasta jul; 4,25% desde ago).',
   },
 
   'calculadora-propina-legal': {
@@ -437,15 +428,13 @@ export const seoOverrides: Record<
       'Calcula tu crédito hipotecario máximo según tu sueldo: dividendo que cabe en tu renta, monto en UF y pesos, valor de vivienda y pie. Porcentaje editable.',
   },
   'calculadora-credito-hipotecario': {
-    seoTitle: 'Crédito Hipotecario 2026: simula dividendo en UF', // 50
-    seoDescription:
-      'Simula tu dividendo hipotecario en UF y pesos: monto, pie, tasa y plazo. Estima capacidad de pago y costo total. Gratis, no es banco.', // 136
+    seoTitle: 'Crédito hipotecario 2027: simula dividendo en UF y CLP',
+    seoDescription: 'Calcula dividendo hipotecario en UF y pesos 2027, pie mínimo (incluye reforma MK4 / FONAVI), tasa, CAE y sueldo exigido por banco en Chile.',
   },
 
   'calculadora-subsidio-habitacional': {
-    seoTitle: 'Subsidio Habitacional 2026: DS49, DS1 y DS19 MINVU', // 50
-    seoDescription:
-      'Estima subsidio de vivienda MINVU 2026 según tramo, ahorro en UF y valor de la propiedad. Requisitos DS49, DS1 y DS19 actualizados.', // 133
+    seoTitle: 'Subsidio habitacional 2027: DS49, DS1 y DS19 MINVU',
+    seoDescription: 'Compara los subsidios MINVU DS49, DS1 y DS19 en Chile 2027: ahorro mínimo UF, RSH, vivienda nueva sin IVA hasta dic 2027 y nueva reforma MK4.',
   },
 
   // Bonus CTR 2026-12 R2 (Bing: «contribuciones 2026» 983 imp, CTR 0,1 %, pos. 7,1):
@@ -466,9 +455,8 @@ export const seoOverrides: Record<
   },
 
   'calculadora-gastos-comunes': {
-    seoTitle: 'Gastos Comunes 2026: prorrateo por alícuota y depto', // 51
-    seoDescription:
-      'Calcula y prorratea gastos comunes en condominios según alícuota y fondo de reserva (Ley 21.442). Desglose en pesos por unidad.', // 129
+    seoTitle: 'Gastos comunes 2027: prorrateo por alícuota y depto',
+    seoDescription: 'Calcula cuánto le corresponde pagar a cada departamento en un condominio de Chile según su alícuota (Ley 21.442 de Copropiedad Inmobiliaria).',
   },
 
   'calculadora-costo-notaria': {
@@ -480,16 +468,14 @@ export const seoOverrides: Record<
   },
 
   'calculadora-plusvalia': {
-    seoTitle: 'Plusvalía Inmobiliaria 2026: impuesto y exención UF', // 51
-    seoDescription:
-      'Calcula la ganancia de capital e impuesto SII por venta de inmuebles en Chile. Exención de 8.000 UF y tasa 10% F22. Referencial.', // 129
+    seoTitle: 'Impuesto plusvalía inmobiliaria 2027: exención 8.000 UF',
+    seoDescription: 'Estima el impuesto por mayor valor en la venta de una propiedad en Chile 2027: costo de adquisición reajustado por IPC y exención de 8.000 UF.',
   },
 
   // --- VEHÍCULOS Y TRANSPORTE ---
   'calculadora-permiso-circulacion': {
-    seoTitle: 'Permiso de Circulación: tasación SII y valor', // 44
-    seoDescription:
-      'Estima cuánto cuesta el permiso de circulación con la tabla y UTM de referencia 2026 hasta la nómina oficial 2027 del SII. Confirma en tu municipio.', // 148
+    seoTitle: 'Permiso de Circulación 2027: calcula valor y tasación',
+    seoDescription: 'Estima el valor de tu Permiso de Circulación 2027 según tasación fiscal SII, escala progresiva y beneficio de autos eléctricos. Plazo: 31 mar.',
   },
 
   'calculadora-multas-transito': {
@@ -499,9 +485,8 @@ export const seoOverrides: Record<
   },
 
   'calculadora-costo-tag': {
-    seoTitle: 'Calculadora TAG y Pasaste sin TAG 2026',
-    seoDescription:
-      'Calcula tu gasto mensual en TAG por horario (1x, 2x, 3x), Pago Tardío sin TAG (PTT 2x en pasastesintag.cl) y multa de 1 UTM por día sin regularizar.',
+    seoTitle: 'Calculadora TAG y Pasaste sin TAG 2027: tarifas y multa',
+    seoDescription: 'Estima tus cobros TAG y el valor del pase tardío o regularización si pasaste sin dispositivo por autopistas urbanas en Santiago durante 2027.',
   },
   'calculadora-costo-viaje': {
     seoTitle: 'Costo de viaje en auto Chile 2026: bencina y peajes MOP',
@@ -521,33 +506,30 @@ export const seoOverrides: Record<
 
   // --- FAMILIA Y BENEFICIOS SOCIALES ---
   'calculadora-pension-alimenticia': {
-    seoTitle: `Pensión alimenticia Chile 2026: piso legal y límite ${PENSION_ALIMENTOS.limite_general_ingreso}%`,
-    seoDescription: `Consulta el piso legal de pensión de alimentos en Chile (${PENSION_ALIMENTOS.minimo_imm_un_hijo}% o ${PENSION_ALIMENTOS.minimo_imm_dos_o_mas_por_hijo}% del IMM de ${IMM_MAYO_2026}) y el límite general del ${PENSION_ALIMENTOS.limite_general_ingreso}% de ingresos según la Ley 14.908.`,
+    seoTitle: 'Pensión alimenticia Chile 2027: mínimo legal y tope 50%',
+    seoDescription: 'Calcula la pensión de alimentos mínima en Chile (40% o 30% del IMM según hijos) y el máximo legal del 50% en pesos y UTM vigentes de 2027.',
     ogDescription: `Piso legal de pensión de alimentos (${PENSION_ALIMENTOS.minimo_imm_un_hijo}% o ${PENSION_ALIMENTOS.minimo_imm_dos_o_mas_por_hijo}% del IMM) y límite general del ${PENSION_ALIMENTOS.limite_general_ingreso}% (Ley 14.908).`,
   },
 
   'calculadora-subsidio-agua': {
-    seoTitle: 'Subsidio de Agua 2026: descuento municipal en boleta', // 52
-    seoDescription:
-      'Estima tu subsidio de agua potable 2026 según RSH y porcentaje de descuento municipal (25% a 100%). Ahorro en pesos en tu boleta.', // 131
+    seoTitle: 'Subsidio de agua potable 2027: descuento municipal',
+    seoDescription: 'Calcula tu posible rebaja en la boleta de agua potable (SAP) según tramo de consumo y municipio en Chile 2027. Requisitos RSH y dónde postular.',
   },
 
   // --- PENSIONES Y PREVISIÓN ---
   'calculadora-simulador-apv': {
-    seoTitle: 'Simulador APV 2026: compara Régimen A vs Régimen B', // 50
-    seoDescription:
-      'Simula tu Ahorro Previsional Voluntario 2026: bonificación fiscal 15% (Régimen A) vs rebaja de impuestos (Régimen B). Ahorro real.', // 132
+    seoTitle: 'Simulador APV 2027: Régimen A (15%) vs Régimen B',
+    seoDescription: 'Compara ahorro tributario entre APV Régimen A (bonificación estatal 15%) y Régimen B (rebaja impuesto único) en Chile 2027 según tu sueldo.',
   },
 
   'calculadora-pgu': {
-    seoTitle: `PGU 2026: ${formatCLP(PGU_2026.montoMaximo65a81CLP)} a ${formatCLP(PGU_2026.montoMaximo82MasCLP)} | Requisitos`, // 42
-    seoDescription: `Estima tu PGU 2026: monto base ${formatCLP(PGU_2026.montoMaximo65a81CLP)} y máximo ${formatCLP(PGU_2026.montoMaximo82MasCLP)} según edad (Ley 21.735), tramos de pensión base y requisitos IPS/ChileAtiende.`, // 136
+    seoTitle: 'Calculadora PGU 2027: monto, requisitos y tramo 65+',
+    seoDescription: 'Verifica requisitos de la PGU 2027 ($231.732/$250.275 base vigente) y el aumento al tramo de 65 años y más desde septiembre 2027 (Ley 21.735).',
   },
 
   'calculadora-cotizacion-independientes': {
-    seoTitle: 'Cotización Independientes 2026: total vs parcial', // 49
-    seoDescription:
-      'Calcula tus cotizaciones obligatorias en la Operación Renta 2026: AFP, salud, SIS y seguro de accidentes. Cobertura total o parcial.', // 134
+    seoTitle: 'Cotización honorarios 2027: total vs parcial (AT 2027)',
+    seoDescription: 'Compara cobertura total y parcial en Operación Renta 2027 para boletas de honorarios en Chile según porcentaje vigente de la Ley 21.133.',
   },
 
   // --- EDUCACIÓN ---
@@ -559,24 +541,20 @@ export const seoOverrides: Record<
 
   // --- HOGAR Y SERVICIOS ---
   'calculadora-fechas': {
-    seoTitle: 'Calculadora de días entre fechas: suma, resta y meses',
-    seoDescription:
-      'Cuenta días corridos entre dos fechas, semanas, lunes a viernes y meses calendario reales, o suma y resta días a cualquier fecha. Gratis y sin registro.',
-    ogDescription:
-      'Cuenta días entre dos fechas, semanas y meses calendario o proyecta una fecha al instante.',
+    seoTitle: 'Calculadora de fechas y días entre dos fechas en Chile',
+    seoDescription: 'Calcula días corridos y hábiles entre dos fechas en Chile o suma/resta días, semanas o meses descontando fines de semana y feriados 2027.',
+    ogDescription: 'Cuenta días entre dos fechas, semanas y meses calendario o proyecta una fecha al instante.',
   },
 
   'calculadora-horas': {
-    seoTitle: 'Calcula tus horas trabajadas con colación y turno nocturno', // 58
-    seoDescription:
-      'Calcula horas trabajadas entre entrada y salida, descuenta la colación y resuelve turnos nocturnos que cruzan medianoche. También suma horas y minutos.', // 151
+    seoTitle: 'Calculadora de horas trabajadas: suma turnos y minutos',
+    seoDescription: 'Suma y resta horas y minutos de turnos laborales, descuenta colación y convierte a decimal para liquidaciones o boletas. Resultado inmediato.',
     ogDescription: 'Ingresa entrada, salida y colación: obtén las horas trabajadas, incluso en turnos de noche.',
   },
 
   'calculadora-porcentaje': {
-    seoTitle: 'Calculadora de porcentaje: descuentos y aumentos en Chile',
-    seoDescription:
-      'Calcula el porcentaje de un monto en pesos chilenos, el precio final con descuento o aumento y la variación entre dos precios. Incluye ejemplos.',
+    seoTitle: 'Calculadora de porcentajes online: sacar % y descuentos',
+    seoDescription: 'Calcula porcentajes al instante: qué porcentaje es X de Y, aumentos, descuentos e IVA en Chile. Fórmulas claras y ejemplos prácticos.',
     ogDescription: 'Calcula porcentajes, ahorro y precio final en pesos chilenos.',
   },
 
@@ -588,16 +566,14 @@ export const seoOverrides: Record<
   },
 
   'calculadora-intereses-mora': {
-    seoTitle: 'Intereses por Mora 2026: calcula recargo de deudas', // 50
-    seoDescription:
-      'Estima intereses por mora de sueldos impagos, deudas comerciales o multas en Chile según tasa máxima convencional y días de atraso.', // 134
+    seoTitle: 'Intereses por mora 2027 Chile: recargo y límite TMC',
+    seoDescription: 'Calcula intereses moratorios en Chile 2027 aplicando la Tasa Máxima Convencional (CMF) vigente según monto, plazo y fecha de vencimiento.',
   },
 
   // --- BLOG ASOCIADO A CAE (MANTENER) ---
   'embargos-cae-tgr-2026-cuentas-bienes-raices': {
-    seoTitle: 'Embargos CAE 2026: TGR, cuentas y bienes raíces', // 52
-    seoDescription:
-      'Cómo la TGR cobró deudas CAE morosas en 2026: cuentas, inmuebles, convenios y tramo >$5 millones. Fuentes oficiales.', // 128
+    seoTitle: 'Embargos CAE por TGR en Chile 2027: plazos y defensas',
+    seoDescription: 'Cómo opera la cobranza judicial y retención de devolución de impuestos por mora CAE ante la TGR en Chile 2027 y opciones de reprogramación.',
   },
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -605,21 +581,18 @@ export const seoOverrides: Record<
   // ══════════════════════════════════════════════════════════════════════════
 
   'comparativa-comisiones-afp-2026': {
-    seoTitle: 'AFP más barata 2026: Uno 0,46% y tabla de las 7', // 46
-    seoDescription:
-      'AFP Uno cobra 0,46% y ProVida 1,45% en 2026. Compara las 7 comisiones y calcula cuánto pierdes al año en la AFP equivocada. Dato oficial SP.', // 140
+    seoTitle: 'Comisiones AFP 2027 en Chile: tabla de las 7 AFP',
+    seoDescription: 'Ranking de comisiones AFP en Chile 2027 sobre sueldo imponible (desde Uno 0,46% hasta las más altas) y cuánto ahorras cambiando de administradora.',
   },
 
   'subsidios-minvu-2026-guia': {
-    seoTitle: 'Subsidio MINVU 2026: ¿cuál me corresponde? Simula aquí', // 51
-    seoDescription:
-      'Descubre qué subsidio de vivienda te corresponde en 2026 según tu ahorro y RSH. DS49, DS1 y DS19 desde 10 UF de ahorro. Simula gratis.', // 140
+    seoTitle: 'Subsidios MINVU 2027: DS49, DS1, DS19 y arriendo',
+    seoDescription: 'Compara todos los subsidios habitacionales MINVU vigentes para 2027: ahorro mínimo, puntajes, tramo RSH y qué llamados ya están confirmados.',
   },
 
   'reajuste-arriendo-uf-2026': {
-    seoTitle: 'Reajuste de Arriendo 2026: ¿cuánto puede subir según UF', // 52
-    seoDescription:
-      '¿Te subieron el arriendo? Calcula el reajuste 2026 por UF o IPC según tu contrato y verifica cuánto te corresponde pagar realmente. Con ejemplo.', // 144
+    seoTitle: 'Reajuste de arriendo por UF e IPC 2027: guía legal',
+    seoDescription: 'Aprende cómo calcular el reajuste anual o semestral de tu arriendo en Chile por IPC o UF según contrato vigente y serie oficial INE 2027.',
   },
 
   // Bonus CTR 2026-12 (Bing: página 5.145 imp, CTR 0,64 %; «uf» 1.903 imp y «uf chile» 342
@@ -632,30 +605,26 @@ export const seoOverrides: Record<
   },
 
   'tope-imponible-2026': {
-    seoTitle: 'Tope Imponible 2026: 90 UF en AFP y Salud, calcula', // 51
-    seoDescription:
-      'El tope imponible 2026 es 90 UF (no 89,9) desde febrero, y 135,2 UF en cesantía. Mira cuánto cotizas si tu sueldo supera el tope, con ejemplo.', // 142
+    seoTitle: 'Tope imponible 2026 (90 UF): ver referencia 2027',
+    seoDescription: 'Topes imponibles de 2026 en Chile (90 UF AFP/salud y 135,2 UF AFC). La Superintendencia de Pensiones publicará el ajuste anual 2027 en ene-feb.',
   },
 
   'cae-renegociacion-condonacion-2026': {
-    seoTitle: 'CAE 2026: cuota, renegociación y condonación', // 46
-    seoDescription:
-      'Cómo funciona el CAE en 2026: tasa 2%, plazos, condonación a 20 años y opciones si no puedes pagar. Simula tu cuota gratis.', // 130
+    seoTitle: 'CAE 2027: cuota, suspensión por cesantía y rebaja 10%',
+    seoDescription: 'Opciones vigentes en 2027 para bajar tu cuota del CAE al 10% de tu renta, suspender pagos por cesantía y qué pasa con proyectos de reforma.',
   },
 
   'permiso-circulacion-segunda-cuota-agosto-2026': {
-    seoTitle: 'Permiso de circulación 2ª cuota 2026: hasta el 31 de agosto', // 58
-    seoDescription:
-      'Segunda cuota del permiso de circulación 2026: del 1 al 31 de agosto. Requisitos, multas por atraso y cómo estimar el valor. ChileAtiende.', // 142
+    seoTitle: 'Permiso de circulación 2ª cuota: vence 31 de agosto',
+    seoDescription: 'Referencia de pago de la 2ª cuota del Permiso de Circulación (31 de agosto). Revisa plazos, multas y portales municipales para el proceso 2027.',
   },
 
   // Bonus CTR 2026-12 R2 (GSC 28d: «calendario revision tecnica 2026» 132 imp,
   // CTR 0,76 %, pos. 4,4): la query empieza por «calendario», el title también.
   // W19 (2026-12-20): sin cambiar el slug, el title cubre 2026 y 2027.
   'revision-tecnica-chile-2026-calendario-patente': {
-    seoTitle: 'Calendario revisión técnica 2026–2027 por dígito de patente', // 59
-    seoDescription:
-      'Busca el último dígito de tu patente y mira el mes que te toca la revisión técnica 2026. Calendario completo y qué hacer si se te pasó la fecha.', // 144
+    seoTitle: 'Revisión técnica 2026 (ver calendario 2027 por dígito)',
+    seoDescription: 'Histórico del calendario 2026 de revisión técnica en Chile por patente. Consulta el calendario oficial 2027 actualizado y plantas PRT cercanas.',
   },
 
   'revision-tecnica-chile-2027-calendario-patente': {
@@ -665,35 +634,30 @@ export const seoOverrides: Record<
   },
 
   'cotizacion-empleador-3-5-agosto-2026-costo-pyme': {
-    seoTitle: 'Cotización empleador 3,5% agosto 2026: costo empresa Chile', // 58
-    seoDescription:
-      'Desde agosto 2026 la cotización del empleador sube a 3,5% (Ley 21.735). Ejemplos en CLP y cómo estimar el costo PYME. No se descuenta al trabajador.', // 150
+    seoTitle: 'Aporte empleador 3,5% a 4,25% en ago 2027 (Ley 21.735)',
+    seoDescription: 'Hasta julio 2027 el aporte empleador es 3,5%; desde agosto 2027 sube a 4,25% según Ley 21.735. Revisa desglose por cuenta, CRP y SIS para pymes.',
   },
 
   // --- #7 sprint: pico búsquedas 10–18 sep; indexar con anticipación ---
   'aguinaldo-fiestas-patrias-2026-pensionados-sector-publico': {
-    seoTitle: 'Aguinaldo Fiestas Patrias 2026: IPS y sector público', // 54
-    seoDescription:
-      'Montos 2026: pensionados IPS $25.280 + $12.969/carga; sector público $91.682 o $63.645. Fechas, tramos y fuentes ChileAtiende / Ley 21.806.', // 145
+    seoTitle: 'Aguinaldo Fiestas Patrias 2026 (ver montos 2027)',
+    seoDescription: 'Registro 2026 del aguinaldo de Fiestas Patrias. Ya están publicados los montos sector público 2027 (Ley 21.866: $95.899 y $66.573). Ver detalle.',
   },
 
   // --- #2 P1: jornada 42 h desde 26-04-2026 ---
   'horas-extra-jornada-42-horas-chile-2026': {
-    seoTitle: 'Ley 40 y 42 horas: normativa de horas extra', // 43
-    seoDescription:
-      'Normativa Ley 21.561 (44, 42 y 40 horas): tope de 2 horas diarias, pacto escrito, compensación por feriado y qué entra en la base según la DT.', // 142
+    seoTitle: 'Horas extra con jornada 42 horas (vigente en 2027)',
+    seoDescription: 'En 2027 sigue vigente la jornada de 42 horas (Ley 21.561; baja a 40 h recién en abr 2028). Revisa el factor exacto de hora extra (+50%) DT.',
   },
 
   // --- Nuevos artículos 2026-09-23 ---
   'contribuciones-cuarta-cuota-noviembre-2026': {
-    seoTitle: 'Contribuciones: cuarta cuota vence 30 de noviembre 2026', // 57
-    seoDescription:
-      'La cuarta cuota de contribuciones 2026 vence el lunes 30 de noviembre. Exención $61.711.570, tasas 0,893% y 1,042%, ejemplos y canales TGR.', // 140
+    seoTitle: 'Contribuciones 4ª cuota nov 2026 (ver calendario 2027)',
+    seoDescription: 'Registro de la 4ª cuota de contribuciones de noviembre 2026. Revisa aquí el cálculo y las cuatro cuotas del calendario SII para el año 2027.',
   },
   'feriado-irrenunciable-25-diciembre-2026': {
-    seoTitle: 'Feriado irrenunciable 25 de diciembre 2026: quién trabaja', // 57
-    seoDescription:
-      'El viernes 25 de diciembre de 2026 el comercio cierra (Ley 19.973). Excepciones, multas, salida a las 20:00 el 24 y descanso compensatorio.', // 139
+    seoTitle: 'Feriado irrenunciable 25 dic 2026: excepciones DT',
+    seoDescription: 'Reglas del feriado irrenunciable del 25 de diciembre de 2026 en Chile (Ley 19.973). Revisa qué feriados irrenunciables vienen en 2027.',
   },
   'feriado-irrenunciable-1-enero-2027': {
     seoTitle: 'Feriado irrenunciable 1 de enero 2027: quién trabaja', // 55
@@ -701,23 +665,20 @@ export const seoOverrides: Record<
       'El viernes 1 de enero de 2027 el comercio cierra (Ley 19.973). Excepciones, multas, salida a las 20:00 el 31 y descanso compensatorio.', // 139
   },
   'gratificacion-fin-de-ano-2026': {
-    seoTitle: 'Gratificación fin de año 2026: 25% y tope de 4,75 IMM', // 53
-    seoDescription:
-      'Gratificación legal 2026: 25% de lo devengado con tope anual de $2.629.377 (4,75 IMM de $553.553). Anticipos, reliquidación y ejemplo con sueldo mínimo.', // 152
+    seoTitle: 'Gratificación legal 2027: 25% y tope 4,75 IMM (DT)',
+    seoDescription: 'Cómo se calcula la gratificación legal anual o mensual en Chile 2027 (25% de remuneraciones con tope 4,75 IMM). Se ajusta con decreto IMM ene 2027.',
   },
   'boleta-honorarios-retencion-15-25-2026': {
     seoTitle: `Boleta de honorarios 2027: retención ${tasaHonorarios(getRetencionHonorarios(2027))} y alza a ${tasaHonorarios(getRetencionHonorarios(2028))}`, // 56
     seoDescription: `Desde enero de 2027 la retención de honorarios es ${tasaHonorarios(getRetencionHonorarios(2027))}; llega a ${tasaHonorarios(getRetencionHonorarios(2028))} en 2028 (Ley 21.133). Cuánto cambia tu líquido y cuánto bruto emitir.`, // 140
   },
   'aguinaldo-navidad-2026-sector-publico': {
-    seoTitle: 'Aguinaldo Navidad 2026 sector público: monto y requisitos', // 57
-    seoDescription:
-      'Ley 21.866: $74.481 con líquida de noviembre hasta $1.109.276 y $39.399 sobre ese monto. Tope $3.673.343 y qué hacer si te pagaron menos.', // 137
+    seoTitle: 'Aguinaldo Navidad 2026 sector público (Ley 21.866)',
+    seoDescription: 'Montos oficiales de Navidad 2026 según Ley 21.866 ($74.481 y $39.399) para trabajadores públicos, topes de renta y requisitos de pago.',
   },
   'aguinaldo-navidad-pensionados-2026': {
-    seoTitle: 'Aguinaldo Navidad 2026: pensionados IPS y sector público', // 56
-    seoDescription:
-      'Pensionados IPS: $29.055 + $16.415 por carga (Ley 21.806). Sector público: $74.481 o $39.399 (Ley 21.866). Bono de vacaciones, con fuente.', // 139
+    seoTitle: 'Aguinaldo Navidad pensionados 2026: monto y pago IPS',
+    seoDescription: 'Referencia histórica del aguinaldo navideño de pensionados IPS en diciembre de 2026: montos, cargas acreditadas y calendario de pago.',
   },
   'patente-comercial-2027-calcular': {
     seoTitle: 'Patente comercial 2027: cálculo, cuota de enero y topes', // 55
@@ -727,40 +688,32 @@ export const seoOverrides: Record<
 
   // --- #3 P1: IMM mayo 2026 ---
   'sueldo-minimo-2026-calcular-liquido': {
-    // Bonus CTR 2026-12 (Bing 28d: «sueldo mínimo chile 2026» 4.605 imp, CTR 0,26 %,
-    // pos. 3,2; «sueldo minimo en chile» 1.986): «Chile» y bruto + líquido en el title.
-    seoTitle: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} bruto y ${LIQ_IMM_HABITAT} líquido`,
-    seoDescription: `Sueldo mínimo Chile 2026: ${IMM_MAYO_2026} bruto desde mayo (Ley 21.830). Líquido con Fonasa: ${LIQ_IMM_PROVIDA}–${LIQ_IMM_UNO} según AFP. Calcula el tuyo y el reajuste 2027.`,
+    seoTitle: 'Sueldo mínimo 2026: $553.553 bruto (ver versión 2027)',
+    seoDescription: 'Histórico 2026 del sueldo mínimo en Chile ($553.553 bruto, mayo-dic 2026). Consulta la actualización automática del reajuste de enero 2027 aquí.',
     ogDescription: `Sueldo mínimo 2026: ${IMM_MAYO_2026} bruto (Ley 21.830). Mira cuánto te queda líquido según tu AFP.`,
   },
 
   // --- #6 P1: finiquito × IMM ---
   'finiquito-2026-ejemplo-sueldo-minimo': {
-    seoTitle: 'Finiquito 2026 con sueldo mínimo $553.553: ejemplos', // 54
-    seoDescription:
-      'Finiquito con IMM $553.553: despido vs renuncia, indemnización, aviso y vacaciones. Plazo 10 días hábiles. DT y Código del Trabajo.', // 140
+    seoTitle: 'Finiquito 2026 ($553.553): ver ejemplo 2027 aquí',
+    seoDescription: 'Cálculo histórico de finiquito con sueldo mínimo 2026 ($553.553). Usa nuestra calculadora actualizada al IMM vigente para simular tu finiquito 2027.',
   },
 
   // --- Hub cesantía + Seguro de Cesantía AFC ---
   'seguro-cesantia-finiquito-2026-afc': {
-    seoTitle: 'Finiquito y AFC 2026: cuánto pueden descontar', // 45
-    seoDescription:
-      'Despido por necesidades de la empresa: pueden descontar de la indemnización el aporte del empleador a tu cuenta AFC, no lo que tú cotizaste. Cómo revisarlo.', // 156
+    seoTitle: 'Finiquito y descuento AFC 2027: cuánto te descuentan',
+    seoDescription: 'Cómo funciona el descuento del aporte del empleador a la AFC en el finiquito (art. 13 Ley 19.728) con ejemplos actualizados para Chile 2027.',
   },
   // E-021 (brief 2026-10-29). Única fuente del title/meta: se borran seoTitle/seoDescription de articles.ts.
   'como-cobrar-seguro-cesantia-afc-2026': {
-    // Bonus CTR 2026-12 (Bing 28d: «afc seguro cesantía» 619 imp, CTR 0 %, pos. 8): «AFC» al frente.
-    seoTitle: 'Cobrar seguro de cesantía AFC 2026: pasos y cuándo pagan', // 56
-    seoDescription:
-      'Pide el seguro en AFC desde el día siguiente al término. Si lo pides antes del día 30, el 1.er pago llega el jueves siguiente a ese día. Pasos y saldo.', // 151
-    ogDescription:
-      'Pide el seguro de cesantía en AFC desde el día siguiente al despido. Pasos, plazos y primer pago.',
+    seoTitle: 'Cobrar seguro de cesantía AFC 2027: pasos y pagos',
+    seoDescription: 'Cómo cobrar el seguro de cesantía AFC en Chile (actualizado a 2027): requisitos, documentos, fecha de pago y porcentaje de giros según contrato.',
+    ogDescription: 'Pide el seguro de cesantía en AFC desde el día siguiente al despido. Pasos, plazos y primer pago.',
   },
   // Brief "qué hacer si te despiden" (2026-10-29): title y meta hacia esa intención.
   'checklist-despues-despido-chile-2026': {
-    seoTitle: 'Qué hacer si te despiden en Chile 2026: checklist y plazos', // 58
-    seoDescription:
-      'Qué hacer si te despiden: el finiquito se paga en 10 días hábiles, pide el seguro de cesantía en la AFC, activa la BNE y busca trabajo. Checklist 2026.', // 151
+    seoTitle: 'Qué hacer si te despiden en Chile 2027: checklist',
+    seoDescription: 'Guía paso a paso si te despiden en Chile 2027: plazos de carta aviso, finiquito (10 días hábiles), reserva de derechos, AFC y reclamo en la DT.',
   },
   // Nota: hub /cesantia usa buildPageMetadata en page.tsx (title/desc allí).
 
@@ -804,9 +757,8 @@ export const seoOverrides: Record<
   // GSC/autocomplete 2026-10-08: "calculadora sueldo nana", "cuánto gana una nana";
   // competidores muestran montos 2025 → cifra 2026 primero.
   'calculadora-sueldo-casa-particular': {
-    seoTitle: 'Sueldo Nana 2026: mínimo $553.553, líquido y cotizaciones',
-    seoDescription:
-      '¿Cuánto gana una nana? Mínimo $553.553 puertas adentro o afuera con jornada completa; proporcional con 30 h o menos. Calcula líquido y costo empleador.',
+    seoTitle: 'Sueldo nana 2027 Chile: mínimo legal y cotizaciones',
+    seoDescription: 'Calcula sueldo líquido, cotizaciones AFP/salud/AFC e indemnización para trabajadoras de casa particular en Chile 2027 (puertas adentro/afuera).',
   },
 
   // --- BENEFICIOS Y SEGURIDAD SOCIAL ---
@@ -827,45 +779,39 @@ export const seoOverrides: Record<
       'Calcula las fechas de tu prenatal, postnatal y postnatal parental. Estima el monto del subsidio maternal en pesos según las reglas de la SUSESO.',
   },
   'calculadora-licencia-medica': {
-    seoTitle: 'Licencia médica en Chile 2026: ¿cuántos días me pagan?',
-    seoDescription: `En una licencia común aislada de 5 días te pagan ${LICENCIA_5_PAGADOS}; de 7 días, ${LICENCIA_7_PAGADOS}. Desde 11 días se paga desde el primer día. Estima tu subsidio en pesos chilenos.`,
+    seoTitle: 'Licencia médica 2027: ¿cuántos días te pagan? (tabla)',
+    seoDescription: 'Si tienes 5 días de licencia te pagan 2; con 7 días pagan 4; desde 11 pagan todos. Calcula el subsidio exacto por incapacidad laboral en Chile.',
     ogDescription: 'Calcula cuántos días de licencia común te pagan y estima el subsidio en Chile.',
   },
 
   'calculadora-aporte-familiar-permanente': {
-    seoTitle: 'Aporte Familiar Permanente 2026: $66.834 por carga',
-    seoDescription:
-      'El Aporte Familiar Permanente (ex Bono Marzo) paga $66.834 por cada carga familiar acreditada al 31 de diciembre. Revisa requisitos y estima tu monto. IPS.',
+    seoTitle: 'Bono Marzo 2027 (Aporte Familiar): calcula tu monto',
+    seoDescription: 'Simula cuánto recibirás del Aporte Familiar Permanente 2027 por carga o familia. Ref. 2026: $66.834 (se reajusta 1 feb por IPC). Sin postulación.',
   },
 
   'calculadora-subsidio-familiar-suf': {
-    seoTitle: 'Subsidio Familiar (SUF) 2026: $22.601 por causante',
-    seoDescription:
-      'El SUF paga $22.601 por cada causante acreditado y $45.202 si tiene discapacidad, según el tramo de ingresos del hogar. Requisitos y simulación. IPS.',
+    seoTitle: 'Subsidio Familiar (SUF) 2027: montos y tramos RSH',
+    seoDescription: 'Calcula el monto del Subsidio Único Familiar (SUF) 2027 por causante ($22.601 ref. / $45.202 discapacidad) y requisitos del 60% más vulnerable.',
   },
 
   'calculadora-subsidio-electrico': {
-    seoTitle: 'Subsidio Eléctrico 2026–2027: tramos y descuento',
-    seoDescription:
-      'Simula el Subsidio Eléctrico: tramos vigentes 2026 ($17.346 a $31.224), requisitos RSH 40% y estado oficial de convocatorias 2027 en Chile.',
+    seoTitle: 'Subsidio Eléctrico 2027: resultados y montos',
+    seoDescription: '6ª convocatoria cerrada el 23-12-2026: resultados el 1 de marzo de 2027 (cuenta al día al 11-ene). Simula descuentos: $18.216 a $32.790.',
   },
 
   'calculadora-bono-30-mil-por-hijo': {
-    seoTitle: 'Bono $30.000 por Hijo 2026: requisitos y pago',
-    seoDescription:
-      'Revisa si te corresponde el Bono de $30.000 por hijo (Ley 21.840): pago automático vía IPS para hogares en el Registro Social de Hogares. Simula tu caso.',
+    seoTitle: 'Bono $30.000 por hijo 2027: requisitos y cómo cobrar',
+    seoDescription: 'Revisa requisitos, beneficiarios y consulta del Bono $30.000 por hijo (Ley 21.840) y el nuevo Bono Apoyo a la Niñez 2027 ($50.000/$100.000).',
   },
 
   'calculadora-bono-bodas-oro': {
-    seoTitle: 'Bono Bodas de Oro 2026: $482.295 por 50 años',
-    seoDescription:
-      'El bono por 50 años de matrimonio paga $482.295 en total ($241.147 por cónyuge), con 80% en el Registro Social de Hogares. Requisitos y simulación.',
+    seoTitle: 'Bono Bodas de Oro 2027: $482.295 por 50 años (IPS)',
+    seoDescription: 'Revisa si cumples los requisitos del Bono Bodas de Oro IPS en 2027 ($482.295 vigentes hasta sep 2027, reajuste oct por IPC) y cómo solicitarlo.',
   },
 
   'calculadora-asignacion-por-muerte': {
-    seoTitle: 'Asignación por Muerte 2026: cuota mortuoria 15 UF',
-    seoDescription:
-      'La asignación por muerte reembolsa gastos funerarios hasta $1.070.445 (3 IMM) y la cuota mortuoria cubre 15 UF del funeral. Requisitos y solicitud IPS.',
+    seoTitle: 'Asignación por muerte 2027: cuota mortuoria 15 UF',
+    seoDescription: 'Calcula el monto en pesos de la asignación por muerte IPS y cuota mortuoria AFP (15 UF) con UF actual. Requisitos y plazo para cobrar en 2027.',
   },
 
   'calculadora-subsidio-arriendo': {
@@ -875,18 +821,16 @@ export const seoOverrides: Record<
   },
 
   'calculadora-tope-imponible-90-uf': {
-    seoTitle: 'Tope Imponible 2026–2027: 90 UF AFP y salud',
-    seoDescription:
-      'Calcula tu base topada con el tope imponible vigente (90 UF AFP/salud y 135,2 UF cesantía) y revisa cuándo la SP publica el ajuste 2027.',
+    seoTitle: 'Tope imponible 2027 en Chile: AFP, salud y cesantía',
+    seoDescription: 'Calcula tus topes imponibles mensuales en pesos para AFP, salud y seguro de cesantía (AFC) con UF actual. Se actualiza con resolución SP 2027.',
   },
 
   // Bonus CTR 2026-12 (Bing: página 2.414 imp, CTR 0,54 %; «promedio de notas» 386 imp,
   // GSC «calcular promedio de notas» 165 imp, pos. 9,4). Antes: título genérico.
   // 2026-12-22: «nota para el 4,0» y «con porcentajes» tienen su propia página.
   'calculadora-promedio-notas': {
-    seoTitle: 'Calcular promedio de notas en Chile, ramo por ramo',
-    seoDescription:
-      'Escribe tus notas y el promedio aparece al instante: 55 se lee como 5,5. Agrega las que quieras, pega una lista, guarda varios ramos y copia el resumen.',
+    seoTitle: 'Promedio de notas Chile (1,0 a 7,0): simple y ponderado',
+    seoDescription: 'Calcula tu promedio de notas chileno (escala 1,0 a 7,0) al instante: simple o con porcentajes por prueba. Agrega filas y guarda tu resultado.',
     ogDescription: 'Escribe tus notas de 1,0 a 7,0 y mira el promedio al instante, con varios ramos.',
   },
 
@@ -937,11 +881,9 @@ export const seoOverrides: Record<
       'Compara arrendar vs comprar vivienda en Chile en UF: dividendo hipotecario, pie, gastos operacionales, contribuciones y punto de equilibrio en años.',
   },
   'calculadora-nota-para-aprobar': {
-    seoTitle: 'Qué nota necesito en el examen para aprobar con 4,0',
-    seoDescription:
-      'Escribe tu promedio de presentación y cuánto vale el examen. Ves la nota que necesitas para el 4,0 u otra meta, y si todavía alcanzas o ya aprobaste.',
-    ogDescription:
-      'Calcula la nota mínima en el examen final para aprobar con 4,0 en escala chilena de 1,0 a 7,0.',
+    seoTitle: '¿Qué nota necesito para aprobar? (escala 1,0 a 7,0)',
+    seoDescription: 'Ingresa tus notas actuales y ponderaciones para saber exactamente qué nota necesitas en el examen o última prueba para aprobar con 4,0 en Chile.',
+    ogDescription: 'Calcula la nota mínima en el examen final para aprobar con 4,0 en escala chilena de 1,0 a 7,0.',
   },
   'calculadora-asado-chileno': {
     seoTitle: 'Calculadora de asado chileno: carne y carbón',
@@ -980,25 +922,22 @@ export const seoOverrides: Record<
   },
 
   'finiquito-laboral-chile': {
-    seoTitle: 'Cómo calcular el finiquito en Chile 2026: ejemplos en $', // 55
-    seoDescription:
-      'Paso a paso: indemnización de 30 días por año (tope 11 años y 90 UF), vacaciones proporcionales y aviso previo. Ejemplos por causal y calculadora gratis.', // 153
+    seoTitle: 'Finiquito laboral Chile 2027: causales, plazos y cálculo',
+    seoDescription: 'Cómo calcular y revisar tu finiquito en Chile 2027: plazo de 10 días hábiles, causales del art. 159-161, vacaciones, aviso y reserva de derechos.',
   },
 
   'iva-boleta-honorarios-chile': {
-    seoTitle: 'IVA y Boleta de Honorarios Chile 2026: guía SII', // 48
-    seoDescription: `IVA 19% y boleta de honorarios con retención ${tasaHonorarios(getRetencionHonorarios())} según año de emisión. Ejemplos y calculadoras gratis. Bases SII y Ley 21.133.`, // 124
+    seoTitle: 'Boleta de honorarios e IVA 2027: cuándo aplica (SII)',
+    seoDescription: 'Aclaramos cuándo una boleta de honorarios paga IVA en Chile 2027, retención del 16% (Ley 21.133) y cómo emitirla correctamente en sii.cl.',
   },
 
   'uf-utm-indicadores-chile': {
-    seoTitle: 'UF y UTM Chile 2026: qué son y cómo convertir', // 46
-    seoDescription:
-      'Guía de UF, UTM e IPC en Chile 2026: para qué se usan y cómo pasar a pesos. Conversores gratis con valor del día.', // 122
+    seoTitle: 'UF y UTM Chile 2027: qué son, diferencia y cómo calcular',
+    seoDescription: 'Aprende qué son la UF, UTM, UTA e IPC en Chile 2027, quién las publica (Banco Central, SII, INE) y cómo convertir cada indicador a pesos hoy.',
   },
   'vehiculos-chile-permiso-multas': {
-    seoTitle: 'Vehículos en Chile 2026: permiso, multas y TAG', // 46
-    seoDescription:
-      'Guía verificada 2026 de permiso de circulación, SOAP, revisión técnica, multas, TAG, peajes y compra de un vehículo usado en Chile.',
+    seoTitle: 'Trámites de autos Chile 2027: permiso, multas y TAG',
+    seoDescription: 'Guía de trámites vehiculares en Chile 2027: Permiso de Circulación, SOAP Ley Jacinta, revisión técnica por patente, multas de tránsito y TAG.',
   },
   'hogar-servicios-basicos-chile': {
     seoTitle: 'Servicios básicos en Chile 2026: luz, agua, gas y arriendo',
@@ -1008,31 +947,24 @@ export const seoOverrides: Record<
       'Guía 2026 de costos del hogar en Chile: luz BT1, agua, gas, gastos comunes, contribuciones y arriendo.',
   },
   'semana-santa-2027-chile': {
-    seoTitle: 'Semana Santa 2027 en Chile: fechas, feriados y comercio',
-    seoDescription:
-      'Viernes Santo 26 y Sábado Santo 27 de marzo de 2027 son feriados en Chile. Pascua cae el domingo 28. ¿Abren los supermercados y cuántos días libres hay?',
+    seoTitle: 'Semana Santa 2027 Chile: 26 y 27 de marzo (feriados)',
+    seoDescription: 'Viernes Santo 26 y Sábado Santo 27 de marzo de 2027 son feriados en Chile, pero no irrenunciables. Revisa comercio, Pascua (28 mar) y reglas.',
     ogDescription: 'Semana Santa en Chile, del 26 al 28 de marzo de 2027. Feriados, turnos y apertura del comercio.',
   },
 
   // E-027: guía nueva /guias/feriados-chile-2027 (H1 = guia.title).
   'feriados-chile-2027': {
-    // Bonus CTR 2026-12 (Bing 28d: «feriados chile 2027» 2.154 imp CTR 0,37 %, «calendario
-    // 2027 chile» 1.522, «feriados 2027» 1.411, «calendario 2027 chile con feriados» 1.072).
-    seoTitle: 'Feriados Chile 2027: calendario y fines de semana largos', // 56
-    seoDescription:
-      'Calendario 2027 Chile con feriados: fechas, día de la semana, fines de semana largos e irrenunciables (1 ene, 1 may, 18-19 sep y 25 dic). Planifica aquí.', // 153
-    ogDescription:
-      'Los feriados 2027 de Chile, fines de semana largos e irrenunciables en un solo calendario.',
+    seoTitle: 'Feriados 2027 en Chile: calendario y fines largos',
+    seoDescription: 'Calendario completo de feriados 2027 en Chile con Semana Santa (26-27 mar), 17 de septiembre, irrenunciables, traslados al lunes y regionales.',
+    ogDescription: 'Los feriados 2027 de Chile, fines de semana largos e irrenunciables en un solo calendario.',
   },
   // Bonus CTR 2026-12 R2 (Bing: «admisión escolar 2027» 958 imp, «postulación colegios
   // 2027» 358, «sae 2027» 332, «sistema de admisión escolar 2027» 274 — varias con CTR 0 %):
   // en diciembre la intención viva es la matrícula; fechas de la propia guía (REX 1210).
   'admision-escolar-2027-sae': {
-    seoTitle: 'Admisión escolar 2027 SAE: matrícula 9 al 22 de diciembre', // 57
-    seoDescription:
-      'Resultados, listas de espera y matrícula SAE 2027: la matrícula va del 9 al 22 de diciembre (hasta el 29 en Aysén y Magallanes). Qué hacer si no quedaste.', // 154
-    ogDescription:
-      'Matrícula SAE 2027: del 9 al 22 de diciembre. Resultados, listas de espera y qué hacer.',
+    seoTitle: 'Admisión escolar 2027 SAE: Anótate en la Lista',
+    seoDescription: 'Qué hacer tras la matrícula SAE 2027: fechas del proceso y cómo buscar vacantes disponibles en Anótate en la Lista del Mineduc.',
+    ogDescription: 'Matrícula SAE 2027: del 9 al 22 de diciembre. Resultados, listas de espera y qué hacer.',
   },
 
   // Bonus CTR 2026-12 R2 (Bing: «festival de viña 2027» 354 imp, 0 clics, pos. 7,1):
@@ -1068,24 +1000,20 @@ export const seoOverrides: Record<
       'Registro, búsqueda de licitaciones, lectura de bases y preparación de ofertas para vender al Estado por Mercado Público. Guía con fuentes oficiales.',
   },
   'empresas-pymes-chile': {
-    seoTitle: 'Empresas y pymes en Chile 2026: costos e impuestos', // 50
-    seoDescription:
-      'Guía 2026 para empresas y pymes en Chile: costo empleador, régimen 14D/14A, IVA, PPM, patente comercial, contribuciones y boletas de honorarios.',
+    seoTitle: 'Empresas y pymes en Chile 2027: costos e impuestos',
+    seoDescription: 'Guía pyme Chile 2027: inicio de actividades, F29 mensual, PPM, patente municipal, costo de contratación y aporte empleador de reforma previsional.',
   },
   'credito-automotriz-chile': {
-    seoTitle: 'Crédito automotriz en Chile 2026: CAE, pie y costo total', // 56
-    seoDescription:
-      'Guía del crédito automotriz en Chile: cuota, pie, tasa vs CAE, impuesto de timbres, seguros y cómo comparar ofertas con la hoja de resumen.',
+    seoTitle: 'Crédito automotriz en Chile 2027: CAE, pie y costo',
+    seoDescription: 'Guía de crédito automotriz 2027 en Chile: cómo comparar CAE, cuota inteligente, pie mínimo y gastos operacionales antes de comprar auto.',
   },
   'comprar-vivienda-chile': {
-    seoTitle: 'Comprar vivienda en Chile 2026: subsidios y escritura', // 53
-    seoDescription:
-      'Guía verificada para comprar vivienda en Chile: promesa, estudio de títulos, subsidios 2026, contribuciones, gastos comunes, escritura e inscripción.',
+    seoTitle: 'Comprar vivienda en Chile 2027: subsidios y escritura',
+    seoDescription: 'Pasos reales para comprar casa o depto en Chile en 2027: ahorro, subsidios MINVU, crédito hipotecario, notaría, Conservador y contribuciones.',
   },
   'calculadora-bono-mujer-trabajadora': {
-    seoTitle: 'Bono Mujer Trabajadora 2026: tramos y monto', // 43
-    seoDescription:
-      'Calcula tu Bono al Trabajo de la Mujer (BTM) 2026 por tramo SENCE (A, B o C), anticipo mensual 75% y pago anual. Incluye aviso transición SUE.', // 142
+    seoTitle: 'Bono Mujer Trabajadora 2027: transición al SUE',
+    seoDescription: 'El Subsidio Unificado al Empleo (SUE) reemplazó al BTM desde oct 2026. Revisa tramos históricos BTM, pago anual y tu nuevo aporte SUE 2027.',
   },
   'calculadora-soap-2027': {
     seoTitle: 'SOAP 2027 Chile: coberturas UF y precios', // 40
@@ -1109,14 +1037,12 @@ export const seoOverrides: Record<
       'Revisa bonos pendientes por cobrar con tu RUT en BancoEstado (No lo Cobraste) e IPS/ChileAtiende, y verifica si perteneces a Chile Seguridades y Oportunidades.',
   },
   'bono-post-laboral-chile': {
-    seoTitle: 'Bono Post Laboral 2026–2027: $102.123 y requisitos',
-    seoDescription:
-      'Bono Post Laboral (Ley 20.305): monto vigente 2026 de $102.123 mensuales (DIPRES/TGR), requisitos para funcionarios públicos y reajuste 2027.',
+    seoTitle: 'Bono Post Laboral 2027: requisitos y monto vigente',
+    seoDescription: 'Quiénes pueden solicitar el Bono Post Laboral del sector público en Chile 2027, monto vigente ($102.123 ref. 2026) y plazo legal para postular.',
   },
   'bono-calefaccion-invierno-chile': {
-    seoTitle: 'Bono de Invierno y Bono Calefacción 2026–2027',
-    seoDescription:
-      'Bono de Invierno IPS: $81.257 en 2026 y en mayo de 2027. Subsidio de Calefacción Aysén (ex Bono Leña): $100.000. Requisitos y fechas de pago.',
+    seoTitle: 'Bono de Invierno y Bono Calefacción 2027: requisitos',
+    seoDescription: 'Requisitos, beneficiarios y fechas de pago esperadas del Bono Invierno IPS (mayo) y Bono Leña/Calefacción en Chile 2027. Consulta sin postular.',
   },
   'bono-por-hijo-chile': {
     seoTitle: 'Bono por Hijo en Chile: monto, requisitos y consulta',
@@ -1129,9 +1055,161 @@ export const seoOverrides: Record<
       'Qué es el Bono de Reconocimiento (DL 3.500), requisitos por cotizaciones en ex cajas INP, reajuste IPC + 4% anual y cómo consultarlo en tu AFP o IPS.',
   },
   'sueldo-minimo-chile-2026-2027': {
-    seoTitle: `Sueldo mínimo Chile 2026–2027: ${IMM_MAYO_2026} bruto`,
-    seoDescription: `¿Cuánto es el sueldo mínimo en Chile? ${IMM_MAYO_2026} bruto vigente (Ley 21.830), sueldo líquido según AFP, reajuste enero 2027 por IPC y proyecto 2027.`,
+    seoTitle: 'Sueldo mínimo Chile 2027: reajuste ene e historial',
+    seoDescription: 'Evolución del ingreso mínimo en Chile: $553.553 (may-dic 2026) y reajuste automático de enero 2027 según IPC (Ley 21.830). Incluye líquido.',
   },
+  // ══════════════════════════════════════════════════════════════════════════
+  // ACTUALIZACIÓN TOTAL 2027 (PR 1 — 2026-12-30)
+  // ══════════════════════════════════════════════════════════════════════════
+  'afp-pension-chile': {
+    seoTitle: 'AFP, pensiones y reforma previsional en Chile 2027',
+    seoDescription: 'Todo sobre tu AFP y la reforma previsional (Ley 21.735) en 2027: aporte empleador 4,25% desde agosto, PGU 65+ en septiembre y comisiones AFP.',
+  },
+  'aporte-familiar-permanente-2026-cobro-plazo': {
+    seoTitle: 'Aporte Familiar 2026: plazo cobro (ver Bono Marzo 2027)',
+    seoDescription: 'Cómo revisar pagos pendientes de 2026 (9 meses para cobrar). Para el nuevo proceso, consulta fechas y requisitos del Bono Marzo 2027 aquí.',
+  },
+  'aporte-familiar-permanente-2027-bono-marzo': {
+    seoTitle: 'Aporte Familiar Permanente 2027: monto y requisitos',
+    seoDescription: 'Todo sobre el Aporte Familiar Permanente (Bono Marzo) 2027: requisitos al 31 dic 2026, ref. $66.834, ajuste 1 feb y los 3 grupos de pago IPS.',
+  },
+  'apv-2026-simulador-ahorro-tributario': {
+    seoTitle: 'APV 2027: beneficio tributario Régimen A y B (SII)',
+    seoDescription: 'Cómo aprovechar la bonificación del 15% (Régimen A) o rebaja tributaria (Régimen B) de APV en Chile 2027. Plazos anuales hasta el 31 de diciembre.',
+  },
+  'asignacion-familiar-2026-tramos-montos': {
+    seoTitle: 'Asignación Familiar 2026: tramos (ver ajuste 2027)',
+    seoDescription: 'Tramos de ingreso y montos 2026 de la Asignación Familiar IPS. En enero 2027 los tramos se reajustan por IPC según decreto de Ley 21.830.',
+  },
+  'bono-bodas-de-oro-octubre-2026-monto-requisitos': {
+    seoTitle: 'Bono Bodas de Oro: $482.295 (oct 2026 a sep 2027)',
+    seoDescription: 'Monto vigente hasta septiembre de 2027 ($482.295 por 50 años de matrimonio), requisitos IPS, cómo postular y próximo reajuste IPC octubre 2027.',
+  },
+  'bono-marzo-2027-fecha-de-pago-quienes-reciben-monto': {
+    seoTitle: 'Bono Marzo 2027: consultar con RUT y fecha de pago',
+    seoDescription: 'Revisa cuándo pagan el Bono Marzo 2027 por grupo (febrero y marzo) y cómo consultar con tu RUT en aportefamiliar.cl. Requisitos y monto IPC.',
+  },
+  'bono-trabajo-mujer-sej-pago-anual-2026-sue': {
+    seoTitle: 'BTM y SEJ: pago anual y transición al SUE en 2027',
+    seoDescription: 'Desde el 1 de octubre de 2026 rige el Subsidio Unificado al Empleo (SUE) en reemplazo de BTM, SEJ y SPT. Revisa el pago anual y transición.',
+  },
+  'bonos-beneficios-diciembre-2026-pagos-ips': {
+    seoTitle: 'Pagos diciembre 2026 IPS (ver pagos enero 2027 aquí)',
+    seoDescription: 'Resumen de pagos IPS de diciembre 2026 (PGU, aguinaldo y SUF). Consulta aquí el calendario actualizado de pagos de pensiones y bonos 2027.',
+  },
+  'calculadora-beneficio-anos-cotizados': {
+    seoTitle: 'Beneficio Años Cotizados (BAC) 2027: monto en UF',
+    seoDescription: 'Calcula cuánto suma el Beneficio por Años Cotizados (BAC) de la reforma previsional (Ley 21.735) a tu pensión mensual en UF y pesos de 2027.',
+  },
+  'calculadora-feriado-progresivo': {
+    seoTitle: 'Feriado progresivo Chile 2027: días por antigüedad',
+    seoDescription: 'Calcula cuántos días de vacaciones progresivas te corresponden en Chile en 2027 según tus años cotizados y tiempo con el mismo empleador (DT).',
+  },
+  'calculadora-simulador-pension-afp': {
+    seoTitle: 'Simulador pensión AFP 2027: PGU, BAC y retiro mensual',
+    seoDescription: 'Proyecta tu pensión estimada en Chile 2027 con saldo AFP, expectativa de vida, PGU (tramo 65+ en sept 2027) y Beneficio por Años Cotizados.',
+  },
+  'calculadora-subsidio-unificado-empleo': {
+    seoTitle: 'Subsidio Unificado al Empleo 2027: requisitos y monto',
+    seoDescription: 'Estima el aporte mensual del Subsidio Unificado al Empleo (SUE) en Chile 2027 para trabajadores dependientes y revisa requisitos vigentes.',
+  },
+  'cambio-afp-2026-como-hacerlo': {
+    seoTitle: 'Cómo cambiarse de AFP en Chile 2027: pasos y plazos',
+    seoDescription: 'Trámite gratis en línea para cambiarte de AFP en Chile en 2027: plazos de traspaso, comisiones actuales de las 7 AFP y qué revisar antes.',
+  },
+  'como-calcular-finiquito-chile': {
+    seoTitle: 'Cómo calcular tu finiquito en Chile 2027 paso a paso',
+    seoDescription: 'Guía paso a paso con ejemplos en pesos para calcular tu finiquito 2027 en Chile: indemnización años de servicio, aviso previo y vacaciones.',
+  },
+  'contrato-indefinido-plazo-fijo-honorarios-2026': {
+    seoTitle: 'Contrato indefinido, plazo fijo u honorarios 2027',
+    seoDescription: 'Compara descuentos, cotizaciones, vacaciones, retención 16% (2027) e indemnización entre indefinido, plazo fijo y boleta de honorarios en Chile.',
+  },
+  'credito-cae-educacion-chile': {
+    seoTitle: 'Crédito CAE en Chile 2027: cuota, 10% renta y rebaja',
+    seoDescription: 'Todo sobre el Crédito con Garantía Estatal (CAE) 2027 en Chile: tasas, contingencia 10% de renta, suspensión por cesantía y prepago.',
+  },
+  'credito-hipotecario-chile': {
+    seoTitle: 'Crédito hipotecario Chile 2027: tasas, UF y requisitos',
+    seoDescription: 'Guía completa para elegir un crédito hipotecario en Chile 2027: comparación de tasas en UF, gastos operacionales, seguros y subsidios MINVU.',
+  },
+  'cupon-gas-licuado-vence-30-septiembre-2026': {
+    seoTitle: 'Cupón Gas Licuado 2026: vencimiento 30 de sep 2026',
+    seoDescription: 'Registro histórico del vencimiento del saldo del Cupón de Gas Licuado (30 de septiembre de 2026). Revisa otros subsidios de energía vigentes.',
+  },
+  'dicom-gratis-como-saber-si-estoy': {
+    seoTitle: 'Cómo saber si estoy en DICOM gratis con mi RUT (2027)',
+    seoDescription: 'Consulta gratis tu informe comercial (Ley 19.628/20.575 Equifax) y el Informe de Deudas CMF con ClaveÚnica. Diferencias y reglas vigentes 2027.',
+  },
+  'familia-pension-alimenticia-chile': {
+    seoTitle: 'Pensión de alimentos y beneficios familia Chile 2027',
+    seoDescription: 'Guía práctica de pensión alimenticia en Chile 2027: mínimos legales, tabla UTM, Registro Nacional de Deudores y beneficios familiares vigentes.',
+  },
+  'feriado-bancario-31-diciembre-2026': {
+    seoTitle: 'Feriado bancario 31 dic 2026: último hábil fue el 30',
+    seoDescription: 'Información del feriado bancario del 31 de diciembre de 2026 en Chile (Ley General de Bancos). Próximo feriado legal: 1 de enero de 2027.',
+  },
+  'guia-horas-extra-chile': {
+    seoTitle: 'Guía de horas extra en Chile 2027: fórmula DT y topes',
+    seoDescription: 'Todo sobre las horas extraordinarias en Chile 2027: recargo mínimo 50%, límite de 2 horas diarias y fórmula oficial DT para jornada de 42 horas.',
+  },
+  'guia-iva-chile-2026': {
+    seoTitle: 'Guía del IVA 19% en Chile 2027: neto, bruto y F29',
+    seoDescription: 'Cómo calcular, declarar y pagar el IVA del 19% en Chile 2027 (DL 825): diferencia entre exento y afecto, boleta, factura y plazos SII.',
+  },
+  'impuesto-segunda-categoria-2026-ejemplo': {
+    seoTitle: 'Impuesto 2ª categoría 2027: tabla SII enero y ejemplo',
+    seoDescription: 'Tabla oficial del impuesto único de segunda categoría en Chile (enero 2027: exento hasta $988.726,50) con ejemplo paso a paso en pesos y UTM.',
+  },
+  'impuestos-compras-temu-aliexpress-shein-navidad': {
+    seoTitle: 'Impuestos Temu, AliExpress y Shein en Chile 2027',
+    seoDescription: 'Cuánto pagas de IVA (19%) y arancel aduanero al comprar en Temu, AliExpress o Shein desde Chile en 2027 con las nuevas reglas de Aduanas y SII.',
+  },
+  'part-time-20-horas-sueldo-liquido': {
+    seoTitle: 'Sueldo part time 20 horas 2027 en Chile: líquido real',
+    seoDescription: 'Calcula cuánto gana en bruto y líquido un part time de 20 horas semanales en Chile en 2027 (proporcional al sueldo mínimo legal y AFP/salud).',
+  },
+  'pension-alimenticia-2026-ejemplo-calculo': {
+    seoTitle: 'Pensión alimenticia 2027: ejemplo de cálculo en UTM',
+    seoDescription: 'Ejemplo paso a paso de pensión alimenticia mínima en Chile 2027 (40% y 30% del IMM), conversión a UTM y qué pasa ante reajuste del sueldo.',
+  },
+  'pgu-aumento-septiembre-2026-75-anos': {
+    seoTitle: 'PGU tramo 75+ (2026) y aumento 65+ en septiembre 2027',
+    seoDescription: 'Resumen del alza de PGU a 75 años o más (sep 2026) y guía para el tramo final de 65 años y más que parte en septiembre de 2027 (Ley 21.735).',
+  },
+  'ppm-2026-calcular-independientes': {
+    seoTitle: 'PPM 2027 independientes: tasas y cálculo mensual F29',
+    seoDescription: 'Qué son los Pagos Provisionales Mensuales (PPM) en Chile 2027, cómo calcular el porcentaje obligatorio y dónde declararlos en el F29 del SII.',
+  },
+  'reajuste-sector-publico-2027-bono-termino-conflicto': {
+    seoTitle: 'Reajuste sector público 2027: 4,6% y bonos (Ley 21.866)',
+    seoDescription: 'Ley 21.866 publicada: reajuste de 2,3% en dic 2026 y 2,3% en sep 2027, bono término de conflicto ($180.000/$90.000), vacaciones y aguinaldos.',
+  },
+  'seguro-cesantia-cuanto-pagan-por-mes-2026': {
+    seoTitle: 'Seguro de cesantía AFC 2027: cuánto pagan por mes',
+    seoDescription: 'Tabla de porcentajes por mes del Seguro de Cesantía AFC en Chile (70%, 55%, 45%, 40%, 35%, 30%) con topes FCS vigentes y actualización mar 2027.',
+  },
+  'subsidio-electrico-2026-resultados-descuento-cuenta': {
+    seoTitle: 'Subsidio Eléctrico 2026 resultados (ver etapa 2027)',
+    seoDescription: 'Registro de resultados 2026 del Subsidio Eléctrico. Revisa montos oficiales y calendario de la 6ª convocatoria (descuento desde marzo 2027).',
+  },
+  'sueldo-part-time-30-horas-2026-minimo-proporcional': {
+    seoTitle: 'Sueldo part time 30 horas (ref. 2026 y enlace a 2027)',
+    seoDescription: 'Detalle del sueldo mínimo proporcional de 30 horas en 2026 ($395.395 bruto). Revisa el cálculo actualizado a 2027 en nuestra calculadora.',
+  },
+  'uf-a-pesos-chilenos-2026-cuanto-es': {
+    seoTitle: 'UF a pesos chilenos 2027: qué es y valores referencia',
+    seoDescription: 'Cómo convertir UF a pesos chilenos al valor diario del Banco Central en 2027, tabla de equivalencias rápidas y cómo se reajusta cada mes por IPC.',
+  },
+  'vacaciones-proporcionales-2026-calcular': {
+    seoTitle: 'Vacaciones proporcionales 2027: cómo calcular pago',
+    seoDescription: 'Fórmula paso a paso de vacaciones proporcionales en Chile 2027 según DT (1,25 días hábiles por mes trabajado) y ejemplo numérico en pesos.',
+  },
+  'vacaciones-proporcionales-guia': {
+    seoTitle: 'Guía de vacaciones proporcionales en Chile 2027 (DT)',
+    seoDescription: 'Aprende cómo se acumulan y pagan tus vacaciones proporcionales al terminar un contrato en Chile en 2027 según Dictámenes de la Dirección del Trabajo.',
+  },
+
 };
 
 /**

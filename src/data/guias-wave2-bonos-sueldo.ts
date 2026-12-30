@@ -14,7 +14,7 @@ import { INGRESO_MINIMO, getIngresoMinimoVigente } from '@/lib/values/constants'
 import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 
 const PUBLISHED = '2026-12-03';
-const UPDATED = '2026-12-03';
+const UPDATED = '2026-12-30';
 
 const ext = (label: string, url: string) =>
   `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
@@ -155,7 +155,7 @@ export const guiasWave2BonosSueldo: Guia[] = [
   // ============================================
   {
     slug: 'bono-post-laboral-chile',
-    title: 'Bono Post Laboral 2026–2027: monto ($102.123), requisitos y cómo solicitarlo',
+    title: 'Bono Post Laboral 2027: monto ($102.123 ref. 2026), requisitos y cómo solicitarlo',
     intent: '¿Cuánto paga el Bono Post Laboral en Chile, quiénes cumplen los requisitos de la Ley 20.305 y cuándo se reajusta en 2027?',
     description:
       'Guía oficial del Bono Post Laboral (Ley 20.305): monto vigente 2026 de $102.123 mensuales (DIPRES/TGR), requisitos para funcionarios públicos, trámite y reajuste 2027.',
@@ -235,7 +235,7 @@ export const guiasWave2BonosSueldo: Guia[] = [
   // ============================================
   {
     slug: 'bono-calefaccion-invierno-chile',
-    title: 'Bono de Invierno y Bono Calefacción (Aysén) 2026–2027: montos, fechas y requisitos',
+    title: 'Bono de Invierno y Bono Calefacción (Aysén) 2027: montos ref. y requisitos',
     intent: '¿Cuál es el monto del Bono de Invierno y del Bono Calefacción (ex Bono Leña) en Chile, quiénes lo reciben y cómo consultar?',
     description:
       'Guía oficial del Bono de Invierno IPS ($81.257 en 2026 y 2027) y del Subsidio de Calefacción para Aysén / ex Bono Leña ($100.000): requisitos, fechas de pago y vigencia 2027.',
@@ -449,7 +449,7 @@ export const guiasWave2BonosSueldo: Guia[] = [
   // ============================================
   {
     slug: 'sueldo-minimo-chile-2026-2027',
-    title: 'Sueldo mínimo en Chile 2026–2027: cuánto es bruto, líquido y cuándo aumenta',
+    title: 'Sueldo mínimo en Chile 2027: reajuste enero, bruto, líquido e historial',
     intent:
       '¿Cuánto es el sueldo mínimo bruto y líquido en Chile hoy, cuándo aumenta en enero y mediados de 2027 y qué establece la Ley 21.830?',
     description: `Sueldo mínimo en Chile 2026–2027: ${IMM_BRUTO} bruto vigente (Ley 21.830), cuánto queda líquido según AFP, reajuste por IPC el 1 de enero de 2027 y proyecto de ley 2027.`,

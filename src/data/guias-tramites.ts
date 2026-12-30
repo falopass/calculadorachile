@@ -22,7 +22,7 @@ export const guiasTramites: Guia[] = [
     categoryLabel: 'Finanzas',
     keywords: ['dicom gratis', 'informe de deudas CMF', 'boletín comercial'],
     publishedAt: '2026-12-23',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-30',
     readingTime: 4,
     sections: [
       {

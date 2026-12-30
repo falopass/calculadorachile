@@ -893,9 +893,9 @@ export const FONDOS_CONCURSABLES_2027: readonly FondoConcursable[] = [
     ],
     resumen:
       'Programa gratuito del FOSIS (ex Yo Emprendo Semilla) para personas mayores de 18 años con RSH ≤ 40% y sin inicio de actividades. Entrega $430.000 a $600.000 referenciales más capacitación y asesoría.',
-    seoTitle: 'Emprendamos Semilla FOSIS 2027: RSH y monto',
+    seoTitle: 'FOSIS Emprendamos Semilla 2027: RSH y fechas',
     seoDescription:
-      'Emprendamos Semilla FOSIS 2027: requisitos de RSH ≤ 40%, capital referencial de $430.000 a $600.000 sin aporte propio ni 1ª categoría SII y cómo postular.',
+      'Requisitos, capital referencial ($430.000 a $600.000), RSH ≤ 40% y fechas esperadas para postular a FOSIS Emprendamos Semilla 2027 con ClaveÚnica.',
   },
   {
     slug: 'emprendamos-fosis',

@@ -43,7 +43,7 @@ const SIN_PIE = calculateCreditoAutomotriz({
 
 export const guiaCreditoAutomotriz: Guia = {
   slug: 'credito-automotriz-chile',
-  title: 'Crédito automotriz en Chile 2026: cómo funciona, CAE, pie y costo total',
+  title: 'Crédito automotriz en Chile 2027: cómo funciona, CAE, pie y costo total',
   intent: '¿Cómo funciona el crédito automotriz y cuánto termino pagando por el auto?',
   description:
     'Guía del crédito automotriz en Chile: cuota francesa, pie, tasa vs CAE, impuesto de timbres y estampillas, seguros y cómo comparar ofertas con la hoja de resumen obligatoria.',
@@ -60,7 +60,7 @@ export const guiaCreditoAutomotriz: Guia = {
     'costo total credito automotriz',
   ],
   publishedAt: '2026-11-26',
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-30',
   readingTime: 12,
   embedCalculatorId: 'credito-automotriz',
   sections: [

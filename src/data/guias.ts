@@ -362,7 +362,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'finiquito-laboral-chile',
-    title: 'Finiquito laboral en Chile 2026: guía completa con ejemplos',
+    title: 'Finiquito laboral Chile 2027: causales, plazos y cálculo',
     intent: '¿Cuánto me corresponde de finiquito si me despiden?',
     description:
       'Guía completa del finiquito en Chile 2026: causales, indemnización, vacaciones proporcionales, plazos legales y ejemplos numéricos en pesos.',
@@ -381,7 +381,7 @@ export const guias: Guia[] = [
       'tope 90 UF indemnización',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-11-09',
+    updatedAt: '2026-12-30',
     readingTime: 22,
     relatedCalculators: [
       'calculadora-finiquito',
@@ -594,7 +594,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'uf-utm-indicadores-chile',
-    title: 'UF, UTM e IPC en Chile: cómo leerlos y usarlos en 2026',
+    title: 'UF y UTM Chile 2027: qué son, diferencia y cómo calcular',
     intent: '¿Qué son y cómo se usan la UF, UTM e IPC?',
     description:
       'Qué significan UF, UTM, UTA e IPC, qué fecha usar en contratos y multas, cómo se conectan con la inflación y cómo interpretar dólar, TPM y TMC sin mezclar indicadores.',
@@ -614,7 +614,7 @@ export const guias: Guia[] = [
       'dólar observado',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-11-29',
+    updatedAt: '2026-12-30',
     readingTime: 19,
     relatedCalculators: [
       'calculadora-uf-clp',
@@ -772,7 +772,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'iva-boleta-honorarios-chile',
-    title: 'IVA y boleta de honorarios en Chile 2026: guía tributaria',
+    title: 'Boleta de honorarios e IVA 2027: cuándo aplica (SII)',
     intent: '¿Cómo funcionan el IVA y las boletas de honorarios?',
     description: `Guía completa del IVA (19%) y la boleta de honorarios en Chile 2026. Cuándo aplicar, cómo emitir, retención del ${tasaHonorarios(HON.tasa)} según año y obligaciones tributarias.`,
     category: 'tributario',
@@ -790,7 +790,7 @@ export const guias: Guia[] = [
       'cotización independientes',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-30',
     readingTime: 20,
     relatedCalculators: [
       'calculadora-iva',
@@ -943,7 +943,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'credito-hipotecario-chile',
-    title: 'Crédito hipotecario en Chile 2026: guía completa',
+    title: 'Crédito hipotecario Chile 2027: tasas, UF y requisitos',
     intent: '¿Cómo funciona un crédito hipotecario y cuánto pagaré?',
     description:
       'Guía verificada del crédito hipotecario en Chile 2026: UF, tasa y CAE, evaluación bancaria, seguros, gastos operacionales, subsidio al dividendo y prepago.',
@@ -962,7 +962,7 @@ export const guias: Guia[] = [
       'tabla amortización francesa',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-30',
     readingTime: 20,
     relatedCalculators: [
       'calculadora-credito-hipotecario',
@@ -1102,7 +1102,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'afp-pension-chile',
-    title: 'AFP, pensiones y reforma previsional en Chile 2026',
+    title: 'AFP, pensiones y reforma previsional en Chile 2027',
     intent: '¿Cómo funciona la pensión en Chile y cuánto recibiré?',
     description:
       'Guía del sistema previsional chileno 2026: cotizaciones AFP, PGU, reforma Ley 21.735, comparación de comisiones y cómo estimar tu pensión futura.',
@@ -1121,7 +1121,7 @@ export const guias: Guia[] = [
       'aporte adicional empleador',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-30',
     readingTime: 20,
     relatedCalculators: [
       'calculadora-comparador-afp',
@@ -1230,7 +1230,7 @@ export const guias: Guia[] = [
       },
       {
         id: 'reforma-2025',
-        title: 'Reforma previsional: qué cambia en 2026',
+        title: 'Reforma previsional: qué cambia en 2026 y 2027',
         level: 2,
         html: `<p>La nueva cotización del empleador comenzó en agosto de 2025 y aumenta gradualmente durante nueve años. El destino cambia por etapa; por eso una tabla con una sola tasa no explica cuánto llega a la cuenta individual y cuánto financia el Seguro Social Previsional.</p>
 <table>
@@ -1275,7 +1275,7 @@ export const guias: Guia[] = [
       },
       {
         id: 'checklist-previsional',
-        title: 'Qué revisar en 2026 sin caer en atajos',
+        title: 'Qué revisar en 2027 sin caer en atajos',
         level: 2,
         html: `<p>Las preguntas que se repiten en foros —“¿el aporte de mi empleador llega completo a mi AFP?”, “¿perderé la PGU si sigo trabajando?” o “¿qué fondo gana más?”— sirven para detectar confusiones, no para establecer la respuesta. La fuente debe ser la norma, la cartola y el organismo responsable.</p>
 <ol class="steps">
@@ -1297,7 +1297,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'comprar-vivienda-chile',
-    title: 'Comprar vivienda en Chile 2026: revisión, subsidios y escritura',
+    title: 'Comprar vivienda en Chile 2027: subsidios y escritura',
     intent: '¿Qué debo revisar y pagar antes de comprar e inscribir una vivienda en Chile?',
     description:
       'Guía verificada para comprar vivienda en Chile: promesa, estudio de títulos, subsidios 2026, contribuciones, gastos comunes, escritura e inscripción.',
@@ -1316,7 +1316,7 @@ export const guias: Guia[] = [
       'promesa compraventa vivienda',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-30',
     readingTime: 22,
     relatedCalculators: [
       'calculadora-subsidio-habitacional',
@@ -1408,7 +1408,7 @@ export const guias: Guia[] = [
       },
       {
         id: 'subsidios-habitacionales',
-        title: 'Subsidios 2026: programa, llamado y proyecto no son lo mismo',
+        title: 'Subsidios 2027: programa, llamado y proyecto no son lo mismo',
         level: 2,
         html: `<p>Los programas permanentes se activan mediante llamados con fechas, ahorro y condiciones específicas. A noviembre de 2026, el <a href="https://www.minvu.gob.cl/postulacion/segundo-llamado-nacional-2026-para-postular-al-subsidio-para-sectores-medios-d-s-1/" target="_blank" rel="noopener">segundo llamado nacional DS1</a> está abierto hasta el 27 de noviembre (postulación presencial desde el 17 y en línea desde el 18), junto a un llamado especial para el nuevo Tramo 4 con 5.000 cupos.</p>
 <table>
@@ -1478,7 +1478,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'vehiculos-chile-permiso-multas',
-    title: 'Vehículos en Chile 2026: permiso de circulación, multas y TAG',
+    title: 'Trámites de autos Chile 2027: permiso, multas y TAG',
     intent: '¿Qué debo pagar y revisar para mantener un vehículo legalmente al día en Chile?',
     description:
       'Guía verificada 2026 de permiso de circulación, SOAP, revisión técnica, multas, TAG, peajes y compra de un vehículo usado en Chile.',
@@ -1497,7 +1497,7 @@ export const guias: Guia[] = [
       'comprar auto usado multas',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-30',
     readingTime: 20,
     relatedCalculators: [
       'calculadora-permiso-circulacion',
@@ -1649,7 +1649,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'familia-pension-alimenticia-chile',
-    title: 'Pensión de alimentos y beneficios familiares en Chile 2026',
+    title: 'Pensión de alimentos y beneficios familia Chile 2027',
     intent:
       '¿Cómo se fija y cobra una pensión de alimentos y qué beneficios familiares están vigentes?',
     description:
@@ -1669,7 +1669,7 @@ export const guias: Guia[] = [
       'tribunales familia',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-30',
     readingTime: 20,
     relatedCalculators: [
       'calculadora-pension-alimenticia',
@@ -1865,7 +1865,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'credito-cae-educacion-chile',
-    title: 'Crédito CAE en Chile 2026: cómo se financia, paga y rebaja',
+    title: 'Crédito CAE en Chile 2027: cuota, 10% renta y rebaja',
     intent: '¿Cómo funciona el CAE vigente y qué trámites debo hacer en 2026?',
     description:
       'Guía verificada del CAE 2026: arancel de referencia, renovación, firma, tasa UF+2%, rebaja al 10% de la renta, suspensión por cesantía y estado real del FES.',
@@ -1885,7 +1885,7 @@ export const guias: Guia[] = [
       'FUAS 2027',
     ],
     publishedAt: '2026-05-15',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-12-30',
     readingTime: 21,
     relatedCalculators: [
       'calculadora-credito-cae',
@@ -1931,7 +1931,7 @@ export const guias: Guia[] = [
     sections: [
       {
         id: 'estado-2026',
-        title: 'CAE 2026: qué está vigente hoy',
+        title: 'CAE 2027: qué está vigente hoy',
         level: 2,
         html: `<p>El Crédito con Garantía Estatal sigue vigente en noviembre de 2026. Es una línea de crédito entregada por una institución financiera para financiar parte del arancel de educación superior, regulada por la <a href="https://www.bcn.cl/leychile/navegar?idNorma=239034" target="_blank" rel="noopener">Ley 20.027</a> y administrada por Comisión Ingresa. El aval del Estado y de la institución educacional protege al acreedor frente al incumplimiento; <strong>no convierte el crédito en beca ni elimina la obligación del estudiante</strong>.</p>
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Ciclo 2027: FUAS ya cerró</strong><p>La postulación a beneficios estudiantiles para el año académico 2027 —incluido el CAE— se realizó por FUAS entre el 1 y el 22 de octubre de 2026, con extensión hasta el 6 de noviembre. Los resultados de preasignación se publican en enero de 2027 en beneficiosestudiantiles.cl e ingresa.cl. Quien no postuló en ese período debe revisar si se habilita un segundo período FUAS a comienzos de 2027.</p></div></aside>
@@ -1948,7 +1948,7 @@ export const guias: Guia[] = [
       },
       {
         id: 'postulacion-renovacion',
-        title: 'Postulación, asignación y renovación 2026',
+        title: 'Postulación, asignación y renovación 2027',
         level: 2,
         html: `<p>La postulación a gratuidad, becas y créditos se realiza mediante FUAS. Para beneficios del año académico 2027 el FUAS estuvo abierto del 1 al 22 de octubre de 2026, con extensión hasta el 6 de noviembre; los resultados de preasignación se publican en enero de 2027. Completar FUAS no asegura CAE ni obliga a usarlo.</p>
 <p>Para un nuevo beneficiario CAE, el flujo 2026 fue:</p>
@@ -2017,7 +2017,7 @@ export const guias: Guia[] = [
       },
       {
         id: 'checklist-cae',
-        title: 'Checklist 2026 para estudiantes y deudores',
+        title: 'Checklist 2027 para estudiantes y deudores',
         level: 2,
         html: `<h3>Si postulas a 2027</h3><ul><li>El FUAS del 1 de octubre al 6 de noviembre de 2026 ya cerró; resultados en enero de 2027.</li><li>Revisa si se habilita un segundo período FUAS a comienzos de 2027.</li><li>Si te asignan CAE: matricúlate con derecho al crédito, solicita el monto anual y firma el contrato dentro del plazo que informe Ingresa.</li><li>Guarda comprobante, resultado y contrato.</li></ul>
 <h3>Si estudias en 2026</h3><ul><li>Revisa asignación definitiva y arancel de referencia.</li><li>Confirma matrícula con derecho a CAE.</li><li>Verifica monto anual solicitado y copago.</li><li>Descarga contrato, comprobante y resultado.</li></ul>
@@ -2033,7 +2033,7 @@ export const guias: Guia[] = [
   // ============================================
   {
     slug: 'empresas-pymes-chile',
-    title: 'Empresas y PYMEs en Chile 2026: costos, impuestos y obligaciones',
+    title: 'Empresas y pymes en Chile 2027: costos e impuestos',
     intent: '¿Cuánto cuesta operar una PYME en Chile y qué impuestos paga?',
     description:
       'Guía completa para empresas y PYMEs en Chile 2026: costo empleador, régimen 14D / 14A, IVA, PPM, patente comercial, contribuciones, retención de honorarios y boletas. Con fórmulas y ejemplos.',
@@ -2056,7 +2056,7 @@ export const guias: Guia[] = [
       'costo total empleado chile',
     ],
     publishedAt: '2026-05-16',
-    updatedAt: '2026-07-04',
+    updatedAt: '2026-12-30',
     readingTime: 18,
     relatedCalculators: [
       'calculadora-costo-empleado-pyme',
