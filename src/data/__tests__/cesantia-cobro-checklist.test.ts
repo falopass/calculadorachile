@@ -102,6 +102,7 @@ describe('Checklist despido: respuesta directa, contexto INE y FAQ visible (brie
     expect(article.content).toContain('9,7%');
     expect(article.content).toContain('1.008.358 personas desocupadas');
     expect(article.content).toContain(`href="${DESEMPLEO_INE.fuente}"`);
+    expect(article.content).toContain('boletín ENE n.º 338');
     expect(article.content).toContain('Dato publicado el 30-12-2026');
     expect(article.content).not.toMatch(/5 años|cinco años/);
   });
