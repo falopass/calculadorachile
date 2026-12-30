@@ -16,6 +16,15 @@ const DESTINOS = {
     'Reajuste del sector público',
     'Simula cómo cambia tu sueldo con el reajuste.',
   ],
+  '/sala-cuna-universal-2027': [
+    'Sala cuna universal',
+    'Simula el ahorro y revisa en qué va la ley.',
+  ],
+  '/cuantos-dias-faltan/semana-santa': [
+    'Días para Semana Santa',
+    'Fecha exacta y cuenta regresiva.',
+  ],
+  '/cuantos-dias-faltan/paes': ['Días para la PAES', 'Fechas de rendición y cuenta regresiva.'],
   '/empleo-chile': ['Empleo en Chile', 'Empleos públicos, cursos gratis y trámites laborales.'],
   '/empleo-chile/escala-unica-sueldos': [
     'Escala Única de Sueldos',
@@ -284,6 +293,7 @@ const ENLACES: Record<string, readonly Destino[]> = {
     '/guias/calendario-2027-chile',
     '/conaf/parques-nacionales',
     '/guias/viajar-a-brasil-desde-chile-2027-requisitos-presupuesto',
+    '/cuantos-dias-faltan/semana-santa',
   ],
   '/guias/hogar-servicios-basicos-chile': [
     '/calculadoras/calculadora-paneles-solares-chile',
@@ -382,7 +392,10 @@ const ENLACES: Record<string, readonly Destino[]> = {
     '/becas-2027/gratuidad-2027',
     '/becas-2027/beca-indigena-junaeb',
     '/becas-2027/beca-mantencion-educacion-superior',
+    '/cuantos-dias-faltan/paes',
   ],
+  '/calculadoras/calculadora-prenatal-postnatal': ['/sala-cuna-universal-2027'],
+  '/calculadoras/calculadora-costo-empleado-pyme': ['/sala-cuna-universal-2027'],
 };
 
 /** Enlaces curados para una ruta; vacío si la página no tiene. */

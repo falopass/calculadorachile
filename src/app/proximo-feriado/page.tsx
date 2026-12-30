@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
 import DisclaimerYMYL from '@/components/DisclaimerYMYL';
 import JsonLd from '@/components/seo/JsonLd';
+import CuentasRegresivas from '../utilidades/_components/CuentasRegresivas';
 import InternalResourceLinks from '@/components/seo/InternalResourceLinks';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/seo/schema';
@@ -152,6 +153,8 @@ export default function ProximoFeriadoPage() {
         description="Usa la fecha para revisar descanso, remuneraciones y planificación mensual."
         className="mt-10"
       />
+      <CuentasRegresivas />
+
       <section className="mt-10">
         <h2 className="text-2xl font-bold text-neutral-900">Preguntas frecuentes</h2>
         <div className="mt-4 space-y-4">{faqs.map((faq) => <details key={faq.question} className="rounded-2xl border border-neutral-200 bg-white p-5"><summary className="cursor-pointer font-semibold text-neutral-900">{faq.question}</summary><p className="mt-3 leading-7 text-neutral-700">{faq.answer}</p></details>)}</div>

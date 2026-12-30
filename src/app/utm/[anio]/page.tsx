@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
 import { MESES_ES, UF_UTM_REVISADO, ULTIMO_ANIO_UF_UTM, UTM_ACTUALIZADA, aniosUtm, fuenteUtmAnio, resumenUtmAnio } from '@/data/uf-utm-historico';
+import ListaAnios from '../../utilidades/_components/ListaAnios';
 import PaginaUtilidad from '../../utilidades/_components/PaginaUtilidad';
 import { fechaLarga } from '@/lib/feriados';
 import { getMesData, getMesRef } from '@/lib/meses';
@@ -43,10 +44,6 @@ export default async function Page({ params }: { params: Params }) {
   if (!anio) notFound();
   const r = resumenUtmAnio(anio);
   if (!r) notFound();
-  const anios = aniosUtm();
-  const indice = anios.indexOf(anio);
-  const anterior = anios[indice + 1];
-  const siguiente = anios[indice - 1];
   const ultimo = r.meses[r.meses.length - 1];
   // Cada fila enlaza a su calendario mensual (conversión de UTM, UF por día y
   // feriados) cuando existe /mes/<mes>-<año>.
@@ -110,18 +107,7 @@ export default async function Page({ params }: { params: Params }) {
               La Unidad Tributaria Mensual (UTM) la fija mensualmente el SII y se mantiene sin cambios durante todo el mes calendario. Para pagar una multa de tránsito, una patente municipal o calcular tramos del Impuesto Único de Segunda Categoría, se usa la UTM del mes en que corresponde el pago o devengo. Los meses futuros no tienen valor oficial hasta que el SII los publica con el IPC del segundo mes anterior.
             </p>
           </section>
-          <nav aria-label="Otros años" className="flex flex-wrap gap-3 text-sm">
-            {anterior ? (
-              <Link href={`/utm/${anterior}`} className="rounded-full border border-neutral-300 px-4 py-1.5 font-semibold text-neutral-800 hover:bg-neutral-50">
-                ← UTM {anterior}
-              </Link>
-            ) : null}
-            {siguiente ? (
-              <Link href={`/utm/${siguiente}`} className="rounded-full border border-neutral-300 px-4 py-1.5 font-semibold text-neutral-800 hover:bg-neutral-50">
-                UTM {siguiente} →
-              </Link>
-            ) : null}
-          </nav>
+          <ListaAnios serie="utm" anios={aniosUtm()} actual={anio} />
         </>
       }
     >

@@ -7543,7 +7543,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     sources: [
       {
         name: 'Dirección del Trabajo — Jornada parcial e ingreso mínimo',
-        url: 'https://www.dt.gob.cl/portal/1626/w3-article-60136.html',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60136.html',
         note: 'IMM proporcional solo hasta 30 h semanales; jornada intermedia exige IMM íntegro',
       },
       {
