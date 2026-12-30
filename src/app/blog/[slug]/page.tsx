@@ -13,11 +13,13 @@ import { ArrowLeft, BookOpen, Calculator, Clock } from 'lucide-react';
 
 import Breadcrumbs from '@/components/navigation/Breadcrumbs';
 import DisclaimerYMYL from '@/components/DisclaimerYMYL';
+import InternalResourceLinks from '@/components/seo/InternalResourceLinks';
 import JsonLd from '@/components/seo/JsonLd';
 import ReadingProgress from '@/components/article/ReadingProgress';
 import { articleSchema, breadcrumbSchema, faqPageSchema } from '@/lib/seo/schema';
 import { buildPageMetadata, estimateWordCount, estimateReadingTime } from '@/lib/seo/metadata';
 import { injectContextualLinks } from '@/lib/seo/auto-interlink';
+import { enlacesDestacados } from '@/lib/seo/enlaces-destacados';
 import { absoluteUrl } from '@/lib/site';
 import { envolverTablas } from '@/lib/tablas-html';
 import { AUTHOR, AUTHOR_INITIALS } from '@/lib/seo/author';
@@ -407,6 +409,12 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               </ul>
             </section>
           )}
+
+          <InternalResourceLinks
+            links={enlacesDestacados(`/blog/${article.slug}`)}
+            title="También te puede servir"
+            className="mt-12"
+          />
 
           {/* Volver */}
           <div className="mt-10">

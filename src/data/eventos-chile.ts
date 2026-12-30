@@ -25,6 +25,8 @@ export interface EventoChile {
   nombre: string;
   /** Frase para «Cuántos días faltan para …». */
   para: string;
+  /** La fecha cambia cada año y la gente la busca («black friday 2027»): va en el título. */
+  fechaEnTitulo?: true;
   descripcion: string;
   hitosConocidos: HitoEvento[];
   regla?: (anio: number) => HitoEvento;
@@ -146,6 +148,7 @@ export const EVENTOS_CHILE: EventoChile[] = [
     slug: 'cyberday',
     nombre: 'CyberDay',
     para: 'el CyberDay',
+    fechaEnTitulo: true,
     descripcion: 'Cuenta regresiva al CyberDay Chile, el evento de comercio electrónico de la Cámara de Comercio de Santiago.',
     hitosConocidos: [
       {
@@ -168,6 +171,7 @@ export const EVENTOS_CHILE: EventoChile[] = [
     slug: 'cybermonday',
     nombre: 'CyberMonday',
     para: 'el CyberMonday',
+    fechaEnTitulo: true,
     descripcion: 'Cuenta regresiva al CyberMonday Chile de octubre.',
     hitosConocidos: [
       {
@@ -189,6 +193,7 @@ export const EVENTOS_CHILE: EventoChile[] = [
     slug: 'black-friday',
     nombre: 'Black Friday',
     para: 'el Black Friday',
+    fechaEnTitulo: true,
     descripcion: 'Cuenta regresiva al Black Friday en Chile, el viernes siguiente al cuarto jueves de noviembre.',
     hitosConocidos: [],
     regla: (anio) => {
@@ -210,6 +215,7 @@ export const EVENTOS_CHILE: EventoChile[] = [
     slug: 'dia-de-la-madre',
     nombre: 'Día de la Madre',
     para: 'el Día de la Madre',
+    fechaEnTitulo: true,
     descripcion: 'Cuenta regresiva al Día de la Madre en Chile: segundo domingo de mayo.',
     hitosConocidos: [],
     regla: (anio) => ({ etiqueta: 'Día de la Madre', inicio: enesimoDiaSemana(anio, 5, 0, 2), tipo: 'regla' }),
@@ -221,6 +227,7 @@ export const EVENTOS_CHILE: EventoChile[] = [
     slug: 'dia-del-padre',
     nombre: 'Día del Padre',
     para: 'el Día del Padre',
+    fechaEnTitulo: true,
     descripcion: 'Cuenta regresiva al Día del Padre en Chile: tercer domingo de junio.',
     hitosConocidos: [],
     regla: (anio) => ({ etiqueta: 'Día del Padre', inicio: enesimoDiaSemana(anio, 6, 0, 3), tipo: 'regla' }),
@@ -232,6 +239,7 @@ export const EVENTOS_CHILE: EventoChile[] = [
     slug: 'dia-del-nino',
     nombre: 'Día del Niño',
     para: 'el Día del Niño',
+    fechaEnTitulo: true,
     descripcion: 'Cuenta regresiva al Día del Niño en Chile: segundo domingo de agosto.',
     hitosConocidos: [],
     regla: (anio) => ({ etiqueta: 'Día del Niño', inicio: enesimoDiaSemana(anio, 8, 0, 2), tipo: 'regla' }),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diasEntreIso, domingoDePascua, enesimoDiaSemana, proximoHito } from '../fechas-eventos';
+import { diasEntreIso, domingoDePascua, enesimoDiaSemana, proximoHito, tituloConFecha } from '../fechas-eventos';
 import { EVENTOS_CHILE, getEventoChile, hitosDelEvento } from '@/data/eventos-chile';
 
 describe('fechas-eventos', () => {
@@ -34,6 +34,18 @@ describe('fechas-eventos', () => {
     const enCurso = proximoHito(hitosDelEvento(fiestas, 2027), '2027-09-19');
     expect(enCurso?.enCurso).toBe(true);
     expect(enCurso?.dias).toBe(0);
+  });
+
+  it('pone año y fecha en el título de los eventos que cambian de día', () => {
+    const titulo = (slug: string, hoy = '2026-12-25') => {
+      const e = getEventoChile(slug)!;
+      return tituloConFecha(e.nombre, proximoHito(hitosDelEvento(e, 2026), hoy)!);
+    };
+    expect(titulo('dia-del-padre')).toBe('Día del Padre 2027: 20 de junio, faltan 177 días');
+    expect(titulo('cyberday')).toBe('CyberDay 2027: 31 de mayo (estimado), faltan 157 días');
+    expect(titulo('black-friday')).toBe('Black Friday 2027: 26 de noviembre (estimado), en 336 días');
+    expect(titulo('dia-del-padre', '2027-06-20')).toBe('Día del Padre 2027: 20 de junio');
+    for (const e of EVENTOS_CHILE.filter((x) => x.fechaEnTitulo)) expect(titulo(e.slug).length).toBeLessThanOrEqual(60);
   });
 
   it('tiene los 12 eventos del brief con un próximo hito desde hoy', () => {

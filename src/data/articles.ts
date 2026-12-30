@@ -6835,14 +6835,14 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
   },
   {
     slug: 'formulario-29-iva-mensual-plazos-2026',
-    title: 'Plazo para pagar el IVA en 2027: fechas del Formulario 29 mes a mes',
-    seoTitle: 'Plazo para pagar el IVA 2027 (F29): día 12, 20 o 28',
+    title: 'Plazo para pagar el IVA de diciembre 2026 (F29) y calendario 2027',
+    seoTitle: 'Plazo pago IVA diciembre 2026: 12 y 20 de enero de 2027',
     description:
-      'Hasta cuándo se paga el IVA de cada mes en 2027: fechas del Formulario 29 para el día 12, el 20 y el 28, qué incluye la declaración y las multas por atraso.',
+      'El IVA de diciembre 2026 se paga hasta el martes 12 de enero de 2027, o el miércoles 20 si emites factura electrónica y pagas en sii.cl. Calendario del F29 de todo 2027, PPM y multas por atraso.',
     seoDescription:
-      'El IVA de diciembre de 2026 se paga hasta el 12 de enero, o el 20 si facturas electrónicamente y pagas en sii.cl. Tabla de fechas del F29 para todo 2027.',
+      'El IVA de diciembre 2026 vence el martes 12 de enero, o el miércoles 20 si facturas electrónico y pagas en sii.cl. Fechas del F29 de todo 2027.',
     date: '2026-11-18',
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-25',
     category: 'impuestos',
     readingTime: 9,
     keywords: [
@@ -6850,9 +6850,9 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
       'f29 plazo',
       'f29 día 20',
       'declaración mensual iva',
-      'plazo pago iva enero 2027',
-      'pago iva diciembre 2026',
-      'plazo iva sii 2027',
+      'plazo pago iva diciembre 2026',
+      'pago iva enero 2027',
+      'calendario iva 2027',
       'f29 sin movimiento',
       'ppm formulario 29',
       'multa f29 atrasado',
@@ -6861,6 +6861,11 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
     relatedGuia: 'iva-boleta-honorarios-chile',
     embedCalculatorId: 'iva',
     faq: [
+      {
+        question: '¿Cuándo se paga el IVA de diciembre de 2026?',
+        answer:
+          'Hasta el martes 12 de enero de 2027 como regla general. Si emites documentos electrónicos y declaras y pagas en sii.cl, hasta el miércoles 20 de enero. Si la declaración por internet sale sin pago, hasta el jueves 28 de enero.',
+      },
       {
         question: '¿Hasta qué día se puede declarar el Formulario 29?',
         answer:
@@ -6905,28 +6910,10 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
       },
     ],
     content: `
-<p>El IVA de diciembre de 2026 se paga hasta el <strong>martes 12 de enero de 2027</strong>. Si eres facturador electrónico y pagas en sii.cl, tienes hasta el <strong>miércoles 20 de enero</strong>, y si declaras sin pago, hasta el <strong>jueves 28 de enero</strong>. Cada mes funciona igual: el IVA de un mes se declara y paga al mes siguiente en el <strong>Formulario 29 (F29)</strong> del Servicio de Impuestos Internos (SII).</p>
-
-<h2>Fechas para pagar el IVA en 2027, mes a mes</h2>
-<p>Estas fechas se calcularon con las reglas generales. Al 22 de diciembre de 2026, el <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario tributario del SII</a> solo muestra 2026. Confirma el vencimiento de tu declaración antes de pagar.</p>
-<table>
-<thead><tr><th>IVA del mes</th><th>Plazo general</th><th>Facturador electrónico que paga en sii.cl</th><th>Declaración sin pago</th></tr></thead>
-<tbody>
-<tr><td>Diciembre 2026</td><td>Martes 12 de enero</td><td>Miércoles 20 de enero</td><td>Jueves 28 de enero</td></tr>
-<tr><td>Enero 2027</td><td>Viernes 12 de febrero</td><td>Lunes 22 de febrero</td><td>Domingo 28 de febrero</td></tr>
-<tr><td>Febrero 2027</td><td>Viernes 12 de marzo</td><td>Lunes 22 de marzo</td><td>Domingo 28 de marzo</td></tr>
-<tr><td>Marzo 2027</td><td>Lunes 12 de abril</td><td>Martes 20 de abril</td><td>Miércoles 28 de abril</td></tr>
-<tr><td>Abril 2027</td><td>Miércoles 12 de mayo</td><td>Jueves 20 de mayo</td><td>Viernes 28 de mayo</td></tr>
-<tr><td>Mayo 2027</td><td>Lunes 14 de junio</td><td>Martes 22 de junio</td><td>Lunes 28 de junio</td></tr>
-<tr><td>Junio 2027</td><td>Lunes 12 de julio</td><td>Martes 20 de julio</td><td>Miércoles 28 de julio</td></tr>
-<tr><td>Julio 2027</td><td>Jueves 12 de agosto</td><td>Viernes 20 de agosto</td><td>Sábado 28 de agosto</td></tr>
-<tr><td>Agosto 2027</td><td>Lunes 13 de septiembre</td><td>Lunes 20 de septiembre</td><td>Martes 28 de septiembre</td></tr>
-<tr><td>Septiembre 2027</td><td>Martes 12 de octubre</td><td>Miércoles 20 de octubre</td><td>Jueves 28 de octubre</td></tr>
-<tr><td>Octubre 2027</td><td>Viernes 12 de noviembre</td><td>Lunes 22 de noviembre</td><td>Domingo 28 de noviembre</td></tr>
-<tr><td>Noviembre 2027</td><td>Lunes 13 de diciembre</td><td>Lunes 20 de diciembre</td><td>Martes 28 de diciembre</td></tr>
-</tbody>
-</table>
-<p>Las fechas aplican la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">regla de plazos del SII</a> a los fines de semana y feriados de 2027. Si pagas con cargo automático en cuenta (PEC), el SII fija el vencimiento un día antes.</p>
+<p class="article-lead">El IVA de <strong>diciembre de 2026</strong> se declara y paga hasta el <strong>martes 12 de enero de 2027</strong>. Si emites documentos electrónicos y pagas en sii.cl, tienes hasta el <strong>miércoles 20 de enero</strong>. Si tu declaración sale sin pago, hasta el <strong>jueves 28 de enero</strong>.</p>
+<p>¿Te falta el IVA de noviembre? Los plazos con pago vencieron el 14 y el 21 de diciembre; como su sitio falló, el SII <a href="https://www.sii.cl/noticias/2026/211226noti01pcr.htm" target="_blank" rel="noopener">recibió declaraciones por internet hasta el 22</a> sin multas ni intereses. La declaración sin pago se puede presentar hasta el <strong>lunes 28 de diciembre</strong>. Más abajo está el <a href="#calendario-2027">calendario de todo 2027</a>.</p>
+<p>El IVA se paga con el <strong>Formulario 29 (F29)</strong>, la declaración mensual que presentan ante el Servicio de Impuestos Internos (SII) las empresas, pymes y personas con inicio de actividades. Se presenta al mes siguiente: las ventas de diciembre se declaran en enero. Según cómo declares y pagues, vence el día 12, el 20 o el 28, y los plazos con pago se corren cuando caen en fin de semana o feriado.</p>
+<p>Esta nota explica cuál de esos plazos te toca, qué impuestos van dentro del F29, cómo se calcula lo que pagas y qué cuesta atrasarse. Las fechas vienen de la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">pregunta frecuente del SII sobre plazos de IVA</a> (actualizada el 17 de junio de 2025) y del <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario de IVA (PPM) del SII</a>, consultados el 25 de diciembre de 2026.</p>
 
 <h2>Los tres plazos del F29: día 12, día 20 y día 28</h2>
 <p>El SII distingue tres situaciones. La diferencia no está en el tamaño de la empresa, sino en el medio de declaración, si hay pago y si emites documentos electrónicos.</p>
@@ -6944,6 +6931,29 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <h2>Cuando el plazo cae en fin de semana o feriado</h2>
 <p>El artículo 36 del <a href="https://www.bcn.cl/leychile/navegar?idNorma=6374" target="_blank" rel="noopener">Código Tributario</a> dispone que si el plazo de declaración y pago vence en día feriado, sábado o el 31 de diciembre, se prorroga hasta el <strong>primer día hábil siguiente</strong>. Por eso las fechas reales del calendario del SII no siempre coinciden con el 12 o el 20. En 2027, por ejemplo, el plazo general para el IVA de mayo pasa al lunes 14 de junio, porque el 12 es sábado, y el del día 20 pasa al martes 22, porque el 20 es domingo y el 21 es feriado. Según el SII, esta prórroga aplica a las declaraciones con pago: el día 28 de las declaraciones sin pago se mantiene aunque caiga en fin de semana.</p>
 <p>Hay un matiz: esa prórroga no cuenta para calcular los reajustes. Si no pagas dentro del plazo prorrogado, el reajuste se determina como si el vencimiento hubiera sido el día original (artículo 53 del mismo código).</p>
+
+<h2 id="calendario-2027">Calendario de pago del IVA 2027, mes a mes</h2>
+<p>Busca el mes de tus ventas en la primera columna y luego tu caso.</p>
+<div class="table-responsive"><table>
+<thead><tr><th>IVA del mes</th><th>Regla general, con pago</th><th>Pago en sii.cl, si cumples los requisitos</th><th>Sin pago</th></tr></thead>
+<tbody>
+<tr><td>Noviembre 2026</td><td>Lunes 14 de diciembre</td><td>Lunes 21 de diciembre (ampliado al martes 22)</td><td>Lunes 28 de diciembre</td></tr>
+<tr><td>Diciembre 2026</td><td>Martes 12 de enero</td><td>Miércoles 20 de enero</td><td>Jueves 28 de enero</td></tr>
+<tr><td>Enero 2027</td><td>Viernes 12 de febrero</td><td>Lunes 22 de febrero</td><td>Domingo 28 de febrero</td></tr>
+<tr><td>Febrero 2027</td><td>Viernes 12 de marzo</td><td>Lunes 22 de marzo</td><td>Domingo 28 de marzo</td></tr>
+<tr><td>Marzo 2027</td><td>Lunes 12 de abril</td><td>Martes 20 de abril</td><td>Miércoles 28 de abril</td></tr>
+<tr><td>Abril 2027</td><td>Miércoles 12 de mayo</td><td>Jueves 20 de mayo</td><td>Viernes 28 de mayo</td></tr>
+<tr><td>Mayo 2027</td><td>Lunes 14 de junio</td><td>Martes 22 de junio</td><td>Lunes 28 de junio</td></tr>
+<tr><td>Junio 2027</td><td>Lunes 12 de julio</td><td>Martes 20 de julio</td><td>Miércoles 28 de julio</td></tr>
+<tr><td>Julio 2027</td><td>Jueves 12 de agosto</td><td>Viernes 20 de agosto</td><td>Sábado 28 de agosto</td></tr>
+<tr><td>Agosto 2027</td><td>Lunes 13 de septiembre</td><td>Lunes 20 de septiembre</td><td>Martes 28 de septiembre</td></tr>
+<tr><td>Septiembre 2027</td><td>Martes 12 de octubre</td><td>Miércoles 20 de octubre</td><td>Jueves 28 de octubre</td></tr>
+<tr><td>Octubre 2027</td><td>Viernes 12 de noviembre</td><td>Lunes 22 de noviembre</td><td>Domingo 28 de noviembre</td></tr>
+<tr><td>Noviembre 2027</td><td>Lunes 13 de diciembre</td><td>Lunes 20 de diciembre</td><td>Martes 28 de diciembre</td></tr>
+</tbody>
+</table></div>
+<p>Las fechas de diciembre de 2026 son las del calendario del SII. El 25 de diciembre de 2026 el SII todavía no cargaba 2027, así que las demás salen de la regla legal: día 12, 20 o 28, y si un plazo con pago cae en sábado, domingo o feriado, pasa al primer día hábil. Por eso el IVA de enero vence el lunes 22 de febrero, ya que el 20 es sábado. El plazo del 22 de junio supone que el lunes 21 es feriado por el Día Nacional de los Pueblos Indígenas. Confirma en el calendario oficial antes de pagar.</p>
+<p>Si pagas con mandato, es decir, con cargo automático en tu cuenta (PEC), hazlo un día antes: en 2026 el SII fijó ese vencimiento el día anterior a cada fecha con pago.</p>
 
 <h2>Qué se declara en el Formulario 29</h2>
 <p>Aunque se le conoce como "la declaración del IVA", el F29 es más amplio. Según la <a href="https://www.sii.cl/pagina/iva/guia_f29.htm" target="_blank" rel="noopener">guía del Formulario 29 del SII</a>, en él se declaran y pagan mensualmente:</p>
@@ -6996,7 +7006,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Importante</strong><p>Este artículo es informativo y no reemplaza la asesoría de un contador. Las fechas pueden cambiar por resolución del SII o por feriados; confirma siempre en el calendario oficial antes de declarar.</p></div></aside>
 
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 22 de diciembre de 2026 con la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">pregunta frecuente del SII sobre plazos de IVA</a>, el <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario de IVA (PPM) del SII</a>, la <a href="https://www.sii.cl/pagina/iva/guia_f29.htm" target="_blank" rel="noopener">guía del Formulario 29</a>, la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1908.htm" target="_blank" rel="noopener">pregunta frecuente sobre la base del PPM</a> y el <a href="https://www.bcn.cl/leychile/navegar?idNorma=6374" target="_blank" rel="noopener">Código Tributario en Ley Chile</a> (artículos 36, 53 y 97).</p>`,
+<p>Fechas revisadas el 25 de diciembre de 2026 y el resto del contenido, el 18 de noviembre, con la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">pregunta frecuente del SII sobre plazos de IVA</a>, el <a href="https://misii.sii.cl/cgi_calendario/calendario.cgi" target="_blank" rel="noopener">calendario de IVA (PPM) del SII</a>, la <a href="https://www.sii.cl/pagina/iva/guia_f29.htm" target="_blank" rel="noopener">guía del Formulario 29</a>, la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1908.htm" target="_blank" rel="noopener">pregunta frecuente sobre la base del PPM</a> y el <a href="https://www.bcn.cl/leychile/navegar?idNorma=6374" target="_blank" rel="noopener">Código Tributario en Ley Chile</a> (artículos 36, 53 y 97).</p>`,
   },
   // #38 — Satélite de familia: referencias legales, no pensión sugerida.
   {
@@ -7536,16 +7546,16 @@ ${APV_FILAS_TRAMOS}
   {
     slug: 'uf-a-pesos-chilenos-2026-cuanto-es',
     title: '¿Cuánto es la UF en pesos chilenos? Valores de referencia 2026',
-    description: `Tabla de UF a pesos con la UF de hoy: 90 UF, 200 UF, 1.000 UF y 3.000 UF en CLP, cómo se calcula la conversión y por qué el valor cambia cada día con el IPC.`,
+    description: `Tabla de UF a pesos con la UF al 22-nov-2026: 90 UF, 200 UF, 1.000 UF y 3.000 UF en CLP, cómo se calcula la conversión y por qué el valor cambia cada día con el IPC.`,
     date: '2026-11-22',
     updatedAt: '2026-11-22',
     category: 'finanzas',
     readingTime: 5,
     relatedGuia: 'uf-utm-indicadores-chile',
     embedCalculatorId: 'uf-clp',
-    seoTitle: '¿Cuánto es 200, 1.000 o 3.000 UF en pesos chilenos?',
+    seoTitle: '200, 1.000 y 3.000 UF en pesos al 22-nov-2026',
     seoDescription:
-      'Con la UF a $41.384,81: 200 UF son $8.276.962, 1.000 UF son $41.384.810 y 3.000 UF son $124.154.430. Fórmula UF × valor del día y tabla de conversiones.',
+      'Al 22-nov-2026, con la UF a $41.384,81: 200 UF son $8.276.962, 1.000 UF son $41.384.810 y 3.000 UF son $124.154.430. Fórmula y tabla.',
     keywords: [
       '3000 uf a pesos chilenos',
       '1000 uf a pesos chilenos',
@@ -7632,11 +7642,11 @@ ${APV_FILAS_TRAMOS}
 <h2>Para qué se usa la UF en la práctica</h2>
 <p>Las búsquedas de "tantas UF a pesos" casi siempre vienen de un trámite concreto. Estos son los usos que más pesan:</p>
 <ul>
-<li><strong>Créditos hipotecarios y dividendos:</strong> los bancos pactan el dividendo en UF para que acompañe la inflación; por eso el monto en pesos sube mes a mes aunque el número de UF sea el mismo. Un dividendo de 15 UF equivale a $620.772 con la UF de hoy.</li>
+<li><strong>Créditos hipotecarios y dividendos:</strong> los bancos pactan el dividendo en UF para que acompañe la inflación; por eso el monto en pesos sube mes a mes aunque el número de UF sea el mismo. Un dividendo de 15 UF equivale a $620.772 con la UF del 22 de noviembre.</li>
 <li><strong>Seguros:</strong> las primas y deducibles de muchos seguros están en UF (2 UF de deducible = $82.770).</li>
 <li><strong>Arriendos y garantías:</strong> el valor garantía de arriendos comerciales y algunas mensualidades se pacta en UF.</li>
 <li><strong>Multas y contratos:</strong> contratos de servicios, cláusulas de cumplimiento y multas administrativas fijan montos en UF para no perder valor con el tiempo.</li>
-<li><strong>Topes legales:</strong> el tope imponible de cotizaciones (90 UF, $3.724.633 hoy) y el del seguro de cesantía (135,2 UF, $5.595.626 hoy) se reajustan con la misma unidad.</li>
+<li><strong>Topes legales:</strong> el tope imponible de cotizaciones (90 UF, $3.724.633 al 22 de noviembre) y el del seguro de cesantía (135,2 UF, $5.595.226 a esa fecha) se reajustan con la misma unidad.</li>
 <li><strong>El SII y el Tesoro:</strong> tasaciones, contribuciones y algunos tramos tributarios usan UF (los tramos de impuesto de segunda categoría usan UTM en vez de UF).</li>
 </ul>
 <p>En todos estos casos la lógica es idéntica: el monto en UF está fijo en el contrato o la ley, y lo que se mueve es el valor diario que el Banco Central publica. Por eso la pregunta correcta no es "cuánto es X UF" a secas, sino "cuánto es X UF <strong>al día de hoy</strong>".</p>

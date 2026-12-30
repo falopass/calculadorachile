@@ -105,7 +105,7 @@ export default async function Page({ params }: { params: Params }) {
     const siguiente = s.anio < ULTIMO_ANIO_UF_UTM ? s.anio + 1 : null;
     const ultimoMes = r.meses[r.meses.length - 1];
     const respuesta = `La UF partió ${s.anio} en ${formatCLP2(r.apertura)} (1 de enero) y ${
-      r.parcial ? `llegó a ${formatCLP2(r.cierre)} el ${ultimoMes.dias} de ${ultimoMes.nombre}, último valor publicado` : `cerró en ${formatCLP2(r.cierre)} el 31 de diciembre`
+      r.parcial ? `llegó a ${formatCLP2(r.cierre)} el ${ultimoMes.dias} de ${ultimoMes.nombre}, último valor publicado` : `el 31 de diciembre es de ${formatCLP2(r.cierre)}`
     }: una variación de ${formatPercentage(r.variacionPct, 2)}. El promedio del año fue ${formatCLP2(r.promedio)}.`;
     const diciembre = r.meses.find((m) => m.mes === 12);
     const faqs = [
@@ -120,7 +120,7 @@ export default async function Page({ params }: { params: Params }) {
         }`,
       },
       ...(diciembre
-        ? [{ question: `¿Cuál fue la UF al 31 de diciembre de ${s.anio}?`, answer: diciembre.parcial ? `Aún no se publica: el último valor disponible es ${formatCLP2(diciembre.fin)} (día ${diciembre.dias}).` : `La UF del 31 de diciembre de ${s.anio} fue ${formatCLP2(diciembre.fin)}.` }]
+        ? [{ question: `¿Cuál fue la UF al 31 de diciembre de ${s.anio}?`, answer: diciembre.parcial ? `Aún no se publica: el último valor disponible es ${formatCLP2(diciembre.fin)} (día ${diciembre.dias}).` : `La UF del 31 de diciembre de ${s.anio} es ${formatCLP2(diciembre.fin)}.` }]
         : []),
       {
         question: '¿Por qué cambia la UF todos los días?',

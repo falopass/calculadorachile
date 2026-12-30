@@ -67,7 +67,7 @@ export default function PrivacidadPage() {
       description:
         'Cómo CalculaChile recopila, usa y protege tu información personal según la Ley 21.719.',
       datePublished: '2026-07-02',
-      dateModified: '2026-07-02',
+      dateModified: '2026-12-27',
     }),
     breadcrumbSchema([
       { name: 'Inicio', path: '/' },
@@ -81,7 +81,7 @@ export default function PrivacidadPage() {
       <LegalPageLayout
         title="Política de Privacidad"
         description="Te explicamos qué datos recopilamos, por qué lo hacemos y cómo puedes ejercer tus derechos conforme a la normativa chilena."
-        lastUpdated="2 de julio de 2026"
+        lastUpdated="27 de diciembre de 2026"
         sections={sections}
       >
         <LegalCard icon={AlertCircle} title="Resumen" variant="accent">
@@ -116,9 +116,8 @@ export default function PrivacidadPage() {
                 eventos de interacción.
               </>,
               <>
-                <strong>Datos de uso:</strong> preferencias de visualización,
-                respuestas al banner de cookies y errores técnicos que nos
-                ayuden a mantener el sitio.
+                <strong>Datos de uso:</strong> preferencias de visualización
+                y errores técnicos que nos ayuden a mantener el sitio.
               </>,
               <>
                 <strong>Datos de contacto:</strong> si nos escribes, tu nombre,
@@ -154,21 +153,20 @@ export default function PrivacidadPage() {
               'Medir audiencia, detectar errores y mejorar el contenido.',
               'Prevenir abuso, fraudes o usos no autorizados.',
               'Cumplir obligaciones legales y regulatorias.',
-              'Mostrar publicidad contextual o personalizada mediante proveedores como Google AdSense, si has dado tu consentimiento.',
+              'Mostrar publicidad contextual o personalizada mediante proveedores como Google AdSense.',
             ]}
           />
         </LegalSection>
 
         <LegalSection id="cookies" title="Cookies y publicidad" icon={Cookie}>
           <p>
-            Utilizamos cookies técnicas, analíticas y, con tu consentimiento,
-            publicitarias. Google y sus socios pueden usar cookies o
-            identificadores para personalizar anuncios, medir rendimiento y
-            limitar la frecuencia de visualización.
+            Utilizamos cookies técnicas, analíticas y publicitarias. Google y
+            sus socios pueden usar cookies o identificadores para personalizar
+            anuncios, medir rendimiento y limitar la frecuencia de
+            visualización.
           </p>
           <p>
-            Puedes gestionar tus preferencias desde el banner de cookies o
-            revisar más detalles en nuestra{' '}
+            Puedes revisar más detalles en nuestra{' '}
             <InternalLink href="/cookies">Política de Cookies</InternalLink>.
             También puedes configurar tu navegador para bloquear cookies, aunque
             algunas funciones del sitio podrían verse afectadas.
@@ -182,7 +180,7 @@ export default function PrivacidadPage() {
           </p>
           <LegalList
             items={[
-              'Tu consentimiento, cuando corresponde (por ejemplo, para cookies publicitarias).',
+              'Tu consentimiento, cuando corresponde.',
               'El interés legítimo de mantener la seguridad, estabilidad y medición básica del sitio.',
               'La ejecución de medidas precontractuales o contractuales cuando nos contactas.',
               'El cumplimiento de obligaciones legales aplicables.',
@@ -199,9 +197,24 @@ export default function PrivacidadPage() {
           <LegalList
             items={[
               <>
-                <strong>Hosting y despliegue:</strong> Vercel.{' '}
-                <ExternalLegalLink href="https://vercel.com/legal/privacy-policy">
-                  Política de privacidad de Vercel
+                <strong>Hosting y despliegue:</strong> Cloudflare.{' '}
+                <ExternalLegalLink href="https://www.cloudflare.com/privacypolicy/">
+                  Política de privacidad de Cloudflare
+                </ExternalLegalLink>
+              </>,
+              <>
+                <strong>Medición de visitas y rendimiento:</strong> Cloudflare
+                Web Analytics, que funciona sin cookies.{' '}
+                <ExternalLegalLink href="https://www.cloudflare.com/web-analytics/">
+                  Más información
+                </ExternalLegalLink>
+              </>,
+              <>
+                <strong>Historial del dólar:</strong> al abrir la página de
+                dólares a pesos chilenos, tu navegador consulta a mindicador.cl,
+                que recibe tu dirección IP y los datos técnicos de la conexión.{' '}
+                <ExternalLegalLink href="https://mindicador.cl/">
+                  mindicador.cl
                 </ExternalLegalLink>
               </>,
               <>
@@ -245,7 +258,7 @@ export default function PrivacidadPage() {
             items={[
               'Datos de contacto: hasta resolver tu solicitud y el plazo legal de conservación posterior.',
               'Registros técnicos y analíticos: según la configuración del proveedor y nuestras necesidades de seguridad y medición.',
-              'Cookies: según su duración técnica y tu configuración de consentimiento.',
+              'Cookies: según su duración técnica y la configuración de tu navegador.',
             ]}
           />
         </LegalSection>

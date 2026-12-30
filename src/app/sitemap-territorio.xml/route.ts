@@ -1,5 +1,6 @@
 import { COMUNAS_POSTALES } from '@/data/codigos-postales-chile';
 import { PLANTAS_REVISION_TECNICA } from '@/data/plantas-revision-tecnica';
+import { entradaConFecha } from '@/lib/seo/fechas-secciones';
 import { SITE_URL, SITEMAP_RESPONSE_HEADERS, renderUrlsetXml } from '@/lib/seo/sitemap-helpers';
 
 export const dynamic = 'force-static';
@@ -12,7 +13,7 @@ export function GET() {
     '/revision-tecnica',
     ...PLANTAS_REVISION_TECNICA.map(({ slug }) => '/revision-tecnica/' + slug),
   ];
-  return new Response(renderUrlsetXml(paths.map((path) => ({ url: SITE_URL + path }))), {
+  return new Response(renderUrlsetXml(paths.map((path) => entradaConFecha(SITE_URL, path))), {
     headers: SITEMAP_RESPONSE_HEADERS,
   });
 }

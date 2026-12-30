@@ -92,7 +92,7 @@ export default async function Page() {
       fuentes={[uf.fuente]}
       enlaces={[
         { href: '/calculadoras/calculadora-uf-clp', label: 'Conversor UF a pesos', description: 'Convierte cualquier monto entre UF y pesos con la UF del día.' },
-        { href: `/uf/${anio}`, label: `UF ${anio} mes a mes`, description: 'Valores de inicio, cierre y promedio de cada mes.' },
+        { href: `/uf/${resumen?.anio ?? anio}`, label: `UF ${resumen?.anio ?? anio} mes a mes`, description: 'Valores de inicio, cierre y promedio de cada mes.' },
         { href: `/utm/${anio}`, label: `UTM ${anio}`, description: 'Valor de la UTM y UTA de cada mes del año.' },
         { href: '/calculadoras/calculadora-credito-hipotecario', label: 'Simulador hipotecario', description: 'Dividendo en UF y pesos según tasa y plazo.' },
       ]}

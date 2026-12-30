@@ -89,6 +89,16 @@ export function proximoHito(hitos: HitoEvento[], hoy: string): ProximoHito | nul
   return { hito, dias: enCurso ? 0 : diasEntreIso(hoy, hito.inicio), enCurso };
 }
 
+/** Título de Google con la fecha: «Día del Padre 2027: 20 de junio, faltan 177 días» (máx. 60). */
+export function tituloConFecha(nombre: string, { hito, dias, enCurso }: ProximoHito): string {
+  const fecha = new Intl.DateTimeFormat('es-CL', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(utcDesdeIso(hito.inicio));
+  const base = `${nombre} ${hito.inicio.slice(0, 4)}: ${fecha}${hito.tipo === 'estimada' ? ' (estimado)' : ''}`;
+  if (enCurso) return base;
+  const cuenta = `${dias} ${dias === 1 ? 'día' : 'días'}`;
+  const largo = `${base}, faltan ${cuenta}`;
+  return largo.length <= 60 ? largo : `${base}, en ${cuenta}`;
+}
+
 /** Desglose aproximado en semanas y días para textos. */
 export function semanasYDias(dias: number): { semanas: number; dias: number } {
   return { semanas: Math.floor(dias / 7), dias: dias % 7 };

@@ -303,7 +303,7 @@ export const ARTICULOS_CAMINO2_OLA3: Article[] = [
     title: 'Beca Presidente de la República y Beca Indígena JUNAEB 2027: montos, requisitos y plazos',
     seoTitle: 'BPR y Beca Indígena JUNAEB 2027: montos',
     description:
-      'Guía práctica de BPR (6,2 y 12,4 UTM) y Beca Indígena ($100.550, $208.280 y $654.600) JUNAEB 2027: ventana abierta hasta el 29 de enero (12:00 h), CONADI, RSH y renovación en Superior.',
+      'BPR (6,2 y 12,4 UTM) y Beca Indígena ($100.550, $208.280 y $654.600) JUNAEB 2027: abierta hasta el 29 de enero (12:00 h). CONADI, RSH y renovación.',
     date: FECHA_OLA3,
     updatedAt: '2026-12-25',
     category: 'educacion',
@@ -453,7 +453,7 @@ export const ARTICULOS_CAMINO2_OLA3: Article[] = [
     title: 'Beca Magíster Nacional ANID 2027: montos, requisitos y cómo cubrir la brecha de arancel',
     seoTitle: 'Beca Magíster ANID 2027: montos y brecha',
     description:
-      'Desglose completo de la Beca Magíster Nacional ANID 2027: manutención base $5.883.360 reajustable por IPC, arancel hasta $1.000.000, salud $407.880, hijos 5% y estrategia de brecha.',
+      'Beca Magíster Nacional ANID 2027: manutención base de $5.883.360 reajustable por IPC, arancel hasta $1.000.000, salud $407.880 y 5% por hijo.',
     date: FECHA_OLA3,
     updatedAt: FECHA_OLA3,
     category: 'educacion',

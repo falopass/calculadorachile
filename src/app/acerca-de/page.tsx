@@ -29,11 +29,11 @@ import { absoluteUrl, SITE_NAME } from '@/lib/site';
 import { AUTHOR, AUTHOR_INITIALS } from '@/lib/seo/author';
 
 const PAGE_TITLE = `Acerca de ${SITE_NAME}`;
-const PAGE_DESC = `${SITE_NAME} es un sitio independiente creado y mantenido por ${AUTHOR.name}, estudiante de tercer año de Ingeniería Civil en Computación en la Universidad de Talca. Desarrolla el proyecto desde Curicó.`;
+const PAGE_DESC = `${SITE_NAME} es un sitio independiente creado por ${AUTHOR.name}, estudiante de Ingeniería Civil en Computación de la Universidad de Talca, en Curicó.`;
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/acerca-de',
-  title: PAGE_TITLE,
+  title: 'Acerca del proyecto',
   description: PAGE_DESC,
   ogType: 'profile',
 });

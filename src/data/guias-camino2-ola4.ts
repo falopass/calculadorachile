@@ -285,7 +285,7 @@ export const GUIAS_CAMINO2_OLA4: Guia[] = [
     intent:
       '¿Cómo funcionan los grados 1 al 28 de la Escala Única de Sueldos (EUS), por qué dos cargos con el mismo grado pagan distinto y cómo postular en empleospublicos.cl en 2027?',
     description:
-      'Guía de referencia sobre Empleos Públicos y Escala Única de Sueldos (DL 249 / Dipres) en Chile 2027: estamentos, asignaciones, reajuste escalonado, BNE, AFC y derechos laborales.',
+      'Empleos públicos y Escala Única de Sueldos (DL 249) en Chile 2027: estamentos, asignaciones, reajuste escalonado, BNE, AFC y derechos laborales.',
     category: 'laboral',
     categoryLabel: 'Laboral',
     keywords: [

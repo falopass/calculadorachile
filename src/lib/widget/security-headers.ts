@@ -29,6 +29,10 @@ interface HeaderRule {
   headers: { key: string; value: string }[];
 }
 
+// Permisiva a propósito: el HTML se cachea (sin nonce) y AdSense y GA cargan scripts de muchos orígenes.
+export const SITE_CONTENT_SECURITY_POLICY =
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; worker-src 'self' blob: https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+
 const sharedSecurityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
@@ -61,7 +65,11 @@ export function getWidgetSecurityHeaderRules({
     },
     {
       source: SITE_HEADERS_SOURCE,
-      headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }, ...sharedSecurityHeaders],
+      headers: [
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        { key: 'Content-Security-Policy', value: SITE_CONTENT_SECURITY_POLICY },
+        ...sharedSecurityHeaders,
+      ],
     },
   ];
 }

@@ -84,6 +84,20 @@ export function initGA(measurementId: string): void {
  * `config` y parte de las sesiones quedan con página de destino
  * «(not set)». Por eso se envía la URL absoluta, el título y la ruta.
  */
+const PARAMS_CAMPANA = /^(utm_\w+|gclid|gbraid|wbraid|dclid|fbclid)$/;
+
+/**
+ * Las calculadoras dejan en la query lo que escribe la persona (sueldo, montos)
+ * para poder compartir el enlace. A GA4 solo pasan la ruta y los parámetros de campaña.
+ */
+export function urlSinDatos(url: string): string {
+  const [path, query] = url.split('?');
+  const campana = new URLSearchParams(
+    [...new URLSearchParams(query)].filter(([clave]) => PARAMS_CAMPANA.test(clave)),
+  ).toString();
+  return campana ? `${path}?${campana}` : path;
+}
+
 export function pageview(url: string): void {
   if (typeof window === 'undefined') return;
   if (!window.gtag) {
@@ -92,9 +106,11 @@ export function pageview(url: string): void {
     }
     return;
   }
-  const path = url.startsWith('/') ? url : `/${url}`;
+  const path = urlSinDatos(url.startsWith('/') ? url : `/${url}`);
   const origin = window.location?.origin ?? '';
   const title = typeof document !== 'undefined' ? document.title : undefined;
+  // `set` hace que los eventos siguientes no tomen la URL completa del navegador.
+  window.gtag('set', { page_location: `${origin}${path}` });
   window.gtag('event', 'page_view', {
     page_location: `${origin}${path}`,
     page_path: path,
