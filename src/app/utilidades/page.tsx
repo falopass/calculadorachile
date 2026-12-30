@@ -4,6 +4,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, collectionPageSchema } from '@/lib/seo/schema';
 import { absoluteUrl } from '@/lib/site';
+import CuentasRegresivas from './_components/CuentasRegresivas';
 import { UTILIDADES_DIARIAS, rutaUtilidad } from './_components/catalogo';
 
 const PATH = '/utilidades';
@@ -25,6 +26,7 @@ const DATOS_Y_TIEMPO = [
   { href: '/cambio-de-hora-chile', titulo: 'Cambio de hora', descripcion: 'Fechas del próximo cambio de horario y el decreto vigente.' },
   { href: '/fases-de-la-luna', titulo: 'Fases de la luna', descripcion: 'Luna de hoy y calendario lunar del mes en hora de Chile.' },
   { href: '/descuentos-bencina-hoy', titulo: 'Descuentos en bencina', descripcion: 'Qué banco o app descuenta en cada bencinera según el día.' },
+  { href: '/finanzas', titulo: 'Finanzas', descripcion: 'Comisiones de Mercado Libre, Transbank y PayPal, impuesto de aduana y puntos.' },
 ];
 
 export default function Page() {
@@ -77,6 +79,8 @@ export default function Page() {
           ))}
         </ul>
       </section>
+
+      <CuentasRegresivas />
     </main>
   );
 }
