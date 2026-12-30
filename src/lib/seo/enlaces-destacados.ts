@@ -139,6 +139,34 @@ const DESTINOS = {
     'Admisión escolar 2027',
     'Etapas y fechas del Sistema de Admisión Escolar.',
   ],
+  '/guias/anotate-en-la-lista-2027-mineduc': [
+    'Anótate en la Lista 2027',
+    'Fechas por zona y cómo pedir vacante en colegios.',
+  ],
+  '/guias/chao-contribuciones-2027-adultos-mayores-65': [
+    'Chao Contribuciones 2027',
+    'Exención 100% vivienda principal 65+ (plazo 30 jun).',
+  ],
+  '/guias/reforma-mk4-fonavi-ahorro-vivienda-pie-10-por-ciento': [
+    'Reforma MK4 y FONAVI',
+    'Ahorro vivienda 7% + 3% estatal (tope 180 UF) para pie.',
+  ],
+  '/guias/admision-universitaria-2028-cambios-nem-ranking': [
+    'Admisión Universitaria 2028',
+    'Nueva escala NEM (458–1.000), Nuevo Ranking y PAES M1/M2.',
+  ],
+  '/guias/vacaciones-de-invierno-2027-chile-por-region': [
+    'Vacaciones de invierno 2027',
+    'Fechas Mineduc por región (16 regiones).',
+  ],
+  '/guias/vacunacion-influenza-2027-chile': [
+    'Vacunación influenza 2027',
+    'Grupos objetivo gratuitos y esquema de dosis Minsal.',
+  ],
+  '/blog/bonos-sector-publico-2027-vacaciones-escolaridad-ley-21866': [
+    'Bonos sector público 2027',
+    'Vacaciones, escolaridad y cargo fiscal (Ley 21.866).',
+  ],
   '/guias/servicio-militar-2027': [
     'Servicio militar 2027',
     'Cómo revisar el llamado y presentar una excusa.',
@@ -296,12 +324,15 @@ const ENLACES: Record<string, readonly Destino[]> = {
     '/guias/becas-y-creditos-educacion-superior-chile-2027',
   ],
   '/guias/utiles-escolares-y-uniformes-chile-2027-precios-sernac-junaeb': [
+    '/guias/anotate-en-la-lista-2027-mineduc',
+    '/guias/vacaciones-de-invierno-2027-chile-por-region',
     '/guias/becas-junaeb-2027-postulacion-renovacion',
     '/guias/admision-escolar-2027-sae',
     '/becas-2027/beca-indigena-junaeb',
     '/becas-2027/beca-integracion-territorial',
   ],
   '/guias/empleos-publicos-escala-unica-sueldos-chile-2027': [
+    '/blog/bonos-sector-publico-2027-vacaciones-escolaridad-ley-21866',
     '/empleo-chile',
     '/empleo-chile/escala-unica-sueldos',
     '/blog/como-postular-empleos-publicos-chile-2027',
@@ -393,6 +424,8 @@ const ENLACES: Record<string, readonly Destino[]> = {
     '/blog/fosis-emprendamos-2027-requisitos-montos',
   ],
   '/calculadoras/calculadora-contribuciones': [
+    '/guias/chao-contribuciones-2027-adultos-mayores-65',
+    '/guias/reforma-mk4-fonavi-ahorro-vivienda-pie-10-por-ciento',
     '/calculadoras/calculadora-ceramica-m2',
     '/calculadoras/calculadora-cemento-mortero',
   ],
@@ -412,10 +445,18 @@ const ENLACES: Record<string, readonly Destino[]> = {
     '/calculadora-cientifica',
   ],
   '/calculadoras/calculadora-puntaje-nem-ranking': [
+    '/guias/admision-universitaria-2028-cambios-nem-ranking',
     '/becas-2027/gratuidad-2027',
     '/becas-2027/beca-indigena-junaeb',
     '/becas-2027/beca-mantencion-educacion-superior',
     '/cuantos-dias-faltan/paes',
+  ],
+  '/calculadoras/calculadora-licencia-medica': [
+    '/guias/vacunacion-influenza-2027-chile',
+  ],
+  '/calculadoras/calculadora-credito-hipotecario': [
+    '/guias/reforma-mk4-fonavi-ahorro-vivienda-pie-10-por-ciento',
+    '/guias/chao-contribuciones-2027-adultos-mayores-65',
   ],
   '/calculadoras/calculadora-prenatal-postnatal': ['/sala-cuna-universal-2027'],
   '/calculadoras/calculadora-costo-empleado-pyme': ['/sala-cuna-universal-2027'],

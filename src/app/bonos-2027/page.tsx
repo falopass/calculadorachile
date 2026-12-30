@@ -5,7 +5,6 @@ import { formatCLP } from '@/lib/formatters';
 import {
   BONO_MARZO_2027_BASE,
   PGU_2027_REF,
-  SUBSIDIO_ELECTRICO_6A_2027,
 } from '@/lib/estado-2027/bonos-2027';
 import { INGRESO_MINIMO, RETENCION_HONORARIOS_CALENDARIO } from '@/lib/values/constants';
 import { SimuladorBonos2027 } from './SimuladorBonos2027';
@@ -17,7 +16,7 @@ const ficha = {
   description:
     'Evalúa qué bonos y subsidios 2027 te corresponden según tu tramo RSH, edad y cargas: Subsidio Eléctrico 6ª convocatoria, Bono Marzo 2027, PGU 65+ y calendario IPS.',
   organismo: 'el IPS, ChileAtiende, el Ministerio de Energía y el MDSF',
-  vigencia: 'Datos verificados al 8 de diciembre de 2026 · Montos IPC 2027 sujetos a decreto',
+  vigencia: 'Datos verificados al 30 de diciembre de 2026 · Montos IPC 2027 sujetos a decreto',
   fuentes: [
     { label: 'ChileAtiende · Red de Protección Social', href: 'https://www.chileatiende.gob.cl/' },
     { label: 'Subsidio Eléctrico · 6ª Convocatoria', href: 'https://www.subsidioelectrico.cl/' },
@@ -49,7 +48,20 @@ export default function Bonos2027Page() {
             {
               href: '/bonos-2027/subsidio-electrico-2027',
               label: 'Subsidio Eléctrico 2027 (6ª Convocatoria)',
-              descripcion: `Postulación del ${SUBSIDIO_ELECTRICO_6A_2027.plazoTexto}: descuentos oficiales de $18.216, $23.676 o $32.790 según integrantes.`,
+              descripcion:
+                'Cerró el 23 de diciembre: revisa requisito al día (11 ene), resultados (1 mar) y descuentos de $18.216 a $32.790.',
+            },
+            {
+              href: '/guias/chao-contribuciones-2027-adultos-mayores-65',
+              label: 'Chao Contribuciones 2027 (65+ años)',
+              descripcion:
+                'Exención 100% vivienda principal sin límite de renta ni avalúo. Plazo extendido al 30 de junio de 2027.',
+            },
+            {
+              href: '/blog/bonos-sector-publico-2027-vacaciones-escolaridad-ley-21866',
+              label: 'Bonos Sector Público 2027 (Ley 21.866)',
+              descripcion:
+                'Bono de Vacaciones ene ($118.109), Escolaridad mar/jun ($93.266 + $39.399) y Cargo Fiscal ($64.350).',
             },
             {
               href: '/bonos-2027/bono-marzo-2027',
@@ -102,9 +114,9 @@ export default function Bonos2027Page() {
               <tr className="border-b border-slate-200">
                 <td className="px-4 py-3 font-semibold">Subsidio Eléctrico (6ª Convocatoria)</td>
                 <td className="px-4 py-3">
-                  Postulación 7–23 dic 2026 · $18.216 / $23.676 / $32.790 semestrales.
+                  Cerró 23 dic 2026 · al día al 11 ene 2027 · $18.216 / $23.676 / $32.790 (6 cuotas).
                 </td>
-                <td className="px-4 py-3">Publicación de nómina seleccionada en marzo de 2027.</td>
+                <td className="px-4 py-3">Resultados oficiales el 1 de marzo de 2027.</td>
               </tr>
               <tr className="border-b border-slate-200">
                 <td className="px-4 py-3 font-semibold">Sueldo Mínimo (Ley 21.830)</td>

@@ -146,7 +146,7 @@ export const guias2027: Guia[] = [
       section(
         'resultados',
         'Resultados, listas de espera y matrícula',
-        `<p>Los resultados se revisan con usuario y contraseña en ${ext('sistemadeadmisionescolar.cl', 'https://www.sistemadeadmisionescolar.cl/')}. Si aceptas el resultado puedes activar listas de espera solo para preferencias mejores que la asignada. Si rechazas, pierdes el cupo y debes postular en el periodo complementario.</p><p>En el periodo complementario el resultado es informativo: la matrícula se realiza directamente en el establecimiento asignado. No presentarte en el periodo de matrícula implica perder el cupo.</p>`,
+        `<p>Los resultados se revisan con usuario y contraseña en ${ext('sistemadeadmisionescolar.cl', 'https://www.sistemadeadmisionescolar.cl/')}. Si aceptas el resultado puedes activar listas de espera solo para preferencias mejores que la asignada. Si rechazas, pierdes el cupo y debes postular en el periodo complementario.</p><p>En el periodo complementario el resultado es informativo: la matrícula se realiza directamente en el establecimiento asignado. No presentarte en el periodo de matrícula implica perder el cupo.</p><p><strong>¿Buscas vacante ahora o quieres cambiar de colegio?</strong> Revisa nuestra guía paso a paso de <a href="/guias/anotate-en-la-lista-2027-mineduc">Anótate en la Lista 2027 (fechas y cupos Mineduc)</a>.</p>`,
       ),
       section(
         'prioritario',

@@ -12,7 +12,7 @@ import type { SitemapEntry } from './sitemap-helpers';
 
 const FECHAS: Record<string, string | null> = {
   // Estado 2027
-  '/bonos-2027': '2026-12-25',
+  '/bonos-2027': '2026-12-30',
   '/bonos-2027/subsidio-electrico-2027': '2026-12-30',
   '/bonos-2027/bono-marzo-2027': '2026-12-30',
   '/bonos-2027/bono-apoyo-ninez-2027': '2026-12-30',

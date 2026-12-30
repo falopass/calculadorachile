@@ -147,6 +147,8 @@ export const EVENTOS_CHILE: EventoChile[] = [
     contexto:
       'El calendario escolar 2027 publicado por el Mineduc fija dos semanas de vacaciones de invierno para la mayoría de las regiones, con variaciones en el extremo norte, el extremo sur y La Araucanía. Las clases comienzan el 3 de marzo de 2027.',
     enlaces: [
+      { href: '/guias/vacaciones-de-invierno-2027-chile-por-region', label: 'Vacaciones de invierno 2027 por región (Mineduc)' },
+      { href: '/guias/vacaciones-en-chile-2027-destinos-playas-presupuesto', label: 'Destinos y presupuesto 2027' },
       { href: '/escala-de-notas', label: 'Generador de escala de notas' },
       { href: '/calculadoras/calculadora-promedio-notas', label: 'Calculadora de promedio de notas' },
     ],

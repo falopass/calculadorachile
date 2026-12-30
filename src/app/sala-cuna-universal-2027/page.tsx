@@ -45,6 +45,16 @@ const ficha = {
 
 const preguntas = [
   {
+    question: '¿Qué es la Sala Cuna Universal y en qué consiste?',
+    answer:
+      'Es la reforma que garantiza el derecho a sala cuna para hijas e hijos menores de dos años de trabajadoras y trabajadores cubiertos, eliminando el tope actual que solo obliga a empresas con 20 o más trabajadoras. Se financia con un Fondo solidario y tiene gradualidad de cuatro años desde su publicación.',
+  },
+  {
+    question: '¿Cuántas trabajadoras exige la nueva ley de sala cuna?',
+    answer:
+      'Ninguna: la reforma elimina definitivamente el requisito histórico de 20 o más trabajadoras para acceder al beneficio. El visto bueno del Tribunal Constitucional se otorgó el 24 de diciembre de 2026; resta su promulgación, publicación y reglamentación.',
+  },
+  {
     question: '¿Cuánto costaría un año de sala cuna en 2027?',
     answer:
       `Pluxee proyecta ${formatCLP(PLUXEE_2027.mensualidad)} al mes y ${formatCLP(PLUXEE_2027.matricula)} de matrícula. Doce mensualidades y una matrícula suman ${formatCLP(PLUXEE_2027.mensualidad * 12 + PLUXEE_2027.matricula)}. El simulador limita el período a los meses que faltan para cumplir dos años, con un máximo de doce.`,
