@@ -32,7 +32,7 @@ Revisión del 17-11-2026 (carril C, expansión total). Lista las constantes que 
 | `AGUINALDO_2026`, `AGUINALDO_PENSIONADOS_IPS_2026` | Septiembre y diciembre de 2027 | Leyes de reajuste/aguinaldo | Nuevos objetos 2027 cuando se publiquen |
 | `BONO_BODAS_ORO` | 01-10-2027 (reajuste 100% IPC cada octubre, según ChileAtiende) | IPS / ChileAtiende ficha 5369 | Agregar tramo 2027-10-01 cuando se publique el monto |
 | `BECAS_EDUCACION_SUPERIOR_2027`, `SUBSIDIO_ARRIENDO_DS52` | Postulaciones 2026 cerradas | Mineduc / Minvu | Solo editorial: actualizar estados y próximas convocatorias |
-| `DESEMPLEO_INE` | Mensual (`proximaPublicacion: '2026-11-27'`) | INE | Actualizar cada publicación |
+| `DESEMPLEO_INE` | Mensual (`proximaPublicacion: '2027-01-31'`; boletín 338 cargado el 30-12-2026) | INE | Actualizar cada publicación |
 | `TMC_VIGENTE` | Snapshot mensual | CMF | Automático vía snapshot |
 | `VERIFICACION_VALORES` (`verificadoAl: '2026-10-16'`) | — | Varias | Re-verificar en enero de 2027 tras los cambios anteriores |
 
