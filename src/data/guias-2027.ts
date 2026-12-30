@@ -123,7 +123,6 @@ export const guias2027: Guia[] = [
   }),
   base({
     slug: 'admision-escolar-2027-sae',
-    updatedAt: '2026-12-30',
     title: 'Admisión escolar 2027: SAE, resultados y matrícula',
     intent:
       'Conocer calendario, resultados, listas de espera y matrícula del Sistema de Admisión Escolar 2027.',
@@ -168,7 +167,7 @@ export const guias2027: Guia[] = [
         url: 'https://www.chileatiende.gob.cl/fichas/51141-sistema-de-admision-escolar-sae',
       },
     ],
-  }),
+  }, '2026-12-30'),
   base({
     slug: 'servicio-militar-2027',
     title: 'Servicio militar 2027: llamados y cómo revisar',

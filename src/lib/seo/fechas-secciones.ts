@@ -20,10 +20,11 @@ const FECHAS: Record<string, string | null> = {
   '/reajuste-sector-publico-2027': '2026-12-25',
   '/cuentas-de-luz-enero-2027': '2026-12-19',
   '/sala-cuna-universal-2027': '2026-12-30',
-  '/fondos-concursables': '2026-12-08',
-  '/becas-2027': '2026-12-25',
+  '/fondos-concursables': '2026-12-30',
+  '/becas-2027': '2026-12-30',
   '/sence': '2026-12-08',
   '/empleo-chile': '2026-12-08',
+  '/empleo-chile/cursos-sence-gratis': '2026-12-30',
   '/conaf': '2026-12-08',
   // Salud, trámites y finanzas
   '/bono-pad': '2026-12-07',
