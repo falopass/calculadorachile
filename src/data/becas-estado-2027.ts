@@ -280,7 +280,7 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
     ],
     resumen:
       'Aporte de libre disposición en 10 cuotas (6,2 UTM Media; 12,4 UTM Superior). Postulación nueva solo en Media; en Superior opera solo renovación.',
-    seoTitle: 'Beca Presidente de la República 2027: requisitos y montos',
+    seoTitle: 'Beca Presidente de la República 2027: montos y fechas',
     seccionClave: {
       id: 'postular-o-renovar',
       titulo: '¿Postulo o renuevo según mi nivel?',
@@ -293,7 +293,7 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       ],
     },
     seoDescription:
-      'Beca Presidente de la República 2027: postula o renueva hasta el 29 de enero. Requisitos, tramo del registro social, montos en pesos y fecha de pago.',
+      'Monto anual en UTM, RSH hasta 40% (postular) o 40%/70% (renovar) y plazo 29 de enero 2027 en JUNAEB. En superior solo puedes renovar.',
     ogDescription:
       'Beca Presidente de la República 2027. Postulación en enseñanza media y renovación en educación superior.',
     respuestaDirecta: `En 2027 puedes postular por primera vez a la Beca Presidente de la República si estás en enseñanza media, tienes promedio 6,0 o superior y perteneces al 40% más vulnerable del RSH. El aporte anual es de 6,2 UTM (unos ${BPR_MEDIA_CLP}). En educación superior solo puedes renovar la beca que obtuviste en media.`,
@@ -635,7 +635,7 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
     resumen:
       '$65.000 en una cuota para estudiantes desde 3° medio y egresados de liceos técnicos que hacen su práctica. Postulación hasta el 12 de marzo de 2027.',
     // W18 (2026-12-20): title con la acción y bloque de validación del liceo.
-    seoTitle: 'Beca Práctica Técnico Profesional 2027: cómo postular',
+    seoTitle: 'Beca Práctica Técnico Profesional 2027: monto JUNAEB',
     seccionClave: {
       id: 'que-valida-el-liceo',
       titulo: '¿Qué debe validar mi liceo?',
@@ -647,7 +647,7 @@ export const BECAS_ESTADO_2027: readonly BecaEstado2027[] = [
       ],
     },
     seoDescription:
-      'Beca Práctica Técnico Profesional 2027: $65.000 en una cuota. Postula en JUNAEB hasta el 12 de marzo y revisa los requisitos y qué informa tu liceo.',
+      'Beca Práctica Técnico Profesional 2027 (JUNAEB): $65.000 en una cuota. Postula hasta el 12 de marzo, requisitos y qué debe validar tu liceo.',
   },
   {
     slug: 'tne-2027-revalidacion',

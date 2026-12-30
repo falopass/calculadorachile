@@ -184,7 +184,7 @@ export function renderHonorariosEmbed(): string {
   </div></main>`;
 
   return renderEmbedShell({
-    title: 'Calculadora Boleta de Honorarios 2026–2027 — CalculaChile',
+    title: 'Calculadora Boleta de Honorarios 2027 — CalculaChile',
     body,
     inlineScript,
   });
@@ -213,7 +213,7 @@ export function renderSueldoMinimoEmbed(): string {
 
   const body = `<main aria-labelledby="w-title"><div class="card">
     <div class="header">
-      <h1 id="w-title">Sueldo Mínimo Chile 2026–2027</h1>
+      <h1 id="w-title">Sueldo Mínimo Chile 2027</h1>
       <span class="badge badge-accent">Ley ${escapeHtml(INGRESO_MINIMO.ley)} · DT</span>
     </div>
     <div class="grid-2">
@@ -236,7 +236,7 @@ export function renderSueldoMinimoEmbed(): string {
   </div></main>`;
 
   return renderEmbedShell({
-    title: 'Sueldo Mínimo Chile 2026–2027 — CalculaChile',
+    title: 'Sueldo Mínimo Chile 2027 — CalculaChile',
     body,
   });
 }

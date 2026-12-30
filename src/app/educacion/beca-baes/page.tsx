@@ -8,15 +8,15 @@ import { textLinkClass } from '@/app/conversor/styles';
 import BaesCalculator from './BaesCalculator';
 
 const path = '/educacion/beca-baes';
-const title = 'Beca BAES 2026: monto y presupuesto diario';
+const title = 'Beca BAES 2027: monto ref. 2026 y presupuesto diario';
 const description =
-  'La BAES ' +
-  BAES_YEAR +
-  ' entrega ' +
+  'La BAES entregó ' +
   formatCLP(BAES_AMOUNTS.resto) +
-  ' mensuales a nivel nacional y ' +
+  ' mensuales (' +
   formatCLP(BAES_AMOUNTS.magallanes) +
-  ' en Magallanes para usar en comercios adheridos Junaeb. Calcula tu presupuesto por día hábil.';
+  ' en Magallanes) en ' +
+  BAES_YEAR +
+  '. Revisa requisitos y calcula tu presupuesto diario para 2027 (monto 2027 por confirmar JUNAEB).';
 export const metadata = buildPageMetadata({ path, title, description });
 
 const faq = [

@@ -7,13 +7,12 @@ import { SimuladorBonos2027 } from '../SimuladorBonos2027';
 
 const ficha = {
   path: '/bonos-2027/subsidio-electrico-2027',
-  // W10 (2026-12-20): title y meta para 2027, no atados solo al plazo de diciembre.
-  title: 'Subsidio Eléctrico 2027: requisitos y simulador de descuento',
-  tituloVisible: 'Subsidio Eléctrico 2027 — 6ª Convocatoria',
+  title: 'Subsidio Eléctrico 2027: resultados y montos (6ª etapa)',
+  tituloVisible: 'Subsidio Eléctrico 2027 — Resultados y montos (6ª convocatoria)',
   description:
-    'Requisitos del Subsidio Eléctrico 2027 (6ª convocatoria, postulación del 7 al 23-12-2026) y simula tu descuento semestral: $18.216, $23.676 o $32.790.',
+    'Postulación cerrada el 23-12-2026. Revisa resultados y descuentos semestrales del Subsidio Eléctrico 2027 ($18.216, $23.676 o $32.790 desde marzo).',
   organismo: 'el Ministerio de Energía y la Superintendencia de Electricidad y Combustibles (SEC)',
-  vigencia: 'Postulaciones 7 al 23 de diciembre de 2026 · Descuento desde marzo 2027',
+  vigencia: '6ª convocatoria cerrada (23 dic 2026) · Al día al 11 ene 2027 · Resultados 1 mar 2027',
   padres: [{ href: '/bonos-2027', label: 'Bonos 2027' }],
   fuentes: [
     { label: 'Portal oficial Subsidio Eléctrico', href: 'https://www.subsidioelectrico.cl/' },
@@ -33,6 +32,12 @@ export const metadata = buildPageMetadata(ficha);
 export default function SubsidioElectrico2027Page() {
   return (
     <Pagina ficha={ficha}>
+      <aside className="rounded-lg border-l-4 border-amber-600 bg-amber-50 p-4 text-amber-950">
+        <strong>Postulación cerrada el 23 de diciembre de 2026.</strong> Los resultados de la 6ª
+        convocatoria se publican el <strong>1 de marzo de 2027</strong> y el descuento cubre 6
+        cuotas (enero a junio de 2027) desde la facturación de marzo. Requisito clave: tener la
+        cuenta de luz al día al <strong>11 de enero de 2027</strong> o con convenio de pago vigente.
+      </aside>
       <SimuladorBonos2027 modo="electrico" />
 
       <section aria-labelledby="tabla-montos-6a" className="space-y-4">
@@ -76,25 +81,30 @@ export default function SubsidioElectrico2027Page() {
 
       <section aria-labelledby="pasos-postulacion" className="max-w-3xl space-y-3">
         <h2 id="pasos-postulacion" className="text-2xl font-bold text-slate-900">
-          Cómo postular a la 6ª convocatoria (7 al 23 de diciembre de 2026)
+          Qué sigue tras el cierre de la 6ª convocatoria (23 de diciembre de 2026)
         </h2>
         <ol className="list-decimal space-y-2 pl-5 text-slate-800">
           <li>
-            Verifica que tu hogar figure en el <strong>40% más vulnerable del RSH</strong> (o que
-            cuente con un paciente electrodependiente inscrito en el registro oficial).
+            <strong>Si alcanzaste a postular:</strong> guarda tu comprobante y revisa la publicación
+            oficial de resultados en <code>subsidioelectrico.cl</code> con tu ClaveÚnica cuando el
+            Ministerio de Energía los informe (descuentos desde marzo de 2027).
           </li>
           <li>
-            Confirma que la cuenta de electricidad esté <strong>al día o con convenio de pago</strong>{' '}
-            vigente con tu distribuidora o cooperativa eléctrica.
+            <strong>Mantén tu cuenta al día al 11 de enero de 2027:</strong> el descuento de la 6ª
+            convocatoria exige que la cuenta de electricidad esté al día (o con convenio de pago
+            vigente con tu distribuidora) al <strong>11 de enero de 2027</strong>.
           </li>
           <li>
-            Anota el <strong>Número de Cliente</strong> que aparece en la parte superior de tu
-            boleta (sin dígito verificador ni guion, según indique tu empresa distribuidora).
+            <strong>Si no postulaste esta vez:</strong> verifica que tu hogar figure en el{' '}
+            <strong>40% más vulnerable del RSH</strong> (o con paciente electrodependiente inscrito)
+            y ten a mano tu <strong>Número de Cliente</strong> para la próxima convocatoria.
           </li>
           <li>
-            Ingresa a <code>subsidioelectrico.cl</code> con tu <strong>ClaveÚnica</strong>,
-            selecciona región, comuna, empresa eléctrica, ingresa el número de cliente y un correo
-            electrónico o teléfono para recibir el comprobante.
+            <strong>¿Quieres revisar resultados de procesos anteriores?</strong> Consulta el{' '}
+            <Link href="/blog/subsidio-electrico-2026-resultados-descuento-cuenta" className={claseEnlace}>
+              registro de resultados 2026 del Subsidio Eléctrico
+            </Link>
+            .
           </li>
         </ol>
       </section>
@@ -159,9 +169,9 @@ export default function SubsidioElectrico2027Page() {
             ¿Cuándo veré el descuento en mi boleta de electricidad?
           </summary>
           <p className="mt-2 leading-relaxed text-slate-800">
-            Los resultados de la 6ª convocatoria y el inicio de la aplicación del descuento en las
-            boletas de electricidad están programados a partir de marzo de 2027 para cubrir el
-            primer semestre de 2027.
+            Los resultados de la 6ª convocatoria se publican el <strong>1 de marzo de 2027</strong>{' '}
+            y el descuento cubre 6 cuotas (enero a junio de 2027) aplicadas desde la facturación de
+            marzo de 2027.
           </p>
         </details>
         <details className="border-b border-slate-200 py-3">

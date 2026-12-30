@@ -808,17 +808,17 @@ export const ARTICULOS_2027: Article[] = [
   {
     slug: 'impuestos-compras-temu-aliexpress-shein-navidad',
     embedCalculatorId: 'compras-internacionales',
-    title: 'Compras en Temu, AliExpress y Shein para Navidad: qué impuestos pagas y cuándo',
+    title: 'Compras en Temu, AliExpress y Shein en Chile 2027: IVA y arancel',
     description:
       'Desde el 25 de octubre de 2025 las compras en plataformas extranjeras de hasta US$500 pagan IVA de 19%. Cuándo lo cobra la plataforma, cuándo se paga en Aduanas y qué cambia sobre US$500.',
     date: '2026-11-17',
-    updatedAt: '2026-11-17',
+    updatedAt: '2026-12-30',
     category: 'impuestos',
     readingTime: 8,
     relatedGuia: 'iva-boleta-honorarios-chile',
-    seoTitle: 'Impuestos compras Temu, AliExpress y Shein: IVA y arancel',
+    seoTitle: 'Impuestos Temu, AliExpress y Shein en Chile 2027',
     seoDescription:
-      'Compras internacionales de hasta US$500 pagan IVA 19%, cobrado por la plataforma si está inscrita en el SII. Sobre US$500, IVA más arancel de 6%.',
+      'Cuánto pagas de IVA (19%) y arancel aduanero al comprar en Temu, AliExpress o Shein desde Chile en 2027 con las reglas vigentes de Aduanas y SII.',
     keywords: [
       'impuesto compras temu',
       'iva aliexpress chile',
@@ -1884,17 +1884,17 @@ export const ARTICULOS_2027: Article[] = [
     slug: 'contrato-indefinido-plazo-fijo-honorarios-2026',
     embedCalculatorId: 'sueldo-liquido',
     title:
-      'Contrato indefinido vs plazo fijo vs honorarios 2026: qué cambia en cotizaciones, vacaciones y cesantía',
+      'Contrato indefinido vs plazo fijo vs honorarios 2027: qué cambia en cotizaciones, vacaciones y cesantía',
     description:
       'Las tres formas de trabajar en Chile tienen reglas distintas: el plazo fijo solo se renueva una vez y no puede pasar de 1 año (2 para profesionales y técnicos titulados), los honorarios quedan fuera del Código del Trabajo pero cotizan por Operación Renta, y solo los contratos tienen feriado legal y jornada máxima.',
     date: '2026-11-27',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
-    seoTitle:
-      'Contrato indefinido, plazo fijo u honorarios: diferencias 2026 en Chile',
+    seoTitle: 'Contrato indefinido, plazo fijo u honorarios 2027',
     seoDescription:
-      'Plazo fijo solo se renueva una vez y máx. 1 año; honorarios no tiene feriado legal pero cotiza en Operación Renta. Cotizaciones, seguro de cesantía, vacaciones y 42 horas comparados.',
+      'Compara descuentos, cotizaciones, vacaciones, retención 16% (2027) e indemnización entre indefinido, plazo fijo y boleta de honorarios en Chile.',
     keywords: [
       'contrato indefinido plazo fijo honorarios diferencias',
       'plazo fijo pasa a indefinido cuándo',
@@ -2172,12 +2172,12 @@ export const ARTICULOS_2027: Article[] = [
     description:
       'Qué pagos llegan en diciembre de 2026: aguinaldo de Navidad ($29.055 pensionados, $74.481/$39.399 sector público), PGU, SUF, asignación familiar anual de independientes y subsidio eléctrico, con fechas y fuentes.',
     date: '2026-11-27',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-30',
     category: 'beneficios',
     readingTime: 11,
-    seoTitle: 'Pagos diciembre 2026: aguinaldo, PGU, SUF y calendario IPS',
+    seoTitle: 'Pagos diciembre 2026 IPS (ver pagos enero 2027 aquí)',
     seoDescription:
-      'Beneficios de diciembre 2026: aguinaldo de Navidad, PGU, SUF, asignación familiar de independientes y subsidio eléctrico. Montos y cómo ver tu fecha.',
+      'Resumen de pagos IPS de diciembre 2026 (PGU, aguinaldo y SUF). Consulta aquí el calendario actualizado de pagos de pensiones y bonos 2027.',
     keywords: [
       'pagos diciembre 2026',
       'bonos diciembre 2026 chile',

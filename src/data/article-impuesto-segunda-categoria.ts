@@ -14,12 +14,14 @@ const DT_CESANTIA = 'https://www.dt.gob.cl/portal/1628/w3-article-95306.html';
 
 export const articuloImpuestoSegundaCategoria: Article = {
   slug: 'impuesto-segunda-categoria-2026-ejemplo',
-  title: 'Impuesto de segunda categoría 2026: cómo calcularlo con la tabla del SII',
+  title: 'Impuesto de segunda categoría 2027: cómo calcularlo con la tabla del SII',
   description:
-    'Revisa el tramo exento y calcula el impuesto de segunda categoría de tu sueldo con un ejemplo de noviembre de 2026: base tributable, factor y rebaja del SII.',
-  seoTitle: 'Impuesto de segunda categoría 2026: tabla SII y ejemplo',
+    'Revisa el tramo exento (13,5 UTM = $988.726,50 en enero de 2027) y calcula el impuesto de segunda categoría con ejemplo paso a paso en pesos y UTM.',
+  seoTitle: 'Impuesto 2ª categoría 2027: tabla SII enero y ejemplo',
+  seoDescription:
+    'Tabla oficial del impuesto único de segunda categoría en Chile (enero 2027: exento hasta $988.726,50) con ejemplo paso a paso en pesos y UTM.',
   date: '2026-11-18',
-  updatedAt: '2026-11-18',
+  updatedAt: '2026-12-30',
   category: 'impuestos',
   readingTime: 8,
   keywords: [

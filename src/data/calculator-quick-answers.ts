@@ -2269,7 +2269,7 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         h1: 'Calculadora de licencia médica: cuánto y cuántos días te pagan',
         anchorId: 'cuantos-dias-pagan-licencia-medica',
         ...withLinks([
-          'Si tu licencia dura 10 días o menos, los 3 primeros días no se pagan: recibes subsidio desde el 4.º día. Si dura 11 días o más, se paga desde el día 1 (',
+          'Si tu licencia común aislada dura 5 días te pagan 2; si dura 7 días, te pagan 4. En licencias de 10 días o menos los 3 primeros días no se pagan (carencia); desde 11 días se pagan todos desde el día 1 (',
           { text: 'Dirección del Trabajo', href: DT_LICENCIA_CARENCIA_URL },
           '). Cada día pagado vale 1/30 de tu remuneración neta promedio de los 3 meses anteriores (',
           { text: 'SUSESO', href: SUSESO_SIL_URL },

@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const items = discoverableCalculators.filter((c) => c.category === cat.id);
-  const title = `${cat.pluralLabel} en Chile 2026`;
+  const title = `${cat.pluralLabel} en Chile 2027`;
   const description = `${items.length} ${items.length === 1 ? 'herramienta' : 'herramientas'}: ${cat.description}`;
 
   return buildPageMetadata({
@@ -149,7 +149,7 @@ export default async function CategoriaPage({ params }: PageProps) {
   const schemas = [
     collectionPageSchema({
       url,
-      name: `${cat.pluralLabel} en Chile 2026`,
+      name: `${cat.pluralLabel} en Chile 2027`,
       description: cat.description,
       items: items.map((c) => ({
         name: c.name,

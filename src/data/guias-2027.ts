@@ -123,6 +123,7 @@ export const guias2027: Guia[] = [
   }),
   base({
     slug: 'admision-escolar-2027-sae',
+    updatedAt: '2026-12-30',
     title: 'Admisión escolar 2027: SAE, resultados y matrícula',
     intent:
       'Conocer calendario, resultados, listas de espera y matrícula del Sistema de Admisión Escolar 2027.',
@@ -404,7 +405,7 @@ export const guias2027: Guia[] = [
         url: DT_IRRENUNCIABLES,
       },
     ],
-  }, '2026-12-23'),
+  }, '2026-12-30'),
   base({
     slug: 'proximas-elecciones-chile-2027',
     title: 'Próximas elecciones en Chile: ¿hay elecciones 2027?',

@@ -6,14 +6,14 @@ import { VerificadorRestriccion } from '@/app/movilidad/herramientas';
 const mtt = 'https://mtt.gob.cl/restriccion-vehicular-2026/';
 const ficha = {
   path: '/restriccion-vehicular-santiago',
-  title: 'Restricción vehicular Santiago 2026 por patente',
+  title: 'Restricción vehicular Santiago 2027: calendario y dígitos',
   description:
-    'Consulta la restricción permanente por día, último dígito de patente, sello verde y zona en Santiago.',
+    'Revisa si hay restricción vehicular hoy en Santiago, calendario por dígito de patente (mayo a agosto), multas y perímetro Anillo Américo Vespucio.',
   organismo: 'el Ministerio de Transportes y Telecomunicaciones',
-  vigencia: 'Temporada 2026 · 1 de mayo al 31 de agosto',
+  vigencia: 'Referencia temporada 2026 (1 mayo–31 agosto) · Calendario 2027 pendiente de resolución MTT',
   padres: [{ href: '/movilidad', label: 'Movilidad' }],
   fuentes: [
-    { href: mtt, label: 'MTT · Restricción vehicular 2026' },
+    { href: mtt, label: 'MTT · Restricción vehicular (ref. 2026)' },
     {
       href: 'https://www.bcn.cl/leychile/Navegar/imprimir?idNorma=1223662&idVersion=2026-04-30',
       label: 'BCN · Resolución Exenta 1698',
@@ -27,6 +27,12 @@ export const metadata = buildPageMetadata(ficha);
 export default function RestriccionPage() {
   return (
     <Pagina ficha={ficha}>
+      <aside className="rounded-lg border-l-4 border-amber-600 bg-amber-50 p-4 text-sm text-amber-950">
+        <strong>Estado 2027:</strong> el calendario oficial de la restricción vehicular 2027 se
+        publica habitualmente a fines de abril por el MTT. La tabla y el verificador muestran la
+        última resolución oficial vigente (temporada 2026, 1 de mayo al 31 de agosto) como
+        referencia.
+      </aside>
       <VerificadorRestriccion />
       <section aria-labelledby="calendario">
         <h2 id="calendario" className="mb-3 text-2xl font-semibold">

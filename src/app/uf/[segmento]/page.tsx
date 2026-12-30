@@ -146,6 +146,23 @@ export default async function Page({ params }: { params: Params }) {
           <ListaAnios serie="uf" anios={aniosUf()} actual={s.anio} />
         }
       >
+        {s.anio < 2027 ? (
+          <aside className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+            <strong>Datos históricos de {s.anio}.</strong> Para consultar el valor diario vigente y
+            las proyecciones oficiales más recientes, visita{' '}
+            <Link href="/uf-hoy" className="font-semibold underline underline-offset-4">
+              UF hoy
+            </Link>{' '}
+            o usa el{' '}
+            <Link
+              href="/calculadoras/calculadora-uf-clp"
+              className="font-semibold underline underline-offset-4"
+            >
+              conversor UF a pesos
+            </Link>
+            .
+          </aside>
+        ) : null}
         <dl className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             { k: '1 de enero', v: formatCLP2(r.apertura) },

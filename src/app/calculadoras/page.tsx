@@ -23,8 +23,8 @@ import JsonLd from '@/components/seo/JsonLd';
 import { collectionPageSchema, breadcrumbSchema } from '@/lib/seo/schema';
 import { CATEGORY_LABELS } from '@/lib/calculatorCategories';
 
-const PAGE_TITLE = 'Catálogo de calculadoras de Chile 2026';
-const PAGE_DESC = `${discoverableCalculators.length} calculadoras laborales, tributarias y financieras de Chile: sueldo líquido, finiquito, UF, IVA, crédito hipotecario y AFP. Gratis y sin registro.`;
+const PAGE_TITLE = 'Calculadoras de Chile 2027: sueldo, IVA, UF y trámites';
+const PAGE_DESC = `${discoverableCalculators.length} calculadoras laborales, tributarias y financieras de Chile 2027: sueldo líquido, finiquito, IVA 19%, boleta honorarios 16%, UF y más.`;
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/calculadoras',
