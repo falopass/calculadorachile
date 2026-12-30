@@ -5796,7 +5796,7 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
       {
         question: '¿Hasta cuándo puedo usar el Cupón de Gas Licuado?',
         answer:
-          'Hasta el 30 de septiembre de 2026. El saldo que no se utilice hasta esa fecha vence y no podrá usarse después, según el portal oficial cupondegas.gob.cl.',
+          'Hasta el 30 de septiembre de 2026. El saldo que no se utilice hasta esa fecha vence y no podrá usarse después, según ChileAtiende.',
       },
       {
         question: '¿Qué pasa con el saldo que no alcance a gastar?',
@@ -5816,8 +5816,8 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
     ],
     sources: [
       {
-        label: 'Cupón de Gas Licuado — Gobierno de Chile',
-        url: 'https://www.cupondegas.gob.cl/',
+        label: 'ChileAtiende — Cupón de Gas Licuado',
+        url: 'https://www.chileatiende.gob.cl/fichas/143529-cupon-de-gas-licuado',
       },
     ],
     content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Beneficio finalizado (2026):</strong><p>El Cupón de Gas Licuado venció el 30 de septiembre de 2026. Revisa los apoyos vigentes en <a href="/bonos-2027">Bonos 2027</a> y el <a href="/bonos-2027/subsidio-electrico-2027">Subsidio Eléctrico 2027</a>.</p></div></aside>
@@ -5878,11 +5878,11 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
 
 <h2>Qué pasa después del vencimiento</h2>
 <p>El 30 de septiembre de 2026 es la fecha límite informada por el portal oficial. El saldo no utilizado vence ese día y no podrá usarse después: no hay devolución en dinero, transferencia a otra persona ni extensión anunciada. Si tu hogar depende del gas licuado, usarlo a tiempo es la única forma de aprovechar el apoyo completo —y conviene hacerlo con margen, no el último día, por si el distribuidor de tu zona tiene agenda de despacho completa.</p>
-<p>Si después de revisar te queda alguna duda sobre tu caso particular —por ejemplo, si tu cupón figura activo pero con saldo distinto al esperado—, los canales oficiales del programa son la referencia correcta: el portal cupondegas.gob.cl y las propias apps donde se opera el cupón. Este artículo es informativo y no reemplaza esa consulta.</p>
+<p>Si después de revisar te queda alguna duda sobre tu caso particular —por ejemplo, si tu cupón figura activo pero con saldo distinto al esperado—, los canales oficiales del programa son la referencia correcta: ChileAtiende y las propias apps donde se opera el cupón. Este artículo es informativo y no reemplaza esa consulta.</p>
 <p>Para profundizar en cómo ordenar los gastos del hogar —luz, gas, agua y otros servicios— revisa la <a href="/guias/hogar-servicios-basicos-chile">guía de servicios básicos del hogar</a> y la <a href="/calculadoras/calculadora-cuenta-luz">calculadora de cuenta de luz</a>.</p>
 
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 26 de septiembre de 2026 con el <a href="https://www.cupondegas.gob.cl/" target="_blank" rel="noopener">portal oficial del Cupón de Gas Licuado del Gobierno de Chile</a>. El estado individual del cupón debe confirmarse en los canales oficiales indicados por el programa.</p>`,
+<p>Contenido verificado el 26 de septiembre de 2026 con el portal oficial del Cupón de Gas Licuado, que ya no está en línea. La <a href="https://www.chileatiende.gob.cl/fichas/143529-cupon-de-gas-licuado" target="_blank" rel="noopener">ficha de ChileAtiende</a> conserva las fechas. El estado individual del cupón debe confirmarse en los canales oficiales indicados por el programa.</p>`,
   },
   {
     slug: 'fuas-2027-postulacion-gratuidad-becas-octubre-2026',
@@ -6107,7 +6107,7 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
     ],
     content: `<p class="article-lead">La <strong>Ley 21.840</strong>, publicada el 4 de septiembre de 2026, creó un bono de <strong>$30.000 por cada niño o niña</strong> beneficiario. Es un apoyo <strong>automático y por una sola vez</strong>: no se postula —el IPS lo otorga a quienes cumplen los requisitos a la fecha de corte— y lo único que hay que hacer es consultar si te corresponde y cobrarlo dentro del plazo.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>¿Buscas el nuevo bono de $50.000 o $100.000?</strong><p>Es otro beneficio, aprobado por el Congreso el 22 de diciembre de 2026. Revisa quién lo recibe y calcula tu monto en la página del <a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez 2027</a>.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>¿Buscas el nuevo bono de $50.000 o $100.000?</strong><p>Es otro beneficio, creado por la Ley 21.866 (artículo 104), publicada en el Diario Oficial el 24 de diciembre de 2026. Revisa quién lo recibe y calcula tu monto en la página del <a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez 2027</a>.</p></div></aside>
 <aside class="callout callout--tip"><span class="callout__icon" aria-hidden="true">💡</span><div class="callout__body"><strong>Cómo consultar</strong><p>En consulta.bononinez.cl con tu RUN y ClaveÚnica. Ahí mismo se presentan los reclamos, dentro de los 15 meses desde la publicación de la ley. El plazo para cobrarlo es de 9 meses desde que se genera el documento de pago.</p></div></aside>
 
 <h2>Un bono que no se postula</h2>
@@ -6950,7 +6950,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <p>El día 28 aplica a la declaración <strong>sin pago</strong>: aquella en que el código 91 (total a pagar dentro del plazo) queda en cero. Eso pasa cuando el crédito fiscal del mes cubre todo el débito y no hay otros impuestos, o cuando el mes fue <strong>sin movimiento</strong>. El SII aclara que la declaración sin movimiento se presenta solo de forma electrónica.</p>
 
 <h2>Cuando el plazo cae en fin de semana o feriado</h2>
-<p>El artículo 36 del <a href="https://www.bcn.cl/leychile/navegar?idNorma=6374" target="_blank" rel="noopener">Código Tributario</a> dispone que si el plazo de declaración y pago vence en día feriado, sábado o el 31 de diciembre, se prorroga hasta el <strong>primer día hábil siguiente</strong>. Por eso las fechas reales del calendario del SII no siempre coinciden con el 12 o el 20. En 2026, por ejemplo, el plazo general de marzo se movió al lunes 13 de abril, porque el 12 fue domingo, y el plazo del día 20 de junio pasó al lunes 22. Según el SII, esta prórroga aplica a las declaraciones con pago: el día 28 de las declaraciones sin pago se mantiene aunque caiga en fin de semana.</p>
+<p>El artículo 36 del <a href="https://www.bcn.cl/leychile/navegar?idNorma=6374" target="_blank" rel="noopener">Código Tributario</a> dispone que si el plazo de declaración y pago vence en día feriado, sábado o el 31 de diciembre, se prorroga hasta el <strong>primer día hábil siguiente</strong>. Por eso las fechas reales del calendario del SII no siempre coinciden con el 12 o el 20. En 2027, por ejemplo, el plazo general para el IVA de mayo pasa al lunes 14 de junio, porque el 12 es sábado, y el del día 20 pasa al martes 22, porque el 20 es domingo y el 21 es feriado. Según el SII, esta prórroga aplica a las declaraciones con pago: el día 28 de las declaraciones sin pago se mantiene aunque caiga en fin de semana.</p>
 <p>Hay un matiz: esa prórroga no cuenta para calcular los reajustes. Si no pagas dentro del plazo prorrogado, el reajuste se determina como si el vencimiento hubiera sido el día original (artículo 53 del mismo código).</p>
 
 <h2 id="calendario-2027">Calendario de pago del IVA 2027, mes a mes</h2>
@@ -7001,7 +7001,7 @@ ${PT_MINIMOS.map((m) => `<tr><td>${m.horas} horas</td><td>${formatCLP(m.minimo)}
 <h2>El PPM dentro del F29</h2>
 <p>El PPM se calcula aplicando una tasa sobre los <strong>ingresos brutos del mes sin IVA</strong>. Así lo indica la <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1908.htm" target="_blank" rel="noopener">pregunta frecuente del SII sobre la base del PPM</a>, que remite al artículo 29 de la Ley sobre Impuesto a la Renta. En el ejemplo anterior, la base sería $5.000.000, no $5.950.000.</p>
 <p>La tasa depende de tu régimen tributario y de tu historial: para la mayoría de las empresas el SII la recalcula según el impuesto del año anterior, y la que te corresponde aparece en la propuesta de F29. Si tu tasa fuera, por ejemplo, 1%, el PPM del mes sería $50.000 y el total del F29 sumaría $430.000. Para el F29, la cuenta mensual es directa: ventas netas del mes por tu tasa. La <a href="/calculadoras/calculadora-ppm">calculadora de PPM</a> sirve para una estimación anual por tipo de actividad, con tasas de referencia; la tasa exacta de tu empresa es la de tu propuesta F29.</p>
-<p>Los trabajadores independientes que emiten boletas de honorarios sin retención (porque el cliente es una persona natural) también enteran su pago provisional en el F29, con la misma tasa de la retención vigente. En 2026 esa tasa es 15,25%; desde el 1 de enero de 2027 sube a ${tasaHonorarios(getRetencionHonorarios(2027))}, según el calendario de la Ley 21.133. Revisa el <a href="/blog/boleta-honorarios-retencion-15-25-2026">calendario de retención de honorarios y el cambio de 2027</a> y estima tu bruto o líquido con la <a href="/calculadoras/calculadora-boleta-honorarios">calculadora de boleta de honorarios</a>, seleccionando el año de emisión.</p>
+<p>Los trabajadores independientes que emiten boletas de honorarios sin retención (porque el cliente es una persona natural) también enteran su pago provisional en el F29, con la misma tasa de la retención vigente. Para las boletas emitidas desde el 1 de enero de 2027 esa tasa es ${tasaHonorarios(getRetencionHonorarios(2027))}; durante 2026 fue 15,25%, según el calendario de la Ley 21.133. Revisa el <a href="/blog/boleta-honorarios-retencion-15-25-2026">calendario de retención de honorarios y el cambio de 2027</a> y estima tu bruto o líquido con la <a href="/calculadoras/calculadora-boleta-honorarios">calculadora de boleta de honorarios</a>, seleccionando el año de emisión.</p>
 
 <h2>Qué pasa si declaras o pagas atrasado</h2>
 <p>El Código Tributario fija tres costos que se suman al impuesto:</p>
@@ -7971,7 +7971,7 @@ ${tablaFcsHtml()}
 </ul>
 
 <h2>Para estimar tu PPM</h2>
-<p>La <a href="/calculadoras/calculadora-ppm">calculadora de PPM</a> entrega el abono anual y su promedio mensual según actividad. Para entender cómo se cruza con la retención de boletas y el IVA mensual, revisa la <a href="/guias/iva-boleta-honorarios-chile">guía de IVA y boleta de honorarios</a>, y para el pago mes a mes del IVA y otros impuestos, la nota <a href="/blog/formulario-29-iva-mensual-plazos-2026">Formulario 29: plazos de IVA mensual 2026</a>.</p>
+<p>La <a href="/calculadoras/calculadora-ppm">calculadora de PPM</a> entrega el abono anual y su promedio mensual según actividad. Para entender cómo se cruza con la retención de boletas y el IVA mensual, revisa la <a href="/guias/iva-boleta-honorarios-chile">guía de IVA y boleta de honorarios</a>, y para el pago mes a mes del IVA y otros impuestos, la nota sobre <a href="/blog/formulario-29-iva-mensual-plazos-2026">fechas del Formulario 29 para pagar el IVA en 2027</a>.</p>
 
 <h2>Fuentes consultadas</h2>
 <p>Contenido verificado el 25 de noviembre de 2026 con las <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1908.htm" target="_blank" rel="noopener">preguntas frecuentes del SII sobre la base imponible de los PPM</a>, la <a href="https://www.sii.cl/pagina/iva/guia_f29.htm" target="_blank" rel="noopener">guía del Formulario 29</a>, los <a href="https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm" target="_blank" rel="noopener">plazos del F29</a>, la <a href="https://www.sii.cl/siieduca/aprende-con-nosotros/contribuyentes-de-tipo-profesionales-y-trabajadores-independientes.html" target="_blank" rel="noopener">página del SII sobre profesionales e independientes</a> (se cita solo por el criterio de quién declara; la tasa que allí aparece es histórica —la vigente es la del calendario de la Ley 21.133) y la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1128420" target="_blank" rel="noopener">Ley 21.133 en Ley Chile</a>.</p>`,

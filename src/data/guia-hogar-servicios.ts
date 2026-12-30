@@ -29,7 +29,7 @@ const METROGAS_TARIFA = 'https://legales.cooperativa.cl/?p=253603';
 const SERNAC_TELECOM = 'https://www.sernac.cl/derechos-telecomunicaciones';
 const CENSO_2024 =
   'https://censo2024.ine.gob.cl/wp-content/uploads/2025/12/sintesis_resultados_censo2024.pdf';
-const SII_DFL2 = 'https://www.sii.cl/preguntas_frecuentes/aval_contrib_bbrr/001_165_0616.htm';
+const SII_DFL2 = 'https://www.sii.cl/documentos/circulares/2003/circu37.htm';
 const LEY_18101 = 'https://www.bcn.cl/leychile/navegar?idNorma=29526';
 const LEY_18778 = 'https://www.bcn.cl/leychile/navegar?idNorma=30157';
 const LEY_21046_NORMA_TECNICA = 'https://www.bcn.cl/leychile/navegar?idNorma=1147969';
@@ -132,7 +132,7 @@ const IPC_12_MESES = variacionIpcEntreMeses(IPC_MES_HACE_12, IPC_ULTIMO_MES);
 
 export const guiaHogarServicios: Guia = {
   slug: 'hogar-servicios-basicos-chile',
-  title: 'Hogar y servicios básicos en Chile 2026: luz, agua, gas, gastos comunes',
+  title: 'Servicios básicos en Chile 2027: cuáles son y cuánto se paga al mes',
   intent: '¿Cuáles son los servicios básicos de una casa y cuánto se paga al mes en Chile?',
   description:
     'Cuánto se paga al mes de luz, agua y gas en Chile, qué subsidios existen, qué incluyen los gastos comunes y qué dice la ley sobre contribuciones y arriendo.',

@@ -185,11 +185,11 @@ const SPECIFIC_CLUSTER_MAP: Record<string, ClusterLink[]> = {
     { href: '/calculadoras/calculadora-costo-tag', label: 'TAG y Pasaste sin TAG', desc: 'Bandas 1x/2x/3x, Pago Tardío PTT 2x y multa Art. 114' },
     { href: '/calculadoras/calculadora-costo-mensual-auto', label: 'Costo mensual de un auto', desc: 'Bencina, TAG, seguro, permiso y mantenciones' },
     { href: '/calculadoras/auto-electrico-vs-bencina', label: 'Auto eléctrico vs bencina', desc: 'Compara costo por km y ahorro anual' },
-    { href: '/calculadoras/calculadora-transferencia-auto-usado', label: 'Transferencia auto usado', desc: 'Impuesto 1,5% y aranceles Registro Civil 2026' },
+    { href: '/calculadoras/calculadora-transferencia-auto-usado', label: 'Transferencia auto usado', desc: 'Impuesto 1,5% y aranceles del Registro Civil' },
     { href: '/guias/vehiculos-chile-permiso-multas', label: 'Guía vehículos Chile', desc: 'Permiso, multas, TAG y compra de auto usado', badge: 'Guía' },
   ],
   'costo-tag': [
-    { href: '/calculadoras/calculadora-costo-viaje', label: 'Costo de viaje en auto', desc: 'Bencina y peajes con rutas MOP 2026' },
+    { href: '/calculadoras/calculadora-costo-viaje', label: 'Costo de viaje en auto', desc: 'Bencina y peajes de las rutas MOP' },
     { href: '/calculadoras/calculadora-costo-mensual-auto', label: 'Costo mensual de un auto', desc: 'Presupuesto completo de tu vehículo' },
     { href: '/calculadoras/calculadora-multas-transito', label: 'Multas de tránsito', desc: 'Valores en UTM y rebaja por pronto pago' },
     { href: '/calculadoras/calculadora-permiso-circulacion', label: 'Permiso de circulación', desc: 'Tasación SII y cuotas de marzo y agosto' },
@@ -209,7 +209,7 @@ const SPECIFIC_CLUSTER_MAP: Record<string, ClusterLink[]> = {
     { href: '/calculadoras/calculadora-costo-viaje', label: 'Costo de viaje en auto', desc: 'Calcula bencina y peajes por ruta en Chile' },
     { href: '/calculadoras/calculadora-costo-tag', label: 'TAG y Pasaste sin TAG', desc: 'Bandas horarias 1x/2x/3x y Pago Tardío PTT' },
     { href: '/calculadoras/auto-electrico-vs-bencina', label: 'Auto eléctrico vs bencina', desc: 'Compara costo de energía por km y al mes' },
-    { href: '/calculadoras/calculadora-transferencia-auto-usado', label: 'Transferencia auto usado', desc: 'Impuesto 1,5% y aranceles Registro Civil 2026' },
+    { href: '/calculadoras/calculadora-transferencia-auto-usado', label: 'Transferencia auto usado', desc: 'Impuesto 1,5% y aranceles del Registro Civil' },
     { href: '/calculadoras/calculadora-credito-automotriz', label: 'Crédito automotriz', desc: 'Suma la cuota del financiamiento a tu presupuesto' },
   ],
   'auto-electrico-vs-bencina': [

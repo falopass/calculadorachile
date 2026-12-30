@@ -3,6 +3,7 @@ import type { CalculatorMethodology } from '@/types/calculator';
 import { formatCLP } from '@/lib/formatters';
 import { topeGratificacion } from '@/lib/values/gratificacion-tope';
 import { calculatePPM } from '@/lib/calculations/ppm';
+import { calculateSueldoPartTime } from '@/lib/calculations/sueldo-part-time';
 import { calculateVacaciones } from '@/lib/calculations/vacaciones';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
 import { INDEMNIZACION } from '@/lib/values/constants';
@@ -11,10 +12,14 @@ import { calculateSueldoBrutoFromLiquido } from '@/lib/calculations/sueldo-liqui
 import { calculateHorasExtra } from '@/lib/calculations/horas-extra';
 import { calculateCreditoHipotecario } from '@/lib/calculations/credito-hipotecario';
 import { calculateMultasTransito } from '@/lib/calculations/multas-transito';
-import { BENCINA_REFERENCIA, calculateCostoViaje } from '@/lib/calculations/costo-viaje';
+import {
+  ANIO_PEAJES_VIAJE,
+  BENCINA_REFERENCIA,
+  calculateCostoViaje,
+} from '@/lib/calculations/costo-viaje';
+import { INGRESO_MINIMO, JORNADA_LEGAL, UF, UTM } from '@/lib/values/constants';
 import { calculateCuentaLuz } from '@/lib/calculations/cuenta-luz';
 import { CARGO_FIJO_LUZ, KWH_CUENTA_TIPO, cuentaTipoLuz } from '@/lib/values/tarifa-luz';
-import { UF, UTM } from '@/lib/values/constants';
 import { OCEANO_AZUL_METHODOLOGIES } from '@/data/oceano-azul-2027';
 import {
   CREDITO_CAE_METHODOLOGY_V2,
@@ -31,6 +36,8 @@ const EJ_HON_INVERSO = calculateBoletaHonorarios({
   modo: 'liquido-a-bruto',
   ano: 2026,
 });
+
+const EJ_PART_TIME_30 = calculateSueldoPartTime({ horasSemanales: 30 });
 
 const EJ_PPM = calculatePPM({ ingresosBrutosAnuales: 24_000_000, actividad: 'comercio' });
 
@@ -839,16 +846,15 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     },
   },
   'costo-viaje': {
-    summary:
-      'Estima el gasto de un viaje en auto en Chile con ruta personalizada o rutas frecuentes MOP 2026 (Viña del Mar, La Serena, Concepción, Pucón, Valdivia y Mendoza), calculando litros, combustible, peajes/TAG, costo por km y reparto entre pasajeros.',
+    summary: `Estima el gasto de un viaje en auto en Chile, de ida o de ida y vuelta, con ruta personalizada o rutas frecuentes MOP ${ANIO_PEAJES_VIAJE} (Viña del Mar, La Serena, Concepción, Pucón, Valdivia y Mendoza), calculando litros, combustible, peajes/TAG, costo por km y reparto entre pasajeros.`,
     calculationSteps: [
-      'Determina distancia y peajes desde la ruta precargada MOP 2026 (con horario normal o punta en Ruta 68) o desde los valores ingresados por el usuario.',
+      `Determina distancia y peajes desde la ruta precargada MOP ${ANIO_PEAJES_VIAJE} (con horario normal o punta en Ruta 68) o desde los valores ingresados por el usuario.`,
       'Distancia total = km del trayecto × 2 si es ida y vuelta.',
       'Litros = distancia total ÷ rendimiento (km/l); costo combustible = litros × precio por litro.',
       'Costo total = combustible + peajes/TAG (× 2 en ida y vuelta); divide por pasajeros y por kilómetro.',
     ],
     assumptions: [
-      'Rendimiento constante durante todo el trayecto y peajes referenciales MOP 2026 para categoría 1 (auto/camioneta).',
+      `Rendimiento constante durante todo el trayecto y peajes referenciales MOP ${ANIO_PEAJES_VIAJE} para categoría 1 (auto/camioneta).`,
       'El precio del combustible lo declara el usuario; los peajes y distancia del preset son siempre sobrescribibles.',
     ],
     limitations: [
@@ -1210,10 +1216,10 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       title: 'Ejemplo: jornada parcial de 30 horas',
       inputs: ['Horas semanales: 30', 'Sueldo pactado: no informado'],
       development: [
-        'Jornada parcial (≤ 30 h): mínimo = $553.553 × 30 / 42',
-        'Mínimo legal proporcional = $395.395',
+        `Jornada parcial (≤ 30 h): mínimo = ${formatCLP(INGRESO_MINIMO.mensual)} × 30 / ${JORNADA_LEGAL.actual}`,
+        `Mínimo legal proporcional = ${formatCLP(EJ_PART_TIME_30.minimoLegal)}`,
       ],
-      result: 'Ingreso mínimo proporcional: $395.395; valor hora referencial $3.075.',
+      result: `Ingreso mínimo proporcional: ${formatCLP(EJ_PART_TIME_30.minimoLegal)}; valor hora referencial ${formatCLP(EJ_PART_TIME_30.valorHora)}.`,
     },
   },
   'subsidio-unificado-empleo': {
@@ -2187,7 +2193,7 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
   },
   'calculadora-transferencia-auto-usado': {
     summary:
-      'Calcula el costo total de transferir un vehículo usado en Chile en 2026: impuesto municipal del 1,5% sobre el mayor valor entre precio de venta y tasación fiscal SII (DL 3.063 art. 41 N° 7), inscripción RVM ($39.240) y contrato según modalidad.',
+      'Calcula el costo total de transferir un vehículo usado en Chile: impuesto municipal del 1,5% sobre el mayor valor entre precio de venta y tasación fiscal SII (DL 3.063 art. 41 N° 7), inscripción RVM ($39.240) y contrato según modalidad.',
     calculationSteps: [
       'Determina la base imponible = máx(precio de compraventa, tasación fiscal SII).',
       'Calcula impuesto municipal de transferencia = 1,5% × base imponible.',

@@ -14,8 +14,11 @@ import {
   VERIFICACION_VALORES,
 } from '@/lib/values/constants';
 import { buildCvlistoAccionUrl } from '@/lib/cvlisto';
+import utmMensual from '@/lib/values/utm-mensual.json';
+import { IPC_PERIODOS, variacionIpcEntreMeses } from '@/lib/values/ipc-serie';
 import { formatCLP, formatPercentage } from '@/lib/formatters';
 import { calculateContribuciones } from '@/lib/calculations/contribuciones';
+import { calculateReajusteArriendo } from '@/lib/calculations/reajuste-arriendo';
 import { calculateCuentaLuz } from '@/lib/calculations/cuenta-luz';
 import { calculateLicenciaMedica } from '@/lib/calculations/licencia-medica';
 import { calculateIndemnizacion } from '@/lib/calculations/indemnizacion';
@@ -172,6 +175,36 @@ const CONTRIB_100M = calculateContribuciones({
   destino: 'habitacional',
 });
 
+// Reajuste de arriendo: últimos 12 meses publicados por el INE.
+const ARRIENDO_EJEMPLO = 500_000;
+const FILAS_IPC_ARRIENDO = IPC_PERIODOS.slice(-12)
+  .reverse()
+  .map(({ value, label }) => {
+    const i = IPC_PERIODOS.findIndex((p) => p.value === value);
+    const anual = calculateReajusteArriendo({
+      arriendoActual: ARRIENDO_EJEMPLO,
+      arriendoEnUF: false,
+      mesesDesdeUltimoReajuste: 12,
+      mesInicial: IPC_PERIODOS[i - 12].value,
+      mesFinal: value,
+    });
+    return [
+      label,
+      formatPercentage(
+        variacionIpcEntreMeses(IPC_PERIODOS[i - 6].value, value).variacionRedondeadaPct,
+        1,
+      ),
+      formatPercentage(
+        variacionIpcEntreMeses(IPC_PERIODOS[i - 12].value, value).variacionRedondeadaPct,
+        1,
+      ),
+      formatCLP(anual.nuevoArriendoCLP),
+    ];
+  });
+const IPC_ULTIMO_LABEL = IPC_PERIODOS[IPC_PERIODOS.length - 1].label.toLowerCase();
+const SENADO_CARENCIA =
+  'https://www.senado.cl/comunicaciones/noticias/dias-de-carencia-el-punto-de-tope-del-proyecto-que-modifica-las-licencias';
+
 // Licencia médica (E-020, verificado 29-10-2026)
 const DT_CARENCIA = 'https://www.dt.gob.cl/consultas/1613/w3-article-95277.html';
 const SUSESO_SIL = 'https://www.suseso.gob.cl/606/w3-propertyvalue-568.html';
@@ -246,23 +279,34 @@ const olClass =
   'mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--foreground-secondary)] md:text-base';
 const h3Class = 'mt-6 text-base font-semibold text-[var(--foreground)]';
 
-const UTM_ROWS_2026 = Object.entries(UTM_SII_2026).map(([mes, valor]) => [
-  MESES_ES_CL[Number(mes) - 1],
-  formatCLP(valor),
-  formatCLP(valor * 12),
-]);
+const filasUTM = (valores: Readonly<Record<number, number>>) =>
+  Object.entries(valores).map(([mes, valor]) => [
+    MESES_ES_CL[Number(mes) - 1],
+    formatCLP(valor),
+    formatCLP(valor * 12),
+  ]);
 
 const EDITORIAL: Record<string, EditorialContent> = {
   'utm-clp': {
     bottom: (
-      <Section title="Valores UTM y UTA 2026, mes a mes">
+      <Section title="Valores mensuales de la UTM y la UTA">
         <p className={pClass}>
-          Esta tabla reúne los valores mensuales publicados por el{' '}
+          El <Ext href={VERIFICACION_VALORES.utm.fuente}>SII</Ext> ya publicó estos valores para 2027.
+        </p>
+        <SimpleTable
+          headers={['Mes de 2027', '1 UTM', '1 UTA (12 UTM)']}
+          rows={filasUTM(utmMensual.series['2027'])}
+        />
+        <p className={pClass}>
+          Para comparar, estos son los valores de 2026 publicados por el{' '}
           <Ext href="https://www.sii.cl/valores_y_fechas/utm/utm2026.htm">SII</Ext>. Una UTA
           equivale a 12 UTM del mismo mes. Para convertir un monto con el valor vigente, usa el
           conversor de esta página y revisa siempre la fecha del indicador mostrada arriba.
         </p>
-        <SimpleTable headers={['Mes', '1 UTM', '1 UTA (12 UTM)']} rows={UTM_ROWS_2026} />
+        <SimpleTable
+          headers={['Mes de 2026', '1 UTM', '1 UTA (12 UTM)']}
+          rows={filasUTM(UTM_SII_2026)}
+        />
       </Section>
     ),
   },
@@ -988,6 +1032,32 @@ const EDITORIAL: Record<string, EditorialContent> = {
       </>
     ),
   },
+  'reajuste-arriendo': {
+    bottom: (
+      <Section title="IPC para reajustar tu arriendo, mes a mes">
+        <p className={pClass}>
+          Busca el último mes que considera tu contrato. Si el reajuste es semestral, usa la columna
+          de 6 meses; si es anual, la de 12 meses.
+        </p>
+        <SimpleTable
+          headers={[
+            'IPC hasta',
+            'Últimos 6 meses',
+            'Últimos 12 meses',
+            `Arriendo de ${formatCLP(ARRIENDO_EJEMPLO)} con reajuste anual`,
+          ]}
+          rows={FILAS_IPC_ARRIENDO}
+        />
+        <p className={pClass}>
+          El INE publica el IPC de cada mes a comienzos del mes siguiente, así que al reajustar en
+          enero el último dato disponible suele ser el de noviembre. Manda lo que diga tu contrato
+          sobre los meses que se cuentan. Fuente:{' '}
+          <Ext href="https://calculadoraipc.ine.cl/">INE, calculadora del IPC</Ext>, con datos hasta{' '}
+          {IPC_ULTIMO_LABEL}.
+        </p>
+      </Section>
+    ),
+  },
   'licencia-medica': {
     bottom: (
       <>
@@ -1005,6 +1075,15 @@ const EDITORIAL: Record<string, EditorialContent> = {
             <Ext href={SUSESO_CARENCIA_EMPLEADOR}>SUSESO</Ext>). En una licencia de 4 a 10 días, las
             cotizaciones de los días de carencia las paga la entidad que paga el subsidio (
             <Ext href={DT_CARENCIA}>Dirección del Trabajo</Ext>).
+          </p>
+        </Section>
+
+        <Section title="¿Cambian los días de carencia en 2027?">
+          <p className={pClass}>
+            Por ahora no. La regla sigue igual: 3 días de carencia en licencias de 10 días o menos y
+            pago desde el día 1 en las de 11 días o más. En el Senado se tramita un proyecto
+            (boletín 17.678-11) que dejaría 2 días de carencia en todas las licencias, también en las
+            largas. Al 22 de diciembre de 2026 no es ley (<Ext href={SENADO_CARENCIA}>Senado</Ext>).
           </p>
         </Section>
 
@@ -1111,7 +1190,7 @@ const EDITORIAL: Record<string, EditorialContent> = {
             ]}
           />
           <p className={pClass}>
-            <em>Contenido verificado al 29-10-2026.</em>
+            <em>Contenido verificado al 22-12-2026.</em>
           </p>
         </Section>
       </>

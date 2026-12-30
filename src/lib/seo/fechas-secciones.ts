@@ -29,7 +29,7 @@ const FECHAS: Record<string, string | null> = {
   // Salud, trámites y finanzas
   '/bono-pad': '2026-12-07',
   '/deposito-a-plazo': '2026-12-20',
-  '/peajes-chile': '2026-12-07',
+  '/peajes-chile': '2026-12-30',
   '/pase-tardio-tag': '2026-12-07',
   '/restriccion-vehicular-santiago': '2026-12-30',
   '/ley-karin-chile': '2026-12-07',
