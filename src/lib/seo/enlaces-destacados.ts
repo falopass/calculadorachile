@@ -167,6 +167,26 @@ const DESTINOS = {
     'Bonos sector público 2027',
     'Vacaciones, escolaridad y cargo fiscal (Ley 21.866).',
   ],
+  '/guias/ley-21719-ley-21855-proteccion-datos-dicom-2027': [
+    'Ley 21.719 y 21.855 (DICOM)',
+    'Vigencia 15 oct 2027, nueva Agencia y reglas de datos.',
+  ],
+  '/guias/patente-comercial-por-comuna-chile-tasas': [
+    'Patente comercial por comuna',
+    'Tasas publicadas por siete municipios y ejemplo.',
+  ],
+  '/guias/licencia-medica-rechazada-compin-suseso-apelar': [
+    'Apelar licencia rechazada',
+    'Plazos en COMPIN (5 y 15 días hábiles) y SUSESO.',
+  ],
+  '/blog/aguinaldo-fiestas-patrias-2027-feriado-17-septiembre': [
+    'Aguinaldo Fiestas Patrias 2027',
+    'Sector público, pensionados y feriado del 17.',
+  ],
+  '/blog/vivienda-nueva-sin-iva-2027': [
+    'Vivienda nueva sin IVA',
+    'Escritura hasta el 1 de diciembre de 2027.',
+  ],
   '/guias/servicio-militar-2027': [
     'Servicio militar 2027',
     'Cómo revisar el llamado y presentar una excusa.',
@@ -399,6 +419,7 @@ const ENLACES: Record<string, readonly Destino[]> = {
     '/guias/como-pagar-cotizaciones-previred',
   ],
   '/calculadoras/calculadora-patente-comercial': [
+    '/guias/patente-comercial-por-comuna-chile-tasas',
     '/fondos-concursables/crece-sercotec',
     '/fondos-concursables/digitaliza-tu-pyme-sercotec',
     '/fondos-concursables/mejora-negocios-sercotec',
@@ -452,11 +473,19 @@ const ENLACES: Record<string, readonly Destino[]> = {
     '/cuantos-dias-faltan/paes',
   ],
   '/calculadoras/calculadora-licencia-medica': [
+    '/guias/licencia-medica-rechazada-compin-suseso-apelar',
     '/guias/vacunacion-influenza-2027-chile',
   ],
   '/calculadoras/calculadora-credito-hipotecario': [
     '/guias/reforma-mk4-fonavi-ahorro-vivienda-pie-10-por-ciento',
+    '/blog/vivienda-nueva-sin-iva-2027',
     '/guias/chao-contribuciones-2027-adultos-mayores-65',
+  ],
+  '/calculadoras/calculadora-aguinaldo': [
+    '/blog/aguinaldo-fiestas-patrias-2027-feriado-17-septiembre',
+  ],
+  '/guias/dicom-gratis-como-saber-si-estoy': [
+    '/guias/ley-21719-ley-21855-proteccion-datos-dicom-2027',
   ],
   '/calculadoras/calculadora-prenatal-postnatal': ['/sala-cuna-universal-2027'],
   '/calculadoras/calculadora-costo-empleado-pyme': ['/sala-cuna-universal-2027'],

@@ -641,10 +641,11 @@ export const GUIAS_Q1_2027_OLA3: Guia[] = [
 <p>Los estados más comunes son "en tramitación", "pendiente" (falta un antecedente), "autorizada", "reducida" (te aprueban menos días) y "rechazada". Si la ves pendiente por datos del empleador, avísale: el empleador también puede subir los antecedentes con tu RUT y el folio.</p>
 <h3>Si te rechazan o reducen la licencia</h3>
 <ul>
-<li><strong>Fonasa:</strong> presenta un recurso de reposición ante la COMPIN, en línea o en su oficina.</li>
-<li><strong>Isapre:</strong> primero reclama ante la contraloría médica de la Isapre; si te rechazan, apela ante la COMPIN de tu domicilio dentro de 15 días hábiles desde que recibes la carta.</li>
+<li><strong>Fonasa:</strong> presenta un recurso de reposición ante la COMPIN, en línea o en su oficina, dentro de 5 días hábiles desde la notificación.</li>
+<li><strong>Isapre:</strong> reclama ante la COMPIN de tu domicilio dentro de 15 días hábiles desde que recibes la carta de la Isapre. También puedes pedirle reconsideración a la Isapre, pero no dejes pasar el plazo de la COMPIN mientras esperas.</li>
 <li><strong>SUSESO:</strong> agotada la COMPIN, tienes ${ext('6 meses', 'https://www.suseso.gob.cl/605/w3-article-786199.html')} para reclamar ante la Superintendencia de Seguridad Social, contados en días corridos desde el término de la licencia.</li>
-</ul>`,
+</ul>
+<p>Los pasos y papeles están en <a href="/guias/licencia-medica-rechazada-compin-suseso-apelar">cómo apelar una licencia médica rechazada</a>.</p>`,
       },
       {
         id: 'pago-licencia-medica-calculo',

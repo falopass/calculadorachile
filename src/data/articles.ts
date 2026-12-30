@@ -51,6 +51,7 @@ import { ARTICULOS_Q1_2027_OLA2 } from './articles-q1-2027-ola2';
 import { ARTICULOS_Q1_2027_OLA3 } from './articles-q1-2027-ola3';
 import { ARTICULOS_SEMANA_SANTA_2027 } from './articles-semana-santa-2027';
 import { ARTICULOS_OPORTUNIDADES_2027 } from './articles-oportunidades-2027';
+import { ARTICULOS_OPORTUNIDADES_H2_2027 } from './articles-oportunidades-h2-2027';
 
 const ALIMENTOS_EJEMPLO = calculatePensionAlimenticia({
   sueldoBruto: 1_000_000,
@@ -2528,7 +2529,8 @@ ${DESEMPLEO_INE_HTML}
           'En julio el bloque previsional patronal suma 3%: 1% de la reforma más SIS vigente de 2,00%. En agosto pasa a 3,5%, por lo que la diferencia comparable es 0,5 puntos porcentuales de la base imponible topada. Sobre $1.000.000, el aumento es $5.000 al mes, no $35.000.',
       },
     ],
-    content: `<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>El 3,5% ya incluye el SIS</strong><p>Desde las remuneraciones de agosto de 2026 no corresponde sumar “3,5% de reforma” más otro 1,62% o 1,5% de Seguro de Invalidez y Sobrevivencia. El <strong>3,5% es el total previsional de cargo del empleador</strong> para esta etapa e incorpora el SIS dentro de su componente de 2,5% destinado al Seguro Social.</p></div></aside>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Próximo tramo agosto 2027 (4,25%):</strong><p>Desde agosto de 2027 el aporte patronal sube de 3,50% a <strong>4,25%</strong> (y en septiembre 2027 la PGU sube para 65+). Revisa el desglose completo en <a href="/blog/reforma-pensiones-2027-que-cambia">Reforma de pensiones 2027: qué cambia</a>.</p></div></aside>
+<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>El 3,5% ya incluye el SIS</strong><p>Desde las remuneraciones de agosto de 2026 no corresponde sumar “3,5% de reforma” más otro 1,62% o 1,5% de Seguro de Invalidez y Sobrevivencia. El <strong>3,5% es el total previsional de cargo del empleador</strong> para esta etapa e incorpora el SIS dentro de su componente de 2,5% destinado al Seguro Social.</p></div></aside>
 
 <p>El titular “la cotización del empleador sube a 3,5%” puede producir dos errores opuestos. Algunas empresas creen que deben descontarlo del sueldo; otras agregan el 3,5% completo a un presupuesto que ya contiene SIS. La Ley 21.735 no autoriza ninguna de esas operaciones. Es una cotización patronal, calculada sobre remuneración imponible, y desde agosto reorganiza dentro del mismo 3,5% un seguro que la empresa ya financiaba.</p>
 
@@ -2729,7 +2731,7 @@ ${DESEMPLEO_INE_HTML}
           'ChileAtiende indica expresamente que este dinero no tiene descuentos, no se considera para impuestos (no es tributable) y no es imponible para cotizaciones previsionales ni de salud.',
       },
     ],
-    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Montos 2027 ya fijados para el sector público:</strong><p>Esta página conserva el registro de 2026. La <a href="/blog/reajuste-sector-publico-2027-bono-termino-conflicto">Ley 21.866 ya fijó el aguinaldo de Fiestas Patrias 2027 del sector público</a> en $95.899 y $66.573 (pensionados IPS pendiente de decreto 2027).</p></div></aside>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Montos 2027 ya fijados para el sector público:</strong><p>Esta página conserva el registro de 2026. La <a href="/blog/reajuste-sector-publico-2027-bono-termino-conflicto">Ley 21.866 ya fijó el aguinaldo de Fiestas Patrias 2027 del sector público</a> en $95.899 y $66.573, y el de pensionados en $25.280 más $12.969 por carga. Ver <a href="/blog/aguinaldo-fiestas-patrias-2027-feriado-17-septiembre">aguinaldo de Fiestas Patrias 2027</a>.</p></div></aside>
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Dos beneficios distintos en septiembre</strong><p>En Chile el “aguinaldo de Fiestas Patrias” no es un solo monto nacional. Hay al menos dos regímenes que la gente confunde: (1) <strong>pensionados y pensionadas</strong> cubiertos por la ficha del <strong>IPS / ChileAtiende</strong>, y (2) <strong>trabajadoras y trabajadores del sector público</strong> bajo la <strong>Ley 21.806</strong> de reajuste. Los montos, el corte de derecho y quién paga son diferentes. Este artículo separa ambos casos con cifras 2026 y fuentes oficiales.</p></div></aside>
 
 <p>Cada año, entre <strong>fines de agosto y mediados de septiembre</strong>, suben las búsquedas por <em>aguinaldo fiestas patrias 2026</em>, <em>cuánto pagan</em> y <em>cuándo cae</em>. El pico de interés suele concentrarse en la ventana del <strong>10 al 18 de septiembre</strong>, cuando ya se espera ver el abono en la liquidación de pensión o en el sueldo. Publicar y indexar con antelación ayuda a responder esas preguntas con fuentes, no con rumores de redes.</p>
@@ -3000,7 +3002,8 @@ ${DESEMPLEO_INE_HTML}
           'Sí, mediante pacto escrito. La Ley 21.561 permite hasta cinco días hábiles adicionales por anualidad; cada hora extra equivale a una hora y media de feriado. Deben usarse dentro de seis meses, en días completos y con aviso de 48 horas. Sin pacto, corresponde el pago.',
       },
     ],
-    content: `<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>La fórmula oficial no usa 4,33 semanas</strong><p>Para sueldo mensual y jornada de 42 horas, la Dirección del Trabajo indica dividir por 30, multiplicar por 28, dividir por 168 y luego aplicar 50%. El atajo es <strong>sueldo mensual × 0,0083333 por cada hora extra</strong>. Usar sueldo ÷ (42 × 4,33) produce otro monto.</p></div></aside>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>¿Baja la jornada en 2027?</strong><p>No: según la Ley 21.561, la jornada máxima de <strong>42 horas semanales rige durante todo 2027</strong>. La rebaja final a 40 horas entra en vigencia el <strong>26 de abril de 2028</strong>.</p></div></aside>
+<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>La fórmula oficial no usa 4,33 semanas</strong><p>Para sueldo mensual y jornada de 42 horas, la Dirección del Trabajo indica dividir por 30, multiplicar por 28, dividir por 168 y luego aplicar 50%. El atajo es <strong>sueldo mensual × 0,0083333 por cada hora extra</strong>. Usar sueldo ÷ (42 × 4,33) produce otro monto.</p></div></aside>
 
 <p>El 26 de abril de 2026 la jornada ordinaria máxima general bajó de 44 a 42 horas semanales. El cambio no solo acortó dos horas: elevó el valor de cada hora extraordinaria para quienes mantuvieron su sueldo mensual y obliga a revisar pactos, turnos y sistemas de asistencia. Una planilla que conserva el factor de 44 o 45 horas puede pagar menos aun cuando aplique correctamente el recargo de 50%.</p>
 
@@ -7995,6 +7998,8 @@ ${tablaFcsHtml()}
   ...ARTICULOS_SEMANA_SANTA_2027,
   // Oportunidades Chile 2027 (PR 3)
   ...ARTICULOS_OPORTUNIDADES_2027,
+  // Aguinaldo de septiembre 2027 y vivienda sin IVA (PR 4)
+  ...ARTICULOS_OPORTUNIDADES_H2_2027,
 ];
 
 export const RETIRED_ARTICLE_REDIRECTS = {

@@ -64,6 +64,12 @@ export default function Bonos2027Page() {
                 'Bono de Vacaciones ene ($118.109), Escolaridad mar/jun ($93.266 + $39.399) y Cargo Fiscal ($64.350).',
             },
             {
+              href: '/guias/bono-calefaccion-invierno-chile',
+              label: 'Bono de Invierno 2027 (IPS)',
+              descripcion:
+                '$81.257 en mayo de 2027 para pensionados de 65 o más años que cumplan los requisitos (Ley 21.866).',
+            },
+            {
               href: '/bonos-2027/bono-marzo-2027',
               label: 'Aporte Familiar Permanente 2027 (Ex Bono Marzo)',
               descripcion: `Base 2026 verificada de ${formatCLP(BONO_MARZO_2027_BASE.montoBase2026CLP)} más reajuste IPC de febrero 2027 y consulta de las 3 nóminas.`,

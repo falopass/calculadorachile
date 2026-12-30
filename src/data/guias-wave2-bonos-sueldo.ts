@@ -235,7 +235,7 @@ export const guiasWave2BonosSueldo: Guia[] = [
   // ============================================
   {
     slug: 'bono-calefaccion-invierno-chile',
-    title: 'Bono de Invierno y Bono Calefacción (Aysén) 2027: montos ref. y requisitos',
+    title: 'Bono de Invierno y Bono Calefacción (Aysén) 2027: montos y requisitos',
     intent: '¿Cuál es el monto del Bono de Invierno y del Bono Calefacción (ex Bono Leña) en Chile, quiénes lo reciben y cómo consultar?',
     description:
       'Guía oficial del Bono de Invierno IPS ($81.257 en 2026 y 2027) y del Subsidio de Calefacción para Aysén / ex Bono Leña ($100.000): requisitos, fechas de pago y vigencia 2027.',
@@ -251,9 +251,10 @@ export const guiasWave2BonosSueldo: Guia[] = [
       'bono de invierno 2026',
       'bono de invierno 2027',
       'bono invierno ips',
+      'bono invierno consultar con rut',
     ],
     publishedAt: PUBLISHED,
-    updatedAt: UPDATED,
+    updatedAt: '2026-12-30',
     readingTime: 8,
     sections: [
       {
@@ -280,6 +281,8 @@ export const guiasWave2BonosSueldo: Guia[] = [
 <li><strong>Beneficiarios de PGU sin otra pensión:</strong> reciben el bono automáticamente aunque la PGU supere los $231.440.</li>
 <li><strong>Pensiones especiales de reparación (Leyes 19.123, 19.992, 19.234 y viudez Ley 20.405):</strong> tienen derecho al bono aunque su pensión de reparación supere ese tope.</li>
 </ul>
+<p><strong>Tope en 2027:</strong> la ley compara tu pensión con la pensión mínima de vejez para mayores de 75 años vigente al momento del pago, que se reajusta en febrero. Por eso el tope de mayo de 2027 será distinto de los $231.440 de 2026.</p>
+<p><strong>Cómo consultar:</strong> revisa tu ${ext('liquidación de pensión con ClaveÚnica', 'https://mi.chileatiende.gob.cl/tramites/5250')} en mayo o llama al 101 de ChileAtiende.</p>
 <p>No requiere postulación: se paga automáticamente con la liquidación de pensión de mayo. Si quieres verificar tu elegibilidad a la Pensión Garantizada Universal, usa nuestra <a href="/calculadoras/calculadora-pgu">calculadora de PGU</a>.</p>`,
       },
       {
