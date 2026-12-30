@@ -757,7 +757,7 @@ const articleCatalog: ArticleDraft[] = [
 <p>Ese tope anual es el mismo para todos los trabajadores de la empresa, sin importar cuánto ganen. Por eso, sobre cierto sueldo, la gratificación deja de crecer.</p>
 
 <h2>El IMM que se usa en 2026</h2>
-<p>La <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a> fijó el ingreso mínimo mensual en <strong>$553.553</strong> desde el 1 de mayo de 2026 para trabajadores mayores de 18 y hasta 65 años, valor confirmado por la <a href="https://www.dt.gob.cl/portal/1626/w3-article-60141.html" target="_blank" rel="noopener">Dirección del Trabajo</a>. La misma ley dispone que desde el 1 de enero de 2027 el IMM se reajuste según la variación del IPC informada por el INE entre mayo y diciembre de 2026.</p>
+<p>La <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a> fijó el ingreso mínimo mensual en <strong>$553.553</strong> desde el 1 de mayo de 2026 para trabajadores mayores de 18 y hasta 65 años, valor confirmado por la <a href="https://www.dt.gob.cl/portal/1628/w3-article-60141.html" target="_blank" rel="noopener">Dirección del Trabajo</a>. La misma ley dispone que desde el 1 de enero de 2027 el IMM se reajuste según la variación del IPC informada por el INE entre mayo y diciembre de 2026.</p>
 <p>Esa fecha importa: el reajuste de enero de 2027 llega <strong>después</strong> del 31 de diciembre de 2026, de modo que no altera el tope de la gratificación 2026. Con el IMM de $553.553, el tope de 2026 queda así:</p>
 <table>
 <thead><tr><th>Concepto</th><th>Cálculo</th><th>Monto</th></tr></thead>
@@ -799,7 +799,7 @@ const articleCatalog: ArticleDraft[] = [
 <p>Para verificar el cálculo con tus propios números, la <a href="/calculadoras/calculadora-gratificacion-legal">calculadora de gratificación legal</a> aplica el 25 % y el tope con el IMM vigente.</p>
 
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 47, 50 y 52) en Ley Chile, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a>, la consulta de la <a href="https://www.dt.gob.cl/portal/1626/w3-article-99034.html" target="_blank" rel="noopener">Dirección del Trabajo sobre gratificación</a> y la página de la DT sobre el <a href="https://www.dt.gob.cl/portal/1626/w3-article-60141.html" target="_blank" rel="noopener">ingreso mínimo mensual</a>.</p>
+<p>Contenido verificado el 16 de noviembre de 2026 con el texto vigente del <a href="https://www.bcn.cl/leychile/navegar?idNorma=207436" target="_blank" rel="noopener">Código del Trabajo</a> (artículos 47, 50 y 52) en Ley Chile, la <a href="https://www.bcn.cl/leychile/navegar?idNorma=1225354" target="_blank" rel="noopener">Ley 21.830</a>, la consulta de la <a href="https://www.dt.gob.cl/portal/1626/w3-article-99034.html" target="_blank" rel="noopener">Dirección del Trabajo sobre gratificación</a> y la página de la DT sobre el <a href="https://www.dt.gob.cl/portal/1628/w3-article-60141.html" target="_blank" rel="noopener">ingreso mínimo mensual</a>.</p>
 <aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Ten en cuenta</strong><p>Artículo informativo. Los ejemplos redondean al peso y no reemplazan una liquidación oficial ni un pronunciamiento de la Dirección del Trabajo.</p></div></aside>
 <p>Para profundizar en descuentos e impuesto sobre tu remuneración, revisa la <a href="/guias/sueldo-liquido-chile">guía de sueldo líquido</a>.</p>`,
     sources: [
@@ -817,7 +817,7 @@ const articleCatalog: ArticleDraft[] = [
       },
       {
         label: 'Dirección del Trabajo — Ingreso mínimo mensual',
-        url: 'https://www.dt.gob.cl/portal/1626/w3-article-60141.html',
+        url: 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html',
       },
     ],
   },

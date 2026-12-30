@@ -3,14 +3,15 @@ import { notFound } from 'next/navigation';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { formatCLP, formatCLP2, formatPercentage } from '@/lib/formatters';
 import {
-  PRIMER_ANIO_UF,
   PRIMER_ANIO_UTM,
   UF_UTM_REVISADO,
   ULTIMO_ANIO_UF_UTM,
+  aniosUf,
   fuenteUfAnio,
   resumenUfAnio,
   type ResumenUfAnio,
 } from '@/data/uf-utm-historico';
+import ListaAnios from '../../utilidades/_components/ListaAnios';
 import PaginaUtilidad, { hoyIsoChile } from '../../utilidades/_components/PaginaUtilidad';
 import { MONTOS_UF, SEGMENTOS_UF_TOP, parseSegmentoUf, slugMontoUf } from '../_lib/segmentos';
 import { fechaLargaIso, ufVigente } from '../_lib/uf-vigente';
@@ -101,8 +102,6 @@ export default async function Page({ params }: { params: Params }) {
   if (s.tipo === 'anio') {
     const r = resumenUfAnio(s.anio);
     if (!r) notFound();
-    const anterior = s.anio > PRIMER_ANIO_UF ? s.anio - 1 : null;
-    const siguiente = s.anio < ULTIMO_ANIO_UF_UTM ? s.anio + 1 : null;
     const ultimoMes = r.meses[r.meses.length - 1];
     const respuesta = `La UF partió ${s.anio} en ${formatCLP2(r.apertura)} (1 de enero) y ${
       r.parcial ? `llegó a ${formatCLP2(r.cierre)} el ${ultimoMes.dias} de ${ultimoMes.nombre}, último valor publicado` : `el 31 de diciembre es de ${formatCLP2(r.cierre)}`
@@ -144,18 +143,7 @@ export default async function Page({ params }: { params: Params }) {
         enlacesTitulo="Más sobre UF y UTM"
         faqs={faqs}
         despues={
-          <nav aria-label="Otros años" className="flex flex-wrap gap-3 text-sm">
-            {anterior ? (
-              <Link href={`/uf/${anterior}`} className="rounded-full border border-neutral-300 px-4 py-1.5 font-semibold text-neutral-800 hover:bg-neutral-50">
-                ← UF {anterior}
-              </Link>
-            ) : null}
-            {siguiente ? (
-              <Link href={`/uf/${siguiente}`} className="rounded-full border border-neutral-300 px-4 py-1.5 font-semibold text-neutral-800 hover:bg-neutral-50">
-                UF {siguiente} →
-              </Link>
-            ) : null}
-          </nav>
+          <ListaAnios serie="uf" anios={aniosUf()} actual={s.anio} />
         }
       >
         <dl className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
