@@ -578,7 +578,7 @@ export const GUIAS_Q1_2027_OLA3: Guia[] = [
       'excedentes isapre',
     ],
     publishedAt: PUBLISHED,
-    updatedAt: UPDATED,
+    updatedAt: '2026-12-30',
     readingTime: 13,
     relatedCalculators: [
       'calculadora-licencia-medica',
