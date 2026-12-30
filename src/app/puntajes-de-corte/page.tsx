@@ -62,6 +62,16 @@ export default function PuntajesPage() {
           </Link>
         </li>
       </ul>
+      <aside className="rounded-lg border-l-4 border-sky-700 bg-sky-50 p-4 text-sm text-sky-950">
+        <strong>Novedad Admisión 2028 (Mineduc):</strong> para el proceso 2027 de enero rigen las
+        tablas actuales (y más de 318 mil postulantes califican socioeconómicamente a gratuidad,
+        becas o créditos). Desde la Admisión 2028 cambian la escala NEM (piso 458), el Nuevo
+        Ranking y las pruebas M1/M2:{' '}
+        <Link className={textLinkClass} href="/guias/admision-universitaria-2028-cambios-nem-ranking">
+          revisa todos los cambios de Admisión 2028
+        </Link>
+        .
+      </aside>
       <PuntajesTable universidades={UNIVERSIDADES_PAES} />
       <section aria-labelledby="universidades-paes">
         <h2 className="mb-3 text-2xl font-bold" id="universidades-paes">

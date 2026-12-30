@@ -49,6 +49,7 @@ import { GUIAS_Q1_2027_OLA1 } from './guias-q1-2027-ola1';
 import { GUIAS_Q1_2027_OLA2 } from './guias-q1-2027-ola2';
 import { GUIAS_Q1_2027_OLA3 } from './guias-q1-2027-ola3';
 import { GUIAS_SEMANA_SANTA_2027 } from './guias-semana-santa-2027';
+import { GUIAS_OPORTUNIDADES_2027 } from './guias-oportunidades-2027';
 import { buildCvlistoContentUrl } from '@/lib/cvlisto';
 
 const HON = contextoHonorarios();
@@ -2536,6 +2537,8 @@ export const guias: Guia[] = [
   ...GUIAS_Q1_2027_OLA3,
   // Clúster Semana Santa 2027
   ...GUIAS_SEMANA_SANTA_2027,
+  // Oportunidades Chile 2027 (PR 3)
+  ...GUIAS_OPORTUNIDADES_2027,
 ];
 
 // ============================================

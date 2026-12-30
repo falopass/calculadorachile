@@ -50,6 +50,7 @@ import { ARTICULOS_Q1_2027_OLA1 } from './articles-q1-2027-ola1';
 import { ARTICULOS_Q1_2027_OLA2 } from './articles-q1-2027-ola2';
 import { ARTICULOS_Q1_2027_OLA3 } from './articles-q1-2027-ola3';
 import { ARTICULOS_SEMANA_SANTA_2027 } from './articles-semana-santa-2027';
+import { ARTICULOS_OPORTUNIDADES_2027 } from './articles-oportunidades-2027';
 
 const ALIMENTOS_EJEMPLO = calculatePensionAlimenticia({
   sueldoBruto: 1_000_000,
@@ -5401,7 +5402,7 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
           'El atraso genera reajustes e intereses según el Código Tributario. El monto actualizado se consulta en TGR. Las deudas de contribuciones pueden regularizarse con un convenio de pago de hasta 24 cuotas mensuales.',
       },
     ],
-    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Registro histórico 2026:</strong><p>Para el año 2027, estima tu cuota con la <a href="/calculadoras/calculadora-contribuciones">calculadora de contribuciones 2027</a>.</p></div></aside>
+    content: `<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">📅</span><div class="callout__body"><strong>Registro histórico 2026:</strong><p>Para el año 2027, estima tu cuota con la <a href="/calculadoras/calculadora-contribuciones">calculadora de contribuciones 2027</a>. Si tienes 65 años o más, revisa la exención del 100% en <a href="/guias/chao-contribuciones-2027-adultos-mayores-65">Chao Contribuciones 2027 (plazo extendido al 30 de junio)</a>.</p></div></aside>
 <p>Calcula tu cuota con la <a href="/calculadoras/calculadora-contribuciones">calculadora de contribuciones</a>.</p>
 <p>El <strong>lunes 30 de noviembre de 2026</strong> vence la cuarta y última cuota del impuesto territorial del año. La tercera cuota venció el 30 de septiembre. Si el aviso de pago no llegó por correo —algo frecuente—, la obligación existe igual: el propietario debe consultar su giro en el sitio de Tesorería General de la República (TGR) o del SII y pagar en la fecha.</p>
 <p>Este artículo explica cuánto corresponde pagar con las reglas vigentes del segundo semestre de 2026, cómo verificar tu avalúo y tu aviso, y qué opciones hay si el pago ya está atrasado. Fecha de corte: 23 de septiembre de 2026.</p>
@@ -7992,6 +7993,8 @@ ${tablaFcsHtml()}
   ...ARTICULOS_PAGOS_2027,
   // Clúster Semana Santa 2027
   ...ARTICULOS_SEMANA_SANTA_2027,
+  // Oportunidades Chile 2027 (PR 3)
+  ...ARTICULOS_OPORTUNIDADES_2027,
 ];
 
 export const RETIRED_ARTICLE_REDIRECTS = {
