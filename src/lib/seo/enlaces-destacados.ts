@@ -24,6 +24,26 @@ const DESTINOS = {
     'Días para Semana Santa',
     'Fecha exacta y cuenta regresiva.',
   ],
+  '/guias/comercio-supermercados-semana-santa-2027': [
+    'Supermercados en Semana Santa 2027',
+    'Qué abre, qué cierra y derechos laborales (Ley 19.973).',
+  ],
+  '/guias/que-no-se-puede-hacer-semana-santa-chile': [
+    'Qué está prohibido en Semana Santa',
+    'Alcohol (Ley 19.925), carne y Sábado Santo.',
+  ],
+  '/guias/que-comer-semana-santa-chile-menu-economico': [
+    'Qué comer en Semana Santa',
+    '10 platos chilenos sin carne y empanadas de mariscos.',
+  ],
+  '/blog/peajes-rebajados-plan-contingencia-semana-santa-2027': [
+    'Peajes Semana Santa 2027',
+    'Rutas, tarifas vigentes y estado del plan MOP.',
+  ],
+  '/blog/pascua-de-resurreccion-huevitos-2027-chile': [
+    'Pascua y huevitos 2027',
+    'Domingo 28 de marzo, tradición e ideas económicas.',
+  ],
   '/cuantos-dias-faltan/paes': ['Días para la PAES', 'Fechas de rendición y cuenta regresiva.'],
   '/empleo-chile': ['Empleo en Chile', 'Empleos públicos, cursos gratis y trámites laborales.'],
   '/empleo-chile/escala-unica-sueldos': [
@@ -290,10 +310,13 @@ const ENLACES: Record<string, readonly Destino[]> = {
     '/guias/permiso-de-circulacion-2027-pago-atrasado-multas-comunas',
   ],
   '/guias/semana-santa-2027-chile': [
-    '/guias/calendario-2027-chile',
-    '/conaf/parques-nacionales',
-    '/guias/viajar-a-brasil-desde-chile-2027-requisitos-presupuesto',
+    '/guias/comercio-supermercados-semana-santa-2027',
+    '/guias/que-no-se-puede-hacer-semana-santa-chile',
+    '/guias/que-comer-semana-santa-chile-menu-economico',
+    '/blog/peajes-rebajados-plan-contingencia-semana-santa-2027',
+    '/blog/pascua-de-resurreccion-huevitos-2027-chile',
     '/cuantos-dias-faltan/semana-santa',
+    '/guias/calendario-2027-chile',
   ],
   '/guias/hogar-servicios-basicos-chile': [
     '/calculadoras/calculadora-paneles-solares-chile',

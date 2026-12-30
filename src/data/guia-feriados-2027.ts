@@ -63,7 +63,7 @@ const filasLargos = largos
   .join('\n');
 
 const notaPendientes = hayPendientes
-  ? `<p>Viernes Santo (26 de marzo) y Sábado Santo (27 de marzo) corresponden al cómputo litúrgico (${a('https://www.iglesia.cl/tiempos_liturgicos.php', 'Iglesia en Chile')}) y la ${a(BCN_LEY_2977, 'Ley 2.977')}, pendientes del calendario oficial de gob.cl; revisa horarios y reglas en nuestra <a href="/guias/semana-santa-2027-chile">guía de Semana Santa 2027</a>. La fecha exacta del Día Nacional de los Pueblos Indígenas (${a(BCN_LEY_21357, 'Ley 21.357')}) depende del solsticio de invierno y se confirmará cuando gob.cl y SHOA publiquen el calendario 2027.</p>`
+  ? `<p>Viernes Santo (26 de marzo) y Sábado Santo (27 de marzo) corresponden al cómputo litúrgico (${a('https://www.iglesia.cl/tiempos_liturgicos.php', 'Iglesia en Chile')}) y la ${a(BCN_LEY_2977, 'Ley 2.977')}, pendientes del calendario oficial de gob.cl; revisa <a href="/guias/semana-santa-2027-chile">Semana Santa 2027</a>, <a href="/guias/comercio-supermercados-semana-santa-2027">comercio y supermercados</a>, <a href="/guias/que-no-se-puede-hacer-semana-santa-chile">alcohol y prohibiciones</a> y <a href="/blog/peajes-rebajados-plan-contingencia-semana-santa-2027">peajes MOP</a>. La fecha exacta del Día Nacional de los Pueblos Indígenas (${a(BCN_LEY_21357, 'Ley 21.357')}) depende del solsticio de invierno y se confirmará cuando gob.cl y SHOA publiquen el calendario 2027.</p>`
   : '';
 
 export const guiaFeriados2027: Guia = {

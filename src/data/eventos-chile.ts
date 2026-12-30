@@ -101,7 +101,8 @@ export const EVENTOS_CHILE: EventoChile[] = [
     slug: 'semana-santa',
     nombre: 'Semana Santa',
     para: 'Semana Santa',
-    descripcion: 'Cuenta regresiva al Viernes Santo, calculado con el cómputo eclesiástico de la Pascua.',
+    fechaEnTitulo: true,
+    descripcion: 'Cuenta regresiva al Viernes Santo 26 de marzo de 2027, calculado con el cómputo eclesiástico de la Pascua y Ley 2.977.',
     hitosConocidos: [],
     regla: (anio) => {
       const pascua = domingoDePascua(anio);
@@ -117,8 +118,13 @@ export const EVENTOS_CHILE: EventoChile[] = [
     contexto:
       'Viernes Santo y Sábado Santo son feriados nacionales. La fecha cambia cada año porque depende del primer domingo después de la primera luna llena de otoño en el hemisferio sur (equinoccio de marzo).',
     enlaces: [
+      { href: '/guias/semana-santa-2027-chile', label: 'Guía Semana Santa 2027 en Chile' },
+      { href: '/guias/comercio-supermercados-semana-santa-2027', label: 'Supermercados y comercio' },
+      { href: '/guias/que-no-se-puede-hacer-semana-santa-chile', label: 'Qué está prohibido y alcohol' },
+      { href: '/guias/que-comer-semana-santa-chile-menu-economico', label: 'Qué comer y menú económico' },
+      { href: '/blog/peajes-rebajados-plan-contingencia-semana-santa-2027', label: 'Peajes y contingencia MOP' },
+      { href: '/blog/pascua-de-resurreccion-huevitos-2027-chile', label: 'Pascua y huevitos 2027' },
       { href: '/proximo-feriado', label: 'Próximo feriado en Chile' },
-      { href: '/fases-de-la-luna', label: 'Fases de la luna' },
     ],
   },
   {

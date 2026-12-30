@@ -387,13 +387,29 @@ export const guias2027: Guia[] = [
 <p>El Día Nacional de los Pueblos Indígenas depende del solsticio de invierno. Su fecha queda pendiente en el <a href="/guias/feriados-chile-2027">calendario de feriados 2027</a>. Para revisar el fin de semana de Pascua, consulta <a href="/mes/marzo-2027">marzo de 2027</a>.</p>`,
       ),
       section(
+        'cluster-semana-santa-2027',
+        'Guía completa de Semana Santa 2027 en Chile',
+        `<p>Usa este índice para ir directo a cada tema del fin de semana largo del <strong>26 al 28 de marzo de 2027</strong>:</p>
+<div class="table-responsive"><table><thead><tr><th scope="col">Tema</th><th scope="col">Qué responde</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/guias/comercio-supermercados-semana-santa-2027">Supermercados y comercio</a></th><td>Qué abre y qué cierra, horarios por cadena, bancos y tus derechos laborales (Ley 19.973).</td></tr>
+<tr><th scope="row"><a href="/guias/que-no-se-puede-hacer-semana-santa-chile">Qué está prohibido y alcohol</a></th><td>Ley civil vs tradición católica (Ley 19.925 art. 21, cánones 1251 y 1252, Sábado Santo).</td></tr>
+<tr><th scope="row"><a href="/guias/que-comer-semana-santa-chile-menu-economico">Qué comer y menú económico</a></th><td>10 platos chilenos sin carne con costo estimado y receta de empanadas de mariscos (6/12/24).</td></tr>
+<tr><th scope="row"><a href="/blog/peajes-rebajados-plan-contingencia-semana-santa-2027">Peajes y plan contingencia MOP</a></th><td>Tarifas vigentes por ruta y estado del anuncio «Peaje a Luca» para Semana Santa 2027.</td></tr>
+<tr><th scope="row"><a href="/blog/pascua-de-resurreccion-huevitos-2027-chile">Pascua y huevitos 2027</a></th><td>Domingo 28 de marzo: cuándo se esconden los huevitos, origen e ideas de ahorro.</td></tr>
+<tr><th scope="row"><a href="/cuantos-dias-faltan/semana-santa">Cuenta regresiva en vivo</a></th><td>Cuántos días faltan exactamente para el Viernes Santo 2027.</td></tr>
+</tbody></table></div>`,
+      ),
+      section(
         'cuantos-dias',
         '¿Cuántos días faltan para Semana Santa 2027?',
-        `<p>Para saber cuántos días faltan, usa el <a href="/calculadoras/calculadora-fechas">contador de días entre fechas</a>: elige «Días entre dos fechas», ingresa la fecha de hoy y el <strong>2027-03-26</strong> (Viernes Santo). Si tu objetivo es el domingo de Pascua, usa el 2027-03-28.</p><p>Con la regla legal, el descanso iría del viernes 26 al domingo 28 de marzo de 2027: un fin de semana de tres días para quienes no trabajan esos feriados. Confírmalo con el calendario oficial antes de reservar pasajes o pedir días.</p>`,
+        `<p>Revisa la <a href="/cuantos-dias-faltan/semana-santa">cuenta regresiva en vivo para Semana Santa 2027</a> o usa el <a href="/calculadoras/calculadora-fechas">contador de días entre fechas</a>: elige «Días entre dos fechas», ingresa la fecha de hoy y el <strong>2027-03-26</strong> (Viernes Santo). Si tu objetivo es el domingo de Pascua, usa el 2027-03-28.</p><p>Con la regla legal, el descanso va del viernes 26 al domingo 28 de marzo de 2027: un fin de semana de tres días para quienes no trabajan esos feriados. Revisa además <a href="/calculadoras/calculadora-costo-viaje">cuánto cuesta viajar en auto</a> si planeas salir de tu ciudad.</p>`,
       ),
     ],
-    relatedCalculators: ['calculadora-fechas', 'calculadora-dias-habiles', 'calculadora-trabajo-en-feriado'],
-    relatedArticles: [],
+    relatedCalculators: ['calculadora-fechas', 'calculadora-dias-habiles', 'calculadora-trabajo-en-feriado', 'calculadora-costo-viaje'],
+    relatedArticles: [
+      'peajes-rebajados-plan-contingencia-semana-santa-2027',
+      'pascua-de-resurreccion-huevitos-2027-chile',
+    ],
     sources: [
       {
         label: 'BCN, Ley 2.977 de feriados',
