@@ -157,7 +157,7 @@ export const GUIAS_OPORTUNIDADES_2027: Guia[] = [
       },
       {
         label: 'BCN Ley Chile · Ley 21.850',
-        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1230295',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1229250',
       },
     ],
     sections: [
