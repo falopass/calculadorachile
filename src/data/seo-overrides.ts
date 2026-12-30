@@ -164,10 +164,10 @@ export const seoOverrides: Record<
   // Bonus CTR 2026-12 R2 (Bing: «liquidaciones 2026» 736 imp, 0 clics; página
   // 2.640 imp, CTR 1,25 %): «liquidación» y el ejemplo en pesos van en el title.
   'calculadora-sueldo-liquido': {
-    seoTitle: `Sueldo líquido 2026: liquidación $750.000→${LIQ_750_HABITAT}`,
-    seoDescription: `Calcula tu liquidación de sueldo en Chile 2026–2027: de bruto a líquido con AFP, Fonasa o Isapre, cesantía e impuesto único. Ej: $750.000 = ${LIQ_750_HABITAT}.`,
+    seoTitle: `Sueldo líquido 2027: liquidación $750.000→${LIQ_750_HABITAT}`,
+    seoDescription: `Calcula tu liquidación de sueldo en Chile 2027: de bruto a líquido con AFP, Fonasa o Isapre, cesantía e impuesto único. Ej: $750.000 = ${LIQ_750_HABITAT}.`,
     ogDescription:
-      'De bruto a líquido con AFP, salud, cesantía e impuesto único: calcula tu liquidación 2026.',
+      'De bruto a líquido con AFP, salud, cesantía e impuesto único: calcula tu liquidación 2027.',
   },
 
   'calculadora-renta-liquida': {
@@ -182,9 +182,9 @@ export const seoOverrides: Record<
       'Calcula el impuesto a la herencia por heredero: escala de 1 % a 25 %, exención de 50 UTA para hijos y cónyuge, recargos para hermanos y otros (Ley 16.271).',
   },
   'calculadora-impuesto-segunda-categoria': {
-    seoTitle: 'Impuesto 2ª Categoría 2026: calcula tu IUSC en pesos', // 52
+    seoTitle: 'Impuesto 2ª Categoría 2027: calcula tu IUSC en pesos', // 52
     seoDescription:
-      'Calcula el impuesto único de segunda categoría 2026 sobre tu sueldo. Tramos oficiales del SII en UTM y pesos. Gratis y al día.', // 129
+      'Calcula el impuesto único de segunda categoría 2027 sobre tu sueldo, con los tramos del SII en UTM y pesos según la UTM del mes.',
   },
 
   'calculadora-comparador-afp': {
@@ -217,9 +217,9 @@ export const seoOverrides: Record<
   'calculadora-gratificacion-legal': {
     // 2026-12 (GSC 28d: «tope gratificacion 2026» 237 imp, CTR 0 %): el monto queda en la
     // descripción; el título ofrece el cálculo.
-    seoTitle: `Tope de gratificación legal ${TOPE_GRAT.anio}: calcula tu pago mensual`, // 57
-    seoDescription: `Tope de gratificación legal ${TOPE_GRAT.anio}: 4,75 ingresos mínimos al año, ${formatCLP(TOPE_GRAT.anual)} o ${formatCLP(TOPE_GRAT.mensual)} al mes. Calcula el 25% de tu sueldo${TOPE_GRAT.vigenteDesde === '2026-05-01' ? ' y revisa el cambio de 2027' : ''}.`,
-    ogDescription: `Gratificación legal ${TOPE_GRAT.anio}: 25% del sueldo con tope de 4,75 IMM (${formatCLP(TOPE_GRAT.mensual)}/mes). Calcula tu monto.`,
+    seoTitle: 'Gratificación legal 2027: calcula tu tope mensual', // 49
+    seoDescription: `Gratificación legal 2027: 25% del sueldo con tope de 4,75 ingresos mínimos, hoy ${formatCLP(TOPE_GRAT.mensual)} al mes${TOPE_GRAT.anio < 2027 ? ' (reajuste pendiente)' : ''}. Calcula la tuya.`,
+    ogDescription: `Gratificación legal 2027: 25% del sueldo con tope de 4,75 IMM (hoy ${formatCLP(TOPE_GRAT.mensual)} al mes). Calcula tu monto.`,
   },
 
   'calculadora-horas-extra': {
@@ -231,8 +231,8 @@ export const seoOverrides: Record<
   'calculadora-valor-hora-trabajo': {
     // 2026-12 (GSC 28d: «a cuanto esta la hora de trabajo en chile» 320 imp, «cuanto vale un
     // dia de trabajo en chile» 115, 0 clics): la pregunta va en el título con el año del IMM.
-    seoTitle: `¿Cuánto vale la hora y el día de trabajo en Chile? ${TOPE_GRAT.anio}`, // 55
-    seoDescription: `Con el sueldo mínimo, la hora vale ${formatCLP(VALOR_HORA_IMM.valorHora)} y el día ${formatCLP(VALOR_HORA_IMM.valorDia)} (${JORNADA_LEGAL.actual} horas). Ingresa tu sueldo y calcula tu hora, tu día y la hora extra con la fórmula DT.`,
+    seoTitle: '¿Cuánto vale la hora y el día de trabajo en Chile? 2027', // 55
+    seoDescription: `Con el mínimo vigente, la hora vale ${formatCLP(VALOR_HORA_IMM.valorHora)} y el día ${formatCLP(VALOR_HORA_IMM.valorDia)} (${JORNADA_LEGAL.actual} horas). Ingresa tu sueldo y calcula tu hora, tu día y la hora extra con la fórmula DT.`,
     ogDescription:
       'Calcula el valor de tu hora ordinaria, día trabajado y hora extra con la fórmula oficial de la DT.',
   },
@@ -499,8 +499,8 @@ export const seoOverrides: Record<
   },
   'calculadora-costo-viaje': {
     // 2026-12 (GSC 28d: «calcular costo viaje en auto ida y vuelta» 186 imp, pos. 8,2).
-    // El año sale de los peajes cargados en lib/values/peajes.ts.
-    seoTitle: `Costo de viaje en auto ida y vuelta: bencina y peajes ${ANIO_PEAJES_VIAJE}`, // 58
+    // El año sale de los peajes cargados en lib/values/peajes.ts y se muestra desde 2027.
+    seoTitle: `Costo de viaje en auto ida y vuelta: bencina y peajes${ANIO_PEAJES_VIAJE >= 2027 ? ` ${ANIO_PEAJES_VIAJE}` : ''}`, // 53-58
     seoDescription:
       'Calcula cuánto gastas en bencina y peajes, ida y vuelta: Viña, La Serena, Talca, Concepción, Pucón, Puerto Montt y más. Divide el total por pasajero.',
     ogDescription:
@@ -738,23 +738,19 @@ export const seoOverrides: Record<
   'calculadora-sueldo-part-time': {
     // 2026-12: con las cifras en el title la página siguió bajo 1 % de CTR en pos. 4–6
     // (GSC 28d, 281 + 277 + 244 imp y 2 clics). Las cifras quedan en la descripción y el
-    // title ofrece calcular la jornada propia. El año sale del ingreso mínimo vigente.
-    get seoTitle() {
-      const anio = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
-      return `Sueldo part time en Chile ${anio}: calcula 20, 30 o tus horas`; // 58
-    },
+    // title ofrece calcular la jornada propia. Los montos salen del ingreso mínimo vigente.
+    seoTitle: 'Sueldo part time en Chile 2027: calcula 20, 30 o tus horas', // 58
     get seoDescription() {
       const imm = getIngresoMinimoVigente();
-      const anio = imm.vigente_desde.slice(0, 4);
+      const base = imm.vigente_desde < '2027' ? 'base vigente' : 'base';
       const pt20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
       const pt30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
-      return `¿Cuánto gana un part time en Chile ${anio}? Mínimo legal: 20 h ${formatCLP(pt20)} y 30 h ${formatCLP(pt30)} (base ${formatCLP(imm.mensual)} / ${JORNADA_LEGAL.actual} h). Calcula tus horas.`;
+      return `¿Cuánto gana un part time en Chile 2027? Mínimo legal: 20 h ${formatCLP(pt20)} y 30 h ${formatCLP(pt30)} (${base} ${formatCLP(imm.mensual)}). Calcula tus horas.`;
     },
     get ogDescription() {
-      const anio = getIngresoMinimoVigente().vigente_desde.slice(0, 4);
       const pt20 = calculateSueldoPartTime({ horasSemanales: 20 }).minimoLegal;
       const pt30 = calculateSueldoPartTime({ horasSemanales: 30 }).minimoLegal;
-      return `Mínimo legal part time ${anio}: 20 h ${formatCLP(pt20)} y 30 h ${formatCLP(pt30)}. Calcula tu sueldo por horas.`;
+      return `Mínimo legal part time 2027: 20 h ${formatCLP(pt20)} y 30 h ${formatCLP(pt30)}. Calcula tu sueldo por horas.`;
     },
   },
 
