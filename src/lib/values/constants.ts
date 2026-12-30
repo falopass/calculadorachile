@@ -430,22 +430,22 @@ export const SEGURO_CESANTIA_BENEFICIOS = {
  * Desocupación nacional del INE (Encuesta Nacional de Empleo, ENE).
  * Contexto editorial del checklist de despido (brief 2026-10-29).
  * Se actualiza con cada boletín mensual o se quita el callout: el trimestre
- * septiembre-noviembre 2026 sale a fines de diciembre.
- * Fuente: INE, boletín ENE n.º 337 (27-11-2026).
+ * octubre-diciembre 2026 sale a fines de enero.
+ * Fuente: INE, boletín ENE n.º 338 (30-12-2026).
  */
 export const DESEMPLEO_INE = {
   /** Tasa de desocupación nacional (%). */
-  tasa: 10.0,
-  trimestre: 'agosto-octubre de 2026',
+  tasa: 9.7,
+  trimestre: 'septiembre-noviembre de 2026',
   /** Personas desocupadas. */
-  desocupados: 1036291,
-  boletin: 337,
+  desocupados: 1008358,
+  boletin: 338,
   /** Fecha de publicación del boletín (ISO). */
-  publicado: '2026-11-27',
+  publicado: '2026-12-30',
   /** Plazo para revisar el dato siguiente (ISO); no es la fecha exacta del INE. */
-  proximaPublicacion: '2026-12-31',
+  proximaPublicacion: '2027-01-31',
   fuente:
-    'https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-337.pdf',
+    'https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2026/nacional/ene-nacional-338.pdf',
 } as const;
 
 /**
