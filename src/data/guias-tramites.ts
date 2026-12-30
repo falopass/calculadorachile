@@ -71,7 +71,7 @@ export const guiasTramites: Guia[] = [
 <p><strong>Si es una morosidad comercial</strong>, reúne el comprobante, el número de operación y la anotación. Pide al acreedor que avise al registro y solicita la aclaración directamente al registro con esos antecedentes. Si el acreedor intervino en el pago, tiene hasta siete días hábiles para avisar. Ese plazo es para el aviso, no una garantía de que todos los informes cambien ese día.</p>
 <blockquote contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mensaje para corregir una deuda pagada">La obligación [número] con [acreedor] quedó pagada el [fecha]. Adjunto el comprobante. Solicito corregir la anotación de mora y confirmar a qué registro se comunicó el pago.</blockquote>
 <p>Los <a href="${datos}">artículos 18 y 19 de la Ley 19.628</a> impiden comunicar la deuda comercial una vez pagada o extinguida. Si sigue impaga, el límite para comunicarla es de <strong>cinco años desde que se hizo exigible</strong>. Cuenta desde que podían exigirte el pago, no desde la última llamada de cobranza. El fin de la publicación por sí solo no extingue la deuda.</p>
-<p>Fuentes consultadas el 23 de diciembre de 2026. La nueva ley de datos personales cambiará estas reglas el 15 de octubre de 2027, fecha que fijó la <a href="${aplazamiento}">Ley 21.855</a>.</p>`,
+<p>Fuentes consultadas el 30 de diciembre de 2026. La nueva ley de datos personales cambiará estas reglas el 15 de octubre de 2027, fecha fijada por la <a href="${aplazamiento}">Ley 21.855</a>. Revisa el detalle completo en <a href="/guias/ley-21719-ley-21855-proteccion-datos-dicom-2027">Ley 21.719 y Ley 21.855: datos personales y DICOM 2027</a>.</p>`,
       },
     ],
     relatedCalculators: ['calculadora-dias-habiles'],

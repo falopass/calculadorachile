@@ -25,7 +25,7 @@ import {
 } from '@/lib/estado-2027/bonos-2027';
 
 const PUBLISHED = '2026-12-08';
-const UPDATED = '2026-12-08';
+const UPDATED = '2026-12-30';
 
 const ext = (label: string, url: string) =>
   `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
@@ -197,7 +197,7 @@ export const GUIAS_CAMINO2_OLA1: Guia[] = [
       <td><strong><a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez de $50.000 o $100.000 por hijo</a></strong></td>
       <td>Pago único para hogares del 80% más vulnerable del RSH</td>
       <td>Automático; pago anunciado para la primera quincena de enero de 2027</td>
-      <td>Aprobado por el Congreso el 22-12-2026; falta su publicación.</td>
+      <td>Ley 21.866, artículo 104, publicada el 24-12-2026 (pago primera quincena ene 2027).</td>
     </tr>
     <tr>
       <td><strong>Bono Bodas de Oro</strong></td>
@@ -279,7 +279,7 @@ export const GUIAS_CAMINO2_OLA1: Guia[] = [
   <li><strong>Convergencia de edad el 1 de septiembre de 2027:</strong> quienes tienen entre 65 y 74 años saltan automáticamente al monto máximo reajustado, equiparándose con las cohortes mayores sin presentar nuevas solicitudes ante ChileAtiende.</li>
 </ol>
 <p>Para personas pensionadas de 65 años o más, la reforma incorporó además el <strong>Beneficio por Años Cotizados (BAC)</strong>: una transferencia mensual permanente de <strong>0,1 UF por cada 12 meses cotizados</strong> (con techo de 2,5 UF, equivalentes a 25 años de densidad previsional). Durante todo 2027 se mantiene vigente el umbral transitorio de <strong>120 meses (10 años)</strong> para las mujeres —antes de iniciar su incremento gradual en enero de 2028— y de <strong>240 meses (20 años)</strong> para los hombres. Quienes cumplen los requisitos legales de edad y densidad combinan su pensión autofinanciada, la PGU y el BAC.</p>
-<p>A ese ingreso mensual se agregan los aguinaldos IPS de Fiestas Patrias (septiembre) y Navidad (diciembre), cuya cuantía fija anualmente la ley de reajuste del sector público, y el Bono Bodas de Oro para matrimonios que celebran cincuenta años de vínculo y postulan dentro de los doce meses siguientes (base octubre 2026: ${formatCLP(BODAS_ORO_VIGENTE.montoTotalCLP)} repartidos en partes iguales). Prueba tu proyección exacta en el <a href="/bonos-2027/pgu-2027">simulador PGU 2027</a> o en la <a href="/calculadoras/calculadora-beneficio-anos-cotizados">calculadora del Beneficio por Años Cotizados</a>.</p>`,
+<p>A ese ingreso mensual se agregan los aguinaldos IPS de Fiestas Patrias (septiembre) y Navidad (diciembre), que para 2027 la Ley 21.866 fijó en $25.280 y $29.055 (más el incremento por carga), y el Bono Bodas de Oro para matrimonios que celebran cincuenta años de vínculo y postulan dentro de los doce meses siguientes (base octubre 2026: ${formatCLP(BODAS_ORO_VIGENTE.montoTotalCLP)} repartidos en partes iguales). Prueba tu proyección exacta en el <a href="/bonos-2027/pgu-2027">simulador PGU 2027</a> o en la <a href="/calculadoras/calculadora-beneficio-anos-cotizados">calculadora del Beneficio por Años Cotizados</a>.</p>`,
       },
       {
         id: 'insercion-laboral-y-crianza-2027',

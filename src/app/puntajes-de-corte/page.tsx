@@ -15,9 +15,9 @@ import PuntajesTable from './PuntajesTable';
 const path = '/puntajes-de-corte';
 const title = 'Puntajes de corte PAES 2027 (referencia Admisión 2026)';
 const description =
-  'Compara tu puntaje ponderado con el último matriculado por vía regular en 18 universidades (Admisión ' +
+  'Compara tu puntaje con el último matriculado en 18 universidades (Admisión ' +
   PAES_CUTS_YEAR +
-  ') como referencia para la postulación PAES 2027 (4 al 7 de enero).';
+  ') antes de postular en PAES 2027, del 4 al 7 de enero.';
 export const metadata = buildPageMetadata({ path, title, description });
 
 const faq = [

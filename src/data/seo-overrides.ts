@@ -244,7 +244,7 @@ export const seoOverrides: Record<
   },
   'calculadora-aguinaldo': {
     seoTitle: 'Aguinaldo 2027 Chile: Fiestas Patrias y sector público',
-    seoDescription: 'Revisa montos de aguinaldo 2027 en Chile: sector público Fiestas Patrias ($95.899/$66.573, Ley 21.866) y referencia pensionados IPS. Simulador.',
+    seoDescription: 'Aguinaldo de Fiestas Patrias 2027 (Ley 21.866): $95.899 o $66.573 en el sector público y $25.280 a pensionados. Revisa montos y simula.',
   },
   // --- TRIBUTARIO Y HONORARIOS ---
   'vacaciones-feriado-legal-chile': {
@@ -1055,8 +1055,8 @@ export const seoOverrides: Record<
     seoDescription: 'Quiénes pueden solicitar el Bono Post Laboral del sector público en Chile 2027, monto vigente ($102.123 ref. 2026) y plazo legal para postular.',
   },
   'bono-calefaccion-invierno-chile': {
-    seoTitle: 'Bono de Invierno y Bono Calefacción 2027: requisitos',
-    seoDescription: 'Requisitos, beneficiarios y fechas de pago esperadas del Bono Invierno IPS (mayo) y Bono Leña/Calefacción en Chile 2027. Consulta sin postular.',
+    seoTitle: 'Bono de Invierno 2027: $81.257, requisitos y pago',
+    seoDescription: 'Bono de Invierno 2027 de $81.257 en mayo para pensionados de 65+ (Ley 21.866). Requisitos, cómo consultar y Subsidio de Calefacción de Aysén.',
   },
   'bono-por-hijo-chile': {
     seoTitle: 'Bono por Hijo en Chile: monto, requisitos y consulta',

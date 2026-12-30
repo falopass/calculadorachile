@@ -14,7 +14,7 @@ const ficha = {
   title: 'Bonos 2027 en Chile: simulador y calendario',
   tituloVisible: 'Bonos y beneficios estatales 2027 en Chile',
   description:
-    'Evalúa qué bonos y subsidios 2027 te corresponden según tu tramo RSH, edad y cargas: Subsidio Eléctrico 6ª convocatoria, Bono Marzo 2027, PGU 65+ y calendario IPS.',
+    'Revisa qué bonos y subsidios 2027 te tocan según tu RSH, edad y cargas: Bono Niñez, Subsidio Eléctrico, Bono Marzo, Bono de Invierno y PGU.',
   organismo: 'el IPS, ChileAtiende, el Ministerio de Energía y el MDSF',
   vigencia: 'Datos verificados al 30 de diciembre de 2026 · Montos IPC 2027 sujetos a decreto',
   fuentes: [
@@ -62,6 +62,12 @@ export default function Bonos2027Page() {
               label: 'Bonos Sector Público 2027 (Ley 21.866)',
               descripcion:
                 'Bono de Vacaciones ene ($118.109), Escolaridad mar/jun ($93.266 + $39.399) y Cargo Fiscal ($64.350).',
+            },
+            {
+              href: '/guias/bono-calefaccion-invierno-chile',
+              label: 'Bono de Invierno 2027 (IPS)',
+              descripcion:
+                '$81.257 en mayo de 2027 para pensionados de 65 o más años que cumplan los requisitos (Ley 21.866).',
             },
             {
               href: '/bonos-2027/bono-marzo-2027',
