@@ -6,6 +6,8 @@
     "crons": ["0 11 * * *", "0 22 * * *", "*/20 0-5 * * *"]
   },
   "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // Workers Logs: permite auditar revalidaciones ISR y la cola DO (costo R2).
   "observability": {
