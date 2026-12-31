@@ -196,8 +196,8 @@ export const GUIAS_CAMINO2_OLA1: Guia[] = [
     <tr>
       <td><strong><a href="/bonos-2027/bono-apoyo-ninez-2027">Bono de Apoyo a la Niñez de $50.000 o $100.000 por hijo</a></strong></td>
       <td>Pago único para hogares del 80% más vulnerable del RSH</td>
-      <td>Automático; pago anunciado para la primera quincena de enero de 2027</td>
-      <td>Ley 21.866, artículo 104, publicada el 24-12-2026 (pago primera quincena ene 2027).</td>
+      <td>Automático; pago a partir del 13 de enero de 2027</td>
+      <td>Ley 21.866, artículo 104, publicada el 24-12-2026. <a href="https://www.chileatiende.gob.cl/fichas/149907">ChileAtiende</a>: pago desde el 13-01-2027.</td>
     </tr>
     <tr>
       <td><strong>Bono Bodas de Oro</strong></td>

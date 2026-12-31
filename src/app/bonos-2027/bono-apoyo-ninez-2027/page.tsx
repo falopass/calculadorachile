@@ -13,8 +13,7 @@ const LEY_21866 =
   'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf';
 const FICHA_OFICIAL =
   'https://www.ventanillaunicasocial.gob.cl/ficha/644/bono-extraordinario-de-apoyo-a-la-ninez';
-const ANUNCIO_PAGO =
-  'https://www.cnnchile.com/servicios/bono-ninez-2027-fecha-pago-montos-requisitos-beneficiarios/';
+const CHILEATIENDE = 'https://www.chileatiende.gob.cl/fichas/149907';
 
 const base = formatCLP(BONO_NINEZ_2027.base);
 const doble = formatCLP(BONO_NINEZ_2027.conCesantia);
@@ -24,8 +23,8 @@ const ficha = {
   title: 'Bono Apoyo a la Niñez 2027: $50.000/$100.000 y pago',
   tituloVisible: 'Bono de Apoyo a la Niñez 2027: $50.000 o $100.000 por hijo',
   description:
-    'Bono Apoyo a la Niñez 2027 (Ley 21.866): $50.000 o $100.000 por hijo de hasta 16 años (nacimientos hasta 15 sep 2027). Requisitos y pago.',
-  ogDescription: 'Requisitos, fecha de pago y cálculo del bono de $50.000 o $100.000 por hijo.',
+    'Bono Apoyo a la Niñez 2027: pago desde el 13 de enero. $50.000 o $100.000 por hijo de hasta 16 años (Ley 21.866). Requisitos y consulta.',
+  ogDescription: 'Pago desde el 13 de enero de 2027: requisitos y cálculo del bono de $50.000 o $100.000 por hijo.',
   organismo: 'el Ministerio de Desarrollo Social y Familia y el IPS',
   vigencia: 'Ley 21.866, artículo 104 · Publicada en el Diario Oficial el 24 de diciembre de 2026',
   padres: [{ href: '/bonos-2027', label: 'Bonos 2027' }],
@@ -40,7 +39,7 @@ const ficha = {
       label: 'Senado · A ley el reajuste para el sector público',
       href: 'https://www.senado.cl/comunicaciones/noticias/ley-reajuste-para-el-sector-publico',
     },
-    { label: 'CNN Chile · Fecha de pago informada por la ministra', href: ANUNCIO_PAGO },
+    { label: 'ChileAtiende · Ficha 149907 con la fecha de pago', href: CHILEATIENDE },
   ],
 };
 
@@ -53,7 +52,7 @@ const preguntas = [
   {
     question: '¿Cuándo pagan el bono por hijo de 2027?',
     answer:
-      'La ministra de Desarrollo Social anunció que llegará durante la primera quincena de enero de 2027. La ley ya se publicó el 24 de diciembre. Para los niños nacidos entre el 2 de diciembre de 2026 y el 15 de septiembre de 2027, el pago es después de esa última fecha.',
+      'Según ChileAtiende, se recibe a partir del 13 de enero de 2027. Para los niños nacidos entre el 2 de diciembre de 2026 y el 15 de septiembre de 2027, el pago es después de esa última fecha.',
   },
   {
     question: '¿Hay un máximo de hijos por familia?',
@@ -90,7 +89,11 @@ export default function BonoNinezPage() {
       <JsonLd data={[{ ...aplicacion, '@type': 'WebApplication' }, faqPageSchema(preguntas)]} />
       <aside className="rounded-lg border-l-4 border-amber-600 bg-amber-50 p-4 text-amber-950">
         <strong>Ya es ley y no se postula.</strong> La Ley 21.866 salió en el Diario Oficial el 24
-        de diciembre de 2026. El Gobierno anunció el pago para la primera quincena de enero de 2027.
+        de diciembre de 2026.{' '}
+        <a className={enlace} href={CHILEATIENDE}>
+          ChileAtiende
+        </a>{' '}
+        informa que se paga a partir del <strong>13 de enero de 2027</strong>.
       </aside>
       <BonoNinezClient />
 
@@ -168,12 +171,12 @@ export default function BonoNinezPage() {
           Fecha de pago y cómo consultar con tu ClaveÚnica
         </h2>
         <p>
-          El IPS lo paga una sola vez. La ministra{' '}
-          <a className={enlace} href={ANUNCIO_PAGO}>
-            informó
-          </a>{' '}
-          que llegará en la primera quincena de enero de 2027, con prioridad para el depósito
-          electrónico. Desde que se emite el pago hay nueve meses para cobrarlo.
+          El IPS lo paga una sola vez,{' '}
+          <strong>a partir del 13 de enero de 2027</strong>, según la{' '}
+          <a className={enlace} href={CHILEATIENDE}>
+            ficha de ChileAtiende
+          </a>
+          . Desde que se emite el pago hay nueve meses para cobrarlo.
         </p>
         <ol className="list-decimal space-y-2 pl-5">
           <li>
