@@ -13,13 +13,15 @@
 //     el `path`.
 //  3. Toda página tiene `openGraph` y `twitter` derivados del título
 //     y descripción base.
-//  4. La descripción se publica completa, sin truncado automático:
-//     el texto llega íntegro a meta description, openGraph y twitter
-//     para no cortar frases a mitad en SERP.
+//  4. La meta description se publica completa, sin truncado automático.
+//     openGraph y twitter nunca superan OG_DESCRIPTION_MAX: texto propio
+//     por ruta, `ogDescription` de la página o recorte limpio.
 // ============================================
 
 import type { Metadata } from 'next';
 import { SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site';
+import { OG_DESCRIPTIONS } from '@/data/og-descriptions';
+import { clampOgDescription } from './og-description';
 
 const DEFAULT_OG_IMAGE = absoluteUrl('/og-image.png');
 
@@ -30,8 +32,8 @@ export interface BuildMetadataArgs {
   title: string;
   description: string;
   /**
-   * Descripción corta (≤120) para openGraph/twitter. Si se omite, se usa
-   * `description` completa.
+   * Descripción corta (≤118) para openGraph/twitter. Si se omite, se usa
+   * `description`, recortada si hace falta.
    */
   ogDescription?: string;
   /** Si se omite, hereda los del root layout. */
@@ -63,7 +65,9 @@ export interface BuildMetadataArgs {
  */
 export function buildPageMetadata(args: BuildMetadataArgs): Metadata {
   const description = args.description;
-  const socialDescription = args.ogDescription ?? description;
+  const socialDescription = clampOgDescription(
+    OG_DESCRIPTIONS[args.path] ?? args.ogDescription ?? description,
+  );
   const url = absoluteUrl(args.path);
   const ogImage = args.ogImage ?? {
     url: DEFAULT_OG_IMAGE,

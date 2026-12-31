@@ -8,6 +8,7 @@ import { ToastProvider } from '@/components/ui/Toast';
 import { GAProvider } from '@/components/analytics/GAProvider';
 import AdSenseLoader from '@/components/ads/AdSenseLoader';
 import { SITE_URL, SITE_NAME } from '@/lib/site';
+import { clampOgDescription } from '@/lib/seo/og-description';
 import JsonLd from '@/components/seo/JsonLd';
 import { organizationSchema, websiteSchema } from '@/lib/seo/schema';
 
@@ -79,13 +80,13 @@ export const metadata: Metadata = {
     locale: 'es_CL',
     siteName: SITE_NAME,
     title: `${SITE_NAME} — Calculadoras de Chile`,
-    description: SITE_DESCRIPTION,
+    description: clampOgDescription(SITE_DESCRIPTION),
     images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${SITE_NAME} — Calculadoras de Chile`,
-    description: SITE_DESCRIPTION,
+    description: clampOgDescription(SITE_DESCRIPTION),
     images: [OG_IMAGE],
   },
 };

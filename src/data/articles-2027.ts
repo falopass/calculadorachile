@@ -330,7 +330,7 @@ export const ARTICULOS_2027: Article[] = [
     description:
       'La Ley 21.830 reajusta el sueldo mínimo desde el 1 de enero de 2027 según el IPC acumulado entre mayo y diciembre de 2026. Qué dice la ley, cuánto va del IPC y cuándo se conocerá el monto oficial.',
     date: '2026-11-17',
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-30',
     category: 'laboral',
     readingTime: 9,
     relatedGuia: 'sueldo-liquido-chile',
@@ -383,7 +383,7 @@ export const ARTICULOS_2027: Article[] = [
     ],
     content: `<p class="article-lead">El sueldo mínimo de Chile va a cambiar el <strong>1 de enero de 2027</strong>, pero todavía no se conoce el monto oficial. La ${ext(LEY_21830, 'Ley 21.830')} no fijó una cifra para enero: ordenó reajustar los <strong>$553.553</strong> vigentes según lo que suba el IPC entre mayo y diciembre de 2026. De mayo a noviembre el IPC subió un <strong>2,3%</strong>. Faltan el dato de diciembre y el decreto de Hacienda que fijará el monto.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Fecha de corte: 22 de diciembre de 2026</strong><p>El 7 de diciembre el INE informó que el IPC de noviembre subió un 0,6% mensual y un 4,8% en doce meses. El dato de diciembre se conocerá en enero de 2027. Cuando se publique el decreto con el monto, actualizaremos esta página y las calculadoras.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Fecha de corte: 22 de diciembre de 2026</strong><p>El 7 de diciembre el INE informó que el IPC de noviembre subió un 0,6% mensual y un 4,8% en doce meses. El INE publicará el dato de diciembre el <strong>8 de enero de 2027 a las 08:00</strong>, según su <a href="https://www.ine.gob.cl/inicio/agendaestadistica">Agenda Estadística</a>. Cuando se publique el decreto con el monto, actualizaremos esta página y las calculadoras.</p></div></aside>
 
 <p>Qué revisamos para escribir esto: el texto de la Ley 21.830 publicado en el Diario Oficial el 22 de junio de 2026, los boletines mensuales del IPC del INE de abril a noviembre de 2026 y la información de la Dirección del Trabajo sobre el ingreso mínimo. No incluimos proyecciones de bancos ni de la Encuesta de Expectativas del Banco Central: la ley no las usa, y un pronóstico no es el monto.</p>
 
@@ -432,7 +432,7 @@ export const ARTICULOS_2027: Article[] = [
 <tr><td>Septiembre</td><td>0,4%</td><td>4,0%</td><td>Publicado</td></tr>
 <tr><td>Octubre</td><td>0,5%</td><td>4,5%</td><td>Publicado (índice 114,13)</td></tr>
 <tr><td>Noviembre</td><td>0,6%</td><td>5,0%</td><td>Publicado (índice 114,77)</td></tr>
-<tr><td>Diciembre</td><td>—</td><td>—</td><td>Se publica en enero de 2027</td></tr>
+<tr><td>Diciembre</td><td>—</td><td>—</td><td>Se publica el 8 de enero de 2027</td></tr>
 </tbody>
 </table></div>
 
@@ -482,7 +482,7 @@ export const ARTICULOS_2027: Article[] = [
 <tr><td>6 de noviembre de 2026</td><td>INE publica el IPC de octubre (0,5% mensual)</td><td>Ocurrido</td></tr>
 <tr><td>7 de diciembre de 2026</td><td>INE publica el IPC de noviembre (0,6% mensual)</td><td>Ocurrido</td></tr>
 <tr><td>1 de enero de 2027</td><td>Rige el ingreso mínimo reajustado</td><td>Fijado por ley</td></tr>
-<tr><td>Comienzos de enero de 2027</td><td>INE publica el IPC de diciembre</td><td>Pendiente</td></tr>
+<tr><td>8 de enero de 2027, 08:00</td><td>INE publica el IPC de diciembre (<a href="https://www.ine.gob.cl/inicio/agendaestadistica">Agenda Estadística</a>)</td><td>Pendiente</td></tr>
 <tr><td>A más tardar el 15 de enero de 2027</td><td>Decreto de Hacienda con los montos</td><td>Pendiente</td></tr>
 <tr><td>A más tardar junio de 2027</td><td>Proyecto de ley para el reajuste de julio de 2027</td><td>Pendiente</td></tr>
 </tbody>
