@@ -3,7 +3,7 @@
 import { memo } from 'react';
 import { TrendingUp, Wifi } from 'lucide-react';
 import { useValues } from '@/lib/context/ValuesContext';
-import { INGRESO_MINIMO } from '@/lib/values/constants';
+import { INGRESO_MINIMO, getAvisoIngresoMinimo2027 } from '@/lib/values/constants';
 
 const formatCLP = (n: number, decimals = 0) =>
   n.toLocaleString('es-CL', {
@@ -41,6 +41,7 @@ const LiveValuesSection = memo(function LiveValuesSection() {
   const updated = formatDateTime(lastUpdated);
   const isLive = source === 'bcentral' || source === 'mindicador';
 
+  const avisoIngresoMinimo = getAvisoIngresoMinimo2027();
   const items = [
     { label: 'UF', value: loading ? '…' : `$${formatCLP(uf, 2)}` },
     { label: 'UTM', value: loading ? '…' : `$${formatCLP(utm)}` },
@@ -77,6 +78,11 @@ const LiveValuesSection = memo(function LiveValuesSection() {
           </div>
         ))}
       </div>
+      {avisoIngresoMinimo && (
+        <p className="border-t border-amber-200 bg-amber-50 px-4 py-2 text-xs font-medium leading-snug text-amber-950">
+          {avisoIngresoMinimo}.
+        </p>
+      )}
       <p className="px-4 py-2 text-xs leading-snug text-[var(--foreground-muted)] border-t border-[var(--border)]">
         Las calculadoras core (sueldo, UF, hipoteca, boleta) usan estos mismos valores de UF/UTM al
         calcular.

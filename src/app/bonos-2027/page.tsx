@@ -40,6 +40,12 @@ export default function Bonos2027Page() {
         <Tarjetas
           enlaces={[
             {
+              href: '/bonos-2027/apoyo-contratacion-2027',
+              label: 'Apoyo a la contratación 2027 (seguimiento)',
+              descripcion:
+                'Anuncio de Cadena Nacional sin bases publicadas: qué se sabe y comparación con el SUE vigente ($554.392).',
+            },
+            {
               href: '/bonos-2027/bono-apoyo-ninez-2027',
               label: 'Bono por hijo de $50.000 o $100.000',
               descripcion:

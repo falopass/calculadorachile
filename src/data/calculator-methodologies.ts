@@ -516,11 +516,14 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Suma remuneración bruta y costos de cargo del empleador para estimar el costo mensual de contratación.',
     calculationSteps: [
       'Parte del sueldo imponible y haberes declarados.',
-      'Según el período, suma 1% de reforma y SIS separado (referencia hasta junio de 2026: 1,62%; julio: 2,00%), o 3,5% total con SIS incluido desde agosto de 2026.',
+      'Según el período, suma 1% de reforma y SIS separado (referencia hasta junio de 2026: 1,62%; julio: 2,00%), o 3,5% total con SIS incluido desde agosto de 2026, o 4,25% total con SIS incluido desde agosto de 2027 (Ley 21.735, ChileAtiende ficha 130987).',
       'Agrega beneficios o costos adicionales informados.',
       'Suma los componentes y compara costo empresa con sueldo bruto.',
     ],
-    assumptions: ['La relación es laboral dependiente y los beneficios ingresados son mensuales.'],
+    assumptions: [
+      'La relación es laboral dependiente y los beneficios ingresados son mensuales.',
+      'El período seleccionado determina el escalón de la Ley 21.735: 3,5% desde agosto de 2026 y 4,25% desde agosto de 2027, ambos con SIS incluido.',
+    ],
     limitations: [
       'No incluye reemplazos, ausentismo, indemnizaciones ni costos administrativos.',
       'Tasas especiales por actividad o mutualidad pueden variar.',
@@ -959,21 +962,31 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     calculationSteps: [
       'Toma los ingresos brutos anuales sin IVA; si son negativos, usa cero.',
       'Usa la tasa vigente del calendario de honorarios para profesionales, o las referencias de comercio 1%, transporte 0,3% y construcción 0,2%.',
+      'En el modo 14 A, enero–marzo de 2027 rebaja 5,56% la tasa PPM de diciembre de 2026 (Ley 21.850, art. séptimo transitorio); desde abril de 2027 se usa la tasa recalculada por el SII con el IDPC de 25,5% que aparece en el F29.',
       'Multiplica la base anual por la tasa y redondea a pesos. Divide el resultado por 12 y redondea el promedio mensual.',
     ],
     assumptions: [
       'Los ingresos corresponden al período anual que se desea estimar. No se deducen gastos.',
+      'En el modo 14 A, la tasa de diciembre de 2026 y la tasa recalculada desde abril de 2027 son las informadas por el contribuyente según su propuesta F29 del SII.',
     ],
     limitations: [
       'No determina automáticamente la tasa obligatoria ni el régimen tributario. Confirma tu tasa aplicable en el SII.',
+      'La tasa definitiva del régimen 14 A se verifica en la propuesta F29; el recálculo de abril de 2027 depende del IDPC de 25,5% y de los antecedentes del contribuyente.',
       'El promedio mensual no reemplaza la declaración de los ingresos efectivos de cada mes mediante F29.',
       'El PPM es un anticipo y no equivale al impuesto anual definitivo.',
     ],
     workedExample: {
       title: 'Ejemplo: comercio al 1%',
-      inputs: ['Ingresos brutos anuales sin IVA: $24.000.000', 'Actividad: comercio (1%)'],
-      development: ['PPM anual = $24.000.000 × 0,01', 'Promedio mensual = PPM anual ÷ 12'],
-      result: `PPM anual estimado: ${formatCLP(EJ_PPM.ppmAnual)}. Promedio mensual: ${formatCLP(EJ_PPM.ppmMensual)}.`,
+      inputs: [
+        'Ingresos brutos anuales sin IVA: $24.000.000',
+        'Actividad: comercio (1%)',
+        'Régimen 14 A ene–mar 2027: tasa diciembre 2026 1% − 5,56% = 0,9444%',
+      ],
+      development: [
+        'PPM anual = $24.000.000 × 0,01 = $240.000; promedio mensual = $20.000',
+        'Con rebaja 14 A: $24.000.000 × 0,009444 = $226.656 anuales; $18.888 mensuales',
+      ],
+      result: `PPM anual estimado: ${formatCLP(EJ_PPM.ppmAnual)}. Promedio mensual: ${formatCLP(EJ_PPM.ppmMensual)}. En 14 A ene–mar 2027: $226.656 anuales ($18.888 al mes).`,
     },
   },
   'bono-bodas-oro': {
@@ -1227,27 +1240,27 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       'Estima el aporte mensual del Subsidio Unificado de Empleo (Ley 21.808) para la persona trabajadora y la empresa según la renta bruta, con tramos de 1,25 y 2,25 IMM del subsidio, piso legal de 2,5% del IMM y pago provisional del 90%.',
     calculationSteps: [
       'Verifica el grupo prioritario, el desempleo previo exigido y el 40% RSH (no exigido a personas con discapacidad).',
-      'Trabajador con RB ≤ 1,25 IMM: PV 10% × min(RB, IMM). Con RB entre 1,25 y 2,25 IMM: 10% × 1 IMM − 10% × (RB − 1,25 IMM), con piso de $13.225.',
+      'Trabajador con RB ≤ 1,25 IMM: PV 10% × min(RB, IMM). Con RB entre 1,25 y 2,25 IMM: 10% × 1 IMM − 10% × (RB − 1,25 IMM), con piso de $13.860.',
       'Empresa con RB ≤ 1,25 IMM: PV 20% × RB. Con RB entre 1,25 y 2,25 IMM: 20% × 1,25 IMM − 25% × (RB − 1,25 IMM).',
-      'Sobre 2,25 IMM ($1.190.250) no hay aporte ese mes. Duración: 12 meses (15 para personas con discapacidad); el pago mensual al trabajador es provisional al 90% y se reliquida anualmente.',
+      'Sobre 2,25 IMM ($1.247.382) no hay aporte ese mes. Duración: 12 meses (15 para personas con discapacidad); el pago mensual al trabajador es provisional al 90% y se reliquida anualmente.',
     ],
     assumptions: [
-      'Se usa el IMM propio del subsidio ($529.000) y los PV del primer año, fijados por el Decreto 273 exento de Hacienda (Diario Oficial del 01-10-2026).',
-      'El IMM del subsidio se reajusta por primera vez en enero de 2027; hasta que se cargue el nuevo valor, la estimación usa $529.000.',
+      'Se usa el IMM propio del subsidio de $554.392 vigente desde el 1 de enero de 2027 (Decreto Exento N.º 406 de Hacienda, Diario Oficial del 31-12-2026) y los PV del primer año fijados por el Decreto 273 exento (Diario Oficial del 01-10-2026).',
+      'El nuevo IMM rige solo para postulaciones desde el 1 de enero de 2027 y no modifica las condiciones de beneficios ya otorgados.',
     ],
     limitations: [
       'No verifica la inscripción real en el RND, la causal de desempleo ni la calidad de micro o pequeña empresa (que extiende el aporte de la empresa a 15 meses).',
-      'El total estimado usa el aporte mensual del primer año sin reliquidación ni reajustes del IMM del subsidio.',
+      'El total estimado usa el aporte mensual del primer año sin reliquidación ni reajustes posteriores del IMM del subsidio.',
     ],
     workedExample: {
       title: 'Ejemplo: renta bruta $900.000, grupo prioritario y requisitos cumplidos',
       inputs: ['Renta bruta: $900.000', 'Grupo prioritario, desempleo previo y RSH 40%: sí'],
       development: [
-        'Tramo 1,25–2,25 IMM: trabajador = 10% × $529.000 − 10% × ($900.000 − $661.250) = $52.900 − $23.875',
-        'Empresa = 20% × $661.250 − 25% × ($900.000 − $661.250) = $132.250 − $59.688',
+        'Tramo 1,25–2,25 IMM: trabajador = 10% × $554.392 − 10% × ($900.000 − $692.990) = $55.439,2 − $20.701 = $34.738,2 ≈ $34.738',
+        'Empresa = 20% × $692.990 − 25% × ($900.000 − $692.990) = $138.598 − $51.752,5 = $86.845,5 ≈ $86.846',
       ],
       result:
-        'Aporte trabajador $29.025/mes (pago provisional $26.123) y empresa $72.563/mes, por 12 meses.',
+        'Aporte trabajador $34.738/mes (pago provisional $31.264) y empresa $86.846/mes, por 12 meses.',
     },
   },
   'factor-hora-extra': {
@@ -2751,6 +2764,75 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
       inputs: ['Tasa: 1.026,52 CLP por 1 USDT'],
       development: ['100 × 1.026,52'],
       result: '100 USDT ≈ $102.652.',
+    },
+  },
+  'impuesto-primera-categoria': {
+    summary:
+      'Calcula el Impuesto de Primera Categoría (IDPC) sobre la RLI o utilidad tributaria según el régimen (14 A o Pro Pyme 14 D N.º 3) y el año comercial 2026–2029, y estima el efecto de la rebaja transitoria de PPM del 14 A.',
+    calculationSteps: [
+      'Identifica el año comercial de las rentas y el régimen del contribuyente.',
+      'Aplica la tasa legal: 14 A 27 % (2026), 25,5 % (2027), 24 % (2028) y 23 % (desde 2029); Pro Pyme 14 D N.º 3 12,5 % (2026–2027), 15 % (2028) y 23 % (desde 2029).',
+      'Multiplica la RLI o utilidad tributaria por la tasa y redondea al peso.',
+      'Si es 14 A y se informa el PPM de diciembre del año anterior, rebaja la tasa PPM de enero–marzo en 5,56 % (2027), 5,88 % (2028) o 4,17 % (2029) y multiplica el PPM base.',
+    ],
+    assumptions: [
+      'La RLI o utilidad tributaria informada corresponde al año comercial seleccionado y a la base imponible del IDPC.',
+      'En el efecto PPM, el monto ingresado es el PPM mensual de diciembre del año anterior y la rebaja se aplica solo a los meses de enero a marzo.',
+    ],
+    limitations: [
+      'No descuenta PPM ya pagados, créditos, pérdidas de arrastre ni otras rebajas; no calcula el impuesto definitivo del Formulario 22.',
+      'No aplica reglas especiales del 14 A letra G) ni del 14 D N.º 3 sobre retiros o distribución; la tasa legal puede requerir ajustes según la situación del contribuyente.',
+      'El recálculo de PPM desde abril de 2027 depende del IDPC de 25,5 % y de los antecedentes del contribuyente: la tasa definitiva se verifica en la propuesta F29 del SII.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: RLI $50.000.000 en 14 A, año comercial 2027',
+      inputs: [
+        'RLI: $50.000.000',
+        'Régimen: 14 A',
+        'Año comercial: 2027',
+        'PPM de diciembre de 2026: $1.000.000',
+      ],
+      development: [
+        'IDPC 2027 = $50.000.000 × 25,5 % = $12.750.000',
+        'PPM ene–mar 2027 = $1.000.000 × (1 − 5,56 %) = $944.400',
+      ],
+      result:
+        'IDPC estimado $12.750.000. La Operación Renta de abril de 2027 declara 2026 al 27 %; el año comercial 2027 se declara en abril de 2028.',
+    },
+  },
+  'densidad-oguc': {
+    summary:
+      'Estima viviendas y población máximas de un predio según la densidad del plan regulador y el coeficiente de densidad de la OGUC (D.S. N.º 68 de 2026): 2,8 general o 1,4 en condiciones de proximidad a transporte o vías, con rebaja de estacionamientos de hasta 50 %.',
+    calculationSteps: [
+      'Convierte la superficie del predio a hectáreas (m² ÷ 10.000).',
+      'Si el PRC fija la densidad en viviendas por hectárea, multiplica la norma por 4 para obtener habitantes por hectárea; si ya está en hab/ha, úsala directa.',
+      'Aplica el coeficiente: 2,8 habitantes por vivienda general, o 1,4 si el proyecto está a 600 m peatonales de una estación de metro, tren o teleférico (existente o proyectada con contrato), dentro de 200 m por costado del eje de una vía expresa o 100 m por costado de una vía troncal.',
+      'Divide la densidad en hab/ha por el coeficiente, multiplica por la superficie en hectáreas y redondea hacia abajo para las viviendas máximas.',
+      'Si hay condición de proximidad y se informa la dotación exigida por el PRC, estima la rebaja máxima del 50 % en estacionamientos (art. 2.4.1 OGUC); marca si la superficie alcanza los 2.500 m² del conjunto armónico.',
+    ],
+    assumptions: [
+      'La densidad del PRC y la superficie del predio son los datos vigentes del instrumento de planificación territorial y del certificado de informaciones previas.',
+      'La condición de proximidad (600 m peatonales, 200 m por costado en vía expresa o 100 m por costado en troncal) se acredita según el art. 2.1.22 de la OGUC.',
+    ],
+    limitations: [
+      'El resultado es referencial: depende del plan regulador comunal, del certificado de informaciones previas y de la Dirección de Obras Municipales.',
+      'No verifica otras normas urbanísticas (altura, constructibilidad, rasantes, aguas, mitigación vial) ni reemplaza el permiso de edificación.',
+      'La rebaja de estacionamientos excluye los condominios de vivienda de interés público (Ley 21.442, art. 60); el conjunto armónico exige además los demás requisitos del art. 2.6.4.',
+    ],
+    workedExample: {
+      title: 'Ejemplo: predio de 1.000 m² con PRC de 100 viviendas/ha',
+      inputs: [
+        'Superficie: 1.000 m² (0,1 ha)',
+        'Densidad PRC: 100 viv/ha → 400 hab/ha',
+        'Proximidad: 600 m a estación de metro',
+      ],
+      development: [
+        'Coeficiente 1,4: 400 ÷ 1,4 = 285,7 viv/ha',
+        'Viviendas máximas = 285,7 × 0,1 ha = 28,57 → 28 viviendas',
+        'Sin proximidad (coef. 2,8): 400 ÷ 2,8 × 0,1 = 14,28 → 14 viviendas',
+      ],
+      result:
+        'Hasta 28 viviendas estimadas con coeficiente de proximidad 1,4 y rebaja de estacionamientos de hasta 50 %.',
     },
   },
 };

@@ -17,7 +17,11 @@ import {
 } from '@/lib/values/constants';
 import type { CalculatorResult } from '@/types/calculator';
 
-export type PeriodoCotizacionEmpleador = 'hasta_julio_2026' | 'julio_2026' | 'desde_agosto_2026';
+export type PeriodoCotizacionEmpleador =
+  | 'hasta_julio_2026'
+  | 'julio_2026'
+  | 'desde_agosto_2026'
+  | 'desde_agosto_2027';
 
 export interface CostoEmpleadoInput {
   sueldoBruto: number;
@@ -56,6 +60,8 @@ export interface CostoEmpleadoResult {
  * es 3,5% (ChileAtiende 130987): 2,5% al Seguro Social Previsional —que
  * incluye el SIS, ahora recaudado por el IPS—, 0,9% a la CRP y 0,1% a la
  * cuenta de capitalización individual. El SIS no se cobra por separado.
+ * Desde remuneraciones de agosto de 2027 sube a 4,25% total con SIS incluido
+ * (Ley 21.735, mismo calendario), y a 5% desde agosto de 2028.
  */
 export function calculateCostoEmpleado(input: CostoEmpleadoInput): CostoEmpleadoResult {
   // NaN/±Infinity/negativos → 0 (antes NaN se propagaba a todo el costo).
@@ -88,11 +94,13 @@ export function calculateCostoEmpleado(input: CostoEmpleadoInput): CostoEmpleado
   // El período seleccionado se traduce a una fecha representativa para
   // consultar el calendario oficial Ley 21.735 (sube cada 1° de agosto).
   const fechaRemuneracion =
-    input.periodoCotizacion === 'desde_agosto_2026'
-      ? new Date('2026-08-01T12:00:00')
-      : input.periodoCotizacion === 'julio_2026'
-        ? new Date('2026-07-31T12:00:00')
-        : new Date('2026-06-30T12:00:00');
+    input.periodoCotizacion === 'desde_agosto_2027'
+      ? new Date('2027-08-01T12:00:00')
+      : input.periodoCotizacion === 'desde_agosto_2026'
+        ? new Date('2026-08-01T12:00:00')
+        : input.periodoCotizacion === 'julio_2026'
+          ? new Date('2026-07-31T12:00:00')
+          : new Date('2026-06-30T12:00:00');
   const escalon = getEscalonSeguroSocialPrevisional(fechaRemuneracion);
   const pensionReforma = baseAfpSalud * (escalon.tasa / 100);
   const sisSeparado = baseAfpSalud * (getSisEmpleadorSeparado(fechaRemuneracion) / 100);

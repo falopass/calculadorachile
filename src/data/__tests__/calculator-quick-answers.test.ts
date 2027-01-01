@@ -88,6 +88,7 @@ const IDS = [
   'impuesto-herencia',
   'impuesto-segunda-categoria',
   'ppm',
+  'subsidio-unificado-empleo',
   'renta-liquida',
   'sueldo-liquido',
   'horas-extra',

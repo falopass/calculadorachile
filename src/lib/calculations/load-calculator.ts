@@ -287,7 +287,8 @@ export async function loadCalculationFn(
           periodoCotizacion: inputs.periodoCotizacion as
             | 'hasta_julio_2026'
             | 'julio_2026'
-            | 'desde_agosto_2026',
+            | 'desde_agosto_2026'
+            | 'desde_agosto_2027',
           valorUF: live?.valorUF,
         });
         return costoEmpleadoToResults(result);
@@ -797,11 +798,52 @@ export async function loadCalculationFn(
     case 'ppm': {
       const { calculatePPM, ppmToResults } = await import('./ppm');
       return (inputs) => {
+        const regimen =
+          inputs.regimen === '14a_ene_mar_2027' || inputs.regimen === '14a_desde_abril_2027'
+            ? inputs.regimen
+            : 'referencia';
         const result = calculatePPM({
           ingresosBrutosAnuales: coerceNumber(inputs.ingresosBrutosAnuales),
           actividad: inputs.actividad as 'profesional' | 'comercio' | 'transporte' | 'construccion',
+          regimen,
+          tasaDiciembre2026: coerceNumber(inputs.tasaDiciembre2026, 0),
+          tasaRecalculadaF29: coerceNumber(inputs.tasaRecalculadaF29, 0),
         });
         return ppmToResults(result);
+      };
+    }
+
+    case 'impuesto-primera-categoria': {
+      const { calculateImpuestoPrimeraCategoria, impuestoPrimeraCategoriaToResults } =
+        await import('./impuesto-primera-categoria');
+      return (inputs) => {
+        const result = calculateImpuestoPrimeraCategoria({
+          rli: coerceNumber(inputs.rli),
+          regimen: inputs.regimen === '14d3' ? '14d3' : '14a',
+          anioComercial: coerceNumber(inputs.anioComercial, 2027),
+          ppmDiciembreAnterior: coerceNumber(inputs.ppmDiciembreAnterior, 0),
+        });
+        return impuestoPrimeraCategoriaToResults(result);
+      };
+    }
+
+    case 'densidad-oguc': {
+      const { calculateDensidadOguc, densidadOgucToResults } = await import('./densidad-oguc');
+      return (inputs) => {
+        const proximidad =
+          inputs.proximidad === 'transporte_600m' ||
+          inputs.proximidad === 'via_expresa' ||
+          inputs.proximidad === 'via_troncal'
+            ? inputs.proximidad
+            : 'ninguna';
+        const result = calculateDensidadOguc({
+          superficieM2: coerceNumber(inputs.superficieM2),
+          densidadNorma: coerceNumber(inputs.densidadNorma),
+          unidadDensidad: inputs.unidadDensidad === 'hab_ha' ? 'hab_ha' : 'viv_ha',
+          proximidad,
+          estacionamientosPRC: coerceNumber(inputs.estacionamientosPRC, 0),
+        });
+        return densidadOgucToResults(result);
       };
     }
 

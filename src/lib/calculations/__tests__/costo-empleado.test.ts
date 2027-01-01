@@ -14,7 +14,7 @@ const baseInput = {
 };
 
 describe('calculateCostoEmpleado', () => {
-  it('el selector conserva el valor legado y expone julio por separado', () => {
+  it('el selector conserva el valor legado y expone julio y agosto 2027 por separado', () => {
     const periodo = calculators
       .find((calculator) => calculator.id === 'costo-empleado-pyme')!
       .inputs.find((input) => input.id === 'periodoCotizacion')!;
@@ -23,6 +23,7 @@ describe('calculateCostoEmpleado', () => {
       { value: 'hasta_julio_2026', label: 'Agosto 2025–junio 2026: 1% + SIS 1,62%' },
       { value: 'julio_2026', label: 'Julio 2026: 1% + SIS 2,00%' },
       { value: 'desde_agosto_2026', label: 'Desde agosto 2026: 3,5% total con SIS incluido' },
+      { value: 'desde_agosto_2027', label: 'Desde agosto 2027: 4,25% total con SIS incluido' },
     ]);
   });
 
@@ -30,6 +31,7 @@ describe('calculateCostoEmpleado', () => {
     ['hasta_julio_2026', 16_200],
     ['julio_2026', 20_000],
     ['desde_agosto_2026', 0],
+    ['desde_agosto_2027', 0],
   ])('el adapter respeta el SIS del período %s', async (periodoCotizacion, sis) => {
     const calculate = await loadCalculationFn('costo-empleado-pyme');
     const results = calculate!({ ...baseInput, periodoCotizacion });
@@ -47,6 +49,7 @@ describe('calculateCostoEmpleado', () => {
     ['hasta_julio_2026', 10_000, 16_200],
     ['julio_2026', 10_000, 20_000],
     ['desde_agosto_2026', 35_000, 0],
+    ['desde_agosto_2027', 42_500, 0],
   ] as const)('%s aplica reforma %s y SIS separado %s', (periodoCotizacion, reforma, sis) => {
     const result = calculateCostoEmpleado({
       ...baseInput,
@@ -87,6 +90,16 @@ describe('calculateCostoEmpleado', () => {
     });
     expect(despues.costoTotalMensual).toBeGreaterThan(antes.costoTotalMensual);
     expect(despues.costoTotalMensual - antes.costoTotalMensual).toBe(5_000);
+  });
+
+  it('desde agosto de 2027 aplica 4,25% total con SIS incluido (Ley 21.735)', () => {
+    const r = calculateCostoEmpleado({
+      ...baseInput,
+      periodoCotizacion: 'desde_agosto_2027',
+    });
+    expect(r.aportesEmpleador.pensionReforma).toBe(42_500);
+    expect(r.aportesEmpleador.sisSeparado).toBe(0);
+    expect(r.periodoCotizacion).toBe('desde_agosto_2027');
   });
 });
 

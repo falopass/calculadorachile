@@ -10,7 +10,11 @@
 
 import type { Guia } from './guias';
 import { formatCLP } from '@/lib/formatters';
-import { INGRESO_MINIMO, getIngresoMinimoVigente } from '@/lib/values/constants';
+import {
+  AVISO_INGRESO_MINIMO_2027,
+  INGRESO_MINIMO,
+  getIngresoMinimoVigente,
+} from '@/lib/values/constants';
 import { calculateSueldoLiquido } from '@/lib/calculations/sueldo-liquido';
 
 const PUBLISHED = '2026-12-03';
@@ -471,14 +475,15 @@ export const guiasWave2BonosSueldo: Guia[] = [
       'sueldo minimo en chile mayo 2027',
     ],
     publishedAt: PUBLISHED,
-    updatedAt: UPDATED,
+    updatedAt: '2027-01-01',
     readingTime: 9,
     sections: [
       {
         id: 'monto-vigente-hoy',
         title: '¿Cuánto es el sueldo mínimo en Chile hoy? (Bruto y tramos vigentes)',
         level: 2,
-        html: `<p><strong>Respuesta directa:</strong> el <strong>sueldo mínimo bruto en Chile</strong> vigente desde el 1 de mayo de 2026 es de <strong>${IMM_BRUTO} mensuales</strong> para trabajadores mayores de 18 años y hasta 65 años, según la ${ext('Ley N° 21.830', 'https://www.bcn.cl/leychile/navegar?idNorma=1225354')} y la ${ext('Dirección del Trabajo', 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html')}.</p>
+        html: `<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">!</span><div class="callout__body"><strong>${AVISO_INGRESO_MINIMO_2027}.</strong></div></aside>
+<p><strong>Respuesta directa:</strong> el <strong>sueldo mínimo bruto en Chile</strong> vigente desde el 1 de mayo de 2026 es de <strong>${IMM_BRUTO} mensuales</strong> para trabajadores mayores de 18 años y hasta 65 años, según la ${ext('Ley N° 21.830', 'https://www.bcn.cl/leychile/navegar?idNorma=1225354')} y la ${ext('Dirección del Trabajo', 'https://www.dt.gob.cl/portal/1628/w3-article-60141.html')}.</p>
 <div class="table-responsive"><table>
 <caption>Tramos oficiales del Ingreso Mínimo Mensual (Ley 21.830, vigente desde 1 de mayo de 2026)</caption>
 <thead><tr><th>Tramo legal</th><th>Monto bruto mensual</th><th>Vigencia</th></tr></thead>

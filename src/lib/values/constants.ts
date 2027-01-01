@@ -96,6 +96,22 @@ export function getIngresoMinimoVigente(fecha: Date = new Date()): TramoIngresoM
   return vigente;
 }
 
+/**
+ * Aviso legal mientras no exista un tramo 2027 en `CALENDARIO_INGRESO_MINIMO`.
+ * Ley 21.830, art. 6: el decreto de Hacienda que fija el reajuste por IPC
+ * acumulado mayo–diciembre 2026 debe dictarse a más tardar el 15-01-2027.
+ */
+export const AVISO_INGRESO_MINIMO_2027 =
+  'Monto 2027 en actualización por decreto (plazo legal hasta el 15 de enero de 2027 según IPC mayo–dic 2026; valor vigente mientras se publica el decreto: $553.553)';
+
+/** Devuelve el aviso de actualización del IMM 2027 mientras falte el tramo legal. */
+export function getAvisoIngresoMinimo2027(): string | null {
+  const hayTramo2027 = CALENDARIO_INGRESO_MINIMO.some(
+    (tramo) => tramo.vigente_desde >= '2027-01-01',
+  );
+  return hayTramo2027 ? null : AVISO_INGRESO_MINIMO_2027;
+}
+
 export const INGRESO_MINIMO = {
   get mensual() {
     return getIngresoMinimoVigente().mensual;
@@ -936,18 +952,21 @@ export const SUBSIDIO_ELECTRICO = {
  * vigente desde el 01-10-2026:
  * https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf
  * https://www.bcn.cl/leychile/navegar?idNorma=1222281
- * Art. 4 N°3: el ingreso mínimo mensual del subsidio es $529.000
- * (reajustable). PV primer año (art. 2° transitorio): 10% persona
- * trabajadora, 20% empresa. Topes de renta bruta: 1,25 IMM y
- * 2,25 IMM. El aporte del trabajador "nunca podrá ser inferior al
- * 2,5% del ingreso mínimo mensual a que refiere esta ley".
+ * Art. 4 N°3: ingreso mínimo mensual del subsidio. El Decreto Exento
+ * N.º 406 de Hacienda (D.O. 31-12-2026, CVE 2927933) lo reajusta en
+ * 4,8% desde $529.000 a $554.392 a contar del 01-01-2027, solo para
+ * postulaciones desde esa fecha: 1,25 IMM = $692.990; 2,25 IMM =
+ * $1.247.382; tope del Tramo A = $554.392; piso del trabajador
+ * (2,5%) = $13.860. No cambia los PV ni los beneficios ya otorgados.
+ * PV primer año (art. 2° transitorio): 10% persona trabajadora,
+ * 20% empresa. Topes de renta bruta: 1,25 IMM y 2,25 IMM.
  */
-// TODO(decreto art. 8 Ley 21.808): confirmar parámetros (IMM del
-// subsidio, PV y umbral 2,25 IMM) cuando se publique el decreto.
 export const SUBSIDIO_UNIFICADO_EMPLEO = {
   vigenteDesde: '2026-10-01',
-  /** Ingreso mínimo mensual propio del subsidio (art. 4 N°3). */
-  immSubsidioCLP: 529000,
+  /** Fecha desde la que rige el IMM del subsidio reajustado por Decreto 406. */
+  immReajusteDesde: '2027-01-01',
+  /** Ingreso mínimo mensual propio del subsidio (art. 4 N°3, Decreto 406). */
+  immSubsidioCLP: 554392,
   /** Renta bruta hasta este factor IMM paga PV × min(RB, IMM). */
   tramoA_IMM: 1.25,
   /** Renta bruta sobre este factor IMM no genera subsidio ese mes. */
@@ -960,6 +979,40 @@ export const SUBSIDIO_UNIFICADO_EMPLEO = {
   duracionMeses: 12,
   duracionMesesPcD: 15,
 };
+
+/**
+ * Impuesto de Primera Categoría (IDPC) por año comercial.
+ * Ley 21.850 (D.O. 17-10-2026), art. sexto transitorio, modificada por
+ * Ley 21.866 (D.O. 24-12-2026), art. 87:
+ * https://www.bcn.cl/leychile/navegar?idNorma=1229250
+ * - 14 A (régimen general): 27% (2026), 25,5% (2027), 24% (2028),
+ *   23% (desde 2029).
+ * - 14 D N.º 3 (Pro Pyme transparente, Ley 21.755 art. 25):
+ *   12,5% (2026-2027), 15% (2028), 23% (desde 2029).
+ * La reducción transitoria de PPM del art. séptimo transitorio de la
+ * Ley 21.850 aplica solo al 14 A: 5,56% (ene-mar 2027), 5,88% (ene-mar
+ * 2028) y 4,17% (ene-mar 2029) sobre la tasa de PPM de diciembre previo.
+ */
+export const IMPUESTO_PRIMERA_CATEGORIA = {
+  tasas14A: {
+    2026: 27,
+    2027: 25.5,
+    2028: 24,
+    2029: 23,
+  },
+  tasas14D3: {
+    2026: 12.5,
+    2027: 12.5,
+    2028: 15,
+    2029: 23,
+  },
+  /** Rebaja porcentual de PPM 14 A en enero-marzo de cada año. */
+  rebajaPpm14A: {
+    2027: 5.56,
+    2028: 5.88,
+    2029: 4.17,
+  },
+} as const;
 
 // ============================================
 // Bono $30.000 por hijo — Ley 21.840

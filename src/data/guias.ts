@@ -51,6 +51,7 @@ import { GUIAS_Q1_2027_OLA3 } from './guias-q1-2027-ola3';
 import { GUIAS_SEMANA_SANTA_2027 } from './guias-semana-santa-2027';
 import { GUIAS_OPORTUNIDADES_2027 } from './guias-oportunidades-2027';
 import { GUIAS_OPORTUNIDADES_H2_2027 } from './guias-oportunidades-h2-2027';
+import { GUIAS_CADENA_NACIONAL_2027 } from './guias-cadena-nacional-2027';
 import { buildCvlistoContentUrl } from '@/lib/cvlisto';
 
 const HON = contextoHonorarios();
@@ -2542,6 +2543,8 @@ export const guias: Guia[] = [
   ...GUIAS_OPORTUNIDADES_2027,
   // Datos personales, patente comercial y licencia rechazada (PR 4)
   ...GUIAS_OPORTUNIDADES_H2_2027,
+  // Cadena Nacional 2026-2027 y cambios del Diario Oficial al 01-01-2027
+  ...GUIAS_CADENA_NACIONAL_2027,
 ];
 
 // ============================================

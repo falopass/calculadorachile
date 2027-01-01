@@ -58,10 +58,13 @@ const SUE = SUBSIDIO_UNIFICADO_EMPLEO;
  * Estima el aporte mensual del Subsidio Unificado de Empleo
  * (Ley 21.808, primer año: PV 10% trabajador / 20% empresa).
  *
- * Tramos sobre el IMM del subsidio ($529.000):
- *  - RB ≤ 1,25 IMM: trabajador PV × min(RB, IMM); empresa PV × RB.
- *  - 1,25 IMM < RB ≤ 2,25 IMM: fórmulas decrecientes de los arts.
- *    18 y 10; el aporte del trabajador tiene piso de 2,5% del IMM.
+ * IMM del subsidio: $554.392 desde el 01-01-2027 (Decreto Exento N.º 406
+ * de Hacienda, D.O. 31-12-2026), solo para postulaciones desde esa fecha.
+ * Tramos:
+ *  - RB ≤ 1,25 IMM ($692.990): trabajador PV × min(RB, IMM); empresa PV × RB.
+ *  - 1,25 IMM < RB ≤ 2,25 IMM ($1.247.382): fórmulas decrecientes de los
+ *    arts. 18 y 10; el aporte del trabajador tiene piso de 2,5% del IMM
+ *    ($13.860).
  *  - RB > 2,25 IMM: sin subsidio ese mes.
  */
 export function calculateSubsidioUnificadoEmpleo(
@@ -72,11 +75,11 @@ export function calculateSubsidioUnificadoEmpleo(
   const esPcD = grupo === 'discapacidad';
 
   const imm = SUE.immSubsidioCLP;
-  const tramoA = imm * SUE.tramoA_IMM; // 661.250
-  const tope = imm * SUE.tope_IMM; // 1.190.250
+  const tramoA = imm * SUE.tramoA_IMM; // 692.990
+  const tope = imm * SUE.tope_IMM; // 1.247.382
   const pisoTrabajador = Math.round(
     (SUE.pisoTrabajadorPctIMM / 100) * imm,
-  ); // 13.225
+  ); // 13.860
 
   const motivosNoAplica: string[] = [];
   // Requisitos personales: si fallan, el subsidio no existe para ese caso.
@@ -159,7 +162,7 @@ export function calculateSubsidioUnificadoEmpleo(
     : 0;
 
   const baseCalculo = cumpleRequisitos
-    ? `Primer año (PV ${SUE.pvTrabajador}% trabajador / ${SUE.pvEmpresa}% empresa) sobre renta bruta $${rb.toLocaleString('es-CL')}, con IMM del subsidio $${imm.toLocaleString('es-CL')} y piso de $${pisoTrabajador.toLocaleString('es-CL')}. Parámetros fijados por el Decreto 273 exento de Hacienda (DO 01-10-2026).`
+    ? `Primer año (PV ${SUE.pvTrabajador}% trabajador / ${SUE.pvEmpresa}% empresa) sobre renta bruta $${rb.toLocaleString('es-CL')}, con IMM del subsidio $${imm.toLocaleString('es-CL')} y piso de $${pisoTrabajador.toLocaleString('es-CL')}. IMM reajustado por el Decreto Exento N.º 406 de Hacienda (DO 31-12-2026), aplicable a postulaciones desde el 01-01-2027; parámetros del primer año del Decreto 273 exento (DO 01-10-2026).`
     : motivosNoAplica.join(' ');
 
   return {

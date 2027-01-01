@@ -35,12 +35,26 @@ const RELATED_BY_SLUG: Record<string, string[]> = {
     'calculadora-iva',
     'calculadora-boleta-honorarios',
     'calculadora-operacion-renta',
+    'calculadora-impuesto-primera-categoria',
   ],
   'calculadora-operacion-renta': [
     'calculadora-boleta-honorarios',
     'calculadora-iva',
     'calculadora-ppm',
     'calculadora-impuesto-segunda-categoria',
+    'calculadora-impuesto-primera-categoria',
+  ],
+  'calculadora-impuesto-primera-categoria': [
+    'calculadora-ppm',
+    'calculadora-operacion-renta',
+    'calculadora-iva',
+    'calculadora-boleta-honorarios',
+  ],
+  'calculadora-densidad-oguc': [
+    'calculadora-contribuciones',
+    'calculadora-credito-hipotecario',
+    'calculadora-subsidio-habitacional',
+    'calculadora-arrendar-vs-comprar',
   ],
 
   // Educación / CAE (alta búsqueda)

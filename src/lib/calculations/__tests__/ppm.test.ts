@@ -22,6 +22,7 @@ describe('calculatePPM', () => {
     const r = calculatePPM({ ingresosBrutosAnuales: 24_000_000, actividad: 'comercio' });
     expect(r.ppmAnual).toBe(240_000);
     expect(r.ppmMensual).toBe(20_000);
+    expect(r.regimen).toBe('referencia');
     expect(ppmToResults(r)).toHaveLength(4);
   });
 
@@ -38,5 +39,46 @@ describe('calculatePPM', () => {
       expect(r.ppmAnual).toBe(0);
       expect(r.ppmMensual).toBe(0);
     }
+  });
+
+  it('14 A ene–mar 2027: rebaja 5,56% la tasa PPM de diciembre de 2026', () => {
+    const r = calculatePPM({
+      ingresosBrutosAnuales: 24_000_000,
+      actividad: 'comercio',
+      regimen: '14a_ene_mar_2027',
+      tasaDiciembre2026: 1,
+    });
+    expect(r.tasaPPM).toBeCloseTo(0.9444, 4);
+    expect(r.rebajaPpmPct).toBe(5.56);
+    expect(r.ppmAnual).toBe(226_656);
+    expect(r.ppmMensual).toBe(18_888);
+    const results = ppmToResults(r);
+    const tasa = results.find((row) => row.label === 'Tasa PPM');
+    expect(tasa?.note?.source?.url).toContain('leychile');
+    expect(tasa?.note?.href).toBe('/calculadoras/calculadora-impuesto-primera-categoria');
+  });
+
+  it('14 A ene–mar 2027: tasa de diciembre 0 o ausente da PPM 0', () => {
+    const r = calculatePPM({
+      ingresosBrutosAnuales: 24_000_000,
+      actividad: 'comercio',
+      regimen: '14a_ene_mar_2027',
+    });
+    expect(r.tasaPPM).toBe(0);
+    expect(r.ppmAnual).toBe(0);
+  });
+
+  it('14 A desde abril 2027: usa la tasa recalculada del F29', () => {
+    const r = calculatePPM({
+      ingresosBrutosAnuales: 24_000_000,
+      actividad: 'comercio',
+      regimen: '14a_desde_abril_2027',
+      tasaRecalculadaF29: 0.9,
+    });
+    expect(r.tasaPPM).toBe(0.9);
+    expect(r.ppmAnual).toBe(216_000);
+    expect(r.ppmMensual).toBe(18_000);
+    const results = ppmToResults(r);
+    expect(results.find((row) => row.label === 'Tasa PPM')?.note?.text).toContain('25,5');
   });
 });

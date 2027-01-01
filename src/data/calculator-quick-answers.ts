@@ -52,7 +52,9 @@ import {
   AFP_OBLIGATORIA_PCT,
   SALUD,
   SEGURO_CESANTIA,
+  SUBSIDIO_UNIFICADO_EMPLEO,
 } from '@/lib/values/constants';
+import { calculateSubsidioUnificadoEmpleo } from '@/lib/calculations/subsidio-unificado-empleo';
 import { calculateSemanaCorrida, DT_SEMANA_CORRIDA_URL } from '@/lib/calculations/semana-corrida';
 import { calculateContribuciones } from '@/lib/calculations/contribuciones';
 import { calculateCreditoCAE } from '@/lib/calculations/credito-cae';
@@ -566,12 +568,15 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
       const SII_F29_PLAZOS_URL =
         'https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1060.htm';
       const BCN_LEY_21133_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1128420';
+      const BCN_LEY_21850_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1229250';
       const tasaHon2026 = getRetencionHonorarios(2026);
       const tasaHon2027 = getRetencionHonorarios(2027);
       const fuentesPPM: QuickAnswerLink[] = [
+        { text: 'BCN — Ley 21.850 (PPM 14 A 2027)', href: BCN_LEY_21850_URL },
         { text: 'SII — Base imponible de PPM', href: SII_PPM_BASE_URL },
         { text: 'SII — Guía Formulario 29', href: SII_F29_URL },
         { text: 'SII — Plazos Formulario 29', href: SII_F29_PLAZOS_URL },
+        { text: 'Calculadora Impuesto de Primera Categoría 2027', href: '/calculadoras/calculadora-impuesto-primera-categoria' },
         { text: 'Guía PPM 2026 para independientes y pymes', href: '/blog/ppm-2026-calcular-independientes' },
         { text: 'Metodología', href: '/metodologia' },
       ];
@@ -595,7 +600,9 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           { text: 'Ley 21.133', href: BCN_LEY_21133_URL },
           '); en Primera Categoría la calculadora usa tasas referenciales (1% comercio, 0,3% transporte y 0,2% construcción), pero la tasa definitiva de Pro Pyme General o Régimen General la confirma el ',
           { text: 'SII', href: SII_PPM_BASE_URL },
-          '.',
+          '. En el régimen 14 A, la ',
+          { text: 'Ley 21.850', href: BCN_LEY_21850_URL },
+          ' rebaja 5,56% la tasa PPM de diciembre de 2026 en enero–marzo de 2027 y el SII la recalcula con el IDPC de 25,5% desde abril de 2027.',
         ]),
         shortAnswers: [
           {
@@ -612,6 +619,15 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
             sources: [
               { text: 'SII — Guía Formulario 29', href: SII_F29_URL },
               { text: 'BCN — Ley 21.133', href: BCN_LEY_21133_URL },
+            ],
+          },
+          {
+            question: '¿Cuánto baja el PPM del régimen 14 A en enero–marzo de 2027?',
+            answer:
+              'La Ley 21.850 (art. séptimo transitorio) rebaja 5,56% la tasa de PPM de diciembre de 2026 para los meses de enero, febrero y marzo de 2027. Desde abril de 2027 el SII recalcula la tasa con el Impuesto de Primera Categoría de 25,5%. La tasa definitiva se verifica en tu propuesta F29 del SII y puedes estimar el IDPC en la calculadora de Impuesto de Primera Categoría.',
+            sources: [
+              { text: 'BCN — Ley 21.850', href: BCN_LEY_21850_URL },
+              { text: 'Calculadora Impuesto de Primera Categoría 2027', href: '/calculadoras/calculadora-impuesto-primera-categoria' },
             ],
           },
         ],
@@ -642,9 +658,14 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
               '0,2%',
               'Tasa referencial sobre ingresos brutos sin IVA; confirmar en SII',
             ],
+            [
+              'Régimen 14 A (1ª cat.)',
+              'Rebaja 5,56% ene–mar 2027',
+              'Sobre la tasa PPM de diciembre de 2026 (Ley 21.850, art. séptimo transitorio); desde abril de 2027 se recalcula con IDPC 25,5%',
+            ],
           ],
           reviewNote:
-            'Tasas alineadas con calculatePPM y RETENCION_HONORARIOS_CALENDARIO. Las tasas de 1ª categoría son referenciales y no reemplazan la tasa determinada por el SII. Revisión: 3 de diciembre de 2026.',
+            'Tasas alineadas con calculatePPM y RETENCION_HONORARIOS_CALENDARIO. Las tasas de 1ª categoría son referenciales y no reemplazan la tasa determinada por el SII. Revisión: 1 de enero de 2027.',
           sources: fuentesPPM,
         },
         example: {
@@ -662,6 +683,104 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
           reviewNote:
             'Calculado con calculatePPM sobre base bruta sin IVA, sin deducir gastos. Revisión: 3 de diciembre de 2026.',
           sources: fuentesPPM,
+        },
+      };
+    }
+
+    case 'subsidio-unificado-empleo': {
+      const SUE_BCN_URL = 'https://www.bcn.cl/leychile/navegar?idNorma=1222281';
+      const SUE_DECRETO_406_URL =
+        'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/31/44637/01/2927933.pdf';
+      const SUE_DECRETO_273_URL =
+        'https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf';
+      const SUE = SUBSIDIO_UNIFICADO_EMPLEO;
+      const imm = SUE.immSubsidioCLP;
+      const tramoA = Math.round(imm * SUE.tramoA_IMM);
+      const tope = Math.round(imm * SUE.tope_IMM);
+      const piso = Math.round((imm * SUE.pisoTrabajadorPctIMM) / 100);
+      const maxTrabajador = Math.round((imm * SUE.pvTrabajador) / 100);
+      const montos = [500_000, 600_000, 900_000, 1_150_000];
+      const rows = montos.map((rentaBruta) => {
+        const r = calculateSubsidioUnificadoEmpleo({
+          rentaBruta,
+          tipoVinculo: 'dependiente',
+          grupoPrioritario: 'joven-18-24',
+          desempleoPrevio: true,
+          rsh40: true,
+        });
+        return [
+          formatCLP(rentaBruta),
+          formatCLP(r.aporteTrabajador),
+          formatCLP(r.aporteEmpresa),
+          formatCLP(r.pagoProvisionalMensual),
+        ];
+      });
+      const fuentesSue: QuickAnswerLink[] = [
+        { text: 'BCN — Ley 21.808', href: SUE_BCN_URL },
+        { text: 'Diario Oficial — Decreto 406 (31-12-2026)', href: SUE_DECRETO_406_URL },
+        { text: 'Diario Oficial — Decreto 273 (01-10-2026)', href: SUE_DECRETO_273_URL },
+        { text: 'Guía de la Ley 21.808', href: '/blog/subsidio-unificado-empleo-ley-21808-octubre-2026' },
+        { text: 'Metodología', href: '/metodologia' },
+      ];
+      return {
+        h1: 'Calculadora del Subsidio Unificado de Empleo (SUE) 2027',
+        anchorId: 'subsidio-unificado-empleo-2027',
+        ...withLinks([
+          `El Subsidio Unificado de Empleo (Ley 21.808) paga en el primer año el 10% de la renta bruta a la persona trabajadora y el 20% a la empresa, con un ingreso mínimo del subsidio de ${formatCLP(imm)} desde el 1 de enero de 2027 (Decreto Exento N.º 406, `,
+          { text: 'Diario Oficial del 31-12-2026', href: SUE_DECRETO_406_URL },
+          `). Los tramos son 1,25 IMM (${formatCLP(tramoA)}) y 2,25 IMM (${formatCLP(tope)}), con piso de ${formatCLP(piso)} para la persona trabajadora. `,
+          { text: 'Ley 21.808 en BCN', href: SUE_BCN_URL },
+          '.',
+        ]),
+        shortAnswers: [
+          {
+            question: '¿Quiénes pueden recibir el SUE 2027?',
+            answer:
+              'Personas trabajadoras dependientes del sector privado que pertenezcan a un grupo prioritario (jóvenes de 18 a 24 años, mujeres de 25 a 54, personas desde 55 o personas con discapacidad inscritas en el RND), acrediten 6 meses de desempleo continuos u 8 discontinuos en los 18 meses anteriores y, durante el primer año, estén en el 40% más vulnerable del RSH (no se exige a personas con discapacidad).',
+            sources: fuentesSue,
+          },
+          {
+            question: '¿Cuánto paga y hasta qué sueldo?',
+            answer: `Hasta 1,25 IMM (${formatCLP(tramoA)}) la persona recibe 10% de la renta con tope de ${formatCLP(maxTrabajador)} y la empresa 20%. Entre 1,25 y 2,25 IMM (${formatCLP(tope)}) el aporte baja gradualmente y el del trabajador nunca es inferior a ${formatCLP(piso)}. Sobre 2,25 IMM no hay aporte ese mes. El pago mensual al trabajador es provisional del 90% y se reliquida en agosto del año siguiente.`,
+            sources: fuentesSue,
+          },
+        ],
+        topTable: {
+          id: 'tramos-sue-2027',
+          title: 'Tramos del SUE 2027 con el IMM del subsidio de ' + formatCLP(imm),
+          caption:
+            'Valores fijados por el Decreto Exento N.º 406 (D.O. 31-12-2026), aplicables solo a postulaciones desde el 1 de enero de 2027; no modifican beneficios ya otorgados.',
+          headers: ['Tramo de renta bruta', 'Aporte trabajador', 'Aporte empresa'],
+          rows: [
+            [
+              `Hasta ${formatCLP(tramoA)} (1,25 IMM)`,
+              `10% de la renta, máximo ${formatCLP(maxTrabajador)}`,
+              '20% de la renta',
+            ],
+            [
+              `Sobre ${formatCLP(tramoA)} y hasta ${formatCLP(tope)} (2,25 IMM)`,
+              `${formatCLP(maxTrabajador)} menos 10% del exceso sobre ${formatCLP(tramoA)}; piso ${formatCLP(piso)}`,
+              `${formatCLP(Math.round(tramoA * SUE.pvEmpresa / 100))} menos 25% del exceso sobre ${formatCLP(tramoA)}`,
+            ],
+            [
+              `Sobre ${formatCLP(tope)}`,
+              'Sin aporte ese mes',
+              'Sin aporte ese mes',
+            ],
+          ],
+          reviewNote:
+            'Tramos calculados con calculateSubsidioUnificadoEmpleo y el IMM del subsidio de $554.392 (Decreto Exento N.º 406). Revisión: 1 de enero de 2027.',
+          sources: fuentesSue,
+        },
+        example: {
+          title: 'Ejemplos de aporte mensual SUE 2027 en pesos',
+          caption:
+            'Supuestos: vínculo dependiente, grupo prioritario, desempleo previo y RSH 40% cumplidos. El pago mensual al trabajador es provisional al 90% y se reliquida anualmente.',
+          headers: ['Renta bruta mensual', 'Aporte trabajador', 'Aporte empresa', 'Pago provisional 90%'],
+          rows,
+          reviewNote:
+            'Montos calculados con calculateSubsidioUnificadoEmpleo (IMM $554.392, PV primer año 10%/20%, piso 2,5%). Revisión: 1 de enero de 2027.',
+          sources: fuentesSue,
         },
       };
     }

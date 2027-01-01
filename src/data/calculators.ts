@@ -2611,13 +2611,18 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'costo-empleado-pyme',
     name: 'Costo Total Empleado PYME',
     description:
-      'Estima el costo mensual según contrato y período 2026, sin duplicar SIS ni descuentos del trabajador.',
+      'Estima el costo mensual según contrato y período 2026–2027, sin duplicar SIS ni descuentos del trabajador: 3,5% desde agosto 2026 y 4,25% desde agosto 2027.',
     slug: 'calculadora-costo-empleado-pyme',
     category: 'empresas',
     featured: true,
     phase: 1,
-    lastReviewed: '2026-12-30',
+    lastReviewed: '2027-01-01',
     sources: [
+      {
+        name: 'ChileAtiende — Aportes del empleador al sistema de pensiones (ficha 130987)',
+        url: 'https://www.chileatiende.gob.cl/fichas/130987-aportes-del-empleador-al-sistema-de-pensiones',
+        note: 'Ley 21.735: 3,5% desde remuneraciones de agosto 2026; 4,25% desde agosto 2027; 5% desde agosto 2028',
+      },
       {
         name: 'Superintendencia de Pensiones — aporte empleador',
         url: 'https://www.spensiones.cl/portal/institucional/594/w3-propertyvalue-10906.html',
@@ -2701,6 +2706,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           { value: 'hasta_julio_2026', label: 'Agosto 2025–junio 2026: 1% + SIS 1,62%' },
           { value: 'julio_2026', label: 'Julio 2026: 1% + SIS 2,00%' },
           { value: 'desde_agosto_2026', label: 'Desde agosto 2026: 3,5% total con SIS incluido' },
+          { value: 'desde_agosto_2027', label: 'Desde agosto 2027: 4,25% total con SIS incluido' },
         ],
         defaultValue: 'desde_agosto_2026',
       },
@@ -2714,7 +2720,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Qué aportes debe pagar el empleador?',
         answer:
-          'Hasta junio de 2026 la referencia es 1% de la reforma previsional más SIS de 1,62%; en julio, el SIS separado sube a 2,00%. Se agregan cesantía y mutual. Desde agosto, la cotización previsional total sube a 3,5% e incluye el financiamiento SIS: no se debe sumar SIS otra vez. El 7% de salud se descuenta al trabajador, no es aporte patronal adicional.',
+          'Hasta junio de 2026 la referencia es 1% de la reforma previsional más SIS de 1,62%; en julio, el SIS separado sube a 2,00%. Se agregan cesantía y mutual. Desde agosto de 2026 la cotización previsional total sube a 3,5% e incluye el financiamiento SIS (no se suma SIS otra vez); desde agosto de 2027 sube a 4,25% total con SIS incluido (Ley 21.735, ChileAtiende ficha 130987). El 7% de salud se descuenta al trabajador, no es aporte patronal adicional.',
       },
       {
         question: '¿Qué significa el factor costo?',
@@ -5540,14 +5546,14 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
   },
   {
     id: 'impuesto-segunda-categoria',
-    name: 'Impuesto Segunda Categoría 2026',
+    name: 'Impuesto Segunda Categoría 2027',
     description:
-      'Calcula tu impuesto de segunda categoría según sueldo mensual y tramo progresivo. Incluye los tramos del SII de 2026 y enero de 2027.',
+      'Calcula tu impuesto de segunda categoría 2027 según sueldo mensual y tramo progresivo. Incluye los tramos del SII vigentes y la UTM de enero de 2027 ($73.239).',
     slug: 'calculadora-impuesto-segunda-categoria',
     category: 'impuestos',
     featured: false,
     phase: 3,
-    lastReviewed: '2026-12-30',
+    lastReviewed: '2027-01-01',
     sources: [
       {
         name: 'SII — Impuesto Único 2026',
@@ -5569,7 +5575,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'impuesto segunda categoría',
       'retención impuesto',
       'tramos impuesto Chile',
-      'impuesto sueldo 2026',
+      'impuesto sueldo 2027',
     ],
     inputs: [
       {
@@ -5603,7 +5609,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       },
       {
         question: '¿Cuáles son los tramos del impuesto?',
-        answer: `Tramos mensuales de 2026 y enero de 2027: 0% hasta 13,5 UTM, 4% de 13,5 a 30 UTM, 8% de 30 a 50 UTM, 13,5% de 50 a 70 UTM, 23% de 70 a 90 UTM, 30,4% de 90 a 120 UTM, 35% de 120 a 310 UTM y 40% sobre 310 UTM. Con la UTM de enero de 2027 (${formatCLP(UTM_ENERO_2027)}), el tramo exento llega a ${formatCLP2(13.5 * UTM_ENERO_2027)} (SII).`,
+        answer: `Tramos mensuales vigentes en 2027 (mismos factores y rebajas en UTM que 2026): 0% hasta 13,5 UTM, 4% de 13,5 a 30 UTM, 8% de 30 a 50 UTM, 13,5% de 50 a 70 UTM, 23% de 70 a 90 UTM, 30,4% de 90 a 120 UTM, 35% de 120 a 310 UTM y 40% sobre 310 UTM. Con la UTM de enero de 2027 (${formatCLP(UTM_ENERO_2027)}), el tramo exento llega a ${formatCLP2(13.5 * UTM_ENERO_2027)} (SII).`,
       },
       {
         question: '¿Cómo se calcula el impuesto mensual?',
@@ -5626,13 +5632,18 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     id: 'ppm',
     name: 'PPM (Pagos Provisionales Mensuales)',
     description:
-      'Estima el PPM anual y su promedio mensual sobre ingresos brutos sin IVA, según actividad y tasas de referencia.',
+      'Estima el PPM anual y su promedio mensual sobre ingresos brutos sin IVA, según actividad y tasas de referencia, e incluye la rebaja transitoria del régimen 14 A para enero–marzo de 2027.',
     slug: 'calculadora-ppm',
     category: 'impuestos',
     featured: false,
     phase: 3,
-    lastReviewed: '2026-12-30',
+    lastReviewed: '2027-01-01',
     sources: [
+      {
+        name: 'BCN / Ley Chile — Ley 21.850',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1229250',
+        note: 'Art. séptimo transitorio: PPM 14 A con rebaja de 5,56% en enero–marzo 2027 y recálculo con IDPC 25,5% desde abril 2027',
+      },
       {
         name: 'SII — base imponible de PPM',
         url: 'https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_1908.htm',
@@ -5654,6 +5665,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       'pagos provisionales mensuales',
       'PPM independientes',
       'retención mensual Chile',
+      'PPM 14 A 2027',
     ],
     inputs: [
       {
@@ -5683,12 +5695,57 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         tooltip:
           'La estimación usa la tasa vigente del calendario de honorarios para profesionales; comercio 1%, transporte 0,3% y construcción 0,2% como referencias. Confirma tu tasa aplicable en el SII.',
       },
+      {
+        id: 'regimen',
+        label: 'Régimen de cálculo',
+        type: 'select',
+        required: true,
+        defaultValue: 'referencia',
+        options: [
+          { value: 'referencia', label: 'Tasas de referencia por actividad' },
+          { value: '14a_ene_mar_2027', label: 'Régimen 14 A · enero–marzo 2027 (rebaja 5,56%)' },
+          { value: '14a_desde_abril_2027', label: 'Régimen 14 A · desde abril 2027 (tasa F29)' },
+        ],
+        tooltip:
+          'Para contribuyentes del régimen 14 A, la Ley 21.850 rebaja 5,56% la tasa PPM de diciembre de 2026 en enero–marzo de 2027; desde abril de 2027 el SII recalcula la tasa con el IDPC de 25,5%.',
+      },
+      {
+        id: 'tasaDiciembre2026',
+        label: 'Tasa PPM de diciembre de 2026 (%)',
+        type: 'number',
+        unit: 'percent',
+        placeholder: '1',
+        required: false,
+        min: 0,
+        defaultValue: 1,
+        visibleWhen: { inputId: 'regimen', value: '14a_ene_mar_2027' },
+        tooltip:
+          'Tasa mensual que aparece en tu propuesta F29 de diciembre de 2026. El 1% es solo un ejemplo de comercio: reemplázala por tu tasa real.',
+      },
+      {
+        id: 'tasaRecalculadaF29',
+        label: 'Tasa PPM recalculada por el SII (%)',
+        type: 'number',
+        unit: 'percent',
+        placeholder: '1',
+        required: false,
+        min: 0,
+        defaultValue: 1,
+        visibleWhen: { inputId: 'regimen', value: '14a_desde_abril_2027' },
+        tooltip:
+          'Tasa que resulta del recálculo con el IDPC de 25,5% desde abril de 2027. Confírmala en tu propuesta del F29 antes de declarar.',
+      },
     ],
     faq: [
       {
         question: '¿Qué son los PPM?',
         answer:
           'Los Pagos Provisionales Mensuales (PPM) son anticipos del impuesto anual a la renta, declarados y pagados mediante Formulario 29. Esta calculadora estima el PPM anual sobre ingresos brutos sin IVA y muestra su promedio mensual, sin deducir gastos. Usa el calendario de honorarios vigente para profesionales y tasas de referencia de 1% para comercio, 0,3% para transporte y 0,2% para construcción. Verifica tu tasa aplicable en el SII.',
+      },
+      {
+        question: '¿Cómo cambia el PPM del régimen 14 A en 2027?',
+        answer:
+          'La Ley 21.850 (art. séptimo transitorio) rebaja 5,56% la tasa de PPM de diciembre de 2026 para los meses de enero a marzo de 2027 en el régimen 14 A. Desde abril de 2027 el SII recalcula la tasa con el Impuesto de Primera Categoría de 25,5%. La tasa definitiva siempre se verifica en tu propuesta F29 del SII. Puedes estimar el IDPC en la calculadora de Impuesto de Primera Categoría.',
       },
       {
         question: '¿Cómo se calcula el PPM?',
@@ -5709,6 +5766,239 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         question: '¿Qué pasa si no pago el PPM?',
         answer:
           'El no pago genera intereses y multas. Además, en la Operación Renta tendrás que pagar todo el impuesto de una vez sin los abonos mensuales. Puede haber sanciones por evasión.',
+      },
+    ],
+  },
+  {
+    id: 'impuesto-primera-categoria',
+    name: 'Impuesto de Primera Categoría 2027',
+    description:
+      'Calcula el Impuesto de Primera Categoría (IDPC) sobre la RLI o utilidad tributaria según régimen 14 A o Pro Pyme 14 D N.º 3 y año comercial 2026–2029, con el efecto de la rebaja transitoria de PPM.',
+    slug: 'calculadora-impuesto-primera-categoria',
+    category: 'impuestos',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2027-01-01',
+    sources: [
+      {
+        name: 'BCN / Ley Chile — Ley 21.850',
+        url: 'https://www.bcn.cl/leychile/navegar?idNorma=1229250',
+        note: 'Art. sexto transitorio: tasas IDPC 14 A 2026–2029; art. séptimo transitorio: rebaja de PPM 14 A (5,56 % ene–mar 2027; 5,88 % 2028; 4,17 % 2029)',
+      },
+      {
+        name: 'Diario Oficial — Ley 21.866 (24-12-2026)',
+        url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/24/44632-B/01/2924757.pdf',
+        note: 'Art. 87: modificaciones a la Ley 21.850; calendario de tasas y PPM',
+      },
+    ],
+    keywords: [
+      'impuesto primera categoría 2027',
+      'tasa IDPC 2027',
+      'PPM 14 A 2027',
+      'impuesto empresas Chile 2027',
+      'Pro Pyme 14 D N.º 3 tasa',
+      'calendario impuesto empresas 2026 2029',
+    ],
+    inputs: [
+      {
+        id: 'rli',
+        label: 'RLI o utilidad tributaria anual (CLP)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$50.000.000',
+        required: true,
+        min: 0,
+        tooltip:
+          'Renta líquida imponible (14 A) o utilidad tributaria según las reglas del régimen. No descuenta créditos ni PPM: estima el impuesto base.',
+      },
+      {
+        id: 'regimen',
+        label: 'Régimen tributario',
+        type: 'select',
+        required: true,
+        defaultValue: '14a',
+        options: [
+          { value: '14a', label: '14 A — Régimen General (semi integrado)' },
+          { value: '14d3', label: '14 D N.º 3 — Pro Pyme (transparente)' },
+        ],
+        tooltip:
+          'Tasas 14 A: 27 % (2026), 25,5 % (2027), 24 % (2028) y 23 % (desde 2029). Pro Pyme 14 D N.º 3: 12,5 % (2026–2027), 15 % (2028) y 23 % (desde 2029).',
+      },
+      {
+        id: 'anioComercial',
+        label: 'Año comercial',
+        type: 'select',
+        required: true,
+        defaultValue: '2027',
+        options: [
+          { value: '2026', label: 'Año comercial 2026 (se declara en abril de 2027)' },
+          { value: '2027', label: 'Año comercial 2027 (se declara en abril de 2028)' },
+          { value: '2028', label: 'Año comercial 2028 (se declara en abril de 2029)' },
+          { value: '2029', label: 'Año comercial 2029 (desde 2029)' },
+        ],
+      },
+      {
+        id: 'ppmDiciembreAnterior',
+        label: 'PPM mensual de diciembre del año anterior (opcional, CLP)',
+        type: 'number',
+        unit: 'CLP',
+        placeholder: '$1.000.000',
+        required: false,
+        min: 0,
+        tooltip:
+          'Solo régimen 14 A desde 2027: estima cuánto queda tu PPM de enero a marzo tras la rebaja transitoria de la Ley 21.850.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Qué tasa de Primera Categoría paga el régimen 14 A en 2027?',
+        answer:
+          'Las rentas del año comercial 2027 tributan al 25,5 % en el régimen general 14 A. El calendario de la Ley 21.850 fija 27 % para 2026, 25,5 % para 2027, 24 % para 2028 y 23 % desde el año comercial 2029. La Operación Renta de abril de 2027 todavía declara las rentas de 2026 al 27 %.',
+      },
+      {
+        question: '¿Qué tasa usa el Pro Pyme 14 D N.º 3?',
+        answer:
+          'El régimen Pro Pyme transparente del 14 D N.º 3 paga 12,5 % en los años comerciales 2026 y 2027, 15 % en 2028 y 23 % desde 2029, según la Ley 21.850 y la Ley 21.755.',
+      },
+      {
+        question: '¿Cómo baja el PPM en 2027?',
+        answer:
+          'Para contribuyentes del 14 A, la Ley 21.850 (art. séptimo transitorio) rebaja 5,56 % la tasa de PPM de diciembre de 2026 durante enero, febrero y marzo de 2027. Desde abril de 2027 la tasa se recalcula con el impuesto de 25,5 %. En 2028 la rebaja es 5,88 % (ene–mar) y en 2029, 4,17 %.',
+      },
+      {
+        question: '¿La Operación Renta de abril de 2027 usa la tasa de 25,5 %?',
+        answer:
+          'No. La Operación Renta de abril de 2027 declara el año comercial 2026: 27 % en 14 A y 12,5 % en 14 D N.º 3. La tasa de 25,5 % (14 A) rige para las rentas del año comercial 2027, que se declaran en abril de 2028.',
+      },
+      {
+        question: '¿Este resultado es el impuesto definitivo?',
+        answer:
+          'Es una estimación del IDPC sobre la RLI o utilidad tributaria ingresada. No descuenta PPM ya pagados, créditos, pérdidas de arrastre ni otras rebajas, y no reemplaza el cálculo del SII ni la declaración del Formulario 22.',
+      },
+    ],
+  },
+  {
+    id: 'densidad-oguc',
+    name: 'Densidad y Estacionamientos OGUC (D.S. 68)',
+    description:
+      'Estima viviendas y población máximas según la densidad del plan regulador y el coeficiente 2,8 o 1,4 de la OGUC (D.S. 68 de 2026), con la rebaja de estacionamientos de hasta 50 %.',
+    slug: 'calculadora-densidad-oguc',
+    category: 'vivienda',
+    featured: false,
+    phase: 2,
+    lastReviewed: '2027-01-01',
+    sources: [
+      {
+        name: 'Diario Oficial — D.S. N.º 68 de 2026 (MINVU)',
+        url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/02/44564-B/01/2882089.pdf',
+        note: 'Modifica OGUC: arts. 2.1.22 (densidad 2,8 / 1,4), 2.4.1 (rebaja hasta 50% de estacionamientos), 2.6.4 (conjunto armónico desde 2.500 m²) y transitorio (2 años, ≤20% superficie)',
+      },
+      {
+        name: 'BCN / Ley Chile — D.S. N.º 68 de 2026',
+        url: 'https://nuevo.leychile.cl/navegar?idNorma=1228860&idParte=10612518&idVersion=2026-10-02',
+        note: 'Texto de la modificación a la Ordenanza General de Urbanismo y Construcciones, vigente desde el 02-10-2026',
+      },
+    ],
+    keywords: [
+      'calculadora densidad OGUC',
+      'decreto 68 oguc',
+      'densidad 2,8 habitantes por vivienda',
+      'rebaja estacionamientos 50%',
+      'conjunto armónico 2.500 m²',
+      'densidad plan regulador viviendas por hectárea',
+    ],
+    inputs: [
+      {
+        id: 'superficieM2',
+        label: 'Superficie del predio (m²)',
+        type: 'number',
+        unit: 'm2',
+        placeholder: '1.000',
+        required: true,
+        min: 0,
+      },
+      {
+        id: 'densidadNorma',
+        label: 'Densidad máxima del PRC',
+        type: 'number',
+        placeholder: '100',
+        required: true,
+        min: 0,
+        tooltip:
+          'Valor de densidad que fija el plan regulador comunal. Si el instrumento la expresa en viviendas por hectárea, la OGUC la multiplica por 4 antes de aplicar el coeficiente.',
+      },
+      {
+        id: 'unidadDensidad',
+        label: 'Unidad de la densidad del PRC',
+        type: 'select',
+        required: true,
+        defaultValue: 'viv_ha',
+        options: [
+          { value: 'viv_ha', label: 'Viviendas por hectárea (viv/ha)' },
+          { value: 'hab_ha', label: 'Habitantes por hectárea (hab/ha)' },
+        ],
+      },
+      {
+        id: 'proximidad',
+        label: 'Condición de proximidad a transporte o vías',
+        type: 'select',
+        required: true,
+        defaultValue: 'ninguna',
+        options: [
+          { value: 'ninguna', label: 'Sin condición de proximidad (coeficiente 2,8)' },
+          {
+            value: 'transporte_600m',
+            label: 'A 600 m peatonales de estación de metro, tren o teleférico (coef. 1,4)',
+          },
+          {
+            value: 'via_expresa',
+            label: 'Franja de 200 m a cada costado del eje de vía expresa (coef. 1,4)',
+          },
+          {
+            value: 'via_troncal',
+            label: 'Franja de 100 m a cada costado del eje de vía troncal (coef. 1,4)',
+          },
+        ],
+        tooltip:
+          'La condición de 1,4 exige estar a no más de 600 m peatonales de estación existente o proyectada con contrato, o dentro de la franja de 200 m por costado en vía expresa (400 m totales) o 100 m por costado en troncal (200 m totales).',
+      },
+      {
+        id: 'estacionamientosPRC',
+        label: 'Estacionamientos exigidos por el PRC (opcional)',
+        type: 'number',
+        unit: 'count',
+        placeholder: '10',
+        required: false,
+        min: 0,
+        tooltip:
+          'Si hay condición de proximidad, la dotación exigida puede rebajarse hasta la mitad (50%); se excluyen los condominios de vivienda de interés público.',
+      },
+    ],
+    faq: [
+      {
+        question: '¿Qué cambió con el D.S. N.º 68 de 2026?',
+        answer:
+          'La OGUC pasó de un coeficiente general de 4 a 2,8 habitantes por vivienda y fijó un coeficiente de 1,4 para proyectos próximos a transporte o ciertas vías. También permite rebajar hasta 50 % la dotación de estacionamientos exigida por el PRC, amplía el conjunto armónico desde 2.500 m² y establece una transición de dos años para permisos previos con aumento de superficie edificada de hasta 20 %.',
+      },
+      {
+        question: '¿Cuándo se aplica el coeficiente de 1,4?',
+        answer:
+          'Cuando el proyecto se emplaza a no más de 600 metros de recorrido peatonal de una estación de metro, tren, teleférico o similar existente o proyectada con contrato de construcción o concesión adjudicado; dentro de una franja de 400 m totales (200 m a cada costado del eje) de una vía expresa; o dentro de una franja de 200 m totales (100 m a cada costado) de una vía troncal. Si no cumple, aplica 2,8.',
+      },
+      {
+        question: '¿Cómo se aplica si mi plan regulador fija viviendas por hectárea?',
+        answer:
+          'La OGUC ordena multiplicar la densidad del PRC por 4 para convertirla a habitantes por hectárea antes de aplicar el coeficiente. Luego, las viviendas máximas resultan de dividir esa densidad convertida por 2,8 o 1,4. Si el PRC ya la expresa en habitantes por hectárea, no se multiplica.',
+      },
+      {
+        question: '¿Puedo rebajar los estacionamientos?',
+        answer:
+          'Los proyectos de vivienda o de equipamiento clase servicio que cumplen alguna de las condiciones de proximidad del art. 2.1.22 pueden rebajar hasta la mitad la dotación exigida por el instrumento de planificación territorial (art. 2.4.1 OGUC). Se excluyen los condominios de vivienda de interés público, que deben cumplir el art. 60 de la Ley 21.442.',
+      },
+      {
+        question: '¿Este resultado autoriza mi proyecto?',
+        answer:
+          'No. Es una estimación referencial: la aplicación depende del plan regulador comunal, del certificado de informaciones previas y de la Dirección de Obras Municipales (DOM). No reemplaza el permiso de edificación ni la revisión técnica del proyecto.',
       },
     ],
   },
@@ -7837,19 +8127,24 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
   },
   {
     id: 'subsidio-unificado-empleo',
-    name: 'Calculadora Subsidio Unificado de Empleo',
+    name: 'Calculadora Subsidio Unificado de Empleo 2027',
     description:
-      'Estima el aporte mensual del Subsidio Unificado de Empleo (Ley 21.808) para trabajador y empresa, con los parámetros del primer año que fijó el Decreto 273 exento de Hacienda.',
+      'Estima el aporte mensual del Subsidio Unificado de Empleo (Ley 21.808) para trabajador y empresa con el IMM del subsidio reajustado a $554.392 desde el 1 de enero de 2027 (Decreto Exento N.º 406).',
     slug: 'calculadora-subsidio-unificado-empleo',
     category: 'beneficios',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-30',
+    lastReviewed: '2027-01-01',
     sources: [
       {
         name: 'Decreto 273 exento de Hacienda — Diario Oficial (01-10-2026)',
         url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf',
-        note: 'Parámetros del primer año: 40% del RSH, 20% para la empresa, 10% para la persona trabajadora e ingreso mínimo de $529.000',
+        note: 'Parámetros del primer año: 40% del RSH, 20% para la empresa, 10% para la persona trabajadora; IMM inicial de $529.000',
+      },
+      {
+        name: 'Decreto 406 exento de Hacienda — Diario Oficial (31-12-2026)',
+        url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/31/44637/01/2927933.pdf',
+        note: 'IMM del subsidio $554.392 desde el 01-01-2027 (+4,8%): 1,25 IMM $692.990; 2,25 IMM $1.247.382; piso trabajador $13.860. Rige para postulaciones desde esa fecha',
       },
       {
         name: 'Ley 21.808 — Diario Oficial (13-03-2026)',
@@ -7901,7 +8196,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         required: true,
         min: 0,
         tooltip:
-          'Sobre 2,25 IMM del subsidio ($1.190.250) no hay aporte ese mes. Entre 1,25 y 2,25 IMM el aporte baja gradualmente.',
+          'Sobre 2,25 IMM del subsidio ($1.247.382) no hay aporte ese mes. Entre 1,25 y 2,25 IMM el aporte baja gradualmente.',
       },
       {
         id: 'grupoPrioritario',
@@ -7937,14 +8232,14 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         tooltip: 'Se exige el primer año, pero no aplica a personas con discapacidad.',
       },
     ],
-    seoTitle: 'Subsidio Unificado de Empleo 2026: calcula el aporte mensual',
+    seoTitle: 'Subsidio Unificado de Empleo 2027: calcula el aporte mensual',
     seoDescription:
-      'Estima el aporte del Subsidio Unificado de Empleo (Ley 21.808) para trabajador y empresa según renta bruta y grupo prioritario.',
+      'Estima el aporte del Subsidio Unificado de Empleo (Ley 21.808) 2027 para trabajador y empresa con el IMM del subsidio de $554.392 y los tramos vigentes.',
     faq: [
       {
         question: '¿Los valores de esta estimación son definitivos?',
         answer:
-          'Los porcentajes sí: el Decreto 273 exento de Hacienda, publicado el 1 de octubre de 2026, fijó para el primer año 10% para la persona trabajadora y 20% para la empresa. El ingreso mínimo del subsidio, de $529.000, se reajusta por primera vez en enero de 2027, y con él suben los tramos en pesos. El monto que recibes lo determina el SENCE.',
+          'Los porcentajes sí: el Decreto 273 exento de Hacienda, publicado el 1 de octubre de 2026, fijó para el primer año 10% para la persona trabajadora y 20% para la empresa. El ingreso mínimo del subsidio subió 4,8% a $554.392 desde el 1 de enero de 2027 (Decreto Exento N.º 406, Diario Oficial del 31 de diciembre de 2026), solo para postulaciones desde esa fecha; no modifica beneficios ya otorgados. El monto que recibes lo determina el SENCE.',
       },
       {
         question: '¿Quiénes son los grupos prioritarios del subsidio?',
@@ -7964,7 +8259,7 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         question: '¿Hasta qué sueldo existe el aporte?',
         answer:
-          'Hasta 2,25 IMM del subsidio ($1.190.250 con el valor actual). Entre 1,25 y 2,25 IMM el aporte baja de forma gradual y el del trabajador nunca es inferior al 2,5% del IMM ($13.225). Sobre 2,25 IMM no hay aporte ese mes.',
+          'Hasta 2,25 IMM del subsidio ($1.247.382 desde el 1 de enero de 2027). Entre 1,25 IMM ($692.990) y 2,25 IMM el aporte baja de forma gradual y el del trabajador nunca es inferior al 2,5% del IMM ($13.860). Sobre 2,25 IMM no hay aporte ese mes.',
       },
     ],
   },
