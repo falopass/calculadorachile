@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { useLiveValues, type LiveValues } from '@/lib/hooks/useLiveValues';
-import { INGRESO_MINIMO } from '@/lib/values/constants';
+import { INGRESO_MINIMO, getAvisoIngresoMinimo2027 } from '@/lib/values/constants';
 import BasicCalculator from '@/components/home/BasicCalculator';
 
 /**
@@ -101,6 +101,11 @@ export default function OfficialValuesBlock({ initial }: { initial?: Partial<Liv
         <p className="mt-3 min-h-8 text-xs text-[var(--foreground-muted)] md:min-h-0">
           {sourceLabel} · Consulta: {updatedLabel}
         </p>
+        {getAvisoIngresoMinimo2027() && (
+          <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium leading-snug text-amber-950">
+            {getAvisoIngresoMinimo2027()}.
+          </p>
+        )}
 
         <div className="mt-8 grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(320px,390px)] lg:gap-10">
           <div className="max-w-2xl lg:pt-5">

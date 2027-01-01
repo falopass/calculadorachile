@@ -14,7 +14,8 @@ const ficha = {
     'Estima el ahorro en sala cuna por matrícula y mensualidad para hijos menores de dos años. Revisa el copago, el aporte del empleador y los plazos.',
   ogDescription: 'Simula el gasto en sala cuna con aportes hipotéticos, copago y suplemento solidario.',
   organismo: 'el Ministerio del Trabajo y Previsión Social y el IPS',
-  vigencia: 'Boletín 14.782-13 · Visto bueno del TC el 24 de diciembre de 2026 (lista para promulgarse)',
+  vigencia:
+    'Boletín 14.782-13 · Despachado el 25-11-2026 · TC conforme el 23-12-2026 · Pendiente de publicación en el Diario Oficial (al 01-01-2027)',
   fuentes: [
     {
       label: 'Senado · Despacho del 25 de noviembre',
@@ -52,7 +53,7 @@ const preguntas = [
   {
     question: '¿Cuántas trabajadoras exige la nueva ley de sala cuna?',
     answer:
-      'Ninguna: la reforma elimina definitivamente el requisito histórico de 20 o más trabajadoras para acceder al beneficio. El visto bueno del Tribunal Constitucional se otorgó el 24 de diciembre de 2026; resta su promulgación, publicación y reglamentación.',
+      'Ninguna: la reforma elimina definitivamente el requisito histórico de 20 o más trabajadoras para acceder al beneficio. El proyecto fue despachado por el Congreso el 25 de noviembre de 2026 y el Tribunal Constitucional lo declaró conforme el 23 de diciembre de 2026; al 1 de enero de 2027 está pendiente de promulgación y publicación en el Diario Oficial.',
   },
   {
     question: '¿Cuánto costaría un año de sala cuna en 2027?',
@@ -84,13 +85,20 @@ export default function SalaCunaPage() {
   return (
     <Pagina ficha={ficha}>
       <JsonLd data={[{ ...aplicacion, '@type': 'WebApplication' }, faqPageSchema(preguntas)]} />
-      <aside className="rounded-lg border-l-4 border-amber-600 bg-amber-50 p-4 text-amber-950">
-        <strong>Lista para promulgarse tras el visto bueno del TC (24 de diciembre de 2026).</strong>{' '}
-        El Senado aprobó los cambios el 25 de noviembre de 2026 y el Tribunal Constitucional
-        concluyó el control preventivo. Los plazos (gradualidad de 4 años, elimina el tope de 20
-        trabajadoras) se cuentan desde la publicación en el Diario Oficial. El cálculo no incluye
-        el tope de la Ley 21.866, publicada el 24 de diciembre: las salas cunas registradas no
-        podrán cobrar más que el aporte legal aumentado en 20%.
+      <aside
+        role="status"
+        className="rounded-lg border-l-4 border-amber-600 bg-amber-50 p-4 text-amber-950"
+      >
+        <strong>
+          Despachada el 25 de noviembre de 2026; Tribunal Constitucional conforme el 23 de diciembre
+          de 2026. Pendiente de promulgación y publicación en el Diario Oficial: al 1 de enero de
+          2027 no es ley vigente.
+        </strong>{' '}
+        Los plazos (gradualidad de 4 años, elimina el tope de 20 trabajadoras) se cuentan desde la
+        publicación en el Diario Oficial. Límite de cobro del artículo 80 de la Ley 21.866: las
+        salas cuna del Registro no pueden cobrar una matrícula o mensualidad superior al aporte
+        legal incrementado en 20% (no es un tope del 20% del copago). El cálculo de esta página no
+        incluye ese límite.
       </aside>
       <SalaCunaClient />
 

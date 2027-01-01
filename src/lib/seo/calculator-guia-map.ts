@@ -56,6 +56,7 @@ const EXPLICIT_MAP: Record<string, string> = {
   'calculadora-boleta-honorarios': 'iva-boleta-honorarios-chile',
   'calculadora-operacion-renta': 'preparacion-operacion-renta-2027-checklist',
   'calculadora-ppm': 'iva-boleta-honorarios-chile',
+  'calculadora-impuesto-primera-categoria': 'impuesto-primera-categoria-2027-calendario',
 
   // Vivienda (nueva guía pillar)
   'calculadora-credito-hipotecario': 'credito-hipotecario-chile',
@@ -78,6 +79,7 @@ const EXPLICIT_MAP: Record<string, string> = {
   // Empresas
   'calculadora-patente-comercial': 'empresas-pymes-chile',
   'calculadora-costo-empleado-pyme': 'como-pagar-cotizaciones-previred',
+  'calculadora-densidad-oguc': 'decreto-68-oguc-2027-densidad-estacionamientos',
 
   // Familia (nueva guía pillar)
   'calculadora-pension-alimenticia': 'familia-pension-alimenticia-chile',

@@ -229,6 +229,7 @@ const expectedEstado2027Paths = [
   '/bonos-2027/bono-marzo-2027',
   '/bonos-2027/pgu-2027',
   '/bonos-2027/bono-apoyo-ninez-2027',
+  '/bonos-2027/apoyo-contratacion-2027',
   '/reajuste-sector-publico-2027',
   '/cuentas-de-luz-enero-2027',
   '/sala-cuna-universal-2027',

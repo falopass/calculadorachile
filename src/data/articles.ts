@@ -3312,7 +3312,7 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
 <span class="callout__icon" aria-hidden="true">ℹ️</span>
 <div class="callout__body">
 <strong>No lo confundas con el subsidio al empleo</strong>
-<p>El Subsidio Unificado de Empleo usa su propio “ingreso mínimo del subsidio” de $529.000, que también se reajusta en enero de 2027, pero con otra regla. Te lo explicamos en la <a href="/blog/subsidio-unificado-empleo-ley-21808-octubre-2026">guía de la Ley 21.808</a>.</p>
+<p>El Subsidio Unificado de Empleo usa su propio “ingreso mínimo del subsidio”, distinto del sueldo mínimo legal: desde el 1 de enero de 2027 es $554.392 (Decreto Exento N.º 406, Diario Oficial del 31-12-2026), reajustado 4,8% desde $529.000. Te lo explicamos en la <a href="/blog/subsidio-unificado-empleo-ley-21808-octubre-2026">guía de la Ley 21.808</a>.</p>
 </div>
 </aside>
 
@@ -6166,21 +6166,21 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
     embedCalculatorId: 'subsidio-unificado-empleo',
     title: 'Ley 21.808: de qué se trata el Subsidio Unificado de Empleo y cómo postular',
     description:
-      'La Ley 21.808 crea el Subsidio Unificado de Empleo, vigente desde el 1 de octubre de 2026: quién puede recibirlo, cuánto paga, cómo postular en la Ventanilla Única Social y qué pasa con el BTM y el Subsidio al Empleo Joven.',
+      'La Ley 21.808 crea el Subsidio Unificado de Empleo, vigente desde el 1 de octubre de 2026: quién puede recibirlo, cuánto paga con el IMM de $554.392 desde 2027, cómo postular en la Ventanilla Única Social y qué pasa con el BTM y el Subsidio al Empleo Joven.',
     date: '2026-09-26',
-    updatedAt: '2026-10-20',
+    updatedAt: '2027-01-01',
     category: 'laboral',
     readingTime: 6,
     seoTitle: 'Ley 21.808: de qué se trata y cómo postular',
     seoDescription:
-      'Ley 21.808: Subsidio Unificado de Empleo vigente desde el 01-10-2026. Quién accede, cuánto paga, cómo postular y por qué no se acogen postulaciones al BTM.',
+      'Ley 21.808: Subsidio Unificado de Empleo vigente desde el 01-10-2026. Montos 2027 ($554.392), quién accede, cómo postular y qué pasa con el BTM.',
     keywords: [
       'subsidio unificado de empleo',
       'ley 21808',
-      'sue subsidio empleo 2026',
+      'sue subsidio empleo 2027',
       'bono trabajo mujer sue',
       'subsidio empleo joven transición',
-      'aporte estatal contratación 2026',
+      'aporte estatal contratación 2027',
     ],
     relatedCalculators: ['calculadora-subsidio-unificado-empleo'],
     faq: [
@@ -6203,17 +6203,17 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
       {
         question: '¿Cuál es el tope de sueldo para recibir el subsidio?',
         answer:
-          'La renta bruta mensual del trabajo debe ser de hasta $1.190.250 (2,25 veces el ingreso mínimo del subsidio, de $529.000). Si un mes la supera, ese mes no hay pago, pero cuenta en la duración del beneficio.',
+          'La renta bruta mensual del trabajo debe ser de hasta $1.247.382 (2,25 veces el ingreso mínimo del subsidio, de $554.392 desde el 1 de enero de 2027). Si un mes la supera, ese mes no hay pago, pero cuenta en la duración del beneficio.',
       },
       {
         question: '¿Ya se publicó el decreto de la Ley 21.808?',
         answer:
-          'Sí. El reglamento (Decreto 75 del Ministerio del Trabajo) se publicó el 30 de septiembre de 2026 y el decreto de parámetros del primer año (Decreto 273 exento de Hacienda) el 1 de octubre de 2026. Fija el 40% del Registro Social de Hogares, un aporte del 20% para la empresa y del 10% para la persona trabajadora, y un ingreso mínimo del subsidio de $529.000.',
+          'Sí. El reglamento (Decreto 75 del Ministerio del Trabajo) se publicó el 30 de septiembre de 2026 y el decreto de parámetros del primer año (Decreto 273 exento de Hacienda) el 1 de octubre de 2026: 40% del Registro Social de Hogares, 20% para la empresa y 10% para la persona trabajadora. Además, el Decreto Exento N.º 406 de Hacienda (Diario Oficial del 31 de diciembre de 2026) reajustó en 4,8% el ingreso mínimo del subsidio a $554.392 desde el 1 de enero de 2027, solo para postulaciones desde esa fecha.',
       },
       {
         question: '¿Cuánto recibe la persona trabajadora?',
         answer:
-          'El primer año, el 10% de su renta bruta, con un máximo de $52.900 al mes. Sobre $661.250 el aporte baja gradualmente, pero nunca podrá ser inferior al 2,5% del ingreso mínimo del subsidio ($13.225). Cada pago mensual es provisional por el 90% y el resto se paga en la reliquidación de agosto del año siguiente.',
+          'El primer año, el 10% de su renta bruta, con un máximo de $55.439 al mes con el IMM del subsidio de $554.392. Sobre $692.990 el aporte baja gradualmente, pero nunca podrá ser inferior al 2,5% del ingreso mínimo del subsidio ($13.860). Cada pago mensual es provisional por el 90% y el resto se paga en la reliquidación de agosto del año siguiente.',
       },
       {
         question: '¿Qué pasa si ya recibía el BTM o el SEJ?',
@@ -6236,6 +6236,10 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
         url: 'https://www.bcn.cl/leychile/navegar?idNorma=1222281',
       },
       {
+        label: 'Diario Oficial — Decreto 406 exento de Hacienda (31-12-2026)',
+        url: 'https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/31/44637/01/2927933.pdf',
+      },
+      {
         label: 'SENCE — Bono al Trabajo de la Mujer',
         url: 'https://sence.gob.cl/personas/bono-al-trabajo-de-la-mujer',
       },
@@ -6244,7 +6248,7 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
         url: 'https://sence.gob.cl/personas/subsidio-al-empleo-joven',
       },
     ],
-    content: `<p class="article-lead">La <strong>Ley 21.808</strong> crea el <strong>Subsidio Unificado de Empleo (SUE)</strong>: un aporte mensual del Estado, administrado por el SENCE, para personas trabajadoras de cuatro grupos (jóvenes de 18 a 24 años, mujeres de 25 a 54 años, personas desde los 55 años y personas con discapacidad inscritas en el Registro Nacional de la Discapacidad) y para las empresas que las contratan. Rige desde el <strong>1 de octubre de 2026</strong>, reemplaza al Subsidio al Empleo Joven, al Bono al Trabajo de la Mujer y al Subsidio Previsional a los Trabajadores Jóvenes, y se postula en la <strong>Ventanilla Única Social</strong>. El primer año paga el <strong>10% de la remuneración bruta a la persona trabajadora (hasta $52.900 al mes)</strong> y el <strong>20% a la empresa</strong> (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">Ley 21.808</a>; <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf" target="_blank" rel="noopener">Decreto 273 exento</a>).</p>
+    content: `<p class="article-lead">La <strong>Ley 21.808</strong> crea el <strong>Subsidio Unificado de Empleo (SUE)</strong>: un aporte mensual del Estado, administrado por el SENCE, para personas trabajadoras de cuatro grupos (jóvenes de 18 a 24 años, mujeres de 25 a 54 años, personas desde los 55 años y personas con discapacidad inscritas en el Registro Nacional de la Discapacidad) y para las empresas que las contratan. Rige desde el <strong>1 de octubre de 2026</strong>, reemplaza al Subsidio al Empleo Joven, al Bono al Trabajo de la Mujer y al Subsidio Previsional a los Trabajadores Jóvenes, y se postula en la <strong>Ventanilla Única Social</strong>. El primer año paga el <strong>10% de la remuneración bruta a la persona trabajadora (hasta $55.439 al mes con el IMM del subsidio de $554.392 vigente desde el 1 de enero de 2027)</strong> y el <strong>20% a la empresa</strong> (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">Ley 21.808</a>; <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf" target="_blank" rel="noopener">Decreto 273 exento</a>; <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/31/44637/01/2927933.pdf" target="_blank" rel="noopener">Decreto 406 exento</a>).</p>
 
 <aside class="callout callout--warning">
 <span class="callout__icon" aria-hidden="true">⚠️</span>
@@ -6257,8 +6261,8 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
 <aside class="callout callout--info">
 <span class="callout__icon" aria-hidden="true">ℹ️</span>
 <div class="callout__body">
-<strong>Actualizado: el decreto y el reglamento ya están publicados</strong>
-<p>El reglamento de la ley (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/09/30/44562/01/2880088.pdf" target="_blank" rel="noopener">Decreto 75 del Ministerio del Trabajo</a>) se publicó en el Diario Oficial el 30 de septiembre de 2026, y el decreto que fija los parámetros del primer año (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf" target="_blank" rel="noopener">Decreto 273 exento de Hacienda</a>) el 1 de octubre de 2026. Los montos de esta guía son los vigentes.</p>
+<strong>Actualizado: decretos publicados y reajuste 2027 vigente</strong>
+<p>El reglamento de la ley (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/09/30/44562/01/2880088.pdf" target="_blank" rel="noopener">Decreto 75 del Ministerio del Trabajo</a>) se publicó en el Diario Oficial el 30 de septiembre de 2026, y el decreto que fija los parámetros del primer año (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf" target="_blank" rel="noopener">Decreto 273 exento de Hacienda</a>) el 1 de octubre de 2026. El <strong>Decreto Exento N.º 406 de Hacienda</strong> (Diario Oficial del 31 de diciembre de 2026) reajustó en 4,8% el ingreso mínimo del subsidio, de $529.000 a <strong>$554.392</strong>, desde el 1 de enero de 2027 y solo para postulaciones desde esa fecha. Los montos de esta guía ya usan el valor 2027; los beneficios otorgados con anterioridad mantienen sus condiciones.</p>
 </div>
 </aside>
 
@@ -6286,7 +6290,7 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
 <li>personas desde los 55 años;</li>
 <li>personas con discapacidad inscritas en el Registro Nacional de la Discapacidad, desde los 18 años.</li>
 </ul></li>
-<li><strong>Renta bruta del trabajo de hasta 2,25 ingresos mínimos del subsidio</strong>, es decir, <strong>$1.190.250</strong> al mes.</li>
+<li><strong>Renta bruta del trabajo de hasta 2,25 ingresos mínimos del subsidio</strong>, es decir, <strong>$1.247.382</strong> al mes con el IMM vigente desde el 1 de enero de 2027.</li>
 <li><strong>Desempleo previo:</strong> al menos 6 meses de desempleo continuos u 8 discontinuos <strong>en los 18 meses anteriores a la postulación</strong>. El SENCE lo revisa con los datos del Seguro de Cesantía (AFC) y, si no bastan, con cotizaciones o registros laborales.</li>
 <li><strong>Registro Social de Hogares:</strong> durante el primer año, pertenecer al <strong>40% más vulnerable</strong> al momento de postular. Este requisito no se exige a personas con discapacidad (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf" target="_blank" rel="noopener">Decreto 273 exento</a>).</li>
 </ol>
@@ -6294,29 +6298,36 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
 <p>La empresa debe tributar en primera categoría, estar al día en cotizaciones y obligaciones laborales y no tener ciertas condenas en los últimos dos años. No puede postular por una persona con la que tuvo relación laboral en los 12 meses anteriores al nuevo contrato.</p>
 
 <h2>Cuánto paga el primer año</h2>
-<p>El cálculo usa el <strong>ingreso mínimo mensual del subsidio, de $529.000</strong>, que es distinto del sueldo mínimo legal. En el primer año el porcentaje es 10% para la persona trabajadora y 20% para la empresa (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf" target="_blank" rel="noopener">Decreto 273 exento</a>).</p>
+<p>El cálculo usa el <strong>ingreso mínimo mensual del subsidio, de $554.392 desde el 1 de enero de 2027</strong> (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/31/44637/01/2927933.pdf" target="_blank" rel="noopener">Decreto Exento N.º 406 de Hacienda</a>), que es distinto del sueldo mínimo legal. En el primer año el porcentaje es 10% para la persona trabajadora y 20% para la empresa (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf" target="_blank" rel="noopener">Decreto 273 exento</a>). El reajuste rige para postulaciones desde el 1 de enero de 2027 y no altera los beneficios ya otorgados.</p>
 <table>
 <thead>
 <tr><th>Renta bruta mensual</th><th>Aporte a la persona trabajadora</th><th>Aporte a la empresa</th></tr>
 </thead>
 <tbody>
-<tr><td>Hasta $661.250 (1,25 ingresos mínimos del subsidio)</td><td>10% de la renta, con un máximo de $52.900</td><td>20% de la renta</td></tr>
-<tr><td>Sobre $661.250 y hasta $1.190.250 (2,25 ingresos mínimos)</td><td>$52.900 menos el 10% de lo que la renta supere $661.250</td><td>$132.250 menos el 25% de lo que la renta supere $661.250</td></tr>
-<tr><td>Sobre $1.190.250</td><td>Sin aporte ese mes</td><td>Sin aporte ese mes</td></tr>
+<tr><td>Hasta $692.990 (1,25 ingresos mínimos del subsidio)</td><td>10% de la renta, con un máximo de $55.439</td><td>20% de la renta</td></tr>
+<tr><td>Sobre $692.990 y hasta $1.247.382 (2,25 ingresos mínimos)</td><td>$55.439 menos el 10% de lo que la renta supere $692.990</td><td>$138.598 menos el 25% de lo que la renta supere $692.990</td></tr>
+<tr><td>Sobre $1.247.382</td><td>Sin aporte ese mes</td><td>Sin aporte ese mes</td></tr>
 </tbody>
 </table>
-<p>El aporte a la persona trabajadora <strong>nunca podrá ser inferior al 2,5% del ingreso mínimo del subsidio, es decir, $13.225</strong>, cualquiera sea su renta, también si es baja. Entre $529.000 y $661.250 el aporte se mantiene en el máximo de $52.900.</p>
-<p><strong>Ejemplos</strong>, calculados con los tramos de la <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">Ley 21.808</a> y los parámetros del <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf" target="_blank" rel="noopener">Decreto 273 exento</a>:</p>
+<p>El aporte a la persona trabajadora <strong>nunca podrá ser inferior al 2,5% del ingreso mínimo del subsidio, es decir, $13.860</strong>, cualquiera sea su renta, también si es baja. Entre $554.392 y $692.990 el aporte se mantiene en el máximo de $55.439.</p>
+<p><strong>Ejemplos</strong>, calculados con los tramos de la <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">Ley 21.808</a> y los parámetros del <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/10/01/44563/01/2881073.pdf" target="_blank" rel="noopener">Decreto 273 exento</a>, con el IMM actualizado por el Decreto 406:</p>
 <ul>
 <li>Renta bruta $500.000 → trabajador $50.000 / empresa $100.000 al mes.</li>
-<li>Renta bruta $600.000 → trabajador $52.900 / empresa $120.000.</li>
-<li>Renta bruta $900.000 → trabajador $29.025 / empresa $72.563.</li>
-<li>Renta bruta $1.150.000 → trabajador $13.225 (rige el mínimo) / empresa $10.063. El aporte a la empresa no tiene un mínimo: baja hasta llegar a $0 en $1.190.250.</li>
-<li>Renta bruta $1.200.000 → sin aporte ese mes, porque supera $1.190.250.</li>
+<li>Renta bruta $600.000 → trabajador $55.439 / empresa $120.000.</li>
+<li>Renta bruta $900.000 → trabajador $34.738 / empresa $86.846.</li>
+<li>Renta bruta $1.150.000 → trabajador $13.860 (rige el mínimo) / empresa $24.346. El aporte a la empresa no tiene un mínimo: baja hasta llegar a $0 en $1.247.382.</li>
+<li>Renta bruta $1.300.000 → sin aporte ese mes, porque supera $1.247.382.</li>
 </ul>
-<p><strong>Cómo se paga a la persona trabajadora.</strong> Si es dependiente, recibe pagos mensuales por transferencia que son <strong>provisionales y equivalen al 90%</strong> del monto. El 10% restante se paga en la <strong>reliquidación de agosto del año siguiente</strong>, que también puede generar reintegros si se pagó de más (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/09/30/44562/01/2880088.pdf" target="_blank" rel="noopener">Reglamento, Decreto 75</a>). Por ejemplo, con un aporte de $52.900, el pago mensual provisional es de $47.610 ($52.900 × 90%). Las personas <strong>independientes reciben un pago anual único en agosto, después de terminar el subsidio</strong> (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">Ley 21.808, art. 20</a>). Si una persona dependiente empieza a tener rentas de honorarios, se suspende su pago mensual y el resto del subsidio se le paga en forma anual.</p>
+<aside class="callout callout--info">
+<span class="callout__icon" aria-hidden="true">ℹ️</span>
+<div class="callout__body">
+<strong>Valores históricos de 2026</strong>
+<p>Entre el 1 de octubre y el 31 de diciembre de 2026 el IMM del subsidio fue $529.000 (1,25 IMM $661.250; 2,25 IMM $1.190.250; piso $13.225). Esos valores se mantienen para los beneficios otorgados o postulados antes del 1 de enero de 2027, conforme al artículo 8 de la Ley 21.808 y al Decreto 406.</p>
+</div>
+</aside>
+<p><strong>Cómo se paga a la persona trabajadora.</strong> Si es dependiente, recibe pagos mensuales por transferencia que son <strong>provisionales y equivalen al 90%</strong> del monto. El 10% restante se paga en la <strong>reliquidación de agosto del año siguiente</strong>, que también puede generar reintegros si se pagó de más (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/09/30/44562/01/2880088.pdf" target="_blank" rel="noopener">Reglamento, Decreto 75</a>). Por ejemplo, con un aporte de $55.439, el pago mensual provisional es de $49.895 ($55.439 × 90%, redondeado). Las personas <strong>independientes reciben un pago anual único en agosto, después de terminar el subsidio</strong> (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">Ley 21.808, art. 20</a>). Si una persona dependiente empieza a tener rentas de honorarios, se suspende su pago mensual y el resto del subsidio se le paga en forma anual.</p>
 <p>El subsidio <strong>no es renta para efectos tributarios ni remuneración</strong>, es inembargable y no puede estar sujeto a descuento alguno (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">Ley 21.808, art. 22</a>). Por eso no se suma al sueldo bruto ni al líquido.</p>
-<p>Si en un mes la renta supera $1.190.250, ese mes no hay pago, pero cuenta para la duración total del beneficio.</p>
+<p>Si en un mes la renta supera $1.247.382, ese mes no hay pago, pero cuenta para la duración total del beneficio.</p>
 <p>Puedes estimar tu caso en la <a href="/calculadoras/calculadora-subsidio-unificado-empleo">calculadora del Subsidio Unificado de Empleo</a>.</p>
 
 <h2>Cómo postular, paso a paso</h2>
@@ -6339,11 +6350,11 @@ ${SUELDO_MINIMO_RESPUESTA_DIRECTA}
 </ul>
 
 <h2>Qué cambia en enero de 2027</h2>
-<p>El ingreso mínimo del subsidio ($529.000) se reajusta por primera vez en <strong>enero de 2027</strong> según el IPC, y un decreto fijará el nuevo valor (<a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">Ley 21.808, art. 8 y art. segundo transitorio</a>). Con eso cambiarán los tramos y los montos del subsidio. Los actualizaremos cuando se publique el decreto. Este valor es distinto del <a href="/blog/sueldo-minimo-2026-calcular-liquido">sueldo mínimo legal de $553.553</a>, que tiene su propio reajuste en enero.</p>
+<p>El ingreso mínimo del subsidio se reajustó en <strong>4,8%</strong> desde el 1 de enero de 2027: pasó de $529.000 a <strong>$554.392</strong> por el <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/12/31/44637/01/2927933.pdf" target="_blank" rel="noopener">Decreto Exento N.º 406 de Hacienda (Diario Oficial del 31 de diciembre de 2026)</a>, en aplicación del <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">art. 8 de la Ley 21.808</a>. Con él suben los tramos y montos: 1,25 IMM = $692.990; 2,25 IMM = $1.247.382; tope del Tramo A = $554.392; piso del trabajador = $13.860. El decreto rige <strong>solo para postulaciones desde el 1 de enero de 2027</strong> y no modifica las condiciones de beneficios otorgados con anterioridad. Los porcentajes de aporte (10% trabajador / 20% empresa en el primer año) no cambian. Este valor es distinto del <a href="/blog/sueldo-minimo-2026-calcular-liquido">sueldo mínimo legal de $553.553</a>, que tiene su propio reajuste en enero.</p>
 
 <p>El subsidio parte cuando consigues un empleo en el sector privado después de un período sin trabajo. Si estás en esa búsqueda, en CVListo hay <a href="${cvlistoInline('ejemplos-cv', 'default')}" target="_blank" rel="noopener noreferrer">ejemplos de CV por cargo</a> con lo que suelen pedir los avisos chilenos.</p>
 <h2>Fuentes consultadas</h2>
-<p>Contenido verificado el 20 de octubre de 2026 con:</p>
+<p>Contenido actualizado el 1 de enero de 2027 (verificado originalmente el 20 de octubre de 2026) con:</p>
 <ul>
 <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/03/13/44399/01/2782286.pdf" target="_blank" rel="noopener">Ley 21.808, Diario Oficial del 13-03-2026</a> y <a href="https://www.bcn.cl/leychile/navegar?idNorma=1222281" target="_blank" rel="noopener">Ley Chile (BCN)</a>.</li>
 <li><a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/09/30/44562/01/2880088.pdf" target="_blank" rel="noopener">Decreto 75 del Ministerio del Trabajo, reglamento de la ley, Diario Oficial del 30-09-2026</a>.</li>

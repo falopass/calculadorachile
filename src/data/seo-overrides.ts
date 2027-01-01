@@ -294,7 +294,15 @@ export const seoOverrides: Record<
 
   'calculadora-ppm': {
     seoTitle: 'Calculadora PPM Chile 2027: tasas y cálculo F29 SII',
-    seoDescription: 'Calcula tus Pagos Provisionales Mensuales (PPM) en Chile 2027 según tu régimen tributario y ventas netas mensuales para declarar en el F29 SII.',
+    seoDescription: 'Calcula tu PPM 2027 según régimen (incluye rebaja 14 A ene–mar) y ventas netas sin IVA para declarar en el F29 del SII.',
+  },
+  'calculadora-impuesto-primera-categoria': {
+    seoTitle: 'Impuesto Primera Categoría 2027: calcula tu IDPC', // 52
+    seoDescription: 'Calcula el IDPC 2027 sobre tu RLI o utilidad: tasa 14 A de 25,5 % o Pro Pyme 14 D N.º 3 de 12,5 %, calendario 2026–2029 y efecto PPM.',
+  },
+  'calculadora-densidad-oguc': {
+    seoTitle: 'Densidad OGUC 2027: viviendas y estacionamientos', // 52
+    seoDescription: 'Estima viviendas y población según densidad del PRC y coeficiente OGUC 2,8 o 1,4 (D.S. 68), con rebaja de estacionamientos de hasta 50 %.',
   },
 
   // --- EMPRESAS Y PYMES ---
@@ -1218,6 +1226,14 @@ export const seoOverrides: Record<
   'vacaciones-proporcionales-guia': {
     seoTitle: 'Guía de vacaciones proporcionales en Chile 2027 (DT)',
     seoDescription: 'Aprende cómo se acumulan y pagan tus vacaciones proporcionales al terminar un contrato en Chile en 2027 según Dictámenes de la Dirección del Trabajo.',
+  },
+  'impuesto-primera-categoria-2027-calendario': {
+    seoTitle: 'Impuesto Primera Categoría 2027: tasas y calendario', // 51
+    seoDescription: 'Tasas del IDPC 2027–2029: 14 A de 27 % a 23 % y Pro Pyme 14 D N.º 3 de 12,5 % a 23 %, rebaja PPM y qué año declara cada Operación Renta.',
+  },
+  'decreto-68-oguc-2027-densidad-estacionamientos': {
+    seoTitle: 'D.S. 68 OGUC: densidad y estacionamientos 2027', // 49
+    seoDescription: 'Qué cambia el D.S. 68 de 2026: densidad 2,8 y 1,4 hab/vivienda, rebaja de estacionamientos hasta 50 %, conjunto armónico desde 2.500 m² y transición.',
   },
 
 };

@@ -1,9 +1,10 @@
 // ============================================
 // Tests de Subsidio Unificado de Empleo (Ley 21.808)
 // ----------------------------------------------
-// Golden con IMM del subsidio $529.000 (art. 4 N°3), PV primer
-// año 10% trabajador / 20% empresa, tramos 1,25 y 2,25 IMM, piso
-// trabajador 2,5% IMM ($13.225). Vigente desde 01-10-2026.
+// Golden con IMM del subsidio $554.392 (Decreto Exento N.º 406,
+// DO 31-12-2026), PV primer año 10% trabajador / 20% empresa,
+// tramos 1,25 IMM ($692.990) y 2,25 IMM ($1.247.382), piso
+// trabajador 2,5% IMM ($13.860). Postulaciones desde 01-01-2027.
 // ============================================
 
 import { describe, it, expect } from 'vitest';
@@ -29,38 +30,58 @@ describe('calculateSubsidioUnificadoEmpleo — montos', () => {
     expect(r.aporteEmpresa).toBe(100000);
   });
 
-  it('RB $600.000 → trabajador $52.900 (tope 1 IMM) / empresa $120.000', () => {
+  it('RB $600.000 → trabajador $55.439 (tope 1 IMM) / empresa $120.000', () => {
     const r = calculateSubsidioUnificadoEmpleo({
       ...baseInput,
       rentaBruta: 600000,
     });
-    expect(r.aporteTrabajador).toBe(52900);
+    expect(r.aporteTrabajador).toBe(55439);
     expect(r.aporteEmpresa).toBe(120000);
   });
 
-  it('RB $900.000 (tramo decreciente) → trabajador $29.025 / empresa $72.563', () => {
+  it('RB $900.000 (tramo decreciente) → trabajador $34.738 / empresa $86.846', () => {
     const r = calculateSubsidioUnificadoEmpleo({
       ...baseInput,
       rentaBruta: 900000,
     });
-    expect(r.aporteTrabajador).toBe(29025);
-    expect(r.aporteEmpresa).toBe(72563);
+    expect(r.aporteTrabajador).toBe(34738);
+    expect(r.aporteEmpresa).toBe(86846);
   });
 
-  it('RB $1.150.000 → piso trabajador $13.225 / empresa $10.063', () => {
+  it('RB $1.150.000 → piso trabajador $13.860 / empresa $24.346', () => {
     const r = calculateSubsidioUnificadoEmpleo({
       ...baseInput,
       rentaBruta: 1150000,
     });
-    // fórmula da 4.025, el piso lo sube a 13.225
-    expect(r.aporteTrabajador).toBe(13225);
-    expect(r.aporteEmpresa).toBe(10063);
+    // fórmula da 9.738, el piso lo sube a 13.860
+    expect(r.aporteTrabajador).toBe(13860);
+    expect(r.aporteEmpresa).toBe(24346);
   });
 
-  it('RB $1.200.000 (> 2,25 IMM en la postulación) → no califica', () => {
+  it('RB $1.200.000 sigue dentro del tope 2,25 IMM → piso trabajador $13.860', () => {
     const r = calculateSubsidioUnificadoEmpleo({
       ...baseInput,
       rentaBruta: 1200000,
+    });
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(r.aporteTrabajador).toBe(13860);
+    expect(r.aporteEmpresa).toBe(11846);
+  });
+
+  it('RB $1.247.382 (tope 2,25 IMM) → trabajador $13.860 / empresa $0', () => {
+    const r = calculateSubsidioUnificadoEmpleo({
+      ...baseInput,
+      rentaBruta: 1247382,
+    });
+    expect(r.cumpleRequisitos).toBe(true);
+    expect(r.aporteTrabajador).toBe(13860);
+    expect(r.aporteEmpresa).toBe(0);
+  });
+
+  it('RB $1.300.000 (> 2,25 IMM en la postulación) → no califica', () => {
+    const r = calculateSubsidioUnificadoEmpleo({
+      ...baseInput,
+      rentaBruta: 1300000,
     });
     expect(r.cumpleRequisitos).toBe(false);
     expect(r.aporteTrabajador).toBe(0);
@@ -163,6 +184,15 @@ describe('calculateSubsidioUnificadoEmpleo — requisitos', () => {
     expect(r.duracionMeses).toBe(12);
     expect(r.pagoProvisionalMensual).toBe(45000);
     expect(r.totalEstimadoTrabajador).toBe(600000);
+  });
+
+  it('baseCalculo cita el Decreto Exento N.º 406 y el IMM de $554.392', () => {
+    const r = calculateSubsidioUnificadoEmpleo({
+      ...baseInput,
+      rentaBruta: 500000,
+    });
+    expect(r.baseCalculo).toContain('Decreto Exento N.º 406');
+    expect(r.baseCalculo).toContain('$554.392');
   });
 });
 
