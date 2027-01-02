@@ -1,5 +1,5 @@
 {
-  "uf": 41686.55,
+  "uf": 41694.59,
   "utm": 73239,
   "dolarObservado": 1021.95,
   "euro": 1086.83,
@@ -10,9 +10,9 @@
   "pesoMexicano": 51.34,
   "boliviano": 87.42,
   "ipcMensual": -0.2,
-  "asOf": "2027-01-01T20:13:28.030Z",
+  "asOf": "2027-01-02T18:38:08.971Z",
   "observedAsOf": {
-    "uf": "2027-01-01",
+    "uf": "2027-01-02",
     "utm": "2027-01-01",
     "dolarObservado": "2026-12-30",
     "euro": "2026-12-30",
@@ -37,5 +37,5 @@
     "boliviano": "bcentral",
     "ipcMensual": "mindicador"
   },
-  "generatedAt": "2027-01-01T20:13:28.945Z"
+  "generatedAt": "2027-01-02T18:38:10.225Z"
 }
