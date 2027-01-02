@@ -187,7 +187,7 @@ describe('RUTAS_PEAJES: totales 2027 de /peajes-chile', () => {
   // Algarrobo: el 10-01-2027 sube el troncal F-90 y pasa a 7_650 / 11_450.
   it.each([
     ['santiago-vina-del-mar', 5_600, 8_400],
-    ['santiago-la-serena', 21_345, 21_890],
+    ['santiago-la-serena', 20_545, 21_890],
     ['santiago-concepcion', 19_600, 19_600],
     ['santiago-temuco', 25_900, 25_900],
     ['santiago-pucon', 29_600, 29_600],

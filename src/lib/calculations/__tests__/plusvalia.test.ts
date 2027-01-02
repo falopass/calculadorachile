@@ -53,9 +53,8 @@ describe('calculatePlusvalia', () => {
     expect(r.exento).toBe(false);
     expect(r.exencionAplicada).toBe(Math.round(1500 * UF.valor));
     expect(r.baseImponible).toBe(Math.round(700 * UF.valor));
-    // La UF cambia cada día: cuando el 10% cae justo en medio peso (41.686,55 →
-    // 2.918.058,5), el orden de las multiplicaciones decide el redondeo. Margen: $1.
-    expect(Math.abs(r.impuestoPlusvalia - 700 * UF.valor * 0.1)).toBeLessThan(1);
+    // Mismo orden que el módulo: si el 10% cae en medio peso, multiplicar en otro orden redondea distinto.
+    expect(r.impuestoPlusvalia).toBe(Math.round((ganancia - 1500 * UF.valor) * 0.1));
   });
 
   it('cupo vitalicio agotado deja la ganancia completa gravada al 10%', () => {
