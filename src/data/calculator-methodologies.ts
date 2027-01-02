@@ -849,15 +849,15 @@ export const calculatorMethodologies: Record<string, CalculatorMethodology> = {
     },
   },
   'costo-viaje': {
-    summary: `Estima el gasto de un viaje en auto en Chile, de ida o de ida y vuelta, con ruta personalizada o rutas frecuentes MOP ${ANIO_PEAJES_VIAJE} (Viña del Mar, La Serena, Concepción, Pucón, Valdivia y Mendoza), calculando litros, combustible, peajes/TAG, costo por km y reparto entre pasajeros.`,
+    summary: `Estima el gasto de un viaje en auto en Chile, de ida o de ida y vuelta, con ruta personalizada o rutas frecuentes con peajes ${ANIO_PEAJES_VIAJE} (Viña del Mar, La Serena, Concepción, Pucón, Valdivia y Mendoza), calculando litros, combustible, peajes/TAG, costo por km y reparto entre pasajeros.`,
     calculationSteps: [
-      `Determina distancia y peajes desde la ruta precargada MOP ${ANIO_PEAJES_VIAJE} (con horario normal o punta en Ruta 68) o desde los valores ingresados por el usuario.`,
+      `Determina distancia y peajes desde la ruta precargada, con peajes ${ANIO_PEAJES_VIAJE} (con horario normal o punta en Ruta 68) o desde los valores ingresados por el usuario.`,
       'Distancia total = km del trayecto × 2 si es ida y vuelta.',
       'Litros = distancia total ÷ rendimiento (km/l); costo combustible = litros × precio por litro.',
       'Costo total = combustible + peajes/TAG (× 2 en ida y vuelta); divide por pasajeros y por kilómetro.',
     ],
     assumptions: [
-      `Rendimiento constante durante todo el trayecto y peajes referenciales MOP ${ANIO_PEAJES_VIAJE} para categoría 1 (auto/camioneta).`,
+      `Rendimiento constante durante todo el trayecto y peajes referenciales ${ANIO_PEAJES_VIAJE} para categoría 1 (auto/camioneta).`,
       'El precio del combustible lo declara el usuario; los peajes y distancia del preset son siempre sobrescribibles.',
     ],
     limitations: [

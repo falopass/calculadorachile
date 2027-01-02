@@ -52,7 +52,7 @@ export const ARTICULOS_SEMANA_SANTA_2027: Article[] = [
     description:
       'Qué rutas concentran salida y retorno en Semana Santa 2027 (26 al 28 de marzo), tarifas vigentes de peajes y qué esperar del plan de contingencia MOP y Peaje a Luca.',
     date: FECHA,
-    updatedAt: FECHA,
+    updatedAt: '2027-01-02',
     category: 'vehiculos',
     readingTime: 8,
     keywords: [
@@ -86,7 +86,7 @@ export const ARTICULOS_SEMANA_SANTA_2027: Article[] = [
       {
         question: '¿Cuánto cuesta hoy ir en auto desde Santiago a Viña o Talca?',
         answer:
-          'Puedes revisar el detalle actualizado de cada plaza y simular bencina más peajes ida y vuelta en /peajes-chile y en nuestra calculadora de costo de viaje. Algunas rutas aún muestran tarifas oficiales 2026 a la espera de los tarifarios PDF 2027.',
+          'Puedes revisar el detalle actualizado de cada plaza y simular bencina más peajes ida y vuelta en /peajes-chile y en nuestra calculadora de costo de viaje. Son las tarifas 2027 publicadas por cada concesionaria.',
       },
       {
         question: '¿Se aplica restricción de camiones y 3x1 en Semana Santa?',
@@ -99,7 +99,7 @@ export const ARTICULOS_SEMANA_SANTA_2027: Article[] = [
 <p>El fin de semana largo de Semana Santa 2027 comienza el <strong>viernes 26 de marzo</strong> (feriado no irrenunciable) y termina el <strong>domingo 28 de marzo</strong> (Pascua de Resurrección). Las salidas masivas desde la Región Metropolitana suelen concentrarse desde la tarde del jueves 25 y la mañana del viernes 26, mientras que el retorno fuerte ocurre durante la tarde del domingo 28.</p>
 
 <h2>Tarifas base vigentes de peajes en las rutas más usadas (solo ida)</h2>
-<p>Los montos de esta tabla provienen directamente del registro oficial cargado en <a href="/peajes-chile">Peajes en Chile</a> (autos y camionetas, sin pórticos urbanos previos). En las rutas que todavía marcan año 2026, el valor corresponde al último tarifario PDF publicado por el MOP o la concesionaria a la espera de la actualización 2027:</p>
+<p>Los montos de esta tabla provienen directamente del registro oficial cargado en <a href="/peajes-chile">Peajes en Chile</a> (autos y camionetas, sin pórticos urbanos previos). Son las tarifas 2027 de cada concesionaria, revisadas el 2 de enero de 2027. El troncal F-90, camino a Algarrobo, sube a $2.050 (normal) y $3.050 (alta) el 10 de enero:</p>
 <div class="table-responsive"><table>
 <thead><tr><th scope="col">Ruta desde Santiago</th><th scope="col">Distancia</th><th scope="col">Total ida normal</th><th scope="col">Total ida punta</th><th scope="col">Año tarifario</th></tr></thead>
 <tbody>

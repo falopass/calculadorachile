@@ -218,7 +218,7 @@ export function costoViajeToResults(result: CostoViajeResult): CalculatorResult[
     result.usandoPeajesReferenciales && preset
       ? {
           text: `Peajes troncales referenciales ${preset.anioPeajes} para ${preset.nombre} (${preset.detallePeajes}${preset.tieneTarifaPunta ? `, horario ${result.horarioPeaje}` : ''}). Son editables y no incluyen autopistas urbanas de Santiago; confirma la tarifa vigente según horario normal o punta antes de viajar.`,
-          source: { name: `MOP — Peajes y pórticos ${preset.anioPeajes}`, url: FUENTE_MOP_PEAJES },
+          source: { name: 'MOP — Peajes y pórticos', url: FUENTE_MOP_PEAJES },
         }
       : undefined;
 

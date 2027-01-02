@@ -88,7 +88,7 @@ export const CONSUMO_VIDA_DIARIA_LINKS: InternalResourceLink[] = [
   {
     href: '/calculadoras/calculadora-costo-viaje',
     label: 'Costo de viaje en auto',
-    description: 'Rutas chilenas MOP 2026, bencina, peajes y reparto del gasto entre pasajeros.',
+    description: 'Rutas chilenas con peajes 2027, bencina y reparto del gasto entre pasajeros.',
   },
   {
     href: '/calculadoras/calculadora-costo-tag',

@@ -96,9 +96,9 @@ describe('calculateCostoViaje', () => {
     expect(normal.distanciaTotal).toBe(240);
     expect(normal.litros).toBe(20);
     expect(normal.costoCombustible).toBe(26_000);
-    expect(normal.costoPeajes).toBe(10_800); // $5.400 × 2
-    expect(normal.costoTotal).toBe(36_800);
-    expect(normal.costoPorPasajero).toBe(9_200);
+    expect(normal.costoPeajes).toBe(11_200); // $5.600 × 2
+    expect(normal.costoTotal).toBe(37_200);
+    expect(normal.costoPorPasajero).toBe(9_300);
     expect(normal.usandoDistanciaReferencial).toBe(true);
     expect(normal.usandoPeajesReferenciales).toBe(true);
 
@@ -110,9 +110,9 @@ describe('calculateCostoViaje', () => {
       pasajeros: 4,
       idaYVuelta: true,
     });
-    expect(punta.costoPeajes).toBe(16_000); // $8.000 × 2
-    expect(punta.costoTotal).toBe(42_000);
-    expect(punta.costoPorPasajero).toBe(10_500);
+    expect(punta.costoPeajes).toBe(16_800); // $8.400 × 2
+    expect(punta.costoTotal).toBe(42_800);
+    expect(punta.costoPorPasajero).toBe(10_700);
   });
 
   it('permite editar distancia y peajes aun con rutaPreset seleccionada', () => {
