@@ -24,9 +24,8 @@ const LEY_21561 = 'https://www.bcn.cl/leychile/navegar?idNorma=1191554';
 const ENAP_INFORME = 'https://www.enap.cl/files/get/3322';
 const BENCINA_EN_LINEA = 'https://www.bencinaenlinea.cl';
 const MOP_PEAJES = 'https://concesiones.mop.gob.cl/peajes-y-porticos/';
-const MOP_RUTA_68 = 'https://concesiones.mop.gob.cl/uploads/sites/4/2026/01/RUTA-68.pdf';
-const MOP_TALCA_CHILLAN =
-  'https://concesiones.mop.gob.cl/uploads/sites/4/2026/01/TALCA-CHILLAN.pdf';
+const TARIFAS_RUTA_68 = 'https://ruta68.cl/tarifas/';
+const TARIFAS_TALCA_CHILLAN = 'https://www.survias.cl/tarifas/';
 
 // Ejemplo rotulado del artículo de verano: el precio por litro NO es oficial.
 const VIAJE_KM = 120;
@@ -652,21 +651,21 @@ export const ARTICULOS_2027: Article[] = [
     slug: 'cuanto-cuesta-viajar-en-auto-verano-bencina-peajes-tag',
     title: 'Cuánto cuesta viajar en auto este verano: bencina, peajes y TAG paso a paso',
     description:
-      'Cómo calcular el costo real de un viaje en auto en Chile: litros según rendimiento, precio de la bencina en tu zona, peajes 2026 publicados por el MOP y TAG. Con ejemplo rotulado y calculadoras.',
+      'Cómo calcular el costo real de un viaje en auto en Chile: litros según rendimiento, precio de la bencina en tu zona, peajes 2027 de cada concesionaria y TAG. Con ejemplo rotulado y calculadoras.',
     date: '2026-11-17',
-    updatedAt: '2026-11-17',
+    updatedAt: '2027-01-02',
     category: 'vehiculos',
     readingTime: 9,
     relatedGuia: 'vehiculos-chile-permiso-multas',
     embedCalculatorId: 'costo-viaje',
     seoTitle: 'Cuánto cuesta viajar en auto: bencina, peajes y TAG',
     seoDescription:
-      'Calcula el costo de un viaje en auto este verano: bencina según rendimiento y precio local, peajes MOP 2026 y TAG. Ejemplo paso a paso y cómo dividir el gasto entre pasajeros.',
+      'Calcula el costo de un viaje en auto este verano: bencina según rendimiento y precio local, peajes 2027 y TAG. Ejemplo paso a paso y cómo dividir el gasto entre pasajeros.',
     keywords: [
       'cuánto cuesta viajar en auto',
       'costo viaje en auto chile',
       'calcular bencina viaje',
-      'peajes ruta 5 2026',
+      'peajes ruta 5 2027',
       'costo peajes vacaciones',
       'viaje en auto verano 2027',
     ],
@@ -685,7 +684,7 @@ export const ARTICULOS_2027: Article[] = [
       {
         question: '¿Dónde veo el precio oficial de los peajes?',
         answer:
-          'La Dirección General de Concesiones del MOP publica los tarifarios de cada concesión, por categoría de vehículo y horario. Los vigentes al 17-11-2026 son las tarifas 2026; las concesiones los actualizan cada año, por lo que conviene revisarlos antes de viajar en enero o febrero.',
+          'En el sitio de cada concesionaria, por categoría de vehículo y horario. Casi todas las rutas interurbanas cambiaron de tarifa el 1 de enero de 2027. El MOP reúne los tarifarios de todas, pero al 2 de enero de 2027 aún mostraba los PDF de 2026.',
       },
       {
         question: '¿Existe un precio oficial único de la bencina?',
@@ -697,12 +696,12 @@ export const ARTICULOS_2027: Article[] = [
       { label: 'ENAP, informe semanal de precios (11-11-2026)', url: ENAP_INFORME },
       { label: 'CNE, Bencina en Línea (precios por estación)', url: BENCINA_EN_LINEA },
       { label: 'MOP, Dirección General de Concesiones: peajes y pórticos', url: MOP_PEAJES },
-      { label: 'MOP, tarifas 2026 Ruta 68', url: MOP_RUTA_68 },
-      { label: 'MOP, tarifas 2026 Talca–Chillán (Ruta 5 Sur)', url: MOP_TALCA_CHILLAN },
+      { label: 'Ruta 68 a la costa, tarifas 2027', url: TARIFAS_RUTA_68 },
+      { label: 'Survías, tarifas Talca–Chillán (Ruta 5 Sur)', url: TARIFAS_TALCA_CHILLAN },
     ],
     content: `<p class="article-lead">El costo de un viaje en auto se arma con tres cosas: la <strong>bencina</strong>, que depende de los kilómetros, del rendimiento del auto y del precio en tu zona; los <strong>peajes</strong> de carretera, que el MOP publica por concesión, y el <strong>TAG</strong> de las autopistas urbanas y de los pórticos sin barrera. Ninguno de los tres tiene un número único para todo Chile, pero los tres se pueden calcular antes de salir con datos oficiales.</p>
 
-<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Datos revisados el 17 de noviembre de 2026</strong><p>Los precios de la bencina cambian cada semana y los peajes se actualizan una vez al año. Las cifras de este artículo son las vigentes a esta fecha o ejemplos rotulados como tales. Antes de viajar, revisa el precio del día y el tarifario de tu ruta en los enlaces oficiales.</p></div></aside>
+<aside class="callout callout--info"><span class="callout__icon" aria-hidden="true">ℹ️</span><div class="callout__body"><strong>Peajes revisados el 2 de enero de 2027</strong><p>Los precios de la bencina cambian cada semana y los peajes se actualizan una vez al año. Las tarifas de peaje son las de 2027; las demás cifras son ejemplos rotulados o llevan su fecha. Antes de viajar, revisa el precio del día y el tarifario de tu ruta en los enlaces oficiales.</p></div></aside>
 
 <h2 id="formula">La fórmula en una línea</h2>
 
@@ -746,16 +745,16 @@ export const ARTICULOS_2027: Article[] = [
 
 <p>Las carreteras concesionadas cobran peajes en plazas troncales (sobre la ruta principal) y laterales (en accesos y salidas). La Dirección General de Concesiones del MOP publica un tarifario por concesión en ${ext(MOP_PEAJES, 'Peajes y pórticos')}, con la tarifa por categoría de vehículo y, en algunas rutas, por horario.</p>
 
-<p>Como referencia, en los tarifarios 2026 publicados por el MOP:</p>
+<p>Como referencia, desde el 1 de enero de 2027 los autos y camionetas pagan:</p>
 
 <ul>
-<li>En la ${ext(MOP_RUTA_68, 'Ruta 68 (Santiago–Valparaíso–Viña del Mar)')}, para autos y camionetas la plaza troncal figura en <strong>$2.700</strong> en horario normal y <strong>$4.000</strong> en horario punta, y las laterales en $1.100.</li>
-<li>En la concesión ${ext(MOP_TALCA_CHILLAN, 'Talca–Chillán de la Ruta 5 Sur')}, la plaza troncal para autos y camionetas figura en <strong>$3.300</strong> y las laterales en $800.</li>
+<li>En la ${ext(TARIFAS_RUTA_68, 'Ruta 68 (Santiago–Valparaíso–Viña del Mar)')}, <strong>$2.800</strong> por cada plaza troncal en horario normal y <strong>$4.200</strong> en horario punta. Las laterales cuestan $1.100.</li>
+<li>En el tramo ${ext(TARIFAS_TALCA_CHILLAN, 'Talca–Chillán de la Ruta 5 Sur')}, <strong>$3.500</strong> por plaza troncal y $900 en las laterales.</li>
 </ul>
 
-<p>Estas cifras son de los tarifarios 2026. Las concesiones reajustan sus tarifas una vez al año, normalmente a comienzos de enero, así que para un viaje en enero o febrero de 2027 revisa el tarifario actualizado. En viajes largos por la Ruta 5 pasas por varias concesiones: suma las plazas troncales de cada una en el sentido de tu viaje y no olvides que la vuelta se paga de nuevo.</p>
+<p>El total por destino está en <a href="/peajes-chile">peajes en Chile por ruta</a>. En viajes largos por la Ruta 5 pasas por varias concesiones: suma las plazas troncales de cada una en el sentido de tu viaje y no olvides que la vuelta se paga de nuevo.</p>
 
-<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Horario punta en la salida de vacaciones</strong><p>Varias concesiones aplican tarifa punta en fines de semana largos y en las salidas y regresos de Santiago. En la Ruta 68 la diferencia entre normal y punta es de $1.300 por plaza para un auto. Revisa en el tarifario qué días y horas cuentan como punta.</p></div></aside>
+<aside class="callout callout--warning"><span class="callout__icon" aria-hidden="true">⚠️</span><div class="callout__body"><strong>Horario punta en la salida de vacaciones</strong><p>Varias concesiones aplican tarifa punta en fines de semana largos y en las salidas y regresos de Santiago. En la Ruta 68 la diferencia entre normal y punta es de $1.400 por plaza para un auto, y la punta va desde el viernes a las 17:00 hasta la medianoche del domingo, además de los fines de semana largos.</p></div></aside>
 
 <h2 id="tag">TAG: autopistas urbanas y pórticos sin barrera</h2>
 

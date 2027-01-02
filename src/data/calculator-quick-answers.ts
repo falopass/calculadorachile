@@ -116,7 +116,6 @@ import {
   ANIO_PEAJES_VIAJE,
   BENCINA_REFERENCIA,
   calculateCostoViaje,
-  FUENTE_MOP_PEAJES,
   RUTAS_VIAJE_PRESET,
   type RutaPresetId,
 } from '@/lib/calculations/costo-viaje';
@@ -3209,8 +3208,8 @@ export function getQuickAnswer(calculatorId: string, ctx: QuickAnswerContext): Q
         ...withLinks([
           `Ir y volver en auto desde Santiago cuesta unos ${formatCLP(vina.costoTotal)} a Viña del Mar y ${formatCLP(laSerena.costoTotal)} a La Serena, sumando bencina y peajes ${ANIO_PEAJES_VIAJE}. Es un auto que rinde ${rendimientoRef} km por litro, con la 93 a ${formatCLP(BENCINA_REFERENCIA.precio)} (`,
           { text: 'promedio de la CNE', href: '/valor-bencina-hoy' },
-          ` en la Región Metropolitana al ${BENCINA_REFERENCIA.fecha}). Elige una ruta con los peajes del `,
-          { text: 'MOP Concesiones', href: FUENTE_MOP_PEAJES },
+          ` en la Región Metropolitana al ${BENCINA_REFERENCIA.fecha}). Elige una ruta con los `,
+          { text: 'peajes de cada concesionaria', href: '/peajes-chile' },
           ' o ingresa tus kilómetros, y marca «ida y vuelta» para ver el total del viaje y por pasajero. No incluye las autopistas urbanas de Santiago: súmalas con la ',
           { text: 'calculadora de TAG', href: '/calculadoras/calculadora-costo-tag' },
           '.',

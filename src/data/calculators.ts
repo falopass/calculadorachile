@@ -14,6 +14,7 @@ import {
   INGRESO_MINIMO,
 } from '@/lib/values/constants';
 import { calculatorMethodologies } from '@/data/calculator-methodologies';
+import { TARIFARIOS_PEAJES } from '@/data/peajes-chile';
 import { formatCLP, formatCLP2 } from '@/lib/formatters';
 import utmMensual from '@/lib/values/utm-mensual.json';
 import { INDEMNIZACION, RECARGO_ART_168, RECARGO_ART_171, UF } from '@/lib/values/constants';
@@ -5162,9 +5163,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
     category: 'vehiculos',
     featured: false,
     phase: 2,
-    lastReviewed: '2026-12-30',
+    lastReviewed: '2027-01-02',
     seoTitle: 'Costo de viaje en auto ida y vuelta: bencina y peajes',
-    seoDescription: `Calcula bencina y peajes de tu viaje en auto por Chile, de ida o ida y vuelta, con rutas precargadas MOP ${ANIO_PEAJES_VIAJE} (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza).`,
+    seoDescription: `Calcula bencina y peajes de tu viaje en auto por Chile, de ida o ida y vuelta, con peajes ${ANIO_PEAJES_VIAJE} precargados (Viña, La Serena, Concepción, Pucón, Valdivia, Mendoza).`,
     sources: [
       {
         name: 'CNE — estadísticas de hidrocarburos',
@@ -5172,10 +5173,11 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         note: 'No existe un precio oficial único en bomba; consulta precios promedio en /valor-bencina-hoy e ingresa el valor de tu estación',
       },
       {
-        name: `MOP — peajes y pórticos de concesiones ${ANIO_PEAJES_VIAJE}`,
+        name: 'MOP — peajes y pórticos de concesiones',
         url: 'https://concesiones.mop.gob.cl/peajes-y-porticos/',
-        note: `Peajes referenciales ${ANIO_PEAJES_VIAJE} de rutas precargadas (auto/camioneta categoría 1), sobrescribibles manualmente`,
+        note: `Listado de concesiones. Los peajes ${ANIO_PEAJES_VIAJE} precargados (auto o camioneta) salen del tarifario de cada concesionaria, enlazado a continuación, y se pueden cambiar a mano`,
       },
+      ...TARIFARIOS_PEAJES.map(({ label, href }) => ({ name: label, url: href })),
       {
         name: 'MOP Vialidad — distancias entre ciudades',
         url: 'https://vialidad.mop.gob.cl/distancias-ciudades/',
@@ -5230,10 +5232,10 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
           },
           {
             value: 'punta',
-            label: `Horario punta (${formatCLP(RUTA_VINA.peajesPuntaCLP)} ida · viernes/domingo/festivos)`,
+            label: `Horario punta (${formatCLP(RUTA_VINA.peajesPuntaCLP)} ida · viernes desde las 17:00, sábado, domingo y feriados largos)`,
           },
         ],
-        tooltip: `Aplica a los peajes troncales Lo Prado y Zapata de Ruta 68 (tarifario MOP ${RUTA_VINA.anioPeajes} categoría 1).`,
+        tooltip: `Aplica a los peajes troncales Lo Prado y Zapata de Ruta 68 (tarifario ${RUTA_VINA.anioPeajes} de la concesionaria, autos y camionetas).`,
       },
       {
         id: 'distanciaKm',
@@ -5275,13 +5277,13 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         label: 'Peajes y TAG del trayecto (solo ida)',
         type: 'number',
         unit: 'CLP',
-        placeholder: 'Vacío = peajes MOP de la ruta',
+        placeholder: 'Vacío = peajes de la ruta',
         required: false,
         allowZero: true,
         defaultValue: '',
         min: 0,
         tooltip:
-          'Déjalo vacío para usar los peajes referenciales MOP de la ruta elegida, ingresa 0 si evitas peajes, o escribe tu suma exacta; se duplica en ida y vuelta.',
+          'Déjalo vacío para usar los peajes referenciales de la ruta elegida, ingresa 0 si evitas peajes, o escribe tu suma exacta; se duplica en ida y vuelta.',
       },
       {
         id: 'pasajeros',

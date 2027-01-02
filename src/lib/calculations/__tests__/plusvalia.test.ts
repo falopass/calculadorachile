@@ -53,7 +53,8 @@ describe('calculatePlusvalia', () => {
     expect(r.exento).toBe(false);
     expect(r.exencionAplicada).toBe(Math.round(1500 * UF.valor));
     expect(r.baseImponible).toBe(Math.round(700 * UF.valor));
-    expect(r.impuestoPlusvalia).toBe(Math.round(700 * UF.valor * 0.1));
+    // Mismo orden que el módulo: si el 10% cae en medio peso, multiplicar en otro orden redondea distinto.
+    expect(r.impuestoPlusvalia).toBe(Math.round((ganancia - 1500 * UF.valor) * 0.1));
   });
 
   it('cupo vitalicio agotado deja la ganancia completa gravada al 10%', () => {

@@ -14,7 +14,6 @@ import {
   type Plaza,
 } from '@/lib/values/peajes';
 
-export const FUENTE_MOP_PEAJES = 'https://concesiones.mop.gob.cl/peajes-y-porticos/';
 export const FUENTE_VIALIDAD_DISTANCIAS = 'https://vialidad.mop.gob.cl/distancias-ciudades/';
 
 export type RutaPresetId =
@@ -43,6 +42,8 @@ export interface RutaViajePreset {
   tieneTarifaPunta: boolean;
   /** Detalle de plazas troncales consideradas en la referencia. */
   detallePeajes: string;
+  /** Página propia que enlaza el tarifario de cada concesionaria de la ruta. */
+  paginaPeajes: string;
 }
 
 /** Montos y año salen de `src/lib/values/peajes.ts`: las tarifas se editan solo ahí. */
@@ -68,6 +69,7 @@ export const RUTAS_VIAJE_PRESET: Record<Exclude<RutaPresetId, 'personalizada'>, 
     nombre: 'Santiago – Viña del Mar (Ruta 68)',
     distanciaKm: 120,
     ...peajesDe(RUTA_68),
+    paginaPeajes: '/peajes-chile/santiago-vina-del-mar',
     detallePeajes: 'Lo Prado y Zapata (2 plazas troncales Ruta 68)',
   },
   'santiago-la-serena': {
@@ -75,6 +77,7 @@ export const RUTAS_VIAJE_PRESET: Record<Exclude<RutaPresetId, 'personalizada'>, 
     nombre: 'Santiago – La Serena (Ruta 5 Norte)',
     distanciaKm: 470,
     ...peajesDe(HASTA_LA_SERENA),
+    paginaPeajes: '/peajes-chile/santiago-la-serena',
     detallePeajes: 'Lampa, Las Vegas, Túnel El Melón, Pichidangui, Troncal Sur y Troncal Norte',
   },
   'santiago-concepcion': {
@@ -82,6 +85,7 @@ export const RUTAS_VIAJE_PRESET: Record<Exclude<RutaPresetId, 'personalizada'>, 
     nombre: 'Santiago – Concepción (Ruta 5 Sur + Ruta del Itata)',
     distanciaKm: 500,
     ...peajesDe(HASTA_CONCEPCION),
+    paginaPeajes: '/peajes-chile/santiago-concepcion',
     detallePeajes: 'Angostura, Quinta, Río Claro, Retiro y Agua Amarilla (vía Itata; vía Cabrero son ~515 km)',
   },
   'santiago-pucon': {
@@ -89,6 +93,7 @@ export const RUTAS_VIAJE_PRESET: Record<Exclude<RutaPresetId, 'personalizada'>, 
     nombre: 'Santiago – Pucón (Ruta 5 Sur + Ruta 199)',
     distanciaKm: 785,
     ...peajesDe(HASTA_FREIRE),
+    paginaPeajes: '/peajes-chile/santiago-pucon',
     detallePeajes: 'Angostura, Quinta, Río Claro, Retiro, Santa Clara, Las Maicas, Púa y Quepe',
   },
   'santiago-valdivia': {
@@ -96,6 +101,7 @@ export const RUTAS_VIAJE_PRESET: Record<Exclude<RutaPresetId, 'personalizada'>, 
     nombre: 'Santiago – Valdivia (Ruta 5 Sur + Ruta 202)',
     distanciaKm: 840,
     ...peajesDe(HASTA_LANCO),
+    paginaPeajes: '/peajes-chile/santiago-puerto-montt',
     detallePeajes: 'Plazas troncales Ruta 5 Sur hasta Quepe más Lanco',
   },
   'santiago-mendoza': {
@@ -103,6 +109,7 @@ export const RUTAS_VIAJE_PRESET: Record<Exclude<RutaPresetId, 'personalizada'>, 
     nombre: 'Santiago – Mendoza (Ruta 57 + Paso Los Libertadores)',
     distanciaKm: 354,
     ...peajesDe(LOS_LIBERTADORES), // el peaje argentino de Las Cuevas se paga aparte
+    paginaPeajes: '/peajes-chile/santiago-los-andes',
     detallePeajes: 'Las Canteras y Chacabuco (solo lado chileno; peaje argentino en Las Cuevas se paga aparte)',
   },
 };
@@ -124,7 +131,7 @@ export interface CostoViajeInput {
   rendimientoKmL: number;
   /** Precio por litro que declara el usuario (sin valor por defecto). */
   precioCombustible: number;
-  /** Peajes/TAG de un trayecto; se duplican si es ida y vuelta. Si se omite con rutaPreset, usa la referencia MOP del preset. */
+  /** Peajes/TAG de un trayecto; se duplican si es ida y vuelta. Si se omite con rutaPreset, usa la referencia del preset. */
   peajes?: number;
   pasajeros?: number;
   idaYVuelta?: boolean;
@@ -218,7 +225,7 @@ export function costoViajeToResults(result: CostoViajeResult): CalculatorResult[
     result.usandoPeajesReferenciales && preset
       ? {
           text: `Peajes troncales referenciales ${preset.anioPeajes} para ${preset.nombre} (${preset.detallePeajes}${preset.tieneTarifaPunta ? `, horario ${result.horarioPeaje}` : ''}). Son editables y no incluyen autopistas urbanas de Santiago; confirma la tarifa vigente según horario normal o punta antes de viajar.`,
-          source: { name: `MOP — Peajes y pórticos ${preset.anioPeajes}`, url: FUENTE_MOP_PEAJES },
+          source: { name: 'tarifario de cada concesionaria', url: preset.paginaPeajes },
         }
       : undefined;
 
