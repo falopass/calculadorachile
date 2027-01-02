@@ -175,3 +175,8 @@ export const RUTAS_PEAJES: readonly RutaPeajes[] = RUTAS.map((ruta) => {
   const { anio, plazas } = tarifarioVigente(ruta.plazas);
   return { ...ruta, anio, plazas };
 });
+
+/** Tarifarios de todas las concesionarias, sin repetir: fuentes de la calculadora de costo de viaje. */
+export const TARIFARIOS_PEAJES: readonly Fuente[] = [
+  ...new Map(RUTAS.flatMap(({ fuentes }) => fuentes).map((fuente) => [fuente.href, fuente] as const)).values(),
+];

@@ -14,6 +14,7 @@ import {
   INGRESO_MINIMO,
 } from '@/lib/values/constants';
 import { calculatorMethodologies } from '@/data/calculator-methodologies';
+import { TARIFARIOS_PEAJES } from '@/data/peajes-chile';
 import { formatCLP, formatCLP2 } from '@/lib/formatters';
 import utmMensual from '@/lib/values/utm-mensual.json';
 import { INDEMNIZACION, RECARGO_ART_168, RECARGO_ART_171, UF } from '@/lib/values/constants';
@@ -5174,8 +5175,9 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
       {
         name: 'MOP — peajes y pórticos de concesiones',
         url: 'https://concesiones.mop.gob.cl/peajes-y-porticos/',
-        note: `Peajes ${ANIO_PEAJES_VIAJE} de las rutas precargadas según el tarifario de cada concesionaria (auto/camioneta categoría 1), sobrescribibles manualmente`,
+        note: `Listado de concesiones. Los peajes ${ANIO_PEAJES_VIAJE} precargados (auto o camioneta) salen del tarifario de cada concesionaria, enlazado a continuación, y se pueden cambiar a mano`,
       },
+      ...TARIFARIOS_PEAJES.map(({ label, href }) => ({ name: label, url: href })),
       {
         name: 'MOP Vialidad — distancias entre ciudades',
         url: 'https://vialidad.mop.gob.cl/distancias-ciudades/',
@@ -5275,13 +5277,13 @@ const calculatorCatalog: Omit<Calculator, 'methodology'>[] = [
         label: 'Peajes y TAG del trayecto (solo ida)',
         type: 'number',
         unit: 'CLP',
-        placeholder: 'Vacío = peajes MOP de la ruta',
+        placeholder: 'Vacío = peajes de la ruta',
         required: false,
         allowZero: true,
         defaultValue: '',
         min: 0,
         tooltip:
-          'Déjalo vacío para usar los peajes referenciales MOP de la ruta elegida, ingresa 0 si evitas peajes, o escribe tu suma exacta; se duplica en ida y vuelta.',
+          'Déjalo vacío para usar los peajes referenciales de la ruta elegida, ingresa 0 si evitas peajes, o escribe tu suma exacta; se duplica en ida y vuelta.',
       },
       {
         id: 'pasajeros',
